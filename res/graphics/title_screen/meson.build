@@ -35,8 +35,12 @@ nclrs_4bpp = nclr_gen.process(pngs_4bpp,
     extra_args: [ '-bitdepth', '4', ]
 )
 
-nclrs_8bpp = nclr_gen.process(pngs_8bpp,
+nclrs_8bpp = nclr_gen.process(files('logo_jp.png'),
     extra_args: [ '-bitdepth', '8', ],
+)
+
+logo_nclr = nclr_gen.process(files('logo.pal'),
+    extra_args: [ '-bitdepth', '8', '-nopad', ],
 )
 
 nclrs_explicit = nclr_gen.process(pals_explicit,
@@ -86,6 +90,7 @@ titledemo_narc = custom_target('titledemo.narc',
         ncgrs_8bpp,
         nclrs_4bpp,
         nclrs_8bpp,
+        logo_nclr,
         nclrs_explicit,
         ncgrs_explicit,
         tilemaps,

@@ -30,7 +30,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | `itemtool/itemdata/item_icon.narc` | 399952 | 399752 | 20 / 711 | Ten replaced icon pixels and palettes match; NARC headers/padding differ |
 | `itemtool/itemdata/pl_item_data.narc` | 19676 | 19676 | 0 / 446 | All item records match target byte-for-byte |
 | `msgdata/pl_msg.narc` | 4351320 | 4616426 | 224 / 724 | Not implemented; semantic comparison pending |
-| `poketool/icongra/pl_poke_icon.narc` | 585336 | 585336 | 539 / 547 | Not implemented; semantic comparison pending |
+| `poketool/icongra/pl_poke_icon.narc` | 585336 | 585336 | 539 / 547 | All 547 rebuilt members now match target byte-for-byte; 539 native PNG assets imported (one duplicate Unown source) |
 | `poketool/personal/evo.narc` | 26468 | 26468 | 44 / 508 | All 508 evolution records match target byte-for-byte |
 | `poketool/personal/personal.narc` | 26104 | — | — | Not implemented; semantic comparison pending |
 | `poketool/personal/pl_personal.narc` | 26468 | 26468 | 507 / 508 | Native personal data matches all 508 target records exactly |
@@ -51,9 +51,9 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 
 - The reference ROM header reports revision byte 1 even though the clean input matches US Rev 0. Confirm whether the official patch intentionally normalizes that byte before treating revision metadata as a game-data change.
 - The raw NitroFS comparison finds 30 changed paths and 197 changed FAT entries. The latter includes at least one path removal and subsequent file-ID shifts; use named-path comparison for content conclusions.
-- The latest NARC member comparison parsed all 28 changed archives; 23 have differences (2,724 raw members). Target `scr_seq.narc` declares a GMIF 154 bytes longer than its actual section; target `pl_batt_obj.narc` has one out-of-range FAT entry, target `mmodel.narc` has 14, and target `we.arc` exposes only 484 of the rebuilt 501 members. These anomalies need independent format inspection.
+- The latest NARC member comparison parsed all 27 changed archives; 22 have differences (2,185 raw members). Target `scr_seq.narc` declares a GMIF 154 bytes longer than its actual section; target `pl_batt_obj.narc` has one out-of-range FAT entry, target `mmodel.narc` has 14, and target `we.arc` exposes only 484 of the rebuilt 501 members. These anomalies need independent format inspection.
 - The modified ARM9 and overlays are not yet diffed semantically against source/assembly. No claim has been made that only the 30 paths are modified.
-- Current ROM SHA-1 is `e48e13d1b0ef350cbfb766dcd2d6afa27c425a1e`; the ROM target builds successfully when requested directly. The fresh target diff is in `../reference-material/rom-diff/target-vs-final.json` and reports 29 named path changes, ARM7 equal, ARM9 and overlays different, and header revision 0 vs target 1.
+- Current ROM SHA-1 is `ebc9434bf28fe4517de0753fcf14fac1878ae9d4`; the ROM target builds successfully when requested directly. The fresh target diff is in `../reference-material/rom-diff/target-vs-final.json` and reports 28 named path changes, ARM7 equal, ARM9 and overlays different, and header revision 0 vs target 1.
 - Gameplay implementation remains partial. Item event scripts, map/object placements, gifts and static availability, some trainer messages/nature, broad graphics/audio changes, ARM9/overlay analysis, runtime boot/progression, and save migration remain open.
 
 ## Implemented batch
@@ -63,6 +63,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 - `tools/renegade/verify_hatch_cycles.py` confirms the rebuilt `pl_personal.narc` contains 508 records with byte 17 zero; 507 records differ from the clean ROM only at byte 17.
 - `tools/renegade/verify_personal_records.py` compares all 508 built records with the official target with no different byte positions after the Fairy species types were imported.
 - The Fairy type is registered at the former Mystery type ID; native battle effectiveness, Fairy move types, Hidden Power skipping, Curse handling, type labels, and Pokédex/Battle Hall presentation were updated. The rebuilt Pokédex archive has the same 130 members as the target and differs only at the Fairy resource members 88–90.
+- All 540 ordered Pokémon icon entries were converted from target NCGR to native per-species PNG with the repository's `nitrogfx`; each PNG round-trips to the target NCGR byte-for-byte, and `tools/renegade/verify_pokemon_icons.py` confirms the rebuilt archive's 547 members exactly match.
 - The current US Rev 0 build SHA-1 is recorded in `RECONSTRUCTION_MANIFEST.json` and is regenerated after every batch. The direct ROM target builds successfully. The upstream `make` wrapper then runs vanilla checksum checks, which fail as expected for a modified ROM.
 
 ## Category status

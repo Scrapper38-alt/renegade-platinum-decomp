@@ -1,10 +1,10 @@
 {
     "base_stats": {
         "hp": 45,
-        "attack": 67,
+        "attack": 77,
         "defense": 60,
-        "speed": 63,
-        "special_attack": 35,
+        "speed": 73,
+        "special_attack": 25,
         "special_defense": 50
     },
     "types": [ "TYPE_WATER", "TYPE_WATER" ],
@@ -20,7 +20,7 @@
     },
     "held_items": {
         "common": "ITEM_NONE",
-        "rare": "ITEM_NONE"
+        "rare": "ITEM_MYSTIC_WATER"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
     "hatch_cycles": 0,
@@ -64,10 +64,10 @@
             "TM43",
             "TM44",
             "TM45",
+            "TM55",
             "TM58",
             "TM78",
             "TM82",
-            "TM83",
             "TM84",
             "TM87",
             "TM90",

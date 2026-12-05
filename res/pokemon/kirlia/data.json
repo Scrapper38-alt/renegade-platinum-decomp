@@ -4,8 +4,8 @@
         "attack": 35,
         "defense": 35,
         "speed": 50,
-        "special_attack": 65,
-        "special_defense": 55
+        "special_attack": 95,
+        "special_defense": 85
     },
     "types": [ "TYPE_PSYCHIC", "TYPE_PSYCHIC" ],
     "catch_rate": 120,
@@ -78,7 +78,6 @@
             "TM48",
             "TM49",
             "TM56",
-            "TM57",
             "TM58",
             "TM67",
             "TM70",

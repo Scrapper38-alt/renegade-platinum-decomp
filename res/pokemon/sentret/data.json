@@ -1,9 +1,9 @@
 {
     "base_stats": {
-        "hp": 35,
-        "attack": 46,
-        "defense": 34,
-        "speed": 20,
+        "hp": 45,
+        "attack": 45,
+        "defense": 35,
+        "speed": 40,
         "special_attack": 35,
         "special_defense": 45
     },
@@ -20,7 +20,7 @@
     },
     "held_items": {
         "common": "ITEM_NONE",
-        "rare": "ITEM_ORAN_BERRY"
+        "rare": "ITEM_NONE"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
     "hatch_cycles": 0,
@@ -75,7 +75,6 @@
             "TM45",
             "TM46",
             "TM56",
-            "TM57",
             "TM58",
             "TM65",
             "TM78",

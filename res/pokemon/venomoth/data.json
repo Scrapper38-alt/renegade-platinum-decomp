@@ -1,10 +1,10 @@
 {
     "base_stats": {
         "hp": 70,
-        "attack": 65,
+        "attack": 55,
         "defense": 60,
         "speed": 90,
-        "special_attack": 90,
+        "special_attack": 100,
         "special_defense": 75
     },
     "types": [ "TYPE_BUG", "TYPE_POISON" ],
@@ -27,7 +27,10 @@
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
     "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
-    "abilities": [ "ABILITY_SHIELD_DUST", "ABILITY_TINTED_LENS" ],
+    "abilities": [
+        "ABILITY_TINTED_LENS",
+        "ABILITY_SHIELD_DUST"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PURPLE",
     "flip_sprite": false,
@@ -81,10 +84,11 @@
             "TM70",
             "TM78",
             "TM82",
-            "TM83",
             "TM87",
+            "TM88",
             "TM89",
             "TM90",
+            "HM02",
             "HM05"
         ],
         "by_tutor": [

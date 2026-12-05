@@ -1,11 +1,11 @@
 {
     "base_stats": {
         "hp": 70,
-        "attack": 60,
-        "defense": 62,
-        "speed": 60,
-        "special_attack": 80,
-        "special_defense": 82
+        "attack": 50,
+        "defense": 50,
+        "speed": 100,
+        "special_attack": 110,
+        "special_defense": 100
     },
     "types": [ "TYPE_BUG", "TYPE_FLYING" ],
     "catch_rate": 75,
@@ -74,6 +74,7 @@
             "TM46",
             "TM51",
             "TM53",
+            "TM55",
             "TM58",
             "TM62",
             "TM68",
@@ -81,11 +82,14 @@
             "TM77",
             "TM78",
             "TM82",
-            "TM83",
             "TM87",
+            "TM88",
             "TM89",
             "TM90",
-            "HM05"
+            "HM02",
+            "HM03",
+            "HM05",
+            "HM07"
         ],
         "by_tutor": [
             "MOVE_MUD_SLAP",

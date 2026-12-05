@@ -27,7 +27,10 @@
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
     "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_GRASS" ],
-    "abilities": [ "ABILITY_OVERGROW", "ABILITY_NONE" ],
+    "abilities": [
+        "ABILITY_SERENE_GRACE",
+        "ABILITY_OVERGROW"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GREEN",
     "flip_sprite": false,
@@ -76,7 +79,7 @@
             "TM75",
             "TM78",
             "TM82",
-            "TM83",
+            "TM85",
             "TM86",
             "TM87",
             "TM90",

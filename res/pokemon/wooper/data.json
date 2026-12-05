@@ -1,8 +1,8 @@
 {
     "base_stats": {
         "hp": 55,
-        "attack": 45,
-        "defense": 45,
+        "attack": 55,
+        "defense": 55,
         "speed": 15,
         "special_attack": 25,
         "special_defense": 25
@@ -27,7 +27,10 @@
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
     "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_DAMP", "ABILITY_WATER_ABSORB" ],
+    "abilities": [
+        "ABILITY_WATER_ABSORB",
+        "ABILITY_UNAWARE"
+    ],
     "safari_flee_rate": 120,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
@@ -69,11 +72,11 @@
             "TM43",
             "TM44",
             "TM45",
+            "TM55",
             "TM58",
             "TM70",
             "TM78",
             "TM82",
-            "TM83",
             "TM87",
             "TM90",
             "HM03",

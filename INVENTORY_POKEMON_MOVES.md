@@ -9,7 +9,7 @@ Primary-source files from the official v1.3.0 release package:
 - `../reference-material/official-release/extracted/Documentation/TypeChanges.txt`
 - `../reference-material/official-release/extracted/Documentation/EvolutionChanges.txt`
 
-The observations below are based on these release documents and inspection of the clean `pret/pokeplatinum` source at commit `79f40c44924565dc1e88a498db9728f633dabe01`. The files have not yet been exhaustively compared against the patched reference ROM; documentation reports are not proof that each effect is present in the built reconstruction.
+The observations are based on these release documents, inspection of the clean source at commit `79f40c44924565dc1e88a498db9728f633dabe01`, and a comparison against the user-provided clean and officially patched reference ROMs. The reconstructed personal record now matches the target except for its type bytes; other categories remain incomplete.
 
 ## Native source mapping
 
@@ -30,7 +30,7 @@ The observations below are based on these release documents and inspection of th
 
 The document says level-up move lists have been changed for every species and includes per-species sections through #493. It also documents new TM/tutor compatibility and marks some newly available moves with `!!`. This means a sparse patch of only explicitly listed stats or headline species is inadequate: all species records and form variants need comparison or deterministic regeneration.
 
-Concrete baseline evidence: `res/pokemon/bulbasaur/data.json` has the vanilla ability order `Overgrow / None`, 20 hatch cycles, and a vanilla level-up set beginning Tackle at 1, Growl at 3, Leech Seed at 7. The official document’s Bulbasaur section changes abilities to `Chlorophyll / Overgrow`, gives zero egg cycles in the general rules, and lists Vine Whip at 5, Leech Seed at 8, and a different expanded level-up set. The unchanged native record therefore needs implementation.
+Concrete baseline evidence: `res/pokemon/bulbasaur/data.json` has the vanilla ability order `Overgrow / None`, 20 hatch cycles, and a vanilla level-up set beginning Tackle at 1, Growl at 3, Leech Seed at 7. The official document’s Bulbasaur section changes abilities to `Chlorophyll / Overgrow`, gives zero egg cycles in the general rules, and lists Vine Whip at 5, Leech Seed at 8, and a different expanded level-up set. The target stats, abilities, hatch cycles, and TM/HM masks have now been imported into native records from the official reference ROM; type IDs remain a follow-up.
 
 ### Types and Fairy/battle behavior
 
@@ -50,4 +50,4 @@ The same move document specifies per-move numerical and effect changes (for exam
 2. Compare all 493 species and forms against normalized records extracted from the official patched ROM: stats, types, abilities/order, held items/chances, egg cycles, level/TM/tutor/egg moves, and evolutions.
 3. Extract and compare all move records, move IDs/names, battle effect scripts, type matchups, type-dependent battle logic, display text, and graphics. The official move document is not a full machine-readable ROM dump.
 4. Check for changes not covered by these four documents, especially battle mechanics and the handling of the replaced move IDs. Distinguish documented intended behavior from actual ROM behavior.
-5. After implementation, rebuild and run data-level exact comparisons, plus focused battles/evolution tests. No implementation or runtime validation has yet been performed for this inventory task.
+5. After implementation, rebuild and run data-level exact comparisons, plus focused battles/evolution tests. Personal SpeciesData has been rebuilt and byte-compared against all 508 official target records; only type bytes differ. Battle/type presentation and the remaining systems have not been implemented or runtime-tested.

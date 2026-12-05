@@ -19,8 +19,8 @@
         "special_defense": 0
     },
     "held_items": {
-        "common": "ITEM_NONE",
-        "rare": "ITEM_NUGGET"
+        "common": "ITEM_BLACK_SLUDGE",
+        "rare": "ITEM_NONE"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
     "hatch_cycles": 0,
@@ -90,7 +90,6 @@
             "TM79",
             "TM80",
             "TM82",
-            "TM83",
             "TM84",
             "TM87",
             "TM90",

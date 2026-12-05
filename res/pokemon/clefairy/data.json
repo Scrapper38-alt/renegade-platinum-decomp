@@ -19,7 +19,7 @@
         "special_defense": 0
     },
     "held_items": {
-        "common": "ITEM_LEPPA_BERRY",
+        "common": "ITEM_NONE",
         "rare": "ITEM_MOON_STONE"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_75",
@@ -86,7 +86,6 @@
             "TM45",
             "TM49",
             "TM56",
-            "TM57",
             "TM58",
             "TM60",
             "TM67",

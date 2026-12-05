@@ -1,10 +1,10 @@
 {
     "base_stats": {
         "hp": 55,
-        "attack": 81,
-        "defense": 60,
-        "speed": 97,
-        "special_attack": 50,
+        "attack": 97,
+        "defense": 70,
+        "speed": 113,
+        "special_attack": 45,
         "special_defense": 70
     },
     "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
@@ -20,14 +20,17 @@
     },
     "held_items": {
         "common": "ITEM_NONE",
-        "rare": "ITEM_CHILAN_BERRY"
+        "rare": "ITEM_NONE"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
     "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_RUN_AWAY", "ABILITY_GUTS" ],
+    "abilities": [
+        "ABILITY_HUSTLE",
+        "ABILITY_GUTS"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
@@ -84,10 +87,8 @@
             "TM75",
             "TM78",
             "TM82",
-            "TM83",
             "TM86",
             "TM87",
-            "TM88",
             "TM89",
             "TM90",
             "HM01",

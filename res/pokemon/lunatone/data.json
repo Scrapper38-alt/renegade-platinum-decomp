@@ -1,10 +1,10 @@
 {
     "base_stats": {
-        "hp": 70,
+        "hp": 90,
         "attack": 55,
         "defense": 65,
         "speed": 70,
-        "special_attack": 95,
+        "special_attack": 100,
         "special_defense": 85
     },
     "types": [ "TYPE_ROCK", "TYPE_PSYCHIC" ],
@@ -19,7 +19,7 @@
         "special_defense": 0
     },
     "held_items": {
-        "common": "ITEM_NONE",
+        "common": "ITEM_STARDUST",
         "rare": "ITEM_MOON_STONE"
     },
     "gender_ratio": "GENDER_RATIO_NO_GENDER",
@@ -72,7 +72,6 @@
             "TM43",
             "TM44",
             "TM48",
-            "TM57",
             "TM58",
             "TM63",
             "TM64",
@@ -86,8 +85,6 @@
             "TM77",
             "TM80",
             "TM82",
-            "TM83",
-            "TM85",
             "TM86",
             "TM87",
             "TM90",

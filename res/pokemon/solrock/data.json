@@ -1,7 +1,7 @@
 {
     "base_stats": {
-        "hp": 70,
-        "attack": 95,
+        "hp": 90,
+        "attack": 100,
         "defense": 85,
         "speed": 70,
         "special_attack": 55,
@@ -19,7 +19,7 @@
         "special_defense": 0
     },
     "held_items": {
-        "common": "ITEM_NONE",
+        "common": "ITEM_STARDUST",
         "rare": "ITEM_SUN_STONE"
     },
     "gender_ratio": "GENDER_RATIO_NO_GENDER",
@@ -74,7 +74,6 @@
             "TM44",
             "TM48",
             "TM50",
-            "TM57",
             "TM58",
             "TM61",
             "TM63",
@@ -89,8 +88,6 @@
             "TM77",
             "TM80",
             "TM82",
-            "TM83",
-            "TM85",
             "TM86",
             "TM87",
             "TM90",

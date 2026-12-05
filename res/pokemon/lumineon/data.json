@@ -1,11 +1,11 @@
 {
     "base_stats": {
-        "hp": 69,
-        "attack": 69,
-        "defense": 76,
-        "speed": 91,
-        "special_attack": 69,
-        "special_defense": 86
+        "hp": 70,
+        "attack": 40,
+        "defense": 75,
+        "speed": 105,
+        "special_attack": 105,
+        "special_defense": 90
     },
     "types": [ "TYPE_WATER", "TYPE_WATER" ],
     "catch_rate": 75,
@@ -20,7 +20,7 @@
     },
     "held_items": {
         "common": "ITEM_NONE",
-        "rare": "ITEM_RINDO_BERRY"
+        "rare": "ITEM_NONE"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
     "hatch_cycles": 0,
@@ -70,15 +70,14 @@
             "TM45",
             "TM55",
             "TM58",
-            "TM62",
             "TM66",
             "TM68",
             "TM70",
             "TM77",
             "TM78",
             "TM82",
-            "TM83",
             "TM87",
+            "TM88",
             "TM89",
             "TM90",
             "HM03",

@@ -1,11 +1,11 @@
 {
     "base_stats": {
-        "hp": 76,
-        "attack": 65,
-        "defense": 45,
-        "speed": 91,
-        "special_attack": 92,
-        "special_defense": 42
+        "hp": 75,
+        "attack": 45,
+        "defense": 55,
+        "speed": 110,
+        "special_attack": 110,
+        "special_defense": 55
     },
     "types": [ "TYPE_NORMAL", "TYPE_FLYING" ],
     "catch_rate": 30,
@@ -27,7 +27,10 @@
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
     "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
-    "abilities": [ "ABILITY_KEEN_EYE", "ABILITY_TANGLED_FEET" ],
+    "abilities": [
+        "ABILITY_SOUNDPROOF",
+        "ABILITY_TANGLED_FEET"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLACK",
     "flip_sprite": false,
@@ -67,6 +70,7 @@
             "TM47",
             "TM51",
             "TM58",
+            "TM62",
             "TM78",
             "TM82",
             "TM83",

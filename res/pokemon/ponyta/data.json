@@ -20,14 +20,17 @@
     },
     "held_items": {
         "common": "ITEM_NONE",
-        "rare": "ITEM_SHUCA_BERRY"
+        "rare": "ITEM_NONE"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
     "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_RUN_AWAY", "ABILITY_FLASH_FIRE" ],
+    "abilities": [
+        "ABILITY_FLAME_BODY",
+        "ABILITY_FLASH_FIRE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_YELLOW",
     "flip_sprite": false,
@@ -64,11 +67,11 @@
             "TM44",
             "TM45",
             "TM50",
+            "TM57",
             "TM58",
             "TM61",
             "TM78",
             "TM82",
-            "TM83",
             "TM87",
             "TM90",
             "HM04"

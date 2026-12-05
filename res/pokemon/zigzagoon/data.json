@@ -1,7 +1,7 @@
 {
     "base_stats": {
         "hp": 38,
-        "attack": 30,
+        "attack": 40,
         "defense": 41,
         "speed": 60,
         "special_attack": 30,
@@ -19,8 +19,8 @@
         "special_defense": 0
     },
     "held_items": {
-        "common": "ITEM_NONE",
-        "rare": "ITEM_ORAN_BERRY"
+        "common": "ITEM_POTION",
+        "rare": "ITEM_REVIVE"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
     "hatch_cycles": 0,
@@ -72,7 +72,6 @@
             "TM45",
             "TM46",
             "TM56",
-            "TM57",
             "TM58",
             "TM73",
             "TM78",
@@ -83,7 +82,8 @@
             "TM90",
             "HM01",
             "HM03",
-            "HM06"
+            "HM06",
+            "HM08"
         ],
         "by_tutor": [
             "MOVE_MUD_SLAP",

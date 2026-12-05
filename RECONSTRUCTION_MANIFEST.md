@@ -58,14 +58,16 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 ## Implemented batch
 
 - Official `PokemonChanges.txt` says every Pokémon has zero egg cycles. Set `hatch_cycles` to 0 in all 508 native species/form records (`res/pokemon/**/data.json`); 507 records changed.
+- Decoded the official target `pl_personal.narc` and imported stats, catch rate, base experience, EV yields, held items, friendship, abilities, and TM/HM masks into 491 native records with `tools/renegade/sync_personal_data.py`.
 - `tools/renegade/verify_hatch_cycles.py` confirms the rebuilt `pl_personal.narc` contains 508 records with byte 17 zero; 507 records differ from the clean ROM only at byte 17.
+- `tools/renegade/verify_personal_records.py` compares all 508 built records with the official target: only type bytes 6 and 7 differ (14 and 46 occurrences); all other record bytes match exactly. Type changes remain to be implemented.
 - The current US Rev 0 build SHA-1 is `17a52c128da83cca65f437443b548a259c7e941d`. The direct ROM target builds successfully. The upstream `make` wrapper then runs vanilla checksum checks, which fail as expected for a modified ROM.
 
 ## Category status
 
 | Category | Status | Native source areas |
 | --- | --- | --- |
-| Pokémon records and evolutions | Egg-cycle rule implemented and binary-verified; remaining species data unimplemented | `res/pokemon/*/data.json`, `tools/dataproc/src/speciesproc.c` |
+| Pokémon records and evolutions | Personal records match reference except type IDs; evolutions and learnsets beyond TM/HM remain open | `res/pokemon/*/data.json`, `tools/dataproc/src/speciesproc.c` |
 | Moves and battle engine | Docs mapped, binary diff started; unimplemented | `res/moves/*/data.json`, `src/battle/`, move scripts |
 | Trainers | Docs mapped, raw archive diff started; unimplemented | `res/trainers/data/*.json`, trainer scripts |
 | Encounters and availability | Docs mapped, raw archive diff started; unimplemented | `res/field/maps/*/encounters.json`, events and scripts |

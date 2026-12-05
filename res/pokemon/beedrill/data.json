@@ -1,11 +1,11 @@
 {
     "base_stats": {
         "hp": 65,
-        "attack": 80,
+        "attack": 115,
         "defense": 40,
-        "speed": 75,
-        "special_attack": 45,
-        "special_defense": 80
+        "speed": 95,
+        "special_attack": 40,
+        "special_defense": 95
     },
     "types": [ "TYPE_BUG", "TYPE_POISON" ],
     "catch_rate": 45,
@@ -27,7 +27,10 @@
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
     "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
-    "abilities": [ "ABILITY_SWARM", "ABILITY_NONE" ],
+    "abilities": [
+        "ABILITY_ADAPTABILITY",
+        "ABILITY_SWARM"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_YELLOW",
     "flip_sprite": false,
@@ -77,12 +80,12 @@
             "TM78",
             "TM81",
             "TM82",
-            "TM83",
             "TM84",
             "TM87",
             "TM89",
             "TM90",
             "HM01",
+            "HM02",
             "HM05",
             "HM06"
         ],

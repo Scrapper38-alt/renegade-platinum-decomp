@@ -28,14 +28,14 @@
 - Built the unmodified upstream source as US Rev 1 and US Rev 0 and verified exact documented SHA-1 values for both revisions.
 - Applied the official patch to the user-provided clean Rev 0 ROM; the reference ROM is outside Git.
 - Added `tools/renegade/nds_diff.py` and `tools/renegade/narc_diff.py`. Initial raw comparison found 30 named NitroFS paths changed; ARM9 differs, ARM7 matches. NARC member analysis is partial and flags malformed bounds for some archives.
-- Implemented the official zero-egg-cycle rule in 507 native species/form JSON records; a member-level binary check confirms 508/508 built records have hatchCycles=0 and only the intended byte changed relative to clean. Direct Ninja packaging succeeds; the upstream `make` wrapper's vanilla checksum tests are no longer applicable after game data changes.
+- Implemented zero egg cycles and imported target stats, catch/experience values, EV yields, held items, friendship, abilities, and TM/HM compatibility into native species JSON. Rebuilt ROM matches the target personal NARC at every byte except 60 type bytes (14 at offset 6, 46 at offset 7); all 508 records were checked. Direct Ninja packaging succeeds; vanilla checksum checks are expected to fail after game data changes.
 - Added category inventories: `INVENTORY_POKEMON_MOVES.md`, `INVENTORY_TRAINERS.md`, and `INVENTORY_WORLD_ITEMS.md`.
 - Wrote `RECONSTRUCTION_MANIFEST.md`, `VALIDATION_REPORT.md`, and `ARCHITECTURE.md`; all state clearly that implementation and semantic/runtime validation remain incomplete.
 
 ## Next steps
 
 1. Complete parsing/normalization of every changed NARC, the ARM9, and changed overlays; explain archive bounds anomalies.
-2. Implement all species stats, typing, abilities, held items, learnsets, compatibility, and evolutions from official docs plus reference-ROM data.
+2. Implement target Fairy types, type matchups and presentation; reconstruct all other Pokémon learnsets and evolution changes from official docs plus reference-ROM data.
 3. Continue trainers, encounters, items, events, battle engine, graphics, and audio in native data/code batches with comparisons after each batch.
 4. Test runtime milestones and save migration; report all remaining differences without claiming unsupported equivalence.
 

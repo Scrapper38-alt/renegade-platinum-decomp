@@ -1,21 +1,21 @@
 {
     "base_stats": {
-        "hp": 80,
-        "attack": 100,
-        "defense": 80,
+        "hp": 90,
+        "attack": 110,
+        "defense": 85,
         "speed": 100,
-        "special_attack": 80,
-        "special_defense": 80
+        "special_attack": 130,
+        "special_defense": 85
     },
     "types": [ "TYPE_GROUND", "TYPE_DRAGON" ],
     "catch_rate": 45,
     "base_exp_reward": 197,
     "ev_yields": {
         "hp": 0,
-        "attack": 1,
+        "attack": 0,
         "defense": 0,
-        "speed": 2,
-        "special_attack": 0,
+        "speed": 0,
+        "special_attack": 3,
         "special_defense": 0
     },
     "held_items": {
@@ -27,7 +27,10 @@
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
     "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
-    "abilities": [ "ABILITY_LEVITATE", "ABILITY_LEVITATE" ],
+    "abilities": [
+        "ABILITY_COMPOUND_EYES",
+        "ABILITY_LEVITATE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GREEN",
     "flip_sprite": false,
@@ -82,8 +85,8 @@
             "TM78",
             "TM80",
             "TM82",
-            "TM83",
             "TM87",
+            "TM88",
             "TM89",
             "TM90",
             "HM02",

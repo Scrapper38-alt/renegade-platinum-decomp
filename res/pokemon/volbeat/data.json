@@ -1,11 +1,11 @@
 {
     "base_stats": {
         "hp": 65,
-        "attack": 73,
-        "defense": 55,
-        "speed": 85,
-        "special_attack": 47,
-        "special_defense": 75
+        "attack": 33,
+        "defense": 75,
+        "speed": 100,
+        "special_attack": 107,
+        "special_defense": 85
     },
     "types": [ "TYPE_BUG", "TYPE_BUG" ],
     "catch_rate": 150,
@@ -20,14 +20,17 @@
     },
     "held_items": {
         "common": "ITEM_NONE",
-        "rare": "ITEM_NONE"
+        "rare": "ITEM_BRIGHTPOWDER"
     },
     "gender_ratio": "GENDER_RATIO_MALE_ONLY",
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_ERRATIC",
     "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_HUMAN_LIKE" ],
-    "abilities": [ "ABILITY_ILLUMINATE", "ABILITY_SWARM" ],
+    "abilities": [
+        "ABILITY_SWARM",
+        "ABILITY_ILLUMINATE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GRAY",
     "flip_sprite": false,
@@ -75,7 +78,6 @@
             "TM46",
             "TM51",
             "TM56",
-            "TM57",
             "TM58",
             "TM62",
             "TM70",
@@ -83,7 +85,7 @@
             "TM77",
             "TM78",
             "TM82",
-            "TM83",
+            "TM85",
             "TM87",
             "TM89",
             "TM90"

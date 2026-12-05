@@ -19,8 +19,8 @@
         "special_defense": 0
     },
     "held_items": {
-        "common": "ITEM_NONE",
-        "rare": "ITEM_NONE"
+        "common": "ITEM_GRISEOUS_ORB",
+        "rare": "ITEM_GRISEOUS_ORB"
     },
     "gender_ratio": "GENDER_RATIO_NO_GENDER",
     "hatch_cycles": 0,
@@ -73,11 +73,9 @@
             "TM44",
             "TM47",
             "TM53",
-            "TM57",
             "TM58",
             "TM59",
             "TM61",
-            "TM62",
             "TM65",
             "TM66",
             "TM68",
@@ -87,7 +85,6 @@
             "TM79",
             "TM82",
             "TM83",
-            "TM85",
             "TM87",
             "TM90",
             "HM01",

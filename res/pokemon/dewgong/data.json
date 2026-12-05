@@ -1,10 +1,10 @@
 {
     "base_stats": {
         "hp": 90,
-        "attack": 70,
+        "attack": 80,
         "defense": 80,
         "speed": 70,
-        "special_attack": 70,
+        "special_attack": 80,
         "special_defense": 95
     },
     "types": [ "TYPE_WATER", "TYPE_ICE" ],
@@ -74,14 +74,12 @@
             "TM44",
             "TM45",
             "TM46",
-            "TM55",
             "TM56",
             "TM58",
             "TM68",
             "TM72",
             "TM78",
             "TM82",
-            "TM83",
             "TM87",
             "TM90",
             "HM03",

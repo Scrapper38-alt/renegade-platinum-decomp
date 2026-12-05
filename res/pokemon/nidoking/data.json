@@ -1,7 +1,7 @@
 {
     "base_stats": {
         "hp": 81,
-        "attack": 92,
+        "attack": 102,
         "defense": 77,
         "speed": 85,
         "special_attack": 85,
@@ -89,7 +89,6 @@
             "TM78",
             "TM80",
             "TM82",
-            "TM83",
             "TM84",
             "TM87",
             "TM90",

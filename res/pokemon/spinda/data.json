@@ -1,11 +1,11 @@
 {
     "base_stats": {
-        "hp": 60,
-        "attack": 60,
-        "defense": 60,
-        "speed": 60,
-        "special_attack": 60,
-        "special_defense": 60
+        "hp": 75,
+        "attack": 75,
+        "defense": 75,
+        "speed": 75,
+        "special_attack": 75,
+        "special_defense": 75
     },
     "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
     "catch_rate": 255,
@@ -20,7 +20,7 @@
     },
     "held_items": {
         "common": "ITEM_NONE",
-        "rare": "ITEM_CHESTO_BERRY"
+        "rare": "ITEM_NONE"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
     "hatch_cycles": 0,
@@ -75,6 +75,7 @@
             "TM48",
             "TM49",
             "TM56",
+            "TM57",
             "TM58",
             "TM60",
             "TM67",
@@ -84,7 +85,6 @@
             "TM80",
             "TM82",
             "TM83",
-            "TM85",
             "TM87",
             "TM90",
             "TM92",

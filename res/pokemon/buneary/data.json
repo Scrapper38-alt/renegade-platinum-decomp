@@ -20,14 +20,17 @@
     },
     "held_items": {
         "common": "ITEM_NONE",
-        "rare": "ITEM_CHOPLE_BERRY"
+        "rare": "ITEM_NONE"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
     "hatch_cycles": 0,
     "base_friendship": 0,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
     "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_HUMAN_LIKE" ],
-    "abilities": [ "ABILITY_RUN_AWAY", "ABILITY_KLUTZ" ],
+    "abilities": [
+        "ABILITY_LIMBER",
+        "ABILITY_RUN_AWAY"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
@@ -72,7 +75,6 @@
             "TM44",
             "TM45",
             "TM56",
-            "TM57",
             "TM58",
             "TM60",
             "TM73",

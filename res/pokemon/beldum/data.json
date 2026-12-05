@@ -8,7 +8,7 @@
         "special_defense": 60
     },
     "types": [ "TYPE_STEEL", "TYPE_PSYCHIC" ],
-    "catch_rate": 3,
+    "catch_rate": 45,
     "base_exp_reward": 103,
     "ev_yields": {
         "hp": 0,
@@ -27,7 +27,10 @@
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
     "egg_groups": [ "EGG_GROUP_MINERAL", "EGG_GROUP_MINERAL" ],
-    "abilities": [ "ABILITY_CLEAR_BODY", "ABILITY_NONE" ],
+    "abilities": [
+        "ABILITY_ROCK_HEAD",
+        "ABILITY_CLEAR_BODY"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,

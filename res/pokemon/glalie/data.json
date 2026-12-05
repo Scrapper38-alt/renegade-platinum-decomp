@@ -1,11 +1,11 @@
 {
     "base_stats": {
         "hp": 80,
-        "attack": 80,
-        "defense": 80,
+        "attack": 110,
+        "defense": 110,
         "speed": 80,
-        "special_attack": 80,
-        "special_defense": 80
+        "special_attack": 60,
+        "special_defense": 60
     },
     "types": [ "TYPE_ICE", "TYPE_ICE" ],
     "catch_rate": 75,
@@ -20,14 +20,17 @@
     },
     "held_items": {
         "common": "ITEM_NONE",
-        "rare": "ITEM_BABIRI_BERRY"
+        "rare": "ITEM_NONE"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
     "egg_groups": [ "EGG_GROUP_FAIRY", "EGG_GROUP_MINERAL" ],
-    "abilities": [ "ABILITY_INNER_FOCUS", "ABILITY_ICE_BODY" ],
+    "abilities": [
+        "ABILITY_LEVITATE",
+        "ABILITY_ICE_BODY"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GRAY",
     "flip_sprite": false,
@@ -68,6 +71,7 @@
             "TM27",
             "TM30",
             "TM32",
+            "TM39",
             "TM41",
             "TM42",
             "TM43",
@@ -77,15 +81,19 @@
             "TM64",
             "TM66",
             "TM68",
+            "TM69",
             "TM70",
+            "TM71",
             "TM72",
             "TM74",
             "TM78",
             "TM79",
+            "TM80",
             "TM82",
-            "TM83",
             "TM87",
-            "TM90"
+            "TM90",
+            "HM06",
+            "HM08"
         ],
         "by_tutor": [
             "MOVE_ICY_WIND",

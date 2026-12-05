@@ -19,7 +19,7 @@
         "special_defense": 0
     },
     "held_items": {
-        "common": "ITEM_NONE",
+        "common": "ITEM_PEARL",
         "rare": "ITEM_BIG_PEARL"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
@@ -27,7 +27,10 @@
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_ERRATIC",
     "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_WATER_1" ],
-    "abilities": [ "ABILITY_SHELL_ARMOR", "ABILITY_NONE" ],
+    "abilities": [
+        "ABILITY_SHELL_ARMOR",
+        "ABILITY_BATTLE_ARMOR"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
@@ -59,7 +62,6 @@
             "TM58",
             "TM78",
             "TM82",
-            "TM83",
             "TM87",
             "TM90",
             "HM03",

@@ -1,10 +1,10 @@
 {
     "base_stats": {
         "hp": 60,
-        "attack": 90,
+        "attack": 95,
         "defense": 55,
-        "speed": 100,
-        "special_attack": 90,
+        "speed": 110,
+        "special_attack": 95,
         "special_defense": 80
     },
     "types": [ "TYPE_ELECTRIC", "TYPE_ELECTRIC" ],
@@ -20,14 +20,17 @@
     },
     "held_items": {
         "common": "ITEM_NONE",
-        "rare": "ITEM_ORAN_BERRY"
+        "rare": "ITEM_NONE"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
     "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FAIRY" ],
-    "abilities": [ "ABILITY_STATIC", "ABILITY_NONE" ],
+    "abilities": [
+        "ABILITY_STATIC",
+        "ABILITY_LIGHTNING_ROD"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_YELLOW",
     "flip_sprite": false,
@@ -53,6 +56,7 @@
             "TM25",
             "TM27",
             "TM28",
+            "TM29",
             "TM31",
             "TM32",
             "TM34",
@@ -70,10 +74,10 @@
             "TM73",
             "TM78",
             "TM82",
-            "TM83",
             "TM86",
             "TM87",
             "TM90",
+            "HM03",
             "HM04",
             "HM06"
         ],

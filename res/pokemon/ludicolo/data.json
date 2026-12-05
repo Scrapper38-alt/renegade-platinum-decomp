@@ -20,7 +20,7 @@
     },
     "held_items": {
         "common": "ITEM_NONE",
-        "rare": "ITEM_NONE"
+        "rare": "ITEM_MENTAL_HERB"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
     "hatch_cycles": 0,
@@ -65,6 +65,7 @@
             "TM46",
             "TM52",
             "TM53",
+            "TM55",
             "TM56",
             "TM58",
             "TM60",

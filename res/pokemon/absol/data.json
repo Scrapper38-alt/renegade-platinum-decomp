@@ -3,8 +3,8 @@
         "hp": 65,
         "attack": 130,
         "defense": 60,
-        "speed": 75,
-        "special_attack": 75,
+        "speed": 85,
+        "special_attack": 85,
         "special_defense": 60
     },
     "types": [ "TYPE_DARK", "TYPE_DARK" ],
@@ -20,14 +20,17 @@
     },
     "held_items": {
         "common": "ITEM_NONE",
-        "rare": "ITEM_NONE"
+        "rare": "ITEM_LIFE_ORB"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
     "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_PRESSURE", "ABILITY_SUPER_LUCK" ],
+    "abilities": [
+        "ABILITY_SUPER_LUCK",
+        "ABILITY_PRESSURE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_WHITE",
     "flip_sprite": true,
@@ -87,7 +90,6 @@
             "TM46",
             "TM49",
             "TM54",
-            "TM57",
             "TM58",
             "TM61",
             "TM65",
@@ -103,8 +105,6 @@
             "TM80",
             "TM81",
             "TM82",
-            "TM83",
-            "TM85",
             "TM87",
             "TM90",
             "HM01",

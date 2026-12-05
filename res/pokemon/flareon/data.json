@@ -1,11 +1,11 @@
 {
     "base_stats": {
-        "hp": 65,
+        "hp": 110,
         "attack": 130,
         "defense": 60,
-        "speed": 65,
-        "special_attack": 95,
-        "special_defense": 110
+        "speed": 95,
+        "special_attack": 65,
+        "special_defense": 65
     },
     "types": [ "TYPE_FIRE", "TYPE_FIRE" ],
     "catch_rate": 45,
@@ -70,12 +70,15 @@
             "TM44",
             "TM45",
             "TM50",
+            "TM57",
             "TM58",
             "TM61",
             "TM68",
             "TM78",
+            "TM80",
             "TM82",
             "TM83",
+            "TM86",
             "TM87",
             "TM90",
             "HM04",

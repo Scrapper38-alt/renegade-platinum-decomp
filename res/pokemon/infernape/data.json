@@ -3,7 +3,7 @@
         "hp": 76,
         "attack": 104,
         "defense": 71,
-        "speed": 108,
+        "speed": 109,
         "special_attack": 104,
         "special_defense": 71
     },
@@ -27,7 +27,10 @@
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
     "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_HUMAN_LIKE" ],
-    "abilities": [ "ABILITY_BLAZE", "ABILITY_NONE" ],
+    "abilities": [
+        "ABILITY_IRON_FIST",
+        "ABILITY_BLAZE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
@@ -82,6 +85,7 @@
             "TM52",
             "TM56",
             "TM58",
+            "TM60",
             "TM61",
             "TM65",
             "TM68",
@@ -91,7 +95,6 @@
             "TM78",
             "TM80",
             "TM82",
-            "TM83",
             "TM84",
             "TM86",
             "TM87",

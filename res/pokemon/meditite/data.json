@@ -4,7 +4,7 @@
         "attack": 40,
         "defense": 55,
         "speed": 60,
-        "special_attack": 40,
+        "special_attack": 60,
         "special_defense": 55
     },
     "types": [ "TYPE_FIGHTING", "TYPE_PSYCHIC" ],
@@ -81,9 +81,7 @@
             "TM78",
             "TM80",
             "TM82",
-            "TM83",
             "TM84",
-            "TM85",
             "TM86",
             "TM87",
             "TM90",

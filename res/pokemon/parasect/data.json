@@ -1,11 +1,11 @@
 {
     "base_stats": {
         "hp": 60,
-        "attack": 95,
-        "defense": 80,
+        "attack": 115,
+        "defense": 100,
         "speed": 30,
-        "special_attack": 60,
-        "special_defense": 80
+        "special_attack": 55,
+        "special_defense": 90
     },
     "types": [ "TYPE_BUG", "TYPE_GRASS" ],
     "catch_rate": 75,
@@ -73,13 +73,13 @@
             "TM53",
             "TM54",
             "TM58",
+            "TM62",
             "TM68",
             "TM70",
             "TM75",
             "TM78",
             "TM81",
             "TM82",
-            "TM83",
             "TM86",
             "TM87",
             "TM90",

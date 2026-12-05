@@ -3,7 +3,7 @@
         "hp": 50,
         "attack": 50,
         "defense": 77,
-        "speed": 91,
+        "speed": 101,
         "special_attack": 95,
         "special_defense": 77
     },
@@ -67,7 +67,6 @@
             "TM44",
             "TM46",
             "TM49",
-            "TM57",
             "TM58",
             "TM61",
             "TM70",
@@ -75,8 +74,6 @@
             "TM77",
             "TM79",
             "TM82",
-            "TM83",
-            "TM85",
             "TM87",
             "TM90"
         ],

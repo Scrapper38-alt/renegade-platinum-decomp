@@ -4,7 +4,7 @@
         "attack": 70,
         "defense": 73,
         "speed": 60,
-        "special_attack": 85,
+        "special_attack": 95,
         "special_defense": 90
     },
     "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
@@ -19,7 +19,7 @@
         "special_defense": 0
     },
     "held_items": {
-        "common": "ITEM_LEPPA_BERRY",
+        "common": "ITEM_NONE",
         "rare": "ITEM_MOON_STONE"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_75",
@@ -75,7 +75,6 @@
             "TM49",
             "TM52",
             "TM56",
-            "TM57",
             "TM58",
             "TM60",
             "TM67",

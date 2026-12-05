@@ -20,7 +20,7 @@
     },
     "held_items": {
         "common": "ITEM_NONE",
-        "rare": "ITEM_TANGA_BERRY"
+        "rare": "ITEM_NONE"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
     "hatch_cycles": 0,
@@ -74,7 +74,6 @@
             "TM46",
             "TM48",
             "TM49",
-            "TM57",
             "TM58",
             "TM66",
             "TM67",
@@ -83,8 +82,6 @@
             "TM77",
             "TM78",
             "TM82",
-            "TM83",
-            "TM85",
             "TM86",
             "TM87",
             "TM90",

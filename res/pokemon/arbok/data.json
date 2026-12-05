@@ -1,11 +1,11 @@
 {
     "base_stats": {
         "hp": 60,
-        "attack": 85,
-        "defense": 69,
+        "attack": 110,
+        "defense": 70,
         "speed": 80,
-        "special_attack": 65,
-        "special_defense": 79
+        "special_attack": 55,
+        "special_defense": 80
     },
     "types": [ "TYPE_POISON", "TYPE_POISON" ],
     "catch_rate": 90,
@@ -85,7 +85,6 @@
             "TM79",
             "TM80",
             "TM82",
-            "TM83",
             "TM84",
             "TM87",
             "TM90",

@@ -1,10 +1,10 @@
 {
     "base_stats": {
-        "hp": 70,
-        "attack": 70,
-        "defense": 70,
-        "speed": 70,
-        "special_attack": 70,
+        "hp": 60,
+        "attack": 60,
+        "defense": 60,
+        "speed": 95,
+        "special_attack": 105,
         "special_defense": 70
     },
     "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
@@ -70,6 +70,7 @@
             "TM45",
             "TM46",
             "TM53",
+            "TM55",
             "TM58",
             "TM70",
             "TM72",
@@ -77,8 +78,8 @@
             "TM77",
             "TM78",
             "TM82",
-            "TM83",
             "TM87",
+            "TM88",
             "TM90"
         ],
         "by_tutor": [

@@ -13,8 +13,9 @@
 - The comparison is currently byte-level. It does not normalize embedded compression, script semantics, resource palettes, NARC ordering, or ARM relocation.
 - Initial NARC parsing reports malformed section/FAT bounds for some patched archives, and `fielddata/script/scr_seq.narc` remains unparsed. These are unresolved audit items, not evidence that the game is defective.
 - The reference output's ROM header revision byte is 1 although the clean input hash is US Rev 0.
-- The first native data change is implemented: all 508 species/form records now have zero hatch cycles. The rebuilt ROM differs from clean only in `poketool/personal/pl_personal.narc`; 507 archive members changed.
+- The native species-data batch sets zero hatch cycles and imports target stats, catch/experience values, EV yields, held items, friendship, abilities, and TM/HM compatibility. Against clean, only `poketool/personal/pl_personal.narc` differs; 507 archive members changed.
 - `tools/renegade/verify_hatch_cycles.py` confirmed all 508 built personal records have hatchCycles=0 and the 507 changed records differ from clean only at byte 17.
+- After importing personal data, `tools/renegade/verify_personal_records.py` compared all 508 rebuilt records with the official target and found only 60 type-byte differences (offsets 6 and 7); every other byte matches exactly.
 - Direct Ninja ROM packaging succeeded. The `make` wrapper subsequently failed its two vanilla-only checksum checks, as expected after data changes. Its other three bundled checksum checks passed.
 - No emulator boot, playthrough, save migration, or hardware tests have been completed.
 - No claim of semantic equivalence, playability, feature coverage, or reconstruction completion is made.

@@ -2,10 +2,10 @@
     "base_stats": {
         "hp": 40,
         "attack": 30,
-        "defense": 32,
+        "defense": 30,
         "speed": 65,
-        "special_attack": 50,
-        "special_defense": 52
+        "special_attack": 55,
+        "special_defense": 55
     },
     "types": [ "TYPE_BUG", "TYPE_WATER" ],
     "catch_rate": 200,
@@ -19,7 +19,7 @@
         "special_defense": 0
     },
     "held_items": {
-        "common": "ITEM_NONE",
+        "common": "ITEM_HONEY",
         "rare": "ITEM_NONE"
     },
     "gender_ratio": "GENDER_RATIO_FEMALE_50",
@@ -64,14 +64,17 @@
             "TM44",
             "TM45",
             "TM46",
+            "TM55",
             "TM58",
+            "TM62",
             "TM70",
             "TM77",
             "TM78",
             "TM82",
-            "TM83",
             "TM87",
-            "TM90"
+            "TM90",
+            "HM03",
+            "HM07"
         ],
         "by_tutor": [
             "MOVE_MUD_SLAP",

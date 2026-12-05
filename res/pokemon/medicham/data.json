@@ -2,10 +2,10 @@
     "base_stats": {
         "hp": 60,
         "attack": 60,
-        "defense": 75,
-        "speed": 80,
-        "special_attack": 60,
-        "special_defense": 75
+        "defense": 80,
+        "speed": 90,
+        "special_attack": 80,
+        "special_defense": 80
     },
     "types": [ "TYPE_FIGHTING", "TYPE_PSYCHIC" ],
     "catch_rate": 90,
@@ -90,9 +90,7 @@
             "TM78",
             "TM80",
             "TM82",
-            "TM83",
             "TM84",
-            "TM85",
             "TM86",
             "TM87",
             "TM90",

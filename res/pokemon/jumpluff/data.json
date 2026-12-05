@@ -4,8 +4,8 @@
         "attack": 55,
         "defense": 70,
         "speed": 110,
-        "special_attack": 55,
-        "special_defense": 85
+        "special_attack": 85,
+        "special_defense": 95
     },
     "types": [ "TYPE_GRASS", "TYPE_FLYING" ],
     "catch_rate": 45,
@@ -73,17 +73,18 @@
             "TM45",
             "TM53",
             "TM58",
-            "TM62",
             "TM68",
             "TM70",
             "TM75",
             "TM78",
             "TM82",
-            "TM83",
+            "TM85",
             "TM86",
             "TM87",
+            "TM88",
             "TM89",
-            "TM90"
+            "TM90",
+            "HM02"
         ],
         "by_tutor": [
             "MOVE_SNORE",

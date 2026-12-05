@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "cfc0bf04945e6457e9898b01cef1ae238d8d27b5",
+      "sha1": "f362e7f88c032b5e918185584dd31a033d28ab2c",
       "build": "Current US Rev 0 ROM target built successfully with ninja -C build pokeplatinum.us.nds.",
-      "validation": "Fresh comparison reports ARM7 equal, ARM9 and overlays different, 26 changed named NitroFS paths, 307 changed FAT entries, and target/build header revision bytes 1/0. Pokémon battle sprite/palette and offset archives match all target members exactly; runtime and remaining full-ROM discrepancies are documented."
+      "validation": "Fresh comparison reports ARM7 equal, ARM9 and overlays different, 25 changed named NitroFS paths, 306 changed FAT entries, and target/build header revision bytes 1/0. Pokémon battle sprite/palette, sprite offset, icon, and NPC trade data archives are exact; runtime and remaining full-ROM discrepancies are documented."
     }
   },
   "categories": [
@@ -113,11 +113,12 @@
     },
     {
       "id": "wild_encounters_and_availability",
-      "status": "wild_encounter_tables_exact_after_zero_padding_normalization; gifts_static_and_special_availability_open",
+      "status": "wild_encounter_tables_exact_after_zero_padding_normalization; all_4_npc_trade_records_exact; trade_event_placement_static_gifts_and_special_availability_open",
       "evidence": [
         "official Documentation/WildPokemon.txt",
         "official Documentation/SpecialEvents.txt",
-        "rom-diff/clean-vs-renegade.json: fielddata/encountdata/pl_enc_data.narc and fielddata/eventdata/zone_event.narc"
+        "rom-diff/clean-vs-renegade.json: fielddata/encountdata/pl_enc_data.narc and fielddata/eventdata/zone_event.narc",
+        "TradeChanges.txt; fielddata/pokemon_trade/fld_trade.narc matches four native trade records exactly after import"
       ],
       "implemented_features": [
         {
@@ -125,6 +126,14 @@
           "source": "tools/renegade/import_encounters.py; res/field/maps/*/encounters.json",
           "records_updated": 158,
           "validation": "tools/renegade/verify_encounters.py compared all 183 members: 182 byte-identical and one identical after removing 44 trailing zero padding bytes; no encounter data differs."
+        },
+        {
+          "feature": "Import four Renegade in-game trade Pokémon records and documented nicknames",
+          "source": [
+            "res/npc_trades/*.json",
+            "tools/renegade/import_npc_trades.py"
+          ],
+          "validation": "The rebuilt 4-member NPC trade archive matches all four target members byte-for-byte; target species, requested species, held items, IVs, and personality are represented in native JSON."
         }
       ]
     },
@@ -266,7 +275,7 @@
     "rebuilt_rom": "build/pokeplatinum.us.nds",
     "target_named_paths": 461,
     "rebuilt_named_paths": 462,
-    "changed_named_paths": 26,
+    "changed_named_paths": 25,
     "arm7_equal": true,
     "arm9_equal": false,
     "overlays_equal": false,
@@ -275,10 +284,10 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "archives_parsed": 25,
+      "archives_parsed": 24,
       "archives_unparsed": 0,
-      "archives_with_member_changes": 20,
-      "changed_members_total": 1067
+      "archives_with_member_changes": 19,
+      "changed_members_total": 1063
     },
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
@@ -290,25 +299,25 @@
         90
       ]
     },
-    "changed_fat_entries": 307,
-    "rom_sha1": "cfc0bf04945e6457e9898b01cef1ae238d8d27b5"
+    "changed_fat_entries": 306,
+    "rom_sha1": "f362e7f88c032b5e918185584dd31a033d28ab2c"
   },
   "latest_rom_comparison": {
     "report_outside_git": "../reference-material/rom-diff/target-vs-final.json",
     "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
     "extracted_build_fs_outside_git": "../reference-material/rom-diff/current-final-filesystem",
     "narc_report_outside_git": "../reference-material/rom-diff/narc-final.json",
-    "changed_named_paths": 26,
-    "changed_fat_entries": 307,
+    "changed_named_paths": 25,
+    "changed_fat_entries": 306,
     "arm7_equal": true,
     "arm9_equal": false,
     "overlays_equal": false,
     "target_header_revision": 1,
     "build_header_revision": 0,
-    "narc_archives_parsed": 25,
-    "archives_with_member_changes": 20,
-    "raw_changed_members": 1067,
-    "rom_sha1": "cfc0bf04945e6457e9898b01cef1ae238d8d27b5",
+    "narc_archives_parsed": 24,
+    "archives_with_member_changes": 19,
+    "raw_changed_members": 1063,
+    "rom_sha1": "f362e7f88c032b5e918185584dd31a033d28ab2c",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964
@@ -318,6 +327,9 @@
       },
       "poketool/icongra/pl_poke_icon.narc": {
         "members": 547
+      },
+      "fielddata/pokemon_trade/fld_trade.narc": {
+        "members": 4
       }
     }
   }

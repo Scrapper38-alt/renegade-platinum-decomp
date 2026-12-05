@@ -1,5 +1,5 @@
 {
-    "name": "Dana",
+    "name": "Diane",
     "class": "TRAINER_CLASS_ACE_TRAINER_FEMALE",
     "items": [],
     "ai_flags": [
@@ -12,30 +12,29 @@
         {
             "species": "SPECIES_MIGHTYENA",
             "form": 0,
-            "level": 55,
+            "level": 75,
             "item": null,
-            "moves": [
-                "MOVE_CRUNCH",
-                "MOVE_SUCKER_PUNCH",
-                "MOVE_IRON_TAIL",
-                "MOVE_SCARY_FACE"
-            ],
-            "iv_scale": 50,
+            "moves": null,
+            "iv_scale": 250,
             "ball_seal": 0
         },
         {
-            "species": "SPECIES_KIRLIA",
+            "species": "SPECIES_GARDEVOIR",
             "form": 0,
-            "level": 56,
+            "level": 75,
             "item": null,
-            "moves": [
-                "MOVE_PSYCHIC",
-                "MOVE_MAGICAL_LEAF",
-                "MOVE_SHOCK_WAVE",
-                "MOVE_SHADOW_BALL"
-            ],
-            "iv_scale": 50,
-            "ball_seal": 21
+            "moves": null,
+            "iv_scale": 250,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_BUTTERFREE",
+            "form": 0,
+            "level": 75,
+            "item": null,
+            "moves": null,
+            "iv_scale": 250,
+            "ball_seal": 0
         }
     ],
     "messages": [

@@ -1,0 +1,101 @@
+{
+    "messages": [],
+    "name": "Flint",
+    "class": "TRAINER_CLASS_ELITE_FOUR_FLINT",
+    "items": [
+        "ITEM_FULL_RESTORE",
+        "ITEM_FULL_RESTORE"
+    ],
+    "ai_flags": [
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
+    ],
+    "double_battle": false,
+    "party": [
+        {
+            "species": "SPECIES_NINETALES",
+            "form": 0,
+            "level": 73,
+            "item": "ITEM_WHITE_HERB",
+            "moves": [
+                "MOVE_OVERHEAT",
+                "MOVE_SOLAR_BEAM",
+                "MOVE_LUNAR_DANCE",
+                "MOVE_HYPNOSIS"
+            ],
+            "iv_scale": 252,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_ARCANINE",
+            "form": 0,
+            "level": 73,
+            "item": "ITEM_EXPERT_BELT",
+            "moves": [
+                "MOVE_FLARE_BLITZ",
+                "MOVE_VOLT_TACKLE",
+                "MOVE_CRUNCH",
+                "MOVE_EXTREME_SPEED"
+            ],
+            "iv_scale": 245,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_MAGCARGO",
+            "form": 0,
+            "level": 73,
+            "item": "ITEM_FOCUS_SASH",
+            "moves": [
+                "MOVE_FIRE_BLAST",
+                "MOVE_EARTH_POWER",
+                "MOVE_POWER_GEM",
+                "MOVE_SOLAR_BEAM"
+            ],
+            "iv_scale": 245,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_LOPUNNY",
+            "form": 0,
+            "level": 73,
+            "item": "ITEM_MUSCLE_BAND",
+            "moves": [
+                "MOVE_HI_JUMP_KICK",
+                "MOVE_MEGA_KICK",
+                "MOVE_BLAZE_KICK",
+                "MOVE_FAKE_OUT"
+            ],
+            "iv_scale": 247,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_CHARIZARD",
+            "form": 0,
+            "level": 73,
+            "item": "ITEM_CHOICE_SPECS",
+            "moves": [
+                "MOVE_FIRE_BLAST",
+                "MOVE_DRAGON_PULSE",
+                "MOVE_TWISTER",
+                "MOVE_SOLAR_BEAM"
+            ],
+            "iv_scale": 253,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_MAGMORTAR",
+            "form": 0,
+            "level": 74,
+            "item": "ITEM_LIFE_ORB",
+            "moves": [
+                "MOVE_FIRE_BLAST",
+                "MOVE_THUNDERBOLT",
+                "MOVE_AURA_SPHERE",
+                "MOVE_SOLAR_BEAM"
+            ],
+            "iv_scale": 246,
+            "ball_seal": 13
+        }
+    ]
+}

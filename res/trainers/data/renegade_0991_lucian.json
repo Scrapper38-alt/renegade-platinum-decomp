@@ -1,0 +1,101 @@
+{
+    "messages": [],
+    "name": "Lucian",
+    "class": "TRAINER_CLASS_ELITE_FOUR_LUCIAN",
+    "items": [
+        "ITEM_FULL_RESTORE",
+        "ITEM_FULL_RESTORE"
+    ],
+    "ai_flags": [
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
+    ],
+    "double_battle": false,
+    "party": [
+        {
+            "species": "SPECIES_HYPNO",
+            "form": 0,
+            "level": 74,
+            "item": "ITEM_LIGHT_CLAY",
+            "moves": [
+                "MOVE_PSYCHIC",
+                "MOVE_HYPNOSIS",
+                "MOVE_REFLECT",
+                "MOVE_LIGHT_SCREEN"
+            ],
+            "iv_scale": 245,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_SLOWBRO",
+            "form": 0,
+            "level": 74,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_PSYCHIC",
+                "MOVE_BRINE",
+                "MOVE_FLAMETHROWER",
+                "MOVE_SLACK_OFF"
+            ],
+            "iv_scale": 251,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_GARDEVOIR",
+            "form": 0,
+            "level": 74,
+            "item": "ITEM_WISE_GLASSES",
+            "moves": [
+                "MOVE_PSYCHIC",
+                "MOVE_LUNAR_DANCE",
+                "MOVE_THUNDERBOLT",
+                "MOVE_AURA_SPHERE"
+            ],
+            "iv_scale": 246,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_JYNX",
+            "form": 0,
+            "level": 74,
+            "item": "ITEM_WHITE_HERB",
+            "moves": [
+                "MOVE_PSYCHO_BOOST",
+                "MOVE_BLIZZARD",
+                "MOVE_PETAL_DANCE",
+                "MOVE_FAKE_OUT"
+            ],
+            "iv_scale": 254,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_BRONZONG",
+            "form": 0,
+            "level": 74,
+            "item": "ITEM_OCCA_BERRY",
+            "moves": [
+                "MOVE_PSYCHIC",
+                "MOVE_FLASH_CANNON",
+                "MOVE_EARTHQUAKE",
+                "MOVE_HYPNOSIS"
+            ],
+            "iv_scale": 243,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_GALLADE",
+            "form": 0,
+            "level": 75,
+            "item": "ITEM_SCOPE_LENS",
+            "moves": [
+                "MOVE_PSYCHO_CUT",
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_LEAF_BLADE",
+                "MOVE_NIGHT_SLASH"
+            ],
+            "iv_scale": 243,
+            "ball_seal": 11
+        }
+    ]
+}

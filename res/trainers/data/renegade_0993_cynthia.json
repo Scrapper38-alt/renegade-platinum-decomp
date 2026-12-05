@@ -1,0 +1,103 @@
+{
+    "messages": [],
+    "name": "Cynthia",
+    "class": "TRAINER_CLASS_CHAMPION_CYNTHIA",
+    "items": [
+        "ITEM_FULL_RESTORE",
+        "ITEM_FULL_RESTORE",
+        "ITEM_FULL_RESTORE",
+        "ITEM_FULL_RESTORE"
+    ],
+    "ai_flags": [
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
+    ],
+    "double_battle": false,
+    "party": [
+        {
+            "species": "SPECIES_MILOTIC",
+            "form": 0,
+            "level": 77,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_BRINE",
+                "MOVE_ICE_BEAM",
+                "MOVE_LIGHT_SCREEN",
+                "MOVE_RECOVER"
+            ],
+            "iv_scale": 245,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_SPIRITOMB",
+            "form": 0,
+            "level": 77,
+            "item": "ITEM_WISE_GLASSES",
+            "moves": [
+                "MOVE_DARK_PULSE",
+                "MOVE_SHADOW_BALL",
+                "MOVE_PSYCHIC",
+                "MOVE_HYPNOSIS"
+            ],
+            "iv_scale": 252,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_AMPHAROS",
+            "form": 0,
+            "level": 77,
+            "item": "ITEM_SHUCA_BERRY",
+            "moves": [
+                "MOVE_THUNDERBOLT",
+                "MOVE_DRAGON_PULSE",
+                "MOVE_FOCUS_BLAST",
+                "MOVE_FLASH_CANNON"
+            ],
+            "iv_scale": 248,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_STARAPTOR",
+            "form": 0,
+            "level": 77,
+            "item": "ITEM_CHOICE_SCARF",
+            "moves": [
+                "MOVE_BRAVE_BIRD",
+                "MOVE_DOUBLE_EDGE",
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_U_TURN"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_LUCARIO",
+            "form": 0,
+            "level": 77,
+            "item": "ITEM_LIFE_ORB",
+            "moves": [
+                "MOVE_AURA_SPHERE",
+                "MOVE_FLASH_CANNON",
+                "MOVE_DARK_PULSE",
+                "MOVE_VACUUM_WAVE"
+            ],
+            "iv_scale": 249,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_GARCHOMP",
+            "form": 0,
+            "level": 78,
+            "item": "ITEM_YACHE_BERRY",
+            "moves": [
+                "MOVE_EARTHQUAKE",
+                "MOVE_OUTRAGE",
+                "MOVE_STONE_EDGE",
+                "MOVE_SWORDS_DANCE"
+            ],
+            "iv_scale": 250,
+            "ball_seal": 10
+        }
+    ]
+}

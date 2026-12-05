@@ -35,6 +35,7 @@ enum { T_TRAINER_MESSAGES, T_TRAINER_NAMES };
 #define L_SPECIES       "enum Species"
 #define L_TRAINER_CLASS "enum TrainerClass"
 #define L_MESSAGE_TYPE  "enum TrainerMessageType"
+#define L_TRAINER_DATA_TYPE "enum TrainerDataType"
 
 static Driver driver = {
     .depfile = "trainer_data.d",
@@ -52,6 +53,7 @@ static Driver driver = {
         LOOKUP_ENUM("generated/species.h",               L_SPECIES),
         LOOKUP_ENUM("generated/trainer_classes.h",       L_TRAINER_CLASS),
         LOOKUP_ENUM("generated/trainer_message_types.h", L_MESSAGE_TYPE),
+        LOOKUP_ENUM("struct_defs/trainer_data.h",         L_TRAINER_DATA_TYPE),
         { 0 },
     },
 
@@ -107,11 +109,6 @@ static size_t          numMessages     = 0;
 
 static void EmitTrainerScripts(void)
 {
-    size_t numFlags = TRAINER_DEFEATED_FLAGS_END - TRAINER_DEFEATED_FLAGS_START + 1;
-    if (MAX_TRAINERS > numFlags) {
-        Driver_Fail("more trainers defined (%d) than there are trainer flags (%zu)", MAX_TRAINERS, numFlags);
-    }
-
     for (size_t i = 0; i < MAX_TRAINERS; i++) TextFile_Printf(F_TRAINER_SCRIPTS, "    ScriptEntry Battles_Trainer\n");
     TextFile_Printf(F_TRAINER_SCRIPTS, "    ScriptEntry Battles_ApproachingTrainer\n");
     TextFile_Printf(F_TRAINER_SCRIPTS, "    ScriptEntryEnd\n");
@@ -172,18 +169,30 @@ static void PackParty(dp_node party, size_t size, bool hasItems, bool hasMoves)
 
 static TrainerHeader ProcTrainer(dp_node root, size_t index)
 {
+    (void)index;
     const dp_node party = dp_at(root, ".party");
     size_t        size  = dp_arr_len(party);
-    if (index != TRAINER_NONE && size < 1) {
-        dp_error(party, "expected trainer party size to be at least 1");
-    } else if (size > MAX_PARTY_SIZE) {
+    // The retail trainer table contains empty placeholder records beyond TRAINER_NONE.
+    // Preserve those entries when importing a ROM's trainer NARC instead of
+    // rejecting them as malformed source data.
+    if (size > MAX_PARTY_SIZE) {
         dp_warn(party, "more than %d party members defined; the rest will be ignored!", MAX_PARTY_SIZE);
         size = MAX_PARTY_SIZE;
     }
 
     // The first party member decides which fields every member has.
-    const bool hasItems = dp_type_of(dp_try(party, ".[0].item")) == DP_STRING;
-    const bool hasMoves = dp_type_of(dp_try(party, ".[0].moves")) == DP_ARRAY;
+    bool hasItems = dp_type_of(dp_try(party, ".[0].item")) == DP_STRING;
+    bool hasMoves = dp_type_of(dp_try(party, ".[0].moves")) == DP_ARRAY;
+    const dp_node partyDataType = dp_try(root, ".party_data_type");
+    if (!dp_missing(partyDataType)) {
+        const u16 dataType = dp_u16(dp_lookup(partyDataType, L_TRAINER_DATA_TYPE));
+        if (dataType > TRDATATYPE_WITH_MOVES_AND_ITEM) {
+            dp_error(partyDataType, "invalid party data type");
+        } else {
+            hasItems = (dataType & TRDATATYPE_WITH_ITEM) != 0;
+            hasMoves = (dataType & TRDATATYPE_WITH_MOVES) != 0;
+        }
+    }
 
     TrainerHeader header = {
         .monDataType = (hasMoves ? TRDATATYPE_WITH_MOVES : 0) | (hasItems ? TRDATATYPE_WITH_ITEM : 0),

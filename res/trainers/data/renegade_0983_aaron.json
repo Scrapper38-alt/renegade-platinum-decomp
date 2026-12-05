@@ -1,0 +1,101 @@
+{
+    "messages": [],
+    "name": "Aaron",
+    "class": "TRAINER_CLASS_ELITE_FOUR_AARON",
+    "items": [
+        "ITEM_FULL_RESTORE",
+        "ITEM_FULL_RESTORE"
+    ],
+    "ai_flags": [
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
+    ],
+    "double_battle": false,
+    "party": [
+        {
+            "species": "SPECIES_SCYTHER",
+            "form": 0,
+            "level": 71,
+            "item": "ITEM_LIFE_ORB",
+            "moves": [
+                "MOVE_BUG_BITE",
+                "MOVE_AERIAL_ACE",
+                "MOVE_QUICK_ATTACK",
+                "MOVE_U_TURN"
+            ],
+            "iv_scale": 252,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_YANMEGA",
+            "form": 0,
+            "level": 71,
+            "item": "ITEM_WISE_GLASSES",
+            "moves": [
+                "MOVE_BUG_BUZZ",
+                "MOVE_TWISTER",
+                "MOVE_PSYCHIC",
+                "MOVE_DETECT"
+            ],
+            "iv_scale": 246,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_PINSIR",
+            "form": 0,
+            "level": 71,
+            "item": "ITEM_EXPERT_BELT",
+            "moves": [
+                "MOVE_MEGAHORN",
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_STONE_EDGE",
+                "MOVE_EARTHQUAKE"
+            ],
+            "iv_scale": 249,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_SCIZOR",
+            "form": 0,
+            "level": 71,
+            "item": "ITEM_LIFE_ORB",
+            "moves": [
+                "MOVE_BUG_BITE",
+                "MOVE_IRON_HEAD",
+                "MOVE_BULLET_PUNCH",
+                "MOVE_U_TURN"
+            ],
+            "iv_scale": 254,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_FLYGON",
+            "form": 0,
+            "level": 71,
+            "item": "ITEM_WHITE_HERB",
+            "moves": [
+                "MOVE_BUG_BUZZ",
+                "MOVE_DRACO_METEOR",
+                "MOVE_FIRE_BLAST",
+                "MOVE_EARTH_POWER"
+            ],
+            "iv_scale": 245,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_DRAPION",
+            "form": 0,
+            "level": 72,
+            "item": "ITEM_SCOPE_LENS",
+            "moves": [
+                "MOVE_CROSS_POISON",
+                "MOVE_NIGHT_SLASH",
+                "MOVE_AQUA_TAIL",
+                "MOVE_EARTHQUAKE"
+            ],
+            "iv_scale": 252,
+            "ball_seal": 5
+        }
+    ]
+}

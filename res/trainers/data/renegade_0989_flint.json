@@ -1,0 +1,101 @@
+{
+    "messages": [],
+    "name": "Flint",
+    "class": "TRAINER_CLASS_ELITE_FOUR_FLINT",
+    "items": [
+        "ITEM_FULL_RESTORE",
+        "ITEM_FULL_RESTORE"
+    ],
+    "ai_flags": [
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
+    ],
+    "double_battle": false,
+    "party": [
+        {
+            "species": "SPECIES_TORKOAL",
+            "form": 0,
+            "level": 73,
+            "item": "ITEM_FOCUS_SASH",
+            "moves": [
+                "MOVE_FIRE_BLAST",
+                "MOVE_EARTH_POWER",
+                "MOVE_STEALTH_ROCK",
+                "MOVE_SOLAR_BEAM"
+            ],
+            "iv_scale": 250,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_HOUNDOOM",
+            "form": 0,
+            "level": 73,
+            "item": "ITEM_CHOICE_SPECS",
+            "moves": [
+                "MOVE_FIRE_BLAST",
+                "MOVE_DARK_PULSE",
+                "MOVE_SOLAR_BEAM",
+                "MOVE_SLUDGE_BOMB"
+            ],
+            "iv_scale": 254,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_ARCANINE",
+            "form": 0,
+            "level": 73,
+            "item": "ITEM_EXPERT_BELT",
+            "moves": [
+                "MOVE_FLARE_BLITZ",
+                "MOVE_VOLT_TACKLE",
+                "MOVE_CRUNCH",
+                "MOVE_EXTREME_SPEED"
+            ],
+            "iv_scale": 244,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_DRIFBLIM",
+            "form": 0,
+            "level": 73,
+            "item": "ITEM_WACAN_BERRY",
+            "moves": [
+                "MOVE_SHADOW_BALL",
+                "MOVE_TWISTER",
+                "MOVE_FLAMETHROWER",
+                "MOVE_WILL_O_WISP"
+            ],
+            "iv_scale": 254,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_TYPHLOSION",
+            "form": 0,
+            "level": 73,
+            "item": "ITEM_CHOICE_SCARF",
+            "moves": [
+                "MOVE_ERUPTION",
+                "MOVE_EXTRASENSORY",
+                "MOVE_EARTH_POWER",
+                "MOVE_SOLAR_BEAM"
+            ],
+            "iv_scale": 248,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_MAGMORTAR",
+            "form": 0,
+            "level": 74,
+            "item": "ITEM_LIFE_ORB",
+            "moves": [
+                "MOVE_FIRE_BLAST",
+                "MOVE_THUNDERBOLT",
+                "MOVE_AURA_SPHERE",
+                "MOVE_SOLAR_BEAM"
+            ],
+            "iv_scale": 254,
+            "ball_seal": 13
+        }
+    ]
+}

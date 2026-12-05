@@ -1,0 +1,101 @@
+{
+    "messages": [],
+    "name": "Lucian",
+    "class": "TRAINER_CLASS_ELITE_FOUR_LUCIAN",
+    "items": [
+        "ITEM_FULL_RESTORE",
+        "ITEM_FULL_RESTORE"
+    ],
+    "ai_flags": [
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
+    ],
+    "double_battle": false,
+    "party": [
+        {
+            "species": "SPECIES_ALAKAZAM",
+            "form": 0,
+            "level": 74,
+            "item": "ITEM_FOCUS_SASH",
+            "moves": [
+                "MOVE_PSYCHIC",
+                "MOVE_AURA_SPHERE",
+                "MOVE_THUNDER_WAVE",
+                "MOVE_COUNTER"
+            ],
+            "iv_scale": 250,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_GARDEVOIR",
+            "form": 0,
+            "level": 74,
+            "item": "ITEM_WISE_GLASSES",
+            "moves": [
+                "MOVE_PSYCHIC",
+                "MOVE_LUNAR_DANCE",
+                "MOVE_THUNDERBOLT",
+                "MOVE_AURA_SPHERE"
+            ],
+            "iv_scale": 245,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_EXEGGUTOR",
+            "form": 0,
+            "level": 74,
+            "item": "ITEM_OCCA_BERRY",
+            "moves": [
+                "MOVE_PSYCHIC",
+                "MOVE_GIGA_DRAIN",
+                "MOVE_SLEEP_POWDER",
+                "MOVE_LEECH_SEED"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_STARMIE",
+            "form": 0,
+            "level": 74,
+            "item": "ITEM_LIFE_ORB",
+            "moves": [
+                "MOVE_PSYCHIC",
+                "MOVE_HYDRO_PUMP",
+                "MOVE_ICE_BEAM",
+                "MOVE_THUNDERBOLT"
+            ],
+            "iv_scale": 253,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_METAGROSS",
+            "form": 0,
+            "level": 74,
+            "item": "ITEM_MUSCLE_BAND",
+            "moves": [
+                "MOVE_ZEN_HEADBUTT",
+                "MOVE_METEOR_MASH",
+                "MOVE_EARTHQUAKE",
+                "MOVE_EXPLOSION"
+            ],
+            "iv_scale": 251,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_GALLADE",
+            "form": 0,
+            "level": 75,
+            "item": "ITEM_SCOPE_LENS",
+            "moves": [
+                "MOVE_PSYCHO_CUT",
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_LEAF_BLADE",
+                "MOVE_NIGHT_SLASH"
+            ],
+            "iv_scale": 242,
+            "ball_seal": 11
+        }
+    ]
+}

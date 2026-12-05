@@ -1,0 +1,98 @@
+{
+    "messages": [],
+    "name": "Dray",
+    "class": "TRAINER_CLASS_ACE_TRAINER_MALE",
+    "items": [],
+    "ai_flags": [
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
+    ],
+    "double_battle": false,
+    "party": [
+        {
+            "species": "SPECIES_TOGEKISS",
+            "form": 0,
+            "level": 88,
+            "item": "ITEM_LIGHT_CLAY",
+            "moves": [
+                "MOVE_LUNAR_DANCE",
+                "MOVE_REFLECT",
+                "MOVE_LIGHT_SCREEN",
+                "MOVE_AIR_SLASH"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_GARDEVOIR",
+            "form": 0,
+            "level": 88,
+            "item": "ITEM_WISE_GLASSES",
+            "moves": [
+                "MOVE_PSYCHIC",
+                "MOVE_FOCUS_BLAST",
+                "MOVE_LUNAR_DANCE",
+                "MOVE_THUNDER_WAVE"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_AMPHAROS",
+            "form": 0,
+            "level": 88,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_DISCHARGE",
+                "MOVE_FOCUS_BLAST",
+                "MOVE_DRAGON_PULSE",
+                "MOVE_TAIL_GLOW"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_ROSERADE",
+            "form": 0,
+            "level": 88,
+            "item": "ITEM_FOCUS_SASH",
+            "moves": [
+                "MOVE_SLEEP_POWDER",
+                "MOVE_SLUDGE_BOMB",
+                "MOVE_GRASS_KNOT",
+                "MOVE_LUSTER_PURGE"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_STARMIE",
+            "form": 0,
+            "level": 88,
+            "item": "ITEM_LIFE_ORB",
+            "moves": [
+                "MOVE_SURF",
+                "MOVE_PSYCHIC",
+                "MOVE_THUNDERBOLT",
+                "MOVE_ICE_BEAM"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0
+        },
+        {
+            "species": "SPECIES_INFERNAPE",
+            "form": 0,
+            "level": 88,
+            "item": "ITEM_EXPERT_BELT",
+            "moves": [
+                "MOVE_OVERHEAT",
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_THUNDER_PUNCH",
+                "MOVE_FAKE_OUT"
+            ],
+            "iv_scale": 255,
+            "ball_seal": 0
+        }
+    ]
+}

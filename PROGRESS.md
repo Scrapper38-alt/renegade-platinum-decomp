@@ -32,7 +32,8 @@
 - Added Fairy type behavior, names, move types, battle effectiveness, Pokédex and battle icons, and Battle Hall selection support. The rebuilt Pokédex archive has the same 130 members as the target; its only changed members are the three Fairy type resources at indices 88–90.
 - Imported all 183 wild encounter records from the target NARC into the 158 native map encounter JSON files. The archive comparison found 182 members byte-identical and the remaining route 217 member identical after ignoring 44 trailing zero bytes; no encounter data differs.
 - Updated the shiny XOR threshold to 128, giving 128 accepted values out of 65,536 (1/512), as required by the target specification.
-- The latest full ROM build before the current presentation edits was `f786052b31b4c2c76f1063d454e8ce99a9fb827f`. A subsequent full Ninja rebuild is currently blocked because a native NitroSDK assembly target is invoked through host GCC with the unsupported Metrowerks flag `-wrap:sdk`; the battle sprite NARC target itself rebuilt successfully. Do not treat the earlier ROM hash or its aggregate diff as the current tree's final output.
+- The current US Rev 0 ROM target builds successfully with `ninja -C build pokeplatinum.us.nds`; the earlier failure came from the unrelated default native/debug targets. Current ROM SHA-1: `e48e13d1b0ef350cbfb766dcd2d6afa27c425a1e`.
+- Fresh target comparison reports 29 changed named NitroFS paths, ARM7 byte-identical, ARM9 and overlays different, and header revision 0 vs target revision 1. Of 28 changed archives analyzed, 23 have member changes (2,724 raw members); invalid target FAT entries and trailing section size anomalies remain recorded in the comparison report.
 - Current focused checks confirm: 508 species personal records exactly match the target; all 508 hatch cycles are zero; 508 learnsets, 508 evolutions, 471 move records, 501 move effect scripts, 468 move names/descriptions, and 501 move animations match; all 183 encounter records match semantically (182 byte-exact, one target omits 44 zero padding bytes); all 446 item data records match; all 1066 trainer header records and active party payloads were independently verified against target.
 - The rebuilt title logo has exact target palette and tile pixels (two normalized NCGR metadata offsets differ). The battle type icon image at archive member 236 has matching decompressed image data; only NCGR metadata offsets 8, 20, and 24–27 differ. Target member 342 has an out-of-range FAT entry and cannot be compared as a valid member.
 - Added category inventories: `INVENTORY_POKEMON_MOVES.md`, `INVENTORY_TRAINERS.md`, and `INVENTORY_WORLD_ITEMS.md`.
@@ -40,9 +41,9 @@
 
 ## Next steps
 
-1. Repair the local full-build toolchain selection so the NitroSDK assembly target uses its intended ARM tool, then rebuild the full US Rev 0 ROM and refresh the full-ROM differential.
-2. Reconstruct remaining item locations/rewards, NPC interactions, static/gift/trade availability, and map event changes from the target.
-3. Audit ARM9 and overlays, type-dependent battle behavior, remaining graphics/audio and trainer message/nature fidelity.
+1. Reconstruct remaining item locations/rewards, NPC interactions, static/gift/trade availability, and map event changes from the target.
+2. Audit Pokédex encounter data, Pokémon/trainer graphics, ARM9 and overlays, battle behavior, remaining audio, and trainer message/nature fidelity.
+3. Keep the ROM target and full differential current as each source batch lands.
 4. Test runtime milestones and save migration; report all remaining differences without claiming unsupported equivalence.
 
 ## Current implementation status

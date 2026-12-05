@@ -16,7 +16,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 
 | NitroFS path | Clean bytes | Renegade bytes | NARC member changes | Implementation status |
 | --- | ---: | ---: | ---: | --- |
-| `application/zukanlist/zkn_data/zukan_enc_platinum.narc` | 71460 | 71592 | 1168 / 4954 | Not implemented; semantic comparison pending |
+| `application/zukanlist/zkn_data/zukan_enc_platinum.narc` | 71460 | 71592 | 259 / 4954 (current target/build) | Wild map encounters are imported; generated Pokédex availability still differs and needs semantic review |
 | `battle/graphic/pl_batt_obj.narc` | 169112 | 169128 | 3 / 343 | Target Fairy icon pixel payload reconstructed; target member 342 has an invalid FAT range; remaining differences need normalization |
 | `data/mmodel/mmodel.narc` | 1465988 | 1466500 | 27 / 470 | Not implemented; semantic comparison pending |
 | `demo/title/titledemo.narc` | 219192 | 219180 | 2 / 29 | Logo palette and tile payload match; two NCGR metadata offsets differ |
@@ -51,9 +51,9 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 
 - The reference ROM header reports revision byte 1 even though the clean input matches US Rev 0. Confirm whether the official patch intentionally normalizes that byte before treating revision metadata as a game-data change.
 - The raw NitroFS comparison finds 30 changed paths and 197 changed FAT entries. The latter includes at least one path removal and subsequent file-ID shifts; use named-path comparison for content conclusions.
-- Logical member comparison parsed 28 NARC archives; one (`fielddata/script/scr_seq.narc`) has malformed section bounds for the current parser. Three archives also contain out-of-range FAT entries in the target output. These require independent format inspection.
+- The latest NARC member comparison parsed all 28 changed archives; 23 have differences (2,724 raw members). Target `scr_seq.narc` declares a GMIF 154 bytes longer than its actual section; target `pl_batt_obj.narc` has one out-of-range FAT entry, target `mmodel.narc` has 14, and target `we.arc` exposes only 484 of the rebuilt 501 members. These anomalies need independent format inspection.
 - The modified ARM9 and overlays are not yet diffed semantically against source/assembly. No claim has been made that only the 30 paths are modified.
-- The latest complete ROM build before the current battle icon source edit is `f786052b31b4c2c76f1063d454e8ce99a9fb827f`. Refreshing the complete ROM is currently blocked because a native NitroSDK assembly target is invoked through host GCC with unsupported `-wrap:sdk`; focused archive checks still pass. The aggregate full-ROM comparison is stale relative to current sources.
+- Current ROM SHA-1 is `e48e13d1b0ef350cbfb766dcd2d6afa27c425a1e`; the ROM target builds successfully when requested directly. The fresh target diff is in `../reference-material/rom-diff/target-vs-final.json` and reports 29 named path changes, ARM7 equal, ARM9 and overlays different, and header revision 0 vs target 1.
 - Gameplay implementation remains partial. Item event scripts, map/object placements, gifts and static availability, some trainer messages/nature, broad graphics/audio changes, ARM9/overlay analysis, runtime boot/progression, and save migration remain open.
 
 ## Implemented batch

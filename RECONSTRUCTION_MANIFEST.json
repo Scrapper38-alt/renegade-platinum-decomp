@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "f786052b31b4c2c76f1063d454e8ce99a9fb827f",
-      "build": "Last complete Ninja ROM build before latest battle type icon/palette source edit; current full rebuild stops in a native NitroSDK assembly target.",
-      "validation": "Focused archives were rebuilt and category-specific checks pass as recorded in VALIDATION_REPORT.md. Full ROM and aggregate target diff are stale relative to latest source edits. Host GCC currently receives unsupported Metrowerks -wrap:sdk while compiling the native SDK assembly target."
+      "sha1": "e48e13d1b0ef350cbfb766dcd2d6afa27c425a1e",
+      "build": "Current US Rev 0 ROM target built successfully with ninja -C build pokeplatinum.us.nds.",
+      "validation": "Fresh comparison reports ARM7 equal, ARM9 and overlays different, 29 changed named NitroFS paths, 308 changed FAT entries, and target/build header revision bytes 1/0. See validation report for archive normalization and runtime limitations."
     }
   },
   "categories": [
@@ -274,5 +274,19 @@
         90
       ]
     }
+  },
+  "latest_rom_comparison": {
+    "report_outside_git": "../reference-material/rom-diff/target-vs-final.json",
+    "extracted_build_fs_outside_git": "../reference-material/rom-diff/current-final-filesystem",
+    "changed_named_paths": 29,
+    "changed_fat_entries": 308,
+    "arm7_equal": true,
+    "arm9_equal": false,
+    "overlays_equal": false,
+    "target_header_revision": 1,
+    "build_header_revision": 0,
+    "narc_archives_parsed": 28,
+    "archives_with_member_changes": 23,
+    "raw_changed_members": 2724
   }
 }

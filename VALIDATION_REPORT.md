@@ -13,13 +13,15 @@
 - The latest Fairy batch closes the previous personal-record type-byte gap: all 508 records now match the target exactly. It also adds native Fairy behavior and Pokédex/Battle Hall presentation.
 - The rebuilt `resource/eng/zukan/zukan.narc` contains all 130 target members; only members 88, 89, and 90 (Fairy icon, cell, and animation data) differ from the target archive. `git diff --check` passes.
 - The rebuilt wild encounter archive contains all 183 target members. All encounter values match; one route 217 entry has 44 trailing zero bytes omitted in the target archive, which the verifier normalizes as padding.
-- The latest complete ROM build before the current presentation edits has SHA-1 `f786052b31b4c2c76f1063d454e8ce99a9fb827f`. Refreshing the complete ROM currently stops while rebuilding a native NitroSDK assembly target: host GCC receives the Metrowerks-only `-wrap:sdk` option. Focused archive targets do build; the prior ROM is not output from the current source tree.
+- Current ROM target rebuilt successfully with `ninja -C build pokeplatinum.us.nds` and hashes to `e48e13d1b0ef350cbfb766dcd2d6afa27c425a1e`. The default Ninja target also includes unrelated native/debug targets; its GCC/Metrowerks flag failure does not block the standalone ROM target.
 - Focused checks: all 508 personal records match target and have zero hatch cycles; 508 learnsets, 508 evolution records, 471 move data records, 501 move effect scripts, 468 move names, 468 descriptions, and 501 animations match exactly. All 183 wild encounter records match semantically (182 byte-exact; one differs only by 44 omitted trailing zero bytes).
 - All 1,066 trainer headers and active party payloads match target. The remaining 75 raw `trpoke` member differences are unused/trailing bytes and empty-party padding. Trainer nature is not represented in the native schema, and some target trainer message data remains empty.
 - All 446 `pl_item_data.narc` records match target. Ten replacement item icons have matching decompressed image pixels and palette colors, though generated headers/padding differ.
 - Title logo palette and tile payload match target; NCGR metadata differs only at offsets 8 and 20. The Fairy battle type icon image matches after decompression, with NCGR metadata differences at offsets 8, 20, and 24–27. Target battle archive member 342 has an invalid FAT range (`165960..166332` beyond a 166316-byte FIMG).
+- Fresh full-ROM differential is stored outside Git at `../reference-material/rom-diff/target-vs-final.json`; fresh extracted NitroFS is at `../reference-material/rom-diff/current-final-filesystem/`. It reports 29 changed named paths, 308 changed FAT entries, ARM7 equal, ARM9 and overlays different, and header revision 0 in the build vs 1 in the target.
+- The fresh NARC report (`.toolchain/tmp/narc-final.json`) parsed 28 archives; 23 have raw member differences totaling 2,724. It flags one invalid battle archive member, 14 invalid model archive entries, and the known 154-byte declared GMIF tail discrepancy in target `scr_seq.narc`. Target `we.arc` exposes only 484 members while the rebuilt archive contains 501; 17 target members are absent/invalid.
 
-- Aggregate full-ROM comparison is from the prior integrated build; it does not include the latest Fairy battle icon/palette source edit. It also does not normalize all embedded compression, script semantics, NARC ordering, or ARM relocation.
+- The aggregate comparison is path/byte-level and does not normalize all embedded compression, script semantics, NARC ordering, or ARM relocation. Several individual archives remain semantically unaudited.
 - Initial NARC parsing reports malformed section/FAT bounds for some patched archives, and `fielddata/script/scr_seq.narc` remains unparsed. These are unresolved audit items, not evidence that the game is defective.
 - The reference output's ROM header revision byte is 1 although the clean input hash is US Rev 0.
 - The native species-data batch imports target stats, catch/experience values, EV yields, held items, friendship, abilities, TM/HM compatibility, types, and zero hatch cycles. The personal-record verifier reports no differing byte positions across all 508 target records.
@@ -29,4 +31,4 @@
 
 ## Still required
 
-Finish remaining item/NPC/event and availability changes; audit maps, gifts/trades, graphics/audio, ARM9 and overlays; resolve the current full-build compiler configuration; rerun the full-ROM differential; test representative runtime progression; and evaluate save compatibility.
+Finish remaining item/NPC/event and availability changes; audit Pokédex encounter data, maps, gifts/trades, graphics/audio, ARM9 and overlays; test representative runtime progression; and evaluate save compatibility.

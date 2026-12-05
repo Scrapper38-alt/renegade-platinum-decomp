@@ -1,8 +1,8 @@
 {
     "front": {
         "y_offset": {
-            "female": 19,
-            "male": 19
+            "female": 17,
+            "male": 17
         },
         "addl_y_offset": 15,
         "animation": 21,

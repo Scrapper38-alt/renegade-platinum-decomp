@@ -2,7 +2,7 @@
     "front": {
         "y_offset": {
             "female": 0,
-            "male": 13
+            "male": 12
         },
         "addl_y_offset": 12,
         "animation": 19,

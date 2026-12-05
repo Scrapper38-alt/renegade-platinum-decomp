@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "ebc9434bf28fe4517de0753fcf14fac1878ae9d4",
+      "sha1": "cfc0bf04945e6457e9898b01cef1ae238d8d27b5",
       "build": "Current US Rev 0 ROM target built successfully with ninja -C build pokeplatinum.us.nds.",
-      "validation": "Fresh comparison reports ARM7 equal, ARM9 and overlays different, 28 changed named NitroFS paths, 307 changed FAT entries, and target/build header revision bytes 1/0. See validation report for archive normalization and runtime limitations."
+      "validation": "Fresh comparison reports ARM7 equal, ARM9 and overlays different, 26 changed named NitroFS paths, 307 changed FAT entries, and target/build header revision bytes 1/0. Pokémon battle sprite/palette and offset archives match all target members exactly; runtime and remaining full-ROM discrepancies are documented."
     }
   },
   "categories": [
@@ -157,9 +157,25 @@
     },
     {
       "id": "presentation_and_resources",
-      "status": "fairy_title_logo_and_all_pokemon_icons_exact; other_resources_audio_and_full_rom_audit_open",
+      "status": "Fairy/title assets, all Pokémon icons, battle sprites, palettes, and sprite offsets exact; other resources, audio, and full ROM audit open",
       "evidence": [
-        "rom-diff/clean-vs-renegade.json: graphics, title, Pokédex and message archives"
+        "rom-diff/clean-vs-renegade.json: graphics, title, Pokédex and message archives",
+        "rom-diff/target-vs-final.json and rom-diff/narc-final.json: pl_pokegra and height archives exact"
+      ],
+      "implemented_features": [
+        {
+          "feature": "Import Renegade Pokémon battle sprites and palettes into native per-species assets",
+          "source": [
+            "res/pokemon/<species>/{female,male}_{back,front}.png",
+            "res/pokemon/<species>/{normal,shiny}.pal"
+          ],
+          "validation": "tools/renegade/import_pokemon_sprites.py round-trips every changed NCGR/NCLR byte-exactly; the rebuilt pl_pokegra.narc has 2964/2964 target members exact."
+        },
+        {
+          "feature": "Import target battle sprite Y offsets into species JSON",
+          "source": "res/pokemon/<species>/sprite_data.json",
+          "validation": "tools/renegade/import_pokemon_sprite_offsets.py imports 369 changed values in 200 files; rebuilt height.narc has 1976/1976 target members exact."
+        }
       ]
     },
     {
@@ -250,7 +266,7 @@
     "rebuilt_rom": "build/pokeplatinum.us.nds",
     "target_named_paths": 461,
     "rebuilt_named_paths": 462,
-    "changed_named_paths": 31,
+    "changed_named_paths": 26,
     "arm7_equal": true,
     "arm9_equal": false,
     "overlays_equal": false,
@@ -259,10 +275,10 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "archives_parsed": 29,
-      "archives_unparsed": 1,
-      "archives_with_member_changes": 26,
-      "changed_members_total": 4828
+      "archives_parsed": 25,
+      "archives_unparsed": 0,
+      "archives_with_member_changes": 20,
+      "changed_members_total": 1067
     },
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
@@ -273,20 +289,36 @@
         89,
         90
       ]
-    }
+    },
+    "changed_fat_entries": 307,
+    "rom_sha1": "cfc0bf04945e6457e9898b01cef1ae238d8d27b5"
   },
   "latest_rom_comparison": {
     "report_outside_git": "../reference-material/rom-diff/target-vs-final.json",
+    "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
     "extracted_build_fs_outside_git": "../reference-material/rom-diff/current-final-filesystem",
-    "changed_named_paths": 28,
+    "narc_report_outside_git": "../reference-material/rom-diff/narc-final.json",
+    "changed_named_paths": 26,
     "changed_fat_entries": 307,
     "arm7_equal": true,
     "arm9_equal": false,
     "overlays_equal": false,
     "target_header_revision": 1,
     "build_header_revision": 0,
-    "narc_archives_parsed": 27,
-    "archives_with_member_changes": 22,
-    "raw_changed_members": 2185
+    "narc_archives_parsed": 25,
+    "archives_with_member_changes": 20,
+    "raw_changed_members": 1067,
+    "rom_sha1": "cfc0bf04945e6457e9898b01cef1ae238d8d27b5",
+    "exact_archives": {
+      "poketool/pokegra/pl_pokegra.narc": {
+        "members": 2964
+      },
+      "poketool/pokegra/height.narc": {
+        "members": 1976
+      },
+      "poketool/icongra/pl_poke_icon.narc": {
+        "members": 547
+      }
+    }
   }
 }

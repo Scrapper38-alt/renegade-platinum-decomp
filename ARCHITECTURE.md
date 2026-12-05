@@ -14,7 +14,7 @@ This checkout is the `pret/pokeplatinum` decompilation at commit `79f40c44924565
 
 ## Local differential tooling
 
-`tools/renegade/nds_diff.py` inventories NitroFS paths, ARM9/ARM7 hashes, and overlay records, and can extract a ROM's named NitroFS files. `tools/renegade/narc_diff.py` compares NARC members by index while recording invalid table bounds. They are audit tools, not semantic validators. See `../reference-material/rom-diff/` for the latest local outputs.
+`tools/renegade/nds_diff.py` inventories NitroFS paths, ARM9/ARM7 hashes, and overlay records, and can extract a ROM's named NitroFS files. `tools/renegade/narc_diff.py` compares NARC members by index while recording invalid table bounds. `import_encounters.py` converts target encounter records into editable map JSON; `verify_encounters.py` checks the rebuilt archive and ignores only omitted trailing zero padding. They are audit/import tools, not general semantic validators. See `../reference-material/rom-diff/` for the latest local outputs.
 
 ## Build environment
 

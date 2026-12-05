@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Native source changes are present in logical, incomplete batches; the latest adds the Gen VI Fairy type, Fairy presentation, and reference-matched personal records.
+- Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and some presentation assets.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
 ## Baseline build and reference ROM
@@ -30,17 +30,21 @@
 - Added `tools/renegade/nds_diff.py` and `tools/renegade/narc_diff.py`. Initial raw comparison found 30 named NitroFS paths changed; ARM9 differs, ARM7 matches. NARC member analysis is partial and flags malformed bounds for some archives.
 - Implemented zero egg cycles and imported target stats, catch/experience values, EV yields, held items, friendship, abilities, TM/HM compatibility, and type IDs into native species JSON. Rebuilt personal data matches all 508 target records byte-for-byte.
 - Added Fairy type behavior, names, move types, battle effectiveness, Pokédex and battle icons, and Battle Hall selection support. The rebuilt Pokédex archive has the same 130 members as the target; its only changed members are the three Fairy type resources at indices 88–90.
-- The current US Rev 0 ROM builds successfully with Ninja. Compared with the target, ARM7 matches; ARM9, overlays, and 31 named NitroFS paths still differ. The target ROM reports revision 1 while this build reports revision 0.
+- Imported all 183 wild encounter records from the target NARC into the 158 native map encounter JSON files. The archive comparison found 182 members byte-identical and the remaining route 217 member identical after ignoring 44 trailing zero bytes; no encounter data differs.
+- Updated the shiny XOR threshold to 128, giving 128 accepted values out of 65,536 (1/512), as required by the target specification.
+- The latest full ROM build before the current presentation edits was `f786052b31b4c2c76f1063d454e8ce99a9fb827f`. A subsequent full Ninja rebuild is currently blocked because a native NitroSDK assembly target is invoked through host GCC with the unsupported Metrowerks flag `-wrap:sdk`; the battle sprite NARC target itself rebuilt successfully. Do not treat the earlier ROM hash or its aggregate diff as the current tree's final output.
+- Current focused checks confirm: 508 species personal records exactly match the target; all 508 hatch cycles are zero; 508 learnsets, 508 evolutions, 471 move records, 501 move effect scripts, 468 move names/descriptions, and 501 move animations match; all 183 encounter records match semantically (182 byte-exact, one target omits 44 zero padding bytes); all 446 item data records match; all 1066 trainer header records and active party payloads were independently verified against target.
+- The rebuilt title logo has exact target palette and tile pixels (two normalized NCGR metadata offsets differ). The battle type icon image at archive member 236 has matching decompressed image data; only NCGR metadata offsets 8, 20, and 24–27 differ. Target member 342 has an out-of-range FAT entry and cannot be compared as a valid member.
 - Added category inventories: `INVENTORY_POKEMON_MOVES.md`, `INVENTORY_TRAINERS.md`, and `INVENTORY_WORLD_ITEMS.md`.
 - Wrote `RECONSTRUCTION_MANIFEST.md`, `VALIDATION_REPORT.md`, and `ARCHITECTURE.md`; update them as implementation and semantic/runtime validation continue.
 
 ## Next steps
 
-1. Complete parsing/normalization of every changed NARC, the ARM9, and changed overlays; explain archive bounds anomalies.
-2. Reconstruct the remaining Pokémon learnsets and evolution changes from official docs plus reference-ROM data.
-3. Continue trainers, encounters, items, events, battle engine, graphics, and audio in native data/code batches with comparisons after each batch.
+1. Repair the local full-build toolchain selection so the NitroSDK assembly target uses its intended ARM tool, then rebuild the full US Rev 0 ROM and refresh the full-ROM differential.
+2. Reconstruct remaining item locations/rewards, NPC interactions, static/gift/trade availability, and map event changes from the target.
+3. Audit ARM9 and overlays, type-dependent battle behavior, remaining graphics/audio and trainer message/nature fidelity.
 4. Test runtime milestones and save migration; report all remaining differences without claiming unsupported equivalence.
 
 ## Current implementation status
 
-Gameplay implementation is partial. Pokémon personal records and the Fairy type are implemented and reference-checked; all other categories and runtime/save validation remain incomplete. The baseline build is verified and the official patched reference ROM is available outside Git.
+Gameplay implementation is partial. Trainer data does not represent every trainer feature (nature is not in the native schema; some message data is empty), item events and NPC scripts are incomplete, and static/gift availability, maps/events, battle engine behavior, graphics/audio, and ARM9/overlay changes remain under audit. No emulator boot, progression playthrough, save migration, or hardware test has been done. No completion or full playability claim is made.

@@ -1,6 +1,6 @@
 # Renegade Platinum Reconstruction Manifest
 
-Status: personal-record and Fairy-type batches implemented; the overall reconstruction and semantic/runtime validation remain incomplete.
+Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work, full build refresh, and runtime/save validation are incomplete.
 
 ## Baseline and references
 
@@ -17,35 +17,35 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | NitroFS path | Clean bytes | Renegade bytes | NARC member changes | Implementation status |
 | --- | ---: | ---: | ---: | --- |
 | `application/zukanlist/zkn_data/zukan_enc_platinum.narc` | 71460 | 71592 | 1168 / 4954 | Not implemented; semantic comparison pending |
-| `battle/graphic/pl_batt_obj.narc` | 169112 | 169128 | 3 / 343 | Not implemented; semantic comparison pending |
+| `battle/graphic/pl_batt_obj.narc` | 169112 | 169128 | 3 / 343 | Target Fairy icon pixel payload reconstructed; target member 342 has an invalid FAT range; remaining differences need normalization |
 | `data/mmodel/mmodel.narc` | 1465988 | 1466500 | 27 / 470 | Not implemented; semantic comparison pending |
-| `demo/title/titledemo.narc` | 219192 | 219180 | 2 / 29 | Not implemented; semantic comparison pending |
+| `demo/title/titledemo.narc` | 219192 | 219180 | 2 / 29 | Logo palette and tile payload match; two NCGR metadata offsets differ |
 | `fielddata/areadata/area_build_model/area_build.narc` | 6468 | 6466 | 0 / 71 | Not implemented; semantic comparison pending |
-| `fielddata/encountdata/pl_enc_data.narc` | 79108 | 79064 | 118 / 183 | Not implemented; semantic comparison pending |
+| `fielddata/encountdata/pl_enc_data.narc` | 79108 | 79064 | 118 / 183 | All 183 target records imported into native map JSON; exact data match after normalizing one omitted zero tail |
 | `fielddata/eventdata/zone_event.narc` | 157800 | 149692 | 163 / 534 | Not implemented; semantic comparison pending |
 | `fielddata/land_data/land_data.narc` | 16125840 | 16125838 | 0 / 666 | Not implemented; semantic comparison pending |
 | `fielddata/mapmatrix/map_matrix.narc` | 13052 | 13049 | 0 / 289 | Not implemented; semantic comparison pending |
 | `fielddata/pokemon_trade/fld_trade.narc` | 404 | 404 | 4 / 4 | Not implemented; semantic comparison pending |
 | `fielddata/script/scr_seq.narc` | 304476 | 363165 | unparsed: invalid NARC section size | Not implemented; semantic comparison pending |
-| `itemtool/itemdata/item_icon.narc` | 399952 | 399752 | 20 / 711 | Not implemented; semantic comparison pending |
-| `itemtool/itemdata/pl_item_data.narc` | 19676 | 19676 | 108 / 446 | Not implemented; semantic comparison pending |
+| `itemtool/itemdata/item_icon.narc` | 399952 | 399752 | 20 / 711 | Ten replaced icon pixels and palettes match; NARC headers/padding differ |
+| `itemtool/itemdata/pl_item_data.narc` | 19676 | 19676 | 0 / 446 | All item records match target byte-for-byte |
 | `msgdata/pl_msg.narc` | 4351320 | 4616426 | 224 / 724 | Not implemented; semantic comparison pending |
 | `poketool/icongra/pl_poke_icon.narc` | 585336 | 585336 | 539 / 547 | Not implemented; semantic comparison pending |
-| `poketool/personal/evo.narc` | 26468 | 26468 | 44 / 508 | Not implemented; semantic comparison pending |
+| `poketool/personal/evo.narc` | 26468 | 26468 | 44 / 508 | All 508 evolution records match target byte-for-byte |
 | `poketool/personal/personal.narc` | 26104 | — | — | Not implemented; semantic comparison pending |
 | `poketool/personal/pl_personal.narc` | 26468 | 26468 | 507 / 508 | Native personal data matches all 508 target records exactly |
-| `poketool/personal/wotbl.narc` | 19168 | 23000 | 503 / 508 | Not implemented; semantic comparison pending |
+| `poketool/personal/wotbl.narc` | 19168 | 23000 | 503 / 508 | All 508 learnsets match target byte-for-byte |
 | `poketool/poke_edit/pl_poke_data.narc` | 44028 | 44028 | 1 / 1 | Not implemented; semantic comparison pending |
 | `poketool/pokegra/height.narc` | 23108 | 23108 | 369 / 1976 | Not implemented; semantic comparison pending |
 | `poketool/pokegra/pl_pokegra.narc` | 11778676 | 11778676 | 749 / 2964 | Not implemented; semantic comparison pending |
-| `poketool/trainer/trdata.narc` | 26036 | 29900 | 759 / 1066 | Not implemented; semantic comparison pending |
-| `poketool/trainer/trpoke.narc` | 28600 | 44808 | 852 / 1066 | Not implemented; semantic comparison pending |
+| `poketool/trainer/trdata.narc` | 26036 | 29900 | 759 / 1066 | All 1,066 trainer headers match target byte-for-byte |
+| `poketool/trainer/trpoke.narc` | 28600 | 44808 | 75 raw member padding/unused-byte differences; active party payloads match |
 | `poketool/trgra/trfgra.narc` | 1529600 | 1529308 | 3 / 525 | Not implemented; semantic comparison pending |
 | `poketool/trmsg/trtbl.narc` | 10048 | 10048 | 1 / 1 | Not implemented; semantic comparison pending |
-| `poketool/waza/pl_waza_tbl.narc` | 11356 | 11356 | 117 / 471 | Not implemented; semantic comparison pending |
+| `poketool/waza/pl_waza_tbl.narc` | 11356 | 11356 | 0 / 471 | All 471 move data records match target byte-for-byte |
 | `resource/eng/zukan/zukan.narc` | 73968 | 73788 | 3 / 130 | Fairy icon, cell, and animation data added; only members 88–90 differ from target |
 | `wazaeffect/effectdata/waza_particle.narc` | 2419092 | 2419092 | 1 / 485 | Not implemented; semantic comparison pending |
-| `wazaeffect/we.arc` | 255820 | 256924 | 24 / 501 | Not implemented; semantic comparison pending |
+| `wazaeffect/we.arc` | 255820 | 256924 | 0 / 501 | All 501 move effect scripts match target byte-for-byte |
 
 ## Findings requiring follow-up
 
@@ -53,7 +53,8 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 - The raw NitroFS comparison finds 30 changed paths and 197 changed FAT entries. The latter includes at least one path removal and subsequent file-ID shifts; use named-path comparison for content conclusions.
 - Logical member comparison parsed 28 NARC archives; one (`fielddata/script/scr_seq.narc`) has malformed section bounds for the current parser. Three archives also contain out-of-range FAT entries in the target output. These require independent format inspection.
 - The modified ARM9 and overlays are not yet diffed semantically against source/assembly. No claim has been made that only the 30 paths are modified.
-- Gameplay implementation is partial; no runtime validation has yet been completed. Every category remains incomplete.
+- The latest complete ROM build before the current battle icon source edit is `f786052b31b4c2c76f1063d454e8ce99a9fb827f`. Refreshing the complete ROM is currently blocked because a native NitroSDK assembly target is invoked through host GCC with unsupported `-wrap:sdk`; focused archive checks still pass. The aggregate full-ROM comparison is stale relative to current sources.
+- Gameplay implementation remains partial. Item event scripts, map/object placements, gifts and static availability, some trainer messages/nature, broad graphics/audio changes, ARM9/overlay analysis, runtime boot/progression, and save migration remain open.
 
 ## Implemented batch
 
@@ -68,11 +69,11 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 
 | Category | Status | Native source areas |
 | --- | --- | --- |
-| Pokémon records and evolutions | Personal records match reference exactly; evolutions and learnsets beyond TM/HM remain open | `res/pokemon/*/data.json`, `tools/dataproc/src/speciesproc.c` |
-| Moves and battle engine | Fairy move types and Fairy chart behavior implemented; other move and battle changes remain open | `res/moves/*/data.json`, `src/battle/`, move scripts |
-| Trainers | Docs mapped, raw archive diff started; unimplemented | `res/trainers/data/*.json`, trainer scripts |
-| Encounters and availability | Docs mapped, raw archive diff started; unimplemented | `res/field/maps/*/encounters.json`, events and scripts |
-| Items and economy | Docs mapped, raw archive diff started; unimplemented | `res/items/data/*.json`, shop and map scripts |
-| NPCs, maps, story events | Docs mapped, raw archive diff started; unimplemented | `res/field/maps/*/{events.json,scripts.s}`, common scripts |
+| Pokémon records and evolutions | Personal records, learnsets, evolutions, and move compatibility data match target; acquisition behavior remains open | `res/pokemon/*/data.json`, `tools/dataproc/src/speciesproc.c` |
+| Moves and battle engine | Move tables, names, descriptions, effect scripts, and animations match; engine behavior remains open | `res/moves/*/data.json`, `src/battle/`, move scripts |
+| Trainers | All 1,066 headers and active party payloads match; nature schema, messages, and runtime behavior remain open | `res/trainers/data/*.json`, trainer scripts |
+| Encounters and availability | Wild encounter tables match target; static/gift/special availability remains open | `res/field/maps/*/encounters.json`, events and scripts |
+| Items and economy | Item definitions exact; some TM reward/shop/reset behavior implemented; locations and NPC event interactions remain open | `res/items/data/*.json`, shop and map scripts |
+| NPCs, maps, story events | League reset NPC/object added and matched; broad NPC, item-location, story, and event reconstruction remains open | `res/field/maps/*/{events.json,scripts.s}`, common scripts |
 | Presentation/resources | Fairy icons and Pokédex type entries implemented; remaining presentation changes open | `res/graphics/`, `res/text/`, audio assets |
 | Save compatibility | Not tested | save serialization/runtime |

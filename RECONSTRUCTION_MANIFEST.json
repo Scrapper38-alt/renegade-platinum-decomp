@@ -4,7 +4,7 @@
   "language": "English",
   "base_repository": "pret/pokeplatinum",
   "base_commit": "79f40c44924565dc1e88a498db9728f633dabe01",
-  "status": "partial_native_reconstruction_personal_and_fairy_batches_complete",
+  "status": "partial_native_reconstruction_with_exact_data_batches; full_build_refresh_and_runtime_validation_pending",
   "reference_package": {
     "status": "acquired_official_v1.3.0",
     "source": "Drayano's Project Pokémon release post and linked Google Drive folder",
@@ -34,15 +34,15 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "4dd057e50b8f1c9c8a75612a5276e4d2cee610a8",
-      "build": "Ninja ROM target succeeded; make check reports the expected vanilla checksum mismatch after gameplay data changes.",
-      "validation": "Ninja build succeeds. Target comparison: ARM7 matches; ARM9/overlays differ; 31 named NitroFS paths differ. Header revision mismatch: target 1, build 0."
+      "sha1": "f786052b31b4c2c76f1063d454e8ce99a9fb827f",
+      "build": "Last complete Ninja ROM build before latest battle type icon/palette source edit; current full rebuild stops in a native NitroSDK assembly target.",
+      "validation": "Focused archives were rebuilt and category-specific checks pass as recorded in VALIDATION_REPORT.md. Full ROM and aggregate target diff are stale relative to latest source edits. Host GCC currently receives unsupported Metrowerks -wrap:sdk while compiling the native SDK assembly target."
     }
   },
   "categories": [
     {
       "id": "pokemon_data",
-      "status": "personal_fields_and_types_reconstructed_evolutions_and_learnsets_open",
+      "status": "personal_records_learnsets_evolutions_exact; availability_and_runtime_behavior_open",
       "evidence": [
         "official Documentation/PokemonChanges.txt",
         "official Documentation/TypeChanges.txt",
@@ -85,12 +85,17 @@
             "res/graphics/pokedex/type_icons.png"
           ],
           "validation": "All 508 personal records compare byte-for-byte with the target. Pokédex zukan.narc contains 130 members; only members 88, 89, and 90 differ for Fairy icon/cell/animation resources."
+        },
+        {
+          "feature": "Set shiny XOR threshold to 128, producing 1-in-512 shiny odds",
+          "source": "src/pokemon.c",
+          "validation": "For the uniform 16-bit XOR value, 128 of 65536 values are accepted, which is exactly 1/512."
         }
       ]
     },
     {
       "id": "moves_and_battle_mechanics",
-      "status": "fairy_type_and_chart_partial_other_move_and_battle_changes_open",
+      "status": "move_data_text_effect_scripts_and_animations_exact;_engine_behavior_and_full_type_audit_open",
       "evidence": [
         "official Documentation/MoveChanges.txt",
         "official Documentation/TypeChanges.txt",
@@ -100,7 +105,7 @@
     },
     {
       "id": "trainers_and_bosses",
-      "status": "documented_and_initial_rom_diffed_not_implemented",
+      "status": "all_1066_trainer_headers_and_active_party_payloads_exact; nature_messages_and_runtime_scripts_open",
       "evidence": [
         "official Documentation/TrainerPokemon.txt",
         "rom-diff/clean-vs-renegade.json: poketool/trainer/* and poketool/trmsg/*"
@@ -108,16 +113,24 @@
     },
     {
       "id": "wild_encounters_and_availability",
-      "status": "documented_and_initial_rom_diffed_not_implemented",
+      "status": "wild_encounter_tables_exact_after_zero_padding_normalization; gifts_static_and_special_availability_open",
       "evidence": [
         "official Documentation/WildPokemon.txt",
         "official Documentation/SpecialEvents.txt",
         "rom-diff/clean-vs-renegade.json: fielddata/encountdata/pl_enc_data.narc and fielddata/eventdata/zone_event.narc"
+      ],
+      "implemented_features": [
+        {
+          "feature": "Import target wild encounter records into native per-map JSON",
+          "source": "tools/renegade/import_encounters.py; res/field/maps/*/encounters.json",
+          "records_updated": 158,
+          "validation": "tools/renegade/verify_encounters.py compared all 183 members: 182 byte-identical and one identical after removing 44 trailing zero padding bytes; no encounter data differs."
+        }
       ]
     },
     {
       "id": "items_and_economy",
-      "status": "documented_and_initial_rom_diffed_not_implemented",
+      "status": "all_446_item_data_records_exact; selected_tm_rewards_shop_and_reset_updates_done; location_and_npc_event_work_open",
       "evidence": [
         "official Documentation/ItemChanges.txt",
         "rom-diff/clean-vs-renegade.json: itemtool/itemdata/* and fielddata/script/scr_seq.narc"
@@ -125,7 +138,7 @@
     },
     {
       "id": "overworld_maps_scripts_and_events",
-      "status": "documented_and_initial_rom_diffed_not_implemented",
+      "status": "selected_league_reset_event_added; full map_event_story_and_npc_reconstruction_open",
       "evidence": [
         "official Documentation/NPCChanges.txt",
         "official Documentation/TradeChanges.txt",
@@ -135,7 +148,7 @@
     },
     {
       "id": "quality_of_life",
-      "status": "documented_and_initial_rom_diffed_not_implemented",
+      "status": "shiny_rate_1_512_and_selected_tm_stack_changes_implemented; remaining_features_open",
       "evidence": [
         "official Documentation/NPCChanges.txt",
         "official Documentation/FrequentlyAskedQuestions.txt",
@@ -144,7 +157,7 @@
     },
     {
       "id": "presentation_and_resources",
-      "status": "fairy_pokedex_and_battle_icons_partial_other_resources_open",
+      "status": "fairy_type_assets_battle_icon_and_title_logo_partially_matched; other_graphics_audio_and_full_rom_audit_open",
       "evidence": [
         "rom-diff/clean-vs-renegade.json: graphics, title, Pokédex and message archives"
       ]
@@ -165,7 +178,8 @@
     "Official Renegade Platinum v1.3.0 Complete reference ROM was generated by applying the official patch to the user-provided clean US Rev 0 ROM; it is outside Git.",
     "First source-native implementation batch sets hatch_cycles=0 in all 508 species/form data records. The ROM rebuild succeeds; the upstream vanilla checksum test is expected to fail after source changes.",
     "Both pristine upstream US Rev 0 and US Rev 1 builds matched their expected SHA-1 values before the implementation batch.",
-    "Fairy-type batch added native type relationships, move types, Pokédex/battle icon presentation, and Battle Hall support; all 508 target personal records now match exactly."
+    "Fairy-type batch added native type relationships, move types, Pokédex/battle icon presentation, and Battle Hall support; all 508 target personal records now match exactly.",
+    "Wild encounter data was imported into 158 source map JSON files; all 183 archive entries match the target semantically, including placeholder records generated without separate JSON files."
   ],
   "differential_analysis": {
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
@@ -248,7 +262,7 @@
       "archives_parsed": 29,
       "archives_unparsed": 1,
       "archives_with_member_changes": 26,
-      "changed_members_total": 5854
+      "changed_members_total": 4828
     },
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",

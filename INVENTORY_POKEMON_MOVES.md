@@ -9,7 +9,7 @@ Primary-source files from the official v1.3.0 release package:
 - `../reference-material/official-release/extracted/Documentation/TypeChanges.txt`
 - `../reference-material/official-release/extracted/Documentation/EvolutionChanges.txt`
 
-The observations are based on these release documents, inspection of the clean source at commit `79f40c44924565dc1e88a498db9728f633dabe01`, and a comparison against the user-provided clean and officially patched reference ROMs. The reconstructed personal record now matches the target except for its type bytes; other categories remain incomplete.
+The observations are based on these release documents, inspection of the clean source at commit `79f40c44924565dc1e88a498db9728f633dabe01`, and a comparison against the user-provided clean and officially patched reference ROMs. Current focused validators report exact target matches for personal records, learnsets, evolutions, move data, move effect scripts, move names/descriptions, and move animations. Broader engine behavior and acquisition/runtime checks remain incomplete.
 
 ## Native source mapping
 
@@ -50,4 +50,20 @@ The same move document specifies per-move numerical and effect changes (for exam
 2. Compare all 493 species and forms against normalized records extracted from the official patched ROM: stats, types, abilities/order, held items/chances, egg cycles, level/TM/tutor/egg moves, and evolutions.
 3. Extract and compare all move records, move IDs/names, battle effect scripts, type matchups, type-dependent battle logic, display text, and graphics. The official move document is not a full machine-readable ROM dump.
 4. Check for changes not covered by these four documents, especially battle mechanics and the handling of the replaced move IDs. Distinguish documented intended behavior from actual ROM behavior.
-5. After implementation, rebuild and run data-level exact comparisons, plus focused battles/evolution tests. Personal SpeciesData has been rebuilt and byte-compared against all 508 official target records; only type bytes differ. Battle/type presentation and the remaining systems have not been implemented or runtime-tested.
+5. Data-level exact comparisons now pass for all listed species/move archives. Still required are a complete ROM rebuild after the latest presentation edit, focused battle/evolution runtime tests, type-dependent engine audits, and save-compatibility checks.
+
+## Implementation update (source import complete; animation gap remains)
+
+The target ROM's packed archives were decoded and imported into the native JSON sources. The reusable importer is `tools/renegade/import_battle_species_data.py`; its source inputs are `poketool/personal/wotbl.narc`, `poketool/personal/evo.narc`, `poketool/waza/pl_waza_tbl.narc`, plus move name and description banks 647/646 from `msgdata/pl_msg.narc`.
+
+- Imported target level-up learnsets into 508 species/form source records; 503 records differed from the vanilla source. Ninety-one target records contain 21 actual moves, so the shared source cap was raised from 20 to 21 by the coordinating agent.
+- Imported 44 changed evolution arrays across the same 508 records.
+- Imported 113 changed move data records (218 fields) and all 468 target move names/descriptions, including reused move slots such as Barrage → Draining Kiss.
+- Four target animation slots had byte-identical equivalents in the existing decomp and now reuse those native scripts: Constrict/Icicle Crash (132), Barrage/Draining Kiss (140), Mist Ball/Disarming Voice (296), Sand Tomb/Bulldoze (328).
+- The three remaining target-only animation streams were reverse-assembled as native VM commands: Twister/Hurricane (239), Brine/Scald (362), and Lunar Dance/Moonblast (461). They use the existing battle animation command table and particle resources `magma_storm_spa` (480), `hydro_pump_spa` (86), and `mist_ball_spa` (313). No changed particle slot or new VM opcode was needed. `tools/renegade/disassemble_move_animation.py` turns extracted command streams into readable symbolic opcode source.
+
+Focused generation was run with the task-local Ninja toolchain for `res/pokemon/wotbl.narc`, `res/pokemon/evo.narc`, `res/moves/move_data.narc`, `res/moves/move_names.json`, `res/moves/move_descriptions.json`, and `res/moves/anim_scripts.narc`.
+
+`tools/renegade/verify_battle_species_data.py ../reference-material/rom-diff/target-filesystem build` reports exact binary matches for all 508 learnsets, all 508 evolution records, all 471 move data slots, all 501 move effect-sequence scripts, all 468 move names, all 468 move descriptions, and all 501 move animation records. The verifier exits successfully.
+
+This scope did not validate full battle engine behavior, the type-effectiveness table, save compatibility, or a full ROM build. Exact data archive equivalence does not prove complete gameplay or presentation equivalence.

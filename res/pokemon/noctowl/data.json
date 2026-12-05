@@ -7,7 +7,10 @@
         "special_attack": 106,
         "special_defense": 116
     },
-    "types": [ "TYPE_NORMAL", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 90,
     "base_exp_reward": 162,
     "ev_yields": {

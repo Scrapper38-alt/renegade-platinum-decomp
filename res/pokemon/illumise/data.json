@@ -7,7 +7,10 @@
         "special_attack": 97,
         "special_defense": 85
     },
-    "types": [ "TYPE_BUG", "TYPE_BUG" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_FAIRY"
+    ],
     "catch_rate": 150,
     "base_exp_reward": 146,
     "ev_yields": {

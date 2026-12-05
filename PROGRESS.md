@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- The checkout contains the reconstruction status documents; no gameplay source files have been changed.
+- Native source changes are present in logical, incomplete batches; the latest adds the Gen VI Fairy type, Fairy presentation, and reference-matched personal records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
 ## Baseline build and reference ROM
@@ -28,17 +28,19 @@
 - Built the unmodified upstream source as US Rev 1 and US Rev 0 and verified exact documented SHA-1 values for both revisions.
 - Applied the official patch to the user-provided clean Rev 0 ROM; the reference ROM is outside Git.
 - Added `tools/renegade/nds_diff.py` and `tools/renegade/narc_diff.py`. Initial raw comparison found 30 named NitroFS paths changed; ARM9 differs, ARM7 matches. NARC member analysis is partial and flags malformed bounds for some archives.
-- Implemented zero egg cycles and imported target stats, catch/experience values, EV yields, held items, friendship, abilities, and TM/HM compatibility into native species JSON. Rebuilt ROM matches the target personal NARC at every byte except 60 type bytes (14 at offset 6, 46 at offset 7); all 508 records were checked. Direct Ninja packaging succeeds; vanilla checksum checks are expected to fail after game data changes.
+- Implemented zero egg cycles and imported target stats, catch/experience values, EV yields, held items, friendship, abilities, TM/HM compatibility, and type IDs into native species JSON. Rebuilt personal data matches all 508 target records byte-for-byte.
+- Added Fairy type behavior, names, move types, battle effectiveness, Pokédex and battle icons, and Battle Hall selection support. The rebuilt Pokédex archive has the same 130 members as the target; its only changed members are the three Fairy type resources at indices 88–90.
+- The current US Rev 0 ROM builds successfully with Ninja. Compared with the target, ARM7 matches; ARM9, overlays, and 31 named NitroFS paths still differ. The target ROM reports revision 1 while this build reports revision 0.
 - Added category inventories: `INVENTORY_POKEMON_MOVES.md`, `INVENTORY_TRAINERS.md`, and `INVENTORY_WORLD_ITEMS.md`.
-- Wrote `RECONSTRUCTION_MANIFEST.md`, `VALIDATION_REPORT.md`, and `ARCHITECTURE.md`; all state clearly that implementation and semantic/runtime validation remain incomplete.
+- Wrote `RECONSTRUCTION_MANIFEST.md`, `VALIDATION_REPORT.md`, and `ARCHITECTURE.md`; update them as implementation and semantic/runtime validation continue.
 
 ## Next steps
 
 1. Complete parsing/normalization of every changed NARC, the ARM9, and changed overlays; explain archive bounds anomalies.
-2. Implement target Fairy types, type matchups and presentation; reconstruct all other Pokémon learnsets and evolution changes from official docs plus reference-ROM data.
+2. Reconstruct the remaining Pokémon learnsets and evolution changes from official docs plus reference-ROM data.
 3. Continue trainers, encounters, items, events, battle engine, graphics, and audio in native data/code batches with comparisons after each batch.
 4. Test runtime milestones and save migration; report all remaining differences without claiming unsupported equivalence.
 
 ## Current implementation status
 
-No gameplay implementation has started. No reconstruction changes have been made to upstream source files. The baseline build is verified and the official patched reference ROM is available outside Git.
+Gameplay implementation is partial. Pokémon personal records and the Fairy type are implemented and reference-checked; all other categories and runtime/save validation remain incomplete. The baseline build is verified and the official patched reference ROM is available outside Git.

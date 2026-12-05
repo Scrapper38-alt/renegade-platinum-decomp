@@ -10,12 +10,16 @@
 
 ## Important limitations
 
+- The latest Fairy batch closes the previous personal-record type-byte gap: all 508 records now match the target exactly. It also adds native Fairy behavior and Pokédex/Battle Hall presentation.
+- The rebuilt `resource/eng/zukan/zukan.narc` contains all 130 target members; only members 88, 89, and 90 (Fairy icon, cell, and animation data) differ from the target archive. `git diff --check` passes.
+- The current US Rev 0 ROM builds successfully through Ninja. Against the patched target, ARM7 matches; ARM9, overlays, and 31 named NitroFS paths still differ. The target ROM header reports revision 1 while this build reports revision 0.
+
 - The comparison is currently byte-level. It does not normalize embedded compression, script semantics, resource palettes, NARC ordering, or ARM relocation.
 - Initial NARC parsing reports malformed section/FAT bounds for some patched archives, and `fielddata/script/scr_seq.narc` remains unparsed. These are unresolved audit items, not evidence that the game is defective.
 - The reference output's ROM header revision byte is 1 although the clean input hash is US Rev 0.
 - The native species-data batch sets zero hatch cycles and imports target stats, catch/experience values, EV yields, held items, friendship, abilities, and TM/HM compatibility. Against clean, only `poketool/personal/pl_personal.narc` differs; 507 archive members changed.
 - `tools/renegade/verify_hatch_cycles.py` confirmed all 508 built personal records have hatchCycles=0 and the 507 changed records differ from clean only at byte 17.
-- After importing personal data, `tools/renegade/verify_personal_records.py` compared all 508 rebuilt records with the official target and found only 60 type-byte differences (offsets 6 and 7); every other byte matches exactly.
+- Before Fairy support was implemented, the personal-record verifier found 60 type-byte differences; the latest run now reports no different byte positions across all 508 records.
 - Direct Ninja ROM packaging succeeded. The `make` wrapper subsequently failed its two vanilla-only checksum checks, as expected after data changes. Its other three bundled checksum checks passed.
 - No emulator boot, playthrough, save migration, or hardware tests have been completed.
 - No claim of semantic equivalence, playability, feature coverage, or reconstruction completion is made.

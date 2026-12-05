@@ -44,8 +44,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("target_fs", type=Path, help="extracted official Renegade NitroFS root")
     ap.add_argument("rebuilt_fs", type=Path, help="extracted rebuilt NitroFS root")
-    ap.add_argument("--allowed-offset", type=int, action="append", default=[6, 7],
-                    help="byte offsets allowed to differ (repeatable; defaults to the two type IDs)")
+    ap.add_argument("--allowed-offset", type=int, action="append", default=[],
+                    help="byte offsets allowed to differ (repeatable)")
+    ap.add_argument("--allow-type-differences", action="store_true",
+                    help="allow the two species type bytes to differ")
     args = ap.parse_args()
     name = Path("poketool/personal/pl_personal.narc")
     target = archive_members(args.target_fs / name)
@@ -53,6 +55,8 @@ def main() -> None:
     if len(target) != len(built):
         raise SystemExit(f"species record count mismatch: target={len(target)}, rebuilt={len(built)}")
     allowed = set(args.allowed_offset)
+    if args.allow_type_differences:
+        allowed.update((6, 7))
     offsets = Counter()
     mismatches = []
     for i, (a, b) in enumerate(zip(target, built)):

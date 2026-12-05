@@ -166,7 +166,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("reference_fs", type=Path, help="extracted official Renegade NitroFS root")
     ap.add_argument("--dry-run", action="store_true", help="report differences without writing JSON")
-    ap.add_argument("--include-types", action="store_true", help="also import types (type ID 9 currently maps to TYPE_MYSTERY)")
+    ap.add_argument("--include-types", action="store_true", help="also import primary and secondary types")
     args = ap.parse_args()
     records = narc_members(args.reference_fs / "poketool/personal/pl_personal.narc")
     paths = source_paths()

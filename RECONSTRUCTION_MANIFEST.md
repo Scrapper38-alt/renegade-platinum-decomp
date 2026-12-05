@@ -1,6 +1,6 @@
 # Renegade Platinum Reconstruction Manifest
 
-Status: first native data batch implemented; the overall reconstruction and semantic validation remain incomplete.
+Status: personal-record and Fairy-type batches implemented; the overall reconstruction and semantic/runtime validation remain incomplete.
 
 ## Baseline and references
 
@@ -33,7 +33,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | `poketool/icongra/pl_poke_icon.narc` | 585336 | 585336 | 539 / 547 | Not implemented; semantic comparison pending |
 | `poketool/personal/evo.narc` | 26468 | 26468 | 44 / 508 | Not implemented; semantic comparison pending |
 | `poketool/personal/personal.narc` | 26104 | — | — | Not implemented; semantic comparison pending |
-| `poketool/personal/pl_personal.narc` | 26468 | 26468 | 507 / 508 | Not implemented; semantic comparison pending |
+| `poketool/personal/pl_personal.narc` | 26468 | 26468 | 507 / 508 | Native personal data matches all 508 target records exactly |
 | `poketool/personal/wotbl.narc` | 19168 | 23000 | 503 / 508 | Not implemented; semantic comparison pending |
 | `poketool/poke_edit/pl_poke_data.narc` | 44028 | 44028 | 1 / 1 | Not implemented; semantic comparison pending |
 | `poketool/pokegra/height.narc` | 23108 | 23108 | 369 / 1976 | Not implemented; semantic comparison pending |
@@ -43,7 +43,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | `poketool/trgra/trfgra.narc` | 1529600 | 1529308 | 3 / 525 | Not implemented; semantic comparison pending |
 | `poketool/trmsg/trtbl.narc` | 10048 | 10048 | 1 / 1 | Not implemented; semantic comparison pending |
 | `poketool/waza/pl_waza_tbl.narc` | 11356 | 11356 | 117 / 471 | Not implemented; semantic comparison pending |
-| `resource/eng/zukan/zukan.narc` | 73968 | 73788 | 3 / 130 | Not implemented; semantic comparison pending |
+| `resource/eng/zukan/zukan.narc` | 73968 | 73788 | 3 / 130 | Fairy icon, cell, and animation data added; only members 88–90 differ from target |
 | `wazaeffect/effectdata/waza_particle.narc` | 2419092 | 2419092 | 1 / 485 | Not implemented; semantic comparison pending |
 | `wazaeffect/we.arc` | 255820 | 256924 | 24 / 501 | Not implemented; semantic comparison pending |
 
@@ -53,25 +53,26 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 - The raw NitroFS comparison finds 30 changed paths and 197 changed FAT entries. The latter includes at least one path removal and subsequent file-ID shifts; use named-path comparison for content conclusions.
 - Logical member comparison parsed 28 NARC archives; one (`fielddata/script/scr_seq.narc`) has malformed section bounds for the current parser. Three archives also contain out-of-range FAT entries in the target output. These require independent format inspection.
 - The modified ARM9 and overlays are not yet diffed semantically against source/assembly. No claim has been made that only the 30 paths are modified.
-- No gameplay implementation or runtime validation has yet been completed. Every category remains incomplete.
+- Gameplay implementation is partial; no runtime validation has yet been completed. Every category remains incomplete.
 
 ## Implemented batch
 
 - Official `PokemonChanges.txt` says every Pokémon has zero egg cycles. Set `hatch_cycles` to 0 in all 508 native species/form records (`res/pokemon/**/data.json`); 507 records changed.
 - Decoded the official target `pl_personal.narc` and imported stats, catch rate, base experience, EV yields, held items, friendship, abilities, and TM/HM masks into 491 native records with `tools/renegade/sync_personal_data.py`.
 - `tools/renegade/verify_hatch_cycles.py` confirms the rebuilt `pl_personal.narc` contains 508 records with byte 17 zero; 507 records differ from the clean ROM only at byte 17.
-- `tools/renegade/verify_personal_records.py` compares all 508 built records with the official target: only type bytes 6 and 7 differ (14 and 46 occurrences); all other record bytes match exactly. Type changes remain to be implemented.
-- The current US Rev 0 build SHA-1 is `17a52c128da83cca65f437443b548a259c7e941d`. The direct ROM target builds successfully. The upstream `make` wrapper then runs vanilla checksum checks, which fail as expected for a modified ROM.
+- `tools/renegade/verify_personal_records.py` compares all 508 built records with the official target with no different byte positions after the Fairy species types were imported.
+- The Fairy type is registered at the former Mystery type ID; native battle effectiveness, Fairy move types, Hidden Power skipping, Curse handling, type labels, and Pokédex/Battle Hall presentation were updated. The rebuilt Pokédex archive has the same 130 members as the target and differs only at the Fairy resource members 88–90.
+- The current US Rev 0 build SHA-1 is recorded in `RECONSTRUCTION_MANIFEST.json` and is regenerated after every batch. The direct ROM target builds successfully. The upstream `make` wrapper then runs vanilla checksum checks, which fail as expected for a modified ROM.
 
 ## Category status
 
 | Category | Status | Native source areas |
 | --- | --- | --- |
-| Pokémon records and evolutions | Personal records match reference except type IDs; evolutions and learnsets beyond TM/HM remain open | `res/pokemon/*/data.json`, `tools/dataproc/src/speciesproc.c` |
-| Moves and battle engine | Docs mapped, binary diff started; unimplemented | `res/moves/*/data.json`, `src/battle/`, move scripts |
+| Pokémon records and evolutions | Personal records match reference exactly; evolutions and learnsets beyond TM/HM remain open | `res/pokemon/*/data.json`, `tools/dataproc/src/speciesproc.c` |
+| Moves and battle engine | Fairy move types and Fairy chart behavior implemented; other move and battle changes remain open | `res/moves/*/data.json`, `src/battle/`, move scripts |
 | Trainers | Docs mapped, raw archive diff started; unimplemented | `res/trainers/data/*.json`, trainer scripts |
 | Encounters and availability | Docs mapped, raw archive diff started; unimplemented | `res/field/maps/*/encounters.json`, events and scripts |
 | Items and economy | Docs mapped, raw archive diff started; unimplemented | `res/items/data/*.json`, shop and map scripts |
 | NPCs, maps, story events | Docs mapped, raw archive diff started; unimplemented | `res/field/maps/*/{events.json,scripts.s}`, common scripts |
-| Presentation/resources | Raw path diff started; unimplemented | `res/graphics/`, `res/text/`, audio assets |
+| Presentation/resources | Fairy icons and Pokédex type entries implemented; remaining presentation changes open | `res/graphics/`, `res/text/`, audio assets |
 | Save compatibility | Not tested | save serialization/runtime |

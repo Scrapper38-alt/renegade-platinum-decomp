@@ -1,8 +1,10 @@
 {
-	"labelEnabled":	true,
+	"labelEnabled":	false,
+	"dontPadKbec":	false,
 	"extended":	true,
 	"vramTransferEnabled":	false,
-	"cellCount":	18,
+	"ucatEnabled":	false,
+	"cellCount":	19,
 	"mappingType":	2,
 	"cells":	[{
 			"cellAttrs":	{
@@ -925,15 +927,15 @@
 		}, {
 			"cellAttrs":	{
 				"hFlip":	false,
-				"vFlip":	true,
+				"vFlip":	false,
 				"hvFlip":	false,
 				"boundingRect":	true,
-				"boundingSphereRadius":	24
+				"boundingSphereRadius":	7
 			},
-			"maxX":	73,
-			"maxY":	15,
-			"minX":	-86,
-			"minY":	-36,
+			"maxX":	23,
+			"maxY":	7,
+			"minX":	-24,
+			"minY":	-8,
 			"oamCount":	6,
 			"OAM":	[{
 					"Attr0":	{
@@ -967,7 +969,7 @@
 					},
 					"Attr1":	{
 						"XCoordinate":	-22,
-						"RotationScaling":	16,
+						"RotationScaling":	0,
 						"Size":	3
 					},
 					"Attr2":	{
@@ -1056,7 +1058,59 @@
 						"Palette":	4
 					}
 				}]
-		}],
-	"labels":	["CellAnime0", "CellAnime1", "CellAnime2", "CellAnime3", "CellAnime4", "CellAnime5", "CellAnime6", "CellAnime7", "CellAnime8", "CellAnime9", "CellAnime10", "CellAnime11", "CellAnime12", "CellAnime13", "CellAnime14", "CellAnime15", "CellAnime16", "CellAnime21"],
-	"labelCount":	18
+		}, {
+			"cellAttrs":	{
+				"hFlip":	false,
+				"vFlip":	true,
+				"hvFlip":	false,
+				"boundingRect":	true,
+				"boundingSphereRadius":	24
+			},
+			"maxX":	73,
+			"maxY":	15,
+			"minX":	-86,
+			"minY":	-36,
+			"oamCount":	2,
+			"OAM":	[{
+					"Attr0":	{
+						"YCoordinate":	-8,
+						"Rotation":	false,
+						"SizeDisable":	false,
+						"Mode":	0,
+						"Mosaic":	false,
+						"Colours":	16,
+						"Shape":	0
+					},
+					"Attr1":	{
+						"XCoordinate":	8,
+						"RotationScaling":	0,
+						"Size":	1
+					},
+					"Attr2":	{
+						"CharName":	74,
+						"Priority":	0,
+						"Palette":	3
+					}
+				}, {
+					"Attr0":	{
+						"YCoordinate":	-8,
+						"Rotation":	false,
+						"SizeDisable":	false,
+						"Mode":	0,
+						"Mosaic":	false,
+						"Colours":	16,
+						"Shape":	1
+					},
+					"Attr1":	{
+						"XCoordinate":	-24,
+						"RotationScaling":	0,
+						"Size":	2
+					},
+					"Attr2":	{
+						"CharName":	75,
+						"Priority":	0,
+						"Palette":	3
+					}
+				}]
+		}]
 }

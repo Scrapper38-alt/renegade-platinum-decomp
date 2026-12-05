@@ -885,6 +885,7 @@ void ApplyCellsToImage(char *cellFilePath, struct Image *image, bool toPNG, bool
     int scanHeight = -1;
     int tileMask[outputHeight * outputWidth]; // check for unused (starting) tiles
     memset(tileMask, 0, outputHeight * outputWidth * sizeof(int));
+    int requiredTiles = 0;
     for (int i = 0; i < options->cellCount; i++)
     {
         if (options->cells[i]->oamCount == 0)
@@ -922,6 +923,7 @@ void ApplyCellsToImage(char *cellFilePath, struct Image *image, bool toPNG, bool
                 y = SnapToTile(y);
             }
 
+
             int pixelOffset = 0;
             switch (options->mappingType)
             {
@@ -942,6 +944,12 @@ void ApplyCellsToImage(char *cellFilePath, struct Image *image, bool toPNG, bool
             if (options->vramTransferEnabled)
             {
                 pixelOffset += options->transferData[i]->sourceDataOffset;
+            }
+            int tileOffset = pixelOffset * (image->bitDepth == 8 ? 2 : 1) / (image->bitDepth == 4 ? 32 : 64);
+            int oamTiles = oamdim.width * oamdim.height;
+            if (tileOffset + oamTiles > requiredTiles)
+            {
+                requiredTiles = tileOffset + oamTiles;
             }
             if (tileMask[pixelOffset] && !noSkip)
             {
@@ -999,6 +1007,11 @@ void ApplyCellsToImage(char *cellFilePath, struct Image *image, bool toPNG, bool
         {
             scanHeight += cellHeight;
         }
+    }
+
+    if (requiredTiles > numTiles)
+    {
+        numTiles = requiredTiles;
     }
 
     free(image->pixels);

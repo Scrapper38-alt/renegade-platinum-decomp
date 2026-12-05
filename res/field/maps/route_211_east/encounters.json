@@ -2,71 +2,71 @@
     "land_rate": 30,
     "land_encounters": [
         {
-            "level": 27,
+            "level": 18,
             "species": "SPECIES_MEDITITE"
         },
         {
-            "level": 28,
-            "species": "SPECIES_GRAVELER"
+            "level": 18,
+            "species": "SPECIES_SWABLU"
         },
         {
-            "level": 28,
+            "level": 18,
+            "species": "SPECIES_MACHOP"
+        },
+        {
+            "level": 19,
             "species": "SPECIES_MEDITITE"
         },
         {
-            "level": 29,
-            "species": "SPECIES_MEDITITE"
+            "level": 19,
+            "species": "SPECIES_MACHOP"
         },
         {
-            "level": 28,
-            "species": "SPECIES_CHINGLING"
+            "level": 18,
+            "species": "SPECIES_BAGON"
         },
         {
-            "level": 29,
-            "species": "SPECIES_MACHOKE"
+            "level": 18,
+            "species": "SPECIES_TEDDIURSA"
         },
         {
-            "level": 30,
-            "species": "SPECIES_CHINGLING"
+            "level": 18,
+            "species": "SPECIES_NATU"
         },
         {
-            "level": 29,
-            "species": "SPECIES_BRONZOR"
+            "level": 18,
+            "species": "SPECIES_TEDDIURSA"
         },
         {
-            "level": 30,
-            "species": "SPECIES_MACHOKE"
+            "level": 18,
+            "species": "SPECIES_NATU"
         },
         {
-            "level": 29,
-            "species": "SPECIES_BRONZOR"
+            "level": 18,
+            "species": "SPECIES_TEDDIURSA"
         },
         {
-            "level": 30,
-            "species": "SPECIES_MACHOKE"
-        },
-        {
-            "level": 29,
-            "species": "SPECIES_BRONZOR"
+            "level": 18,
+            "species": "SPECIES_NATU"
         }
     ],
     "swarms": [
         "SPECIES_MEDITITE",
-        "SPECIES_GRAVELER"
+        "SPECIES_SWABLU"
     ],
     "day": [
-        "SPECIES_MEDITITE",
+        "SPECIES_MACHOP",
         "SPECIES_MEDITITE"
     ],
     "night": [
-        "SPECIES_ZUBAT",
-        "SPECIES_NOCTOWL"
+        "SPECIES_MACHOP",
+        "SPECIES_MEDITITE"
     ],
     "radar": [
-        "SPECIES_CHINGLING",
-        "SPECIES_MACHOKE",
-        "SPECIES_MACHOKE",
-        "SPECIES_BRONZOR"
+        "SPECIES_TYROGUE",
+        "SPECIES_TYROGUE",
+        "SPECIES_TYROGUE",
+        "SPECIES_TYROGUE"
     ],
     "rate_form0": 100,
     "rate_form1": 100,
@@ -75,24 +75,24 @@
     "rate_form4": 0,
     "unown_table": 0,
     "ruby": [
-        "SPECIES_MACHOKE",
-        "SPECIES_BRONZOR"
+        "SPECIES_TEDDIURSA",
+        "SPECIES_NATU"
     ],
     "sapphire": [
-        "SPECIES_MACHOKE",
-        "SPECIES_BRONZOR"
+        "SPECIES_TEDDIURSA",
+        "SPECIES_NATU"
     ],
     "emerald": [
-        "SPECIES_MACHOKE",
-        "SPECIES_BRONZOR"
+        "SPECIES_TEDDIURSA",
+        "SPECIES_NATU"
     ],
     "firered": [
-        "SPECIES_MACHOKE",
-        "SPECIES_BRONZOR"
+        "SPECIES_TEDDIURSA",
+        "SPECIES_NATU"
     ],
     "leafgreen": [
-        "SPECIES_MACHOKE",
-        "SPECIES_BRONZOR"
+        "SPECIES_TEDDIURSA",
+        "SPECIES_NATU"
     ],
     "surf_rate": 0,
     "surf_encounters": [

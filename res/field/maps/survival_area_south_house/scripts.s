@@ -12,7 +12,7 @@ SurvivalAreaSouthHouse_BlackBelt:
     GoToIfSet FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42, SurvivalAreaSouthHouse_ExplainFacade
     Message SurvivalAreaSouthHouse_Text_YouWantTM
     SetVar VAR_0x8004, ITEM_TM42
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SurvivalAreaSouthHouse_BagIsFull
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42

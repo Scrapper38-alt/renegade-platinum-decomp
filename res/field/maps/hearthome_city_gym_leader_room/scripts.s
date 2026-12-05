@@ -87,7 +87,7 @@ HearthomeGym_FantinaMain:
 
 HearthomeGym_FantinaTryGiveTM65:
     SetVar VAR_0x8004, ITEM_TM65
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, HearthomeGym_FantinaCannotGiveTM65
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_FANTINA_TM65

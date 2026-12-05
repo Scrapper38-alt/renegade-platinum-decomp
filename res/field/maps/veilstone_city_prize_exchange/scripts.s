@@ -26,21 +26,27 @@ VeilstoneCityPrizeExchange_TryBuyPrize:
     GoToIfEq VAR_RESULT, MENU_CANCEL, VeilstoneCityPrizeExchange_DontBuyAPrize
     GoToIfEq VAR_RESULT, VAR_MAP_LOCAL_0x01, VeilstoneCityPrizeExchange_DontBuyAPrize
     GetGameCornerPrizeData VAR_RESULT, VAR_0x8000, VAR_0x8001
+    SetVar VAR_0x8002, 1
     CallIfLt VAR_0x8000, ITEM_TM01, VeilstoneCityPrizeExchange_IsYourChoiceThisItem
     CallIfGe VAR_0x8000, ITEM_TM01, VeilstoneCityPrizeExchange_IsYourChoiceThisTM
+    CallIfGe VAR_0x8000, ITEM_TM01, VeilstoneCityPrizeExchange_SetTMQuantity
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, VeilstoneCityPrizeExchange_TryBuyPrize
     HasCoins VAR_RESULT, VAR_0x8001
     GoToIfEq VAR_RESULT, FALSE, VeilstoneCityPrizeExchange_NotEnoughCoins
-    GoToIfCannotFitItem VAR_0x8000, 1, VAR_RESULT, VeilstoneCityPrizeExchange_NoRoomAvailable
+    GoToIfCannotFitItem VAR_0x8000, VAR_0x8002, VAR_RESULT, VeilstoneCityPrizeExchange_NoRoomAvailable
     Message VeilstoneCityPrizeExchange_Text_HereYouGo
-    AddItem VAR_0x8000, 1, VAR_RESULT
+    AddItem VAR_0x8000, VAR_0x8002, VAR_RESULT
     SubtractCoins VAR_0x8001
     UpdateCoinDisplay
     PlaySE SEQ_SE_DP_REGI_sseq
     WaitSE SEQ_SE_DP_REGI_sseq
     GoTo VeilstoneCityPrizeExchange_TryBuyPrize
     End
+
+VeilstoneCityPrizeExchange_SetTMQuantity:
+    SetVar VAR_0x8002, 99
+    Return
 
 VeilstoneCityPrizeExchange_DontBuyAPrize:
     Message VeilstoneCityPrizeExchange_Text_OhIsThatSo

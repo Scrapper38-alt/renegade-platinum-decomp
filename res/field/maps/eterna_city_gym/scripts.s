@@ -87,7 +87,7 @@ EternaGym_Gardenia:
 
 EternaGym_GardeniaTryGiveTM86Again:
     SetVar VAR_0x8004, ITEM_TM86
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, EternaGym_GardeniaGiveTM86BagFullAgain
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_GARDENIA_TM86
@@ -115,7 +115,7 @@ EternaGym_Gardenia_AlreadyHaveForestbadge:
 
 EternaGym_GardeniaGiveTM86:
     SetVar VAR_0x8004, ITEM_TM86
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, EternaGym_GardeniaGiveTM86BagFull
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_GARDENIA_TM86

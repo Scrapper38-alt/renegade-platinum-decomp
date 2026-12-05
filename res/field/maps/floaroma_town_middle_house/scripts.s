@@ -32,7 +32,7 @@ FloaromaTownMiddleHouse_IJustLikeWeirdThings:
 FloaromaTownMiddleHouse_HeresTMForPluck:
     Message FloaromaTownMiddleHouse_Text_HeresTMForPluck
     SetVar VAR_0x8004, ITEM_TM88
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, FloaromaTownMiddleHouse_BagIsFull
     SetFlag FLAG_RECEIVED_FLOAROMA_TOWN_MIDDLE_HOUSE_TM88
     CallCommonScript CommonScript_AddItemQuantityNoLineFeed

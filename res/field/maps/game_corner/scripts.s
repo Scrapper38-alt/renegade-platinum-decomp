@@ -196,7 +196,7 @@ GameCorner_CoinsClerk_Cancel:
 
 GameCorner_CoinsClerk_CheckIfCanGiveTM64:
     SetVar VAR_0x8004, ITEM_TM64
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, GameCorner_CoinsClerk_SaveTM64
     GoTo GameCorner_CoinsClerk_TenStraightBonusRounds
     End

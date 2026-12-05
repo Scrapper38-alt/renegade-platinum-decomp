@@ -50,7 +50,7 @@ CanalaveGym_Byron:
 
 CanalaveGym_ByronTryGiveTM91:
     SetVar VAR_0x8004, ITEM_TM91
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, CanalaveGym_ByronCannotGiveTM91
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_BYRON_TM91

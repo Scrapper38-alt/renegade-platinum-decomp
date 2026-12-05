@@ -964,7 +964,7 @@ VeilstoneCity_Roughneck2:
     GoToIfSet FLAG_RECEIVED_VEILSTONE_CITY_TM63, VeilstoneCity_EmbargoMakesItemsUnusable
     Message VeilstoneCity_Text_VeilstoneIsTheCityOfStone
     SetVar VAR_0x8004, ITEM_TM63
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, VeilstoneCity_BagIsFull
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_VEILSTONE_CITY_TM63

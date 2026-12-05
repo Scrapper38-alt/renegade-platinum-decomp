@@ -1,10 +1,10 @@
 {
-  "name": "Point Card",
-  "plural": "Point Cards",
+  "name": "Silver Wing",
+  "plural": "Silver Wings",
   "article": "a",
   "description": [
-    "A card that lists the Battle Points\n",
-    "you have earned.\n"
+    "A strange, silvery feather that\n",
+    "sparkles."
   ],
   "icon": {
     "sprite": "point_card_NCGR",

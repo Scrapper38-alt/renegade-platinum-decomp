@@ -48,7 +48,7 @@ VeilstoneGym_Maylene:
 
 VeilstoneGym_MayleneTryGiveTM60:
     SetVar VAR_0x8004, ITEM_TM60
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, VeilstoneGym_MayleneCannotGiveTM60
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_MAYLENE_TM60

@@ -1,11 +1,11 @@
 {
-  "name": "Coupon 1",
-  "plural": "Coupon 1s",
+  "name": "Red Orb",
+  "plural": "Red Orbs",
   "article": "a",
   "description": [
-    "A coupon to be exchanged for a\n",
-    "Pokémon Watch (Pokétch for short).\n",
-    "Three coupons are needed."
+    "A shiny red orb that is said to have a\n",
+    "legend tied to it. It’s known to have a\n",
+    "deep connection with the Hoenn region."
   ],
   "icon": {
     "sprite": "coupon_1_NCGR",

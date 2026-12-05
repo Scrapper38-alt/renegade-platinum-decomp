@@ -19,7 +19,7 @@ Route211East_AceTrainerM:
     WaitMovement
     Message Route211East_Text_YouStartledMe
     SetVar VAR_0x8004, ITEM_TM77
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Route211East_BagIsFull
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_ROUTE_211_EAST_TM77

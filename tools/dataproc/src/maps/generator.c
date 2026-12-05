@@ -193,11 +193,14 @@ static void ProcMapEvents(FILE *build, Buffer *globalScriptLabels, const char **
     Buffer_Push(&implicitInputs, const char*, mapprocPath);
     Buffer_Append(&implicitInputs, globalScriptLabels->data, globalScriptLabels->size);
 
+    char *qEnumFile = Build_QuoteValue(enumFile);
+    char *qBaseDir  = Build_QuoteValue(baseDir);
+
     BUILD_EDGE(build,
         .rule = &rMapproc,
         .vars = BUILD_VARS(
-            BUILD_VAR("enumfile", enumFile),
-            BUILD_VAR("basedir",  baseDir)
+            BUILD_VAR("enumfile", qEnumFile),
+            BUILD_VAR("basedir",  qBaseDir)
         ),
 
         .outputs         = BUILD_PATHS(outEventsArchive),
@@ -206,6 +209,8 @@ static void ProcMapEvents(FILE *build, Buffer *globalScriptLabels, const char **
         .implicitOutputs = implicitOutputs,
     );
 
+    free(qEnumFile);
+    free(qBaseDir);
     free(implicitInputs.data); // only the pointer-array, not the contents
 }
 

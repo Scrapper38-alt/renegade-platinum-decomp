@@ -45,7 +45,7 @@ OreburghGym_Roark:
 
 OreburghGym_RoarkGiveTM76:
     SetVar VAR_0x8004, ITEM_TM76
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, OreburghGym_RoarkGiveTM76BagFull
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_ROARK_TM76

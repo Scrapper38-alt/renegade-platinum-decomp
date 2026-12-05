@@ -13,7 +13,7 @@ CanalaveCitySoutheastHouse_AceTrainerF:
     GoToIfSet FLAG_RECEIVED_CANALAVE_CITY_SOUTHEAST_HOUSE_TM48, CanalaveCitySoutheastHouse_ExplainSkillSwap
     Message CanalaveCitySoutheastHouse_Text_IFoundThis
     SetVar VAR_0x8004, ITEM_TM48
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, CanalaveCitySoutheastHouse_BagIsFull
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_CANALAVE_CITY_SOUTHEAST_HOUSE_TM48

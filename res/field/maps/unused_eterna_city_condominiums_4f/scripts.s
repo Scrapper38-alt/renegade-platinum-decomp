@@ -12,7 +12,7 @@ EternaCityCondominiums4F_ExpertF:
     GoToIfSet FLAG_RECEIVED_UNUSED_ETERNA_CITY_CONDOMINIUMS_4F_TM04, EternaCityCondominiums4F_LongHistory
     Message EternaCityCondominiums4F_Text_HadTMLongTimeNow
     SetVar VAR_0x8004, ITEM_TM04
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, EternaCityCondominiums4F_BagIsFull
     SetFlag FLAG_RECEIVED_UNUSED_ETERNA_CITY_CONDOMINIUMS_4F_TM04
     CallCommonScript CommonScript_AddItemQuantityNoLineFeed

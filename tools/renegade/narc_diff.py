@@ -10,16 +10,29 @@ import struct
 from pathlib import Path
 
 
-def parse_narc(blob: bytes) -> tuple[list[dict], list[dict]]:
+def parse_narc(blob: bytes) -> tuple[list[dict], list[dict], list[dict]]:
     """Return member hashes and FAT entries outside the declared FIMG payload."""
     if len(blob) < 16 or blob[:4] != b"NARC":
         raise ValueError("not a standard NARC archive")
     declared = struct.unpack_from("<I", blob, 8)[0]
     cursor = struct.unpack_from("<H", blob, 0x0C)[0]
     fat = fimg = None
+    issues = []
     for _ in range(struct.unpack_from("<H", blob, 0x0E)[0]):
         tag = blob[cursor:cursor + 4]
         size = struct.unpack_from("<I", blob, cursor + 4)[0]
+        if tag in (b"GMIF", b"FIMG") and size >= 8 and cursor + size > len(blob) and cursor + 8 <= len(blob):
+            # Some target ROM archives declare trailing zero padding that the
+            # ROM's NitroFS FAT omits. Keep the available payload and report
+            # the malformed section; the member FAT is validated below.
+            fimg = blob[cursor + 8:]
+            issues.append({
+                "section": tag.decode("ascii"),
+                "declared_size": size,
+                "available_size": len(blob) - cursor,
+            })
+            cursor = len(blob)
+            break
         if size < 8 or cursor + size > len(blob):
             raise ValueError("invalid NARC section size")
         if tag in (b"BTAF", b"FATB"):
@@ -40,7 +53,6 @@ def parse_narc(blob: bytes) -> tuple[list[dict], list[dict]]:
             continue
         data = fimg[start:end]
         parsed.append({"index": i, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()})
-    issues = []
     if declared != len(blob):
         issues.append({"declared_size": declared, "actual_size": len(blob)})
     return parsed, invalid, issues

@@ -3,16 +3,15 @@
   "plural": "TM85s",
   "article": "a",
   "description": [
-    "An attack that works only on a\n",
-    "sleeping foe. It absorbs half the\n",
-    "damage caused to heal the user’s HP."
+    "The user damages opposing Pokémon\n",
+    "by emitting a powerful flash."
   ],
   "icon": {
     "sprite": "tm_NCGR",
     "palette": "tm_psychic_NCLR"
   },
   "gbaID": "GBA_ITEM_NONE",
-  "price": 3000,
+  "price": 0,
   "effectParam": 0,
   "holdEffect": "HOLD_EFFECT_NONE",
   "pluckEffect": "PLUCK_EFFECT_NONE",
@@ -27,5 +26,5 @@
   "fieldUseFunc": "ITEM_USE_FUNC_TM_HM",
   "battleUseCategory": "BATTLE_USE_CATEGORY_NONE",
   "itemUseParams": null,
-  "teachesMove": "MOVE_DREAM_EATER"
+  "teachesMove": "MOVE_LUSTER_PURGE"
 }

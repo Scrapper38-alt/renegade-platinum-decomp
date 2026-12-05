@@ -56,7 +56,7 @@ SunyshoreGymRoom3_Volkner:
 
 SunyshoreGymRoom3_VolknerTryGiveTM57:
     SetVar VAR_0x8004, ITEM_TM57
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SunyshoreGymRoom3_VolknerCannotGiveTM57
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_VOLKNER_TM57

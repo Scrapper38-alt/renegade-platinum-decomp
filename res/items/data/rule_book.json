@@ -1,11 +1,10 @@
 {
-  "name": "Rule Book",
-  "plural": "Rule Books",
+  "name": "Rainbow Wing",
+  "plural": "Rainbow Wings",
   "article": "a",
   "description": [
-    "It lists the rules for holding battles.\n",
-    "For linked battles, you may choose\n",
-    "which set of rules you wish to use."
+    "A mystical rainbow feather that\n",
+    "sparkles."
   ],
   "icon": {
     "sprite": "rule_book_NCGR",

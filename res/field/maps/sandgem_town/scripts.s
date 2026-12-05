@@ -450,7 +450,7 @@ SandgemTown_OnFrame_ExitLab:
     WaitMovement
     Message SandgemTown_Text_TakeThisAsWell
     SetVar VAR_0x8004, ITEM_TM27
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     CallCommonScript CommonScript_AddItemQuantity
     Message SandgemTown_Text_ContainsTheMoveReturn
     CloseMessage

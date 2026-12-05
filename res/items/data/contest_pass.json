@@ -1,30 +1,30 @@
 {
-  "name": "Contest Pass",
-  "plural": "Contest Passes",
-  "article": "a",
+  "name": "Ice Stone",
+  "plural": "Ice Stones",
+  "article": "an",
   "description": [
-    "The pass required for entering Pokémon\n",
-    "Contests. It has a drawing of an award\n",
-    "ribbon on it."
+    "A peculiar stone that can make certain\n",
+    "species of Pokémon evolve. It has an\n",
+    "unmistakable snowflake pattern."
   ],
   "icon": {
     "sprite": "contest_pass_NCGR",
     "palette": "contest_pass_NCLR"
   },
   "gbaID": "GBA_ITEM_CONTEST_PASS",
-  "price": 0,
+  "price": 2100,
   "effectParam": 0,
   "holdEffect": "HOLD_EFFECT_NONE",
   "pluckEffect": "PLUCK_EFFECT_NONE",
   "flingEffect": "FLING_EFFECT_NONE",
-  "flingPower": 0,
+  "flingPower": 30,
   "naturalGiftPower": 0,
   "naturalGiftType": null,
-  "preventToss": true,
+  "preventToss": false,
   "canRegister": false,
-  "fieldPocket": "POCKET_KEY_ITEMS",
+  "fieldPocket": "POCKET_ITEMS",
   "battlePocket": "BATTLE_POCKET_MASK_NONE",
-  "fieldUseFunc": "ITEM_USE_FUNC_NONE",
+  "fieldUseFunc": "ITEM_USE_FUNC_EVO_STONE",
   "battleUseCategory": "BATTLE_USE_CATEGORY_NONE",
-  "itemUseParams": null
+  "itemUseParams": {}
 }

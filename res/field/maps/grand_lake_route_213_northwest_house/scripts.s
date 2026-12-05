@@ -14,7 +14,7 @@ GrandLakeRoute213NorthwestHouse_Clown:
     GoToIfSet FLAG_RECEIVED_GRAND_LAKE_ROUTE_213_NORTHWEST_HOUSE_TM92, GrandLakeRoute213NorthwestHouse_ExplainTrickRoom
     Message GrandLakeRoute213NorthwestHouse_Text_TravelingTroupe
     SetVar VAR_0x8004, ITEM_TM92
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, GrandLakeRoute213NorthwestHouse_BagIsFull
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_GRAND_LAKE_ROUTE_213_NORTHWEST_HOUSE_TM92

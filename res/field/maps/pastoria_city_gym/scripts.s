@@ -73,7 +73,7 @@ PastoriaGym_Wake:
 
 PastoriaGym_WakeTryGiveTM55:
     SetVar VAR_0x8004, ITEM_TM55
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, PastoriaGym_WakeCannotGiveTM55
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_WAKE_TM55

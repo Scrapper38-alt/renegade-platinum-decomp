@@ -1,11 +1,11 @@
 {
-  "name": "Coupon 3",
-  "plural": "Coupon 3s",
+  "name": "Jade Orb",
+  "plural": "Jade Orbs",
   "article": "a",
   "description": [
-    "A coupon to be exchanged for a\n",
-    "Pokémon Watch (Pokétch for short).\n",
-    "Three coupons are needed."
+    "A shiny green orb that is said to have a\n",
+    "legend tied to it. It’s known to have a\n",
+    "deep connection with the Hoenn region."
   ],
   "icon": {
     "sprite": "coupon_3_NCGR",

@@ -1,10 +1,11 @@
 {
-  "name": "Seal Bag",
-  "plural": "Seal Bags",
+  "name": "GS Ball",
+  "plural": "Covenant Orbs",
   "article": "a",
   "description": [
-    "A tiny bag that can hold ten Seals for\n",
-    "decorating Poké Balls."
+    "A mysterious gold and silver Poké Ball\n",
+    "that is impossible to open.\n",
+    "Its purpose remains a mystery."
   ],
   "icon": {
     "sprite": "seal_bag_NCGR",

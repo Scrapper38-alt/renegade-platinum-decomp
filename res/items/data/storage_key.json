@@ -1,11 +1,11 @@
 {
-  "name": "Storage Key",
-  "plural": "Storage Keys",
+  "name": "Odd Invitation",
+  "plural": "Odd Invitations",
   "article": "a",
   "description": [
-    "The key to Team Galactic’s sinister\n",
-    "warehouse located at the edge of\n",
-    "Veilstone City."
+    "A mysterious invitation given to you by\n",
+    "a nurse. It says to meet somebody at\n",
+    "the Gate."
   ],
   "icon": {
     "sprite": "storage_key_NCGR",

@@ -3,16 +3,16 @@
   "plural": "TM62s",
   "article": "a",
   "description": [
-    "The foe is attacked with powdery\n",
-    "scales blown by wind. It may also\n",
-    "raise all the user’s stats."
+    "The user vibrates its wings to generate\n",
+    "a damaging sound wave. It may also\n",
+    "lower the foe’s Sp. Def stat."
   ],
   "icon": {
     "sprite": "tm_NCGR",
     "palette": "tm_bug_NCLR"
   },
   "gbaID": "GBA_ITEM_NONE",
-  "price": 3000,
+  "price": 0,
   "effectParam": 0,
   "holdEffect": "HOLD_EFFECT_NONE",
   "pluckEffect": "PLUCK_EFFECT_NONE",
@@ -27,5 +27,5 @@
   "fieldUseFunc": "ITEM_USE_FUNC_TM_HM",
   "battleUseCategory": "BATTLE_USE_CATEGORY_NONE",
   "itemUseParams": null,
-  "teachesMove": "MOVE_SILVER_WIND"
+  "teachesMove": "MOVE_BUG_BUZZ"
 }

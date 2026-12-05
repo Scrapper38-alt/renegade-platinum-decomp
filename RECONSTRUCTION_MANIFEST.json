@@ -1,0 +1,204 @@
+{
+  "project": "Pokémon Renegade Platinum",
+  "target_version": "1.3.0 Complete",
+  "language": "English",
+  "base_repository": "pret/pokeplatinum",
+  "base_commit": "79f40c44924565dc1e88a498db9728f633dabe01",
+  "status": "baseline_verified_initial_differential_in_progress",
+  "reference_package": {
+    "status": "acquired_official_v1.3.0",
+    "source": "Drayano's Project Pokémon release post and linked Google Drive folder",
+    "archive_path_outside_git": "../reference-material/official-release/RenegadePlatinumV130.zip",
+    "archive_sha256": "6f66647d134b19369157876879ef9a90458dba0e94208e896d87818cbf55ce8b",
+    "extracted_documentation_path_outside_git": "../reference-material/official-release/extracted/Documentation",
+    "reference_rom": {
+      "status": "generated_from_user_provided_clean_rom_with_official_patch",
+      "clean_base_path_outside_git": "../Pokemon - Platinum Version (USA).nds",
+      "clean_base_sha1": "ce81046eda7d232513069519cb2085349896dec7",
+      "base_revision": "US Rev 0 (No-Intro 3541)",
+      "path_outside_git": "../reference-material/reference-roms/Renegade Platinum v1.3.0 Complete US Rev 0.nds",
+      "sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca"
+    }
+  },
+  "baseline": {
+    "build_status": "baseline_verified_for_both_us_revisions_before_gameplay_changes",
+    "expected_upstream_sha1": {
+      "us_rev_1": "0862ec35b24de5c7e2dcb88c9eea0873110d755c",
+      "us_rev_0": "ce81046eda7d232513069519cb2085349896dec7"
+    },
+    "observed_baseline_sha1": {
+      "us_rev_1": "0862ec35b24de5c7e2dcb88c9eea0873110d755c",
+      "us_rev_0": "ce81046eda7d232513069519cb2085349896dec7"
+    },
+    "match": "Both baseline builds were exact matches before source data changes.",
+    "current_build": {
+      "revision": "US Rev 0",
+      "path": "build/pokeplatinum.us.nds",
+      "sha1": "17a52c128da83cca65f437443b548a259c7e941d",
+      "build": "Ninja ROM target succeeded; make check reports the expected vanilla checksum mismatch after gameplay data changes."
+    }
+  },
+  "categories": [
+    {
+      "id": "pokemon_data",
+      "status": "first_native_data_change_implemented_partial",
+      "evidence": [
+        "official Documentation/PokemonChanges.txt",
+        "official Documentation/TypeChanges.txt",
+        "official Documentation/EvolutionChanges.txt",
+        "rom-diff/clean-vs-renegade.json: poketool/personal/*",
+        "rom-diff/narc-members.json: member changes"
+      ],
+      "implemented_features": [
+        {
+          "feature": "Set hatchCycles to zero for every species and form record",
+          "source": "res/pokemon/**/data.json",
+          "changed_records": 507,
+          "total_records": 508,
+          "verification": "tools/renegade/verify_hatch_cycles.py verified all 508 built records have byte 17 zero and that the 507 changed records differ from clean only at byte 17."
+        }
+      ]
+    },
+    {
+      "id": "moves_and_battle_mechanics",
+      "status": "documented_and_initial_rom_diffed_not_implemented",
+      "evidence": [
+        "official Documentation/MoveChanges.txt",
+        "official Documentation/TypeChanges.txt",
+        "rom-diff/clean-vs-renegade.json: ARM9 and overlays 11, 16, 21, 73",
+        "rom-diff/clean-vs-renegade.json: poketool/waza/pl_waza_tbl.narc and wazaeffect/*"
+      ]
+    },
+    {
+      "id": "trainers_and_bosses",
+      "status": "documented_and_initial_rom_diffed_not_implemented",
+      "evidence": [
+        "official Documentation/TrainerPokemon.txt",
+        "rom-diff/clean-vs-renegade.json: poketool/trainer/* and poketool/trmsg/*"
+      ]
+    },
+    {
+      "id": "wild_encounters_and_availability",
+      "status": "documented_and_initial_rom_diffed_not_implemented",
+      "evidence": [
+        "official Documentation/WildPokemon.txt",
+        "official Documentation/SpecialEvents.txt",
+        "rom-diff/clean-vs-renegade.json: fielddata/encountdata/pl_enc_data.narc and fielddata/eventdata/zone_event.narc"
+      ]
+    },
+    {
+      "id": "items_and_economy",
+      "status": "documented_and_initial_rom_diffed_not_implemented",
+      "evidence": [
+        "official Documentation/ItemChanges.txt",
+        "rom-diff/clean-vs-renegade.json: itemtool/itemdata/* and fielddata/script/scr_seq.narc"
+      ]
+    },
+    {
+      "id": "overworld_maps_scripts_and_events",
+      "status": "documented_and_initial_rom_diffed_not_implemented",
+      "evidence": [
+        "official Documentation/NPCChanges.txt",
+        "official Documentation/TradeChanges.txt",
+        "official Documentation/SpecialEvents.txt",
+        "rom-diff/clean-vs-renegade.json: fielddata/eventdata/zone_event.narc and fielddata/script/scr_seq.narc"
+      ]
+    },
+    {
+      "id": "quality_of_life",
+      "status": "documented_and_initial_rom_diffed_not_implemented",
+      "evidence": [
+        "official Documentation/NPCChanges.txt",
+        "official Documentation/FrequentlyAskedQuestions.txt",
+        "rom-diff/clean-vs-renegade.json: ARM9 and overlays 11, 16, 21, 73"
+      ]
+    },
+    {
+      "id": "presentation_and_resources",
+      "status": "initially_rom_diffed_not_implemented",
+      "evidence": [
+        "rom-diff/clean-vs-renegade.json: graphics, title, Pokédex and message archives"
+      ]
+    },
+    {
+      "id": "save_and_rom_compatibility",
+      "status": "not_validated",
+      "evidence": [
+        "no runtime or save migration tests yet"
+      ]
+    }
+  ],
+  "notes": [
+    "The community wiki is available as secondary documentation, but its contents are not yet verified against the official release package or a reference ROM.",
+    "The clean base ROM is user-provided and must not be committed.",
+    "Do not claim reconstruction or validation completion from documentation coverage or compilation alone.",
+    "Baseline build completed after creating a task-local Fedora toolchain because system make/sudo are unavailable; build/pokeplatinum.us.nds matches the upstream US Rev 1 SHA-1 exactly.",
+    "Official Renegade Platinum v1.3.0 Complete reference ROM was generated by applying the official patch to the user-provided clean US Rev 0 ROM; it is outside Git.",
+    "First source-native implementation batch sets hatch_cycles=0 in all 508 species/form data records. The ROM rebuild succeeds; the upstream vanilla checksum test is expected to fail after source changes.",
+    "Both pristine upstream US Rev 0 and US Rev 1 builds matched their expected SHA-1 values before the implementation batch."
+  ],
+  "differential_analysis": {
+    "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
+    "raw_inventory": "../reference-material/rom-diff/clean-vs-renegade.json",
+    "narc_member_inventory": "../reference-material/rom-diff/narc-members.json",
+    "summary": {
+      "left_file_count": 462,
+      "right_file_count": 461,
+      "changed_named_paths": 30,
+      "changed_fat_entries": 197,
+      "arm9_equal": false,
+      "arm7_equal": true,
+      "overlays_equal": false,
+      "headers": {
+        "left": {
+          "title": "POKEMON PL",
+          "game_code": "CPUE",
+          "revision": 0
+        },
+        "right": {
+          "title": "POKEMON PL",
+          "game_code": "CPUE",
+          "revision": 1
+        }
+      }
+    },
+    "changed_paths": [
+      "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
+      "battle/graphic/pl_batt_obj.narc",
+      "data/mmodel/mmodel.narc",
+      "demo/title/titledemo.narc",
+      "fielddata/areadata/area_build_model/area_build.narc",
+      "fielddata/encountdata/pl_enc_data.narc",
+      "fielddata/eventdata/zone_event.narc",
+      "fielddata/land_data/land_data.narc",
+      "fielddata/mapmatrix/map_matrix.narc",
+      "fielddata/pokemon_trade/fld_trade.narc",
+      "fielddata/script/scr_seq.narc",
+      "itemtool/itemdata/item_icon.narc",
+      "itemtool/itemdata/pl_item_data.narc",
+      "msgdata/pl_msg.narc",
+      "poketool/icongra/pl_poke_icon.narc",
+      "poketool/personal/evo.narc",
+      "poketool/personal/personal.narc",
+      "poketool/personal/pl_personal.narc",
+      "poketool/personal/wotbl.narc",
+      "poketool/poke_edit/pl_poke_data.narc",
+      "poketool/pokegra/height.narc",
+      "poketool/pokegra/pl_pokegra.narc",
+      "poketool/trainer/trdata.narc",
+      "poketool/trainer/trpoke.narc",
+      "poketool/trgra/trfgra.narc",
+      "poketool/trmsg/trtbl.narc",
+      "poketool/waza/pl_waza_tbl.narc",
+      "resource/eng/zukan/zukan.narc",
+      "wazaeffect/effectdata/waza_particle.narc",
+      "wazaeffect/we.arc"
+    ],
+    "known_limits": [
+      "The reference patched header reports revision byte 1 although the input clean ROM is US Rev 0.",
+      "Byte-level archive/member differences have not been semantically normalized.",
+      "Some NARC files have invalid declared section/FAT bounds; scr_seq.narc could not yet be parsed.",
+      "FAT ID differences include path/ID shifts caused by one missing path; do not treat all changed FAT entries as changed game content."
+    ]
+  }
+}

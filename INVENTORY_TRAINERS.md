@@ -1,0 +1,24 @@
+# Trainer reconstruction inventory
+
+## Evidence reviewed
+
+- Official v1.3.0 source package: `../reference-material/official-release/extracted/Documentation/TrainerPokemon.txt` (trainer roster overview and area-by-area roster list, with detailed teams for important battles).
+- Official v1.3.0 `RandomiseInstructions.txt` explicitly warns that importing randomized trainer battles into Renegade Platinum is unsupported, corroborating that trainer data is materially changed and coupled to the hack.
+- Native baseline resources: `res/trainers/data/*.json`; compiler and archive definitions in `tools/dataproc/src/trainerproc.c` and `res/trainers/meson.build`.
+- Existing battle dispatch and rematch logic: `res/field/scripts/battles.s`, `res/field/scripts/pokemon_center_daily_trainers.s`, and postgame scripts such as `res/field/maps/battleground/scripts.s` and the Pokémon League room scripts.
+
+## Findings and implementation surfaces
+
+- Official documentation says trainer rosters “in every area” were modified. The area tables enumerate ordinary trainers, rivals, Gym trainers/leaders, Galactic encounters, Elite Four/Champion, and other postgame battles; separate `Rematches` sections describe badge-gated and postgame variants. Thus the task is a full trainer table reconstruction, not just boss-team replacement.
+- For important teams the official table also lists held items, nature (sometimes unspecified as `?`), ability, four moves, and ability annotations; ordinary entries often only identify species and level. The source schema can express trainer class, held battle items, AI flags, double-battle mode, each party member's species/form/level/held item/moves/IV scale/ball seal, and battle messages. Example records: `res/trainers/data/leader_roark.json`, `res/trainers/data/leader_roark_rematch.json`, `res/trainers/data/youngster_tristan.json`, and `res/trainers/data/youngster_tristan_rematch_1.json` through `_3.json`.
+- The full source-of-truth data surface is one JSON record per trainer in `res/trainers/data/`. ID ordering and name-to-ID mapping are declared in `generated/trainers.txt` (generated header at `build/generated/trainers.h`). `trainerproc.c` validates and packs records into `trdata.narc` (party/header flags/items), `trpoke.narc` (party), trainer message archives and generated battle scripts. The data format already provides the right native representation for rebuilding the hack's parties; no opaque party archive is required.
+- Rematch availability is coupled to scripts, not just party data. Generic overworld trainer rematches use the engine's `GetRematchTrainerID` dispatch in `res/field/scripts/battles.s`; daily trainer battles have explicit trainer IDs in `res/field/scripts/pokemon_center_daily_trainers.s`; postgame rematches are selected by map scripts (e.g. `res/field/maps/battleground/scripts.s`, Pokémon League room scripts). Any party import must preserve/verify these IDs, flags, badge checks, ordering, messages, battle mode, rewards, and progression conditions.
+- `trainerproc.c` packs party species/forms, levels, IV scale, held item, move IDs, ball seals, and header-level AI flags and consumable items. It does not expose a nature field in the current trainer member JSON schema (`res/trainers/data/*.json`); the official document's note that many natures are unspecified is compatible with this, but if explicit natures in the reference ROM are actually set, native support or a justified approximation must be checked against the battle engine.
+
+## Required differential work before implementation
+
+- Do not use the official text roster as exhaustive party data: it omits most regular-trainer held items, moves, abilities, natures, IVs/EVs and AI details, and only documents selected details for important trainers.
+- Extract and compare the logical trainer header and party NARCs from the clean ROM and official patched ROM, normalize per-trainer records by IDs and rematch variants, and compare them against the checked-in JSON. This is required to discover undocumented properties and ensure all trainers—not merely names present in the text roster—are covered.
+- Separately compare the reference trainer-name/message tables, trainer classes/sprites if modified, and trainer battle scripts/overworld events. Capture conditional rival/partner teams, badge-gated rematches, daily trainers, Battleground leaders, League rematches, and Stark Mountain-dependent opponents.
+- Validate that each documented team variant maps to the correct in-game trainer ID and trigger. TrainerPokemon.txt itself warns that some displayed badge thresholds may be incorrect, so determine gates from the reference ROM/scripts rather than copying the notes blindly.
+- No trainer differential has yet been run; this report inventories the evidence and implementation locations only. Do not mark the trainer category complete.

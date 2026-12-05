@@ -1,0 +1,75 @@
+# Renegade Platinum Reconstruction Manifest
+
+Status: first native data batch implemented; the overall reconstruction and semantic validation remain incomplete.
+
+## Baseline and references
+
+- Upstream `pret/pokeplatinum` commit: `79f40c44924565dc1e88a498db9728f633dabe01`.
+- Pristine vanilla build checks: US Rev 1 SHA-1 `0862ec35b24de5c7e2dcb88c9eea0873110d755c` and US Rev 0 SHA-1 `ce81046eda7d232513069519cb2085349896dec7`; both exact matches before gameplay edits.
+- Clean user ROM: US Rev 0, SHA-1 `ce81046eda7d232513069519cb2085349896dec7`.
+- Patched official reference ROM: SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`, kept outside Git.
+- Detailed machine-readable state: [`RECONSTRUCTION_MANIFEST.json`](RECONSTRUCTION_MANIFEST.json).
+
+## Raw ROM difference inventory
+
+The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, ARM7 matches, and the overlay tables differ. Four reported ARM9 overlays (11, 16, 21, 73) are known starting points; this analysis also compares all overlay records.
+
+| NitroFS path | Clean bytes | Renegade bytes | NARC member changes | Implementation status |
+| --- | ---: | ---: | ---: | --- |
+| `application/zukanlist/zkn_data/zukan_enc_platinum.narc` | 71460 | 71592 | 1168 / 4954 | Not implemented; semantic comparison pending |
+| `battle/graphic/pl_batt_obj.narc` | 169112 | 169128 | 3 / 343 | Not implemented; semantic comparison pending |
+| `data/mmodel/mmodel.narc` | 1465988 | 1466500 | 27 / 470 | Not implemented; semantic comparison pending |
+| `demo/title/titledemo.narc` | 219192 | 219180 | 2 / 29 | Not implemented; semantic comparison pending |
+| `fielddata/areadata/area_build_model/area_build.narc` | 6468 | 6466 | 0 / 71 | Not implemented; semantic comparison pending |
+| `fielddata/encountdata/pl_enc_data.narc` | 79108 | 79064 | 118 / 183 | Not implemented; semantic comparison pending |
+| `fielddata/eventdata/zone_event.narc` | 157800 | 149692 | 163 / 534 | Not implemented; semantic comparison pending |
+| `fielddata/land_data/land_data.narc` | 16125840 | 16125838 | 0 / 666 | Not implemented; semantic comparison pending |
+| `fielddata/mapmatrix/map_matrix.narc` | 13052 | 13049 | 0 / 289 | Not implemented; semantic comparison pending |
+| `fielddata/pokemon_trade/fld_trade.narc` | 404 | 404 | 4 / 4 | Not implemented; semantic comparison pending |
+| `fielddata/script/scr_seq.narc` | 304476 | 363165 | unparsed: invalid NARC section size | Not implemented; semantic comparison pending |
+| `itemtool/itemdata/item_icon.narc` | 399952 | 399752 | 20 / 711 | Not implemented; semantic comparison pending |
+| `itemtool/itemdata/pl_item_data.narc` | 19676 | 19676 | 108 / 446 | Not implemented; semantic comparison pending |
+| `msgdata/pl_msg.narc` | 4351320 | 4616426 | 224 / 724 | Not implemented; semantic comparison pending |
+| `poketool/icongra/pl_poke_icon.narc` | 585336 | 585336 | 539 / 547 | Not implemented; semantic comparison pending |
+| `poketool/personal/evo.narc` | 26468 | 26468 | 44 / 508 | Not implemented; semantic comparison pending |
+| `poketool/personal/personal.narc` | 26104 | — | — | Not implemented; semantic comparison pending |
+| `poketool/personal/pl_personal.narc` | 26468 | 26468 | 507 / 508 | Not implemented; semantic comparison pending |
+| `poketool/personal/wotbl.narc` | 19168 | 23000 | 503 / 508 | Not implemented; semantic comparison pending |
+| `poketool/poke_edit/pl_poke_data.narc` | 44028 | 44028 | 1 / 1 | Not implemented; semantic comparison pending |
+| `poketool/pokegra/height.narc` | 23108 | 23108 | 369 / 1976 | Not implemented; semantic comparison pending |
+| `poketool/pokegra/pl_pokegra.narc` | 11778676 | 11778676 | 749 / 2964 | Not implemented; semantic comparison pending |
+| `poketool/trainer/trdata.narc` | 26036 | 29900 | 759 / 1066 | Not implemented; semantic comparison pending |
+| `poketool/trainer/trpoke.narc` | 28600 | 44808 | 852 / 1066 | Not implemented; semantic comparison pending |
+| `poketool/trgra/trfgra.narc` | 1529600 | 1529308 | 3 / 525 | Not implemented; semantic comparison pending |
+| `poketool/trmsg/trtbl.narc` | 10048 | 10048 | 1 / 1 | Not implemented; semantic comparison pending |
+| `poketool/waza/pl_waza_tbl.narc` | 11356 | 11356 | 117 / 471 | Not implemented; semantic comparison pending |
+| `resource/eng/zukan/zukan.narc` | 73968 | 73788 | 3 / 130 | Not implemented; semantic comparison pending |
+| `wazaeffect/effectdata/waza_particle.narc` | 2419092 | 2419092 | 1 / 485 | Not implemented; semantic comparison pending |
+| `wazaeffect/we.arc` | 255820 | 256924 | 24 / 501 | Not implemented; semantic comparison pending |
+
+## Findings requiring follow-up
+
+- The reference ROM header reports revision byte 1 even though the clean input matches US Rev 0. Confirm whether the official patch intentionally normalizes that byte before treating revision metadata as a game-data change.
+- The raw NitroFS comparison finds 30 changed paths and 197 changed FAT entries. The latter includes at least one path removal and subsequent file-ID shifts; use named-path comparison for content conclusions.
+- Logical member comparison parsed 28 NARC archives; one (`fielddata/script/scr_seq.narc`) has malformed section bounds for the current parser. Three archives also contain out-of-range FAT entries in the target output. These require independent format inspection.
+- The modified ARM9 and overlays are not yet diffed semantically against source/assembly. No claim has been made that only the 30 paths are modified.
+- No gameplay implementation or runtime validation has yet been completed. Every category remains incomplete.
+
+## Implemented batch
+
+- Official `PokemonChanges.txt` says every Pokémon has zero egg cycles. Set `hatch_cycles` to 0 in all 508 native species/form records (`res/pokemon/**/data.json`); 507 records changed.
+- `tools/renegade/verify_hatch_cycles.py` confirms the rebuilt `pl_personal.narc` contains 508 records with byte 17 zero; 507 records differ from the clean ROM only at byte 17.
+- The current US Rev 0 build SHA-1 is `17a52c128da83cca65f437443b548a259c7e941d`. The direct ROM target builds successfully. The upstream `make` wrapper then runs vanilla checksum checks, which fail as expected for a modified ROM.
+
+## Category status
+
+| Category | Status | Native source areas |
+| --- | --- | --- |
+| Pokémon records and evolutions | Egg-cycle rule implemented and binary-verified; remaining species data unimplemented | `res/pokemon/*/data.json`, `tools/dataproc/src/speciesproc.c` |
+| Moves and battle engine | Docs mapped, binary diff started; unimplemented | `res/moves/*/data.json`, `src/battle/`, move scripts |
+| Trainers | Docs mapped, raw archive diff started; unimplemented | `res/trainers/data/*.json`, trainer scripts |
+| Encounters and availability | Docs mapped, raw archive diff started; unimplemented | `res/field/maps/*/encounters.json`, events and scripts |
+| Items and economy | Docs mapped, raw archive diff started; unimplemented | `res/items/data/*.json`, shop and map scripts |
+| NPCs, maps, story events | Docs mapped, raw archive diff started; unimplemented | `res/field/maps/*/{events.json,scripts.s}`, common scripts |
+| Presentation/resources | Raw path diff started; unimplemented | `res/graphics/`, `res/text/`, audio assets |
+| Save compatibility | Not tested | save serialization/runtime |

@@ -1,22 +1,21 @@
 {
-    "name": "Luster Purge",
+    "name": "Dazzling Gleam",
     "description": [
-        "The user looses a\n",
-        "damaging burst of\n",
-        "light. It may also\n",
-        "reduce the target’s\n",
-        "Sp. Def stat."
+        "The user damages\n",
+        "opposing Pok\u00e9mon by\n",
+        "emitting a powerful\n",
+        "flash."
     ],
     "class": "CLASS_SPECIAL",
-    "type": "TYPE_PSYCHIC",
-    "power": 70,
+    "type": "TYPE_FAIRY",
+    "power": 80,
     "accuracy": 100,
-    "pp": 5,
+    "pp": 10,
     "effect": {
-        "type": "BATTLE_EFFECT_LOWER_SP_DEF_HIT",
-        "chance": 50
+        "type": "BATTLE_EFFECT_HIT",
+        "chance": 0
     },
-    "range": "RANGE_SINGLE_TARGET",
+    "range": "RANGE_ADJACENT_OPPONENTS",
     "priority": 0,
     "flags": [
         "MOVE_FLAG_CAN_PROTECT",

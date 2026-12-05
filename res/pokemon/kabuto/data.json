@@ -34,18 +34,23 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_SCRATCH" ],
-            [ 1, "MOVE_HARDEN" ],
-            [ 6, "MOVE_ABSORB" ],
-            [ 11, "MOVE_LEER" ],
-            [ 16, "MOVE_MUD_SHOT" ],
-            [ 21, "MOVE_SAND_ATTACK" ],
-            [ 26, "MOVE_ENDURE" ],
-            [ 31, "MOVE_AQUA_JET" ],
-            [ 36, "MOVE_MEGA_DRAIN" ],
-            [ 41, "MOVE_METAL_SOUND" ],
-            [ 46, "MOVE_ANCIENT_POWER" ],
-            [ 51, "MOVE_WRING_OUT" ]
+                [1, "MOVE_SCRATCH"],
+                [1, "MOVE_HARDEN"],
+                [1, "MOVE_LEER"],
+                [7, "MOVE_ABSORB"],
+                [10, "MOVE_AQUA_JET"],
+                [13, "MOVE_ROLLOUT"],
+                [16, "MOVE_MUD_SHOT"],
+                [19, "MOVE_ROCK_SLIDE"],
+                [22, "MOVE_SAND_ATTACK"],
+                [25, "MOVE_ANCIENT_POWER"],
+                [28, "MOVE_ENDURE"],
+                [31, "MOVE_WATERFALL"],
+                [34, "MOVE_KNOCK_OFF"],
+                [37, "MOVE_MEGA_DRAIN"],
+                [40, "MOVE_METAL_SOUND"],
+                [43, "MOVE_WRING_OUT"],
+                [46, "MOVE_LEECH_LIFE"]
         ],
         "by_tm": [
             "TM03",
@@ -105,11 +110,7 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_LEVEL",
-            40,
-            "SPECIES_KABUTOPS"
-        ]
+        ["EVO_LEVEL", 30, "SPECIES_KABUTOPS"]
     ],
     "offspring": "SPECIES_KABUTO",
     "footprint": {

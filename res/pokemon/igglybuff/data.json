@@ -40,12 +40,14 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_SING" ],
-            [ 1, "MOVE_CHARM" ],
-            [ 5, "MOVE_DEFENSE_CURL" ],
-            [ 9, "MOVE_POUND" ],
-            [ 13, "MOVE_SWEET_KISS" ],
-            [ 17, "MOVE_COPYCAT" ]
+                [1, "MOVE_SING"],
+                [1, "MOVE_CHARM"],
+                [1, "MOVE_MIST_BALL"],
+                [1, "MOVE_DEFENSE_CURL"],
+                [4, "MOVE_POUND"],
+                [7, "MOVE_SWEET_KISS"],
+                [11, "MOVE_COPYCAT"],
+                [15, "MOVE_BARRAGE"]
         ],
         "by_tm": [
             "TM03",

@@ -37,20 +37,26 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_HORN_ATTACK" ],
-            [ 1, "MOVE_TAIL_WHIP" ],
-            [ 1, "MOVE_STOMP" ],
-            [ 1, "MOVE_FURY_ATTACK" ],
-            [ 9, "MOVE_STOMP" ],
-            [ 13, "MOVE_FURY_ATTACK" ],
-            [ 21, "MOVE_SCARY_FACE" ],
-            [ 25, "MOVE_ROCK_BLAST" ],
-            [ 33, "MOVE_TAKE_DOWN" ],
-            [ 37, "MOVE_HORN_DRILL" ],
-            [ 42, "MOVE_HAMMER_ARM" ],
-            [ 45, "MOVE_STONE_EDGE" ],
-            [ 49, "MOVE_EARTHQUAKE" ],
-            [ 57, "MOVE_MEGAHORN" ]
+                [1, "MOVE_THUNDER_FANG"],
+                [1, "MOVE_HORN_ATTACK"],
+                [1, "MOVE_TAIL_WHIP"],
+                [4, "MOVE_FURY_ATTACK"],
+                [7, "MOVE_SCARY_FACE"],
+                [10, "MOVE_SAND_TOMB"],
+                [13, "MOVE_STOMP"],
+                [16, "MOVE_ROCK_BLAST"],
+                [19, "MOVE_MAGNITUDE"],
+                [22, "MOVE_TAKE_DOWN"],
+                [25, "MOVE_HORN_DRILL"],
+                [28, "MOVE_CRUNCH"],
+                [31, "MOVE_ROCK_SLIDE"],
+                [34, "MOVE_POISON_JAB"],
+                [36, "MOVE_HAMMER_ARM"],
+                [38, "MOVE_MEGAHORN"],
+                [42, "MOVE_EARTHQUAKE"],
+                [46, "MOVE_STONE_EDGE"],
+                [50, "MOVE_DRAGON_RUSH"],
+                [54, "MOVE_SUPERPOWER"]
         ],
         "by_tm": [
             "TM01",
@@ -126,11 +132,8 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_TRADE_WITH_HELD_ITEM",
-            "ITEM_PROTECTOR",
-            "SPECIES_RHYPERIOR"
-        ]
+        ["EVO_TRADE_WITH_HELD_ITEM", "ITEM_PROTECTOR", "SPECIES_RHYPERIOR"],
+        ["EVO_USE_ITEM", "ITEM_PROTECTOR", "SPECIES_RHYPERIOR"]
     ],
     "offspring": "SPECIES_RHYHORN",
     "footprint": {

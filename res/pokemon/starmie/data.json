@@ -34,11 +34,13 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_WATER_GUN" ],
-            [ 1, "MOVE_RAPID_SPIN" ],
-            [ 1, "MOVE_RECOVER" ],
-            [ 1, "MOVE_SWIFT" ],
-            [ 28, "MOVE_CONFUSE_RAY" ]
+                [1, "MOVE_HYDRO_PUMP"],
+                [1, "MOVE_WATER_GUN"],
+                [1, "MOVE_RAPID_SPIN"],
+                [1, "MOVE_RECOVER"],
+                [1, "MOVE_SWIFT"],
+                [1, "MOVE_PSYWAVE"],
+                [43, "MOVE_CONFUSE_RAY"]
         ],
         "by_tm": [
             "TM03",

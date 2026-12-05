@@ -34,9 +34,10 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_SPLASH" ],
-            [ 15, "MOVE_TACKLE" ],
-            [ 30, "MOVE_FLAIL" ]
+                [1, "MOVE_SPLASH"],
+                [1, "MOVE_TACKLE"],
+                [1, "MOVE_FLAIL"],
+                [15, "MOVE_BOUNCE"]
         ],
         "by_tm": [  ],
         "by_tutor": [ "MOVE_BOUNCE" ]

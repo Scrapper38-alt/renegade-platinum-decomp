@@ -34,16 +34,23 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_SCRATCH" ],
-            [ 6, "MOVE_STUN_SPORE" ],
-            [ 6, "MOVE_POISON_POWDER" ],
-            [ 11, "MOVE_LEECH_LIFE" ],
-            [ 17, "MOVE_SPORE" ],
-            [ 22, "MOVE_SLASH" ],
-            [ 27, "MOVE_GROWTH" ],
-            [ 33, "MOVE_GIGA_DRAIN" ],
-            [ 38, "MOVE_AROMATHERAPY" ],
-            [ 43, "MOVE_X_SCISSOR" ]
+                [1, "MOVE_SCRATCH"],
+                [1, "MOVE_FURY_CUTTER"],
+                [7, "MOVE_ABSORB"],
+                [10, "MOVE_STUN_SPORE"],
+                [10, "MOVE_POISON_POWDER"],
+                [13, "MOVE_BUG_BITE"],
+                [16, "MOVE_BULLET_SEED"],
+                [19, "MOVE_SPORE"],
+                [22, "MOVE_SLASH"],
+                [25, "MOVE_LEECH_LIFE"],
+                [28, "MOVE_GROWTH"],
+                [31, "MOVE_SEED_BOMB"],
+                [34, "MOVE_CROSS_POISON"],
+                [37, "MOVE_KNOCK_OFF"],
+                [40, "MOVE_GIGA_DRAIN"],
+                [43, "MOVE_AROMATHERAPY"],
+                [46, "MOVE_X_SCISSOR"]
         ],
         "by_tm": [
             "TM06",

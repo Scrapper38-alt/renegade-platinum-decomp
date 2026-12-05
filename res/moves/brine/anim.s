@@ -1,16 +1,215 @@
 #include "macros/btlanimcmd.inc"
 
 L_0:
-    LoadParticleResource 0, brine_spa
-    CreateEmitter 0, 0, EMITTER_CB_GENERIC
-    SetExtraParams 0, 2, 2, 0, 0, 0
-    CreateEmitter 0, 2, EMITTER_CB_GENERIC
-    SetExtraParams 0, 2, 2, 0, 0, 0
-    CreateEmitter 0, 1, EMITTER_CB_GENERIC
-    SetExtraParams 0, 2, 2, 0, 0, 0
-    PlaySoundEffectR SEQ_SE_DP_W362_sseq
-    Delay 10
-    Func_Shake 2, 0, 1, 8, BATTLE_ANIM_BATTLER_SPRITE_DEFENDER
-    WaitForAllEmitters
-    UnloadParticleSystem 0
-    End
+    // word 0: INITPOKEMONSPRITEMANAGER
+    .long BTLANIMCMD_INITPOKEMONSPRITEMANAGER
+    // word 1: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000000
+    // word 3: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000001
+    // word 5: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000002
+    // word 7: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000003
+    // word 9: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000004
+    .long 0x00000000
+    .long 0x00000000
+    .long 0x00000000
+    // word 14: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000005
+    .long 0x00000000
+    .long 0x00000001
+    .long 0x00000001
+    // word 19: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000006
+    .long 0x00000000
+    .long 0x00000002
+    .long 0x00000002
+    // word 24: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000007
+    .long 0x00000000
+    .long 0x00000003
+    .long 0x00000003
+    // word 29: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x0000004e
+    .long 0x00000001
+    .long 0x00000000
+    // word 33: LOADPARTICLESYSTEM
+    .long BTLANIMCMD_LOADPARTICLESYSTEM
+    .long 0x00000000
+    .long 0x00000056
+    // word 36: WAITFORANIMTASKS
+    .long BTLANIMCMD_WAITFORANIMTASKS
+    // word 37: FREEPOKEMONSPRITEMANAGER
+    .long BTLANIMCMD_FREEPOKEMONSPRITEMANAGER
+    // word 38: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000000
+    // word 40: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000001
+    // word 42: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000002
+    // word 44: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000003
+    // word 46: RESETVARS
+    .long BTLANIMCMD_RESETVARS
+    // word 47: SETVAR
+    .long BTLANIMCMD_SETVAR
+    .long 0x00000006
+    .long 0x00000001
+    // word 50: SETVAR
+    .long BTLANIMCMD_SETVAR
+    .long 0x00000007
+    .long 0x00000001
+    // word 53: SETVAR
+    .long BTLANIMCMD_SETVAR
+    .long 0x00000001
+    .long 0x00000020
+    // word 56: SWITCHBG
+    .long BTLANIMCMD_SWITCHBG
+    .long 0x0000002b
+    .long 0x00020001
+    // word 59: WAITFORBGSWITCH
+    .long BTLANIMCMD_WAITFORBGSWITCH
+    // word 60: CREATEEMITTER
+    .long BTLANIMCMD_CREATEEMITTER
+    .long 0x00000000
+    .long 0x00000003
+    .long 0x00000011
+    // word 64: SETEXTRAPARAMS
+    .long BTLANIMCMD_SETEXTRAPARAMS
+    .long 0x00000006
+    .long 0x00000000
+    .long 0x00000002
+    .long 0x00000008
+    .long 0x00000001
+    .long 0x00000000
+    .long 0x00000000
+    // word 72: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000044
+    .long 0x00000005
+    .long 0x00000000
+    .long 0x00000003
+    .long 0x00000000
+    .long 0x00000014
+    .long 0x00000000
+    // word 80: DELAY
+    .long BTLANIMCMD_DELAY
+    .long 0x00000002
+    // word 82: CREATEEMITTER
+    .long BTLANIMCMD_CREATEEMITTER
+    .long 0x00000000
+    .long 0x00000004
+    .long 0x00000011
+    // word 86: SETEXTRAPARAMS
+    .long BTLANIMCMD_SETEXTRAPARAMS
+    .long 0x00000006
+    .long 0x00000000
+    .long 0x00000002
+    .long 0x0000000a
+    .long 0x00000006
+    .long 0x00000000
+    .long 0x00000000
+    // word 94: CREATEEMITTER
+    .long BTLANIMCMD_CREATEEMITTER
+    .long 0x00000000
+    .long 0x00000001
+    .long 0x00000011
+    // word 98: SETEXTRAPARAMS
+    .long BTLANIMCMD_SETEXTRAPARAMS
+    .long 0x00000006
+    .long 0x00000000
+    .long 0x00000002
+    .long 0x0000000a
+    .long 0x00000006
+    .long 0x00000000
+    .long 0x00000000
+    // word 106: PLAYMOVINGSOUNDEFFECTATKDEF
+    .long BTLANIMCMD_PLAYMOVINGSOUNDEFFECTATKDEF
+    .long 0x0000083d
+    .long 0xffffff8b
+    .long 0x00000075
+    .long 0x00000004
+    .long 0x00000002
+    // word 112: DELAY
+    .long BTLANIMCMD_DELAY
+    .long 0x00000008
+    // word 114: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000024
+    .long 0x00000005
+    .long 0x00000002
+    .long 0x00000000
+    .long 0x00000001
+    .long 0x0000000e
+    .long 0x00000102
+    // word 122: CREATEEMITTER
+    .long BTLANIMCMD_CREATEEMITTER
+    .long 0x00000000
+    .long 0x00000002
+    .long 0x00000004
+    // word 126: CREATEEMITTER
+    .long BTLANIMCMD_CREATEEMITTER
+    .long 0x00000000
+    .long 0x00000000
+    .long 0x00000004
+    // word 130: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000022
+    .long 0x00000006
+    .long 0x00000008
+    .long 0x00000000
+    .long 0x00000001
+    .long 0x0000c30a
+    .long 0x0000000a
+    .long 0x00000019
+    // word 139: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000024
+    .long 0x00000005
+    .long 0x00000002
+    .long 0x00000000
+    .long 0x00000001
+    .long 0x0000000e
+    .long 0x00000108
+    // word 147: WAITFORALLEMITTERS
+    .long BTLANIMCMD_WAITFORALLEMITTERS
+    // word 148: UNLOADPARTICLESYSTEM
+    .long BTLANIMCMD_UNLOADPARTICLESYSTEM
+    .long 0x00000000
+    // word 150: RESETVARS
+    .long BTLANIMCMD_RESETVARS
+    // word 151: SETVAR
+    .long BTLANIMCMD_SETVAR
+    .long 0x00000007
+    .long 0x00000001
+    // word 154: SETVAR
+    .long BTLANIMCMD_SETVAR
+    .long 0x00000006
+    .long 0x00000001
+    // word 157: SETVAR
+    .long BTLANIMCMD_SETVAR
+    .long 0x00000000
+    .long 0xffffffe0
+    // word 160: RESTOREBG
+    .long BTLANIMCMD_RESTOREBG
+    .long 0x00000009
+    .long 0x00040001
+    // word 163: WAITFORBGSWITCH
+    .long BTLANIMCMD_WAITFORBGSWITCH
+    // word 164: END
+    .long BTLANIMCMD_END

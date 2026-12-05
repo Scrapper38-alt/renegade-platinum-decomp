@@ -37,20 +37,25 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_ASTONISH" ],
-            [ 3, "MOVE_MUD_SLAP" ],
-            [ 8, "MOVE_POISON_STING" ],
-            [ 10, "MOVE_TAUNT" ],
-            [ 15, "MOVE_PURSUIT" ],
-            [ 17, "MOVE_FAINT_ATTACK" ],
-            [ 22, "MOVE_REVENGE" ],
-            [ 24, "MOVE_SWAGGER" ],
-            [ 29, "MOVE_MUD_BOMB" ],
-            [ 31, "MOVE_SUCKER_PUNCH" ],
-            [ 36, "MOVE_NASTY_PLOT" ],
-            [ 38, "MOVE_POISON_JAB" ],
-            [ 43, "MOVE_SLUDGE_BOMB" ],
-            [ 45, "MOVE_FLATTER" ]
+                [1, "MOVE_ASTONISH"],
+                [1, "MOVE_TAUNT"],
+                [1, "MOVE_FAKE_OUT"],
+                [4, "MOVE_MUD_SLAP"],
+                [7, "MOVE_POISON_STING"],
+                [10, "MOVE_TORMENT"],
+                [13, "MOVE_PURSUIT"],
+                [16, "MOVE_FAINT_ATTACK"],
+                [19, "MOVE_REVENGE"],
+                [22, "MOVE_SWAGGER"],
+                [25, "MOVE_MUD_BOMB"],
+                [28, "MOVE_POISON_JAB"],
+                [31, "MOVE_DRAIN_PUNCH"],
+                [34, "MOVE_NASTY_PLOT"],
+                [37, "MOVE_SUCKER_PUNCH"],
+                [40, "MOVE_CROSS_CHOP"],
+                [43, "MOVE_SLUDGE_BOMB"],
+                [46, "MOVE_FLATTER"],
+                [49, "MOVE_GUNK_SHOT"]
         ],
         "by_tm": [
             "TM01",
@@ -125,11 +130,7 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_LEVEL",
-            37,
-            "SPECIES_TOXICROAK"
-        ]
+        ["EVO_LEVEL", 33, "SPECIES_TOXICROAK"]
     ],
     "offspring": "SPECIES_CROAGUNK",
     "footprint": {

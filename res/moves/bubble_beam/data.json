@@ -1,5 +1,5 @@
 {
-    "name": "BubbleBeam",
+    "name": "Bubble Beam",
     "description": [
         "A spray of bubbles is\n",
         "forcefully ejected\n",
@@ -9,9 +9,9 @@
     ],
     "class": "CLASS_SPECIAL",
     "type": "TYPE_WATER",
-    "power": 65,
+    "power": 75,
     "accuracy": 100,
-    "pp": 20,
+    "pp": 15,
     "effect": {
         "type": "BATTLE_EFFECT_LOWER_SPEED_HIT",
         "chance": 10

@@ -37,18 +37,23 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_GROWL" ],
-            [ 1, "MOVE_TACKLE" ],
-            [ 6, "MOVE_TAIL_WHIP" ],
-            [ 10, "MOVE_EMBER" ],
-            [ 15, "MOVE_FLAME_WHEEL" ],
-            [ 19, "MOVE_STOMP" ],
-            [ 24, "MOVE_FIRE_SPIN" ],
-            [ 28, "MOVE_TAKE_DOWN" ],
-            [ 33, "MOVE_AGILITY" ],
-            [ 37, "MOVE_FIRE_BLAST" ],
-            [ 42, "MOVE_BOUNCE" ],
-            [ 46, "MOVE_FLARE_BLITZ" ]
+                [1, "MOVE_TACKLE"],
+                [1, "MOVE_GROWL"],
+                [1, "MOVE_TAIL_WHIP"],
+                [7, "MOVE_EMBER"],
+                [10, "MOVE_STOMP"],
+                [13, "MOVE_DOUBLE_KICK"],
+                [16, "MOVE_FLAME_WHEEL"],
+                [19, "MOVE_TAKE_DOWN"],
+                [22, "MOVE_FIRE_SPIN"],
+                [25, "MOVE_AGILITY"],
+                [28, "MOVE_HYPNOSIS"],
+                [31, "MOVE_LOW_KICK"],
+                [34, "MOVE_FLARE_BLITZ"],
+                [37, "MOVE_DOUBLE_EDGE"],
+                [40, "MOVE_BOUNCE"],
+                [43, "MOVE_JUMP_KICK"],
+                [46, "MOVE_FIRE_BLAST"]
         ],
         "by_tm": [
             "TM06",
@@ -93,11 +98,7 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_LEVEL",
-            40,
-            "SPECIES_RAPIDASH"
-        ]
+        ["EVO_LEVEL", 35, "SPECIES_RAPIDASH"]
     ],
     "offspring": "SPECIES_PONYTA",
     "footprint": {

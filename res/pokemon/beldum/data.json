@@ -37,7 +37,10 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_TAKE_DOWN" ]
+                [1, "MOVE_TAKE_DOWN"],
+                [1, "MOVE_ZEN_HEADBUTT"],
+                [1, "MOVE_IRON_HEAD"],
+                [1, "MOVE_IRON_DEFENSE"]
         ],
         "by_tm": [  ],
         "by_tutor": [

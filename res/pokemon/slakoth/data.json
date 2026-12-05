@@ -34,15 +34,19 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_SCRATCH" ],
-            [ 1, "MOVE_YAWN" ],
-            [ 7, "MOVE_ENCORE" ],
-            [ 13, "MOVE_SLACK_OFF" ],
-            [ 19, "MOVE_FAINT_ATTACK" ],
-            [ 25, "MOVE_AMNESIA" ],
-            [ 31, "MOVE_COVET" ],
-            [ 37, "MOVE_COUNTER" ],
-            [ 43, "MOVE_FLAIL" ]
+                [1, "MOVE_SCRATCH"],
+                [1, "MOVE_YAWN"],
+                [7, "MOVE_ENCORE"],
+                [11, "MOVE_SLACK_OFF"],
+                [15, "MOVE_CRUSH_CLAW"],
+                [19, "MOVE_FAINT_ATTACK"],
+                [23, "MOVE_COVET"],
+                [27, "MOVE_AMNESIA"],
+                [31, "MOVE_BODY_SLAM"],
+                [35, "MOVE_NIGHT_SLASH"],
+                [39, "MOVE_COUNTER"],
+                [43, "MOVE_FLAIL"],
+                [47, "MOVE_SUBMISSION"]
         ],
         "by_tm": [
             "TM01",

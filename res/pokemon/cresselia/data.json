@@ -34,18 +34,21 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_CONFUSION" ],
-            [ 1, "MOVE_DOUBLE_TEAM" ],
-            [ 11, "MOVE_SAFEGUARD" ],
-            [ 20, "MOVE_MIST" ],
-            [ 29, "MOVE_AURORA_BEAM" ],
-            [ 38, "MOVE_FUTURE_SIGHT" ],
-            [ 47, "MOVE_SLASH" ],
-            [ 57, "MOVE_MOONLIGHT" ],
-            [ 66, "MOVE_PSYCHO_CUT" ],
-            [ 75, "MOVE_PSYCHO_SHIFT" ],
-            [ 84, "MOVE_LUNAR_DANCE" ],
-            [ 93, "MOVE_PSYCHIC" ]
+                [1, "MOVE_CONFUSION"],
+                [1, "MOVE_DOUBLE_TEAM"],
+                [6, "MOVE_SAFEGUARD"],
+                [10, "MOVE_MIST"],
+                [14, "MOVE_AURORA_BEAM"],
+                [18, "MOVE_FUTURE_SIGHT"],
+                [22, "MOVE_SLASH"],
+                [26, "MOVE_REFLECT"],
+                [26, "MOVE_LIGHT_SCREEN"],
+                [30, "MOVE_PSYCHO_SHIFT"],
+                [34, "MOVE_PSYCHO_CUT"],
+                [38, "MOVE_MOONLIGHT"],
+                [42, "MOVE_ICE_BEAM"],
+                [46, "MOVE_PSYCHIC"],
+                [50, "MOVE_LUNAR_DANCE"]
         ],
         "by_tm": [
             "TM04",

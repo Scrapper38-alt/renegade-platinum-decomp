@@ -34,18 +34,20 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_GROWTH" ],
-            [ 10, "MOVE_MAGICAL_LEAF" ],
-            [ 19, "MOVE_LEECH_SEED" ],
-            [ 28, "MOVE_QUICK_ATTACK" ],
-            [ 37, "MOVE_SWEET_SCENT" ],
-            [ 46, "MOVE_NATURAL_GIFT" ],
-            [ 55, "MOVE_WORRY_SEED" ],
-            [ 64, "MOVE_AIR_SLASH" ],
-            [ 73, "MOVE_ENERGY_BALL" ],
-            [ 82, "MOVE_SWEET_KISS" ],
-            [ 91, "MOVE_LEAF_STORM" ],
-            [ 100, "MOVE_SEED_FLARE" ]
+                [1, "MOVE_HEALING_WISH"],
+                [1, "MOVE_GROWTH"],
+                [6, "MOVE_MAGICAL_LEAF"],
+                [10, "MOVE_LEECH_SEED"],
+                [14, "MOVE_QUICK_ATTACK"],
+                [18, "MOVE_SWEET_SCENT"],
+                [22, "MOVE_NATURAL_GIFT"],
+                [26, "MOVE_WORRY_SEED"],
+                [30, "MOVE_AROMATHERAPY"],
+                [34, "MOVE_ENERGY_BALL"],
+                [38, "MOVE_AIR_SLASH"],
+                [42, "MOVE_SWEET_KISS"],
+                [46, "MOVE_LEAF_STORM"],
+                [50, "MOVE_SEED_FLARE"]
         ],
         "by_tm": [
             "TM06",

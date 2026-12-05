@@ -34,21 +34,21 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_WATER_SPORT" ],
-            [ 1, "MOVE_BUBBLE" ],
-            [ 1, "MOVE_HYPNOSIS" ],
-            [ 5, "MOVE_BUBBLE" ],
-            [ 8, "MOVE_HYPNOSIS" ],
-            [ 11, "MOVE_WATER_GUN" ],
-            [ 15, "MOVE_DOUBLE_SLAP" ],
-            [ 18, "MOVE_RAIN_DANCE" ],
-            [ 21, "MOVE_BODY_SLAM" ],
-            [ 27, "MOVE_BUBBLE_BEAM" ],
-            [ 32, "MOVE_MUD_SHOT" ],
-            [ 37, "MOVE_BELLY_DRUM" ],
-            [ 43, "MOVE_WAKE_UP_SLAP" ],
-            [ 48, "MOVE_HYDRO_PUMP" ],
-            [ 53, "MOVE_MUD_BOMB" ]
+                [1, "MOVE_POUND"],
+                [1, "MOVE_BUBBLE"],
+                [1, "MOVE_WATER_SPORT"],
+                [6, "MOVE_HYPNOSIS"],
+                [9, "MOVE_WATER_GUN"],
+                [12, "MOVE_DOUBLE_SLAP"],
+                [15, "MOVE_RAIN_DANCE"],
+                [18, "MOVE_BUBBLE_BEAM"],
+                [21, "MOVE_MUD_SHOT"],
+                [24, "MOVE_BODY_SLAM"],
+                [28, "MOVE_LOW_KICK"],
+                [32, "MOVE_BELLY_DRUM"],
+                [36, "MOVE_MUD_BOMB"],
+                [40, "MOVE_WAKE_UP_SLAP"],
+                [44, "MOVE_HYDRO_PUMP"]
         ],
         "by_tm": [
             "TM01",
@@ -94,16 +94,9 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_USE_ITEM",
-            "ITEM_WATER_STONE",
-            "SPECIES_POLIWRATH"
-        ],
-        [
-            "EVO_TRADE_WITH_HELD_ITEM",
-            "ITEM_KINGS_ROCK",
-            "SPECIES_POLITOED"
-        ]
+        ["EVO_USE_ITEM", "ITEM_WATER_STONE", "SPECIES_POLIWRATH"],
+        ["EVO_TRADE_WITH_HELD_ITEM", "ITEM_KINGS_ROCK", "SPECIES_POLITOED"],
+        ["EVO_USE_ITEM", "ITEM_KINGS_ROCK", "SPECIES_POLITOED"]
     ],
     "offspring": "SPECIES_POLIWAG",
     "footprint": {

@@ -40,10 +40,15 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_SING" ],
-            [ 1, "MOVE_DISABLE" ],
-            [ 1, "MOVE_DEFENSE_CURL" ],
-            [ 1, "MOVE_DOUBLE_SLAP" ]
+                [1, "MOVE_SUBMISSION"],
+                [1, "MOVE_DOUBLE_EDGE"],
+                [1, "MOVE_PERISH_SONG"],
+                [1, "MOVE_SING"],
+                [1, "MOVE_DISABLE"],
+                [1, "MOVE_DEFENSE_CURL"],
+                [1, "MOVE_DOUBLE_SLAP"],
+                [33, "MOVE_HYPER_VOICE"],
+                [43, "MOVE_LUNAR_DANCE"]
         ],
         "by_tm": [
             "TM01",

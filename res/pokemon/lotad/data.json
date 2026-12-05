@@ -34,17 +34,19 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_ASTONISH" ],
-            [ 3, "MOVE_GROWL" ],
-            [ 5, "MOVE_ABSORB" ],
-            [ 7, "MOVE_NATURE_POWER" ],
-            [ 11, "MOVE_MIST" ],
-            [ 15, "MOVE_NATURAL_GIFT" ],
-            [ 19, "MOVE_MEGA_DRAIN" ],
-            [ 25, "MOVE_BUBBLE_BEAM" ],
-            [ 31, "MOVE_ZEN_HEADBUTT" ],
-            [ 37, "MOVE_RAIN_DANCE" ],
-            [ 45, "MOVE_ENERGY_BALL" ]
+                [1, "MOVE_ASTONISH"],
+                [1, "MOVE_GROWL"],
+                [1, "MOVE_ABSORB"],
+                [7, "MOVE_BUBBLE"],
+                [10, "MOVE_NATURE_POWER"],
+                [13, "MOVE_MEGA_DRAIN"],
+                [16, "MOVE_NATURAL_GIFT"],
+                [19, "MOVE_BUBBLE_BEAM"],
+                [22, "MOVE_GIGA_DRAIN"],
+                [25, "MOVE_RAIN_DANCE"],
+                [28, "MOVE_MIST"],
+                [31, "MOVE_ZEN_HEADBUTT"],
+                [34, "MOVE_ENERGY_BALL"]
         ],
         "by_tm": [
             "TM03",

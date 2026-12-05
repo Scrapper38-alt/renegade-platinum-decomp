@@ -37,7 +37,25 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_PRESENT" ]
+                [1, "MOVE_FAKE_OUT"],
+                [1, "MOVE_SPLASH"],
+                [1, "MOVE_PRESENT"],
+                [1, "MOVE_RAPID_SPIN"],
+                [6, "MOVE_ICY_WIND"],
+                [9, "MOVE_QUICK_ATTACK"],
+                [12, "MOVE_ICE_SHARD"],
+                [15, "MOVE_SWIFT"],
+                [18, "MOVE_AIR_CUTTER"],
+                [21, "MOVE_AURORA_BEAM"],
+                [24, "MOVE_DRILL_PECK"],
+                [27, "MOVE_RECYCLE"],
+                [30, "MOVE_AIR_SLASH"],
+                [33, "MOVE_HAIL"],
+                [36, "MOVE_ICE_BEAM"],
+                [39, "MOVE_FUTURE_SIGHT"],
+                [42, "MOVE_BLIZZARD"],
+                [45, "MOVE_TWISTER"],
+                [48, "MOVE_DESTINY_BOND"]
         ],
         "by_tm": [
             "TM01",

@@ -37,19 +37,23 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_SMOG" ],
-            [ 1, "MOVE_LEER" ],
-            [ 1, "MOVE_EMBER" ],
-            [ 7, "MOVE_EMBER" ],
-            [ 10, "MOVE_SMOKE_SCREEN" ],
-            [ 16, "MOVE_FAINT_ATTACK" ],
-            [ 19, "MOVE_FIRE_SPIN" ],
-            [ 25, "MOVE_CONFUSE_RAY" ],
-            [ 28, "MOVE_FIRE_PUNCH" ],
-            [ 36, "MOVE_LAVA_PLUME" ],
-            [ 41, "MOVE_FLAMETHROWER" ],
-            [ 49, "MOVE_SUNNY_DAY" ],
-            [ 54, "MOVE_FIRE_BLAST" ]
+                [1, "MOVE_SMOG"],
+                [1, "MOVE_LEER"],
+                [1, "MOVE_EMBER"],
+                [7, "MOVE_SMOKE_SCREEN"],
+                [10, "MOVE_FAINT_ATTACK"],
+                [13, "MOVE_FIRE_SPIN"],
+                [16, "MOVE_WILL_O_WISP"],
+                [19, "MOVE_FIRE_PUNCH"],
+                [22, "MOVE_CONFUSE_RAY"],
+                [25, "MOVE_BRICK_BREAK"],
+                [28, "MOVE_LAVA_PLUME"],
+                [33, "MOVE_SUNNY_DAY"],
+                [37, "MOVE_CROSS_CHOP"],
+                [41, "MOVE_FLAMETHROWER"],
+                [45, "MOVE_FLARE_BLITZ"],
+                [49, "MOVE_AURA_SPHERE"],
+                [53, "MOVE_FIRE_BLAST"]
         ],
         "by_tm": [
             "TM01",
@@ -95,11 +99,8 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_TRADE_WITH_HELD_ITEM",
-            "ITEM_MAGMARIZER",
-            "SPECIES_MAGMORTAR"
-        ]
+        ["EVO_TRADE_WITH_HELD_ITEM", "ITEM_MAGMARIZER", "SPECIES_MAGMORTAR"],
+        ["EVO_USE_ITEM", "ITEM_MAGMARIZER", "SPECIES_MAGMORTAR"]
     ],
     "offspring": "SPECIES_MAGBY",
     "footprint": {

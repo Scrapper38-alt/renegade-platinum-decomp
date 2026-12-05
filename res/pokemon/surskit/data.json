@@ -34,15 +34,21 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_BUBBLE" ],
-            [ 7, "MOVE_QUICK_ATTACK" ],
-            [ 13, "MOVE_SWEET_SCENT" ],
-            [ 19, "MOVE_WATER_SPORT" ],
-            [ 25, "MOVE_BUBBLE_BEAM" ],
-            [ 31, "MOVE_AGILITY" ],
-            [ 37, "MOVE_MIST" ],
-            [ 37, "MOVE_HAZE" ],
-            [ 43, "MOVE_BATON_PASS" ]
+                [1, "MOVE_BUBBLE"],
+                [1, "MOVE_SWEET_SCENT"],
+                [1, "MOVE_QUICK_ATTACK"],
+                [6, "MOVE_BUG_BITE"],
+                [9, "MOVE_WATER_SPORT"],
+                [12, "MOVE_MUD_SHOT"],
+                [15, "MOVE_BUBBLE_BEAM"],
+                [18, "MOVE_AGILITY"],
+                [21, "MOVE_SIGNAL_BEAM"],
+                [24, "MOVE_PSYBEAM"],
+                [27, "MOVE_AQUA_JET"],
+                [30, "MOVE_MIST"],
+                [30, "MOVE_HAZE"],
+                [33, "MOVE_BATON_PASS"],
+                [36, "MOVE_HYDRO_PUMP"]
         ],
         "by_tm": [
             "TM03",

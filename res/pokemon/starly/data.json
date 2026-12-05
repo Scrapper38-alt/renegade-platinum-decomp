@@ -37,17 +37,21 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_TACKLE" ],
-            [ 1, "MOVE_GROWL" ],
-            [ 5, "MOVE_QUICK_ATTACK" ],
-            [ 9, "MOVE_WING_ATTACK" ],
-            [ 13, "MOVE_DOUBLE_TEAM" ],
-            [ 17, "MOVE_ENDEAVOR" ],
-            [ 21, "MOVE_WHIRLWIND" ],
-            [ 25, "MOVE_AERIAL_ACE" ],
-            [ 29, "MOVE_TAKE_DOWN" ],
-            [ 33, "MOVE_AGILITY" ],
-            [ 37, "MOVE_BRAVE_BIRD" ]
+                [1, "MOVE_TACKLE"],
+                [1, "MOVE_GROWL"],
+                [5, "MOVE_QUICK_ATTACK"],
+                [8, "MOVE_WING_ATTACK"],
+                [11, "MOVE_DOUBLE_TEAM"],
+                [14, "MOVE_FORESIGHT"],
+                [17, "MOVE_AERIAL_ACE"],
+                [20, "MOVE_FACADE"],
+                [23, "MOVE_ENDEAVOR"],
+                [26, "MOVE_WHIRLWIND"],
+                [29, "MOVE_TAKE_DOWN"],
+                [32, "MOVE_ROOST"],
+                [35, "MOVE_AGILITY"],
+                [38, "MOVE_BRAVE_BIRD"],
+                [41, "MOVE_DOUBLE_EDGE"]
         ],
         "by_tm": [
             "TM06",

@@ -34,12 +34,18 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_BUBBLE_BEAM" ],
-            [ 1, "MOVE_HYPNOSIS" ],
-            [ 1, "MOVE_DOUBLE_SLAP" ],
-            [ 1, "MOVE_SUBMISSION" ],
-            [ 43, "MOVE_DYNAMIC_PUNCH" ],
-            [ 53, "MOVE_MIND_READER" ]
+                [1, "MOVE_VACUUM_WAVE"],
+                [1, "MOVE_MIST"],
+                [1, "MOVE_HAZE"],
+                [1, "MOVE_BULK_UP"],
+                [1, "MOVE_POUND"],
+                [1, "MOVE_BUBBLE_BEAM"],
+                [1, "MOVE_HYPNOSIS"],
+                [1, "MOVE_DOUBLE_SLAP"],
+                [1, "MOVE_BRICK_BREAK"],
+                [33, "MOVE_DYNAMIC_PUNCH"],
+                [43, "MOVE_MIND_READER"],
+                [53, "MOVE_CLOSE_COMBAT"]
         ],
         "by_tm": [
             "TM01",

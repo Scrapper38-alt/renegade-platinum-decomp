@@ -2749,9 +2749,13 @@ static u8 BoxPokemon_IsShiny(BoxPokemon *boxMon)
     return Pokemon_IsPersonalityShiny(monOTID, monPersonality);
 }
 
+#define SHINY_VALUE_THRESHOLD 128 // 1 in 512 possible XOR values is shiny.
+
 static inline BOOL Pokemon_InlineIsPersonalityShiny(u32 monOTID, u32 monPersonality)
 {
-    return (((monOTID & 0xFFFF0000) >> 16) ^ (monOTID & 0xFFFF) ^ ((monPersonality & 0xFFFF0000) >> 16) ^ (monPersonality & 0xFFFF)) < 8;
+    u32 shinyValue = ((monOTID >> 16) ^ monOTID ^ (monPersonality >> 16) ^ monPersonality) & 0xFFFF;
+
+    return shinyValue < SHINY_VALUE_THRESHOLD;
 }
 
 u8 Pokemon_IsPersonalityShiny(u32 monOTID, u32 monPersonality)

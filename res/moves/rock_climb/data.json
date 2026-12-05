@@ -8,10 +8,10 @@
         "to scale rocky walls."
     ],
     "class": "CLASS_PHYSICAL",
-    "type": "TYPE_NORMAL",
-    "power": 90,
-    "accuracy": 85,
-    "pp": 20,
+    "type": "TYPE_ROCK",
+    "power": 80,
+    "accuracy": 95,
+    "pp": 10,
     "effect": {
         "type": "BATTLE_EFFECT_CONFUSE_HIT",
         "chance": 20

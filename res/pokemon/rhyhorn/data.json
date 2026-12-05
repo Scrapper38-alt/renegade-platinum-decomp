@@ -37,17 +37,24 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_HORN_ATTACK" ],
-            [ 1, "MOVE_TAIL_WHIP" ],
-            [ 9, "MOVE_STOMP" ],
-            [ 13, "MOVE_FURY_ATTACK" ],
-            [ 21, "MOVE_SCARY_FACE" ],
-            [ 25, "MOVE_ROCK_BLAST" ],
-            [ 33, "MOVE_TAKE_DOWN" ],
-            [ 37, "MOVE_HORN_DRILL" ],
-            [ 45, "MOVE_STONE_EDGE" ],
-            [ 49, "MOVE_EARTHQUAKE" ],
-            [ 57, "MOVE_MEGAHORN" ]
+                [1, "MOVE_HORN_ATTACK"],
+                [1, "MOVE_TAIL_WHIP"],
+                [4, "MOVE_FURY_ATTACK"],
+                [7, "MOVE_SCARY_FACE"],
+                [10, "MOVE_SAND_TOMB"],
+                [13, "MOVE_STOMP"],
+                [16, "MOVE_ROCK_BLAST"],
+                [19, "MOVE_MAGNITUDE"],
+                [22, "MOVE_TAKE_DOWN"],
+                [25, "MOVE_HORN_DRILL"],
+                [28, "MOVE_CRUNCH"],
+                [31, "MOVE_ROCK_SLIDE"],
+                [34, "MOVE_POISON_JAB"],
+                [37, "MOVE_MEGAHORN"],
+                [40, "MOVE_EARTHQUAKE"],
+                [43, "MOVE_STONE_EDGE"],
+                [46, "MOVE_DRAGON_RUSH"],
+                [49, "MOVE_SUPERPOWER"]
         ],
         "by_tm": [
             "TM05",
@@ -122,11 +129,7 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_LEVEL",
-            42,
-            "SPECIES_RHYDON"
-        ]
+        ["EVO_LEVEL", 36, "SPECIES_RHYDON"]
     ],
     "offspring": "SPECIES_RHYHORN",
     "footprint": {

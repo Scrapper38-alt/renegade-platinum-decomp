@@ -9,12 +9,12 @@
     ],
     "class": "CLASS_PHYSICAL",
     "type": "TYPE_NORMAL",
-    "power": 80,
+    "power": 100,
     "accuracy": 100,
     "pp": 15,
     "effect": {
-        "type": "BATTLE_EFFECT_HIT",
-        "chance": 0
+        "type": "BATTLE_EFFECT_RAISE_ATTACK_HIT",
+        "chance": 10
     },
     "range": "RANGE_SINGLE_TARGET",
     "priority": 0,

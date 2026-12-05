@@ -37,23 +37,24 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_TACKLE" ],
-            [ 1, "MOVE_HARDEN" ],
-            [ 1, "MOVE_MUD_SLAP" ],
-            [ 1, "MOVE_HEADBUTT" ],
-            [ 4, "MOVE_HARDEN" ],
-            [ 8, "MOVE_MUD_SLAP" ],
-            [ 11, "MOVE_HEADBUTT" ],
-            [ 15, "MOVE_METAL_CLAW" ],
-            [ 18, "MOVE_IRON_DEFENSE" ],
-            [ 22, "MOVE_ROAR" ],
-            [ 25, "MOVE_TAKE_DOWN" ],
-            [ 29, "MOVE_IRON_HEAD" ],
-            [ 34, "MOVE_PROTECT" ],
-            [ 40, "MOVE_METAL_SOUND" ],
-            [ 45, "MOVE_IRON_TAIL" ],
-            [ 51, "MOVE_DOUBLE_EDGE" ],
-            [ 56, "MOVE_METAL_BURST" ]
+                [1, "MOVE_TACKLE"],
+                [1, "MOVE_HARDEN"],
+                [4, "MOVE_MUD_SLAP"],
+                [7, "MOVE_HEADBUTT"],
+                [10, "MOVE_METAL_CLAW"],
+                [13, "MOVE_ROCK_TOMB"],
+                [16, "MOVE_PROTECT"],
+                [19, "MOVE_ROCK_SLIDE"],
+                [22, "MOVE_ROAR"],
+                [26, "MOVE_IRON_HEAD"],
+                [30, "MOVE_TAKE_DOWN"],
+                [34, "MOVE_METAL_SOUND"],
+                [38, "MOVE_IRON_TAIL"],
+                [42, "MOVE_IRON_DEFENSE"],
+                [46, "MOVE_DOUBLE_EDGE"],
+                [50, "MOVE_DRAGON_RUSH"],
+                [54, "MOVE_HEAD_SMASH"],
+                [58, "MOVE_METAL_BURST"]
         ],
         "by_tm": [
             "TM03",
@@ -108,11 +109,7 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_LEVEL",
-            42,
-            "SPECIES_AGGRON"
-        ]
+        ["EVO_LEVEL", 40, "SPECIES_AGGRON"]
     ],
     "offspring": "SPECIES_ARON",
     "footprint": {

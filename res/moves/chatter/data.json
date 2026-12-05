@@ -4,26 +4,26 @@
         "The user attacks\n",
         "using a sound wave\n",
         "based on words it has\n",
-        "learned. It may also\n",
-        "confuse the foe."
+        "learned. It confuses\n",
+        "the target."
     ],
     "class": "CLASS_SPECIAL",
     "type": "TYPE_FLYING",
-    "power": 60,
+    "power": 90,
     "accuracy": 100,
-    "pp": 20,
+    "pp": 15,
     "effect": {
-        "type": "BATTLE_EFFECT_CHATTER",
-        "chance": 0
+        "type": "BATTLE_EFFECT_CONFUSE_HIT",
+        "chance": 100
     },
     "range": "RANGE_SINGLE_TARGET",
     "priority": 0,
     "flags": [
         "MOVE_FLAG_CAN_PROTECT",
-        "MOVE_FLAG_HIDES_HP_GAUGES"
+        "MOVE_FLAG_CAN_MIRROR_MOVE"
     ],
     "contest": {
-        "effect": "CONTEST_EFFECT_PITY_POINTS",
+        "effect": "CONTEST_EFFECT_BASIC",
         "type": "CONTEST_TYPE_SMART"
     }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify native hatch-cycle edits against a clean and rebuilt ROM NitroFS."""
+"""Verify every rebuilt species/form hatch-cycle value against the target ROM."""
 
 from __future__ import annotations
 
@@ -41,33 +41,25 @@ def archive_members(path: Path) -> list[bytes]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("clean_fs", type=Path, help="extracted clean ROM NitroFS root")
+    ap.add_argument("target_fs", type=Path, help="extracted official target NitroFS root")
     ap.add_argument("rebuilt_fs", type=Path, help="extracted rebuilt ROM NitroFS root")
     ap.add_argument("--member-offset", type=int, default=17, help="byte offset of hatchCycles in SpeciesData")
     args = ap.parse_args()
     name = Path("poketool/personal/pl_personal.narc")
-    clean = archive_members(args.clean_fs / name)
+    target = archive_members(args.target_fs / name)
     built = archive_members(args.rebuilt_fs / name)
-    if len(clean) != len(built):
-        raise SystemExit(f"member count mismatch: clean={len(clean)}, rebuilt={len(built)}")
+    if len(target) != len(built):
+        raise SystemExit(f"member count mismatch: target={len(target)}, rebuilt={len(built)}")
+    if any(len(row) <= args.member_offset for row in target):
+        raise SystemExit("target species record shorter than the hatch-cycle offset")
     if any(len(row) <= args.member_offset for row in built):
         raise SystemExit("species record shorter than the hatch-cycle offset")
     nonzero = [i for i, row in enumerate(built) if row[args.member_offset] != 0]
-    changed = []
-    unexpected = []
-    for i, (a, b) in enumerate(zip(clean, built)):
-        if a == b:
-            continue
-        changed.append(i)
-        if len(a) != len(b):
-            unexpected.append((i, "record length changed"))
-            continue
-        offsets = [j for j, (x, y) in enumerate(zip(a, b)) if x != y]
-        if offsets != [args.member_offset] or b[args.member_offset] != 0:
-            unexpected.append((i, offsets))
-    if nonzero or unexpected:
-        raise SystemExit(f"verification failed: nonzero={nonzero[:12]}, unexpected={unexpected[:12]}")
-    print(f"Verified {len(built)} species/form records: hatchCycles=0 in every record; {len(changed)} changed only at byte {args.member_offset}; all other bytes match clean ROM.")
+    target_nonzero = [i for i, row in enumerate(target) if row[args.member_offset] != 0]
+    mismatched = [i for i, (a, b) in enumerate(zip(target, built)) if a[args.member_offset] != b[args.member_offset]]
+    if nonzero or target_nonzero or mismatched:
+        raise SystemExit(f"verification failed: rebuilt_nonzero={nonzero[:12]}, target_nonzero={target_nonzero[:12]}, mismatched={mismatched[:12]}")
+    print(f"Verified {len(built)} species/form records: target and rebuilt hatchCycles are all zero at byte {args.member_offset}.")
 
 
 if __name__ == "__main__":

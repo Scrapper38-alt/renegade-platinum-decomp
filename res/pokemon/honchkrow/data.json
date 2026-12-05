@@ -37,14 +37,16 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_ASTONISH" ],
-            [ 1, "MOVE_PURSUIT" ],
-            [ 1, "MOVE_HAZE" ],
-            [ 1, "MOVE_WING_ATTACK" ],
-            [ 25, "MOVE_SWAGGER" ],
-            [ 35, "MOVE_NASTY_PLOT" ],
-            [ 45, "MOVE_NIGHT_SLASH" ],
-            [ 55, "MOVE_DARK_PULSE" ]
+                [1, "MOVE_SUCKER_PUNCH"],
+                [1, "MOVE_ASTONISH"],
+                [1, "MOVE_PURSUIT"],
+                [1, "MOVE_HAZE"],
+                [1, "MOVE_WING_ATTACK"],
+                [29, "MOVE_SWAGGER"],
+                [35, "MOVE_DARK_PULSE"],
+                [41, "MOVE_NIGHT_SLASH"],
+                [49, "MOVE_NASTY_PLOT"],
+                [55, "MOVE_BRAVE_BIRD"]
         ],
         "by_tm": [
             "TM04",

@@ -34,17 +34,19 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_RAZOR_LEAF" ],
-            [ 1, "MOVE_POUND" ],
-            [ 3, "MOVE_HARDEN" ],
-            [ 7, "MOVE_GROWTH" ],
-            [ 13, "MOVE_NATURE_POWER" ],
-            [ 19, "MOVE_FAKE_OUT" ],
-            [ 25, "MOVE_TORMENT" ],
-            [ 31, "MOVE_FAINT_ATTACK" ],
-            [ 37, "MOVE_RAZOR_WIND" ],
-            [ 43, "MOVE_SWAGGER" ],
-            [ 49, "MOVE_EXTRASENSORY" ]
+                [1, "MOVE_POUND"],
+                [1, "MOVE_HARDEN"],
+                [1, "MOVE_GROWTH"],
+                [1, "MOVE_BULLET_SEED"],
+                [10, "MOVE_NATURE_POWER"],
+                [14, "MOVE_RAZOR_LEAF"],
+                [17, "MOVE_FAKE_OUT"],
+                [20, "MOVE_TORMENT"],
+                [23, "MOVE_FAINT_ATTACK"],
+                [26, "MOVE_LEAF_BLADE"],
+                [29, "MOVE_RAZOR_WIND"],
+                [32, "MOVE_SWAGGER"],
+                [35, "MOVE_EXTRASENSORY"]
         ],
         "by_tm": [
             "TM06",

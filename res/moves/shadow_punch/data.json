@@ -9,9 +9,9 @@
     ],
     "class": "CLASS_PHYSICAL",
     "type": "TYPE_GHOST",
-    "power": 60,
+    "power": 80,
     "accuracy": 0,
-    "pp": 20,
+    "pp": 15,
     "effect": {
         "type": "BATTLE_EFFECT_BYPASS_ACCURACY",
         "chance": 0

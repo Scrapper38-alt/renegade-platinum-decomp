@@ -41,10 +41,10 @@
     ],
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_PROTECT" ],
-            [ 10, "MOVE_TACKLE" ],
-            [ 15, "MOVE_BUG_BITE" ],
-            [ 20, "MOVE_HIDDEN_POWER" ]
+                [1, "MOVE_PROTECT"],
+                [1, "MOVE_TACKLE"],
+                [1, "MOVE_BUG_BITE"],
+                [1, "MOVE_HIDDEN_POWER"]
         ],
         "by_tm": [  ],
         "by_tutor": [ "MOVE_SNORE" ]

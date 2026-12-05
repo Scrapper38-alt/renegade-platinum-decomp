@@ -1,20 +1,20 @@
 {
-    "name": "Volt Tackle",
+    "name": "Wild Charge",
     "description": [
-        "The user electrifies\n",
-        "itself, then charges\n",
-        "at the foe. It causes\n",
-        "considerable damage\n",
-        "to the user as well."
+        "The user shrouds\n",
+        "itself in electricity\n",
+        "and smashes into its\n",
+        "target. The user also\n",
+        "takes serious damage."
     ],
     "class": "CLASS_PHYSICAL",
     "type": "TYPE_ELECTRIC",
-    "power": 120,
+    "power": 100,
     "accuracy": 100,
     "pp": 15,
     "effect": {
-        "type": "BATTLE_EFFECT_RECOIL_PARALYZE_HIT",
-        "chance": 10
+        "type": "BATTLE_EFFECT_RECOIL_QUARTER",
+        "chance": 0
     },
     "range": "RANGE_SINGLE_TARGET",
     "priority": 0,
@@ -26,7 +26,7 @@
         "MOVE_FLAG_HIDES_SHADOWS"
     ],
     "contest": {
-        "effect": "CONTEST_EFFECT_MAX_VOLTAGE_ADVANTAGE",
-        "type": "CONTEST_TYPE_COOL"
+        "effect": "CONTEST_EFFECT_FINAL_PERFORMANCE_ADVANTAGE",
+        "type": "CONTEST_TYPE_CUTE"
     }
 }

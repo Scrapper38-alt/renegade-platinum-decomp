@@ -34,20 +34,25 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_POWDER_SNOW" ],
-            [ 1, "MOVE_GROWL" ],
-            [ 1, "MOVE_WATER_GUN" ],
-            [ 1, "MOVE_ENCORE" ],
-            [ 7, "MOVE_ENCORE" ],
-            [ 13, "MOVE_ICE_BALL" ],
-            [ 19, "MOVE_BODY_SLAM" ],
-            [ 25, "MOVE_AURORA_BEAM" ],
-            [ 31, "MOVE_HAIL" ],
-            [ 32, "MOVE_SWAGGER" ],
-            [ 39, "MOVE_REST" ],
-            [ 39, "MOVE_SNORE" ],
-            [ 47, "MOVE_BLIZZARD" ],
-            [ 55, "MOVE_SHEER_COLD" ]
+                [1, "MOVE_DEFENSE_CURL"],
+                [1, "MOVE_POWDER_SNOW"],
+                [1, "MOVE_GROWL"],
+                [1, "MOVE_WATER_GUN"],
+                [7, "MOVE_ROLLOUT"],
+                [10, "MOVE_ENCORE"],
+                [13, "MOVE_ICE_BALL"],
+                [16, "MOVE_WATER_PULSE"],
+                [19, "MOVE_AURORA_BEAM"],
+                [22, "MOVE_BODY_SLAM"],
+                [24, "MOVE_SWAGGER"],
+                [26, "MOVE_SNORE"],
+                [26, "MOVE_REST"],
+                [30, "MOVE_HAIL"],
+                [34, "MOVE_ICE_BEAM"],
+                [38, "MOVE_AQUA_TAIL"],
+                [42, "MOVE_BELLY_DRUM"],
+                [46, "MOVE_BLIZZARD"],
+                [50, "MOVE_SHEER_COLD"]
         ],
         "by_tm": [
             "TM03",
@@ -91,11 +96,7 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_LEVEL",
-            44,
-            "SPECIES_WALREIN"
-        ]
+        ["EVO_LEVEL", 40, "SPECIES_WALREIN"]
     ],
     "offspring": "SPECIES_SPHEAL",
     "footprint": {

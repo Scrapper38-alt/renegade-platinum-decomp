@@ -34,21 +34,24 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_CURSE" ],
-            [ 1, "MOVE_YAWN" ],
-            [ 1, "MOVE_TACKLE" ],
-            [ 6, "MOVE_GROWL" ],
-            [ 11, "MOVE_WATER_GUN" ],
-            [ 15, "MOVE_CONFUSION" ],
-            [ 20, "MOVE_DISABLE" ],
-            [ 25, "MOVE_HEADBUTT" ],
-            [ 29, "MOVE_WATER_PULSE" ],
-            [ 34, "MOVE_ZEN_HEADBUTT" ],
-            [ 39, "MOVE_SLACK_OFF" ],
-            [ 43, "MOVE_AMNESIA" ],
-            [ 48, "MOVE_PSYCHIC" ],
-            [ 53, "MOVE_RAIN_DANCE" ],
-            [ 57, "MOVE_PSYCH_UP" ]
+                [1, "MOVE_CURSE"],
+                [1, "MOVE_YAWN"],
+                [1, "MOVE_TACKLE"],
+                [4, "MOVE_GROWL"],
+                [7, "MOVE_WATER_GUN"],
+                [10, "MOVE_CONFUSION"],
+                [13, "MOVE_DISABLE"],
+                [16, "MOVE_HEADBUTT"],
+                [19, "MOVE_WATER_PULSE"],
+                [22, "MOVE_ZEN_HEADBUTT"],
+                [25, "MOVE_AQUA_TAIL"],
+                [28, "MOVE_SLACK_OFF"],
+                [31, "MOVE_AMNESIA"],
+                [34, "MOVE_PSYCHIC"],
+                [37, "MOVE_RAIN_DANCE"],
+                [40, "MOVE_PSYCH_UP"],
+                [43, "MOVE_FUTURE_SIGHT"],
+                [46, "MOVE_TRICK_ROOM"]
         ],
         "by_tm": [
             "TM03",
@@ -119,16 +122,9 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_LEVEL",
-            37,
-            "SPECIES_SLOWBRO"
-        ],
-        [
-            "EVO_TRADE_WITH_HELD_ITEM",
-            "ITEM_KINGS_ROCK",
-            "SPECIES_SLOWKING"
-        ]
+        ["EVO_LEVEL", 33, "SPECIES_SLOWBRO"],
+        ["EVO_TRADE_WITH_HELD_ITEM", "ITEM_KINGS_ROCK", "SPECIES_SLOWKING"],
+        ["EVO_USE_ITEM", "ITEM_KINGS_ROCK", "SPECIES_SLOWKING"]
     ],
     "offspring": "SPECIES_SLOWPOKE",
     "footprint": {

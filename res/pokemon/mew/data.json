@@ -34,18 +34,20 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_POUND" ],
-            [ 1, "MOVE_TRANSFORM" ],
-            [ 10, "MOVE_MEGA_PUNCH" ],
-            [ 20, "MOVE_METRONOME" ],
-            [ 30, "MOVE_PSYCHIC" ],
-            [ 40, "MOVE_BARRIER" ],
-            [ 50, "MOVE_ANCIENT_POWER" ],
-            [ 60, "MOVE_AMNESIA" ],
-            [ 70, "MOVE_ME_FIRST" ],
-            [ 80, "MOVE_BATON_PASS" ],
-            [ 90, "MOVE_NASTY_PLOT" ],
-            [ 100, "MOVE_AURA_SPHERE" ]
+                [1, "MOVE_POUND"],
+                [1, "MOVE_TRANSFORM"],
+                [6, "MOVE_MEGA_PUNCH"],
+                [10, "MOVE_METRONOME"],
+                [14, "MOVE_FAKE_OUT"],
+                [18, "MOVE_BARRIER"],
+                [22, "MOVE_BATON_PASS"],
+                [26, "MOVE_AMNESIA"],
+                [30, "MOVE_ME_FIRST"],
+                [34, "MOVE_ANCIENT_POWER"],
+                [38, "MOVE_PSYCHIC"],
+                [42, "MOVE_NASTY_PLOT"],
+                [46, "MOVE_HYPNOSIS"],
+                [50, "MOVE_AURA_SPHERE"]
         ],
         "by_tm": [
             "TM01",

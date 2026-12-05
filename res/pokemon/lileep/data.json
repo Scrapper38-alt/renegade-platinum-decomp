@@ -37,19 +37,24 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_ASTONISH" ],
-            [ 1, "MOVE_CONSTRICT" ],
-            [ 8, "MOVE_ACID" ],
-            [ 15, "MOVE_INGRAIN" ],
-            [ 22, "MOVE_CONFUSE_RAY" ],
-            [ 29, "MOVE_AMNESIA" ],
-            [ 36, "MOVE_GASTRO_ACID" ],
-            [ 43, "MOVE_ANCIENT_POWER" ],
-            [ 50, "MOVE_ENERGY_BALL" ],
-            [ 57, "MOVE_STOCKPILE" ],
-            [ 57, "MOVE_SPIT_UP" ],
-            [ 57, "MOVE_SWALLOW" ],
-            [ 64, "MOVE_WRING_OUT" ]
+                [1, "MOVE_ASTONISH"],
+                [6, "MOVE_ACID"],
+                [9, "MOVE_INGRAIN"],
+                [12, "MOVE_CONFUSE_RAY"],
+                [15, "MOVE_ANCIENT_POWER"],
+                [18, "MOVE_BARRIER"],
+                [21, "MOVE_ROCK_SLIDE"],
+                [24, "MOVE_GIGA_DRAIN"],
+                [27, "MOVE_GASTRO_ACID"],
+                [30, "MOVE_AMNESIA"],
+                [33, "MOVE_EARTH_POWER"],
+                [36, "MOVE_RECOVER"],
+                [39, "MOVE_ENERGY_BALL"],
+                [42, "MOVE_MIRROR_COAT"],
+                [45, "MOVE_STOCKPILE"],
+                [45, "MOVE_SPIT_UP"],
+                [45, "MOVE_SWALLOW"],
+                [48, "MOVE_WRING_OUT"]
         ],
         "by_tm": [
             "TM06",
@@ -101,11 +106,7 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_LEVEL",
-            40,
-            "SPECIES_CRADILY"
-        ]
+        ["EVO_LEVEL", 30, "SPECIES_CRADILY"]
     ],
     "offspring": "SPECIES_LILEEP",
     "footprint": {

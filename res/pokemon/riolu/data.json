@@ -34,15 +34,20 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_QUICK_ATTACK" ],
-            [ 1, "MOVE_FORESIGHT" ],
-            [ 1, "MOVE_ENDURE" ],
-            [ 6, "MOVE_COUNTER" ],
-            [ 11, "MOVE_FORCE_PALM" ],
-            [ 15, "MOVE_FEINT" ],
-            [ 19, "MOVE_REVERSAL" ],
-            [ 24, "MOVE_SCREECH" ],
-            [ 29, "MOVE_COPYCAT" ]
+                [1, "MOVE_QUICK_ATTACK"],
+                [1, "MOVE_FORESIGHT"],
+                [1, "MOVE_ENDURE"],
+                [1, "MOVE_LOW_KICK"],
+                [4, "MOVE_BITE"],
+                [7, "MOVE_COUNTER"],
+                [10, "MOVE_FORCE_PALM"],
+                [13, "MOVE_FEINT"],
+                [16, "MOVE_COPYCAT"],
+                [19, "MOVE_SCREECH"],
+                [22, "MOVE_REVERSAL"],
+                [25, "MOVE_CRUNCH"],
+                [28, "MOVE_NASTY_PLOT"],
+                [31, "MOVE_CROSS_CHOP"]
         ],
         "by_tm": [
             "TM01",
@@ -111,7 +116,7 @@
         ]
     },
     "evolutions": [
-        [ "EVO_LEVEL_HAPPINESS_DAY", "SPECIES_LUCARIO" ]
+        ["EVO_LEVEL_HAPPINESS", "SPECIES_LUCARIO"]
     ],
     "offspring": "SPECIES_RIOLU",
     "footprint": {

@@ -8,9 +8,9 @@
     ],
     "class": "CLASS_SPECIAL",
     "type": "TYPE_POISON",
-    "power": 65,
+    "power": 75,
     "accuracy": 100,
-    "pp": 20,
+    "pp": 15,
     "effect": {
         "type": "BATTLE_EFFECT_POISON_HIT",
         "chance": 30

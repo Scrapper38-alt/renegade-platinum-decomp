@@ -34,12 +34,16 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_THUNDER_FANG" ],
-            [ 1, "MOVE_BITE" ],
-            [ 1, "MOVE_ROAR" ],
-            [ 1, "MOVE_FIRE_FANG" ],
-            [ 1, "MOVE_ODOR_SLEUTH" ],
-            [ 39, "MOVE_EXTREME_SPEED" ]
+                [1, "MOVE_MORNING_SUN"],
+                [1, "MOVE_THUNDER_FANG"],
+                [1, "MOVE_SUBMISSION"],
+                [1, "MOVE_BITE"],
+                [1, "MOVE_ROAR"],
+                [1, "MOVE_ODOR_SLEUTH"],
+                [1, "MOVE_FIRE_FANG"],
+                [34, "MOVE_EXTREME_SPEED"],
+                [44, "MOVE_CLOSE_COMBAT"],
+                [54, "MOVE_FLARE_BLITZ"]
         ],
         "by_tm": [
             "TM05",

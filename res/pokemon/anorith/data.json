@@ -37,18 +37,23 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_SCRATCH" ],
-            [ 1, "MOVE_HARDEN" ],
-            [ 7, "MOVE_MUD_SPORT" ],
-            [ 13, "MOVE_WATER_GUN" ],
-            [ 19, "MOVE_METAL_CLAW" ],
-            [ 25, "MOVE_PROTECT" ],
-            [ 31, "MOVE_ANCIENT_POWER" ],
-            [ 37, "MOVE_FURY_CUTTER" ],
-            [ 43, "MOVE_SLASH" ],
-            [ 49, "MOVE_ROCK_BLAST" ],
-            [ 55, "MOVE_CRUSH_CLAW" ],
-            [ 61, "MOVE_X_SCISSOR" ]
+                [1, "MOVE_SCRATCH"],
+                [1, "MOVE_HARDEN"],
+                [1, "MOVE_WATER_GUN"],
+                [6, "MOVE_MUD_SPORT"],
+                [9, "MOVE_AQUA_JET"],
+                [12, "MOVE_FURY_CUTTER"],
+                [15, "MOVE_ANCIENT_POWER"],
+                [18, "MOVE_BUG_BITE"],
+                [21, "MOVE_ROCK_SLIDE"],
+                [24, "MOVE_METAL_CLAW"],
+                [27, "MOVE_WATER_PULSE"],
+                [30, "MOVE_X_SCISSOR"],
+                [33, "MOVE_SLASH"],
+                [36, "MOVE_CRUSH_CLAW"],
+                [39, "MOVE_KNOCK_OFF"],
+                [42, "MOVE_PROTECT"],
+                [45, "MOVE_ROCK_BLAST"]
         ],
         "by_tm": [
             "TM03",
@@ -103,11 +108,7 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_LEVEL",
-            40,
-            "SPECIES_ARMALDO"
-        ]
+        ["EVO_LEVEL", 30, "SPECIES_ARMALDO"]
     ],
     "offspring": "SPECIES_ANORITH",
     "footprint": {

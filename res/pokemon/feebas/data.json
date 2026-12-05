@@ -37,9 +37,10 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_SPLASH" ],
-            [ 15, "MOVE_TACKLE" ],
-            [ 30, "MOVE_FLAIL" ]
+                [1, "MOVE_SPLASH"],
+                [1, "MOVE_TACKLE"],
+                [1, "MOVE_FLAIL"],
+                [15, "MOVE_WATER_PULSE"]
         ],
         "by_tm": [
             "TM03",
@@ -85,11 +86,8 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_LEVEL_BEAUTY",
-            170,
-            "SPECIES_MILOTIC"
-        ]
+        ["EVO_LEVEL_BEAUTY", 170, "SPECIES_MILOTIC"],
+        ["EVO_USE_ITEM", "ITEM_LOOT_SACK", "SPECIES_MILOTIC"]
     ],
     "offspring": "SPECIES_FEEBAS",
     "footprint": {

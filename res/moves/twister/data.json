@@ -1,30 +1,30 @@
 {
-    "name": "Twister",
+    "name": "Hurricane",
     "description": [
-        "The user whips up a\n",
-        "vicious twister to\n",
-        "tear at the foe.\n",
-        "It may also make the\n",
-        "foe flinch."
+        "The user attacks by\n",
+        "wrapping its opponent\n",
+        "in a fierce wind that\n",
+        "flies up into the\n",
+        "sky."
     ],
     "class": "CLASS_SPECIAL",
-    "type": "TYPE_DRAGON",
-    "power": 40,
-    "accuracy": 100,
-    "pp": 20,
+    "type": "TYPE_FLYING",
+    "power": 110,
+    "accuracy": 70,
+    "pp": 10,
     "effect": {
-        "type": "BATTLE_EFFECT_FLINCH_DOUBLE_DAMAGE_FLY_OR_BOUNCE",
-        "chance": 20
+        "type": "BATTLE_EFFECT_THUNDER",
+        "chance": 0
     },
-    "range": "RANGE_ADJACENT_OPPONENTS",
+    "range": "RANGE_SINGLE_TARGET",
     "priority": 0,
     "flags": [
         "MOVE_FLAG_CAN_PROTECT",
         "MOVE_FLAG_CAN_MIRROR_MOVE",
-        "MOVE_FLAG_TRIGGERS_KINGS_ROCK"
+        "MOVE_FLAG_HIDES_SHADOWS"
     ],
     "contest": {
-        "effect": "CONTEST_EFFECT_BASIC",
+        "effect": "CONTEST_EFFECT_FIRST_PERFORMANCE_ADVANTAGE",
         "type": "CONTEST_TYPE_COOL"
     }
 }

@@ -37,18 +37,21 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_GROWL" ],
-            [ 1, "MOVE_TACKLE" ],
-            [ 5, "MOVE_EMBER" ],
-            [ 11, "MOVE_MAGNITUDE" ],
-            [ 15, "MOVE_FOCUS_ENERGY" ],
-            [ 21, "MOVE_TAKE_DOWN" ],
-            [ 25, "MOVE_AMNESIA" ],
-            [ 31, "MOVE_LAVA_PLUME" ],
-            [ 35, "MOVE_EARTH_POWER" ],
-            [ 41, "MOVE_EARTHQUAKE" ],
-            [ 45, "MOVE_FLAMETHROWER" ],
-            [ 51, "MOVE_DOUBLE_EDGE" ]
+                [1, "MOVE_GROWL"],
+                [1, "MOVE_TACKLE"],
+                [7, "MOVE_EMBER"],
+                [10, "MOVE_FOCUS_ENERGY"],
+                [13, "MOVE_MAGNITUDE"],
+                [16, "MOVE_ANCIENT_POWER"],
+                [19, "MOVE_AMNESIA"],
+                [22, "MOVE_LAVA_PLUME"],
+                [25, "MOVE_EARTH_POWER"],
+                [28, "MOVE_CURSE"],
+                [31, "MOVE_TAKE_DOWN"],
+                [34, "MOVE_FLAMETHROWER"],
+                [37, "MOVE_YAWN"],
+                [40, "MOVE_EARTHQUAKE"],
+                [43, "MOVE_DOUBLE_EDGE"]
         ],
         "by_tm": [
             "TM06",

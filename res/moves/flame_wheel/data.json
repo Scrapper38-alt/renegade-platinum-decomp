@@ -9,9 +9,9 @@
     ],
     "class": "CLASS_PHYSICAL",
     "type": "TYPE_FIRE",
-    "power": 60,
+    "power": 75,
     "accuracy": 100,
-    "pp": 25,
+    "pp": 15,
     "effect": {
         "type": "BATTLE_EFFECT_THAW_AND_BURN_HIT",
         "chance": 10

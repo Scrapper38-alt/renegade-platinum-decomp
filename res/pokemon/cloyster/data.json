@@ -37,13 +37,17 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_TOXIC_SPIKES" ],
-            [ 1, "MOVE_WITHDRAW" ],
-            [ 1, "MOVE_SUPERSONIC" ],
-            [ 1, "MOVE_AURORA_BEAM" ],
-            [ 1, "MOVE_PROTECT" ],
-            [ 28, "MOVE_SPIKES" ],
-            [ 40, "MOVE_SPIKE_CANNON" ]
+                [1, "MOVE_HYDRO_PUMP"],
+                [1, "MOVE_TOXIC_SPIKES"],
+                [1, "MOVE_WITHDRAW"],
+                [1, "MOVE_SUPERSONIC"],
+                [1, "MOVE_PROTECT"],
+                [1, "MOVE_AURORA_BEAM"],
+                [19, "MOVE_SPIKE_CANNON"],
+                [25, "MOVE_SPIKES"],
+                [31, "MOVE_TWINEEDLE"],
+                [37, "MOVE_ROCK_BLAST"],
+                [43, "MOVE_CONSTRICT"]
         ],
         "by_tm": [
             "TM03",

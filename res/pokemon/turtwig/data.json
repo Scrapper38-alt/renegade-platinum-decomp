@@ -37,18 +37,21 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_TACKLE" ],
-            [ 5, "MOVE_WITHDRAW" ],
-            [ 9, "MOVE_ABSORB" ],
-            [ 13, "MOVE_RAZOR_LEAF" ],
-            [ 17, "MOVE_CURSE" ],
-            [ 21, "MOVE_BITE" ],
-            [ 25, "MOVE_MEGA_DRAIN" ],
-            [ 29, "MOVE_LEECH_SEED" ],
-            [ 33, "MOVE_SYNTHESIS" ],
-            [ 37, "MOVE_CRUNCH" ],
-            [ 41, "MOVE_GIGA_DRAIN" ],
-            [ 45, "MOVE_LEAF_STORM" ]
+                [1, "MOVE_TACKLE"],
+                [1, "MOVE_WITHDRAW"],
+                [5, "MOVE_ABSORB"],
+                [8, "MOVE_RAZOR_LEAF"],
+                [11, "MOVE_CURSE"],
+                [14, "MOVE_BULLET_SEED"],
+                [17, "MOVE_BITE"],
+                [20, "MOVE_MEGA_DRAIN"],
+                [23, "MOVE_SEED_BOMB"],
+                [26, "MOVE_LEECH_SEED"],
+                [29, "MOVE_CRUNCH"],
+                [32, "MOVE_BODY_SLAM"],
+                [35, "MOVE_SYNTHESIS"],
+                [38, "MOVE_GIGA_DRAIN"],
+                [41, "MOVE_LEAF_STORM"]
         ],
         "by_tm": [
             "TM06",

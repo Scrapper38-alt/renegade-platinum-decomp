@@ -37,10 +37,10 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_TACKLE" ],
-            [ 1, "MOVE_STRING_SHOT" ],
-            [ 5, "MOVE_POISON_STING" ],
-            [ 15, "MOVE_BUG_BITE" ]
+                [1, "MOVE_TACKLE"],
+                [1, "MOVE_STRING_SHOT"],
+                [1, "MOVE_POISON_STING"],
+                [1, "MOVE_BUG_BITE"]
         ],
         "by_tm": [  ],
         "by_tutor": [ "MOVE_SNORE" ]

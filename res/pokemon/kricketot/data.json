@@ -37,9 +37,10 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_GROWL" ],
-            [ 1, "MOVE_BIDE" ],
-            [ 16, "MOVE_BUG_BITE" ]
+                [1, "MOVE_GROWL"],
+                [1, "MOVE_BIDE"],
+                [1, "MOVE_BUG_BITE"],
+                [1, "MOVE_STRING_SHOT"]
         ],
         "by_tm": [  ],
         "by_tutor": [

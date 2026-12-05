@@ -34,13 +34,15 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_BIDE" ],
-            [ 3, "MOVE_HARDEN" ],
-            [ 7, "MOVE_GROWTH" ],
-            [ 13, "MOVE_NATURE_POWER" ],
-            [ 21, "MOVE_SYNTHESIS" ],
-            [ 31, "MOVE_SUNNY_DAY" ],
-            [ 43, "MOVE_EXPLOSION" ]
+                [1, "MOVE_BIDE"],
+                [1, "MOVE_HARDEN"],
+                [1, "MOVE_GROWTH"],
+                [1, "MOVE_BULLET_SEED"],
+                [10, "MOVE_NATURE_POWER"],
+                [15, "MOVE_SYNTHESIS"],
+                [20, "MOVE_SEED_BOMB"],
+                [25, "MOVE_SUNNY_DAY"],
+                [30, "MOVE_EXPLOSION"]
         ],
         "by_tm": [
             "TM06",

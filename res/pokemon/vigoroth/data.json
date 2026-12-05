@@ -34,18 +34,20 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_SCRATCH" ],
-            [ 1, "MOVE_FOCUS_ENERGY" ],
-            [ 1, "MOVE_ENCORE" ],
-            [ 1, "MOVE_UPROAR" ],
-            [ 7, "MOVE_ENCORE" ],
-            [ 13, "MOVE_UPROAR" ],
-            [ 19, "MOVE_FURY_SWIPES" ],
-            [ 25, "MOVE_ENDURE" ],
-            [ 31, "MOVE_SLASH" ],
-            [ 37, "MOVE_COUNTER" ],
-            [ 43, "MOVE_FOCUS_PUNCH" ],
-            [ 49, "MOVE_REVERSAL" ]
+                [1, "MOVE_SCRATCH"],
+                [1, "MOVE_FOCUS_ENERGY"],
+                [7, "MOVE_ENCORE"],
+                [11, "MOVE_UPROAR"],
+                [15, "MOVE_CRUSH_CLAW"],
+                [19, "MOVE_FURY_SWIPES"],
+                [23, "MOVE_SLASH"],
+                [27, "MOVE_ENDURE"],
+                [31, "MOVE_FACADE"],
+                [35, "MOVE_NIGHT_SLASH"],
+                [39, "MOVE_COUNTER"],
+                [43, "MOVE_REVERSAL"],
+                [47, "MOVE_SUBMISSION"],
+                [51, "MOVE_FOCUS_PUNCH"]
         ],
         "by_tm": [
             "TM01",

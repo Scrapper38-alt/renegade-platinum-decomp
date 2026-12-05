@@ -34,15 +34,15 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_SEED_BOMB" ],
-            [ 1, "MOVE_BARRAGE" ],
-            [ 1, "MOVE_HYPNOSIS" ],
-            [ 1, "MOVE_CONFUSION" ],
-            [ 1, "MOVE_STOMP" ],
-            [ 17, "MOVE_STOMP" ],
-            [ 27, "MOVE_EGG_BOMB" ],
-            [ 37, "MOVE_WOOD_HAMMER" ],
-            [ 47, "MOVE_LEAF_STORM" ]
+                [1, "MOVE_POWER_WHIP"],
+                [1, "MOVE_SEED_BOMB"],
+                [1, "MOVE_EGG_BOMB"],
+                [1, "MOVE_HYPNOSIS"],
+                [1, "MOVE_CONFUSION"],
+                [23, "MOVE_STOMP"],
+                [33, "MOVE_SYNTHESIS"],
+                [43, "MOVE_WOOD_HAMMER"],
+                [53, "MOVE_LEAF_STORM"]
         ],
         "by_tm": [
             "TM06",

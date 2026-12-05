@@ -1,30 +1,30 @@
 {
-    "name": "Mist Ball",
+    "name": "Disarming Voice",
     "description": [
-        "A mistlike flurry of\n",
-        "down envelops and\n",
-        "damages the foe. It\n",
-        "may also lower the\n",
-        "target’s Sp. Atk."
+        "Letting out a cry,\n",
+        "the user damages\n",
+        "opposing Pok\u00e9mon.\n",
+        "This attack lands\n",
+        "without fail."
     ],
     "class": "CLASS_SPECIAL",
-    "type": "TYPE_PSYCHIC",
-    "power": 70,
-    "accuracy": 100,
-    "pp": 5,
+    "type": "TYPE_FAIRY",
+    "power": 50,
+    "accuracy": 0,
+    "pp": 15,
     "effect": {
-        "type": "BATTLE_EFFECT_LOWER_SP_ATK_HIT",
-        "chance": 50
+        "type": "BATTLE_EFFECT_BYPASS_ACCURACY",
+        "chance": 0
     },
-    "range": "RANGE_SINGLE_TARGET",
+    "range": "RANGE_ADJACENT_OPPONENTS",
     "priority": 0,
     "flags": [
         "MOVE_FLAG_CAN_PROTECT",
         "MOVE_FLAG_CAN_MIRROR_MOVE",
-        "MOVE_FLAG_HIDES_SHADOWS"
+        "MOVE_FLAG_TRIGGERS_KINGS_ROCK"
     ],
     "contest": {
-        "effect": "CONTEST_EFFECT_MAX_VOLTAGE_ADVANTAGE",
-        "type": "CONTEST_TYPE_SMART"
+        "effect": "CONTEST_EFFECT_FIRST_PERFORMANCE_ADVANTAGE",
+        "type": "CONTEST_TYPE_COOL"
     }
 }

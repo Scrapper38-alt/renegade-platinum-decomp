@@ -37,12 +37,14 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_ABSORB" ],
-            [ 4, "MOVE_GROWTH" ],
-            [ 7, "MOVE_WATER_SPORT" ],
-            [ 10, "MOVE_STUN_SPORE" ],
-            [ 13, "MOVE_MEGA_DRAIN" ],
-            [ 16, "MOVE_WORRY_SEED" ]
+                [1, "MOVE_ABSORB"],
+                [1, "MOVE_GROWTH"],
+                [1, "MOVE_WATER_SPORT"],
+                [9, "MOVE_MEGA_DRAIN"],
+                [12, "MOVE_STUN_SPORE"],
+                [12, "MOVE_SLEEP_POWDER"],
+                [15, "MOVE_WORRY_SEED"],
+                [18, "MOVE_EXTRASENSORY"]
         ],
         "by_tm": [
             "TM06",
@@ -96,7 +98,7 @@
         ]
     },
     "evolutions": [
-        [ "EVO_LEVEL_HAPPINESS_DAY", "SPECIES_ROSELIA" ]
+        ["EVO_LEVEL_HAPPINESS", "SPECIES_ROSELIA"]
     ],
     "offspring": "SPECIES_BUDEW",
     "footprint": {

@@ -34,22 +34,26 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_CONVERSION_2" ],
-            [ 1, "MOVE_TACKLE" ],
-            [ 1, "MOVE_CONVERSION" ],
-            [ 1, "MOVE_DEFENSE_CURL" ],
-            [ 7, "MOVE_PSYBEAM" ],
-            [ 12, "MOVE_AGILITY" ],
-            [ 18, "MOVE_RECOVER" ],
-            [ 23, "MOVE_MAGNET_RISE" ],
-            [ 29, "MOVE_SIGNAL_BEAM" ],
-            [ 34, "MOVE_RECYCLE" ],
-            [ 40, "MOVE_DISCHARGE" ],
-            [ 45, "MOVE_LOCK_ON" ],
-            [ 51, "MOVE_TRI_ATTACK" ],
-            [ 56, "MOVE_MAGIC_COAT" ],
-            [ 62, "MOVE_ZAP_CANNON" ],
-            [ 67, "MOVE_HYPER_BEAM" ]
+                [1, "MOVE_CONVERSION_2"],
+                [1, "MOVE_CONVERSION"],
+                [1, "MOVE_MAGNET_RISE"],
+                [1, "MOVE_TACKLE"],
+                [1, "MOVE_DEFENSE_CURL"],
+                [7, "MOVE_PSYBEAM"],
+                [10, "MOVE_AGILITY"],
+                [13, "MOVE_RECOVER"],
+                [16, "MOVE_CHARGE_BEAM"],
+                [19, "MOVE_SIGNAL_BEAM"],
+                [22, "MOVE_RECYCLE"],
+                [25, "MOVE_TRI_ATTACK"],
+                [28, "MOVE_DISCHARGE"],
+                [31, "MOVE_LOCK_ON"],
+                [34, "MOVE_MAGIC_COAT"],
+                [37, "MOVE_THUNDERBOLT"],
+                [40, "MOVE_TRICK_ROOM"],
+                [43, "MOVE_PSYCHIC"],
+                [46, "MOVE_ZAP_CANNON"],
+                [49, "MOVE_HYPER_BEAM"]
         ],
         "by_tm": [
             "TM06",
@@ -97,11 +101,8 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_TRADE_WITH_HELD_ITEM",
-            "ITEM_DUBIOUS_DISC",
-            "SPECIES_PORYGON_Z"
-        ]
+        ["EVO_TRADE_WITH_HELD_ITEM", "ITEM_DUBIOUS_DISC", "SPECIES_PORYGON_Z"],
+        ["EVO_USE_ITEM", "ITEM_DUBIOUS_DISC", "SPECIES_PORYGON_Z"]
     ],
     "offspring": "SPECIES_PORYGON",
     "footprint": {

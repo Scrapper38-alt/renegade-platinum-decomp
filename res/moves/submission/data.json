@@ -1,20 +1,20 @@
 {
-    "name": "Submission",
+    "name": "Play Rough",
     "description": [
-        "The user grabs the\n",
-        "foe and recklessly\n",
-        "dives for the ground.\n",
-        "It also hurts the\n",
-        "user slightly."
+        "The user plays rough\n",
+        "with the target and\n",
+        "attacks it. This may\n",
+        "also lower the\n",
+        "target\u2019s Attack stat."
     ],
     "class": "CLASS_PHYSICAL",
-    "type": "TYPE_FIGHTING",
-    "power": 80,
-    "accuracy": 80,
-    "pp": 25,
+    "type": "TYPE_FAIRY",
+    "power": 90,
+    "accuracy": 90,
+    "pp": 10,
     "effect": {
-        "type": "BATTLE_EFFECT_RECOIL_QUARTER",
-        "chance": 0
+        "type": "BATTLE_EFFECT_LOWER_ATTACK_HIT",
+        "chance": 10
     },
     "range": "RANGE_SINGLE_TARGET",
     "priority": 0,

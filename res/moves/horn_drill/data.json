@@ -1,30 +1,30 @@
 {
-    "name": "Horn Drill",
+    "name": "Drill Run",
     "description": [
-        "The foe is stabbed\n",
-        "with a horn rotating\n",
-        "like a drill.\n",
-        "The foe instantly\n",
-        "faints if it hits."
+        "The user crashes into\n",
+        "into the target while\n",
+        "rotating its body like\n",
+        "a drill. It has a high\n",
+        "critical-hit ratio."
     ],
     "class": "CLASS_PHYSICAL",
-    "type": "TYPE_NORMAL",
-    "power": 1,
-    "accuracy": 30,
-    "pp": 5,
+    "type": "TYPE_GROUND",
+    "power": 80,
+    "accuracy": 95,
+    "pp": 10,
     "effect": {
-        "type": "BATTLE_EFFECT_ONE_HIT_KO",
+        "type": "BATTLE_EFFECT_HIGH_CRITICAL",
         "chance": 0
     },
     "range": "RANGE_SINGLE_TARGET",
     "priority": 0,
     "flags": [
-        "MOVE_FLAG_MAKES_CONTACT",
         "MOVE_FLAG_CAN_PROTECT",
-        "MOVE_FLAG_CAN_MIRROR_MOVE"
+        "MOVE_FLAG_CAN_MIRROR_MOVE",
+        "MOVE_FLAG_TRIGGERS_KINGS_ROCK"
     ],
     "contest": {
-        "effect": "CONTEST_EFFECT_ALL_SAME_JUDGE",
-        "type": "CONTEST_TYPE_COOL"
+        "effect": "CONTEST_EFFECT_2_HEARTS_WHEN_VOLTAGE_UP",
+        "type": "CONTEST_TYPE_TOUGH"
     }
 }

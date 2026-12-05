@@ -1,21 +1,22 @@
 {
-    "name": "Sand Tomb",
+    "name": "Bulldoze",
     "description": [
-        "The user traps the\n",
-        "foe inside a harshly\n",
-        "raging sandstorm for\n",
-        "two to five turns.\n"
+        "The user stomps on\n",
+        "the ground and hits\n",
+        "all battling Pok\u00e9mon.\n",
+        "It reduces the Speed\n",
+        "stat of those hit.\n"
     ],
     "class": "CLASS_PHYSICAL",
     "type": "TYPE_GROUND",
-    "power": 15,
-    "accuracy": 70,
-    "pp": 15,
+    "power": 60,
+    "accuracy": 100,
+    "pp": 20,
     "effect": {
-        "type": "BATTLE_EFFECT_BIND_HIT",
-        "chance": 0
+        "type": "BATTLE_EFFECT_LOWER_SPEED_HIT",
+        "chance": 100
     },
-    "range": "RANGE_SINGLE_TARGET",
+    "range": "RANGE_ALL_ADJACENT",
     "priority": 0,
     "flags": [
         "MOVE_FLAG_CAN_PROTECT",
@@ -23,7 +24,7 @@
         "MOVE_FLAG_TRIGGERS_KINGS_ROCK"
     ],
     "contest": {
-        "effect": "CONTEST_EFFECT_HIGH_SCORE_LATER_TURN",
-        "type": "CONTEST_TYPE_SMART"
+        "effect": "CONTEST_EFFECT_FINAL_PERFORMANCE_ADVANTAGE",
+        "type": "CONTEST_TYPE_TOUGH"
     }
 }

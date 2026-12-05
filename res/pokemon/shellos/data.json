@@ -37,16 +37,23 @@
     ],
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_MUD_SLAP" ],
-            [ 2, "MOVE_MUD_SPORT" ],
-            [ 4, "MOVE_HARDEN" ],
-            [ 7, "MOVE_WATER_PULSE" ],
-            [ 11, "MOVE_MUD_BOMB" ],
-            [ 16, "MOVE_HIDDEN_POWER" ],
-            [ 22, "MOVE_RAIN_DANCE" ],
-            [ 29, "MOVE_BODY_SLAM" ],
-            [ 37, "MOVE_MUDDY_WATER" ],
-            [ 46, "MOVE_RECOVER" ]
+                [1, "MOVE_MUD_SLAP"],
+                [1, "MOVE_MUD_SPORT"],
+                [7, "MOVE_HARDEN"],
+                [10, "MOVE_WATER_PULSE"],
+                [13, "MOVE_MUD_BOMB"],
+                [16, "MOVE_HIDDEN_POWER"],
+                [19, "MOVE_SLUDGE"],
+                [22, "MOVE_WHIRLPOOL"],
+                [25, "MOVE_RAIN_DANCE"],
+                [28, "MOVE_EARTH_POWER"],
+                [31, "MOVE_MUDDY_WATER"],
+                [34, "MOVE_BODY_SLAM"],
+                [37, "MOVE_COUNTER"],
+                [37, "MOVE_MIRROR_COAT"],
+                [40, "MOVE_ACID_ARMOR"],
+                [40, "MOVE_AMNESIA"],
+                [43, "MOVE_RECOVER"]
         ],
         "by_tm": [
             "TM03",

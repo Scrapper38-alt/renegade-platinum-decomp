@@ -34,17 +34,22 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_FIRE_PUNCH" ],
-            [ 1, "MOVE_ICE_PUNCH" ],
-            [ 1, "MOVE_THUNDER_PUNCH" ],
-            [ 1, "MOVE_DIZZY_PUNCH" ],
-            [ 1, "MOVE_KNOCK_OFF" ],
-            [ 1, "MOVE_CONFUSE_RAY" ],
-            [ 1, "MOVE_FORESIGHT" ],
-            [ 25, "MOVE_REVENGE" ],
-            [ 50, "MOVE_ZEN_HEADBUTT" ],
-            [ 75, "MOVE_CRUSH_GRIP" ],
-            [ 100, "MOVE_GIGA_IMPACT" ]
+                [1, "MOVE_FIRE_PUNCH"],
+                [1, "MOVE_ICE_PUNCH"],
+                [1, "MOVE_THUNDER_PUNCH"],
+                [1, "MOVE_DIZZY_PUNCH"],
+                [6, "MOVE_KNOCK_OFF"],
+                [10, "MOVE_CONFUSE_RAY"],
+                [14, "MOVE_FORESIGHT"],
+                [18, "MOVE_DRAIN_PUNCH"],
+                [22, "MOVE_REVENGE"],
+                [26, "MOVE_ZEN_HEADBUTT"],
+                [30, "MOVE_PAYBACK"],
+                [34, "MOVE_BLOCK"],
+                [38, "MOVE_NATURE_POWER"],
+                [42, "MOVE_CRUSH_GRIP"],
+                [46, "MOVE_SUPERPOWER"],
+                [50, "MOVE_GIGA_IMPACT"]
         ],
         "by_tm": [
             "TM01",

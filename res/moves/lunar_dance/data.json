@@ -1,28 +1,29 @@
 {
-    "name": "Lunar Dance",
+    "name": "Moonblast",
     "description": [
-        "The user faints. In\n",
-        "return, the Pokémon\n",
-        "taking its place will\n",
-        "have its status and\n",
-        "HP fully restored."
+        "The user attacks\n",
+        "with the power of the\n",
+        "moon. This may also\n",
+        "lower the target\u2019s\n",
+        "Sp. Atk stat."
     ],
-    "class": "CLASS_STATUS",
-    "type": "TYPE_PSYCHIC",
-    "power": 0,
-    "accuracy": 0,
-    "pp": 10,
+    "class": "CLASS_SPECIAL",
+    "type": "TYPE_FAIRY",
+    "power": 95,
+    "accuracy": 100,
+    "pp": 15,
     "effect": {
-        "type": "BATTLE_EFFECT_FAINT_FULL_RESTORE_NEXT_MON",
-        "chance": 0
+        "type": "BATTLE_EFFECT_LOWER_SP_ATK_HIT",
+        "chance": 30
     },
-    "range": "RANGE_USER",
+    "range": "RANGE_SINGLE_TARGET",
     "priority": 0,
     "flags": [
-        "MOVE_FLAG_HIDES_SHADOWS"
+        "MOVE_FLAG_CAN_PROTECT",
+        "MOVE_FLAG_CAN_MIRROR_MOVE"
     ],
     "contest": {
-        "effect": "CONTEST_EFFECT_VOLTAGE",
+        "effect": "CONTEST_EFFECT_FIRST_PERFORMANCE_ADVANTAGE",
         "type": "CONTEST_TYPE_BEAUTY"
     }
 }

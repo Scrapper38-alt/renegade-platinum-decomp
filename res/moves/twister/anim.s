@@ -1,15 +1,574 @@
 #include "macros/btlanimcmd.inc"
 
 L_0:
-    LoadParticleResource 0, twister_spa
-    SetCameraProjection 0, 0
-    CreateEmitter 0, 0, EMITTER_CB_SET_POS_TO_DEFENDER_SIDE
-    CreateEmitter 0, 1, EMITTER_CB_SET_POS_TO_DEFENDER_SIDE
-    Delay 10
-    PlaySoundEffectR SEQ_SE_DP_060_sseq
-    Delay 10
-    Func_Shake 3, 0, 1, 15, BATTLE_ANIM_BATTLER_SPRITE_DEFENDER
-    Func_Shake 3, 0, 1, 15, BATTLE_ANIM_BATTLER_SPRITE_DEFENDER_PARTNER
-    WaitForAllEmitters
-    UnloadParticleSystem 0
-    End
+    // word 0: INITPOKEMONSPRITEMANAGER
+    .long BTLANIMCMD_INITPOKEMONSPRITEMANAGER
+    // word 1: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000000
+    // word 3: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000001
+    // word 5: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000002
+    // word 7: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000003
+    // word 9: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000004
+    .long 0x00000000
+    .long 0x00000000
+    .long 0x00000000
+    // word 14: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000005
+    .long 0x00000000
+    .long 0x00000001
+    .long 0x00000001
+    // word 19: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000006
+    .long 0x00000000
+    .long 0x00000002
+    .long 0x00000002
+    // word 24: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000007
+    .long 0x00000000
+    .long 0x00000003
+    .long 0x00000003
+    // word 29: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x0000004e
+    .long 0x00000001
+    .long 0x00000000
+    // word 33: LOADPARTICLESYSTEM
+    .long BTLANIMCMD_LOADPARTICLESYSTEM
+    .long 0x00000000
+    .long 0x000001e0
+    // word 36: WAITFORANIMTASKS
+    .long BTLANIMCMD_WAITFORANIMTASKS
+    // word 37: FREEPOKEMONSPRITEMANAGER
+    .long BTLANIMCMD_FREEPOKEMONSPRITEMANAGER
+    // word 38: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000000
+    // word 40: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000001
+    // word 42: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000002
+    // word 44: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000003
+    // word 46: INITPOKEMONSPRITEMANAGER
+    .long BTLANIMCMD_INITPOKEMONSPRITEMANAGER
+    // word 47: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000000
+    // word 49: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000001
+    // word 51: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000002
+    // word 53: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000003
+    // word 55: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000004
+    .long 0x00000000
+    .long 0x00000000
+    .long 0x00000000
+    // word 60: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000005
+    .long 0x00000000
+    .long 0x00000001
+    .long 0x00000001
+    // word 65: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000006
+    .long 0x00000000
+    .long 0x00000002
+    .long 0x00000002
+    // word 70: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000007
+    .long 0x00000000
+    .long 0x00000003
+    .long 0x00000003
+    // word 75: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x0000004e
+    .long 0x00000001
+    .long 0x00000000
+    // word 79: LOADPARTICLESYSTEM
+    .long BTLANIMCMD_LOADPARTICLESYSTEM
+    .long 0x00000001
+    .long 0x000001e0
+    // word 82: WAITFORANIMTASKS
+    .long BTLANIMCMD_WAITFORANIMTASKS
+    // word 83: FREEPOKEMONSPRITEMANAGER
+    .long BTLANIMCMD_FREEPOKEMONSPRITEMANAGER
+    // word 84: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000000
+    // word 86: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000001
+    // word 88: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000002
+    // word 90: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000003
+    // word 92: INITPOKEMONSPRITEMANAGER
+    .long BTLANIMCMD_INITPOKEMONSPRITEMANAGER
+    // word 93: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000000
+    // word 95: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000001
+    // word 97: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000002
+    // word 99: LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long BTLANIMCMD_LOADPOKEMONSPRITEDUMMYRESOURCES
+    .long 0x00000003
+    // word 101: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000004
+    .long 0x00000000
+    .long 0x00000000
+    .long 0x00000000
+    // word 106: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000005
+    .long 0x00000000
+    .long 0x00000001
+    .long 0x00000001
+    // word 111: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000006
+    .long 0x00000000
+    .long 0x00000002
+    .long 0x00000002
+    // word 116: ADDPOKEMONSPRITE
+    .long BTLANIMCMD_ADDPOKEMONSPRITE
+    .long 0x00000007
+    .long 0x00000000
+    .long 0x00000003
+    .long 0x00000003
+    // word 121: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x0000004e
+    .long 0x00000001
+    .long 0x00000000
+    // word 125: LOADPARTICLESYSTEM
+    .long BTLANIMCMD_LOADPARTICLESYSTEM
+    .long 0x00000002
+    .long 0x000001e0
+    // word 128: WAITFORANIMTASKS
+    .long BTLANIMCMD_WAITFORANIMTASKS
+    // word 129: FREEPOKEMONSPRITEMANAGER
+    .long BTLANIMCMD_FREEPOKEMONSPRITEMANAGER
+    // word 130: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000000
+    // word 132: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000001
+    // word 134: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000002
+    // word 136: REMOVEPOKEMONSPRITE
+    .long BTLANIMCMD_REMOVEPOKEMONSPRITE
+    .long 0x00000003
+    // word 138: RESETVARS
+    .long BTLANIMCMD_RESETVARS
+    // word 139: SETVAR
+    .long BTLANIMCMD_SETVAR
+    .long 0x00000004
+    .long 0x00000001
+    // word 142: SETVAR
+    .long BTLANIMCMD_SETVAR
+    .long 0x00000000
+    .long 0x00000000
+    // word 145: SETVAR
+    .long BTLANIMCMD_SETVAR
+    .long 0x00000000
+    .long 0xffffffa0
+    // word 148: SWITCHBG
+    .long BTLANIMCMD_SWITCHBG
+    .long 0x00000012
+    .long 0x00020001
+    // word 151: WAITFORBGSWITCH
+    .long BTLANIMCMD_WAITFORBGSWITCH
+    // word 152: PLAYPANNEDSOUNDEFFECT
+    .long BTLANIMCMD_PLAYPANNEDSOUNDEFFECT
+    .long 0x00000838
+    .long 0x00000075
+    // word 155: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000000
+    .long 0x00000000
+    .long 0x00000000
+    .long 0x00000003
+    // word 160: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000000
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000000
+    // word 173: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000000
+    .long 0x00000001
+    .long 0x00000001
+    .long 0x00000003
+    // word 178: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000001
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000000
+    // word 191: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000000
+    .long 0x00000002
+    .long 0x00000002
+    .long 0x00000003
+    // word 196: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000002
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000000
+    // word 209: DELAY
+    .long BTLANIMCMD_DELAY
+    .long 0x00000005
+    // word 211: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000022
+    .long 0x00000006
+    .long 0x00000008
+    .long 0x00000000
+    .long 0x00000003
+    .long 0x0000001f
+    .long 0x0000000a
+    .long 0x0000000a
+    // word 220: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000000
+    .long 0x00000003
+    .long 0x00000000
+    .long 0x00000003
+    // word 225: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000003
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000000
+    // word 238: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000000
+    .long 0x00000004
+    .long 0x00000001
+    .long 0x00000003
+    // word 243: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000004
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000000
+    // word 256: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000000
+    .long 0x00000005
+    .long 0x00000002
+    .long 0x00000003
+    // word 261: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000005
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000000
+    // word 274: DELAY
+    .long BTLANIMCMD_DELAY
+    .long 0x00000005
+    // word 276: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000001
+    .long 0x00000000
+    .long 0x00000000
+    .long 0x00000003
+    // word 281: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000000
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000001
+    // word 294: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000001
+    .long 0x00000001
+    .long 0x00000001
+    .long 0x00000003
+    // word 299: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000001
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000001
+    // word 312: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000001
+    .long 0x00000002
+    .long 0x00000002
+    .long 0x00000003
+    // word 317: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000002
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000001
+    // word 330: DELAY
+    .long BTLANIMCMD_DELAY
+    .long 0x00000005
+    // word 332: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000001
+    .long 0x00000003
+    .long 0x00000000
+    .long 0x00000003
+    // word 337: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000003
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000001
+    // word 350: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000001
+    .long 0x00000004
+    .long 0x00000001
+    .long 0x00000003
+    // word 355: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000004
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000001
+    // word 368: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000001
+    .long 0x00000005
+    .long 0x00000002
+    .long 0x00000003
+    // word 373: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000005
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000001
+    // word 386: DELAY
+    .long BTLANIMCMD_DELAY
+    .long 0x00000005
+    // word 388: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000002
+    .long 0x00000000
+    .long 0x00000000
+    .long 0x00000003
+    // word 393: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000000
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000002
+    // word 406: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000002
+    .long 0x00000001
+    .long 0x00000001
+    .long 0x00000003
+    // word 411: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000001
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000002
+    // word 424: CREATEEMITTEREX
+    .long BTLANIMCMD_CREATEEMITTEREX
+    .long 0x00000002
+    .long 0x00000002
+    .long 0x00000002
+    .long 0x00000003
+    // word 429: CALLFUNC
+    .long BTLANIMCMD_CALLFUNC
+    .long 0x00000048
+    .long 0x0000000a
+    .long 0x00000002
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000000
+    .long 0x00000168
+    .long 0x00000040
+    .long 0x00000030
+    .long 0x00000028
+    .long 0x00000001
+    .long 0x00000002
+    // word 442: DELAY
+    .long BTLANIMCMD_DELAY
+    .long 0x00000005
+    // word 444: WAITFORALLEMITTERS
+    .long BTLANIMCMD_WAITFORALLEMITTERS
+    // word 445: UNLOADPARTICLESYSTEM
+    .long BTLANIMCMD_UNLOADPARTICLESYSTEM
+    .long 0x00000000
+    // word 447: UNLOADPARTICLESYSTEM
+    .long BTLANIMCMD_UNLOADPARTICLESYSTEM
+    .long 0x00000001
+    // word 449: UNLOADPARTICLESYSTEM
+    .long BTLANIMCMD_UNLOADPARTICLESYSTEM
+    .long 0x00000002
+    // word 451: RESETVARS
+    .long BTLANIMCMD_RESETVARS
+    // word 452: SETVAR
+    .long BTLANIMCMD_SETVAR
+    .long 0x00000004
+    .long 0x00000001
+    // word 455: SETVAR
+    .long BTLANIMCMD_SETVAR
+    .long 0x00000000
+    .long 0x00000000
+    // word 458: SETVAR
+    .long BTLANIMCMD_SETVAR
+    .long 0x00000001
+    .long 0x00000020
+    // word 461: RESTOREBG
+    .long BTLANIMCMD_RESTOREBG
+    .long 0x0000002b
+    .long 0x00040001
+    // word 464: WAITFORBGSWITCH
+    .long BTLANIMCMD_WAITFORBGSWITCH
+    // word 465: END
+    .long BTLANIMCMD_END

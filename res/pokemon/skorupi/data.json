@@ -37,18 +37,23 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_BITE" ],
-            [ 1, "MOVE_POISON_STING" ],
-            [ 1, "MOVE_LEER" ],
-            [ 6, "MOVE_KNOCK_OFF" ],
-            [ 12, "MOVE_PIN_MISSILE" ],
-            [ 17, "MOVE_ACUPRESSURE" ],
-            [ 23, "MOVE_SCARY_FACE" ],
-            [ 28, "MOVE_TOXIC_SPIKES" ],
-            [ 34, "MOVE_BUG_BITE" ],
-            [ 39, "MOVE_POISON_FANG" ],
-            [ 45, "MOVE_CRUNCH" ],
-            [ 50, "MOVE_CROSS_POISON" ]
+                [1, "MOVE_BITE"],
+                [1, "MOVE_POISON_STING"],
+                [1, "MOVE_LEER"],
+                [6, "MOVE_KNOCK_OFF"],
+                [9, "MOVE_PIN_MISSILE"],
+                [12, "MOVE_ACUPRESSURE"],
+                [15, "MOVE_BUG_BITE"],
+                [18, "MOVE_POISON_FANG"],
+                [21, "MOVE_PURSUIT"],
+                [24, "MOVE_TOXIC_SPIKES"],
+                [27, "MOVE_X_SCISSOR"],
+                [30, "MOVE_SWORDS_DANCE"],
+                [33, "MOVE_POISON_JAB"],
+                [36, "MOVE_NIGHT_SLASH"],
+                [39, "MOVE_SCARY_FACE"],
+                [42, "MOVE_CRUNCH"],
+                [45, "MOVE_CROSS_POISON"]
         ],
         "by_tm": [
             "TM06",
@@ -111,11 +116,7 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_LEVEL",
-            40,
-            "SPECIES_DRAPION"
-        ]
+        ["EVO_LEVEL", 30, "SPECIES_DRAPION"]
     ],
     "offspring": "SPECIES_SKORUPI",
     "footprint": {

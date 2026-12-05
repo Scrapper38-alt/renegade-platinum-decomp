@@ -34,17 +34,20 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_BUBBLE" ],
-            [ 1, "MOVE_WATER_SPORT" ],
-            [ 9, "MOVE_CHARM" ],
-            [ 16, "MOVE_SUPERSONIC" ],
-            [ 24, "MOVE_BUBBLE_BEAM" ],
-            [ 31, "MOVE_ACID_ARMOR" ],
-            [ 39, "MOVE_WHIRLPOOL" ],
-            [ 46, "MOVE_WATER_PULSE" ],
-            [ 54, "MOVE_AQUA_RING" ],
-            [ 61, "MOVE_DIVE" ],
-            [ 69, "MOVE_RAIN_DANCE" ]
+                [1, "MOVE_BUBBLE"],
+                [1, "MOVE_WATER_SPORT"],
+                [6, "MOVE_CHARM"],
+                [10, "MOVE_SUPERSONIC"],
+                [14, "MOVE_BUBBLE_BEAM"],
+                [18, "MOVE_ACID_ARMOR"],
+                [22, "MOVE_WATER_PULSE"],
+                [26, "MOVE_WHIRLPOOL"],
+                [30, "MOVE_UPROAR"],
+                [34, "MOVE_AQUA_RING"],
+                [38, "MOVE_SIGNAL_BEAM"],
+                [42, "MOVE_DIVE"],
+                [46, "MOVE_RAIN_DANCE"],
+                [50, "MOVE_HYDRO_PUMP"]
         ],
         "by_tm": [
             "TM03",

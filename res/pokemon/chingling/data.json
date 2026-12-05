@@ -34,12 +34,15 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_WRAP" ],
-            [ 6, "MOVE_GROWL" ],
-            [ 9, "MOVE_ASTONISH" ],
-            [ 14, "MOVE_CONFUSION" ],
-            [ 17, "MOVE_UPROAR" ],
-            [ 22, "MOVE_LAST_RESORT" ]
+                [1, "MOVE_CONFUSION"],
+                [1, "MOVE_WRAP"],
+                [4, "MOVE_GROWL"],
+                [7, "MOVE_ASTONISH"],
+                [10, "MOVE_PSYWAVE"],
+                [13, "MOVE_YAWN"],
+                [16, "MOVE_EXTRASENSORY"],
+                [19, "MOVE_TAKE_DOWN"],
+                [22, "MOVE_UPROAR"]
         ],
         "by_tm": [
             "TM04",
@@ -103,7 +106,7 @@
         ]
     },
     "evolutions": [
-        [ "EVO_LEVEL_HAPPINESS_NIGHT", "SPECIES_CHIMECHO" ]
+        ["EVO_LEVEL_HAPPINESS", "SPECIES_CHIMECHO"]
     ],
     "offspring": "SPECIES_CHINGLING",
     "footprint": {

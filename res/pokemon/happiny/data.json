@@ -37,11 +37,12 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_POUND" ],
-            [ 1, "MOVE_CHARM" ],
-            [ 5, "MOVE_COPYCAT" ],
-            [ 9, "MOVE_REFRESH" ],
-            [ 12, "MOVE_SWEET_KISS" ]
+                [1, "MOVE_POUND"],
+                [1, "MOVE_CHARM"],
+                [1, "MOVE_UPROAR"],
+                [4, "MOVE_COPYCAT"],
+                [7, "MOVE_REFRESH"],
+                [10, "MOVE_SWEET_KISS"]
         ],
         "by_tm": [
             "TM03",

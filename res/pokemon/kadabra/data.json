@@ -37,20 +37,23 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_TELEPORT" ],
-            [ 1, "MOVE_KINESIS" ],
-            [ 1, "MOVE_CONFUSION" ],
-            [ 16, "MOVE_CONFUSION" ],
-            [ 18, "MOVE_DISABLE" ],
-            [ 22, "MOVE_MIRACLE_EYE" ],
-            [ 24, "MOVE_PSYBEAM" ],
-            [ 28, "MOVE_REFLECT" ],
-            [ 30, "MOVE_RECOVER" ],
-            [ 34, "MOVE_PSYCHO_CUT" ],
-            [ 36, "MOVE_ROLE_PLAY" ],
-            [ 40, "MOVE_PSYCHIC" ],
-            [ 42, "MOVE_FUTURE_SIGHT" ],
-            [ 46, "MOVE_TRICK" ]
+                [1, "MOVE_FLASH"],
+                [1, "MOVE_KINESIS"],
+                [1, "MOVE_TELEPORT"],
+                [1, "MOVE_CONFUSION"],
+                [16, "MOVE_PSYBEAM"],
+                [19, "MOVE_DISABLE"],
+                [22, "MOVE_NIGHT_SHADE"],
+                [25, "MOVE_MIRACLE_EYE"],
+                [28, "MOVE_REFLECT"],
+                [28, "MOVE_LIGHT_SCREEN"],
+                [31, "MOVE_PSYCHO_CUT"],
+                [34, "MOVE_RECOVER"],
+                [37, "MOVE_PSYCHIC"],
+                [40, "MOVE_ROLE_PLAY"],
+                [43, "MOVE_FUTURE_SIGHT"],
+                [46, "MOVE_SUBSTITUTE"],
+                [49, "MOVE_TRICK"]
         ],
         "by_tm": [
             "TM01",
@@ -108,7 +111,8 @@
         ]
     },
     "evolutions": [
-        [ "EVO_TRADE", "SPECIES_ALAKAZAM" ]
+        ["EVO_TRADE", "SPECIES_ALAKAZAM"],
+        ["EVO_LEVEL", 36, "SPECIES_ALAKAZAM"]
     ],
     "offspring": "SPECIES_ABRA",
     "footprint": {

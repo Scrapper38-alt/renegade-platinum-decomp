@@ -64,7 +64,12 @@
     ],
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_HIDDEN_POWER" ]
+                [1, "MOVE_SECRET_POWER"],
+                [1, "MOVE_NATURE_POWER"],
+                [1, "MOVE_HIDDEN_POWER"],
+                [1, "MOVE_COSMIC_POWER"],
+                [1, "MOVE_EARTH_POWER"],
+                [1, "MOVE_ANCIENT_POWER"]
         ],
         "by_tm": [  ],
         "by_tutor": [  ]

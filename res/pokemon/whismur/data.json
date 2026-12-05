@@ -37,17 +37,22 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_POUND" ],
-            [ 5, "MOVE_UPROAR" ],
-            [ 11, "MOVE_ASTONISH" ],
-            [ 15, "MOVE_HOWL" ],
-            [ 21, "MOVE_SUPERSONIC" ],
-            [ 25, "MOVE_STOMP" ],
-            [ 31, "MOVE_SCREECH" ],
-            [ 35, "MOVE_ROAR" ],
-            [ 41, "MOVE_REST" ],
-            [ 41, "MOVE_SLEEP_TALK" ],
-            [ 45, "MOVE_HYPER_VOICE" ]
+                [1, "MOVE_POUND"],
+                [1, "MOVE_HOWL"],
+                [1, "MOVE_MIST_BALL"],
+                [7, "MOVE_ASTONISH"],
+                [10, "MOVE_UPROAR"],
+                [13, "MOVE_SCREECH"],
+                [16, "MOVE_STOMP"],
+                [19, "MOVE_SUPERSONIC"],
+                [22, "MOVE_EXTRASENSORY"],
+                [25, "MOVE_FAKE_TEARS"],
+                [28, "MOVE_HYPER_VOICE"],
+                [31, "MOVE_ROAR"],
+                [34, "MOVE_REST"],
+                [34, "MOVE_SLEEP_TALK"],
+                [37, "MOVE_HAMMER_ARM"],
+                [40, "MOVE_ENDEAVOR"]
         ],
         "by_tm": [
             "TM03",

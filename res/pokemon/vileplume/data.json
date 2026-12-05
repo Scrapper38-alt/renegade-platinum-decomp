@@ -37,12 +37,16 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_MEGA_DRAIN" ],
-            [ 1, "MOVE_AROMATHERAPY" ],
-            [ 1, "MOVE_STUN_SPORE" ],
-            [ 1, "MOVE_POISON_POWDER" ],
-            [ 53, "MOVE_PETAL_DANCE" ],
-            [ 65, "MOVE_SOLAR_BEAM" ]
+                [1, "MOVE_LUNAR_DANCE"],
+                [1, "MOVE_MEGA_DRAIN"],
+                [1, "MOVE_AROMATHERAPY"],
+                [1, "MOVE_POISON_POWDER"],
+                [1, "MOVE_STUN_SPORE"],
+                [17, "MOVE_AROMATHERAPY"],
+                [27, "MOVE_EARTH_POWER"],
+                [37, "MOVE_TEETER_DANCE"],
+                [47, "MOVE_PETAL_DANCE"],
+                [57, "MOVE_SOLAR_BEAM"]
         ],
         "by_tm": [
             "TM06",

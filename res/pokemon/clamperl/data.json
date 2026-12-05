@@ -37,10 +37,12 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_CLAMP" ],
-            [ 1, "MOVE_WATER_GUN" ],
-            [ 1, "MOVE_WHIRLPOOL" ],
-            [ 1, "MOVE_IRON_DEFENSE" ]
+                [1, "MOVE_CLAMP"],
+                [1, "MOVE_WATER_GUN"],
+                [1, "MOVE_WHIRLPOOL"],
+                [1, "MOVE_IRON_DEFENSE"],
+                [15, "MOVE_WATER_PULSE"],
+                [25, "MOVE_MUDDY_WATER"]
         ],
         "by_tm": [
             "TM03",
@@ -84,16 +86,10 @@
         ]
     },
     "evolutions": [
-        [
-            "EVO_TRADE_WITH_HELD_ITEM",
-            "ITEM_DEEPSEATOOTH",
-            "SPECIES_HUNTAIL"
-        ],
-        [
-            "EVO_TRADE_WITH_HELD_ITEM",
-            "ITEM_DEEPSEASCALE",
-            "SPECIES_GOREBYSS"
-        ]
+        ["EVO_TRADE_WITH_HELD_ITEM", "ITEM_DEEPSEATOOTH", "SPECIES_HUNTAIL"],
+        ["EVO_TRADE_WITH_HELD_ITEM", "ITEM_DEEPSEASCALE", "SPECIES_GOREBYSS"],
+        ["EVO_USE_ITEM", "ITEM_DEEPSEATOOTH", "SPECIES_HUNTAIL"],
+        ["EVO_USE_ITEM", "ITEM_DEEPSEASCALE", "SPECIES_GOREBYSS"]
     ],
     "offspring": "SPECIES_CLAMPERL",
     "footprint": {

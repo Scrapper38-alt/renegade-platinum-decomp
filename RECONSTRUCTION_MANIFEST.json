@@ -459,9 +459,9 @@
     "narc_comparison": {
       "archives_parsed": 29,
       "archives_with_member_changes": 7,
-      "matched_members": 6153,
+      "matched_members": 6166,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 339,
+      "mismatched_members": 326,
       "excluded_invalid_target_indices": 32,
       "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM byte comparison; NARC payload identity only."
     },
@@ -476,7 +476,7 @@
       ]
     },
     "changed_fat_entries": 142,
-    "rom_sha1": "6da8a8e3aae0f708889f0bdb2c964465a9b266b9",
+    "rom_sha1": "1a692ef963841d4878ea3f410f4e470b7e47d707",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -488,11 +488,11 @@
     }
   },
   "latest_rom_comparison": {
-    "report_outside_git": ".toolchain/tmp/narc-coverage-after-player-male-graphics.json",
+    "report_outside_git": ".toolchain/tmp/narc-coverage-after-field-textures.json",
     "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
-    "extracted_build_fs_outside_git": ".toolchain/tmp/renegade-after-player-male-graphics",
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-player-male-graphics.json",
-    "rom_diff_outside_git": ".toolchain/tmp/clean-vs-build-after-player-male-graphics.json",
+    "extracted_build_fs_outside_git": ".toolchain/tmp/renegade-after-field-textures",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-field-textures.json",
+    "rom_diff_outside_git": ".toolchain/tmp/clean-vs-build-after-field-textures.json",
     "changed_named_paths": 26,
     "changed_fat_entries": 142,
     "arm7_equal": true,
@@ -502,7 +502,7 @@
     "build_header_revision": 0,
     "narc_archives_parsed": 29,
     "archives_with_member_changes": 7,
-    "rom_sha1": "6da8a8e3aae0f708889f0bdb2c964465a9b266b9",
+    "rom_sha1": "1a692ef963841d4878ea3f410f4e470b7e47d707",
     "exact_archive_members": {
       "fielddata/eventdata/zone_event.narc": {
         "member_217": 268
@@ -512,41 +512,63 @@
         "member_payloads_equal": true
       }
     },
-    "remaining_comparable_mismatches": 339,
+    "remaining_comparable_mismatches": 326,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "trainer_graphics_exact_members": [
       475,
       476,
       477
-    ]
+    ],
+    "field_model_exact_members": [
+      86,
+      87,
+      88,
+      118,
+      130,
+      131,
+      132,
+      146,
+      406,
+      407,
+      408,
+      409,
+      410
+    ],
+    "field_model_invalid_target_indices": 14
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6153,
+    "matched_members": 6166,
     "target_changed_members_compared": 6492,
-    "percent": 94.78,
-    "scope": "Fresh full US Rev 0 build 6da8a8e3aae0f708889f0bdb2c964465a9b266b9; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 339 valid target-changed members still differ. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
+    "percent": 94.98,
+    "scope": "Fresh full US Rev 0 build 1a692ef963841d4878ea3f410f4e470b7e47d707; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 326 valid target-changed members still differ. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
   },
   "latest_source_batch": {
-    "name": "male_player_trainer_native_graphics",
-    "rom_sha1": "6da8a8e3aae0f708889f0bdb2c964465a9b266b9",
-    "exact_trfgra_members": [
-      475,
-      476,
-      477
+    "name": "field_sprite_native_nsbtx_import",
+    "rom_sha1": "1a692ef963841d4878ea3f410f4e470b7e47d707",
+    "exact_mmodel_members": [
+      86,
+      87,
+      88,
+      118,
+      130,
+      131,
+      132,
+      146,
+      406,
+      407,
+      408,
+      409,
+      410
     ],
-    "native_asset_sizes": {
-      "front.NCGR": 3248,
-      "front.NCLR": 552,
-      "front_cell.NCER": 151
-    },
-    "importer": "tools/renegade/import_player_male_trainer_graphics.py",
+    "invalid_target_mmodel_members_excluded": 14,
+    "importer": "tools/renegade/import_field_sprite_textures.py",
     "narc_metric": {
-      "matched": 6153,
+      "matched": 6166,
       "compared": 6492,
-      "percent": 94.78,
-      "mismatches": 339,
+      "percent": 94.98,
+      "mismatches": 326,
       "excluded_invalid_target_indices": 32
     },
     "runtime_verified": false,

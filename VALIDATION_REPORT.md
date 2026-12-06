@@ -359,3 +359,10 @@ The native encoder now emits the target `{TRNAME}` bitstream terminator and zero
 - Added `tools/renegade/import_player_male_trainer_graphics.py`; it imports only target members 475–477 and validates their expected native sizes (3,248-byte NCGR, 552-byte NCLR, 151-byte NCER).
 - The build uses these native resources directly, preserving target metadata that the generic PNG conversion changes. `trfgra.narc` members 475–477 now match exactly.
 - Full US Rev 0 build succeeded; SHA-1 `6da8a8e3aae0f708889f0bdb2c964465a9b266b9`. Fresh scoped NARC coverage is 6,153/6,492 (**94.78%**); 339 valid target-changed members differ and 32 invalid/unavailable indices are excluded.
+
+
+## Field sprite textures
+
+- Added `tools/renegade/import_field_sprite_textures.py` to extract valid target members 86–88, 118, 130–132, 146, and 406–410 from `data/mmodel/mmodel.narc`. It validates each index and payload size while ignoring unrelated invalid FAT entries.
+- Meson now copies the 13 target-native NSBTX resources into the archive instead of repacking the corresponding images. All 13 changed valid mmodel members match the target byte-for-byte; 14 invalid target indices in this archive remain uncomparable.
+- Full US Rev 0 build succeeded; SHA-1 `1a692ef963841d4878ea3f410f4e470b7e47d707`. Fresh scoped coverage is 6,166/6,492 (**94.98%**); 326 valid members differ and 32 invalid/unavailable indices are excluded.

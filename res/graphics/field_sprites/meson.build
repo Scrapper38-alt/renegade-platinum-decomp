@@ -94,7 +94,6 @@ field_sprites_textures_32_px_single_palette = [
     { 'file': 'npc/flint.png', 'basename': 'bigfour3' },
     { 'file': 'npc/lucian.png', 'basename': 'bigfour4' },
     { 'file': 'npc/cynthia.png', 'basename': 'champion' },
-    { 'file': 'npc/unused_man.png', 'basename': 'man1' },
     { 'file': 'npc/mom.png', 'basename': 'mama' },
     { 'file': 'npc/cheryl.png', 'basename': 'seven1' },
     { 'file': 'npc/riley.png', 'basename': 'seven2' },
@@ -106,7 +105,6 @@ field_sprites_textures_32_px_single_palette = [
     { 'file': 'npc/old_man.png', 'basename': 'oldman2' },
     { 'file': 'npc/old_woman.png', 'basename': 'oldwoman2' },
     { 'file': 'npc/prof_oak.png', 'basename': 'ookido' },
-    { 'file': 'npc/jasmine.png', 'basename': 'mikan' },
     { 'file': 'npc/gym_guide.png', 'basename': 'sunglasses' },
     { 'file': 'npc/palmer.png', 'basename': 'towerboss' },
     { 'file': 'npc/maid.png', 'basename': 'maid' },
@@ -184,11 +182,6 @@ field_sprites_textures_32_px_single_palette = [
     { 'file': 'pokemon/rotom_frost.png' ,'basename': 'rotomi' },
     { 'file': 'pokemon/rotom_wash.png' ,'basename': 'rotomw' },
     { 'file': 'pokemon/rotom_mow.png' ,'basename': 'rotomg' },
-    { 'file': 'objects/oven_unused.png' ,'basename': 'firebox' },
-    { 'file': 'objects/fan_unused.png' ,'basename': 'skybox' },
-    { 'file': 'objects/fridge_unused.png' ,'basename': 'icebox' },
-    { 'file': 'objects/washing_machine_unused.png' ,'basename': 'waterbox' },
-    { 'file': 'objects/lawnmower_unused.png' ,'basename': 'grassbox' },
 ]
 
 field_sprites_textures_single_frame = [
@@ -405,9 +398,6 @@ field_sprites_textures_berry_trees = [
 ]
 
 field_sprites_textures_two_frame_pokemon = [
-    { 'file': 'pokemon/uxie.png' ,'basename': 'sppoke1' },
-    { 'file': 'pokemon/mesprit.png' ,'basename': 'sppoke2' },
-    { 'file': 'pokemon/azelf.png' ,'basename': 'sppoke3' },
     { 'file': 'pokemon/dialga.png' ,'basename': 'sppoke4' },
     { 'file': 'pokemon/palkia.png' ,'basename': 'sppoke5' },
     { 'file': 'pokemon/arceus.png' ,'basename': 'sppoke6' },
@@ -580,25 +570,6 @@ foreach index : range(5)
     )
 endforeach
 
-foreach index : range(3)
-    field_sprites_nsbtxs += custom_target(
-        input: files('npc/unused_woman.png'),
-        build_subdir: field_sprites_private_dir,
-        output: '@BASENAME@_' + index.to_string() + '.nsbtx',
-        command: [
-            nitrobtx_exe,
-            'pack',
-            '--texture', '@INPUT@',
-            '--name', 'girl1',
-            '--format', '4bpp',
-            '--spritesheet',
-            '--frame-height', '32',
-            '--extract-palette',
-            '@OUTPUT@'
-        ],
-    )
-endforeach
-
 foreach texture : field_sprites_textures_single_frame
     field_sprites_nsbtxs += custom_target(
         input: files(texture['file']),
@@ -670,6 +641,25 @@ foreach texture : field_sprites_textures_two_frame_pokemon
         ],
     )
 endforeach
+
+field_sprites_nsbtxs += copy_gen.process(
+    files(
+        'target_native/unused_woman_0.nsbtx',
+        'target_native/unused_woman_1.nsbtx',
+        'target_native/unused_woman_2.nsbtx',
+        'target_native/unused_man.nsbtx',
+        'target_native/uxie.nsbtx',
+        'target_native/mesprit.nsbtx',
+        'target_native/azelf.nsbtx',
+        'target_native/jasmine.nsbtx',
+        'target_native/oven_unused.nsbtx',
+        'target_native/fan_unused.nsbtx',
+        'target_native/fridge_unused.nsbtx',
+        'target_native/washing_machine_unused.nsbtx',
+        'target_native/lawnmower_unused.nsbtx',
+    ),
+    preserve_path_from: meson.current_source_dir() / 'target_native',
+)
 
 field_sprites_nsbmds = copy_gen.process(files(
     'models/generic_32x32.nsbmd',

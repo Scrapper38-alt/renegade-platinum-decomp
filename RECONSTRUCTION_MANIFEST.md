@@ -18,7 +18,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | --- | ---: | ---: | ---: | --- |
 | `application/zukanlist/zkn_data/zukan_enc_platinum.narc` | 71592 | 71592 | 0 / 4954 | 259 structured target map-location overrides; all member payloads match byte-for-byte (outer container hash differs) |
 | `battle/graphic/pl_batt_obj.narc` | 169112 | 169128 | 3 / 343 | Target Fairy icon pixel payload reconstructed; target member 342 has an invalid FAT range; remaining differences need normalization |
-| `data/mmodel/mmodel.narc` | 1465988 | 1466500 | 27 / 470 | Not implemented; semantic comparison pending |
+| `data/mmodel/mmodel.narc` | 1465988 | 1466500 | 0 / 13 valid changed members remain; 14 invalid target entries excluded | All 13 changed valid NSBTX members now match using target-native assets; other model changes remain under audit |
 | `demo/title/titledemo.narc` | 219192 | 219180 | 2 / 29 | Logo palette and tile payload match; two NCGR metadata offsets differ |
 | `fielddata/areadata/area_build_model/area_build.narc` | 6468 | 6466 | 0 / 71 | Not implemented; semantic comparison pending |
 | `fielddata/encountdata/pl_enc_data.narc` | 79108 | 79064 | 118 / 183 | All 183 target records imported into native map JSON; exact data match after normalizing one omitted zero tail |
@@ -288,3 +288,8 @@ Level-60 target portal flows and initial/Rowan visibility flags are implemented 
 ## Male player trainer graphics
 
 Native target resources for the male player front sprite are maintained at `res/trainers/classes/dp_player_male/front.NCGR`, `front.NCLR`, and `front_cell.NCER`. `tools/renegade/import_player_male_trainer_graphics.py` reproduces them from target `trfgra.narc` members 475–477, checking their sizes. The Meson pipeline copies these native format assets into the trainer archive.
+
+
+## Field sprite textures
+
+Thirteen target-native NSBTX members for unused NPCs, the lake guardians, Jasmine, and Rotom appliances are stored under `res/graphics/field_sprites/target_native/`. `tools/renegade/import_field_sprite_textures.py` extracts members 86–88, 118, 130–132, 146, and 406–410 with size checks; the Meson build copies them directly into the field-sprite archive. Fourteen invalid target FAT entries in `mmodel.narc` are not included in byte-identity coverage.

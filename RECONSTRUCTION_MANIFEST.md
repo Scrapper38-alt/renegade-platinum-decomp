@@ -228,3 +228,8 @@ NPC movement and facing now match the target event records; members 373 and 416 
 ## Trainer dialogue mapping
 
 137 rows now reference the target trainer and message type; `trtbl.narc` and text bank 617 match the reference. The generated offset table covers 1,066 trainer IDs; the target offset member covers 928, so behavior beyond the reference member boundary remains unverified. The full build succeeded; battle runtime remains untested. Scoped NARC coverage: 6,100/6,492 (93.96%), not total completion.
+
+
+## Route 205 South honey tree
+
+Two target-positioned triggers invoke an immediate level-12 encounter with the target 30/20/20/20/10 species distribution after Honey consumption. Reference script flags and battle command were preserved. Built successfully; semantic and runtime verification remain incomplete, as do the other trees. Scoped NARC coverage is 6,100/6,492 (93.96%), not total completion.

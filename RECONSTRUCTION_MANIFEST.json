@@ -474,7 +474,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "5cfb2e7c29868ca1e203f1d670989122c01a3ab5",
+    "rom_sha1": "f5126f16c931c8a5429f49798aea4bc7062bd86b",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -488,7 +488,7 @@
   "latest_rom_comparison": {
     "report_outside_git": ".toolchain/tmp/target-vs-current-event-batch.json (previous build)",
     "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
-    "extracted_build_fs_outside_git": ".toolchain/tmp/current-trainer-dialog",
+    "extracted_build_fs_outside_git": ".toolchain/tmp/current-honey-205",
     "narc_report_outside_git": ".toolchain/tmp/target-vs-current-encounter-narc.json (previous build)",
     "changed_named_paths": 23,
     "changed_fat_entries": 305,
@@ -500,7 +500,7 @@
     "narc_archives_parsed": 22,
     "archives_with_member_changes": 15,
     "raw_changed_members": "495 in previous build; not refreshed",
-    "rom_sha1": "5cfb2e7c29868ca1e203f1d670989122c01a3ab5",
+    "rom_sha1": "f5126f16c931c8a5429f49798aea4bc7062bd86b",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964
@@ -535,7 +535,7 @@
     "matched_members": 6100,
     "target_changed_members_compared": 6492,
     "percent": 93.96,
-    "scope": "Fresh full ROM build 5cfb2e7c29868ca1e203f1d670989122c01a3ab5; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
+    "scope": "Fresh full ROM build f5126f16c931c8a5429f49798aea4bc7062bd86b; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
     "limitations": "NARC payload byte identity only, not overall implementation completion. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
   },
   "latest_source_batch": {
@@ -696,5 +696,20 @@
     "target_offset_entries": 928,
     "runtime_verified": false,
     "rom_sha1": "5cfb2e7c29868ca1e203f1d670989122c01a3ab5"
+  },
+  "latest_honey_tree_batch": {
+    "map": "route_205_south",
+    "level": 12,
+    "species_percent": {
+      "COMBEE": 30,
+      "WURMPLE": 20,
+      "BURMY": 20,
+      "PINECO": 20,
+      "HERACROSS": 10
+    },
+    "target_matching_triggers": 2,
+    "other_honey_trees_complete": false,
+    "runtime_verified": false,
+    "rom_sha1": "f5126f16c931c8a5429f49798aea4bc7062bd86b"
   }
 }

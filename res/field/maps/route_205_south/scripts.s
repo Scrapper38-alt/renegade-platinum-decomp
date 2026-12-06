@@ -13,6 +13,7 @@
     ScriptEntry Route205South_ArrowSignpostFloaromaTown
     ScriptEntry Route205South_ArrowSignpostEternaForest
     ScriptEntry Route205South_TrainerTipsSignpost
+    ScriptEntry Route205South_HoneyTree
     ScriptEntryEnd
 
 Route205South_OnTransition:
@@ -233,3 +234,55 @@ Route205South_TrainerTipsSignpost:
     End
 
     .balign 4, 0
+
+Route205South_HoneyTree:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckItem ITEM_HONEY, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route205South_HoneyTreeNoHoney
+    Message Route205South_Text_Imported_015
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route205South_HoneyTreeCancel
+    RemoveItem ITEM_HONEY, 1, VAR_RESULT
+    Message Route205South_Text_Imported_016
+    WaitButton
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    GetRandom VAR_RESULT, 10
+    GoToIfLt VAR_RESULT, 3, Route205South_HoneyTreeCombee
+    GoToIfLt VAR_RESULT, 5, Route205South_HoneyTreeWurmple
+    GoToIfLt VAR_RESULT, 7, Route205South_HoneyTreeBurmy
+    GoToIfLt VAR_RESULT, 9, Route205South_HoneyTreePineco
+    SetVar VAR_0x8004, SPECIES_HERACROSS
+    GoTo Route205South_HoneyTreeBattle
+Route205South_HoneyTreeCombee:
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoTo Route205South_HoneyTreeBattle
+Route205South_HoneyTreeWurmple:
+    SetVar VAR_0x8004, SPECIES_WURMPLE
+    GoTo Route205South_HoneyTreeBattle
+Route205South_HoneyTreeBurmy:
+    SetVar VAR_0x8004, SPECIES_BURMY
+    GoTo Route205South_HoneyTreeBattle
+Route205South_HoneyTreePineco:
+    SetVar VAR_0x8004, SPECIES_PINECO
+Route205South_HoneyTreeBattle:
+    PlayCry VAR_0x8004
+    WaitCry
+    StartLegendaryBattle VAR_0x8004, 12
+    ClearFlag 0x008E
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route205South_HoneyTreeBlackout
+    ReleaseAll
+    End
+Route205South_HoneyTreeNoHoney:
+    Message Route205South_Text_Imported_017
+    WaitButton
+Route205South_HoneyTreeCancel:
+    CloseMessage
+    ReleaseAll
+    End
+Route205South_HoneyTreeBlackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End

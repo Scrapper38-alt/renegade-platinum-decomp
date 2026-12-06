@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `5cfb2e7c29868ca1e203f1d670989122c01a3ab5`.
+- Current full US Rev 0 ROM build SHA-1: `f5126f16c931c8a5429f49798aea4bc7062bd86b`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -250,3 +250,9 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 - Mapped 137 target table rows to their target trainer IDs and message types using inspectable `table_trainer` and `table_type` source fields. `trtbl.narc` now matches the target byte-for-byte, and trainer text bank 617 remains byte-identical.
 - Offsets are rebuilt for every referenced trainer, including IDs above 927. The target offset member ends after 928 entries; our 1,066-entry member is intentionally extended to provide valid lookups for the new IDs. All generated offsets were checked against first table rows; runtime behavior and exact reference behavior for these out-of-range target reads remain unverified.
 - Full build succeeded, SHA-1 `5cfb2e7c29868ca1e203f1d670989122c01a3ab5`. Three-way NARC coverage is 6,100/6,492 = 93.96%; 392 comparable members differ and 32 unavailable target indices are excluded. This is not an overall completion percentage.
+
+
+## Route 205 South honey tree
+
+- Added the two reference background triggers at (212, 652) and (213, 652) and reconstructed their shared immediate battle flow from reference script entry 11. One Honey is consumed; a 10-way random draw selects Combee 30%, Wurmple 20%, Burmy 20%, Pineco 20%, or Heracross 10%, all level 12. The reference cry, battle command, flag clear, decline, missing-Honey and blackout paths are represented.
+- Full build succeeded (SHA-1 `f5126f16c931c8a5429f49798aea4bc7062bd86b`); both trigger records match the target. Whole script and event member still differ due to other map changes. Runtime behavior, battle presentation, and other honey tree locations remain unverified/incomplete. NARC audit stays 6,100/6,492 = 93.96%, 392 valid mismatches, excluding 32 unavailable target entries; not an overall completion percentage.

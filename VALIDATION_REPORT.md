@@ -213,3 +213,8 @@ Event members 373 and 416 match target bytes after the full ROM build (SHA-1 `8f
 ## Trainer dialogue mapping
 
 The full ROM build succeeded (SHA-1 `5cfb2e7c29868ca1e203f1d670989122c01a3ab5`). All 2,497 `trtbl.narc` rows and text bank 617 match target bytes. Generated trainer offsets resolve every contiguous target trainer block; the 1,066-entry offset member is longer than the target member (928 entries), and reference behavior beyond that boundary remains unverified. No emulator test was performed. Scoped NARC audit: 6,100/6,492 = 93.96%; 392 mismatches and 32 unavailable target indices excluded.
+
+
+## Route 205 South honey tree
+
+Target script entry 11 was decoded to verify Honey consumption, random distribution, species and level, battle command and flag clear. Both built trigger records match target fields. Full build succeeded (SHA-1 `f5126f16c931c8a5429f49798aea4bc7062bd86b`); no emulator test has been performed. Other honey trees remain incomplete. Scoped NARC audit: 6,100/6,492 = 93.96%.

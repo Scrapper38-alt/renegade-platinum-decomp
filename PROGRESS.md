@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `42c8de0a6e159d542b3d6417df06e7a6c2d49819`.
+- Current full US Rev 0 ROM build SHA-1: `657bb4246a29fc95972cb87325e1ec125bd89afc`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -567,3 +567,7 @@ Added the target's hidden Gym Guide at `(39,732)` with flag `0x0A0D` and local s
 ## Eterna City Galactic Grunt event
 
 Added the target's hidden Grunt at `(305,520)` with flag `0x0A28`, local ID 34, and script slot 29. Matched Gardenia's target GFX ID 168 and slot 30 as well; Eterna City event member 64 now matches byte-for-byte. The target Grunt script checks the Forest Badge and contains additional progression logic; slot 29 is currently an `End` placeholder and remains outstanding. Full US Rev 0 ROM build SHA-1: `7b0cea6bd65d4eee44acfb0b6561304f493eb736`. Exact changed-NARC payload coverage: 6,217/6,492 (**95.76%**), with 275 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-city-grunt-gardenia-slots.json`.
+
+## Eterna City Galactic Grunt handler
+
+Replaced the slot-29 `End` placeholder with the Forest Badge gate, target no-badge dialogue, trainer 939 battle, loss return, and win path with post-battle text, fade, object removal, and hide flag `0x0A28`. The handler follows the target command flow, but the containing script archive member 71 is still not byte-identical because other script entries/layout in Eterna City differ. Full US Rev 0 ROM build SHA-1: `657bb4246a29fc95972cb87325e1ec125bd89afc`. Fresh exact changed-NARC coverage remains 6,217/6,492 (**95.76%**); 275 valid members differ and 32 unavailable target entries are excluded. This percentage measures NARC payload identity, not overall implementation completion. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-grunt-handler.json`.

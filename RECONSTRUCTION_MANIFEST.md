@@ -438,3 +438,7 @@ Added target event member 32's hidden Gym Guide at `(39,732)`, flag `0x0A0D`, an
 ### Eterna City Galactic Grunt
 
 Added the target hidden Grunt at `(305,520)`, flag `0x0A28`, local ID 34, script slot 29; also aligned Gardenia's target GFX and script slot. Event member 64 is byte-identical. Target script slot 29 checks the Forest Badge and runs further progression logic; the local handler remains an `End` placeholder, so the Grunt behavior is outstanding. Build SHA-1: `7b0cea6bd65d4eee44acfb0b6561304f493eb736`. NARC coverage: 6,217/6,492 (**95.76%**); 275 mismatches, 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-city-grunt-gardenia-slots.json`.
+
+### Eterna City Galactic Grunt handler
+
+The source handler now checks for the Forest Badge, shows the no-badge response, starts trainer 939 when acquired, exits after a loss, and removes the Grunt after victory with the target message and fade flow. Event member 64 remains byte-identical; script member 71 is not exact because other Eterna handlers and relative layout differ. Full build SHA-1 `657bb4246a29fc95972cb87325e1ec125bd89afc`. Fresh NARC payload coverage remains 6,217/6,492 (**95.76%**), with 275 valid mismatches and 32 unavailable target entries excluded. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-grunt-handler.json`.

@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "42c8de0a6e159d542b3d6417df06e7a6c2d49819",
-      "build": "Fresh full US Rev 0 ROM build succeeded after the Route 214 NPC scripts reached byte identity.",
-      "validation": "Fresh scoped NARC audit: 6,193/6,492 valid target-changed members are byte-identical (95.39%); 299 differ and 32 invalid/unavailable target indices are excluded. Route 214 event member 366, Route 214 script member 466 (all 536 bytes), and Maniac Tunnel event member 489 match exactly. Runtime and save compatibility were not tested."
+      "sha1": "657bb4246a29fc95972cb87325e1ec125bd89afc",
+      "build": "Full US Rev 0 ROM build succeeded after implementing the Eterna City Galactic Grunt badge-gated handler.",
+      "validation": "Fresh scoped NARC audit: 6217/6492 valid target-changed members are byte-identical (95.76%); 275 differ and 32 unavailable target entries are excluded. Eterna event member 64 matches; script member 71 remains non-identical. Runtime and save compatibility are untested."
     }
   },
   "categories": [
@@ -488,33 +488,41 @@
     }
   },
   "latest_rom_comparison": {
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route214-exact-script.json",
-    "rom_sha1": "42c8de0a6e159d542b3d6417df06e7a6c2d49819",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-eterna-grunt-handler.json",
+    "rom_sha1": "657bb4246a29fc95972cb87325e1ec125bd89afc",
     "full_rom_build": true,
-    "matched_members": 6193,
+    "matched_members": 6217,
     "compared_members": 6492,
-    "percent": 95.39,
-    "mismatched_members": 299,
+    "percent": 95.76,
+    "mismatched_members": 275,
     "invalid_or_unavailable_target_indices_excluded": 32
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6199,
+    "matched_members": 6217,
     "target_changed_members_compared": 6492,
-    "percent": 95.49,
-    "scope": "Fresh US Rev 0 build 1745fc0fcc79389ebfea60aa90c11361e3c8d245 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 293 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 95.76,
+    "scope": "Fresh US Rev 0 build 657bb4246a29fc95972cb87325e1ec125bd89afc compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 275 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "old_chateau_tv_script_layout",
-    "rom_sha1": "1745fc0fcc79389ebfea60aa90c11361e3c8d245",
-    "exact_script_members": [
-      337
+    "name": "eterna_city_galactic_grunt_badge_battle_handler",
+    "rom_sha1": "657bb4246a29fc95972cb87325e1ec125bd89afc",
+    "source": "res/field/maps/eterna_city/scripts.s",
+    "target_event_member": 64,
+    "target_event_member_bytes": true,
+    "target_script_member": 71,
+    "script_member_exact": false,
+    "implemented": [
+      "Forest Badge gate",
+      "no-badge dialogue",
+      "trainer 939 battle",
+      "loss return",
+      "win dialogue and Grunt removal"
     ],
-    "script_member_bytes": 109,
     "runtime_verified": false,
     "save_compatibility_verified": false,
-    "notes": "Reordered target message/blackout handlers and removed three bytes of terminal alignment."
+    "notes": "Native handler reconstructed from target command flow; the shared script archive member remains byte-different."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -826,12 +834,12 @@
     "save_compatibility_verified": false
   },
   "audit_report_outside_git": {
-    "path": ".toolchain/tmp/narc-coverage-after-old-chateau-tv-order.json",
-    "matched_members": 6199,
+    "path": ".toolchain/tmp/narc-coverage-after-eterna-grunt-handler.json",
+    "matched_members": 6217,
     "compared_members": 6492,
-    "mismatched_members": 293,
+    "mismatched_members": 275,
     "excluded_unavailable_target_members": 32,
-    "percent": 95.49
+    "percent": 95.76
   },
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",

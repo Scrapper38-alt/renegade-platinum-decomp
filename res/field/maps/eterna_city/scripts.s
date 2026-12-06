@@ -1299,7 +1299,45 @@ EternaCity_Movement_PlayerWatchCynthiaLeaveEast:
     WalkOnSpotNormalWest
     EndMovement
 
+    .balign 4, 0
+EternaCity_Movement_GruntM4Leave:
+    EndMovement
+
 EternaCity_GruntM4:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckBadgeAcquired BADGE_ID_FOREST, VAR_0x800C
+    GoToIfEq VAR_0x800C, TRUE, EternaCity_GruntM4_HasForestBadge
+    Message EternaCity_Text_Imported_043
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCity_GruntM4_HasForestBadge:
+    TriggerPlatformLift
+    Noop
+    Message EternaCity_Text_Imported_044
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_0939_GRUNT
+    CheckWonBattle VAR_0x800C
+    GoToIfEq VAR_0x800C, FALSE, EternaCity_GruntM4_LostBattle
+    ApplyMovement LOCALID_GRUNT_M_4, EternaCity_Movement_GruntM4Leave
+    WaitMovement
+    Message EternaCity_Text_Imported_045
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    RemoveObject LOCALID_GRUNT_M_4
+    SetFlag 0x0A28
+    FadeScreenIn
+    WaitFadeScreen
+    ReleaseAll
+    End
+
+EternaCity_GruntM4_LostBattle:
+    ReleaseAll
     End
 
 EternaCity_GardeniaTarget:

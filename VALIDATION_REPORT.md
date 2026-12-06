@@ -518,3 +518,7 @@ Canalave City event member 32 now matches the target, including the hidden Gym G
 ## Eterna City Galactic Grunt event
 
 Eterna City event member 64 now matches the target, including the hidden male Grunt at `(305,520)` with flag `0x0A28` and local ID 34, and Gardenia's target graphic and script slot. The target script slot 29 checks for the Forest Badge and has additional progression logic; the local handler is still an `End` placeholder. Full US Rev 0 ROM build succeeded; SHA-1 `7b0cea6bd65d4eee44acfb0b6561304f493eb736`. Exact changed-NARC payload coverage is 6,217/6,492 (**95.76%**), with 275 valid mismatches remaining and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-city-grunt-gardenia-slots.json`.
+
+## Eterna City Galactic Grunt handler
+
+Implemented slot 29's Forest Badge check, no-badge response, trainer 939 battle, loss exit, and post-victory text/removal/fade flow. The US Rev 0 ROM builds successfully with SHA-1 `657bb4246a29fc95972cb87325e1ec125bd89afc`. The target event member 64 remains exact; script member 71 is not byte-identical because the whole Eterna script archive payload still differs. Fresh scoped audit remains 6,217/6,492 (**95.76%**) exact NARC payloads, with 275 valid mismatches and 32 unavailable target entries excluded. Runtime and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-grunt-handler.json`.

@@ -344,3 +344,11 @@ Removed terminal padding from script members 66 and 430. Target/build payloads a
 ## Trainer-name text encoding
 
 The native encoder now emits the target `{TRNAME}` bitstream terminator and zero padding. Trainer-name text bank 618 matches the target byte-for-byte at 24,666 bytes across all 1,201 strings. Full ROM SHA-1: `91a9f15eef816b0228266234e1334ea64f839501`. NARC audit matches 6,149/6,492 comparable target-changed members (**94.72%**); 343 valid members remain different and 32 invalid/unavailable target indices are excluded. No emulator or save test was performed.
+
+
+## Spear Pillar Azure Flute
+
+- Full US Rev 0 ROM build succeeded; SHA-1 `9dea35ce9e3106e56599de0c4223f5ae460e2136`.
+- `zone_event.narc` member 217 matches the target byte-for-byte (268 bytes). The local script offers the Azure Flute, handles the No path and caught-Arceus response, plays the target cue/delay, fades white, warps to Hall of Origin, and shows the stairway message.
+- `scr_seq.narc` member 236 remains 1,812 bytes in the build vs. 2,068 target bytes. It contains multiple local scripts, so this aggregate mismatch does not isolate the Azure Flute entry. Emulator behavior remains untested.
+- Fresh scoped NARC coverage is 6,150/6,492 (**94.73%**); 342 valid target-changed members differ and 32 invalid/unavailable target indices are excluded. This is payload byte identity, not overall completion.

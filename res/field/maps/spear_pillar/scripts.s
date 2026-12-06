@@ -13,6 +13,7 @@
     ScriptEntry SpearPillar_Grunts
     ScriptEntry SpearPillar_Jupiter
     ScriptEntry SpearPillar_Mars
+    ScriptEntry SpearPillar_TryUseAzureFlute
     ScriptEntryEnd
 
 SpearPillar_OnTransition:
@@ -157,6 +158,43 @@ SpearPillar_Jupiter:
 
 SpearPillar_Mars:
     NPCMessage SpearPillar_Text_SurprisedYouMadeIt
+    End
+
+SpearPillar_TryUseAzureFlute:
+    LockAll
+    GoToIfSet FLAG_CAUGHT_ARCEUS, SpearPillar_AzureFluteHasNoEffect
+    BufferPlayerName 0
+    Message SpearPillar_Text_Imported_079
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, SpearPillar_AzureFluteDeclined
+    BufferPlayerName 0
+    Message SpearPillar_Text_Imported_080
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    PlayMusic SEQ_FUE_sseq
+    WaitTime 540, VAR_RESULT
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    FadeScreenOut FADE_SCREEN_SPEED_SLOW, COLOR_WHITE
+    WaitFadeScreen
+    Warp MAP_HEADER_HALL_OF_ORIGIN, VAR_0x8004, VAR_0x8005, DIR_NORTH
+    FadeScreenIn FADE_SCREEN_SPEED_SLOW, COLOR_WHITE
+    WaitFadeScreen
+    Message SpearPillar_Text_Imported_081
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SpearPillar_AzureFluteHasNoEffect:
+    Message SpearPillar_Text_Imported_078
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SpearPillar_AzureFluteDeclined:
+    CloseMessage
+    ReleaseAll
     End
 
 SpearPillar_CoordEvent_MarsJupiter:

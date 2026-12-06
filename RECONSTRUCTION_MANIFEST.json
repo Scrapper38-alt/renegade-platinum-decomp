@@ -448,7 +448,7 @@
     "rebuilt_rom": "build/pokeplatinum.us.nds",
     "target_named_paths": 461,
     "rebuilt_named_paths": 462,
-    "changed_named_paths": 23,
+    "changed_named_paths": 26,
     "arm7_equal": true,
     "arm9_equal": false,
     "overlays_equal": false,
@@ -457,11 +457,13 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "archives_parsed": 22,
-      "archives_unparsed": 0,
-      "archives_with_member_changes": 15,
-      "changed_members_total": 495,
-      "note": "Raw archive totals are from the preceding encounter build; fresh three-way coverage is recorded separately."
+      "archives_parsed": 29,
+      "archives_with_member_changes": 7,
+      "matched_members": 6150,
+      "comparable_valid_target_changed_members": 6492,
+      "mismatched_members": 342,
+      "excluded_invalid_target_indices": 32,
+      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM byte comparison; NARC payload identity only."
     },
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
@@ -473,8 +475,8 @@
         90
       ]
     },
-    "changed_fat_entries": 305,
-    "rom_sha1": "d28ec389072998f6bc2d7d6d2aa008c296622474",
+    "changed_fat_entries": 142,
+    "rom_sha1": "9dea35ce9e3106e56599de0c4223f5ae460e2136",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -486,11 +488,11 @@
     }
   },
   "latest_rom_comparison": {
-    "report_outside_git": ".toolchain/tmp/narc-coverage-after-trname-fix.json",
+    "report_outside_git": ".toolchain/tmp/narc-coverage-after-spear-flute.json",
     "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
-    "extracted_build_fs_outside_git": ".toolchain/tmp/renegade-after-trname-fix",
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-trname-fix.json",
-    "rom_diff_outside_git": ".toolchain/tmp/clean-vs-build-after-trname-fix.json",
+    "extracted_build_fs_outside_git": ".toolchain/tmp/renegade-after-spear-flute",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-spear-flute.json",
+    "rom_diff_outside_git": ".toolchain/tmp/clean-vs-build-after-spear-flute.json",
     "changed_named_paths": 26,
     "changed_fat_entries": 142,
     "arm7_equal": true,
@@ -500,60 +502,42 @@
     "build_header_revision": 0,
     "narc_archives_parsed": 29,
     "archives_with_member_changes": 7,
-    "raw_changed_members": "343 comparable valid target-changed payloads still differ",
-    "rom_sha1": "91a9f15eef816b0228266234e1334ea64f839501",
-    "exact_archives": {
-      "poketool/pokegra/pl_pokegra.narc": {
-        "members": 2964
-      },
-      "poketool/pokegra/height.narc": {
-        "members": 1976
-      },
-      "poketool/icongra/pl_poke_icon.narc": {
-        "members": 547
-      },
-      "fielddata/pokemon_trade/fld_trade.narc": {
-        "members": 4
+    "rom_sha1": "9dea35ce9e3106e56599de0c4223f5ae460e2136",
+    "exact_archive_members": {
+      "fielddata/eventdata/zone_event.narc": {
+        "member_217": 268
       },
       "msgdata/pl_msg.narc": {
         "target_changed_members": 224,
         "member_payloads_equal": true
-      },
-      "application/zukanlist/zkn_data/zukan_enc_platinum.narc": {
-        "members": 4954,
-        "member_payloads_equal": true,
-        "container_byte_identical": false
-      },
-      "poketool/poke_edit/pl_poke_data.narc": {
-        "members": 1,
-        "payload_bytes": 43966,
-        "member_payloads_equal": true
-      },
-      "fielddata/encountdata/pl_enc_data.narc": {
-        "members": 183,
-        "member_payloads_equal": true
       }
-    }
+    },
+    "remaining_comparable_mismatches": 342,
+    "invalid_or_unavailable_target_indices_excluded": 32
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6149,
+    "matched_members": 6150,
     "target_changed_members_compared": 6492,
-    "percent": 94.72,
-    "scope": "Fresh full ROM build 91a9f15eef816b0228266234e1334ea64f839501; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 343 valid target-changed members still differ. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
+    "percent": 94.73,
+    "scope": "Fresh full US Rev 0 build 9dea35ce9e3106e56599de0c4223f5ae460e2136; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 342 valid target-changed members still differ. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
   },
   "latest_source_batch": {
-    "name": "trainer_name_trname_bitpacking",
-    "rom_sha1": "2f458017b339987b225e8e89166af3d5e8567adf",
+    "name": "spear_pillar_azure_flute_local_script",
+    "rom_sha1": "9dea35ce9e3106e56599de0c4223f5ae460e2136",
     "event_member_exact": true,
-    "event_members_exact": [301, 304, 307],
-    "target_hidden_flags": {"mesprit": "0x0A30", "azelf": "0x0A31", "uxie": "0x0A2F"},
+    "event_member": 217,
+    "event_member_size": 268,
+    "script_member": 236,
+    "script_member_built_size": 1812,
+    "script_member_target_size": 2068,
+    "script_member_exact": false,
     "narc_metric": {
-      "matched": 6149,
+      "matched": 6150,
       "compared": 6492,
-      "percent": 94.72,
-      "mismatches": 343,
+      "percent": 94.73,
+      "mismatches": 342,
       "excluded_invalid_target_indices": 32
     },
     "runtime_verified": false,
@@ -912,7 +896,15 @@
     "target_hidden_flag": "0x0A07",
     "setter_map": "route_209_gate_to_hearthome_city",
     "setter_script_member": 112,
-    "target_post_rival_flags": ["0x09F9", "0x09FC", "0x09FD", "0x09FE", "0x09FF", "0x0A00", "0x0A07"],
+    "target_post_rival_flags": [
+      "0x09F9",
+      "0x09FC",
+      "0x09FD",
+      "0x09FE",
+      "0x09FF",
+      "0x0A00",
+      "0x0A07"
+    ],
     "pastoria_transition_setter_removed": true,
     "target_event_member_bytes": 168,
     "event_member_exact": true,
@@ -922,9 +914,23 @@
     "rom_sha1": "91a9f15eef816b0228266234e1334ea64f839501"
   },
   "latest_cavern_visibility_flags": {
-    "target_flag_map": {"verity_cavern": "0x0A30", "valor_cavern": "0x0A31", "acuity_cavern": "0x0A2F"},
-    "event_members_exact": [301, 304, 307],
-    "script_members_checked": [353, 357, 361, 1056, 1064],
+    "target_flag_map": {
+      "verity_cavern": "0x0A30",
+      "valor_cavern": "0x0A31",
+      "acuity_cavern": "0x0A2F"
+    },
+    "event_members_exact": [
+      301,
+      304,
+      307
+    ],
+    "script_members_checked": [
+      353,
+      357,
+      361,
+      1056,
+      1064
+    ],
     "runtime_verified": false,
     "rom_sha1": "91a9f15eef816b0228266234e1334ea64f839501"
   },
@@ -936,8 +942,16 @@
     "rom_sha1": "91a9f15eef816b0228266234e1334ea64f839501"
   },
   "latest_small_script_padding_batch": {
-    "script_members_exact": [66, 322, 430],
-    "target_payload_bytes": {"66": 83, "322": 35, "430": 79},
+    "script_members_exact": [
+      66,
+      322,
+      430
+    ],
+    "target_payload_bytes": {
+      "66": 83,
+      "322": 35,
+      "430": 79
+    },
     "runtime_verified": false,
     "rom_sha1": "91a9f15eef816b0228266234e1334ea64f839501"
   },

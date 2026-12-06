@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `91a9f15eef816b0228266234e1334ea64f839501`.
+- Current full US Rev 0 ROM build SHA-1: `9dea35ce9e3106e56599de0c4223f5ae460e2136`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -394,3 +394,10 @@ Removed terminal padding from the Oreburgh City West House and Route 204 South s
 ## Trainer-name text encoding
 
 Updated `tools/msgenc/MessagesEncoder.cpp` to pack the complete 9-bit `{TRNAME}` terminator (`0x1FF`), zero-fill a partial 15-bit word, and then append the separate `0xFFFF` message terminator. All 1,201 strings in trainer-name bank 618 now compile to the exact 24,666-byte target member. Full build SHA-1: `91a9f15eef816b0228266234e1334ea64f839501`. Scoped NARC coverage is 6,149/6,492 = **94.72%**, with 343 valid mismatches and 32 invalid/unavailable target entries excluded. Runtime behavior remains untested.
+
+
+## Spear Pillar Azure Flute
+
+Added the local Azure Flute coordinate-event script at Spear Pillar. It offers the target dialogue, handles declining, blocks use after Arceus has been caught, plays the Azure Flute sequence, and warps to the Hall of Origin with the target fade and stairway message. The event is now locally indexed and `zone_event.narc` member 217 matches the target byte-for-byte (268 bytes). Script member 236 remains different (1,812 bytes built vs. 2,068 target) because other Spear Pillar script entries also differ; runtime behavior is untested.
+
+The full US Rev 0 ROM build succeeded (SHA-1 `9dea35ce9e3106e56599de0c4223f5ae460e2136`). The fresh NARC audit matches 6,150/6,492 valid target-changed members (**94.73%**); 342 differ and 32 unavailable/invalid target entries are excluded. This is NARC payload identity, not overall implementation completion.

@@ -13,6 +13,18 @@ from import_encounters import narc_members
 
 
 BANKS = [
+    (141, "res/text/pastoria_city_north_house.json", {
+        3: "PastoriaCityNorthHouse_Text_TaleOffer",
+        4: "PastoriaCityNorthHouse_Text_TaleDeclined",
+        5: "PastoriaCityNorthHouse_Text_Tale",
+        6: "PastoriaCityNorthHouse_Text_LaprasOffer",
+        7: "PastoriaCityNorthHouse_Text_LaprasDeclined",
+        8: "PastoriaCityNorthHouse_Text_LaprasPartyFull",
+        9: "PastoriaCityNorthHouse_Text_LaprasAccepted",
+        10: "PastoriaCityNorthHouse_Text_ReceivedLapras",
+        11: "PastoriaCityNorthHouse_Text_NicknameLapras",
+        12: "PastoriaCityNorthHouse_Text_AfterLapras",
+    }),
     (95, "res/text/team_galactic_eterna_building_4f.json", {
         7: "TeamGalacticEternaBuilding4F_Text_PorygonOffer",
         8: "TeamGalacticEternaBuilding4F_Text_PorygonDeclined",

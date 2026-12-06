@@ -506,3 +506,7 @@ The Pal Park Lobby event record and the Mt. Coronet Outside North event record m
 ## Pastoria Observatory Gate 2F scientist
 
 Pastoria Observatory Gate 2F event member 125 is byte-identical to the target, including the male Scientist at `(8,3)`, hide flag `0x0A27`, and local handler slot 6. The target handler is `End`; script member 130 remains different in other handlers in the same map script package. Full US Rev 0 ROM build succeeded; SHA-1 `34467c62cbe8f0e2a81092aba13662f2ea39f3f8`. Exact changed-NARC payload coverage is 6,214/6,492 (**95.72%**), with 278 valid mismatches remaining and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-pastoria-observatory-scientist.json`.
+
+## Route 209 Gate event placeholders
+
+The Route 209 Gate event now includes the target's zeroed BG record and off-map Maid object at `(99,99)` using script ID 0; event member 109 is byte-identical. Full US Rev 0 ROM build succeeded; SHA-1 `30b59091e3ad74b1c5c0efb055b3a6846cd1af60`. Exact changed-NARC payload coverage is 6,215/6,492 (**95.73%**), with 277 valid mismatches remaining and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route209-maid-placeholders.json`.

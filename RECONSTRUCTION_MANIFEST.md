@@ -426,3 +426,7 @@ Pal Park Lobby event member 379 and Mt. Coronet Outside North event member 207 a
 ### Pastoria Observatory Gate 2F scientist
 
 Added the target male Scientist object at `(8,3)`, flag `0x0A27`, and local script ID 6 (`End`). Event member 125 now matches byte-for-byte. The same map's script member 130 still differs in other handlers. Build SHA-1: `34467c62cbe8f0e2a81092aba13662f2ea39f3f8`. NARC coverage: 6,214/6,492 (**95.72%**); 278 mismatches, 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-pastoria-observatory-scientist.json`.
+
+### Route 209 Gate event placeholders
+
+Event member 109 now matches target after adding the zeroed BG event and the off-map Maid object at `(99,99)`, both with script ID 0. Build SHA-1: `30b59091e3ad74b1c5c0efb055b3a6846cd1af60`. NARC coverage: 6,215/6,492 (**95.73%**); 277 mismatches, 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route209-maid-placeholders.json`.

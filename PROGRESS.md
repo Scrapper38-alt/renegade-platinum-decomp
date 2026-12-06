@@ -555,3 +555,7 @@ Pal Park Lobby now matches target event member 379, including Barry, Caitlin, Da
 ## Pastoria Observatory Gate 2F scientist event
 
 Added the target's stationary male Scientist at `(8,3)` with hide flag `0x0A27` and the target local script slot 6. Event member 125 now matches byte-for-byte; the target handler for this object is `End`. Script member 130 still differs elsewhere in its existing handlers. Full US Rev 0 ROM build SHA-1: `34467c62cbe8f0e2a81092aba13662f2ea39f3f8`. Exact changed-NARC payload coverage: 6,214/6,492 (**95.72%**), with 278 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-pastoria-observatory-scientist.json`.
+
+## Route 209 Gate event placeholders
+
+Added the target's zeroed BG event and off-map Maid object at `(99,99)` with script ID 0. Event member 109 now matches byte-for-byte. Full US Rev 0 ROM build SHA-1: `30b59091e3ad74b1c5c0efb055b3a6846cd1af60`. Exact changed-NARC payload coverage: 6,215/6,492 (**95.73%**), with 277 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route209-maid-placeholders.json`.

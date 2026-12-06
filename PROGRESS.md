@@ -33,8 +33,8 @@
 - Imported all 183 wild encounter records from the target NARC into the 158 native map encounter JSON files. The archive comparison found 182 members byte-identical and the remaining route 217 member identical after ignoring 44 trailing zero bytes; no encounter data differs.
 - Updated the shiny XOR threshold to 128, giving 128 accepted values out of 65,536 (1/512), as required by the target specification.
 - Imported the target Pokémon icons into 539 native PNG files (540 target icon entries, because one Unown source is reused). All 547 members of the rebuilt `pl_poke_icon.narc` now match the target byte-for-byte; `tools/renegade/import_pokemon_icons.py` verifies every NCGR round-trip before writing source assets.
-- The current US Rev 0 ROM target builds successfully with the task-local Fedora toolchain. Current ROM SHA-1: `cf9caf00199daae5c493670e2264fb93be23711e`.
-- Fresh target comparison reports 25 changed named NitroFS paths, 306 changed FAT entries, ARM7 byte-identical, ARM9 and overlays different, and header revision 0 vs target revision 1. Of 24 archives parsed, 19 have member changes (1,024 raw members); archive anomalies remain recorded in the comparison report. Byte-exact coverage is 5,622/6,491 (86.61%) among target-changed NARC members across 26 parsable changed archives; this is a narrow data metric, not an overall implementation percentage.
+- The current US Rev 0 ROM target builds successfully with the task-local Fedora toolchain. Current ROM SHA-1: `9bff3ca98e260ef9c63f61733a29e5e4c0ab2868`.
+- Fresh target comparison reports 25 changed named NitroFS paths, 306 changed FAT entries, ARM7 byte-identical, ARM9 and overlays different, and header revision 0 vs target revision 1. Of 24 archives parsed, 18 have member changes (765 raw members); archive anomalies remain recorded in the comparison report. Byte-exact coverage is 5,822/6,491 (89.69%) among target-changed NARC members across 26 parsable changed archives; this is a narrow data metric, not an overall implementation percentage.
 - Current focused checks confirm: 508 species personal records exactly match the target; all 508 hatch cycles are zero; 508 learnsets, 508 evolutions, 471 move records, 501 move effect scripts, 468 move names/descriptions, and 501 move animations match; all 183 encounter records match semantically (182 byte-exact, one target omits 44 zero padding bytes); all 446 item data records match; all 1066 trainer header records and active party payloads were independently verified against target.
 - The rebuilt `pl_pokegra.narc` battle sprite/palette archive now matches all 2,964 target members byte-for-byte, and `height.narc` matches all 1,976 offset members. The 749 changed sprite archive members were imported into 1,250 native PNG/key/palette assets with exact NCGR/NCLR round-trips; 369 y-offset values in 200 `sprite_data.json` files were imported. `tools/renegade/import_pokemon_sprites.py` and `tools/renegade/import_pokemon_sprite_offsets.py` reproduce those changes. The rebuilt title logo has exact target palette and tile pixels (two normalized NCGR metadata offsets differ). The battle type icon image at archive member 236 has matching decompressed image data; only NCGR metadata offsets 8, 20, and 24–27 differ. Target member 342 has an out-of-range FAT entry and cannot be compared as a valid member.
 - Added category inventories: `INVENTORY_POKEMON_MOVES.md`, `INVENTORY_TRAINERS.md`, and `INVENTORY_WORLD_ITEMS.md`.
@@ -51,7 +51,7 @@
 1. Resolve the Canalave Ace Trainer graphics-ID mismatch; emulator-test Route 212, Oreburgh Move Deleter, and the new NPC flows.
 
 2. Reconstruct remaining item locations/rewards, NPC interactions, static/gift/trade availability, and map event changes from the target.
-3. Audit Pokédex encounter data, remaining Pokémon/trainer graphics, ARM9 and overlays, battle behavior, remaining audio, and trainer message/nature fidelity.
+3. Continue the map/event, static availability, graphics/audio, ARM9/overlay, battle, and trainer-message/nature audits; all Pokédex encounter member payloads now match the target byte-for-byte.
 4. Keep the ROM target and full differential current as each source batch lands.
 5. Test runtime milestones and save migration; report all remaining differences without claiming unsupported equivalence.
 
@@ -160,3 +160,8 @@ The TV encounter now follows the target flow without caught-Rotom, daily-battle,
 ## Pokémon obedience rule
 
 The native battle engine now returns success from the obedience check for player Pokémon, matching the Renegade Platinum changelog rule that traded Pokémon always obey. The rebuilt ROM succeeded (SHA-1 `cf9caf00199daae5c493670e2264fb93be23711e`). No emulator battle test has been run. Measured byte-exact coverage remains 5,622/6,491 (86.61%) among target-changed NARC members; this source-level ARM9 change is outside that metric, which is not an overall completion percentage.
+
+
+## Pokédex encounter locations
+
+Added 259 target-derived location-list overrides to `res/field/maps/zukan_encounter_overrides.json` and wired them into the existing native Pokédex encounter generator. `tools/renegade/import_pokedex_encounter_overrides.py` regenerates the structured input from the target NARC and the current generated archive. All 4,954 member payloads in `zukan_enc_platinum.narc` now match the target byte-for-byte; the outer NARC container hash differs. The full ROM build succeeded (SHA-1 `9bff3ca98e260ef9c63f61733a29e5e4c0ab2868`). The scoped byte-exact NARC measure increased from 86.61% to 89.69% (5,822/6,491 target-changed members); this is not a total implementation percentage.

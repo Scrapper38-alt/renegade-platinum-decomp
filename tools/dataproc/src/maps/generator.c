@@ -145,7 +145,7 @@ static const BuildRule rZukan = {
     .name        = "zukan",
     .command     = "env PYTHONPATH=. $zukan --narc $nitroarc --private-dir $zukandir"
                    " --output-dir $builddir --coronet-file $coronet --honey-file $honey"
-                   " --trophy-file $trophy --marsh-file $marsh $in",
+                   " --trophy-file $trophy --marsh-file $marsh --override-file $overrides $in",
     .description = "Packing archive $out...",
 };
 
@@ -374,11 +374,13 @@ static void PackZukan(FILE *build, Buffer *inputs)
     char *pathMarsh   = String_Format("%s/encounters_great_marsh_lookout.json", baseDir);
     char *pathCoronet = String_Format("%s/%s/encounters.json", baseDir, "mt_coronet_b1f");
     char *pathTrophy  = String_Format("%s/%s/encounters.json", baseDir, "trophy_garden");
+    char *pathOverrides = String_Format("%s/zukan_encounter_overrides.json", baseDir);
 
     char *qHoney    = Build_QuoteValue(pathHoney);
     char *qMarsh    = Build_QuoteValue(pathMarsh);
     char *qCoronet  = Build_QuoteValue(pathCoronet);
     char *qTrophy   = Build_QuoteValue(pathTrophy);
+    char *qOverrides = Build_QuoteValue(pathOverrides);
     char *zukanDir  = String_Format("%s/zukan.p", CLI_OutputDir());
     char *qZukanDir = Build_QuoteValue(zukanDir);
 
@@ -393,22 +395,25 @@ static void PackZukan(FILE *build, Buffer *inputs)
             BUILD_VAR("honey",    qHoney),
             BUILD_VAR("marsh",    qMarsh),
             BUILD_VAR("coronet",  qCoronet),
-            BUILD_VAR("trophy",   qTrophy)
+            BUILD_VAR("trophy",   qTrophy),
+            BUILD_VAR("overrides", qOverrides)
         ),
 
         .outputs        = BUILD_PATHS(Driver_Keep(String_Format("%s/zukan_enc_platinum.narc", CLI_OutputDir()))),
         .inputs         = inputs->data,
-        .implicitInputs = BUILD_PATHS(zukanScriptPath, nitroarcPath, "generated/species.py"),
+        .implicitInputs = BUILD_PATHS(zukanScriptPath, nitroarcPath, "generated/species.py", pathOverrides),
     );
 
     free(qHoney);
     free(qMarsh);
     free(qCoronet);
     free(qTrophy);
+    free(qOverrides);
     free(qZukanDir);
     free(zukanDir);
     free(pathCoronet);
     free(pathTrophy);
+    free(pathOverrides);
 }
 
 static inline bool MatchesAnyPreviousRange(const ScriptRange *curr, size_t i)

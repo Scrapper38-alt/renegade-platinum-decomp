@@ -16,7 +16,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 
 | NitroFS path | Clean bytes | Renegade bytes | NARC member changes | Implementation status |
 | --- | ---: | ---: | ---: | --- |
-| `application/zukanlist/zkn_data/zukan_enc_platinum.narc` | 71460 | 71592 | 259 / 4954 (current target/build) | Wild map encounters are imported; generated Pokédex availability still differs and needs semantic review |
+| `application/zukanlist/zkn_data/zukan_enc_platinum.narc` | 71592 | 71592 | 0 / 4954 | 259 structured target map-location overrides; all member payloads match byte-for-byte (outer container hash differs) |
 | `battle/graphic/pl_batt_obj.narc` | 169112 | 169128 | 3 / 343 | Target Fairy icon pixel payload reconstructed; target member 342 has an invalid FAT range; remaining differences need normalization |
 | `data/mmodel/mmodel.narc` | 1465988 | 1466500 | 27 / 470 | Not implemented; semantic comparison pending |
 | `demo/title/titledemo.narc` | 219192 | 219180 | 2 / 29 | Logo palette and tile payload match; two NCGR metadata offsets differ |
@@ -51,9 +51,9 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 
 - The reference ROM header reports revision byte 1 even though the clean input matches US Rev 0. Confirm whether the official patch intentionally normalizes that byte before treating revision metadata as a game-data change.
 - The raw NitroFS comparison finds 30 changed paths and 197 changed FAT entries. The latter includes at least one path removal and subsequent file-ID shifts; use named-path comparison for content conclusions.
-- The latest NARC member comparison parsed 24 archives; 19 have differences (1,024 raw members). Target `scr_seq.narc` declares a GMIF 154 bytes longer than its actual section; target `pl_batt_obj.narc` has one out-of-range FAT entry, target `mmodel.narc` has 14, and target `we.arc` exposes only 484 of the rebuilt 501 members. These anomalies need independent format inspection.
+- The latest NARC member comparison parsed 24 archives; 18 have differences (765 raw members). Target `scr_seq.narc` declares a GMIF 154 bytes longer than its actual section; target `pl_batt_obj.narc` has one out-of-range FAT entry, target `mmodel.narc` has 14, and target `we.arc` exposes only 484 of the rebuilt 501 members. These anomalies need independent format inspection.
 - The modified ARM9 and overlays are not yet diffed semantically against source/assembly. No claim has been made that only the 30 paths are modified.
-- Current ROM SHA-1 is `da75db83e5de46f00a9172cde6675f2d43eb363c`; the ROM target builds successfully with the task-local Fedora toolchain. The fresh target diff is in `../reference-material/rom-diff/target-vs-final.json` and reports 25 named path changes, 306 changed FAT entries, ARM7 equal, ARM9 and overlays different, and header revision 0 vs target 1. The NARC comparison reports 19 archives with 1,024 changed raw members across the parsed set.
+- Current ROM SHA-1 is `9bff3ca98e260ef9c63f61733a29e5e4c0ab2868`; the ROM target builds successfully with the task-local Fedora toolchain. The fresh target diff is in `../reference-material/rom-diff/target-vs-final.json` and reports 25 named path changes, 306 changed FAT entries, ARM7 equal, ARM9 and overlays different, and header revision 0 vs target 1. The NARC comparison reports 18 archives with 765 changed raw members across the parsed set.
 - The source now includes the random baby Egg and Hidden Power teller in the Trainers' School, Snowpoint's evolution-item seller, Floaroma's Item Fanatic, and the Cherubi-for-Skorupi trade moved to the middle house. These scripts build but have not been emulator-tested. The Floaroma middle-house script implements the TM40 gift/repeat dialogue; target text IDs 9–18 contain Flying Club dialogue but are not referenced by the target script.
 - Oreburgh, Eterna, and Route 226 trade request scripts now require Ponyta, Snorunt, and Magikarp. The compiled target text bank members 74, 97, and 643 match the reference byte-for-byte. Runtime trade interactions remain untested.
 - The Pastoria Move Relearner script no longer checks for or removes Heart Scales, matching the official NPC change. Compiled target message bank 140 is byte-exact; teaching behavior remains untested in an emulator.
@@ -159,9 +159,14 @@ Using an Odd Keystone at Hallowed Tower now starts a level-30 Spiritomb battle a
 
 ## Old Chateau Rotom
 
-The TV encounter can be repeated without caught-Rotom, daily-battle, or nighttime gating; the source script no longer sets the target caught/daily flags. Target `scr_seq.narc` member 337 is 109 bytes and the build member is 112 bytes, so exact bytecode equivalence remains unresolved. Build SHA-1: `bc2c32599731a683ae1ec17d80c8486ade2b6c60. Runtime is untested. The measured byte-exact coverage of members changed between clean Platinum and the target is 5,622/6,491 (86.61%) across 26 parsable changed NARC archives. This is a scoped data metric and does not represent overall implementation completion.
+The TV encounter can be repeated without caught-Rotom, daily-battle, or nighttime gating; the source script no longer sets the target caught/daily flags. Target `scr_seq.narc` member 337 is 109 bytes and the build member is 112 bytes, so exact bytecode equivalence remains unresolved. Build SHA-1: `bc2c32599731a683ae1ec17d80c8486ade2b6c60`. Runtime is untested. The measured byte-exact coverage of members changed between clean Platinum and the target is 5,622/6,491 (86.61%) across 26 parsable changed NARC archives. This is a scoped data metric and does not represent overall implementation completion.
 
 
 ## Pokémon obedience rule
 
-The player Pokémon obedience check now always returns success, removing the vanilla badge/level-based disobedience branches and allowing all traded Pokémon to follow commands. This matches the official release changelog. ROM SHA-1: `cf9caf00199daae5c493670e2264fb93be23711e. Source compiles; battle runtime remains untested. The scoped NARC byte-exact metric is unchanged at 5,622/6,491 (86.61%) and does not cover engine code or total reconstruction status.
+The player Pokémon obedience check now always returns success, removing the vanilla badge/level-based disobedience branches and allowing all traded Pokémon to follow commands. This matches the official release changelog. ROM SHA-1: `cf9caf00199daae5c493670e2264fb93be23711e`. Source compiles; battle runtime remains untested. The scoped NARC byte-exact metric is unchanged at 5,622/6,491 (86.61%) and does not cover engine code or total reconstruction status.
+
+
+## Pokédex encounter locations
+
+Imported 259 target-specific Pokédex location lists as inspectable map-ID arrays in `res/field/maps/zukan_encounter_overrides.json`. The native `make_pokedex_enc_platinum.py` generator applies these overrides, and `tools/renegade/import_pokedex_encounter_overrides.py` can regenerate them from the target and a generated baseline archive. Rebuilt `zukan_enc_platinum.narc` has 4,954 member payloads that match byte-for-byte (71,592 bytes); its outer container hash differs from the target. ROM SHA-1: `9bff3ca98e260ef9c63f61733a29e5e4c0ab2868`. The scoped target-changed NARC member measure is 5,822/6,491 (89.69%), up 3.08 percentage points from the prior build; this is not an overall implementation percentage.

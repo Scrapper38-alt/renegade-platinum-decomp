@@ -37,10 +37,20 @@ argparser.add_argument('-g', '--trophy-file',
 argparser.add_argument('-m', '--marsh-file',
                        required=True,
                        help='encounter file for the Great Marsh Lookout')
+argparser.add_argument('-x', '--override-file',
+                       required=True,
+                       help='JSON file with target Pokédex encounter-location overrides')
 argparser.add_argument('src_files',
                        nargs='+',
                        help='List of files to process in-order')
 args = argparser.parse_args()
+
+with open(args.override_file, encoding='utf-8') as override_file:
+    override_data = json.load(override_file)
+
+encounter_overrides = override_data.get('members', {})
+if not isinstance(encounter_overrides, dict):
+    argparser.error('override file must contain an object keyed by NARC member index')
 
 private_dir = pathlib.Path(args.private_dir)
 output_dir = pathlib.Path(args.output_dir)
@@ -447,10 +457,15 @@ for species in range(NUM_POKEMON):
         mapList = list(mapSet)
         mapList.sort()
         mapList.append(0)
+        fileNum = 4 + species + NUM_POKEMON * i
+        override = encounter_overrides.get(str(fileNum))
+        if override is not None:
+            if not isinstance(override, list) or any(not isinstance(mapNum, int) or mapNum < 0 for mapNum in override):
+                argparser.error(f'invalid map list for NARC member {fileNum}')
+            mapList = override
         for map in mapList:
             bin_data = bin_data + map.to_bytes(4, 'little')
 
-        fileNum = 4 + species + NUM_POKEMON * i
         target_fname = str(private_dir / output_name) + f'_{fileNum:0{NUM_DIGITS}}.bin'
         with open(target_fname, 'wb+') as target_file:
             target_file.write(bin_data)

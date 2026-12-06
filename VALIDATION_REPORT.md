@@ -502,3 +502,7 @@ The Hiker, two Grunts, and Youngster event fields now match target; the Grunt co
 ## Pal Park Lobby and Mt. Coronet Outside North events
 
 The Pal Park Lobby event record and the Mt. Coronet Outside North event record match target NARC members 379 and 207 byte-for-byte. The latter coordinate event uses target variable `0x4049` (`VAR_UNDERGROUND_TALK_COUNTER`) at `(49,36)`. The target `scr_seq.narc` member for the new coordinate handler is not available in the valid target payload, so only the event record—not handler semantics—is confirmed. Full US Rev 0 ROM build succeeded; SHA-1 `d43df98ee4b572ed01c1a1b75789c41f501b4508`. Exact changed-NARC payload coverage is 6,213/6,492 (**95.70%**), with 279 valid mismatches remaining and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-coronet-outside-north-fixed.json`.
+
+## Pastoria Observatory Gate 2F scientist
+
+Pastoria Observatory Gate 2F event member 125 is byte-identical to the target, including the male Scientist at `(8,3)`, hide flag `0x0A27`, and local handler slot 6. The target handler is `End`; script member 130 remains different in other handlers in the same map script package. Full US Rev 0 ROM build succeeded; SHA-1 `34467c62cbe8f0e2a81092aba13662f2ea39f3f8`. Exact changed-NARC payload coverage is 6,214/6,492 (**95.72%**), with 278 valid mismatches remaining and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-pastoria-observatory-scientist.json`.

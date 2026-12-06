@@ -7,6 +7,7 @@
     ScriptEntry PastoriaCityObservatoryGate2F_BugCatcher
     ScriptEntry PastoriaCityObservatoryGate2F_PokefanM
     ScriptEntry PastoriaCityObservatoryGate2F_Picnicker
+    ScriptEntry PastoriaCityObservatoryGate2F_Scientist
     ScriptEntryEnd
 
 PastoriaCityObservatoryGate2F_Binocular:
@@ -54,4 +55,7 @@ PastoriaCityObservatoryGate2F_PokefanM:
 
 PastoriaCityObservatoryGate2F_Picnicker:
     NPCMessage PastoriaCityObservatoryGate2F_Text_YouCanSinkInBog
+    End
+
+PastoriaCityObservatoryGate2F_Scientist:
     End

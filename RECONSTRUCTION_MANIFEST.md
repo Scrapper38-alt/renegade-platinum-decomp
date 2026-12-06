@@ -422,3 +422,7 @@ Hiker, Grunt, and Youngster event fields now match target; the Grunt trigger is 
 ### Pal Park Lobby and Mt. Coronet Outside North events
 
 Pal Park Lobby event member 379 and Mt. Coronet Outside North event member 207 are byte-identical to the target. Coronet's coordinate event uses position `(49,36)` and variable `0x4049` (`VAR_UNDERGROUND_TALK_COUNTER`). Its associated target script member is unavailable in the valid target script archive; the handler implementation is therefore inferred and requires runtime validation. Build SHA-1: `d43df98ee4b572ed01c1a1b75789c41f501b4508`. NARC coverage: 6,213/6,492 (**95.70%**); 279 mismatches, 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-coronet-outside-north-fixed.json`.
+
+### Pastoria Observatory Gate 2F scientist
+
+Added the target male Scientist object at `(8,3)`, flag `0x0A27`, and local script ID 6 (`End`). Event member 125 now matches byte-for-byte. The same map's script member 130 still differs in other handlers. Build SHA-1: `34467c62cbe8f0e2a81092aba13662f2ea39f3f8`. NARC coverage: 6,214/6,492 (**95.72%**); 278 mismatches, 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-pastoria-observatory-scientist.json`.

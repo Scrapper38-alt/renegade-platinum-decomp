@@ -1114,8 +1114,8 @@ void WriteImage(char *path, int numTiles, int bitDepth, int colsPerChunk, int ro
 
 void WriteNtrImage(char *path, int numTiles, int bitDepth, int colsPerChunk, int rowsPerChunk, struct Image *image,
                    bool invertColors, bool clobberSize, bool byteOrder, bool version101, bool sopc, bool vram, bool scan,
-                   uint32_t encodeMode, uint32_t mappingType, uint32_t key, bool wrongSize, bool convertTo4Bpp, int rotate, 
-                   int tilesWide)
+                   uint32_t encodeMode, uint32_t mappingType, uint32_t key, bool wrongSize, bool oneDimensionalMapping,
+                   int sizeAdjustment, bool convertTo4Bpp, int rotate, int tilesWide)
 {
     FILE *fp = fopen(path, "wb");
 
@@ -1196,15 +1196,16 @@ void WriteNtrImage(char *path, int numTiles, int bitDepth, int colsPerChunk, int
         Encode(pixelBuffer, bufferSize, key, encodeMode);
     }
 
-    WriteGenericNtrHeader(fp, "RGCN", bufferSize + (sopc ? 0x30 : 0x20) + (wrongSize ? -8 : 0), byteOrder, version101, sopc ? 2 : 1);
+    int sizeCorrection = (wrongSize ? -8 : 0) + sizeAdjustment;
+    WriteGenericNtrHeader(fp, "RGCN", bufferSize + (sopc ? 0x30 : 0x20) + sizeCorrection, byteOrder, version101, sopc ? 2 : 1);
 
     unsigned char charHeader[0x20] = { 0x52, 0x41, 0x48, 0x43, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
                                        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x18, 0x00, 0x00, 0x00 };
 
-    charHeader[4] = (bufferSize + 0x20 + (wrongSize ? -8 : 0)) & 0xFF;
-    charHeader[5] = ((bufferSize + 0x20 + (wrongSize ? -8 : 0)) >> 8) & 0xFF;
-    charHeader[6] = ((bufferSize + 0x20 + (wrongSize ? -8 : 0)) >> 16) & 0xFF;
-    charHeader[7] = ((bufferSize + 0x20 + (wrongSize ? -8 : 0)) >> 24) & 0xFF;
+    charHeader[4] = (bufferSize + 0x20 + sizeCorrection) & 0xFF;
+    charHeader[5] = ((bufferSize + 0x20 + sizeCorrection) >> 8) & 0xFF;
+    charHeader[6] = ((bufferSize + 0x20 + sizeCorrection) >> 16) & 0xFF;
+    charHeader[7] = ((bufferSize + 0x20 + sizeCorrection) >> 24) & 0xFF;
 
     if (!clobberSize)
     {
@@ -1227,6 +1228,11 @@ void WriteNtrImage(char *path, int numTiles, int bitDepth, int colsPerChunk, int
         {
             mappingType = 32; // if not specified assume that it is 32k
         }
+    }
+
+    if (oneDimensionalMapping)
+    {
+        charHeader[16] = 0x10;
     }
 
     charHeader[12] = bitDepth == 4 || convertTo4Bpp ? 3 : 4;
@@ -1311,7 +1317,7 @@ void WriteNtrImage(char *path, int numTiles, int bitDepth, int colsPerChunk, int
             charHeader[10] = tilesTall & 0xFF;
             charHeader[11] = (tilesTall >> 8) & 0xFF;
         }
-        WriteGenericNtrHeader(fp, "RGCN", bufferSize + (sopc ? 0x30 : 0x20) + (wrongSize ? -8 : 0), byteOrder, version101, sopc ? 2 : 1);
+        WriteGenericNtrHeader(fp, "RGCN", bufferSize + (sopc ? 0x30 : 0x20) + sizeCorrection, byteOrder, version101, sopc ? 2 : 1);
         fwrite(charHeader, 1, 0x20, fp);
         fwrite(rotatedPixelBuffer, 1, bufferSize, fp);
         if (sopc)

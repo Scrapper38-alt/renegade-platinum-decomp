@@ -656,7 +656,26 @@ item_icon_cell_jsons = files('generic_cell.json')
 item_icon_nanrs = nanr_gen.process(item_icon_anim_jsons)
 item_icon_ncers = ncer_gen.process(item_icon_cell_jsons)
 
-item_icon_ncgrs = ncgr_gen.process(item_icon_pngs,
+item_icon_target_metadata_png_names = [
+    's_s_ticket.png',
+    'contest_pass.png',
+    'coupon_1.png',
+    'coupon_2.png',
+    'coupon_3.png',
+    'loot_sack.png',
+    'rule_book.png',
+    'storage_key.png',
+    'seal_bag.png',
+    'point_card.png',
+]
+item_icon_standard_pngs = []
+foreach item_icon_png : item_icon_pngs
+    if fs.name(item_icon_png) not in item_icon_target_metadata_png_names
+        item_icon_standard_pngs += item_icon_png
+    endif
+endforeach
+
+item_icon_ncgrs = ncgr_gen.process(item_icon_standard_pngs,
     extra_args: [
         '-clobbersize',
         '-version101',
@@ -664,9 +683,58 @@ item_icon_ncgrs = ncgr_gen.process(item_icon_pngs,
     ]
 )
 
-item_icon_nclrs = nclr_gen.process(item_icon_pals,
+item_icon_target_metadata_ncgrs = ncgr_gen.process(
+    files(
+        's_s_ticket.png',
+        'contest_pass.png',
+        'coupon_1.png',
+        'coupon_2.png',
+        'coupon_3.png',
+        'loot_sack.png',
+        'rule_book.png',
+        'storage_key.png',
+        'seal_bag.png',
+        'point_card.png',
+    ),
+    extra_args: [
+        '-version101',
+        '-mappingtype', '0',
+        '-mapping1d',
+        '-sizeadjust', '4',
+    ]
+)
+
+item_icon_nopad_pal_names = [
+    's_s_ticket.pal',
+    'contest_pass.pal',
+    'coupon_1.pal',
+    'coupon_2.pal',
+    'coupon_3.pal',
+    'loot_sack.pal',
+    'rule_book.pal',
+    'storage_key.pal',
+    'seal_bag.pal',
+    'point_card.pal',
+]
+item_icon_padded_pals = []
+item_icon_nopad_pals = []
+foreach item_icon_pal : item_icon_pals
+    if fs.name(item_icon_pal) in item_icon_nopad_pal_names
+        item_icon_nopad_pals += item_icon_pal
+    else
+        item_icon_padded_pals += item_icon_pal
+    endif
+endforeach
+
+item_icon_padded_nclrs = nclr_gen.process(item_icon_padded_pals,
     extra_args: [
         '-bitdepth', '4',
+    ]
+)
+item_icon_nopad_nclrs = nclr_gen.process(item_icon_nopad_pals,
+    extra_args: [
+        '-bitdepth', '4',
+        '-nopad',
     ]
 )
 

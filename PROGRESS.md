@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `d28ec389072998f6bc2d7d6d2aa008c296622474`.
+- Current full US Rev 0 ROM build SHA-1: `237b8e58b4ff9bff7d0e225a155e41a083fff0fc`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -349,6 +349,11 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 
 ## Pokémon Mansion NPC and dialogue batch
 
-The Mansion source now contains all 26 target object slots, six warps, direct dialogue and four Galactic trainer battles (Renegade trainer records 955–958). The 72-entry Mansion text bank is byte-identical to target. The target coordinate trigger at (33, 3), gated by `VAR_UNK_0x4072 == 0`, is now implemented; event archive member 354 matches the target byte-for-byte at 936 bytes. Native scripts now include the Happiny/Clefairy teleport cutscene and Lucky Egg gift, plus the Barry/Saturn/Backlot invasion dialogue and a starter-selected Barry tag battle against Saturn and Backlot with win/loss handling and story flags. The built script archive member 454 is 3,048 bytes versus 4,084 target bytes: the overall member remains 3,048 bytes versus 4,084 target bytes; remaining differences are script control flow and supporting handlers. No emulator or save migration validation has been performed.
+The Mansion source now contains all 26 target object slots, six warps, direct dialogue and four Galactic trainer battles (Renegade trainer records 955–958). The 72-entry Mansion text bank is byte-identical to target. The target coordinate trigger at (33, 3), gated by `VAR_UNK_0x4072 == 0`, is now implemented; event archive member 354 matches the target byte-for-byte at 936 bytes. Native scripts now include the Happiny/Clefairy teleport cutscene and Lucky Egg gift, plus the Barry/Saturn/Backlot invasion dialogue and a starter-selected Barry tag battle against Saturn and Backlot with win/loss handling and story flags. The built script archive member 454 is 3,048 bytes versus 4,084 target bytes; remaining differences are script control flow and supporting handlers. No emulator or save migration validation has been performed.
 
 The full ROM build succeeded with SHA-1 `d28ec389072998f6bc2d7d6d2aa008c296622474`. The fresh NARC audit matches 6,120/6,492 valid target-changed members (**94.27%**); 32 unavailable/invalid target indices are excluded. This is a NARC payload identity metric, not overall implementation completion.
+
+
+## Item icon palette and NCGR metadata batch
+
+All 20 changed item-icon NARC members now match the target byte-for-byte. Ten NCLR palettes use the native nitrogfx `-nopad` option; ten NCGR images use new explicit `-mapping1d` and `-sizeadjust 4` metadata options while preserving their measured 4×4 tile dimensions. Other item icons keep their existing generation rules. The full ROM build succeeded (SHA-1 `237b8e58b4ff9bff7d0e225a155e41a083fff0fc`). The fresh scoped NARC audit matches 6,140/6,492 = **94.58%**, with 352 valid target-changed members still differing and 32 unavailable target entries excluded. This is a NARC payload identity metric, not overall implementation completion. Runtime and save compatibility remain untested.

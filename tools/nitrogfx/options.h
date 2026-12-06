@@ -38,6 +38,8 @@ struct PngToNtrOptions {
     bool sopc;
     bool scan;
     bool wrongSize;
+    bool oneDimensionalMapping;
+    int sizeAdjustment;
     bool handleEmpty;
     bool vramTransfer;
     int mappingType;

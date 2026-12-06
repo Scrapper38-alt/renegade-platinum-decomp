@@ -189,7 +189,8 @@ void ConvertPngToNtr(char *inputPath, char *outputPath, struct PngToNtrOptions *
     WriteNtrImage(outputPath, options->numTiles, options->bitDepth, options->colsPerChunk, options->rowsPerChunk,
                   &image, !image.hasPalette, options->clobberSize, options->byteOrder, options->version101,
                   options->sopc, options->vramTransfer, options->scan, options->encodeMode, options->mappingType,
-                  key, options->wrongSize, options->convertTo4Bpp, options->rotate, options->tilesWide);
+                  key, options->wrongSize, options->oneDimensionalMapping, options->sizeAdjustment,
+                  options->convertTo4Bpp, options->rotate, options->tilesWide);
 
     FreeImage(&image);
 }
@@ -532,6 +533,8 @@ void HandlePngToNtrCommand(char *inputPath, char *outputPath, int argc, char **a
     options.colsPerChunk = 1;
     options.rowsPerChunk = 1;
     options.wrongSize = false;
+    options.oneDimensionalMapping = false;
+    options.sizeAdjustment = 0;
     options.clobberSize = false;
     options.byteOrder = true;
     options.version101 = false;
@@ -704,6 +707,15 @@ void HandlePngToNtrCommand(char *inputPath, char *outputPath, int argc, char **a
         }
         else if (strcmp(option, "-wrongsize") == 0) {
             options.wrongSize = true;
+        }
+        else if (strcmp(option, "-mapping1d") == 0)
+        {
+            options.oneDimensionalMapping = true;
+        }
+        else if (strcmp(option, "-sizeadjust") == 0)
+        {
+            if (i + 1 >= argc || !ParseNumber(argv[++i], NULL, 10, &options.sizeAdjustment))
+                FATAL_ERROR("Failed to parse NCGR size adjustment.\n");
         }
         else if (strcmp(option, "-handleempty") == 0)
         {

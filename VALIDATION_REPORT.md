@@ -565,3 +565,8 @@ Added Heather with target position `(617,400)`, `ACE_TRAINER_SNOW_F` graphics, w
 ## Buck's six-leader Battle Zone gate
 
 Route 227 now checks all six custom leader trainer flags before Buck's challenge, displays the target missing-leader dialogue when needed, battles Renegade trainer 1023 after completion, heals the party after a win, and begins the Stark Mountain patrol story. Full US Rev 0 build succeeded; SHA-1 `28f87dbac12a981cf3f961e7c15e6841ecbd9fd8`. The whole route script member 489 remains non-identical and runtime behavior is untested. Scoped exact changed-NARC coverage remains 6,243/6,492 (**96.16%**), with 249 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route227-six-boss-gate.json`.
+
+
+## Route 219 Water Master challenge and repeated Local ID support
+
+Added the target Water Master at `(172,878)` using Local ID 3, which duplicates the existing Antidote's ID as in the target. Mapproc now accepts an optional `local_id` field. Event member 377 is byte-identical. The source handler checks for a one-Pokémon Water-type team and battles trainer 1045. The Water Stone prize is inferred, not confirmed from the target script. Script member 477 remains non-identical and runtime behavior is untested. Full US Rev 0 ROM build succeeded; SHA-1 `1029d83db77c4d07180633c35aa5932668984f9d`. Scoped exact changed-NARC coverage is 6,244/6,492 (**96.18%**), with 248 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route219-water-master.json`.

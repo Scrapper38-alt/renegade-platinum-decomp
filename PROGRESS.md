@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `28f87dbac12a981cf3f961e7c15e6841ecbd9fd8`.
+- Current full US Rev 0 ROM build SHA-1: `1029d83db77c4d07180633c35aa5932668984f9d`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -618,3 +618,8 @@ Added Heather at `(617,400)` with target Ace Trainer graphics, wander movement, 
 ## Buck's six-leader Battle Zone gate
 
 Buck's Route 227 event now checks the defeated-trainer flags for Heather and the five custom Battle Zone leaders before allowing his challenge. If any leader remains undefeated, he points the player back to the remaining challenges. After all six, he starts Renegade trainer 1023, heals the party after a win, and sends the player to patrol Stark Mountain. Build succeeds; the entire script member 489 still differs from target, and runtime behavior is untested. Coverage remains 6,243/6,492 (**96.16%**); 249 valid mismatches and 32 unavailable target entries are reported. Build SHA-1: `28f87dbac12a981cf3f961e7c15e6841ecbd9fd8`. Audit: `.toolchain/tmp/narc-coverage-after-route227-six-boss-gate.json`.
+
+
+## Route 219 Water Master challenge and repeated Local ID support
+
+Added the target Beauty NPC at `(172,878)` with hide flag `0x0A27` and target Local ID 3, intentionally shared with the existing item object. Added optional `local_id` support to mapproc so this target data can be represented. Event member 377 now matches all 196 target bytes. Added the one-Pokémon Water-type check and trainer-1045 challenge. The Water Stone prize is inferred from dialogue, not confirmed by target-script analysis. Script member 477 remains non-identical; runtime is untested. Full US Rev 0 ROM build SHA-1: `1029d83db77c4d07180633c35aa5932668984f9d`. Scoped exact changed-NARC coverage is 6,244/6,492 (**96.18%**), with 248 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route219-water-master.json`.

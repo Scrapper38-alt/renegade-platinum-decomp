@@ -488,9 +488,10 @@ static const ObjectKind* PickObjectKind(dp_node entry)
 
 static void ProcEventBase(dp_node entry, ObjectEvent *event, size_t i)
 {
+    dp_node localID = dp_try(entry, ".local_id");
     if (!IsClone(entry)) event->hiddenFlag = ProcHiddenFlag(entry);
 
-    event->localID        = i;
+    event->localID        = dp_missing(localID) ? i : dp_u16(localID);
     event->graphicsID     = dp_u16(dp_lookup_at(entry, ".graphics_id", L_OBJECT_EVENT_GFX));
     event->movementType   = dp_u16(dp_lookup_at(entry, ".movement_type", L_MOVEMENT_TYPE));
     event->trainerType    = dp_u16(dp_lookup_at(entry, ".trainer_type", L_TRAINER_TYPE));

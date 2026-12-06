@@ -14,30 +14,30 @@
 #define FLAG_BATTLEGROUND_INVITATION_GIVEN 0x08D8
 
     ScriptEntry Battleground_ExpertM
-    ScriptEntry Battleground_Buck
+    ScriptEntry Battleground_StaticRoark
     ScriptEntry Battleground_OnFrame_Welcome
     ScriptEntry Battleground_OnTransition
+    ScriptEntry Battleground_StaticGardenia
+    ScriptEntry Battleground_StaticFantina
+    ScriptEntry Battleground_StaticMaylene
+    ScriptEntry Battleground_StaticWake
+    ScriptEntry Battleground_StaticByron
+    ScriptEntry Battleground_StaticCandice
+    ScriptEntry Battleground_StaticVolkner
+    ScriptEntry Battleground_StaticCheryl
+    ScriptEntry Battleground_StaticMira
+    ScriptEntry Battleground_StaticRiley
+    ScriptEntry Battleground_StaticMarley
+    ScriptEntry Battleground_StaticBuck
+    ScriptEntry Battleground_RivalChallenge
+    ScriptEntry Battleground_OddInvitationNurse
+    ScriptEntry Battleground_BattleMarathon
+    ScriptEntry Battleground_ChampionChallenge
     ScriptEntry Battleground_Trainer1
     ScriptEntry Battleground_Trainer2
     ScriptEntry Battleground_Trainer3
     ScriptEntry Battleground_Trainer4
-    ScriptEntry Battleground_OddInvitationNurse
-    ScriptEntry Battleground_BattleMarathon
-    ScriptEntry Battleground_StaticMarley
-    ScriptEntry Battleground_StaticCheryl
-    ScriptEntry Battleground_StaticMira
-    ScriptEntry Battleground_StaticRiley
-    ScriptEntry Battleground_StaticBuck
-    ScriptEntry Battleground_StaticRoark
-    ScriptEntry Battleground_StaticByron
-    ScriptEntry Battleground_StaticMaylene
-    ScriptEntry Battleground_StaticCandice
-    ScriptEntry Battleground_StaticVolkner
-    ScriptEntry Battleground_StaticGardenia
-    ScriptEntry Battleground_StaticFantina
-    ScriptEntry Battleground_StaticWake
-    ScriptEntry Battleground_RivalChallenge
-    ScriptEntry Battleground_ChampionChallenge
+    ScriptEntry Battleground_Buck
     ScriptEntryEnd
 
 Battleground_OnTransition:

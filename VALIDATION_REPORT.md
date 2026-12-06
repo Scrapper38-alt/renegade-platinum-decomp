@@ -153,10 +153,15 @@ Using an Odd Keystone at Hallowed Tower now starts a level-30 Spiritomb battle a
 ## Battleground object roster and challenges
 
 - The nurse at (5, 3) gives the Mysterious Invitation once using flag `0x08D8` and `ITEM_STORAGE_KEY`; later visits offer native party healing. The Gym Guide at (6, 3) starts the Battle Marathon. Text member 593 is byte-exact at 33,748 bytes.
-- All 18 target object records and the warp match the built 604-byte event member for position, graphics, movement, flags, directions, data, ranges, and warp destination. Native script-table indices differ.
+- All 18 target object records and the warp match the built 604-byte event member byte-for-byte, including local script-table indices.
 - Added handlers for all 13 Gym Leader and partner rematches, Barry, and the Dawn/Lucas challenges with player gender/starter team selection.
 - The Marathon follows the decoded target order and selects Dawn or Lucas by player gender and starter before Cyrus and the five League teams. Target `scr_seq.narc` member 1101 entry 19 resolves to offset `0x4D1`; its trainer IDs encode 16 fixed opponents, one of six rival teams, Cyrus, and five League opponents (23 actual battles). The reference dialogue says 24, so the target itself has a text/code inconsistency; the source correctly preserves the 23-battle behavior. It heals after wins 3, 6, 9, 12, 15, 18, and 21 and at completion, and awards one Master Ball. Barry is implemented separately with the survival-area rival teams. Script member 1101 is 6,536 bytes versus 2,432 target bytes. Runtime is untested.
 - Current ROM SHA-1: `78cdfde6858d69829bee0c38387fb99ec4243569`. Fresh target comparison reports 25 changed named paths, 306 changed FAT entries, ARM7 equal, ARM9 and overlays different, and 763 changed NARC members across 18 archives. Scoped exact NARC coverage remains 5,579/6,216 (89.75%); it is not total project completion.
+
+
+## Battleground local script index alignment
+
+The Battleground `ScriptEntry` table now follows the target local IDs. Event member 433 matches all 604 target bytes. Script member 1101 remains 6,536 bytes in the build versus 2,432 target bytes. Full build SHA-1 `ca83cf208de07f4bc4e526a43b650ce82640e273`; fresh scoped audit is 6,211/6,492 (**95.67%**) exact NARC payloads, with 281 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-battleground-script-order.json`.
 
 ## Pokédex encounter locations
 

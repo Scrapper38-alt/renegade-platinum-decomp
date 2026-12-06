@@ -22,7 +22,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | `demo/title/titledemo.narc` | 219192 | 219180 | 2 / 29 | Logo palette and tile payload match; two NCGR metadata offsets differ |
 | `fielddata/areadata/area_build_model/area_build.narc` | 6468 | 6466 | 0 / 71 | Not implemented; semantic comparison pending |
 | `fielddata/encountdata/pl_enc_data.narc` | 79108 | 79064 | 118 / 183 | All 183 target records imported into native map JSON; exact data match after normalizing one omitted zero tail |
-| `fielddata/eventdata/zone_event.narc` | 157800 | 149692 | 163 / 534 | all 18 Battleground object records and warp match target fields; local script indices differ |
+| `fielddata/eventdata/zone_event.narc` | 157800 | 149692 | 163 / 534 | all 18 Battleground records and warp, including local script indices, match target byte-for-byte |
 | `fielddata/land_data/land_data.narc` | 16125840 | 16125838 | 0 / 666 | Not implemented; semantic comparison pending |
 | `fielddata/mapmatrix/map_matrix.narc` | 13052 | 13049 | 0 / 289 | Not implemented; semantic comparison pending |
 | `fielddata/pokemon_trade/fld_trade.narc` | 404 | 404 | 0 / 4 | Four Renegade trade records imported into native JSON and byte-exact |
@@ -62,7 +62,11 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 - Canalave message bank member 62 and event member 41 now match target byte-for-byte; the target resident uses OBJ_EVENT_GFX_POKEFAN_M. Oreburgh West member 59 remains unchanged. The Move Deleter appears instead in Oreburgh City Middle House: event member 57 and text bank 78 match exactly, with script member 64 shorter than target (250 vs 323 bytes).
 - Gameplay implementation remains partial. Item event scripts, map/object placements, gifts and static availability, some trainer messages/nature, broad graphics/audio changes, ARM9/overlay analysis, runtime boot/progression, and save migration remain open.
 
-- Battleground now has all 18 target object records and the warp, with native handlers for the full Gym Leader/partner roster, Barry, and Dawn/Lucas. The nurse gives the invitation and heals; the Gym Guide runs the target's 23-battle Marathon sequence with three-win healing and a Master Ball reward. Target script entry 19 resolves to member 1101 offset 0x4D1; its sequence is 16 fixed opponents, one selected Dawn/Lucas team, Cyrus, and five League opponents. The target text says 24, so this is a verified reference text/code mismatch rather than a missing fight. Event member 433 matches target at 604 bytes apart from script-table indices; script member 1101 is 6,536 vs 2,432 bytes. Runtime is untested.
+- Battleground now has all 18 target object records and the warp, with native handlers for the full Gym Leader/partner roster, Barry, and Dawn/Lucas. The nurse gives the invitation and heals; the Gym Guide runs the target's 23-battle Marathon sequence with three-win healing and a Master Ball reward. Target script entry 19 resolves to member 1101 offset 0x4D1; its sequence is 16 fixed opponents, one selected Dawn/Lucas team, Cyrus, and five League opponents. The target text says 24, so this is a verified reference text/code mismatch rather than a missing fight. Event member 433 is now byte-identical at 604 bytes; script member 1101 is 6,536 vs 2,432 bytes. Runtime is untested.
+
+### Battleground local script index alignment
+
+Reordered native script entries to match target event IDs. Zone-event member 433 now matches all 604 bytes; script member 1101 remains 6,536 bytes built vs 2,432 target. Build SHA-1 `ca83cf208de07f4bc4e526a43b650ce82640e273`; scoped exact NARC payload coverage is 6,211/6,492 (**95.67%**), with 281 valid mismatches and 32 unavailable entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-battleground-script-order.json`.
 
 ## Implemented batch
 

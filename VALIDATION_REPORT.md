@@ -203,3 +203,8 @@ The 380-byte target member 166 in `pl_enc_data.narc` matches the native 424-byte
 ## Eterna Galactic Building and Snowpoint Temple event positions
 
 Full ROM build succeeded (SHA-1 `d046ad0b06a1d421d3614008f5739ec6f2daefd8`). Event members 71, 72, 73 and 271 match the reference byte-for-byte. NARC audit: 6,097/6,492 = 93.92% of valid target-changed members match, with 395 mismatches and 32 invalid/unavailable target indices excluded. No emulator verification was performed.
+
+
+## Day Care and Route 217 house events
+
+Event members 373 and 416 match target bytes after the full ROM build (SHA-1 `8f384cea77975373a7b69e0c1c0d80f5d4991445`). Three-way NARC comparison: 6,099/6,492 = 93.95%, 393 mismatches, 32 invalid or unavailable target indices excluded. No emulator verification.

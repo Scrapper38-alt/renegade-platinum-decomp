@@ -474,7 +474,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "d046ad0b06a1d421d3614008f5739ec6f2daefd8",
+    "rom_sha1": "8f384cea77975373a7b69e0c1c0d80f5d4991445",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -486,9 +486,9 @@
     }
   },
   "latest_rom_comparison": {
-    "report_outside_git": ".toolchain/tmp/target-vs-current-event-batch.json",
+    "report_outside_git": ".toolchain/tmp/target-vs-current-event-batch.json (previous build)",
     "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
-    "extracted_build_fs_outside_git": ".toolchain/tmp/current-event-batch",
+    "extracted_build_fs_outside_git": ".toolchain/tmp/current-npc-events-final",
     "narc_report_outside_git": ".toolchain/tmp/target-vs-current-encounter-narc.json (previous build)",
     "changed_named_paths": 23,
     "changed_fat_entries": 305,
@@ -500,7 +500,7 @@
     "narc_archives_parsed": 22,
     "archives_with_member_changes": 15,
     "raw_changed_members": "495 in previous build; not refreshed",
-    "rom_sha1": "d046ad0b06a1d421d3614008f5739ec6f2daefd8",
+    "rom_sha1": "8f384cea77975373a7b69e0c1c0d80f5d4991445",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964
@@ -532,10 +532,10 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6097,
+    "matched_members": 6099,
     "target_changed_members_compared": 6492,
-    "percent": 93.92,
-    "scope": "Fresh full ROM build d046ad0b06a1d421d3614008f5739ec6f2daefd8; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
+    "percent": 93.95,
+    "scope": "Fresh full ROM build 8f384cea77975373a7b69e0c1c0d80f5d4991445; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
     "limitations": "NARC payload byte identity only, not overall implementation completion. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
   },
   "latest_source_batch": {
@@ -674,6 +674,18 @@
       271
     ],
     "rom_sha1": "d046ad0b06a1d421d3614008f5739ec6f2daefd8",
+    "runtime_verified": false
+  },
+  "latest_npc_movement_batch": {
+    "maps": [
+      "pokemon_day_care",
+      "route_217_northeast_house"
+    ],
+    "target_equal_event_members": [
+      373,
+      416
+    ],
+    "rom_sha1": "8f384cea77975373a7b69e0c1c0d80f5d4991445",
     "runtime_verified": false
   }
 }

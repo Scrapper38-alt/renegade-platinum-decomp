@@ -218,3 +218,8 @@ Der vollständige Build hat SHA-1 `8a7b62e361c22e160eda52e3f125ea998fb8b06e`. De
 ## Eterna Galactic Building and Snowpoint Temple positions
 
 Target object positions and trainer sight ranges were imported into the three Galactic Building floor event JSON files; the Snowpoint Temple B4F boulder was repositioned. Event members 71, 72, 73 and 271 are byte-identical to the target after a successful full build. Runtime and puzzle behavior remain unverified. Scoped NARC coverage is 6,097/6,492 (93.92%); this is not total project completion.
+
+
+## Day Care and Route 217 house NPCs
+
+NPC movement and facing now match the target event records; members 373 and 416 are byte-identical after a successful full build. Runtime interactions remain unverified. Scoped NARC coverage is 6,099/6,492 (93.95%), not an overall completion percentage.

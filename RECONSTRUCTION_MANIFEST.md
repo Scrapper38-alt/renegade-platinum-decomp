@@ -212,7 +212,7 @@ Der vollständige US-Rev-0-Build hat SHA-1 `f9c511b726b523f858eaea5d848a65ef665f
 
 Das Referenzmitglied 166 in `fielddata/encountdata/pl_enc_data.narc` umfasst 380 Bytes, während der native `WildEncounters`-Datensatz 424 Bytes umfasst. Der gemeinsame Präfix ist bytegenau gleich; die letzten 44 Nullbytes fehlen im Ziel. `tools/dataproc/src/maps/encounterproc.c` akzeptiert deshalb optional `archive_payload_size` aus dem Map-JSON. Die Kürzung wird abgelehnt, sobald sie Nicht-Null-Daten entfernen würde. Nur Route 217 deklariert hier 380 Bytes; Route 216 bleibt unverändert. Alle 183 Encounter-Archivmitglieder stimmen nun bytegenau mit dem Ziel überein.
 
-Der vollständige Build hat SHA-1 `8a7b62e361c22e160eda52e3f125ea998fb8b06e`. Der aktuelle Dreifach-NARC-Vergleich beträgt 6.093/6.492 gültige gemeinsame target-geänderte Mitglieder (93,85 %); 32 ungültige Zielindizes sind ausgeschlossen. Noch 399 gültige NARC-Mitglieder weichen byteweise ab. Diese NARC-Metrik ist keine Gesamtfertigstellungsquote.
+Der vollständige Build dieses Route-217-Batches hatte SHA-1 `8a7b62e361c22e160eda52e3f125ea998fb8b06e`. Der Dreifach-NARC-Vergleich dieses damaligen Builds betrug 6.093/6.492 gültige gemeinsame target-geänderte Mitglieder (93,85 %); 32 ungültige Zielindizes waren ausgeschlossen. Diese NARC-Metrik ist keine Gesamtfertigstellungsquote.
 
 
 ## Eterna Galactic Building and Snowpoint Temple positions

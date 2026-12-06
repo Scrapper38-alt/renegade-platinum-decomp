@@ -1,35 +1,30 @@
 {
     "front": {
-        "y_offset": {
-            "female": 16,
-            "male": 0
-        },
-        "addl_y_offset": 1,
-        "animation": 0,
-        "cry_delay": 14,
-        "start_delay": 8,
+        "cry_delay": 0,
+        "animation": 9,
+        "start_delay": 0,
         "frames": [
             {
+                "sprite_frame": 1,
+                "frame_delay": 14,
+                "x_shift": 0,
+                "y_shift": 0
+            },
+            {
                 "sprite_frame": 0,
-                "frame_delay": 10,
+                "frame_delay": 14,
                 "x_shift": 0,
                 "y_shift": 0
             },
             {
                 "sprite_frame": 1,
-                "frame_delay": 22,
+                "frame_delay": 14,
                 "x_shift": 0,
                 "y_shift": 0
             },
             {
-                "sprite_frame": -1,
-                "frame_delay": 0,
-                "x_shift": 0,
-                "y_shift": 0
-            },
-            {
-                "sprite_frame": -1,
-                "frame_delay": 0,
+                "sprite_frame": 0,
+                "frame_delay": 14,
                 "x_shift": 0,
                 "y_shift": 0
             },
@@ -69,15 +64,16 @@
                 "x_shift": 0,
                 "y_shift": 0
             }
-        ]
-    },
-    "back": {
+        ],
         "y_offset": {
-            "female": 7,
+            "female": 16,
             "male": 0
         },
-        "animation": 131,
+        "addl_y_offset": 0
+    },
+    "back": {
         "cry_delay": 7,
+        "animation": 131,
         "start_delay": 6,
         "frames": [
             {
@@ -140,10 +136,14 @@
                 "x_shift": 0,
                 "y_shift": 0
             }
-        ]
+        ],
+        "y_offset": {
+            "female": 7,
+            "male": 0
+        }
     },
     "shadow": {
-        "x_offset": -2,
-        "size": "SHADOW_SIZE_SMALL"
+        "x_offset": -5,
+        "size": "SHADOW_SIZE_MEDIUM"
     }
 }

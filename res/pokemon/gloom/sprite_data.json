@@ -1,41 +1,36 @@
 {
     "front": {
-        "y_offset": {
-            "female": 20,
-            "male": 20
-        },
-        "addl_y_offset": 2,
-        "animation": 20,
-        "cry_delay": 10,
-        "start_delay": 12,
+        "cry_delay": 0,
+        "animation": 2,
+        "start_delay": 0,
         "frames": [
             {
                 "sprite_frame": 0,
-                "frame_delay": 12,
+                "frame_delay": 9,
                 "x_shift": 0,
                 "y_shift": 0
             },
             {
                 "sprite_frame": 1,
-                "frame_delay": 6,
+                "frame_delay": 10,
                 "x_shift": 0,
                 "y_shift": 0
             },
             {
-                "sprite_frame": 0,
-                "frame_delay": 6,
+                "sprite_frame": -1,
+                "frame_delay": 0,
                 "x_shift": 0,
                 "y_shift": 0
             },
             {
-                "sprite_frame": 1,
-                "frame_delay": 6,
+                "sprite_frame": -1,
+                "frame_delay": 0,
                 "x_shift": 0,
                 "y_shift": 0
             },
             {
-                "sprite_frame": 0,
-                "frame_delay": 6,
+                "sprite_frame": -1,
+                "frame_delay": 0,
                 "x_shift": 0,
                 "y_shift": 0
             },
@@ -69,15 +64,16 @@
                 "x_shift": 0,
                 "y_shift": 0
             }
-        ]
+        ],
+        "y_offset": {
+            "female": 20,
+            "male": 20
+        },
+        "addl_y_offset": 2
     },
     "back": {
-        "y_offset": {
-            "female": 14,
-            "male": 14
-        },
-        "animation": 16,
         "cry_delay": 6,
+        "animation": 16,
         "start_delay": 0,
         "frames": [
             {
@@ -140,7 +136,11 @@
                 "x_shift": 0,
                 "y_shift": 0
             }
-        ]
+        ],
+        "y_offset": {
+            "female": 14,
+            "male": 14
+        }
     },
     "shadow": {
         "x_offset": 0,

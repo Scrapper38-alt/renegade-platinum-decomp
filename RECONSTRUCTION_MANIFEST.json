@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "42cedc6833f1e1d7490fc235894d17c25e670ceb",
-      "build": "Fresh full US Rev 0 ROM build succeeded after importing inactive trainer party tail data.",
-      "validation": "Fresh extraction and NARC comparison completed; 6,091/6,492 comparable target-changed NARC members are byte-identical. All 1,066 trainer party members match the target byte-for-byte; runtime and save compatibility remain untested."
+      "sha1": "f9c511b726b523f858eaea5d848a65ef665fc1c5",
+      "build": "Fresh full US Rev 0 ROM build succeeded after importing target Pokémon sprite animation and shadow data.",
+      "validation": "Fresh three-way clean/target/rebuilt NARC audit: 6,092/6,492 comparable target-changed members byte-identical (93.84%); all 494 pl_poke_data records reproduce the target payload exactly. Runtime and save compatibility remain untested."
     }
   },
   "categories": [
@@ -448,7 +448,7 @@
     "rebuilt_rom": "build/pokeplatinum.us.nds",
     "target_named_paths": 461,
     "rebuilt_named_paths": 462,
-    "changed_named_paths": 25,
+    "changed_named_paths": 24,
     "arm7_equal": true,
     "arm9_equal": false,
     "overlays_equal": false,
@@ -457,10 +457,11 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "archives_parsed": 24,
+      "archives_parsed": 23,
       "archives_unparsed": 0,
-      "archives_with_member_changes": 18,
-      "changed_members_total": 763
+      "archives_with_member_changes": 16,
+      "changed_members_total": 496,
+      "note": "Raw target-to-build member diffs include 32 unavailable target entries; the scoped three-way metric excludes those entries."
     },
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
@@ -473,7 +474,7 @@
       ]
     },
     "changed_fat_entries": 306,
-    "rom_sha1": "78cdfde6858d69829bee0c38387fb99ec4243569",
+    "rom_sha1": "f9c511b726b523f858eaea5d848a65ef665fc1c5",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -485,21 +486,21 @@
     }
   },
   "latest_rom_comparison": {
-    "report_outside_git": ".toolchain/tmp/target-vs-current-canalave-fix.json (fresh local comparison; regenerated for this build)",
+    "report_outside_git": ".toolchain/tmp/target-vs-current-sprite-data.json (fresh local comparison; regenerated for this build)",
     "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
-    "extracted_build_fs_outside_git": ".toolchain/tmp/current-after-canalave-fix",
-    "narc_report_outside_git": ".toolchain/tmp/target-vs-current-canalave-fix-narc.json (fresh local comparison; regenerated for this build)",
-    "changed_named_paths": 25,
+    "extracted_build_fs_outside_git": ".toolchain/tmp/current-sprite-data-audit",
+    "narc_report_outside_git": ".toolchain/tmp/target-vs-current-sprite-data-narc.json (fresh raw target-to-build member comparison)",
+    "changed_named_paths": 24,
     "changed_fat_entries": 306,
     "arm7_equal": true,
     "arm9_equal": false,
     "overlays_equal": false,
     "target_header_revision": 1,
     "build_header_revision": 0,
-    "narc_archives_parsed": 24,
-    "archives_with_member_changes": 18,
-    "raw_changed_members": 763,
-    "rom_sha1": "78cdfde6858d69829bee0c38387fb99ec4243569",
+    "narc_archives_parsed": 23,
+    "archives_with_member_changes": 16,
+    "raw_changed_members": 496,
+    "rom_sha1": "f9c511b726b523f858eaea5d848a65ef665fc1c5",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964
@@ -517,15 +518,20 @@
         "members": 4954,
         "member_payloads_equal": true,
         "container_byte_identical": false
+      },
+      "poketool/poke_edit/pl_poke_data.narc": {
+        "members": 1,
+        "payload_bytes": 43966,
+        "member_payloads_equal": true
       }
     }
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6091,
+    "matched_members": 6092,
     "target_changed_members_compared": 6492,
-    "percent": 93.82,
-    "scope": "Fresh full ROM build 42cedc6833f1e1d7490fc235894d17c25e670ceb; clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM freshly extracted and compared. Excludes 32 invalid or unavailable indices.",
+    "percent": 93.84,
+    "scope": "Fresh full ROM build f9c511b726b523f858eaea5d848a65ef665fc1c5; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
     "limitations": "NARC payload byte identity only, not overall implementation completion. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
   },
   "latest_source_batch": {
@@ -603,5 +609,28 @@
       "compared_members": 6492,
       "percent": 93.82
     }
+  },
+  "latest_pokemon_sprite_data_batch": {
+    "name": "pokemon_sprite_animation_and_shadow_data",
+    "importer": "tools/renegade/import_pokemon_sprite_data.py",
+    "audit_tool": "tools/renegade/audit_narc_coverage.py",
+    "species_records_total": 494,
+    "species_records_updated": 244,
+    "native_json_files_updated": 244,
+    "archive": "poketool/poke_edit/pl_poke_data.narc",
+    "archive_payload_bytes": 43966,
+    "archive_member_payloads_byte_identical": true,
+    "preserved_separate_gender_y_offsets": true,
+    "full_rom_build": {
+      "completed": true,
+      "rom_sha1": "f9c511b726b523f858eaea5d848a65ef665fc1c5"
+    },
+    "three_way_narc_metric": {
+      "matched_members": 6092,
+      "compared_members": 6492,
+      "percent": 93.84,
+      "unavailable_target_indices_excluded": 32
+    },
+    "unresolved_narc_member_mismatches": 400
   }
 }

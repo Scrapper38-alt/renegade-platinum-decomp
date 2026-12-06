@@ -1,17 +1,12 @@
 {
     "front": {
-        "y_offset": {
-            "female": 11,
-            "male": 11
-        },
-        "addl_y_offset": 12,
-        "animation": 4,
         "cry_delay": 0,
+        "animation": 17,
         "start_delay": 0,
         "frames": [
             {
                 "sprite_frame": 0,
-                "frame_delay": 2,
+                "frame_delay": 5,
                 "x_shift": 0,
                 "y_shift": 0
             },
@@ -35,7 +30,7 @@
             },
             {
                 "sprite_frame": 0,
-                "frame_delay": 2,
+                "frame_delay": 16,
                 "x_shift": 0,
                 "y_shift": 0
             },
@@ -58,26 +53,27 @@
                 "y_shift": 0
             },
             {
-                "sprite_frame": 0,
-                "frame_delay": 2,
+                "sprite_frame": -1,
+                "frame_delay": 0,
                 "x_shift": 0,
                 "y_shift": 0
             },
             {
-                "sprite_frame": 1,
-                "frame_delay": 2,
+                "sprite_frame": -1,
+                "frame_delay": 0,
                 "x_shift": 0,
                 "y_shift": 0
             }
-        ]
+        ],
+        "y_offset": {
+            "female": 11,
+            "male": 11
+        },
+        "addl_y_offset": 22
     },
     "back": {
-        "y_offset": {
-            "female": 16,
-            "male": 16
-        },
-        "animation": 1,
         "cry_delay": 9,
+        "animation": 1,
         "start_delay": 8,
         "frames": [
             {
@@ -140,10 +136,14 @@
                 "x_shift": 0,
                 "y_shift": 0
             }
-        ]
+        ],
+        "y_offset": {
+            "female": 16,
+            "male": 16
+        }
     },
     "shadow": {
-        "x_offset": 3,
-        "size": "SHADOW_SIZE_SMALL"
+        "x_offset": -3,
+        "size": "SHADOW_SIZE_MEDIUM"
     }
 }

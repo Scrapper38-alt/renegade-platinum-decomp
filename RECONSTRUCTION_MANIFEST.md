@@ -199,3 +199,10 @@ The full ROM target succeeds with SHA-1 `9a45d4e497326c37c783d199c608352bac8520f
 ## Trainerparty-Restdaten
 
 Die 75 verbliebenen Party-Archivabweichungen hatten keinen Unterschied im aktiven Teampräfix. Der native Importer erhält 73 inaktive Reserveeinträge und die erforderlichen Paddingbytes als strukturierte Daten, ohne das sichtbare Team zu vergrößern. Alle 1.066 Trainerparty-Mitglieder stimmen nun bytegenau überein. Vollbuild SHA-1 `42cedc6833f1e1d7490fc235894d17c25e670ceb`; aktueller NARC-Wert 6.091/6.492 (93,82 %), ausdrücklich keine Gesamtfertigstellungsquote.
+
+
+## Pokémon-Spriteanimationen und Schattenparameter
+
+Der Importer `tools/renegade/import_pokemon_sprite_data.py` decodiert alle 494 festen Datensätze des Zielarchivs `poketool/poke_edit/pl_poke_data.narc` in die nativen Pokémon-`sprite_data.json`-Dateien. Für 244 Arten wurden Front-/Back-Animationen, zusätzlicher Front-Y-Offset und Schatten-X-Offset/-Größe aktualisiert. Geschlechtsspezifische Y-Offsets aus `height.narc` bleiben davon getrennt. Das gebaute Archiv entspricht dem Ziel bytegenau: ein Mitglied mit 43.966 Nutzdatenbytes.
+
+Der vollständige US-Rev-0-Build hat SHA-1 `f9c511b726b523f858eaea5d848a65ef665fc1c5`. Der neue Dreifach-Auditor `tools/renegade/audit_narc_coverage.py` vergleicht sauberes Platinum, Ziel-ROM und rekonstruierten Build auf genau den im Ziel geänderten NARC-Mitgliedern. 6.092 von 6.492 gültigen gemeinsamen Mitgliedern stimmen bytegenau überein (93,84 %); 32 nicht verfügbare oder ungültige Zielindizes sind ausgeschlossen. 400 gültige geänderte NARC-Mitglieder bleiben abweichend. Diese Zahl misst keine Gesamtfertigstellung und lässt Engine-Code, nicht-NARC-Dateien, semantische Gleichheit und Laufzeitverhalten außen vor.

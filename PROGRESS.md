@@ -5,6 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
+- Current full US Rev 0 ROM build SHA-1: `f9c511b726b523f858eaea5d848a65ef665fc1c5`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -215,3 +216,11 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 - `tools/renegade/import_trainer_unused_party_data.py` importiert 73 nicht aktive Reserve-Pokémon als strukturierte `unused_party`-Einträge und erhält 84 Paddingbytes (42 Trainer mit `0xFF`-Padding). Die aktive Partygröße bleibt unverändert.
 - Der native Trainerprozessor erzeugt jetzt alle 1.066 `trpoke.narc`-Mitglieder bytegenau wie die Referenz.
 - Vollbuild erfolgreich; ROM SHA-1 `42cedc6833f1e1d7490fc235894d17c25e670ceb`. Frischer NARC-Vergleich: 6.091/6.492 = **93,82 %** bytegleiche, gültige und im Ziel geänderte Mitglieder. Das bleibt eine NARC-Messgröße, keine Gesamtfertigstellung.
+
+
+## Pokémon-Spriteanimationen und Schattenwerte
+
+- `tools/renegade/import_pokemon_sprite_data.py` überträgt Animationen für Vorder- und Rückseite, zusätzliche Vorderseiten-Y-Offsets sowie Schatten-X-Offset und Schattenform aus dem Zielarchiv in die nativen `sprite_data.json`-Quellen. Die separaten geschlechtsspezifischen Sprite-Y-Offsets bleiben erhalten.
+- 244 der 494 Pokémon-Datensätze benötigten Änderungen. Der neu gebaute `pl_poke_data.narc`-Nutzdatenblock stimmt vollständig mit dem Ziel überein (43.966 Bytes). Ein zweiter Importlauf änderte keine Dateien.
+- `tools/renegade/audit_narc_coverage.py` berechnet den Dreifachvergleich clean → Ziel → Build und schließt ungültige Zielindizes ausdrücklich aus. Der aktuelle Vollbuild erreicht 6.092/6.492 = **93,84 %** bytegleiche gültige Zieländerungen in NARC-Mitgliedern; 32 ungültige/unverfügbare Zielindizes sind ausgeschlossen. 400 gültige NARC-Mitglieder weichen noch ab. Das ist weiterhin keine Gesamtfertigstellungsquote.
+- Vollbuild erfolgreich; ROM SHA-1 `f9c511b726b523f858eaea5d848a65ef665fc1c5`. Emulatorlaufzeit und Save-Kompatibilität wurden nicht getestet.

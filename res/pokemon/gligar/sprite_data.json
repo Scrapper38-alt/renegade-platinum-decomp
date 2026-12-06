@@ -1,48 +1,43 @@
 {
     "front": {
-        "y_offset": {
-            "female": 8,
-            "male": 7
-        },
-        "addl_y_offset": 6,
-        "animation": 69,
-        "cry_delay": 10,
-        "start_delay": 12,
+        "cry_delay": 6,
+        "animation": 8,
+        "start_delay": 0,
         "frames": [
             {
-                "sprite_frame": 0,
-                "frame_delay": 6,
-                "x_shift": 0,
-                "y_shift": 0
-            },
-            {
-                "sprite_frame": 0,
-                "frame_delay": 5,
-                "x_shift": 0,
-                "y_shift": 0
-            },
-            {
                 "sprite_frame": 1,
-                "frame_delay": 5,
+                "frame_delay": 8,
                 "x_shift": 0,
                 "y_shift": 0
             },
             {
-                "sprite_frame": -3,
+                "sprite_frame": 0,
                 "frame_delay": 2,
-                "x_shift": 0,
+                "x_shift": -1,
                 "y_shift": 0
             },
             {
-                "sprite_frame": -1,
-                "frame_delay": 0,
-                "x_shift": 0,
+                "sprite_frame": 0,
+                "frame_delay": 1,
+                "x_shift": -2,
                 "y_shift": 0
             },
             {
-                "sprite_frame": -1,
-                "frame_delay": 0,
-                "x_shift": 0,
+                "sprite_frame": 0,
+                "frame_delay": 1,
+                "x_shift": -3,
+                "y_shift": 0
+            },
+            {
+                "sprite_frame": 0,
+                "frame_delay": 1,
+                "x_shift": -2,
+                "y_shift": 0
+            },
+            {
+                "sprite_frame": 0,
+                "frame_delay": 1,
+                "x_shift": -1,
                 "y_shift": 0
             },
             {
@@ -69,15 +64,16 @@
                 "x_shift": 0,
                 "y_shift": 0
             }
-        ]
+        ],
+        "y_offset": {
+            "female": 8,
+            "male": 7
+        },
+        "addl_y_offset": 16
     },
     "back": {
-        "y_offset": {
-            "female": 0,
-            "male": 0
-        },
-        "animation": 75,
         "cry_delay": 8,
+        "animation": 75,
         "start_delay": 0,
         "frames": [
             {
@@ -140,10 +136,14 @@
                 "x_shift": 0,
                 "y_shift": 0
             }
-        ]
+        ],
+        "y_offset": {
+            "female": 0,
+            "male": 0
+        }
     },
     "shadow": {
-        "x_offset": 0,
-        "size": "SHADOW_SIZE_SMALL"
+        "x_offset": 1,
+        "size": "SHADOW_SIZE_MEDIUM"
     }
 }

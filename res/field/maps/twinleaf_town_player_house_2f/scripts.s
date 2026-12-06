@@ -86,6 +86,9 @@ TwinleafTownPlayerHouse2F_Rival:
     SetFlag FLAG_UNK_0x0A2C
     SetFlag FLAG_UNK_0x0A2D
     SetFlag FLAG_UNK_0x0A2E
+    SetFlag FLAG_UNK_0x0A2F
+    SetFlag FLAG_UNK_0x0A30
+    SetFlag FLAG_UNK_0x0A31
     AddObject LOCALID_RIVAL
     ApplyMovement LOCALID_RIVAL, TwinleafTownPlayerHouse2F_Movement_RivalEnterRoom
     WaitMovement

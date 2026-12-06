@@ -32,6 +32,7 @@ ValorCavern_OnLoad:
 
 ValorCavern_RemoveAzelf:
     SetFlag FLAG_HIDE_VALOR_CAVERN_AZELF
+    SetFlag FLAG_UNK_0x0A31
     RemoveObject LOCALID_AZELF
     ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     Return

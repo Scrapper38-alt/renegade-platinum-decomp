@@ -40,6 +40,7 @@ VerityCavern_Mesprit:
     AddObject LOCALID_MESPRIT
     WaitTime 8, VAR_RESULT
     SetFlag FLAG_HIDE_VERITY_CAVERN_MESPRIT
+    SetFlag FLAG_UNK_0x0A30
     RemoveObject LOCALID_MESPRIT
     ActivateRoamingPokemon ROAMING_SLOT_MESPRIT
     Message VerityCavern_Text_MespritFlewOff

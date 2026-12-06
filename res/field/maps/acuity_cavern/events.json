@@ -6,7 +6,7 @@
             "graphics_id": "OBJ_EVENT_GFX_UXIE",
             "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_HIDE_ACUITY_CAVERN_UXIE",
+            "hidden_flag": "FLAG_UNK_0x0A2F",
             "script": "AcuityCavern_Uxie",
             "initial_dir": "DIR_SOUTH",
             "data": [],

@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `a92bd24973a3433133a5b0605a21d2184e49649c`.
+- Current full US Rev 0 ROM build SHA-1: `2f458017b339987b225e8e89166af3d5e8567adf`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -374,3 +374,8 @@ Corrected the Solaceon Day-Care one-time Power-item package flag to raw target f
 ## Route 209 story flags and Route 212 reporter visibility
 
 Cross-checking target map headers, zone-event members 109/110, and rival trainer IDs confirms script member 112 is the Route 209 gate and member 113 is the Route 212 gate. Target Route 209 script member 112 sets flags `0x09F9`, `0x09FC–0x0A00`, and `0x0A07` in the post-rival sequence. The native Route 209 win path now sets the same flags after removing the rival; Pastoria no longer sets `0x0A07`. Route 212 event member 110 stores `0x0A07` on both Reporter and Cameraman and matches target bytes exactly (168 bytes). The target script member is 804 bytes; the native member remains a partial semantic reconstruction and is not byte-exact. Full build SHA-1: `a92bd24973a3433133a5b0605a21d2184e49649c`. Fresh scoped NARC coverage is 6,142/6,492 = **94.61%**, with 350 valid mismatches and 32 unavailable target entries excluded. Runtime and save compatibility remain untested.
+
+
+## Lake guardian cavern visibility flags
+
+Changed the Mesprit, Azelf, and Uxie event hidden flags to the target values `0x0A30`, `0x0A31`, and `0x0A2F`; zone-event members 301, 304, and 307 now match the target byte-for-byte. The corresponding encounter scripts set their target flags, Twinleaf's early rival scene initializes all three, and Sandgem Lab clears all three while preserving separate legacy hide-flag operations used elsewhere. The full US Rev 0 build succeeded (SHA-1 `2f458017b339987b225e8e89166af3d5e8567adf`). Scoped NARC coverage is 6,145/6,492 = **94.65%**, with 347 valid mismatches and 32 unavailable target entries excluded. Script members remain non-identical; emulator and save compatibility are untested.

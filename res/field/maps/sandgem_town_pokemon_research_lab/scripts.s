@@ -120,6 +120,9 @@ SandgemTownLab_ObtainSunyshoresBadge:
     ClearFlag FLAG_UNK_0x0A2C
     ClearFlag FLAG_UNK_0x0A2D
     ClearFlag FLAG_UNK_0x0A2E
+    ClearFlag FLAG_UNK_0x0A2F
+    ClearFlag FLAG_UNK_0x0A30
+    ClearFlag FLAG_UNK_0x0A31
     SetVar VAR_SANDGEM_TOWN_LAB_STATE, 3
     ReleaseAll
     End

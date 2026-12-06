@@ -18,6 +18,7 @@ AcuityCavern_OnLoad:
 
 AcuityCavern_RemoveUxie:
     SetFlag FLAG_HIDE_ACUITY_CAVERN_UXIE
+    SetFlag FLAG_UNK_0x0A2F
     RemoveObject LOCALID_UXIE
     ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     End

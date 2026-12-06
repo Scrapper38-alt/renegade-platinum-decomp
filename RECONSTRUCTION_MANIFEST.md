@@ -394,3 +394,8 @@ The object now matches the target's Clown graphic, movement, shared flag `0x0A14
 ### Snowpoint East House events
 
 The Expert's `(6,6)` position and the Fisherman NPC's graphic, `(4,3)` position, and local script ID 3 now match target event member 170. An unreferenced local `End` entry reserves ID 2. Build SHA-1 `acdaa9cdc25dbe5a86f8fd436f573b14a9f92516`; scoped exact NARC payload coverage is 6,207/6,492 (**95.61%**), with 285 valid mismatches and 32 unavailable entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-east-house-events.json`.
+
+
+### Mt. Coronet 1F North Room 1 grunt positions
+
+The three hidden Grunt objects now use target coordinates `(0,0)`; member 215 is byte-identical. Hidden-state runtime remains untested. Build SHA-1 `1c2e30d45efdf539c0702f1cc26ed84237d72f47`; scoped exact NARC payload coverage is 6,208/6,492 (**95.63%**), with 284 valid mismatches and 32 unavailable entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-coronet-north-room-grunt-coords.json`.

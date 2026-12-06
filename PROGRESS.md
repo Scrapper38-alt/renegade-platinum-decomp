@@ -522,3 +522,8 @@ Matched the target's clown graphic, look-south-west-and-east movement, flag `0x0
 ## Snowpoint East House events
 
 Matched the Expert's target position `(6,6)` and the second NPC's Fisherman graphic, position `(4,3)`, and local handler ID 3. A reserved `End` entry fills unreferenced local ID 2. Zone-event member 170 now matches byte-for-byte. Full US Rev 0 build succeeded (SHA-1 `acdaa9cdc25dbe5a86f8fd436f573b14a9f92516`). Fresh scoped NARC coverage is 6,207/6,492 (**95.61%**); 285 valid target-changed members remain different and 32 unavailable target entries are excluded. Reserved-handler intent and runtime are unverified. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-east-house-events.json`.
+
+
+## Mt. Coronet 1F North Room 1 grunt positions
+
+Set the three hidden Galactic Grunts' target positions to `(0,0)`. Event member 215 now matches exactly. Full US Rev 0 build succeeded (SHA-1 `1c2e30d45efdf539c0702f1cc26ed84237d72f47`). Fresh scoped NARC coverage is 6,208/6,492 (**95.63%**); 284 valid target-changed members remain different and 32 unavailable target entries are excluded. Hidden-state reachability and runtime remain untested. Audit: `.toolchain/tmp/narc-coverage-after-coronet-north-room-grunt-coords.json`.

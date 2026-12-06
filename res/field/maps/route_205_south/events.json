@@ -39,7 +39,7 @@
             "movement_range_x": 0,
             "movement_range_z": 0,
             "x": 210,
-            "z": 637,
+            "z": 632,
             "y": 5
         },
         {
@@ -228,9 +228,9 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 218,
-            "z": 653,
-            "y": 5
+            "x": 210,
+            "z": 637,
+            "y": 6
         },
         {
             "id": "LOCALID_GRUNT_M_WEST",
@@ -243,9 +243,9 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 216,
-            "z": 653,
-            "y": 5
+            "x": 206,
+            "z": 637,
+            "y": 6
         },
         {
             "id": "LOCALID_BERRY_SOIL_1",
@@ -505,16 +505,16 @@
         {
             "id": "LOCALID_YOUNGSTER",
             "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
-            "movement_type": "MOVEMENT_TYPE_LOOK_NORTH",
+            "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_HIDE_ROUTE_205_SOUTH_YOUNGSTER",
             "script": "Route205South_Youngster",
-            "initial_dir": "DIR_NORTH",
+            "initial_dir": "DIR_SOUTH",
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 212,
-            "z": 653,
+            "x": 210,
+            "z": 652,
             "y": 0
         }
     ],
@@ -554,10 +554,10 @@
         },
         {
             "script": "Route205South_CoordEvent_Grunts",
-            "x": 217,
-            "z": 653,
+            "x": 207,
+            "z": 637,
             "y": 0,
-            "width": 1,
+            "width": 3,
             "length": 1,
             "var": "VAR_VALLEY_WINDWORKS_STATE",
             "value": 1

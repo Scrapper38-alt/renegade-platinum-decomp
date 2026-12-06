@@ -483,3 +483,8 @@ All three hidden Galactic Grunts use target coordinates `(0,0)`; event member 21
 ## Route 210 North Dragon Tamer event
 
 Patrick's target coordinates `(501,541)`, stationary movement, north-facing direction, and sight range 1 now match event member 349 exactly. Full US Rev 0 build succeeded (SHA-1 `2236b659c01bd4a3dcbbf52c08b8da086055b654`). Fresh audit: 6,209/6,492 (**95.64%**) exact NARC payloads; 283 valid mismatches remain and 32 unavailable target entries are excluded. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-210-north-dragon-tamer.json`.
+
+
+## Route 205 South event positions and trigger
+
+The Hiker, two Grunts, and Youngster event fields now match target; the Grunt coordinate trigger is at `(207,637)` with width 3. Event member 333 is byte-identical. Full US Rev 0 build succeeded (SHA-1 `a1faf97e60d2064c45d77c349278e95c395ed509`). Fresh audit: 6,210/6,492 (**95.66%**) exact NARC payloads; 282 valid mismatches remain and 32 unavailable target entries are excluded. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-205-south-coord-trigger.json`.

@@ -404,3 +404,8 @@ The three hidden Grunt objects now use target coordinates `(0,0)`; member 215 is
 ### Route 210 North Dragon Tamer
 
 Patrick now matches target movement, facing, sight range, and `(501,541)` position; event member 349 is byte-identical. Build SHA-1 `2236b659c01bd4a3dcbbf52c08b8da086055b654`; scoped exact NARC payload coverage is 6,209/6,492 (**95.64%**), with 283 valid mismatches and 32 unavailable entries excluded. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-210-north-dragon-tamer.json`.
+
+
+### Route 205 South event data
+
+Hiker, Grunt, and Youngster event fields now match target; the Grunt trigger is at `(207,637)` with width 3. Member 333 is byte-identical. Trigger progression and runtime remain untested. Build SHA-1 `a1faf97e60d2064c45d77c349278e95c395ed509`; scoped exact NARC payload coverage is 6,210/6,492 (**95.66%**), with 282 valid mismatches and 32 unavailable entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route-205-south-coord-trigger.json`.

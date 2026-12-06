@@ -532,3 +532,8 @@ Set the three hidden Galactic Grunts' target positions to `(0,0)`. Event member 
 ## Route 210 North Dragon Tamer event
 
 Matched Patrick's stationary, north-facing target state at `(501,541)` with sight range 1. Event member 349 now matches byte-for-byte. Full US Rev 0 build succeeded (SHA-1 `2236b659c01bd4a3dcbbf52c08b8da086055b654`). Fresh scoped NARC coverage is 6,209/6,492 (**95.64%**); 283 valid target-changed members remain different and 32 unavailable target entries are excluded. Trainer runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-210-north-dragon-tamer.json`.
+
+
+## Route 205 South event positions and trigger
+
+Matched Hiker Daniel's target Z coordinate, the two Galactic Grunts' `(x,z,y)` values, and the Youngster's stationary/south-facing state. The Grunts' coordinate trigger now uses target position `(207,637)` and width 3. Event member 333 now matches byte-for-byte. Full US Rev 0 build succeeded (SHA-1 `a1faf97e60d2064c45d77c349278e95c395ed509`). Fresh scoped NARC coverage is 6,210/6,492 (**95.66%**); 282 valid target-changed members remain different and 32 unavailable target entries are excluded. Trigger and progression behavior are untested in an emulator. Audit: `.toolchain/tmp/narc-coverage-after-route-205-south-coord-trigger.json`.

@@ -497,3 +497,8 @@ Changed Byron's hide flag to target flag `0x0A0D` in the map event, transition s
 ## Snowpoint Pokémon Center Maylene position
 
 Set Maylene's event coordinates to the target values `655,655`; event member 167 now matches exactly. Full US Rev 0 build succeeded (SHA-1 `35c4cbd401421f770e7473529ac81da1ba6cc37c`). Fresh scoped NARC coverage is 6,202/6,492 (**95.53%**); 290 valid target-changed members remain different and 32 unavailable target entries are excluded. The coordinates are outside the walkable map area; runtime behavior is unverified. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-center-maylene-coords.json`.
+
+
+## Fight Area fisherman event position
+
+Set the hidden Fisherman event's target coordinates to `0,0`. Fight Area event member 187 now matches exactly. Full US Rev 0 build succeeded (SHA-1 `8da9af32c6918038fca2009d9ec55e56e114d3f5`). Fresh scoped NARC coverage is 6,203/6,492 (**95.55%**); 289 valid target-changed members remain different and 32 unavailable target entries are excluded. The off-map position is unverified at runtime. Audit: `.toolchain/tmp/narc-coverage-after-fight-area-fisherman-coords.json`.

@@ -369,3 +369,8 @@ Byron's event now uses target hide flag `0x0A0D` and local handler ID 3; initial
 ### Snowpoint Pokémon Center Maylene position
 
 Maylene's event coordinates now match the target's `655,655`; zone-event member 167 is byte-identical. The coordinates are outside the walkable map and emulator behavior is unverified. Build SHA-1 `35c4cbd401421f770e7473529ac81da1ba6cc37c`; scoped exact NARC payload coverage is 6,202/6,492 (**95.53%**), with 290 valid mismatches and 32 unavailable entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-center-maylene-coords.json`.
+
+
+### Fight Area fisherman position
+
+The hidden Fisherman object now matches the target's `0,0` coordinates; event member 187 is byte-identical. The off-map position is unverified in-game. Build SHA-1 `8da9af32c6918038fca2009d9ec55e56e114d3f5`; scoped exact NARC payload coverage is 6,203/6,492 (**95.55%**), with 289 valid mismatches and 32 unavailable entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-fight-area-fisherman-coords.json`.

@@ -448,3 +448,8 @@ Byron now uses target flag `0x0A0D` for the hidden-object field and correspondin
 ## Snowpoint Pokémon Center Maylene position
 
 Maylene's coordinates now use target values `655,655`; event member 167 matches byte-for-byte. Full US Rev 0 build succeeded (SHA-1 `35c4cbd401421f770e7473529ac81da1ba6cc37c`). Fresh audit: 6,202/6,492 (**95.53%**) exact NARC payloads; 290 valid mismatches remain and 32 unavailable target entries are excluded. The coordinates are outside the walkable map area, so runtime remains unverified. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-center-maylene-coords.json`.
+
+
+## Fight Area fisherman event position
+
+The hidden Fisherman object uses target coordinates `0,0`; event member 187 is byte-identical. Full US Rev 0 build succeeded (SHA-1 `8da9af32c6918038fca2009d9ec55e56e114d3f5`). Fresh audit: 6,203/6,492 (**95.55%**) exact NARC payloads; 289 valid mismatches remain and 32 unavailable target entries are excluded. The off-map placement and gameplay behavior are untested. Audit: `.toolchain/tmp/narc-coverage-after-fight-area-fisherman-coords.json`.

@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `eaf5373059e9d0ce9b49f7455a8c1e72e23ebe37`.
+- Current full US Rev 0 ROM build SHA-1: `a693e12f6494b5808d9607e703d3456d1f74911c`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -637,4 +637,4 @@ Added the target Game Director in Hearthome City PokéCenter 1F and ported the n
 
 ## Hearthome Poffin House Collector
 
-Added the target Collector object at `(6,8)` and a Burn Heal exchange flow awarding TM55 (Scald), using the target dialogue already present in the map text bank. Event member 115 now matches byte-for-byte. The source script compiles but target bytecode equivalence, the target's repeat/reward gating, and runtime behavior remain unresolved. Full US Rev 0 build succeeded; SHA-1 `eaf5373059e9d0ce9b49f7455a8c1e72e23ebe37`. Byte-exact NARC coverage is 6,247/6,492 (**96.23%**); 245 valid changed members differ and 32 unavailable target entries are excluded. This scoped metric is not overall implementation completion. Audit: `.toolchain/tmp/narc-coverage-after-poffin-collector.json`.
+Added the target Collector object at `(6,8)` and its target local handler, `ReleaseAll; End`. Event member 115 now matches byte-for-byte, and the handler body matches target. The five imported Burn Heal/TM55 dialogue strings in this bank are not called by the target script. The whole script archive member still differs because other script entries/layout are not reconstructed. Full US Rev 0 build succeeded; SHA-1 `a693e12f6494b5808d9607e703d3456d1f74911c`. Byte-exact NARC coverage is 6,247/6,492 (**96.23%**); 245 valid changed members differ and 32 unavailable target entries are excluded. This scoped metric is not overall implementation completion. Audit: `.toolchain/tmp/narc-coverage-after-poffin-collector-reference.json`.

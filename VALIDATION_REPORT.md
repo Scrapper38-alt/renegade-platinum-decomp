@@ -514,3 +514,7 @@ The Route 209 Gate event now includes the target's zeroed BG record and off-map 
 ## Canalave City Gym Guide
 
 Canalave City event member 32 now matches the target, including the hidden Gym Guide at `(39,732)`, flag `0x0A0D`, and local handler slot 26. The Gym Guide handler is now `NPCMessage CanalaveCity_Text_Imported_044` followed by `End`; its 19 bytes match the target exactly. Script member 36 still differs in other routines. Full US Rev 0 ROM build succeeded; SHA-1 `3aa0776dc49c85daab12c43b78899133d73bd519`. Exact changed-NARC payload coverage is 6,216/6,492 (**95.75%**), with 276 valid mismatches remaining and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-canalave-gym-guide.json`.
+
+## Eterna City Galactic Grunt event
+
+Eterna City event member 64 now matches the target, including the hidden male Grunt at `(305,520)` with flag `0x0A28` and local ID 34, and Gardenia's target graphic and script slot. The target script slot 29 checks for the Forest Badge and has additional progression logic; the local handler is still an `End` placeholder. Full US Rev 0 ROM build succeeded; SHA-1 `7b0cea6bd65d4eee44acfb0b6561304f493eb736`. Exact changed-NARC payload coverage is 6,217/6,492 (**95.76%**), with 275 valid mismatches remaining and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-city-grunt-gardenia-slots.json`.

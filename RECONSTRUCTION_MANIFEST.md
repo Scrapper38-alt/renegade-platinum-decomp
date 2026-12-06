@@ -434,3 +434,7 @@ Event member 109 now matches target after adding the zeroed BG event and the off
 ### Canalave City Gym Guide
 
 Added target event member 32's hidden Gym Guide at `(39,732)`, flag `0x0A0D`, and script ID 26; the event member is byte-identical. The Gym Guide handler uses target text 44 through `NPCMessage` and matches all 19 target bytes. Script member 36 still differs in other routines. Build SHA-1: `3aa0776dc49c85daab12c43b78899133d73bd519`. NARC coverage: 6,216/6,492 (**95.75%**); 276 mismatches, 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-canalave-gym-guide.json`.
+
+### Eterna City Galactic Grunt
+
+Added the target hidden Grunt at `(305,520)`, flag `0x0A28`, local ID 34, script slot 29; also aligned Gardenia's target GFX and script slot. Event member 64 is byte-identical. Target script slot 29 checks the Forest Badge and runs further progression logic; the local handler remains an `End` placeholder, so the Grunt behavior is outstanding. Build SHA-1: `7b0cea6bd65d4eee44acfb0b6561304f493eb736`. NARC coverage: 6,217/6,492 (**95.76%**); 275 mismatches, 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-city-grunt-gardenia-slots.json`.

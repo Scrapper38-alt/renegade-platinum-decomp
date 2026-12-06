@@ -32,6 +32,8 @@
     ScriptEntry EternaCity_CoordEvent_CynthiaTryGiveEgg
     ScriptEntry EternaCity_CoordEvent_CynthiaBlockBikeShop
     ScriptEntry EternaCity_Cynthia
+    ScriptEntry EternaCity_GruntM4
+    ScriptEntry EternaCity_GardeniaTarget
     ScriptEntryEnd
 
 EternaCity_OnTransition:
@@ -1296,3 +1298,9 @@ EternaCity_Movement_PlayerWatchCynthiaLeaveEast:
     Delay4
     WalkOnSpotNormalWest
     EndMovement
+
+EternaCity_GruntM4:
+    End
+
+EternaCity_GardeniaTarget:
+    GoTo EternaCity_Gardenia

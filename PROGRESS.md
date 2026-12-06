@@ -33,8 +33,8 @@
 - Imported all 183 wild encounter records from the target NARC into the 158 native map encounter JSON files. The archive comparison found 182 members byte-identical and the remaining route 217 member identical after ignoring 44 trailing zero bytes; no encounter data differs.
 - Updated the shiny XOR threshold to 128, giving 128 accepted values out of 65,536 (1/512), as required by the target specification.
 - Imported the target Pokémon icons into 539 native PNG files (540 target icon entries, because one Unown source is reused). All 547 members of the rebuilt `pl_poke_icon.narc` now match the target byte-for-byte; `tools/renegade/import_pokemon_icons.py` verifies every NCGR round-trip before writing source assets.
-- The current US Rev 0 ROM target builds successfully with the task-local Fedora toolchain. Current ROM SHA-1: `b166f5e2b31d04d7a2069fd44ac6d3036d53f9bb`.
-- Fresh target comparison reports 25 changed named NitroFS paths, 306 changed FAT entries, ARM7 byte-identical, ARM9 and overlays different, and header revision 0 vs target revision 1. Of 24 archives parsed, 19 have member changes (1,042 raw members); archive anomalies remain recorded in the comparison report.
+- The current US Rev 0 ROM target builds successfully with the task-local Fedora toolchain. Current ROM SHA-1: `24a0a02bea784c048d3cf86296be82e5cfba7c16`.
+- Fresh target comparison reports 25 changed named NitroFS paths, 306 changed FAT entries, ARM7 byte-identical, ARM9 and overlays different, and header revision 0 vs target revision 1. Of 24 archives parsed, 19 have member changes (1,040 raw members); archive anomalies remain recorded in the comparison report.
 - Current focused checks confirm: 508 species personal records exactly match the target; all 508 hatch cycles are zero; 508 learnsets, 508 evolutions, 471 move records, 501 move effect scripts, 468 move names/descriptions, and 501 move animations match; all 183 encounter records match semantically (182 byte-exact, one target omits 44 zero padding bytes); all 446 item data records match; all 1066 trainer header records and active party payloads were independently verified against target.
 - The rebuilt `pl_pokegra.narc` battle sprite/palette archive now matches all 2,964 target members byte-for-byte, and `height.narc` matches all 1,976 offset members. The 749 changed sprite archive members were imported into 1,250 native PNG/key/palette assets with exact NCGR/NCLR round-trips; 369 y-offset values in 200 `sprite_data.json` files were imported. `tools/renegade/import_pokemon_sprites.py` and `tools/renegade/import_pokemon_sprite_offsets.py` reproduce those changes. The rebuilt title logo has exact target palette and tile pixels (two normalized NCGR metadata offsets differ). The battle type icon image at archive member 236 has matching decompressed image data; only NCGR metadata offsets 8, 20, and 24–27 differ. Target member 342 has an out-of-range FAT entry and cannot be compared as a valid member.
 - Added category inventories: `INVENTORY_POKEMON_MOVES.md`, `INVENTORY_TRAINERS.md`, and `INVENTORY_WORLD_ITEMS.md`.
@@ -80,3 +80,15 @@ Gameplay implementation is partial. Trainer data does not represent every traine
 - Recreated the Expert NPC's one-time TM40 (Aerial Ace) item flow using target flag `0x08B6`, followed by the imported Aerial Ace description and the target repeat dialogue. The raw target command grants 99 copies; this unusual quantity is preserved from the reference.
 - The town event member 411 matches target at 92 bytes. Script member 1075 is 256 bytes in the build versus 292 bytes in the target. Text IDs 9–18 contain Flying Club dialogue but are not referenced by this target script; no Club trainer battles were found in the member.
 - Rebuilt ROM SHA-1: `b166f5e2b31d04d7a2069fd44ac6d3036d53f9bb`. Runtime behavior has not been tested.
+
+
+## Floaroma Pokémon Center Reporter batch
+
+- Added the reporter and cameraman to the Pokémon Center, imported their target text bank, and implemented the three-question interview, Jenny battle, and sequential Chikorita/Cyndaquil/Totodile gifts. Party-full handling lets the player return after making room.
+- Target event member 407 (308 bytes) and message member 571 (4,194 bytes) match byte-for-byte. Script member 1070 is 760 bytes in the build versus 706 bytes in the target. Bytecode inspection identified starter-held Miracle Seed/Charcoal/Mystic Water, extra confirmation sounds, a farewell line, and fade-out/fade-in around removing the NPCs; those steps have now been added. Exact equivalence and runtime behavior remain unverified.
+- Rebuilt ROM SHA-1: `24a0a02bea784c048d3cf86296be82e5cfba7c16`. This batch is uncommitted.
+
+
+## Special-event audit inventory
+
+The official v1.3.0 `SpecialEvents.txt` contains one random baby-egg event, nine grouped gift-Pokémon events, four special encounters, and 35 legendary encounters. Native logic is present for the Jubilife random egg and Floaroma reporter gift; target equivalence for the other documented acquisition events has not yet been audited.

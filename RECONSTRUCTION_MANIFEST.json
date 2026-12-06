@@ -315,7 +315,11 @@
     "Route 208 rare-berry shop added with target event member 341 and text bank member 479 byte-exact. Script member 440 differs in size (2,568 build vs 1,490 target); runtime behavior untested. Batch ROM SHA-1: f4fe87af41ba2c7270eeec7e61e1facfd846dbf6.",
     "Solaceon Day Care training and berry seller are source-implemented. Text bank 578 matches exactly; event member 416 differs by three bytes; script member 1081 is shorter than target (1,160 vs 1,592 bytes). The six Power-item intro pack and training teams use the existing audited trainer IDs. Experience unlocks use defeated Maylene, first arrival Celestic, defeated Candice, defeated Marley on Victory Road, game completion, and Charon arrest. Emulator behavior remains untested. Batch ROM SHA-1: ddb2190761cf42e732ed954f781fc14bc212ad5e.",
     "The Move Deleter relocation was located in Oreburgh City Middle House rather than the similarly named West House. Target event member 57 and message bank 78 match exactly; native script member 64 is 250 bytes versus 323 target bytes. The event implements party and move selection with Egg/one-move checks, confirmation, and move-slot clearing. Runtime equivalence remains untested. ROM SHA-1 at that batch: 3b88d2fed57c89a579d1f6aa1000786ed73ee26b.",
-    "Floaroma Middle House now gives TM40 x99 once using raw target flag 0x08B6 and shows the imported Aerial Ace description and repeat line. Target event member 411 matches; script member 1075 is 256 bytes vs 292 target bytes. The Flying Club dialogue at text IDs 9–18 is not referenced by the target script. Runtime behavior remains untested. Current ROM SHA-1: b166f5e2b31d04d7a2069fd44ac6d3036d53f9bb."
+    "Floaroma Middle House now gives TM40 x99 once using raw target flag 0x08B6 and shows the imported Aerial Ace description and repeat line. Target event member 411 matches; script member 1075 is 256 bytes vs 292 target bytes. The Flying Club dialogue at text IDs 9–18 is not referenced by the target script. Runtime behavior remains untested. Current ROM SHA-1: b166f5e2b31d04d7a2069fd44ac6d3036d53f9bb.",
+    "Floaroma Town Pokémon Center reporter/cameraman event reconstructed. Target event member 407 (308 bytes) and text member 571 (4,194 bytes) match exactly; source script member 1070 is 688 bytes versus 706 target bytes. ROM SHA-1: 60de746e0c5eee2f020c74e32be58bd4a30d19d1. Runtime equivalence remains untested.",
+    "Target Floaroma reporter script bytecode was decoded: starter gifts carry Miracle Seed (Chikorita), Charcoal (Cyndaquil), and Mystic Water (Totodile), with additional confirmation sounds, a farewell message, and fade transitions around NPC removal. The current native script does not yet reproduce all of these behaviors.",
+    "Official SpecialEvents.txt lists one random baby-egg event, nine grouped gift-Pokémon events, four special encounters, and 35 legendary encounters. The source inventory currently has native logic for the Jubilife random egg and Floaroma reporter gift; the remaining documented acquisition behaviors have not all been audited against target scripts/events.",
+    "Reporter held items, confirmation sounds, farewell, and fade transitions added; rebuilt ROM SHA-1 24a0a02bea784c048d3cf86296be82e5cfba7c16. Script member 1070 is 760 bytes versus 706 target bytes; runtime equivalence remains unverified."
   ],
   "differential_analysis": {
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
@@ -398,7 +402,7 @@
       "archives_parsed": 24,
       "archives_unparsed": 0,
       "archives_with_member_changes": 19,
-      "changed_members_total": 1042
+      "changed_members_total": 1040
     },
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
@@ -411,7 +415,7 @@
       ]
     },
     "changed_fat_entries": 306,
-    "rom_sha1": "b166f5e2b31d04d7a2069fd44ac6d3036d53f9bb"
+    "rom_sha1": "24a0a02bea784c048d3cf86296be82e5cfba7c16"
   },
   "latest_rom_comparison": {
     "report_outside_git": "../reference-material/rom-diff/target-vs-final.json",
@@ -427,8 +431,8 @@
     "build_header_revision": 0,
     "narc_archives_parsed": 24,
     "archives_with_member_changes": 19,
-    "raw_changed_members": 1042,
-    "rom_sha1": "b166f5e2b31d04d7a2069fd44ac6d3036d53f9bb",
+    "raw_changed_members": 1040,
+    "rom_sha1": "24a0a02bea784c048d3cf86296be82e5cfba7c16",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964

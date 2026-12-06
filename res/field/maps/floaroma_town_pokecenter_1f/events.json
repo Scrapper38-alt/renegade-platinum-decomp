@@ -90,6 +90,36 @@
             "x": 5,
             "z": 6,
             "y": 0
+        },
+        {
+            "id": "LOCALID_FLOAROMA_REPORTER",
+            "graphics_id": "OBJ_EVENT_GFX_REPORTER",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_UNK_0x0A15",
+            "script": "FloaromaTownPokecenter1F_Interviewer",
+            "initial_dir": "DIR_SOUTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 3,
+            "z": 4,
+            "y": 0
+        },
+        {
+            "id": "LOCALID_FLOAROMA_CAMERAMAN",
+            "graphics_id": "OBJ_EVENT_GFX_CAMERAMAN",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_UNK_0x0A15",
+            "script": "FloaromaTownPokecenter1F_Cameraman",
+            "initial_dir": "DIR_SOUTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 2,
+            "z": 4,
+            "y": 0
         }
     ],
     "warp_events": [

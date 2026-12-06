@@ -413,3 +413,8 @@ The latest full US Rev 0 build succeeded (SHA-1 `43f5c6dc7bf878ef738966d2952de0e
 ## Sunyshore script-layout correction
 
 After ordering the helper labels and handlers as in the target, script member 170 and event member 162 both match byte-for-byte. The full US Rev 0 build succeeded (SHA-1 `e394ba711edb1e727431b64bd5639caf5b457c6e`). Fresh audit: 6,195/6,492 (**95.43%**) exact NARC payloads; 297 valid differences remain and 32 unavailable target indices are excluded. ROM execution and save compatibility were not tested. Audit: `.toolchain/tmp/narc-coverage-after-sunyshore-script-order.json`.
+
+
+## Floaroma reporter script exact match
+
+Script member 1070 now matches all 706 target bytes after aligning the shared Long Way dialogue, branch layout, starter gift order, and nickname routine. Event member 407 and text member 571 also match exactly. Flags `0x08C5`, `0x0901`, and `0x0902` record interview completion, Chikorita received, and Cyndaquil received; the ordered checks select the next gift and finally Totodile. Build SHA-1 `c9f02fa2c3d9723d93a42a4ae8a9b1c13995ac47`. Fresh NARC audit: 6,196/6,492 (**95.44%**) exact changed payloads, with 296 valid differences remaining and 32 invalid/unavailable entries excluded. Emulator runtime and save compatibility were not tested. Audit: `.toolchain/tmp/narc-coverage-after-reporter-final.json`.

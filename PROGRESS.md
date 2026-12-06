@@ -462,3 +462,8 @@ The east-house NPC now uses the target Ace Trainer graphic and grants TM15 (Hype
 ### Sunyshore script-layout correction
 
 Reordered the native Pokétch helper blocks to reproduce the target branch layout. Script member 170 now matches byte-for-byte; event member 162 remains exact. Full US Rev 0 ROM build SHA-1: `e394ba711edb1e727431b64bd5639caf5b457c6e`. Fresh scoped NARC coverage is 6,195/6,492 (**95.43%**); 297 valid changed members differ, with 32 unavailable target entries excluded. Runtime remains untested.
+
+
+## Floaroma reporter script exact match
+
+Reordered the native reporter flow to match target branch destinations, shared the Eterna City dialogue block, matched the target party-count/nickname variables and made each gift path follow the target order. Removed only two trailing alignment bytes. Script member 1070 now matches all 706 target bytes; event member 407 and text member 571 are exact as well. Flags `0x08C5`, `0x0901`, and `0x0902` mark interview completion, Chikorita given, and Cyndaquil given, respectively; the checks prioritize the next unreceived starter, ending with Totodile. Full build SHA-1 `c9f02fa2c3d9723d93a42a4ae8a9b1c13995ac47`. Scoped NARC coverage is 6,196/6,492 (**95.44%**); 296 valid changed members differ, and 32 unavailable target entries are excluded. Runtime remains untested.

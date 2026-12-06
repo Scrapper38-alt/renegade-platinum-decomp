@@ -499,25 +499,33 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6195,
+    "matched_members": 6196,
     "target_changed_members_compared": 6492,
-    "percent": 95.43,
-    "scope": "Fresh US Rev 0 build e394ba711edb1e727431b64bd5639caf5b457c6e compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 297 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 95.44,
+    "scope": "Fresh US Rev 0 build c9f02fa2c3d9723d93a42a4ae8a9b1c13995ac47 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 296 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "sunyshore_city_east_house_hyper_beam_gift_and_script_layout",
-    "rom_sha1": "e394ba711edb1e727431b64bd5639caf5b457c6e",
+    "name": "floaroma_reporter_script_bytecode_alignment",
+    "rom_sha1": "c9f02fa2c3d9723d93a42a4ae8a9b1c13995ac47",
     "exact_event_members": [
-      162
+      407
     ],
     "exact_script_members": [
-      170
+      1070
     ],
-    "script_member_bytes": 372,
+    "script_member_bytes": 706,
+    "exact_text_members": [
+      571
+    ],
     "runtime_verified": false,
     "save_compatibility_verified": false,
-    "notes": "Ace Trainer NPC awards TM15 x99 once. Native script labels are ordered to match target branch offsets."
+    "progress_flags": {
+      "0x08C5": "interview completed; Chikorita unlocked",
+      "0x0901": "Chikorita received; Cyndaquil unlocked",
+      "0x0902": "Cyndaquil received; Totodile unlocked"
+    },
+    "notes": "Script flow and shared branch layout match the target byte-for-byte; three starter gifts are sequential."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -829,12 +837,12 @@
     "save_compatibility_verified": false
   },
   "audit_report_outside_git": {
-    "path": ".toolchain/tmp/narc-coverage-after-sunyshore-script-order.json",
-    "matched_members": 6195,
+    "path": ".toolchain/tmp/narc-coverage-after-reporter-final.json",
+    "matched_members": 6196,
     "compared_members": 6492,
-    "mismatched_members": 297,
+    "mismatched_members": 296,
     "excluded_unavailable_target_members": 32,
-    "percent": 95.43
+    "percent": 95.44
   },
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",

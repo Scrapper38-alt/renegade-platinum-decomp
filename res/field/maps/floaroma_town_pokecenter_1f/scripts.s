@@ -35,13 +35,6 @@ FloaromaTownPokecenter1F_AceTrainerF:
     ReleaseAll
     End
 
-FloaromaTownPokecenter1F_LongWayToEternaCity:
-    Message FloaromaTownPokecenter1F_Text_LongWayToEternaCity
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 FloaromaTownPokecenter1F_Cameraman:
     NPCMessage FloaromaTownPokecenter1F_Text_CameramanIntro
     End
@@ -58,7 +51,34 @@ FloaromaTownPokecenter1F_Interviewer:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, FloaromaTownPokecenter1F_InterviewAccepted
     Message FloaromaTownPokecenter1F_Text_InterviewDeclined
-    GoTo FloaromaTownPokecenter1F_InterviewEnd
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+FloaromaTownPokecenter1F_LongWayToEternaCity:
+    Message FloaromaTownPokecenter1F_Text_LongWayToEternaCity
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+FloaromaTownPokecenter1F_GiveChikorita:
+    Message FloaromaTownPokecenter1F_Text_StarterGiftIntro
+    Message FloaromaTownPokecenter1F_Text_ChikoritaPokedex
+    GetPartyCount VAR_RESULT
+    GoToIfGe VAR_RESULT, 6, FloaromaTownPokecenter1F_PartyFull
+    BufferPlayerName 0
+    PlayFanfare SEQ_FANFA4_sseq
+    Message FloaromaTownPokecenter1F_Text_ReceivedChikorita
+    WaitFanfare
+    GivePokemon SPECIES_CHIKORITA, 15, ITEM_MIRACLE_SEED, VAR_RESULT
+    Message FloaromaTownPokecenter1F_Text_AskNicknameChikorita
+    ShowYesNoMenu VAR_RESULT
+    CloseMessage
+    CallIfEq VAR_RESULT, MENU_YES, FloaromaTownPokecenter1F_NicknamePokemon
+    SetFlag 0x0901
+    GoTo FloaromaTownPokecenter1F_GiveCyndaquil
 
 FloaromaTownPokecenter1F_InterviewAccepted:
     PlayFanfare SEQ_SLOT_ATARI_sseq
@@ -92,10 +112,23 @@ FloaromaTownPokecenter1F_InterviewAccepted:
     ReleaseAll
     End
 
-FloaromaTownPokecenter1F_InterviewBlackout:
-    BlackOutFromBattle
+FloaromaTownPokecenter1F_PartyFull:
+    Message FloaromaTownPokecenter1F_Text_PartyFull
+    WaitButton
+    CloseMessage
     ReleaseAll
     End
+
+FloaromaTownPokecenter1F_NicknamePokemon:
+    GetPartyCount 0x4000
+    SubVar 0x4000, 1
+    FadeScreenOut
+    WaitFadeScreen
+    OpenPokemonNamingScreen 0x4000, VAR_RESULT
+    CallIfNe VAR_RESULT, 1, FloaromaTownPokecenter1F_RecordNickname
+    FadeScreenIn
+    WaitFadeScreen
+    Return
 
 FloaromaTownPokecenter1F_InterviewWrongAnswer:
     WaitFanfare
@@ -107,94 +140,42 @@ FloaromaTownPokecenter1F_InterviewWrongAnswer:
     ReleaseAll
     End
 
-FloaromaTownPokecenter1F_GiveChikorita:
-    Message FloaromaTownPokecenter1F_Text_StarterGiftIntro
-    Message FloaromaTownPokecenter1F_Text_ChikoritaPokedex
-    GetPartyCount VAR_0x8000
-    GoToIfGe VAR_0x8000, 6, FloaromaTownPokecenter1F_PartyFull
-    BufferPlayerName 0
-    PlayFanfare SEQ_FANFA4_sseq
-    Message FloaromaTownPokecenter1F_Text_ReceivedChikorita
-    WaitFanfare
-    GivePokemon SPECIES_CHIKORITA, 15, ITEM_MIRACLE_SEED, VAR_RESULT
-    GoTo FloaromaTownPokecenter1F_AskNicknameChikorita
-
-FloaromaTownPokecenter1F_GiveCyndaquil:
-    GetPartyCount VAR_0x8000
-    Message FloaromaTownPokecenter1F_Text_CyndaquilPokedex
-    GoToIfGe VAR_0x8000, 6, FloaromaTownPokecenter1F_PartyFull
-    BufferPlayerName 0
-    PlayFanfare SEQ_FANFA4_sseq
-    Message FloaromaTownPokecenter1F_Text_ReceivedCyndaquil
-    WaitFanfare
-    GivePokemon SPECIES_CYNDAQUIL, 15, ITEM_CHARCOAL, VAR_RESULT
-    GoTo FloaromaTownPokecenter1F_AskNicknameCyndaquil
-
-FloaromaTownPokecenter1F_GiveTotodile:
-    GetPartyCount VAR_0x8000
-    Message FloaromaTownPokecenter1F_Text_TotodilePokedex
-    GoToIfGe VAR_0x8000, 6, FloaromaTownPokecenter1F_PartyFull
-    BufferPlayerName 0
-    PlayFanfare SEQ_FANFA4_sseq
-    Message FloaromaTownPokecenter1F_Text_ReceivedTotodile
-    WaitFanfare
-    GivePokemon SPECIES_TOTODILE, 15, ITEM_MYSTIC_WATER, VAR_RESULT
-    GoTo FloaromaTownPokecenter1F_AskNicknameTotodile
-
-FloaromaTownPokecenter1F_AskNicknameChikorita:
-    Message FloaromaTownPokecenter1F_Text_AskNicknameChikorita
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, FloaromaTownPokecenter1F_NicknameChikorita
-    CloseMessage
-    GoTo FloaromaTownPokecenter1F_AfterNicknameChikorita
-FloaromaTownPokecenter1F_NicknameChikorita:
-    CloseMessage
-    Call FloaromaTownPokecenter1F_NicknamePokemon
-FloaromaTownPokecenter1F_AfterNicknameChikorita:
-    SetFlag 0x0901
-    GoTo FloaromaTownPokecenter1F_GiveCyndaquil
-
-FloaromaTownPokecenter1F_AskNicknameCyndaquil:
-    Message FloaromaTownPokecenter1F_Text_AskNicknameCyndaquil
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, FloaromaTownPokecenter1F_NicknameCyndaquil
-    CloseMessage
-    GoTo FloaromaTownPokecenter1F_AfterNicknameCyndaquil
-FloaromaTownPokecenter1F_NicknameCyndaquil:
-    CloseMessage
-    Call FloaromaTownPokecenter1F_NicknamePokemon
-FloaromaTownPokecenter1F_AfterNicknameCyndaquil:
-    SetFlag 0x0902
-    GoTo FloaromaTownPokecenter1F_GiveTotodile
-
-FloaromaTownPokecenter1F_AskNicknameTotodile:
-    Message FloaromaTownPokecenter1F_Text_AskNicknameTotodile
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, FloaromaTownPokecenter1F_NicknameTotodile
-    CloseMessage
-    GoTo FloaromaTownPokecenter1F_AfterNicknameTotodile
-FloaromaTownPokecenter1F_NicknameTotodile:
-    CloseMessage
-    Call FloaromaTownPokecenter1F_NicknamePokemon
-FloaromaTownPokecenter1F_AfterNicknameTotodile:
-    GoTo FloaromaTownPokecenter1F_FinishStarterGifts
-
-FloaromaTownPokecenter1F_NicknamePokemon:
-    GetPartyCount VAR_0x8001
-    SubVar VAR_0x8001, 1
-    FadeScreenOut
-    WaitFadeScreen
-    OpenPokemonNamingScreen VAR_0x8001, VAR_RESULT
-    CallIfNe VAR_RESULT, 1, FloaromaTownPokecenter1F_RecordNickname
-    FadeScreenIn
-    WaitFadeScreen
-    Return
+FloaromaTownPokecenter1F_InterviewBlackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
 
 FloaromaTownPokecenter1F_RecordNickname:
     IncrementGameRecord RECORD_POKEMON_NICKNAMED
     Return
 
-FloaromaTownPokecenter1F_FinishStarterGifts:
+FloaromaTownPokecenter1F_GiveCyndaquil:
+    Message FloaromaTownPokecenter1F_Text_CyndaquilPokedex
+    GetPartyCount VAR_RESULT
+    GoToIfGe VAR_RESULT, 6, FloaromaTownPokecenter1F_PartyFull
+    PlayFanfare SEQ_FANFA4_sseq
+    Message FloaromaTownPokecenter1F_Text_ReceivedCyndaquil
+    WaitFanfare
+    GivePokemon SPECIES_CYNDAQUIL, 15, ITEM_CHARCOAL, VAR_RESULT
+    Message FloaromaTownPokecenter1F_Text_AskNicknameCyndaquil
+    ShowYesNoMenu VAR_RESULT
+    CloseMessage
+    CallIfEq VAR_RESULT, MENU_YES, FloaromaTownPokecenter1F_NicknamePokemon
+    SetFlag 0x0902
+    GoTo FloaromaTownPokecenter1F_GiveTotodile
+
+FloaromaTownPokecenter1F_GiveTotodile:
+    Message FloaromaTownPokecenter1F_Text_TotodilePokedex
+    GetPartyCount VAR_RESULT
+    GoToIfGe VAR_RESULT, 6, FloaromaTownPokecenter1F_PartyFull
+    PlayFanfare SEQ_FANFA4_sseq
+    Message FloaromaTownPokecenter1F_Text_ReceivedTotodile
+    WaitFanfare
+    GivePokemon SPECIES_TOTODILE, 15, ITEM_MYSTIC_WATER, VAR_RESULT
+    Message FloaromaTownPokecenter1F_Text_AskNicknameTotodile
+    ShowYesNoMenu VAR_RESULT
+    CloseMessage
+    CallIfEq VAR_RESULT, MENU_YES, FloaromaTownPokecenter1F_NicknamePokemon
     Message FloaromaTownPokecenter1F_Text_CameramanFarewell
     CloseMessage
     FadeScreenOut
@@ -206,13 +187,3 @@ FloaromaTownPokecenter1F_FinishStarterGifts:
     WaitFadeScreen
     ReleaseAll
     End
-
-FloaromaTownPokecenter1F_PartyFull:
-    Message FloaromaTownPokecenter1F_Text_PartyFull
-FloaromaTownPokecenter1F_InterviewEnd:
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-    .balign 4, 0

@@ -535,3 +535,8 @@ Reconstructed the third script entry and its `ScrCmd_29F 1` body. Script member 
 ## Route 230 Luna battle event
 
 Luna is present at `(729,432)` with the target east-facing direction, `ACE_TRAINER_SNOW_F` graphics, and script slot. Event member 449 matches byte-for-byte. The new source handler uses imported Route 230 dialogue and Renegade trainer 1028, with win/loss and post-battle branches. Script member 1123 is still non-identical; runtime behavior and Moon Badge reward semantics are not verified. Full US Rev 0 build succeeded; SHA-1 `e8bce5390f2231517c5e5cb20d8fd1e39888e2b1`. Scoped exact changed-NARC coverage is 6,238/6,492 (**96.09%**), with 254 valid mismatches remaining and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route230-luna.json`.
+
+
+## Route 229 Gene battle event
+
+Added the target Gene NPC at `(827,438)` with `ACE_TRAINER_SNOW_M` graphics, south-facing direction, and script slot 3. Event member 389 matches byte-for-byte. The source handler uses imported Route 229 dialogue and trainer 1024 for a one-time battle with victory, loss, and post-battle branches. Script member 495 remains non-identical; runtime and badge-reward behavior are not verified. Full US Rev 0 ROM build succeeded; SHA-1 `2bce09cd66d1b5243773517b8fb2862a8a9822fa`. Scoped exact changed-NARC coverage is 6,239/6,492 (**96.10%**), with 253 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route229-gene.json`.

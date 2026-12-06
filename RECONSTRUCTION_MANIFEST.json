@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "e8bce5390f2231517c5e5cb20d8fd1e39888e2b1",
-      "build": "Full US Rev 0 build succeeded after the Route 230 Luna event batch."
+      "sha1": "2bce09cd66d1b5243773517b8fb2862a8a9822fa",
+      "build": "Full US Rev 0 build succeeded after the Route 229 Gene event batch."
     }
   },
   "categories": [
@@ -487,37 +487,37 @@
     }
   },
   "latest_rom_comparison": {
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route230-luna.json",
-    "rom_sha1": "e8bce5390f2231517c5e5cb20d8fd1e39888e2b1",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route229-gene.json",
+    "rom_sha1": "2bce09cd66d1b5243773517b8fb2862a8a9822fa",
     "full_rom_build": true,
-    "matched_members": 6238,
+    "matched_members": 6239,
     "compared_members": 6492,
-    "percent": 96.09,
-    "mismatched_members": 254,
+    "percent": 96.1,
+    "mismatched_members": 253,
     "invalid_or_unavailable_target_indices_excluded": 32
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6238,
+    "matched_members": 6239,
     "target_changed_members_compared": 6492,
-    "percent": 96.09,
-    "scope": "Fresh US Rev 0 build e8bce5390f2231517c5e5cb20d8fd1e39888e2b1 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 254 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.1,
+    "scope": "Fresh US Rev 0 build 2bce09cd66d1b5243773517b8fb2862a8a9822fa compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 253 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "route_230_luna_battle_event",
-    "rom_sha1": "e8bce5390f2231517c5e5cb20d8fd1e39888e2b1",
+    "name": "route_229_gene_battle_event",
+    "rom_sha1": "2bce09cd66d1b5243773517b8fb2862a8a9822fa",
     "source": [
-      "res/field/maps/route_230/events.json",
-      "res/field/maps/route_230/scripts.s"
+      "res/field/maps/route_229/events.json",
+      "res/field/maps/route_229/scripts.s"
     ],
-    "target_event_member": 449,
+    "target_event_member": 389,
     "event_member_exact": true,
-    "target_script_member": 1123,
+    "target_script_member": 495,
     "script_member_exact": false,
     "runtime_verified": false,
     "save_compatibility_verified": false,
-    "notes": "Added target Luna object and imported-text battle handler using trainer 1028. Moon Badge reward semantics and exact script payload remain unverified."
+    "notes": "Added target Gene object and imported-text battle handler using trainer 1024. Badge reward semantics and exact script payload remain unverified."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -829,12 +829,12 @@
     "save_compatibility_verified": false
   },
   "audit_report_outside_git": {
-    "path": ".toolchain/tmp/narc-coverage-after-route230-luna.json",
-    "matched_members": 6238,
+    "path": ".toolchain/tmp/narc-coverage-after-route229-gene.json",
+    "matched_members": 6239,
     "compared_members": 6492,
-    "mismatched_members": 254,
+    "mismatched_members": 253,
     "excluded_unavailable_target_members": 32,
-    "percent": 96.09
+    "percent": 96.1
   },
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",

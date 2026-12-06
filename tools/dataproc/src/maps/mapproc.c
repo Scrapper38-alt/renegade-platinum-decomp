@@ -623,7 +623,11 @@ static EventBuffer ProcWarpEvents(dp_node array)
             event->destWarpID = WARP_ID_DYNAMIC;
         } else if (dp_type_of(destHeader) != DP_ERROR) {
             char *headerWarps = String_Format("warps:%s", dp_string(destHeader));
-            event->destWarpID = dp_u16(dp_lookup_at(entry, ".dest_warp_id", headerWarps));
+            if (dp_type_of(destWarp) == DP_INT) {
+                event->destWarpID = dp_u16(destWarp);
+            } else {
+                event->destWarpID = dp_u16(dp_lookup_at(entry, ".dest_warp_id", headerWarps));
+            }
             free(headerWarps);
         }
     }

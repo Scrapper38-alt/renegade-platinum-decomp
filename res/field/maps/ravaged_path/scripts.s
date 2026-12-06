@@ -7,8 +7,3 @@
 RavagedPath_OnTransition:
     SetFlag FLAG_FIRST_ARRIVAL_RAVAGED_PATH
     End
-
-RavagedPath_Unused:
-    End
-
-    .balign 4, 0

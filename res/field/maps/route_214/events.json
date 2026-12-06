@@ -474,6 +474,51 @@
             "x": 711,
             "z": 687,
             "y": 0
+        },
+        {
+            "id": "LOCALID_BLACK_BELT_RENEGADE",
+            "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "0",
+            "script": 6,
+            "initial_dir": "DIR_NORTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 721,
+            "z": 671,
+            "y": 0
+        },
+        {
+            "id": "LOCALID_ARTIST_PLACEHOLDER",
+            "graphics_id": "OBJ_EVENT_GFX_ARTIST",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_HIDE_PASTORIA_CITY_RIVAL",
+            "script": 7,
+            "initial_dir": "DIR_SOUTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 729,
+            "z": 729,
+            "y": 0
+        },
+        {
+            "id": "LOCALID_PSYDUCK_PLACEHOLDER",
+            "graphics_id": "OBJ_EVENT_GFX_PSYDUCK",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_HIDE_PASTORIA_CITY_RIVAL",
+            "script": 8,
+            "initial_dir": "DIR_SOUTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 730,
+            "z": 729,
+            "y": 0
         }
     ],
     "warp_events": [
@@ -489,20 +534,6 @@
             "x": 719,
             "z": 645,
             "dest_header_id": "MAP_HEADER_ROUTE_214_GATE_TO_VEILSTONE_CITY",
-            "dest_warp_id": "WARP_ROUTE_214"
-        },
-        {
-            "id": "WARP_RUIN_MANIAC_CAVE_SHORT",
-            "x": 713,
-            "z": 670,
-            "dest_header_id": "MAP_HEADER_RUIN_MANIAC_CAVE_SHORT",
-            "dest_warp_id": "WARP_ROUTE_214"
-        },
-        {
-            "id": "WARP_RUIN_MANIAC_CAVE_LONG",
-            "x": 713,
-            "z": 670,
-            "dest_header_id": "MAP_HEADER_RUIN_MANIAC_CAVE_LONG",
             "dest_warp_id": "WARP_ROUTE_214"
         },
         {

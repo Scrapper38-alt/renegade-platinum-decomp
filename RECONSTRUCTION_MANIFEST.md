@@ -53,7 +53,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 - The raw NitroFS comparison finds 30 changed paths and 197 changed FAT entries. The latter includes at least one path removal and subsequent file-ID shifts; use named-path comparison for content conclusions.
 - The latest NARC member comparison parsed 24 archives; 18 have differences (763 raw members). Target `scr_seq.narc` declares a GMIF 154 bytes longer than its actual section; target `pl_batt_obj.narc` has one out-of-range FAT entry, target `mmodel.narc` has 14, and target `we.arc` exposes only 484 of the rebuilt 501 members. These anomalies need independent format inspection.
 - The modified ARM9 and overlays are not yet diffed semantically against source/assembly. No claim has been made that only the 30 paths are modified.
-- Current ROM SHA-1 is `78cdfde6858d69829bee0c38387fb99ec4243569`; the ROM target builds successfully with the task-local Fedora toolchain. The fresh target diff reports 25 named path changes, 306 changed FAT entries, ARM7 equal, ARM9 and overlays different, and header revision 0 vs target 1. The NARC comparison reports 18 archives with 763 changed members across the parsed set.
+- At an earlier build checkpoint, ROM SHA-1 was `78cdfde6858d69829bee0c38387fb99ec4243569`. The ROM target builds with the task-local Fedora toolchain. The baseline target diff reports 25 named path changes, 306 changed FAT entries, ARM7 equal, ARM9 and overlays different, and header revision 0 vs target 1. The NARC comparison reports 18 archives with 763 changed members across the parsed set; see the latest-build section below for current scoped coverage.
 - The source now includes the random baby Egg and Hidden Power teller in the Trainers' School, Snowpoint's evolution-item seller, Floaroma's Item Fanatic, and the Cherubi-for-Skorupi trade moved to the middle house. These scripts build but have not been emulator-tested. The Floaroma middle-house script implements the TM40 gift/repeat dialogue; target text IDs 9–18 contain Flying Club dialogue but are not referenced by the target script.
 - Oreburgh, Eterna, and Route 226 trade request scripts now require Ponyta, Snorunt, and Magikarp. The compiled target text bank members 74, 97, and 643 match the reference byte-for-byte. Runtime trade interactions remain untested.
 - The Pastoria Move Relearner script no longer checks for or removes Heart Scales, matching the official NPC change. Compiled target message bank 140 is byte-exact; teaching behavior remains untested in an emulator.
@@ -302,3 +302,25 @@ Thirteen target-native NSBTX members for unused NPCs, the lake guardians, Jasmin
 ## Fairy-Typicon im Kampf
 
 `tools/renegade/import_battle_type_icon.py` extrahiert das 187-Byte-NCGR-LZ-Mitglied 236 aus dem Zielarchiv. Meson kopiert die native Datei in die bestehende NARC-Position.
+
+
+## Jubilife TV Idol and Route 208 Aaron
+
+- Added the one-time TM42 x99 gift from the Jubilife TV Idol; target event member 10 matches. Fantina's TM65 quantity now matches the target. Removed dead unused-script stubs and terminal alignment from Ravaged Path and nine Turnback Cave pillar rooms; all ten script members match.
+- Implemented the Route 208 Gate Aaron encounter with healing, trainer 946, acceptance prompts, TM81 x99, and the one-time event variable. Target event member 108 matches byte-for-byte; script member 111 remains 308 bytes versus 1,212 target bytes and has not been runtime-tested.
+- Full ROM build SHA-1: `1130c60393c9f6fdd345a7fc76092f15dc4665ea`. Fresh scoped NARC coverage: 6,189/6,492 (**95.33%**); 303 mismatches remain and 32 invalid/unavailable target indices are excluded. This is not an overall completion percentage.
+
+
+## Hearthome City Buneary object
+
+The target Hearthome City event uses `OBJ_EVENT_GFX_HAPPINY` for the hidden Buneary-local-ID object. Event member 85 now matches all 1,444 target bytes. Full ROM build SHA-1: `38da03f9ec32de0ce4b2d2d14a70566e03c8a485`. Fresh scoped NARC coverage is 6,190/6,492 (**95.35%**); 302 valid target-changed members differ and 32 unavailable target indices are excluded. This is not an overall completion percentage.
+
+
+## Route 214 Maniac Tunnel entrance
+
+Removed the two Unown-count-dependent Ruin Maniac Cave entrances from Route 214, leaving the target Maniac Tunnel warp. Route 214 target NPC records, warp table, and event callback indices now match member 366 byte-for-byte; Maniac Tunnel member 489 also matches. The retained old cave maps use the target raw destination warp ID 4, accepted numerically by mapproc. Full ROM build SHA-1: `43ae477c333559c08d47e0741b4569f95738da5d`. Scoped NARC coverage is 6,192/6,492 (**95.38%**); 300 valid target-changed members differ, excluding 32 invalid/unavailable target indices. Route 214 script semantics and runtime are still unverified.
+
+
+## Route 214 NPC scripts
+
+Added native scripts for the one-time Choice Band gift, Artist dialogue, and Psyduck cry/dialogue; factored the Honey Tree's random species selector into a shared routine. The build aligns all eight Route 214 script entry offsets with the target. Event member 366 and Maniac Tunnel member 489 match exactly. Script member 466 remains 523 bytes versus 536 target bytes and is not exact. Current full build SHA-1: `faca7c91d7df2bc33553e2ac24d012adabef2945`. Scoped NARC coverage is 6,192/6,492 (**95.38%**); runtime remains untested.

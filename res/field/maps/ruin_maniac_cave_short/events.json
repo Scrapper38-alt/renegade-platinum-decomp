@@ -38,7 +38,7 @@
             "x": 6,
             "z": 7,
             "dest_header_id": "MAP_HEADER_ROUTE_214",
-            "dest_warp_id": "WARP_RUIN_MANIAC_CAVE_SHORT"
+            "dest_warp_id": 4
         }
     ],
     "coord_events": []

@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "8bd2955f5fa472ba959cfcbc1b3cfbcff268bcb8",
-      "build": "Fresh full US Rev 0 ROM build succeeded after adding the Pokémon Mansion target NPC roster, direct dialogue and four Galactic trainer battles.",
-      "validation": "All 183 pl_enc_data members match byte-for-byte. Route 210 and Route 211 targeted event-object batches remain documented above. Pokémon Mansion event member 354 now has the 26 target object records and six warps; it remains 920 bytes versus 936 because the coordinate event at (33, 3) is not implemented. Script member 454 is 1,652 bytes versus 4,084 target bytes; the full Happiny teleport sequence and postgame Saturn/Backlot/Rival invasion scene remain incomplete. The 72-message Mansion bank remains byte-exact. Fresh three-way NARC audit: 6,119/6,492 target-changed valid members byte-identical (94.25%); 32 invalid/unavailable target indices are excluded. Runtime and save compatibility remain untested."
+      "sha1": "faca7c91d7df2bc33553e2ac24d012adabef2945",
+      "build": "Fresh full US Rev 0 ROM build succeeded after the Route 214 NPC script reconstruction and shared Honey Tree selector.",
+      "validation": "Fresh scoped NARC audit: 6,192/6,492 valid target-changed members are byte-identical (95.38%); 300 differ and 32 invalid/unavailable target indices are excluded. Route 214 event member 366 and Maniac Tunnel member 489 match exactly; Route 214 script member 466 is 523 bytes versus 536 target bytes. Runtime and save compatibility were not tested."
     }
   },
   "categories": [
@@ -488,50 +488,34 @@
     }
   },
   "latest_rom_comparison": {
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-script-padding.json",
-    "rom_sha1": "180f8a3ae3a4c0f836bd6da73f149cd177ccfb91",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route214-shared-script.json",
+    "rom_sha1": "faca7c91d7df2bc33553e2ac24d012adabef2945",
     "full_rom_build": true,
-    "matched_members": 6177,
+    "matched_members": 6192,
     "compared_members": 6492,
-    "percent": 95.15,
-    "mismatched_members": 315,
+    "percent": 95.38,
+    "mismatched_members": 300,
     "invalid_or_unavailable_target_indices_excluded": 32
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6177,
+    "matched_members": 6192,
     "target_changed_members_compared": 6492,
-    "percent": 95.15,
-    "scope": "Fresh US Rev 0 build 180f8a3ae3a4c0f836bd6da73f149cd177ccfb91 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 315 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 95.38,
+    "scope": "Fresh US Rev 0 build faca7c91d7df2bc33553e2ac24d012adabef2945 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 300 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Route 214 script member 466 is not byte-identical. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "field_sprite_native_nsbtx_import",
-    "rom_sha1": "1a692ef963841d4878ea3f410f4e470b7e47d707",
-    "exact_mmodel_members": [
-      86,
-      87,
-      88,
-      118,
-      130,
-      131,
-      132,
-      146,
-      406,
-      407,
-      408,
-      409,
-      410
+    "name": "route214_npc_scripts_and_shared_honey_tree_selector",
+    "rom_sha1": "faca7c91d7df2bc33553e2ac24d012adabef2945",
+    "exact_event_members": [
+      366,
+      489
     ],
-    "invalid_target_mmodel_members_excluded": 14,
-    "importer": "tools/renegade/import_field_sprite_textures.py",
-    "narc_metric": {
-      "matched": 6166,
-      "compared": 6492,
-      "percent": 94.98,
-      "mismatches": 326,
-      "excluded_invalid_target_indices": 32
-    },
+    "script_member": 466,
+    "script_member_exact": false,
+    "script_member_rebuilt_bytes": 523,
+    "script_member_target_bytes": 536,
     "runtime_verified": false,
     "save_compatibility_verified": false
   },

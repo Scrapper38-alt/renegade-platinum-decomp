@@ -379,3 +379,27 @@ Importer und Build sind erfolgreich. `zukan.narc` Mitglieder 88–90 und `waza_p
 ## Sechs Map-Skripte ohne Endpadding
 
 Alle sechs gebauten Skriptmitglieder sind nach Entfernen der überflüssigen Endausrichtung zielidentisch. ROM-SHA-1 `180f8a3ae3a4c0f836bd6da73f149cd177ccfb91`. Frische NARC-Abdeckung: 6,177/6,492 (**95.15%**); 315 gültige Zielmitglieder unterscheiden sich, 32 ungültige oder nicht verfügbare Zielindizes sind ausgeschlossen. Dies ist NARC-Byte-Identität, kein Gesamtabschlussgrad.
+
+
+## Jubilife TV Idol and Route 208 Aaron
+
+The Jubilife TV Idol receives the one-time TM42 x99 reward, and Fantina's TM65 quantity is set to the target value of one. Ten dead-script/alignment mismatches in Ravaged Path and Turnback Cave now match the target.
+
+Route 208 Gate zone-event member 108 is now byte-identical (184 bytes), including Aaron's hidden object slot, east-facing initial direction, one-time coordinate trigger, and the target offscreen positions for the other three objects. The native script implements healing, battle acceptance, trainer 946 Aaron, and TM81 x99. Script member 111 remains 308 bytes versus the 1,212-byte target; exact script flow and emulator behavior are unverified.
+
+Full US Rev 0 build succeeded; ROM SHA-1 `1130c60393c9f6fdd345a7fc76092f15dc4665ea`. Fresh scoped NARC coverage is 6,189/6,492 (**95.33%**), with 303 valid target-changed members differing and 32 unavailable target indices excluded. This is payload byte identity, not overall completion. Runtime and save compatibility were not tested.
+
+
+## Hearthome City Buneary object
+
+The target Hearthome City event uses `OBJ_EVENT_GFX_HAPPINY` for the hidden Buneary-local-ID object. Event member 85 now matches all 1,444 target bytes. Full ROM build SHA-1: `38da03f9ec32de0ce4b2d2d14a70566e03c8a485`. Fresh scoped NARC coverage is 6,190/6,492 (**95.35%**); 302 valid target-changed members remain different and 32 unavailable target indices are excluded. This is NARC payload identity, not overall completion.
+
+
+## Route 214 Maniac Tunnel entrance
+
+Removed the two Unown-count-dependent Ruin Maniac Cave entrances from Route 214 and retained the target Maniac Tunnel warp. Route 214 event member 366 and Maniac Tunnel event member 489 now match target exactly. The old cave event records retain the target raw warp ID 4; mapproc now accepts numeric warp IDs for this target case. Full ROM build SHA-1: `43ae477c333559c08d47e0741b4569f95738da5d`. Scoped NARC coverage is 6,192/6,492 (**95.38%**), with 300 valid member differences remaining and 32 invalid/unavailable target indices excluded. Route 214 runtime script behavior remains untested.
+
+
+## Route 214 NPC scripts
+
+The full US Rev 0 ROM builds successfully (SHA-1 `faca7c91d7df2bc33553e2ac24d012adabef2945`). Fresh NARC audit: 6,192/6,492 valid changed members match (**95.38%**); 300 differ and 32 invalid/unavailable target indices are excluded. Route 214 event member 366 and Maniac Tunnel event member 489 match exactly. Script member 466 contains the new native NPC handlers and shared Honey Tree selector but remains 523 bytes versus 536 in the target; exact script equivalence and emulator behavior are unverified.

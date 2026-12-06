@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `1a692ef963841d4878ea3f410f4e470b7e47d707`.
+- Current full US Rev 0 ROM build SHA-1: `faca7c91d7df2bc33553e2ac24d012adabef2945`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -34,7 +34,7 @@
 - Imported all 183 wild encounter records from the target NARC into the 158 native map encounter JSON files. The archive now matches all 183 target members byte-for-byte; Route 217 preserves the target 380-byte payload size.
 - Updated the shiny XOR threshold to 128, giving 128 accepted values out of 65,536 (1/512), as required by the target specification.
 - Imported the target Pokémon icons into 539 native PNG files (540 target icon entries, because one Unown source is reused). All 547 members of the rebuilt `pl_poke_icon.narc` now match the target byte-for-byte; `tools/renegade/import_pokemon_icons.py` verifies every NCGR round-trip before writing source assets.
-- The current US Rev 0 ROM target builds successfully with the task-local Fedora toolchain. Current ROM SHA-1: `78cdfde6858d69829bee0c38387fb99ec4243569`.
+- At this earlier checkpoint, the US Rev 0 ROM target built successfully with the task-local Fedora toolchain; its SHA-1 was `78cdfde6858d69829bee0c38387fb99ec4243569`.
 - Fresh target comparison reports 25 changed named NitroFS paths, 306 changed FAT entries, ARM7 byte-identical, ARM9 and overlays different, and header revision 0 vs target revision 1. Of 24 compared archives, 18 have member changes (763 raw members); archive anomalies remain recorded in the comparison report. Exact coverage is 5,579/6,216 (89.75%) across shared, valid NARC member indices changed between clean Platinum and the target. It excludes 308 missing/invalid member indices, non-NARC content, engine changes, and runtime behavior; it is not overall completion.
 - Current focused checks confirm: 508 species personal records exactly match the target; all 508 hatch cycles are zero; 508 learnsets, 508 evolutions, 471 move records, 501 move effect scripts, 468 move names/descriptions, and 501 move animations match; all 183 encounter records match byte-for-byte; all 446 item data records match; all 1066 trainer header records and active party payloads were independently verified against target.
 - The rebuilt `pl_pokegra.narc` battle sprite/palette archive now matches all 2,964 target members byte-for-byte, and `height.narc` matches all 1,976 offset members. The 749 changed sprite archive members were imported into 1,250 native PNG/key/palette assets with exact NCGR/NCLR round-trips; 369 y-offset values in 200 `sprite_data.json` files were imported. `tools/renegade/import_pokemon_sprites.py` and `tools/renegade/import_pokemon_sprite_offsets.py` reproduce those changes. The rebuilt title logo has exact target palette and tile pixels (two normalized NCGR metadata offsets differ). The battle type icon image at archive member 236 has matching decompressed image data; only NCGR metadata offsets 8, 20, and 24–27 differ. Target member 342 has an out-of-range FAT entry and cannot be compared as a valid member.
@@ -428,3 +428,27 @@ Der komprimierte NCGR-Eintrag für das Fairy-Typicon wird direkt aus Zielmitglie
 ## Endpadding in sechs Map-Skripten
 
 Überflüssige abschließende Nullausrichtung in Canalave City East House, Eterna Galactic Building 2F/3F, Route 212 Gate, Veilstone Store 1F und Sandgem Counterpart House 2F entfernt. Alle sechs Zielmitglieder sind jetzt byteidentisch. Frischer ROM-Build: `180f8a3ae3a4c0f836bd6da73f149cd177ccfb91`. NARC-Abdeckung: 6,177/6,492 (**95.15%**); 315 gültige Zielmitglieder unterscheiden sich, 32 ungültige oder nicht verfügbare Zielindizes sind ausgeschlossen. Dies ist NARC-Byte-Identität, kein Gesamtabschlussgrad.
+
+
+## Jubilife TV Idol and Route 208 Aaron
+
+- Added the Jubilife TV 1F Idol who gives TM42 x99 once and then uses the repeat dialogue. The target event member 10 now matches; the combined map script member 11 remains non-identical.
+- Corrected Fantina's TM65 reward quantity from 99 to 1 using the target script bytes.
+- Removed dead unused-script stubs and trailing alignment from Ravaged Path and nine Turnback Cave pillar-room scripts; all ten script members now match the target.
+- Added Aaron's hidden Route 208 Gate encounter with the target trainer record, party healing, two-step acceptance dialogue, TM81 x99, and one-time variable. The three existing NPCs use the target offscreen position and Aaron faces east; zone-event member 108 now matches the target byte-for-byte. The text bank is already exact. Script member 111 is 308 bytes in the build versus 1,212 target bytes, so full script parity and runtime behavior remain open.
+- Full US Rev 0 ROM build succeeded; SHA-1 `1130c60393c9f6fdd345a7fc76092f15dc4665ea`. Fresh scoped NARC audit matches 6,189/6,492 valid target-changed members (**95.33%**); 303 differ, with 32 unavailable target entries excluded. This is NARC payload identity, not overall completion. Emulator runtime and save compatibility remain untested.
+
+
+## Hearthome City Buneary object
+
+Changed the target object's graphics from Buneary to Happiny. Hearthome City event member 85 now matches all 1,444 target bytes. Full ROM build SHA-1: `38da03f9ec32de0ce4b2d2d14a70566e03c8a485`. Scoped NARC coverage is 6,190/6,492 (**95.35%**); 302 valid target-changed members remain different and 32 unavailable target indices are excluded. This is payload byte identity, not overall completion.
+
+
+## Route 214 Maniac Tunnel entrance
+
+Removed the two Unown-count-dependent Ruin Maniac Cave entrances from Route 214, leaving the target Maniac Tunnel warp. Route 214's target NPC records, three warp records, and event callback indices now match target member 366 byte-for-byte; Maniac Tunnel member 489 also matches. The old cave maps remain in the archive with their target raw destination warp value 4. The map compiler now accepts a numeric `dest_warp_id` for this orphaned target reference. Full ROM build SHA-1: `43ae477c333559c08d47e0741b4569f95738da5d`. Scoped NARC coverage is 6,192/6,492 (**95.38%**); 300 valid target-changed members remain different, excluding 32 invalid/unavailable target indices. Route 214's full script behavior and runtime remain unverified.
+
+
+## Route 214 NPC scripts
+
+Added the Black Belt's one-time Choice Band gift, the Artist's dialogue, and the Psyduck cry/dialogue as native map scripts. The Honey Tree species selection is now a shared subroutine, matching the target script table's eight entry offsets. A fresh full build succeeded (SHA-1 `faca7c91d7df2bc33553e2ac24d012adabef2945`). The scoped NARC payload audit remains 6,192/6,492 (**95.38%**); Route 214 script member 466 is still 523 bytes versus 536 target bytes and is not an exact match. Event member 366 and Maniac Tunnel member 489 remain exact. Runtime behavior is untested.

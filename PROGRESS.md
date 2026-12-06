@@ -81,6 +81,11 @@ Gameplay implementation is partial. Trainer data does not represent every traine
 Reordered the native `ScriptEntry` table to match target local IDs for the static partners, leaders, Barry, Nurse, Marathon host, and challenge partner. Zone-event member 433 is now byte-identical (604 bytes). The script payload itself remains 6,536 bytes in the build versus 2,432 target bytes. Full US Rev 0 build succeeded (SHA-1 `ca83cf208de07f4bc4e526a43b650ce82640e273`). Fresh scoped NARC coverage is 6,211/6,492 (**95.67%**); 281 valid target-changed members remain different and 32 unavailable target entries are excluded. Battleground runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-battleground-script-order.json`.
 
 
+## Pal Park Lobby target NPC events
+
+Matched the target's Barry, Caitlin, Darach, and Professor Oak graphics; flags `0x0A0B`/`0x0A0C`; NPC positions; and local script IDs 14–16. Zone-event member 379 is byte-identical. Three reserved `End` entries occupy local IDs 5–7; their target semantics are unknown and they have no current event references. Full US Rev 0 build succeeded (SHA-1 `5b76259ee8555a135a3eed631a6be331614a3d0e`). Fresh scoped NARC coverage is 6,212/6,492 (**95.69%**); 280 valid target-changed members remain different and 32 unavailable target entries are excluded. Runtime and reserved-entry intent are unverified. Audit: `.toolchain/tmp/narc-coverage-after-pal-park-lobby-events.json`.
+
+
 ## Solaceon Day Care batch
 
 - Added the Farmer/Rancher berry bundle seller for $5,000 (15 each of Pomeg, Kelpsy, Qualot, Hondew, Grepa, and Tamato Berries), with money and bag checks.

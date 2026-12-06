@@ -10,16 +10,28 @@
     ScriptEntry PalParkLobby_Worker
     ScriptEntry PalParkLobby_OnFrame_TallyScore
     ScriptEntry PalParkLobby_Record_Unused
-    ScriptEntry PalParkLobby_Daughter
-    ScriptEntry PalParkLobby_Dad
-    ScriptEntry PalParkLobby_ShowWatcherBoy
+    ScriptEntry PalParkLobby_Reserved5
+    ScriptEntry PalParkLobby_Reserved6
+    ScriptEntry PalParkLobby_Reserved7
     ScriptEntry PalParkLobby_ComplaintsLady
     ScriptEntry PalParkLobby_RecordGuy
     ScriptEntry PalParkLobby_OnFrame_ProfOak
     ScriptEntry PalParkLobby_PoketchAppLady
     ScriptEntry PalParkLobby_OnFrame_ExitPalPark
     ScriptEntry PalParkLobby_GBASlotGiftLady
+    ScriptEntry PalParkLobby_ShowWatcherBoy
+    ScriptEntry PalParkLobby_Dad
+    ScriptEntry PalParkLobby_Daughter
     ScriptEntryEnd
+
+PalParkLobby_Reserved5:
+    End
+
+PalParkLobby_Reserved6:
+    End
+
+PalParkLobby_Reserved7:
+    End
 
 PalParkLobby_OnTransition:
     ClearFlag FLAG_ALT_MUSIC_PAL_PARK

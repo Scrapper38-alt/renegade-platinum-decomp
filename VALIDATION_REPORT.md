@@ -163,6 +163,11 @@ Using an Odd Keystone at Hallowed Tower now starts a level-30 Spiritomb battle a
 
 The Battleground `ScriptEntry` table now follows the target local IDs. Event member 433 matches all 604 target bytes. Script member 1101 remains 6,536 bytes in the build versus 2,432 target bytes. Full build SHA-1 `ca83cf208de07f4bc4e526a43b650ce82640e273`; fresh scoped audit is 6,211/6,492 (**95.67%**) exact NARC payloads, with 281 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-battleground-script-order.json`.
 
+
+## Pal Park Lobby target NPC events
+
+The target graphics, flags, positions, and local script IDs are aligned; event member 379 matches exactly. Three reserved local entries fill IDs 5–7 and remain semantically unknown. Full US Rev 0 build succeeded (SHA-1 `5b76259ee8555a135a3eed631a6be331614a3d0e`). Fresh audit: 6,212/6,492 (**95.69%**) exact NARC payloads; 280 valid mismatches remain and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-pal-park-lobby-events.json`.
+
 ## Pokédex encounter locations
 
 - The native generator now reads `res/field/maps/zukan_encounter_overrides.json` and substitutes structured map-ID lists for 259 target-different members. The import tool is `tools/renegade/import_pokedex_encounter_overrides.py`.

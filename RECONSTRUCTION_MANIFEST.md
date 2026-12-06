@@ -68,6 +68,11 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 
 Reordered native script entries to match target event IDs. Zone-event member 433 now matches all 604 bytes; script member 1101 remains 6,536 bytes built vs 2,432 target. Build SHA-1 `ca83cf208de07f4bc4e526a43b650ce82640e273`; scoped exact NARC payload coverage is 6,211/6,492 (**95.67%**), with 281 valid mismatches and 32 unavailable entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-battleground-script-order.json`.
 
+
+### Pal Park Lobby target NPC events
+
+The target NPC graphics, flags `0x0A0B`/`0x0A0C`, positions, and handler IDs now match; event member 379 is byte-identical. Three unreferenced `End` entries reserve local IDs 5–7; their original meanings are unknown. Build SHA-1 `5b76259ee8555a135a3eed631a6be331614a3d0e`; scoped exact NARC payload coverage is 6,212/6,492 (**95.69%**), with 280 valid mismatches and 32 unavailable entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-pal-park-lobby-events.json`.
+
 ## Implemented batch
 
 - Official `PokemonChanges.txt` says every Pokémon has zero egg cycles. Set `hatch_cycles` to 0 in all 508 native species/form records (`res/pokemon/**/data.json`); 507 records changed.

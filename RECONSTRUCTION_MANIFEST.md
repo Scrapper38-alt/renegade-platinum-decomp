@@ -258,3 +258,8 @@ Eighteen object positions, a Fullmoon Island item state, and an item relocated t
 ## Field obstacle positions
 
 202 Cut, Rock Smash and Strength object positions on 31 maps were imported when the target and built objects matched in every other field. Target sentinel coordinates were preserved. Other object mismatches, collision, progression and emulator behavior remain open. Scoped NARC coverage: 6,115/6,492 (94.19%), not overall completion.
+
+
+## Ravaged Path and item assignments
+
+Removed 27 rocks absent in target, reproduced the four item positions and IDs, and corrected the Mt. Coronet B1F and Route 209 item assignments. Ravaged Path event member 247 matches byte-for-byte. One missing and one extra visible item object remain in maps requiring NPC/script reconstruction. Runtime is untested. Scoped NARC coverage: 6,116/6,492 (94.21%), not overall completion.

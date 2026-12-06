@@ -243,3 +243,8 @@ After a successful full ROM build (SHA-1 `62447fee953fc9f03041591cbda89a0cee2132
 ## Field obstacle positions
 
 Full ROM build succeeded (SHA-1 `8f8dba1f3526b2640207a0c82847546b16f57a82`). The importer check finds no remaining position-only differences among same-index Cut, Rock Smash and Strength objects whose other fields already match the target. 202 positions across 31 maps were imported. Objects with other field or ID differences are excluded. Existing hidden-item and 20-tree data checks pass; movement, collisions, HMs and progression remain untested in emulator. Scoped NARC coverage: 6,115/6,492 = 94.19%, 377 mismatches, 32 unavailable target indices excluded.
+
+
+## Ravaged Path and visible item objects
+
+Full ROM build succeeded (SHA-1 `db16e0540e107d199a3be6a9554ae8363a155a9f`). Ravaged Path event member 247 is byte-identical to target. Serialized visible-item comparison finds one missing and one extra object; these are coupled to remaining NPC/script work. Hidden item, honey tree and item assignment data checks pass. No emulator tests. Scoped NARC audit: 6,116/6,492 = 94.21%; 376 mismatches, 32 unavailable target indices excluded.

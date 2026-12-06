@@ -44,8 +44,8 @@
         },
         {
             "hidden_item": "FLAG_OBTAINED_HIDDEN_MT_CORONET_4F_ROOMS_1_AND_2_STONE_PLATE",
-            "x": 59,
-            "z": 3,
+            "x": 999,
+            "z": 999,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         },

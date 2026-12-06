@@ -16,8 +16,8 @@
         },
         {
             "hidden_item": "FLAG_OBTAINED_HIDDEN_STARK_MOUNTAIN_ROOM_2_FLAME_PLATE",
-            "x": 5,
-            "z": 48,
+            "x": 0,
+            "z": 0,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         },

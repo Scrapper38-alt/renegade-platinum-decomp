@@ -228,3 +228,8 @@ Full ROM build succeeded (SHA-1 `633692e12a025565c7cb77de92072be29a435eee`). `py
 ## Visible item assignments
 
 The full ROM build succeeded (SHA-1 `ba898384511baab572345eaffed0515514341c31`). All 327 target visible-item assignments match the built assignments; the complete `scr_seq.narc` member 404 is byte-identical (8,396 bytes). The importer check reports zero residual source mismatches. This does not verify map placements, hidden items, other gifts or gameplay runtime. NARC audit: 6,105/6,492 = 94.04%, 387 mismatches and 32 invalid/unavailable indices excluded.
+
+
+## Hidden-item table and map events
+
+Full ROM build succeeded (SHA-1 `96f163f43c4ea73971d819e4e8000cee97b60301`). The hidden-item verifier found zero mismatches among 257 ARM9 records and hidden-item event multisets across 534 map members. Event ordering is ignored by the verifier. Non-hidden map events, practical reachability and runtime behavior are not established. Scoped NARC coverage: 6,106/6,492 = 94.05%, 386 mismatches and 32 unavailable target indices excluded.

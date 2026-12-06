@@ -474,7 +474,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "ba898384511baab572345eaffed0515514341c31",
+    "rom_sha1": "96f163f43c4ea73971d819e4e8000cee97b60301",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -488,7 +488,7 @@
   "latest_rom_comparison": {
     "report_outside_git": ".toolchain/tmp/target-vs-current-event-batch.json (previous build)",
     "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
-    "extracted_build_fs_outside_git": ".toolchain/tmp/current-visible-items",
+    "extracted_build_fs_outside_git": ".toolchain/tmp/current-hidden-events",
     "narc_report_outside_git": ".toolchain/tmp/target-vs-current-encounter-narc.json (previous build)",
     "changed_named_paths": 23,
     "changed_fat_entries": 305,
@@ -500,7 +500,7 @@
     "narc_archives_parsed": 22,
     "archives_with_member_changes": 15,
     "raw_changed_members": "495 in previous build; not refreshed",
-    "rom_sha1": "ba898384511baab572345eaffed0515514341c31",
+    "rom_sha1": "96f163f43c4ea73971d819e4e8000cee97b60301",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964
@@ -532,10 +532,10 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6105,
+    "matched_members": 6106,
     "target_changed_members_compared": 6492,
-    "percent": 94.04,
-    "scope": "Fresh full ROM build ba898384511baab572345eaffed0515514341c31; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
+    "percent": 94.05,
+    "scope": "Fresh full ROM build 96f163f43c4ea73971d819e4e8000cee97b60301; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
     "limitations": "NARC payload byte identity only, not overall implementation completion. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
   },
   "latest_source_batch": {
@@ -714,5 +714,15 @@
     "target_member_equal": true,
     "runtime_verified": false,
     "rom_sha1": "ba898384511baab572345eaffed0515514341c31"
+  },
+  "latest_hidden_items_batch": {
+    "updated_positions": 8,
+    "removed_events": 2,
+    "target_equal_item_records": 257,
+    "maps_checked": 534,
+    "hidden_event_mismatch_maps": 0,
+    "event_order_compared": false,
+    "runtime_verified": false,
+    "rom_sha1": "96f163f43c4ea73971d819e4e8000cee97b60301"
   }
 }

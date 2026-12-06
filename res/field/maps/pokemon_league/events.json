@@ -2,8 +2,8 @@
     "bg_events": [
         {
             "hidden_item": "FLAG_OBTAINED_HIDDEN_POKEMON_LEAGUE_SKY_PLATE",
-            "x": 842,
-            "z": 580,
+            "x": 0,
+            "z": 0,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         },

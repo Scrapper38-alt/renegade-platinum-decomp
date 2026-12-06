@@ -7,13 +7,6 @@
             "z": 38,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_NORTH"
-        },
-        {
-            "hidden_item": "FLAG_OBTAINED_HIDDEN_GREAT_MARSH_2_TOXIC_PLATE",
-            "x": 90,
-            "z": 39,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
         }
     ],
     "object_events": [

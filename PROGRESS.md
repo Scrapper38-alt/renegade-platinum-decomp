@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `ba898384511baab572345eaffed0515514341c31`.
+- Current full US Rev 0 ROM build SHA-1: `96f163f43c4ea73971d819e4e8000cee97b60301`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -270,3 +270,10 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 - Imported 110 changed item/quantity assignments from target `scr_seq.narc` member 404 into `res/field/scripts/visible_items.s`. Among them, 57 change a one-item quantity to 99 and 53 retain the quantity while changing the item. Existing script labels remain stable.
 - `tools/renegade/import_visible_items.py` reproduces and checks all 327 target assignments. After a successful full build, all 327 compiled assignments and the complete 8,396-byte visible-item script member match target bytes. Map item placement, hidden items, other item rewards and runtime remain separate unfinished work.
 - ROM SHA-1 `ba898384511baab572345eaffed0515514341c31`; fresh three-way NARC coverage 6,105/6,492 = 94.04%, 387 comparable mismatches and 32 unavailable target entries excluded. This is not a total completion percentage.
+
+
+## Hidden item map events
+
+- Updated eight hidden-item positions and removed two background events absent from target map records. Target coordinates 0,0 and 999,999 were retained as encoded; these relocations need gameplay validation.
+- `tools/renegade/verify_hidden_items.py` compares all 257 built hidden-item table entries with target ARM9 and the hidden-item event multisets in all 534 map members. All match. This excludes non-hidden events, other items and runtime reachability.
+- Full build succeeded (SHA-1 `96f163f43c4ea73971d819e4e8000cee97b60301`); scoped NARC coverage is 6,106/6,492 = 94.05%, with 386 valid mismatches and 32 unavailable target entries excluded. This is not an overall completion percentage.

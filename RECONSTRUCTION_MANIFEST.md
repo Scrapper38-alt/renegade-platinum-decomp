@@ -243,3 +243,8 @@ Twenty additional immediate honey encounters are represented in native map sourc
 ## Visible item assignment reconstruction
 
 The target visible-item script assignments are reproduced in native source: 110 assignments changed, including 57 quantity changes from 1 to 99. All 327 built assignments and full script member 404 match the target byte-for-byte. Placement, other reward scripts and runtime behavior remain to be verified. Scoped NARC coverage: 6,105/6,492 (94.04%), not total completion.
+
+
+## Hidden item positions and tables
+
+Eight hidden-item positions and two removals were reconciled with target map events. All 257 generated hidden-item table records and the hidden-event multisets of 534 maps now match reference data. Some target positions are 0,0 or 999,999; reachability and emulator behavior are untested. Scoped NARC coverage: 6,106/6,492 (94.05%), not overall completion.

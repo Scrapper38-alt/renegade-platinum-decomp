@@ -233,3 +233,8 @@ The full ROM build succeeded (SHA-1 `ba898384511baab572345eaffed0515514341c31`).
 ## Hidden-item table and map events
 
 Full ROM build succeeded (SHA-1 `96f163f43c4ea73971d819e4e8000cee97b60301`). The hidden-item verifier found zero mismatches among 257 ARM9 records and hidden-item event multisets across 534 map members. Event ordering is ignored by the verifier. Non-hidden map events, practical reachability and runtime behavior are not established. Scoped NARC coverage: 6,106/6,492 = 94.05%, 386 mismatches and 32 unavailable target indices excluded.
+
+
+## Visible item object positions
+
+After a successful full ROM build (SHA-1 `62447fee953fc9f03041591cbda89a0cee213294`), comparison by map and visible-item script ID found eight differing objects, one missing and one extra target object across five maps. The comparison covers serialized objects, not event usability or map collision. Runtime was not tested. Scoped NARC coverage: 6,107/6,492 = 94.07%; 385 mismatches and 32 unavailable target indices excluded.

@@ -248,3 +248,8 @@ The target visible-item script assignments are reproduced in native source: 110 
 ## Hidden item positions and tables
 
 Eight hidden-item positions and two removals were reconciled with target map events. All 257 generated hidden-item table records and the hidden-event multisets of 534 maps now match reference data. Some target positions are 0,0 or 999,999; reachability and emulator behavior are untested. Scoped NARC coverage: 6,106/6,492 (94.05%), not overall completion.
+
+
+## Visible item positions
+
+Eighteen object positions, a Fullmoon Island item state, and an item relocated to the Mansion Office were matched to target event records. Eight changed, one missing and one extra visible-item object remain across five maps; runtime and accessibility are untested. Scoped NARC coverage: 6,107/6,492 (94.07%), not overall completion.

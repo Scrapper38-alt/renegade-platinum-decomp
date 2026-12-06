@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `96f163f43c4ea73971d819e4e8000cee97b60301`.
+- Current full US Rev 0 ROM build SHA-1: `62447fee953fc9f03041591cbda89a0cee213294`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -277,3 +277,10 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 - Updated eight hidden-item positions and removed two background events absent from target map records. Target coordinates 0,0 and 999,999 were retained as encoded; these relocations need gameplay validation.
 - `tools/renegade/verify_hidden_items.py` compares all 257 built hidden-item table entries with target ARM9 and the hidden-item event multisets in all 534 map members. All match. This excludes non-hidden events, other items and runtime reachability.
 - Full build succeeded (SHA-1 `96f163f43c4ea73971d819e4e8000cee97b60301`); scoped NARC coverage is 6,106/6,492 = 94.05%, with 386 valid mismatches and 32 unavailable target entries excluded. This is not an overall completion percentage.
+
+
+## Visible-item object positions
+
+- Updated 18 reference-matched item positions without changing object IDs; aligned the Fullmoon Island item flag/coordinates and added the reference-positioned Mansion Office item that shares the original item flag. Includes target-disabled coordinates 0,0 and 999,999.
+- A target/build comparison keyed by visible-item script ID finds eight changed objects, one missing object and one extra object across five maps: Mt. Coronet 1F tunnel room, Mt. Coronet B1F, Victory Road 2F, Ravaged Path and Route 209. These depend on remaining map-object and ID changes; full reachability and runtime behavior are untested.
+- Full build succeeded (SHA-1 `62447fee953fc9f03041591cbda89a0cee213294`); scoped NARC coverage is 6,107/6,492 = 94.07%, with 385 valid mismatches and 32 unavailable target entries excluded. This is not an overall completion percentage.

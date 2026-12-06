@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "faca7c91d7df2bc33553e2ac24d012adabef2945",
-      "build": "Fresh full US Rev 0 ROM build succeeded after the Route 214 NPC script reconstruction and shared Honey Tree selector.",
-      "validation": "Fresh scoped NARC audit: 6,192/6,492 valid target-changed members are byte-identical (95.38%); 300 differ and 32 invalid/unavailable target indices are excluded. Route 214 event member 366 and Maniac Tunnel member 489 match exactly; Route 214 script member 466 is 523 bytes versus 536 target bytes. Runtime and save compatibility were not tested."
+      "sha1": "42c8de0a6e159d542b3d6417df06e7a6c2d49819",
+      "build": "Fresh full US Rev 0 ROM build succeeded after the Route 214 NPC scripts reached byte identity.",
+      "validation": "Fresh scoped NARC audit: 6,193/6,492 valid target-changed members are byte-identical (95.39%); 299 differ and 32 invalid/unavailable target indices are excluded. Route 214 event member 366, Route 214 script member 466 (all 536 bytes), and Maniac Tunnel event member 489 match exactly. Runtime and save compatibility were not tested."
     }
   },
   "categories": [
@@ -488,34 +488,34 @@
     }
   },
   "latest_rom_comparison": {
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route214-shared-script.json",
-    "rom_sha1": "faca7c91d7df2bc33553e2ac24d012adabef2945",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route214-exact-script.json",
+    "rom_sha1": "42c8de0a6e159d542b3d6417df06e7a6c2d49819",
     "full_rom_build": true,
-    "matched_members": 6192,
+    "matched_members": 6193,
     "compared_members": 6492,
-    "percent": 95.38,
-    "mismatched_members": 300,
+    "percent": 95.39,
+    "mismatched_members": 299,
     "invalid_or_unavailable_target_indices_excluded": 32
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6192,
+    "matched_members": 6193,
     "target_changed_members_compared": 6492,
-    "percent": 95.38,
-    "scope": "Fresh US Rev 0 build faca7c91d7df2bc33553e2ac24d012adabef2945 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 300 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Route 214 script member 466 is not byte-identical. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 95.39,
+    "scope": "Fresh US Rev 0 build 42c8de0a6e159d542b3d6417df06e7a6c2d49819 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 299 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "route214_npc_scripts_and_shared_honey_tree_selector",
-    "rom_sha1": "faca7c91d7df2bc33553e2ac24d012adabef2945",
+    "rom_sha1": "42c8de0a6e159d542b3d6417df06e7a6c2d49819",
     "exact_event_members": [
       366,
       489
     ],
-    "script_member": 466,
-    "script_member_exact": false,
-    "script_member_rebuilt_bytes": 523,
-    "script_member_target_bytes": 536,
+    "exact_script_members": [
+      466
+    ],
+    "script_member_bytes": 536,
     "runtime_verified": false,
     "save_compatibility_verified": false
   },

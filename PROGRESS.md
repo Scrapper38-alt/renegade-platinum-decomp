@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `faca7c91d7df2bc33553e2ac24d012adabef2945`.
+- Current full US Rev 0 ROM build SHA-1: `42c8de0a6e159d542b3d6417df06e7a6c2d49819`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -446,9 +446,9 @@ Changed the target object's graphics from Buneary to Happiny. Hearthome City eve
 
 ## Route 214 Maniac Tunnel entrance
 
-Removed the two Unown-count-dependent Ruin Maniac Cave entrances from Route 214, leaving the target Maniac Tunnel warp. Route 214's target NPC records, three warp records, and event callback indices now match target member 366 byte-for-byte; Maniac Tunnel member 489 also matches. The old cave maps remain in the archive with their target raw destination warp value 4. The map compiler now accepts a numeric `dest_warp_id` for this orphaned target reference. Full ROM build SHA-1: `43ae477c333559c08d47e0741b4569f95738da5d`. Scoped NARC coverage is 6,192/6,492 (**95.38%**); 300 valid target-changed members remain different, excluding 32 invalid/unavailable target indices. Route 214's full script behavior and runtime remain unverified.
+Removed the two Unown-count-dependent Ruin Maniac Cave entrances from Route 214, leaving the target Maniac Tunnel warp. Route 214's target NPC records, three warp records, and event callback indices now match target member 366 byte-for-byte; Maniac Tunnel member 489 also matches. The old cave maps remain in the archive with their target raw destination warp value 4. The map compiler now accepts a numeric `dest_warp_id` for this orphaned target reference. Full ROM build SHA-1: `43ae477c333559c08d47e0741b4569f95738da5d`. At that checkpoint, scoped NARC coverage was 6,192/6,492 (**95.38%**); 300 valid target-changed members differed, excluding 32 invalid/unavailable target indices. Route 214 script behavior and runtime were unverified.
 
 
 ## Route 214 NPC scripts
 
-Added the Black Belt's one-time Choice Band gift, the Artist's dialogue, and the Psyduck cry/dialogue as native map scripts. The Honey Tree species selection is now a shared subroutine, matching the target script table's eight entry offsets. A fresh full build succeeded (SHA-1 `faca7c91d7df2bc33553e2ac24d012adabef2945`). The scoped NARC payload audit remains 6,192/6,492 (**95.38%**); Route 214 script member 466 is still 523 bytes versus 536 target bytes and is not an exact match. Event member 366 and Maniac Tunnel member 489 remain exact. Runtime behavior is untested.
+Added the Black Belt's one-time Choice Band gift, the Artist's dialogue, and the Psyduck cry/dialogue as native map scripts. The Honey Tree species selection is now a shared subroutine, matching the target script table's eight entry offsets. A fresh full build succeeded (SHA-1 `42c8de0a6e159d542b3d6417df06e7a6c2d49819`). The scoped NARC payload audit is 6,193/6,492 (**95.39%**); Route 214 script member 466 matches all 536 target bytes. Event member 366 and Maniac Tunnel member 489 also match exactly. Runtime behavior is untested.

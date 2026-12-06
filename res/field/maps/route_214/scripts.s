@@ -94,39 +94,43 @@ Route214_Psyduck:
 RenegadeHoneyTree_route_214_NoHoney:
     Message Route214_Text_Imported_004
     WaitButton
-RenegadeHoneyTree_route_214_Cancel:
     CloseMessage
     ReleaseAll
     End
 
-RenegadeHoneyTree_route_214_Blackout:
-    BlackOutFromBattle
+RenegadeHoneyTree_route_214_Cancel:
+    CloseMessage
     ReleaseAll
     End
 
 Route214_HoneyTree_SelectSpecies:
     GetRandom VAR_0x800C, 10
     SetVar VAR_0x8004, SPECIES_AIPOM
-    GoToIfEq VAR_0x800C, 0, Route214_HoneyTree_SelectSpeciesReturn
+    GoToIfEq VAR_0x800C, 0, Route214_HoneyTree_Return
     SetVar VAR_0x8004, SPECIES_AIPOM
-    GoToIfEq VAR_0x800C, 1, Route214_HoneyTree_SelectSpeciesReturn
+    GoToIfEq VAR_0x800C, 1, Route214_HoneyTree_Return
     SetVar VAR_0x8004, SPECIES_AIPOM
-    GoToIfEq VAR_0x800C, 2, Route214_HoneyTree_SelectSpeciesReturn
+    GoToIfEq VAR_0x800C, 2, Route214_HoneyTree_Return
     SetVar VAR_0x8004, SPECIES_VIGOROTH
-    GoToIfEq VAR_0x800C, 3, Route214_HoneyTree_SelectSpeciesReturn
+    GoToIfEq VAR_0x800C, 3, Route214_HoneyTree_Return
     SetVar VAR_0x8004, SPECIES_VIGOROTH
-    GoToIfEq VAR_0x800C, 4, Route214_HoneyTree_SelectSpeciesReturn
+    GoToIfEq VAR_0x800C, 4, Route214_HoneyTree_Return
     SetVar VAR_0x8004, SPECIES_BUTTERFREE
-    GoToIfEq VAR_0x800C, 5, Route214_HoneyTree_SelectSpeciesReturn
+    GoToIfEq VAR_0x800C, 5, Route214_HoneyTree_Return
     SetVar VAR_0x8004, SPECIES_BUTTERFREE
-    GoToIfEq VAR_0x800C, 6, Route214_HoneyTree_SelectSpeciesReturn
+    GoToIfEq VAR_0x800C, 6, Route214_HoneyTree_Return
     SetVar VAR_0x8004, SPECIES_BEEDRILL
-    GoToIfEq VAR_0x800C, 7, Route214_HoneyTree_SelectSpeciesReturn
+    GoToIfEq VAR_0x800C, 7, Route214_HoneyTree_Return
     SetVar VAR_0x8004, SPECIES_BEEDRILL
-    GoToIfEq VAR_0x800C, 8, Route214_HoneyTree_SelectSpeciesReturn
+    GoToIfEq VAR_0x800C, 8, Route214_HoneyTree_Return
     SetVar VAR_0x8004, SPECIES_MUNCHLAX
 Route214_HoneyTree_SelectSpeciesReturn:
     Return
+
+RenegadeHoneyTree_route_214_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
 
 Route214_BlackBelt_FocusBandAlreadyReceived:
     Message Route214_Text_Imported_006
@@ -134,6 +138,10 @@ Route214_BlackBelt_FocusBandAlreadyReceived:
     CloseMessage
     ReleaseAll
     End
+Route214_HoneyTree_Return:
+    Return
 
+    .balign 2, 0
 Route214_ArtistMovement:
+    FaceSouth
     EndMovement

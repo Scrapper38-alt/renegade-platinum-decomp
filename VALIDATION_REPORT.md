@@ -402,4 +402,4 @@ Removed the two Unown-count-dependent Ruin Maniac Cave entrances from Route 214 
 
 ## Route 214 NPC scripts
 
-The full US Rev 0 ROM builds successfully (SHA-1 `faca7c91d7df2bc33553e2ac24d012adabef2945`). Fresh NARC audit: 6,192/6,492 valid changed members match (**95.38%**); 300 differ and 32 invalid/unavailable target indices are excluded. Route 214 event member 366 and Maniac Tunnel event member 489 match exactly. Script member 466 contains the new native NPC handlers and shared Honey Tree selector but remains 523 bytes versus 536 in the target; exact script equivalence and emulator behavior are unverified.
+The full US Rev 0 ROM builds successfully (SHA-1 `42c8de0a6e159d542b3d6417df06e7a6c2d49819`). Fresh NARC audit: 6,193/6,492 valid changed members match (**95.39%**); 299 differ and 32 invalid/unavailable target indices are excluded. Route 214 event member 366 and Maniac Tunnel event member 489 match exactly. Script member 466 matches all 536 target bytes, including the native NPC handlers and shared Honey Tree selector. Emulator behavior remains unverified.

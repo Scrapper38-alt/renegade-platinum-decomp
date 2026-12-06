@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "b1fa7a64c498f4a7f8177f109e0bfe9206764317",
-      "build": "Fresh full US Rev 0 ROM build succeeded after matching the Route 210 North counterpart's five approach paths and heal sequence.",
-      "validation": "All 183 pl_enc_data members match byte-for-byte. Route 210 North event member 349 has target-matching healer object 26, counterpart placeholder 27, and coordinate trigger records. The counterpart spawns at (489, 530); its five movement payloads and SEQ_ASA healing fanfare ID 0x048E match the reference. Route 211 East event member 352 has target-matching collector 22, Entei portal 23, and coordinate trigger records. Fresh three-way NARC audit: 6,119/6,492 target-changed valid members byte-identical (94.25%); 32 invalid/unavailable target indices are excluded. Full Route 210 script/control-flow equivalence, runtime, and save compatibility remain untested."
+      "sha1": "cfd579756a745013dcece4b4532393760fb3f9b8",
+      "build": "Fresh full US Rev 0 ROM build succeeded after matching the Route 210 North counterpart's approach, healing, and retreat sequences.",
+      "validation": "All 183 pl_enc_data members match byte-for-byte. Route 210 North event member 349 has target-matching healer object 26, counterpart placeholder 27, and coordinate trigger records. The counterpart spawns at (489, 530); its five approach and five retreat movement payloads and SEQ_ASA healing fanfare ID 0x048E match the reference. Route 211 East event member 352 has target-matching collector 22, Entei portal 23, and coordinate trigger records. Fresh three-way NARC audit: 6,119/6,492 target-changed valid members byte-identical (94.25%); 32 invalid/unavailable target indices are excluded. Full Route 210 script equivalence, runtime, and save compatibility remain untested."
     }
   },
   "categories": [
@@ -535,7 +535,7 @@
     "matched_members": 6119,
     "target_changed_members_compared": 6492,
     "percent": 94.25,
-    "scope": "Fresh full ROM build b1fa7a64c498f4a7f8177f109e0bfe9206764317; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
+    "scope": "Fresh full ROM build cfd579756a745013dcece4b4532393760fb3f9b8; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
     "limitations": "NARC payload byte identity only, not overall implementation completion. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
   },
   "latest_source_batch": {
@@ -812,6 +812,7 @@
     "route_210_release_event_source_implemented": true,
     "route_210_release_event_semantics_verified": false,
     "route_210_target_approach_movement_payloads_exact": true,
+    "route_210_target_retreat_movement_payloads_exact": true,
     "route_210_target_heal_sequence_implemented": true,
     "route_210_release_flag_and_variables": [
       "FLAG_UNK_0x09F6",
@@ -820,7 +821,7 @@
     ],
     "runtime_verified": false,
     "save_compatibility_verified": false,
-    "rom_sha1": "b1fa7a64c498f4a7f8177f109e0bfe9206764317"
+    "rom_sha1": "cfd579756a745013dcece4b4532393760fb3f9b8"
   },
   "latest_route210_release_batch": {
     "map_event_member": 349,
@@ -834,9 +835,10 @@
     "release_variables": ["0x40EC", "0x406D"],
     "counterpart_start_position": [489, 530],
     "approach_movement_payloads_exact": true,
+    "retreat_movement_payloads_exact": true,
     "heal_sequence": "fade out, SEQ_ASA (0x048E), heal party, fade in",
     "full_script_exact": false,
     "runtime_verified": false,
-    "rom_sha1": "b1fa7a64c498f4a7f8177f109e0bfe9206764317"
+    "rom_sha1": "cfd579756a745013dcece4b4532393760fb3f9b8"
   }
 }

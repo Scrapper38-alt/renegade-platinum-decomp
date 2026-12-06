@@ -207,7 +207,12 @@ Route210North_DawnWon:
 Route210North_FinishCounterpartEvent:
     WaitButton
     CloseMessage
-    RemoveObject LOCALID_ROUTE_210_NORTH_COUNTERPART
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    CallIfEq VAR_0x8005, 528, Route210North_Depart528
+    CallIfEq VAR_0x8005, 529, Route210North_Depart529
+    CallIfEq VAR_0x8005, 530, Route210North_Depart530
+    CallIfEq VAR_0x8005, 531, Route210North_Depart531
+    CallIfEq VAR_0x8005, 532, Route210North_Depart532
     SetVar VAR_UNUSED_0x40EC, 1
     SetVar VAR_UNUSED_0x406D, 1
     SetFlag FLAG_UNK_0x09F6
@@ -218,6 +223,31 @@ Route210North_Blackout:
     BlackOutFromBattle
     ReleaseAll
     End
+
+Route210North_Depart528:
+    ApplyMovement LOCALID_ROUTE_210_NORTH_COUNTERPART, Route210North_Movement_Depart528
+    WaitMovement
+    Return
+
+Route210North_Depart529:
+    ApplyMovement LOCALID_ROUTE_210_NORTH_COUNTERPART, Route210North_Movement_Depart529
+    WaitMovement
+    Return
+
+Route210North_Depart530:
+    ApplyMovement LOCALID_ROUTE_210_NORTH_COUNTERPART, Route210North_Movement_Depart530
+    WaitMovement
+    Return
+
+Route210North_Depart531:
+    ApplyMovement LOCALID_ROUTE_210_NORTH_COUNTERPART, Route210North_Movement_Depart531
+    WaitMovement
+    Return
+
+Route210North_Depart532:
+    ApplyMovement LOCALID_ROUTE_210_NORTH_COUNTERPART, Route210North_Movement_Depart532
+    WaitMovement
+    Return
 
     .balign 4, 0
 
@@ -247,4 +277,32 @@ Route210North_Movement_Approach532:
     WalkNormalWest 3
     WalkNormalSouth 2
     WalkNormalWest 2
+    EndMovement
+
+Route210North_Movement_Depart528:
+    WalkNormalEast 3
+    WalkNormalSouth 2
+    WalkNormalEast 5
+    EndMovement
+
+Route210North_Movement_Depart529:
+    WalkNormalEast 3
+    WalkNormalSouth 1
+    WalkNormalEast 5
+    EndMovement
+
+Route210North_Movement_Depart530:
+    WalkNormalEast 8
+    EndMovement
+
+Route210North_Movement_Depart531:
+    WalkNormalEast 3
+    WalkNormalNorth 1
+    WalkNormalEast 5
+    EndMovement
+
+Route210North_Movement_Depart532:
+    WalkNormalEast 3
+    WalkNormalNorth 2
+    WalkNormalEast 5
     EndMovement

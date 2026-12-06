@@ -522,3 +522,7 @@ Eterna City event member 64 now matches the target, including the hidden male Gr
 ## Eterna City Galactic Grunt handler
 
 Implemented slot 29's Forest Badge check, no-badge response, trainer 939 battle, loss exit, and post-victory text/removal/fade flow. The US Rev 0 ROM builds successfully with SHA-1 `657bb4246a29fc95972cb87325e1ec125bd89afc`. The target event member 64 remains exact; script member 71 is not byte-identical because the whole Eterna script archive payload still differs. Fresh scoped audit remains 6,217/6,492 (**95.76%**) exact NARC payloads, with 275 valid mismatches and 32 unavailable target entries excluded. Runtime and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-grunt-handler.json`.
+
+## Turnback Cave pillar-room and Ruin Maniac events
+
+All 18 Turnback Cave pillar-room event members (263–265, 494–508) now match the target after removing the source-only object events and retaining four target warps per map. Ruin Maniac Cave Short/Long return warp IDs are now 2/3; event members 275 and 488 match byte-for-byte. The US Rev 0 ROM builds successfully with SHA-1 `6858314f4250a80a31cb626b9693fd7a0039c9e2`. Scoped exact changed-NARC coverage is 6,235/6,492 (**96.04%**), with 257 valid mismatches and 32 unavailable target entries excluded. The two Ruin Maniac members are unchanged from clean Platinum and are outside the changed-member denominator. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-ruin-maniac-warps.json`.

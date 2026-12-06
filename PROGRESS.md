@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `657bb4246a29fc95972cb87325e1ec125bd89afc`.
+- Current full US Rev 0 ROM build SHA-1: `6858314f4250a80a31cb626b9693fd7a0039c9e2`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -456,7 +456,7 @@ Changed the target object's graphics from Buneary to Happiny. Hearthome City eve
 
 ## Route 214 Maniac Tunnel entrance
 
-Removed the two Unown-count-dependent Ruin Maniac Cave entrances from Route 214, leaving the target Maniac Tunnel warp. Route 214's target NPC records, three warp records, and event callback indices now match target member 366 byte-for-byte; Maniac Tunnel member 489 also matches. The old cave maps remain in the archive with their target raw destination warp value 4. The map compiler now accepts a numeric `dest_warp_id` for this orphaned target reference. Full ROM build SHA-1: `43ae477c333559c08d47e0741b4569f95738da5d`. At that checkpoint, scoped NARC coverage was 6,192/6,492 (**95.38%**); 300 valid target-changed members differed, excluding 32 invalid/unavailable target indices. Route 214 script behavior and runtime were unverified.
+Removed the two Unown-count-dependent Ruin Maniac Cave entrances from Route 214, leaving the target Maniac Tunnel warp. Route 214's target NPC records, three warp records, and event callback indices now match target member 366 byte-for-byte; Maniac Tunnel member 489 also matches. At that earlier checkpoint the old cave maps used destination warp value 4; a later byte audit corrected the Short Cave return warp to ID 2 and the Long Cave return warp to ID 3, making both event members exact. The map compiler accepts numeric `dest_warp_id` values for these references. At that earlier checkpoint scoped NARC coverage was 6,192/6,492 (**95.38%**); 300 valid target-changed members differed, excluding 32 invalid/unavailable target indices. Route 214 script behavior and runtime were unverified.
 
 
 ## Route 214 NPC scripts
@@ -571,3 +571,7 @@ Added the target's hidden Grunt at `(305,520)` with flag `0x0A28`, local ID 34, 
 ## Eterna City Galactic Grunt handler
 
 Replaced the slot-29 `End` placeholder with the Forest Badge gate, target no-badge dialogue, trainer 939 battle, loss return, and win path with post-battle text, fade, object removal, and hide flag `0x0A28`. The handler follows the target command flow, but the containing script archive member 71 is still not byte-identical because other script entries/layout in Eterna City differ. Full US Rev 0 ROM build SHA-1: `657bb4246a29fc95972cb87325e1ec125bd89afc`. Fresh exact changed-NARC coverage remains 6,217/6,492 (**95.76%**); 275 valid members differ and 32 unavailable target entries are excluded. This percentage measures NARC payload identity, not overall implementation completion. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-grunt-handler.json`.
+
+## Turnback Cave pillar-room events and Ruin Maniac warps
+
+Removed the 11–30 native object events from each of the 18 pillar rooms while preserving each room's four warps. All 18 target event members (263–265, 494–508) now match byte-for-byte. Corrected the Short Cave return warp to ID 2 and the Long Cave return warp to ID 3; target event members 275 and 488 now also match exactly. Full US Rev 0 ROM build SHA-1: `6858314f4250a80a31cb626b9693fd7a0039c9e2`. Scoped exact changed-NARC coverage is 6,235/6,492 (**96.04%**), with 257 valid mismatches and 32 unavailable target entries excluded. The two Ruin Maniac members are unchanged from clean Platinum and therefore do not affect that changed-member percentage. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-ruin-maniac-warps.json`.

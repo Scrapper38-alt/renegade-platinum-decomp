@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "657bb4246a29fc95972cb87325e1ec125bd89afc",
-      "build": "Full US Rev 0 ROM build succeeded after implementing the Eterna City Galactic Grunt badge-gated handler.",
-      "validation": "Fresh scoped NARC audit: 6217/6492 valid target-changed members are byte-identical (95.76%); 275 differ and 32 unavailable target entries are excluded. Eterna event member 64 matches; script member 71 remains non-identical. Runtime and save compatibility are untested."
+      "sha1": "6858314f4250a80a31cb626b9693fd7a0039c9e2",
+      "build": "Full US Rev 0 ROM build succeeded after the Turnback Cave event and Ruin Maniac warp corrections.",
+      "validation": "Fresh scoped NARC audit: 6235/6492 valid target-changed members are byte-identical (96.04%); 257 differ and 32 unavailable target entries are excluded. All 18 Turnback pillar-room event members are exact; Ruin Maniac event members 275 and 488 are exact."
     }
   },
   "categories": [
@@ -488,41 +488,75 @@
     }
   },
   "latest_rom_comparison": {
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-eterna-grunt-handler.json",
-    "rom_sha1": "657bb4246a29fc95972cb87325e1ec125bd89afc",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-ruin-maniac-warps.json",
+    "rom_sha1": "6858314f4250a80a31cb626b9693fd7a0039c9e2",
     "full_rom_build": true,
-    "matched_members": 6217,
+    "matched_members": 6235,
     "compared_members": 6492,
-    "percent": 95.76,
-    "mismatched_members": 275,
+    "percent": 96.04,
+    "mismatched_members": 257,
     "invalid_or_unavailable_target_indices_excluded": 32
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6217,
+    "matched_members": 6235,
     "target_changed_members_compared": 6492,
-    "percent": 95.76,
-    "scope": "Fresh US Rev 0 build 657bb4246a29fc95972cb87325e1ec125bd89afc compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 275 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.04,
+    "scope": "Fresh US Rev 0 build 6858314f4250a80a31cb626b9693fd7a0039c9e2 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 257 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "eterna_city_galactic_grunt_badge_battle_handler",
-    "rom_sha1": "657bb4246a29fc95972cb87325e1ec125bd89afc",
-    "source": "res/field/maps/eterna_city/scripts.s",
-    "target_event_member": 64,
-    "target_event_member_bytes": true,
-    "target_script_member": 71,
-    "script_member_exact": false,
-    "implemented": [
-      "Forest Badge gate",
-      "no-badge dialogue",
-      "trainer 939 battle",
-      "loss return",
-      "win dialogue and Grunt removal"
+    "name": "turnback_pillar_room_events_and_ruin_maniac_return_warps",
+    "rom_sha1": "6858314f4250a80a31cb626b9693fd7a0039c9e2",
+    "source_files": [
+      "res/field/maps/turnback_cave_pillar_1_room_1/events.json",
+      "res/field/maps/turnback_cave_pillar_1_room_2/events.json",
+      "res/field/maps/turnback_cave_pillar_1_room_3/events.json",
+      "res/field/maps/turnback_cave_pillar_1_room_4/events.json",
+      "res/field/maps/turnback_cave_pillar_1_room_5/events.json",
+      "res/field/maps/turnback_cave_pillar_1_room_6/events.json",
+      "res/field/maps/turnback_cave_pillar_2_room_1/events.json",
+      "res/field/maps/turnback_cave_pillar_2_room_2/events.json",
+      "res/field/maps/turnback_cave_pillar_2_room_3/events.json",
+      "res/field/maps/turnback_cave_pillar_2_room_4/events.json",
+      "res/field/maps/turnback_cave_pillar_2_room_5/events.json",
+      "res/field/maps/turnback_cave_pillar_2_room_6/events.json",
+      "res/field/maps/turnback_cave_pillar_3_room_1/events.json",
+      "res/field/maps/turnback_cave_pillar_3_room_2/events.json",
+      "res/field/maps/turnback_cave_pillar_3_room_3/events.json",
+      "res/field/maps/turnback_cave_pillar_3_room_4/events.json",
+      "res/field/maps/turnback_cave_pillar_3_room_5/events.json",
+      "res/field/maps/turnback_cave_pillar_3_room_6/events.json",
+      "res/field/maps/ruin_maniac_cave_short/events.json",
+      "res/field/maps/ruin_maniac_cave_long/events.json"
+    ],
+    "turnback_event_members_exact": [
+      263,
+      264,
+      265,
+      494,
+      495,
+      496,
+      497,
+      498,
+      499,
+      500,
+      501,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507,
+      508
+    ],
+    "ruin_maniac_event_members_exact": [
+      275,
+      488
     ],
     "runtime_verified": false,
     "save_compatibility_verified": false,
-    "notes": "Native handler reconstructed from target command flow; the shared script archive member remains byte-different."
+    "coverage_scope_note": "Ruin Maniac members 275 and 488 are unchanged from clean Platinum and excluded from the changed-member denominator."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -834,12 +868,12 @@
     "save_compatibility_verified": false
   },
   "audit_report_outside_git": {
-    "path": ".toolchain/tmp/narc-coverage-after-eterna-grunt-handler.json",
-    "matched_members": 6217,
+    "path": ".toolchain/tmp/narc-coverage-after-ruin-maniac-warps.json",
+    "matched_members": 6235,
     "compared_members": 6492,
-    "mismatched_members": 275,
+    "mismatched_members": 257,
     "excluded_unavailable_target_members": 32,
-    "percent": 95.76
+    "percent": 96.04
   },
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",

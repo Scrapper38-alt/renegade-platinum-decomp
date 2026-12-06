@@ -470,3 +470,8 @@ Added the target Shade NPC at `(790,404)` with `ACE_TRAINER_SNOW_M` graphics, so
 ## Route 227 Slythe battle event and Buck trigger
 
 Added the target Slythe NPC at `(748,280)` with `ACE_TRAINER_SNOW_F` graphics, wander movement, and script slot 6. Matched Buck and Black Belt Griffin event fields, and moved Buck's trigger to `(758,258)` with width 1 and length 3. Event member 387 is byte-identical. The source handler uses imported Route 227 text and trainer 1025 for a battle with victory, loss, and post-battle branches. Script member 489 remains non-identical; runtime and badge-reward behavior are not verified. Full US Rev 0 ROM build succeeded; SHA-1 `4551186b2783d5521969ae2bd1ef570341cc32db`. Scoped exact changed-NARC coverage is 6,241/6,492 (**96.13%**), with 251 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route227-slythe.json`.
+
+
+## Route 226 Wyver and Fire-type challenge
+
+Added Wyver and the hidden Fire Master with target graphics, flags, positions, and script slots. Event member 448 is byte-identical. The source scripts add Wyver's battle against trainer 1024 and validate a single Fire-type party member before Edmund's trainer-1044 battle. The Fire Stone reward is inferred from target dialogue; the full script member 1121 is not byte-identical, and runtime behavior is unverified. Full US Rev 0 ROM build succeeded; SHA-1 `c4b9057dc1608198600a01667b198b2b1cdf8625`. Scoped exact changed-NARC coverage is 6,242/6,492 (**96.15%**), with 250 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route226-wyver-firemaster.json`.

@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "4551186b2783d5521969ae2bd1ef570341cc32db",
-      "build": "Full US Rev 0 build succeeded after the Route 227 Slythe event batch."
+      "sha1": "c4b9057dc1608198600a01667b198b2b1cdf8625",
+      "build": "Full US Rev 0 build succeeded after the Route 226 Wyver and Fire-type challenge batch."
     }
   },
   "categories": [
@@ -487,37 +487,37 @@
     }
   },
   "latest_rom_comparison": {
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route227-slythe.json",
-    "rom_sha1": "4551186b2783d5521969ae2bd1ef570341cc32db",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route226-wyver-firemaster.json",
+    "rom_sha1": "c4b9057dc1608198600a01667b198b2b1cdf8625",
     "full_rom_build": true,
-    "matched_members": 6241,
+    "matched_members": 6242,
     "compared_members": 6492,
-    "percent": 96.13,
-    "mismatched_members": 251,
+    "percent": 96.15,
+    "mismatched_members": 250,
     "invalid_or_unavailable_target_indices_excluded": 32
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6241,
+    "matched_members": 6242,
     "target_changed_members_compared": 6492,
-    "percent": 96.13,
-    "scope": "Fresh US Rev 0 build 4551186b2783d5521969ae2bd1ef570341cc32db compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 251 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.15,
+    "scope": "Fresh US Rev 0 build c4b9057dc1608198600a01667b198b2b1cdf8625 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 250 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "route_227_slythe_battle_event",
-    "rom_sha1": "4551186b2783d5521969ae2bd1ef570341cc32db",
+    "name": "route_226_wyver_fire_type_challenge",
+    "rom_sha1": "c4b9057dc1608198600a01667b198b2b1cdf8625",
     "source": [
-      "res/field/maps/route_227/events.json",
-      "res/field/maps/route_227/scripts.s"
+      "res/field/maps/route_226/events.json",
+      "res/field/maps/route_226/scripts.s"
     ],
-    "target_event_member": 387,
+    "target_event_member": 448,
     "event_member_exact": true,
-    "target_script_member": 489,
+    "target_script_member": 1121,
     "script_member_exact": false,
     "runtime_verified": false,
     "save_compatibility_verified": false,
-    "notes": "Added target Slythe object and imported-text battle handler using trainer 1025; aligned Buck and Black Belt event fields. Badge reward semantics and exact script payload remain unverified."
+    "notes": "Added Wyver trainer 1024 and Fire Master challenge using trainer 1044 with one-Pokémon Fire-type validation. Fire Stone reward is inferred, not confirmed from target script."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -829,12 +829,12 @@
     "save_compatibility_verified": false
   },
   "audit_report_outside_git": {
-    "path": ".toolchain/tmp/narc-coverage-after-route227-slythe.json",
-    "matched_members": 6241,
+    "path": ".toolchain/tmp/narc-coverage-after-route226-wyver-firemaster.json",
+    "matched_members": 6242,
     "compared_members": 6492,
-    "mismatched_members": 251,
+    "mismatched_members": 250,
     "excluded_unavailable_target_members": 32,
-    "percent": 96.13
+    "percent": 96.15
   },
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",

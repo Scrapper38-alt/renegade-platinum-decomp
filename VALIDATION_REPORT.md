@@ -334,3 +334,8 @@ The target event records use hidden flags `0x0A30` for Mesprit, `0x0A31` for Aze
 ## Maniac Tunnel script padding
 
 The rebuilt script member 322 is now byte-identical to the 35-byte target after removing a terminal padding byte. Full ROM SHA-1: `dcbfeefbe24d18a19bc9cfce8fe1c2a34a2fdbd4`. NARC audit matches 6,146/6,492 comparable target-changed members (**94.67%**); 346 valid members differ and 32 invalid/unavailable target indices are excluded. No emulator or save test was performed.
+
+
+## Remaining one-byte script padding
+
+Removed terminal padding from script members 66 and 430. Target/build payloads are byte-identical at 83, 35, and 79 bytes for members 66, 322, and 430. Full ROM SHA-1: `19909ad313fffe63513e2b9593fefc2c85da093e`. NARC audit matches 6,148/6,492 comparable target-changed members (**94.70%**); 344 valid members still differ and 32 invalid/unavailable target indices are excluded. Runtime and save compatibility were not tested.

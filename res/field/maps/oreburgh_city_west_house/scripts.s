@@ -18,5 +18,3 @@ OreburghCityWestHouse_PokefanF:
 OreburghCityWestHouse_Pikachu:
     PokemonCryAndMessage SPECIES_PIKACHU, OreburghCityWestHouse_Text_PikachuCry
     End
-
-    .balign 4, 0

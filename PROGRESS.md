@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `dcbfeefbe24d18a19bc9cfce8fe1c2a34a2fdbd4`.
+- Current full US Rev 0 ROM build SHA-1: `19909ad313fffe63513e2b9593fefc2c85da093e`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -384,3 +384,8 @@ Changed the Mesprit, Azelf, and Uxie event hidden flags to the target values `0x
 ## Maniac Tunnel script padding
 
 Removed the terminal alignment directive that added one unused zero byte to the Ruin Maniac script. Script member 322 now matches the 35-byte target payload exactly. Full US Rev 0 build succeeded (SHA-1 `dcbfeefbe24d18a19bc9cfce8fe1c2a34a2fdbd4`). Scoped NARC coverage is 6,146/6,492 = **94.67%**; 346 valid mismatches remain and 32 unavailable target entries are excluded. This byte check does not validate runtime behavior.
+
+
+## Remaining one-byte script padding
+
+Removed terminal padding from the Oreburgh City West House and Route 204 South scripts. Members 66 (83 bytes), 322 (35 bytes), and 430 (79 bytes) now match their target payloads exactly. The full build succeeded (SHA-1 `19909ad313fffe63513e2b9593fefc2c85da093e`). Scoped NARC coverage is 6,148/6,492 = **94.70%**, with 344 valid mismatches and 32 invalid/unavailable target entries excluded. Runtime remains untested.

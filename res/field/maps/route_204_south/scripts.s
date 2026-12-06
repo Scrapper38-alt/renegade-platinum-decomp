@@ -18,5 +18,3 @@ Route204South_ArrowSignpostJubilifeCity:
 Route204South_SignboardRavagedPath:
     ShowLandmarkSign Route204South_Text_SignRavagedPath
     End
-
-    .balign 4, 0

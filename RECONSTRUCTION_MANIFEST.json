@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "78cdfde6858d69829bee0c38387fb99ec4243569",
-      "build": "Current US Rev 0 ROM builds successfully with native target-derived data and assets, including the complete Battleground object roster, trainer interactions, nurse gift/healing, Barry and Dawn/Lucas challenges, and Battle Marathon.",
-      "validation": "Fresh full build succeeds. Battleground pl_msg member 593 matches target byte-for-byte (33,748 bytes). zone_event member 433 is 604 bytes in both ROMs, with all 18 object positions, graphics, movement, flags, directions, data fields, and the warp matching; native script indices differ. scr_seq member 1101 is 6,536 bytes versus 2,432 target bytes. The Marathon selects a Dawn/Lucas trainer by player gender and starter, then Cyrus and the five League teams. The target dialogue says 24 fights but the decoded handler contains 23 trainer battles; this mismatch remains open. Runtime is untested. Fresh ROM diff: 25 changed named paths, 306 changed FAT entries, ARM7 equal, ARM9 and overlays differ. NARC diff parsed 24 archives; 18 have 764 differing members."
+      "sha1": "9a45d4e497326c37c783d199c608352bac8520f7",
+      "build": "Fresh full US Rev 0 ROM build succeeded after the generated species, item, and trainer text changes.",
+      "validation": "Fresh NitroFS extraction and target-changed NARC comparison completed; 6,016/6,492 comparable NARC members are byte-identical. Runtime and save compatibility remain untested."
     }
   },
   "categories": [
@@ -522,11 +522,11 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 5579,
-    "target_changed_members_compared": 6216,
-    "percent": 89.75,
-    "scope": "Fresh comparisons of clean Platinum, the official Renegade Platinum target, and the current build. Counts member indices present and valid in both clean and target archives where payloads differ; compares rebuilt SHA-256 with target. This excludes 308 missing or invalid indices recorded in the raw NARC changed-member count.",
-    "limitations": "This is not an overall Renegade Platinum implementation percentage. It excludes ARM9, overlays, non-NARC files, missing or invalid members, semantic equivalence, and runtime behavior. Previous coverage totals used a broader and inconsistent denominator and are not directly comparable."
+    "matched_members": 6016,
+    "target_changed_members_compared": 6492,
+    "percent": 92.67,
+    "scope": "Fresh full ROM build 9a45d4e497326c37c783d199c608352bac8520f7; clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM were freshly extracted/compared. Excludes 32 invalid or unavailable indices.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
   },
   "latest_source_batch": {
     "name": "generated_species_and_trainer_text_reconciliation",
@@ -534,7 +534,11 @@
       "species_display_names_updated": 493,
       "trainer_messages_updated": 138,
       "item_name": "Silver Powder",
-      "trainer_name_bank_entries": 1201
+      "trainer_name_bank_entries": 1201,
+      "silver_powder_names": {
+        "normal_item_name": "SilverPowder",
+        "article_name": "Silver Powder"
+      }
     },
     "generated_target_banks": {
       "393": {
@@ -555,23 +559,26 @@
         "byte_identical": false,
         "target_bytes": 24666,
         "generated_bytes": 22868
+      },
+      "392": {
+        "byte_identical": true
       }
     },
     "full_rom_build": {
-      "completed": false,
-      "last_rom_sha1": "ddb99a5889373b02a20226d3164157422ee44f88",
-      "blocker": "NitroSDK PCH build uses host GCC with unhandled Metrowerks flags."
+      "completed": true,
+      "rom_sha1": "9a45d4e497326c37c783d199c608352bac8520f7"
     },
     "packaged_rom_narc_metric": {
-      "matched_members": 5896,
+      "matched_members": 6016,
       "compared_members": 6492,
-      "percent": 90.82,
-      "note": "Last full ROM only; source updates are not yet packaged."
+      "percent": 92.67
     },
-    "expected_after_full_build_if_only_four_byte_differences_resolve": {
-      "matched_members": 5900,
-      "compared_members": 6492,
-      "percent": 90.88
+    "generated_text_archive": {
+      "target_changed_banks": 224,
+      "byte_identical_banks": 223,
+      "remaining_member": 618,
+      "remaining_decoded_messages": 1201,
+      "remaining_decoded_text_equal": true
     }
   }
 }

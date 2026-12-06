@@ -199,3 +199,11 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 - Replaced 138 trainer-message placeholders with the target dialogue in native trainer JSON. Corrected trainer-name token formatting and extended the generated name bank to the target's 1,201 entries.
 - Updated generated bank keys. The rebuilt `build/res/text/pl_msg.narc` members 393, 412, 413, and 617 match target bytes exactly. Member 618 has all 1,201 decoded strings identical to target, but its generated member remains 1,798 bytes smaller, so raw identity is unresolved.
 - The full ROM was not regenerated: SDK subproject PCH compilation invokes host GCC with unhandled Metrowerks flags (`-wrap:sdk`, `-proc`, `-sym`, `-fp`). The last full ROM remains SHA-1 `ddb99a5889373b02a20226d3164157422ee44f88`; the last measured packaged-ROM NARC metric remains 5,896/6,492 (90.82%). If the four now exact generated members are integrated, the expected scoped raw metric is 5,900/6,492 (90.88%). This remains a NARC-only byte-identity measure, not total game completion.
+
+
+## Refreshed full ROM build and NARC audit
+
+- The full target build completed successfully after the targeted data-archive build. New ROM SHA-1: `9a45d4e497326c37c783d199c608352bac8520f7`.
+- A fresh NitroFS extraction compared against clean Platinum and the Renegade target finds 6,016 of 6,492 comparable, target-changed NARC members byte-identical: **92.67%**. Thirty-two invalid or unavailable indices remain excluded. This is a NARC-only byte-identity metric, not total game completion.
+- In `pl_msg.narc`, 223 of 224 target-changed banks now match byte-for-byte; bank 618 has all 1,201 decoded strings equal while retaining a binary-size/layout mismatch.
+- The five remaining raw mismatches from the prior generated-bank audit are reduced to bank 618; bank 392 was also corrected by adding a source-level `nameWithArticle` override for Silver Powder while preserving its normal `SilverPowder` item name.

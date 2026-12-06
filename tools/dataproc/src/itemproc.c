@@ -281,8 +281,10 @@ static void ProcItem(dp_node root, const char *name)
 
 static void ProcText(dp_node root, const char *stem, size_t index)
 {
-    const char *name   = dp_string_at(root, ".name");
-    const char *plural = dp_string_at(root, ".plural");
+    const char *name            = dp_string_at(root, ".name");
+    const dp_node nameWithArticleNode = dp_try(root, ".nameWithArticle");
+    const char *nameWithArticle = dp_missing(nameWithArticleNode) ? name : dp_string(nameWithArticleNode);
+    const char *plural          = dp_string_at(root, ".plural");
 
     TextBank_PushString(T_ITEM_NAMES,        name,   "ItemNames_Text_%s", stem);
     TextBank_PushString(T_ITEM_NAMES_PLURAL, plural, "ItemNamesPlural_Text_%s", stem);
@@ -297,8 +299,8 @@ static void ProcText(dp_node root, const char *stem, size_t index)
     const dp_node article     = dp_at(root, ".article");
     const char   *prefix      = dp_type_of(article) == DP_NULL ? NULL : dp_string(article);
     char         *withArticle = prefix != NULL
-                              ? String_Format("%s {COLOR 255}%s{COLOR 0}", prefix, name)
-                              : String_Format("{COLOR 255}%s{COLOR 0}", name);
+                              ? String_Format("%s {COLOR 255}%s{COLOR 0}", prefix, nameWithArticle)
+                              : String_Format("{COLOR 255}%s{COLOR 0}", nameWithArticle);
 
     TextBank_PushString(T_ITEM_NAMES_WITH_ARTICLE, withArticle, "ItemNamesWithArticles_Text_%s", stem);
     free(withArticle);

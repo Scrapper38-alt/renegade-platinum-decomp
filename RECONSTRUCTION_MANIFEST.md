@@ -189,3 +189,8 @@ The current build matches 5,896 of 6,492 valid shared NARC member indices change
 ## Generated species and trainer text reconciliation
 
 The English names for all 493 base species and 138 trainer messages are now sourced from target data. The item source for Silver Powder was corrected. Trainer-name compression and trailing empty entries are represented in `trainerproc.c`. Rebuilt text members 393, 412, 413, and 617 are byte-identical to target. Member 618's 1,201 decoded strings are identical, but binary size/layout still differs. The full ROM build remains pending because the NitroSDK subproject passes Metrowerks flags to host GCC; the last packaged ROM remains SHA-1 `ddb99a5889373b02a20226d3164157422ee44f88`.
+
+
+## Refreshed full ROM build and NARC audit
+
+The full ROM target succeeds with SHA-1 `9a45d4e497326c37c783d199c608352bac8520f7`. Fresh byte comparison finds 6,016/6,492 valid shared NARC indices that differ between clean Platinum and the Renegade target now match (92.67%). The generated text archive matches 223/224 target-changed banks; bank 618 is decoded-text-equivalent across 1,201 entries but not byte-identical. This NARC metric is not a completion percentage for the whole game.

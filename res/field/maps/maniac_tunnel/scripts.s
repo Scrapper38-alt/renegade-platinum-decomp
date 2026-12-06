@@ -13,5 +13,3 @@ ManiacTunnel_OnTransition:
 ManiacTunnel_RuinManiac:
     NPCMessage ManiacTunnel_Text_IDugToThisWeirdPlace
     End
-
-    .balign 4, 0

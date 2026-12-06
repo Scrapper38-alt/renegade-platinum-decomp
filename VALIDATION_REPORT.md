@@ -329,3 +329,8 @@ Previous full build SHA-1: `a92bd24973a3433133a5b0605a21d2184e49649c`. The NARC 
 ## Lake guardian cavern visibility flags
 
 The target event records use hidden flags `0x0A30` for Mesprit, `0x0A31` for Azelf, and `0x0A2F` for Uxie. Native map data and supporting story scripts now set and clear those target flags; legacy hide flags remain where separate target scripts still use them. Event members 301, 304, and 307 match the target byte-for-byte. Full build SHA-1: `2f458017b339987b225e8e89166af3d5e8567adf`. Scoped NARC coverage is 6,145/6,492 = **94.65%**, with 347 valid mismatches and 32 unavailable target entries excluded. Remaining script differences, actual encounter behavior, and save compatibility are unverified.
+
+
+## Maniac Tunnel script padding
+
+The rebuilt script member 322 is now byte-identical to the 35-byte target after removing a terminal padding byte. Full ROM SHA-1: `dcbfeefbe24d18a19bc9cfce8fe1c2a34a2fdbd4`. NARC audit matches 6,146/6,492 comparable target-changed members (**94.67%**); 346 valid members differ and 32 invalid/unavailable target indices are excluded. No emulator or save test was performed.

@@ -7,7 +7,10 @@
         "special_attack": 45,
         "special_defense": 55
     },
-    "types": [ "TYPE_WATER", "TYPE_POISON" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_POISON"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 100,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_2", "EGG_GROUP_WATER_2" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_2",
+        "EGG_GROUP_WATER_2"
+    ],
     "abilities": [
         "ABILITY_INTIMIDATE",
         "ABILITY_SWIFT_SWIM"
@@ -37,26 +43,86 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_WATER_GUN"],
-                [1, "MOVE_SPIKES"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_POISON_STING"],
-                [6, "MOVE_BUBBLE"],
-                [9, "MOVE_HARDEN"],
-                [12, "MOVE_MINIMIZE"],
-                [15, "MOVE_AQUA_JET"],
-                [18, "MOVE_ROLLOUT"],
-                [21, "MOVE_TOXIC_SPIKES"],
-                [24, "MOVE_STOCKPILE"],
-                [24, "MOVE_SPIT_UP"],
-                [27, "MOVE_POISON_JAB"],
-                [30, "MOVE_REVENGE"],
-                [33, "MOVE_AQUA_TAIL"],
-                [36, "MOVE_PIN_MISSILE"],
-                [39, "MOVE_TAKE_DOWN"],
-                [42, "MOVE_DESTINY_BOND"],
-                [45, "MOVE_GUNK_SHOT"],
-                [48, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                1,
+                "MOVE_SPIKES"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_POISON_STING"
+            ],
+            [
+                6,
+                "MOVE_BUBBLE"
+            ],
+            [
+                9,
+                "MOVE_HARDEN"
+            ],
+            [
+                12,
+                "MOVE_MINIMIZE"
+            ],
+            [
+                15,
+                "MOVE_AQUA_JET"
+            ],
+            [
+                18,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                21,
+                "MOVE_TOXIC_SPIKES"
+            ],
+            [
+                24,
+                "MOVE_STOCKPILE"
+            ],
+            [
+                24,
+                "MOVE_SPIT_UP"
+            ],
+            [
+                27,
+                "MOVE_POISON_JAB"
+            ],
+            [
+                30,
+                "MOVE_REVENGE"
+            ],
+            [
+                33,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                36,
+                "MOVE_PIN_MISSILE"
+            ],
+            [
+                39,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                42,
+                "MOVE_DESTINY_BOND"
+            ],
+            [
+                45,
+                "MOVE_GUNK_SHOT"
+            ],
+            [
+                48,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -112,7 +178,7 @@
             "MOVE_POISON_JAB"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_QWILFISH",
     "footprint": {
         "has": false,
@@ -132,7 +198,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 4,
         "en": {
-            "name": "QWILFISH",
+            "name": "Qwilfish",
             "category": "Balloon Pokémon",
             "entry_text": [
                 "It shoots the poison spines on its\n",

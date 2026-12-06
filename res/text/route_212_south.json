@@ -1,5 +1,5 @@
 {
-  "key": 37243,
+  "key": 53262,
   "messages": [
     {
       "id": "Route212South_Text_CrossLogsOnBike",
@@ -46,8 +46,8 @@
     {
       "id": "Route212South_Text_SignShardsWanted",
       "en_US": [
-        "Shards Wanted\n",
-        "Pokémon Moves Taught"
+        "Tutor House\n",
+        "Pokémon moves taught for free!"
       ]
     },
     {
@@ -61,6 +61,55 @@
         "Bicycles cannot be ridden on marshy\n",
         "ground, incidentally."
       ]
+    },
+    {
+      "id": "Route212South_Text_Imported_007",
+      "en_US": [
+        "Wake: The ring is my roiling sea. ♪\n",
+        "The towering waves shaped me.\r",
+        "Crash! Crash! Crasher Wake!\n",
+        "Crash! Crash! Crasher Wake!\r",
+        "I’m the tidal wave of power to wash\n",
+        "you away!\r",
+        "Put out the fire, Crasher Wake!\n",
+        "Run from electricity, Crasher Wake!\r",
+        "Ah, ah, aaaah!\n",
+        "The ring is my sea. ♪\r"
+      ]
+    },
+    {
+      "id": "Route212South_Text_Imported_008",
+      "en_US": [
+        "Wake: Hey! You’re that Trainer I met\n",
+        "over in Veilstone City, aren’t you?\r",
+        "The nature around here is spectacular,\n",
+        "wouldn’t you say?\r",
+        "Sometimes, it’s good to relax and\n",
+        "enjoy the scenery.\r",
+        "It’s also a perfect opportunity to\n",
+        "practice your singing! Ha!\r",
+        "Oh, so you’ve gotten the Cobble Badge?\n",
+        "That means you must’ve beaten Maylene.\r",
+        "In that case, I’m the next stop on\n",
+        "your journey! Guhahaha!\r",
+        "I should be getting back to my Gym.\n",
+        "I’ll see you there!\r"
+      ]
+    },
+    {
+      "id": "Route212South_Text_Imported_009",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "Route212South_Text_Imported_010",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "Route212South_Text_Imported_011",
+      "en_US": "There is a sweet scent in the air..."
     }
   ]
 }

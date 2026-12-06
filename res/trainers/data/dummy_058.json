@@ -20,15 +20,21 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 29
+            "en_US": [
+                "Here’s your money, kid!\n",
+                "We’ll get plenty more!\n"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 11
+            "en_US": [
+                "Your Pokémon are kind of cute,\n",
+                "aren’t they?\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 55
+            "en_US": "Team Galactic’s sun is setting...\n"
         }
     ]
 }

@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 45
     },
-    "types": [ "TYPE_GRASS", "TYPE_POISON" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_POISON"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 151,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_GRASS", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_GRASS",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_CHLOROPHYLL",
         "ABILITY_GLUTTONY"
@@ -37,23 +43,74 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_VINE_WHIP"],
-                [1, "MOVE_GROWTH"],
-                [1, "MOVE_ACID"],
-                [7, "MOVE_WRAP"],
-                [10, "MOVE_SLEEP_POWDER"],
-                [10, "MOVE_POISON_POWDER"],
-                [10, "MOVE_STUN_SPORE"],
-                [13, "MOVE_RAZOR_LEAF"],
-                [16, "MOVE_SWEET_SCENT"],
-                [19, "MOVE_GASTRO_ACID"],
-                [23, "MOVE_LEECH_LIFE"],
-                [27, "MOVE_POISON_JAB"],
-                [31, "MOVE_SEED_BOMB"],
-                [35, "MOVE_KNOCK_OFF"],
-                [39, "MOVE_SLAM"],
-                [43, "MOVE_WRING_OUT"],
-                [47, "MOVE_POWER_WHIP"]
+            [
+                1,
+                "MOVE_VINE_WHIP"
+            ],
+            [
+                1,
+                "MOVE_GROWTH"
+            ],
+            [
+                1,
+                "MOVE_ACID"
+            ],
+            [
+                7,
+                "MOVE_WRAP"
+            ],
+            [
+                10,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                10,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                10,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                13,
+                "MOVE_RAZOR_LEAF"
+            ],
+            [
+                16,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                19,
+                "MOVE_GASTRO_ACID"
+            ],
+            [
+                23,
+                "MOVE_LEECH_LIFE"
+            ],
+            [
+                27,
+                "MOVE_POISON_JAB"
+            ],
+            [
+                31,
+                "MOVE_SEED_BOMB"
+            ],
+            [
+                35,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                39,
+                "MOVE_SLAM"
+            ],
+            [
+                43,
+                "MOVE_WRING_OUT"
+            ],
+            [
+                47,
+                "MOVE_POWER_WHIP"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -118,7 +175,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 16,
         "en": {
-            "name": "WEEPINBELL",
+            "name": "Weepinbell",
             "category": "Flycatcher Pokémon",
             "entry_text": [
                 "A Pokémon that appears to be a\n",

@@ -7,7 +7,10 @@
         "special_attack": 40,
         "special_defense": 40
     },
-    "types": [ "TYPE_BUG", "TYPE_POISON" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_POISON"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 54,
     "ev_yields": {
@@ -26,33 +29,96 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
-    "abilities": [ "ABILITY_SWARM", "ABILITY_INSOMNIA" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
+    "abilities": [
+        "ABILITY_SWARM",
+        "ABILITY_INSOMNIA"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GREEN",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POISON_STING"],
-                [1, "MOVE_STRING_SHOT"],
-                [1, "MOVE_ABSORB"],
-                [9, "MOVE_BUG_BITE"],
-                [11, "MOVE_SCARY_FACE"],
-                [13, "MOVE_POISON_FANG"],
-                [15, "MOVE_NIGHT_SHADE"],
-                [18, "MOVE_SHADOW_SNEAK"],
-                [20, "MOVE_LEECH_LIFE"],
-                [23, "MOVE_FURY_SWIPES"],
-                [25, "MOVE_NIGHT_SLASH"],
-                [27, "MOVE_SPIDER_WEB"],
-                [29, "MOVE_POISON_JAB"],
-                [32, "MOVE_SUCKER_PUNCH"],
-                [35, "MOVE_PIN_MISSILE"],
-                [38, "MOVE_CROSS_POISON"],
-                [40, "MOVE_AGILITY"],
-                [43, "MOVE_PSYCHIC"],
-                [45, "MOVE_MEGAHORN"]
+            [
+                1,
+                "MOVE_POISON_STING"
+            ],
+            [
+                1,
+                "MOVE_STRING_SHOT"
+            ],
+            [
+                1,
+                "MOVE_ABSORB"
+            ],
+            [
+                9,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                11,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                13,
+                "MOVE_POISON_FANG"
+            ],
+            [
+                15,
+                "MOVE_NIGHT_SHADE"
+            ],
+            [
+                18,
+                "MOVE_SHADOW_SNEAK"
+            ],
+            [
+                20,
+                "MOVE_LEECH_LIFE"
+            ],
+            [
+                23,
+                "MOVE_FURY_SWIPES"
+            ],
+            [
+                25,
+                "MOVE_NIGHT_SLASH"
+            ],
+            [
+                27,
+                "MOVE_SPIDER_WEB"
+            ],
+            [
+                29,
+                "MOVE_POISON_JAB"
+            ],
+            [
+                32,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                35,
+                "MOVE_PIN_MISSILE"
+            ],
+            [
+                38,
+                "MOVE_CROSS_POISON"
+            ],
+            [
+                40,
+                "MOVE_AGILITY"
+            ],
+            [
+                43,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                45,
+                "MOVE_MEGAHORN"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -123,7 +189,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 26,
         "en": {
-            "name": "SPINARAK",
+            "name": "Spinarak",
             "category": "String Spit Pokémon",
             "entry_text": [
                 "It sets a trap by spinning a web\n",

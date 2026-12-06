@@ -1,5 +1,5 @@
 {
-  "key": 32474,
+  "key": 53262,
   "messages": [
     {
       "id": "Route209LostTower5F_Text_DontBeShyTakeIt",
@@ -14,9 +14,9 @@
       "id": "Route209LostTower5F_Text_FantinaIsARegularVisitor",
       "en_US": [
         "That Fantina...\n",
-        "It’s hard to tell what she’s thinking.\r",
-        "But she has a compassionate heart.\n",
-        "You know, she’s a regular visitor."
+        "She’s a regular visitor here.\r",
+        "I wonder if she knows of the\n",
+        "power behind the Spooky Plate."
       ]
     },
     {
@@ -53,6 +53,96 @@
         "This fog obscures everything!\r",
         "I wish this fog could be blown away like\n",
         "the doubt in my heart!"
+      ]
+    },
+    {
+      "id": "Route209LostTower5F_Text_Imported_006",
+      "en_US": [
+        "Oh, that’s an Old Charm...\n",
+        "You know of The Original One, then?\r",
+        "You know, I have one of those\n",
+        "special Plates in my possession.\r",
+        "It is known as the Spooky Plate,\n",
+        "the essence of Ghost-types.\r",
+        "I’m willing to let you take it,\n",
+        "if you’re willing to challenge me!"
+      ]
+    },
+    {
+      "id": "Route209LostTower5F_Text_Imported_007",
+      "en_US": "Splendid. Let us proceed, then.\r"
+    },
+    {
+      "id": "Route209LostTower5F_Text_Imported_008",
+      "en_US": [
+        "Come back if you decide otherwise.\n",
+        "I won’t be moving from here."
+      ]
+    },
+    {
+      "id": "Route209LostTower5F_Text_Imported_009",
+      "en_US": [
+        "Wonderful. As promised, this is yours.\n",
+        "Use it wisely.\r"
+      ]
+    },
+    {
+      "id": "Route209LostTower5F_Text_Imported_010",
+      "en_US": [
+        "It’s a rift across time and space.\r",
+        "You can feel a mystical presence\n",
+        "from the other side.\r",
+        "Do you want to link to the other side\n",
+        "with the Red Chain?"
+      ]
+    },
+    {
+      "id": "Route209LostTower5F_Text_Imported_011",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0} threw the Red Chain\n",
+        "into the rift...\r"
+      ]
+    },
+    {
+      "id": "Route209LostTower5F_Text_Imported_012",
+      "en_US": "Shaoooh!\r"
+    },
+    {
+      "id": "Route209LostTower5F_Text_Imported_013",
+      "en_US": [
+        "The rift across time and space\n",
+        "disappeared."
+      ]
+    },
+    {
+      "id": "Route209LostTower5F_Text_Imported_014",
+      "en_US": [
+        "Hello, child. Have you heard of the\n",
+        "legendary beasts of Johto?\r",
+        "They are said to embody the speed\n",
+        "of lightning, the passion of magma,\f",
+        "and the compassion of water.\r",
+        "The guardian of the sky resurrected\n",
+        "them after a great fire razed the\f",
+        "Brass Tower in Ecruteak City.\r",
+        "You know, there is a legendary artifact\n",
+        "that is known as the Rainbow Wing.\r",
+        "It’s said to be a sparkling rainbow\n",
+        "feather from the guardian itself.\r",
+        "I’d imagine the sky guardian would be\n",
+        "quite attracted to that item."
+      ]
+    },
+    {
+      "id": "Route209LostTower5F_Text_Imported_015",
+      "en_US": "The Rainbow Wing is reacting...\r"
+    },
+    {
+      "id": "Route209LostTower5F_Text_Imported_016",
+      "en_US": [
+        "Nothing happened...\r",
+        "You may need something else to link to\n",
+        "the other side of this rift."
       ]
     }
   ]

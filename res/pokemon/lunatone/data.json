@@ -7,7 +7,10 @@
         "special_attack": 100,
         "special_defense": 85
     },
-    "types": [ "TYPE_ROCK", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_ROCK",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 150,
     "ev_yields": {
@@ -26,32 +29,92 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_MINERAL", "EGG_GROUP_MINERAL" ],
-    "abilities": [ "ABILITY_LEVITATE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_MINERAL",
+        "EGG_GROUP_MINERAL"
+    ],
+    "abilities": [
+        "ABILITY_LEVITATE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_YELLOW",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_LUNAR_DANCE"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_HARDEN"],
-                [1, "MOVE_CONFUSION"],
-                [1, "MOVE_ROCK_THROW"],
-                [5, "MOVE_HYPNOSIS"],
-                [9, "MOVE_ROCK_POLISH"],
-                [13, "MOVE_PSYWAVE"],
-                [17, "MOVE_ROCK_SLIDE"],
-                [21, "MOVE_EMBARGO"],
-                [25, "MOVE_PSYCHIC"],
-                [29, "MOVE_COSMIC_POWER"],
-                [33, "MOVE_HEAL_BLOCK"],
-                [37, "MOVE_POWER_GEM"],
-                [41, "MOVE_EARTH_POWER"],
-                [45, "MOVE_ICE_BEAM"],
-                [49, "MOVE_FUTURE_SIGHT"],
-                [53, "MOVE_EXPLOSION"]
+            [
+                1,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_HARDEN"
+            ],
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                1,
+                "MOVE_ROCK_THROW"
+            ],
+            [
+                5,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                9,
+                "MOVE_ROCK_POLISH"
+            ],
+            [
+                13,
+                "MOVE_PSYWAVE"
+            ],
+            [
+                17,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                21,
+                "MOVE_EMBARGO"
+            ],
+            [
+                25,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                29,
+                "MOVE_COSMIC_POWER"
+            ],
+            [
+                33,
+                "MOVE_HEAL_BLOCK"
+            ],
+            [
+                37,
+                "MOVE_POWER_GEM"
+            ],
+            [
+                41,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                45,
+                "MOVE_ICE_BEAM"
+            ],
+            [
+                49,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                53,
+                "MOVE_EXPLOSION"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -107,7 +170,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_LUNATONE",
     "footprint": {
         "has": false,
@@ -127,7 +190,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65532,
         "en": {
-            "name": "LUNATONE",
+            "name": "Lunatone",
             "category": "Meteorite Pokémon",
             "entry_text": [
                 "Because it turns active on nights\n",

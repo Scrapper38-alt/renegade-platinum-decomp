@@ -1,5 +1,5 @@
 {
-  "key": 35842,
+  "key": 53262,
   "messages": [
     {
       "id": "ContestHallLobby_Text_OhMyHero",
@@ -21,8 +21,8 @@
       "id": "ContestHallLobby_Text_NeverSpokenAboutContests",
       "en_US": [
         "Mom: Oh, I don’t know about that.\r",
-        "I’ve never spoken to {STRVAR_1 3, 0, 0}\n",
-        "about Contests.\r",
+        "I’ve never heard {STRVAR_1 3, 0, 0} have\n",
+        "an interest in Contests.\r",
         "I’m surprised you two know each\n",
         "other, though.\r"
       ]
@@ -32,7 +32,7 @@
       "en_US": [
         "Keira: Oh, yes, that’s right!\r",
         "I need to thank you for earlier.\n",
-        "Please take this Accessory.\r"
+        "Here’s a simply dazzling stone!\r"
       ]
     },
     {
@@ -231,6 +231,10 @@
         "It’s a photo frame for a Pokémon\n",
         "portrait."
       ]
+    },
+    {
+      "id": "ContestHallLobby_Text_Imported_025",
+      "en_US": "Keira: Take this Accessory, too!\r"
     }
   ]
 }

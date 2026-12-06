@@ -7,7 +7,10 @@
         "special_attack": 60,
         "special_defense": 55
     },
-    "types": [ "TYPE_FIGHTING", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_FIGHTING",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 180,
     "base_exp_reward": 91,
     "ev_yields": {
@@ -26,32 +29,92 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_HUMAN_LIKE", "EGG_GROUP_HUMAN_LIKE" ],
-    "abilities": [ "ABILITY_PURE_POWER", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_HUMAN_LIKE",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
+    "abilities": [
+        "ABILITY_PURE_POWER",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_BIDE"],
-                [1, "MOVE_MEDITATE"],
-                [1, "MOVE_DETECT"],
-                [7, "MOVE_CONFUSION"],
-                [10, "MOVE_ENDURE"],
-                [13, "MOVE_FEINT"],
-                [16, "MOVE_FORCE_PALM"],
-                [19, "MOVE_HIDDEN_POWER"],
-                [22, "MOVE_PSYCHO_CUT"],
-                [25, "MOVE_CALM_MIND"],
-                [28, "MOVE_MIND_READER"],
-                [31, "MOVE_HI_JUMP_KICK"],
-                [34, "MOVE_PSYCH_UP"],
-                [37, "MOVE_ZEN_HEADBUTT"],
-                [40, "MOVE_ACUPRESSURE"],
-                [43, "MOVE_POWER_TRICK"],
-                [46, "MOVE_REVERSAL"],
-                [49, "MOVE_RECOVER"]
+            [
+                1,
+                "MOVE_BIDE"
+            ],
+            [
+                1,
+                "MOVE_MEDITATE"
+            ],
+            [
+                1,
+                "MOVE_DETECT"
+            ],
+            [
+                7,
+                "MOVE_CONFUSION"
+            ],
+            [
+                10,
+                "MOVE_ENDURE"
+            ],
+            [
+                13,
+                "MOVE_FEINT"
+            ],
+            [
+                16,
+                "MOVE_FORCE_PALM"
+            ],
+            [
+                19,
+                "MOVE_HIDDEN_POWER"
+            ],
+            [
+                22,
+                "MOVE_PSYCHO_CUT"
+            ],
+            [
+                25,
+                "MOVE_CALM_MIND"
+            ],
+            [
+                28,
+                "MOVE_MIND_READER"
+            ],
+            [
+                31,
+                "MOVE_HI_JUMP_KICK"
+            ],
+            [
+                34,
+                "MOVE_PSYCH_UP"
+            ],
+            [
+                37,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                40,
+                "MOVE_ACUPRESSURE"
+            ],
+            [
+                43,
+                "MOVE_POWER_TRICK"
+            ],
+            [
+                46,
+                "MOVE_REVERSAL"
+            ],
+            [
+                49,
+                "MOVE_RECOVER"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -120,7 +183,11 @@
         ]
     },
     "evolutions": [
-        ["EVO_LEVEL", 33, "SPECIES_MEDICHAM"]
+        [
+            "EVO_LEVEL",
+            33,
+            "SPECIES_MEDICHAM"
+        ]
     ],
     "offspring": "SPECIES_MEDITITE",
     "footprint": {
@@ -141,7 +208,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 25,
         "en": {
-            "name": "MEDITITE",
+            "name": "Meditite",
             "category": "Meditate Pokémon",
             "entry_text": [
                 "It always trains deep in mountains.\n",

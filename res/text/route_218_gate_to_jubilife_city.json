@@ -1,5 +1,5 @@
 {
-  "key": 61163,
+  "key": 53262,
   "messages": [
     {
       "id": "Route218GateToJubilifeCity_Text_GreatFishingHole",
@@ -59,6 +59,16 @@
         "When you reel the Pokémon in, you’ve\n",
         "got to battle it.\r",
         "So, fishing gives you twice the fun!"
+      ]
+    },
+    {
+      "id": "Route218GateToJubilifeCity_Text_Imported_007",
+      "en_US": [
+        "A fisherman’s kit also includes some\n",
+        "trusty Dive Balls!\r",
+        "It’s the perfect thing to throw at\n",
+        "anything you fish up!\r",
+        "Here’s ten of them for you!\r"
       ]
     }
   ]

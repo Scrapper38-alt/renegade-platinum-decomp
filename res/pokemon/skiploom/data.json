@@ -7,7 +7,10 @@
         "special_attack": 65,
         "special_defense": 65
     },
-    "types": [ "TYPE_GRASS", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 136,
     "ev_yields": {
@@ -26,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FAIRY", "EGG_GROUP_GRASS" ],
-    "abilities": [ "ABILITY_CHLOROPHYLL", "ABILITY_LEAF_GUARD" ],
+    "egg_groups": [
+        "EGG_GROUP_FAIRY",
+        "EGG_GROUP_GRASS"
+    ],
+    "abilities": [
+        "ABILITY_CHLOROPHYLL",
+        "ABILITY_LEAF_GUARD"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GREEN",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SPLASH"],
-                [1, "MOVE_ABSORB"],
-                [1, "MOVE_TACKLE"],
-                [5, "MOVE_SYNTHESIS"],
-                [7, "MOVE_TAIL_WHIP"],
-                [9, "MOVE_BULLET_SEED"],
-                [11, "MOVE_AIR_CUTTER"],
-                [13, "MOVE_MEGA_DRAIN"],
-                [15, "MOVE_POISON_POWDER"],
-                [15, "MOVE_STUN_SPORE"],
-                [15, "MOVE_SLEEP_POWDER"],
-                [17, "MOVE_LEECH_SEED"],
-                [20, "MOVE_COTTON_SPORE"],
-                [23, "MOVE_WORRY_SEED"],
-                [26, "MOVE_GIGA_DRAIN"],
-                [29, "MOVE_AIR_SLASH"],
-                [32, "MOVE_U_TURN"],
-                [35, "MOVE_WORRY_SEED"],
-                [38, "MOVE_ENERGY_BALL"],
-                [41, "MOVE_AROMATHERAPY"],
-                [44, "MOVE_MEMENTO"]
+            [
+                1,
+                "MOVE_SPLASH"
+            ],
+            [
+                1,
+                "MOVE_ABSORB"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                5,
+                "MOVE_SYNTHESIS"
+            ],
+            [
+                7,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                9,
+                "MOVE_BULLET_SEED"
+            ],
+            [
+                11,
+                "MOVE_AIR_CUTTER"
+            ],
+            [
+                13,
+                "MOVE_MEGA_DRAIN"
+            ],
+            [
+                15,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                15,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                15,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                17,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                20,
+                "MOVE_COTTON_SPORE"
+            ],
+            [
+                23,
+                "MOVE_WORRY_SEED"
+            ],
+            [
+                26,
+                "MOVE_GIGA_DRAIN"
+            ],
+            [
+                29,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                32,
+                "MOVE_U_TURN"
+            ],
+            [
+                35,
+                "MOVE_WORRY_SEED"
+            ],
+            [
+                38,
+                "MOVE_ENERGY_BALL"
+            ],
+            [
+                41,
+                "MOVE_AROMATHERAPY"
+            ],
+            [
+                44,
+                "MOVE_MEMENTO"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -118,7 +190,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 1,
         "en": {
-            "name": "SKIPLOOM",
+            "name": "Skiploom",
             "category": "Cottonweed Pokémon",
             "entry_text": [
                 "It blooms when the weather warms.\n",

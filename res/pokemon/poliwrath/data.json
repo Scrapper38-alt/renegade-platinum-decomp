@@ -7,7 +7,10 @@
         "special_attack": 70,
         "special_defense": 90
     },
-    "types": [ "TYPE_WATER", "TYPE_FIGHTING" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_FIGHTING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 185,
     "ev_yields": {
@@ -26,26 +29,68 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_WATER_1" ],
-    "abilities": [ "ABILITY_WATER_ABSORB", "ABILITY_DAMP" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_WATER_1"
+    ],
+    "abilities": [
+        "ABILITY_WATER_ABSORB",
+        "ABILITY_DAMP"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": true,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_VACUUM_WAVE"],
-                [1, "MOVE_MIST"],
-                [1, "MOVE_HAZE"],
-                [1, "MOVE_BULK_UP"],
-                [1, "MOVE_POUND"],
-                [1, "MOVE_BUBBLE_BEAM"],
-                [1, "MOVE_HYPNOSIS"],
-                [1, "MOVE_DOUBLE_SLAP"],
-                [1, "MOVE_BRICK_BREAK"],
-                [33, "MOVE_DYNAMIC_PUNCH"],
-                [43, "MOVE_MIND_READER"],
-                [53, "MOVE_CLOSE_COMBAT"]
+            [
+                1,
+                "MOVE_VACUUM_WAVE"
+            ],
+            [
+                1,
+                "MOVE_MIST"
+            ],
+            [
+                1,
+                "MOVE_HAZE"
+            ],
+            [
+                1,
+                "MOVE_BULK_UP"
+            ],
+            [
+                1,
+                "MOVE_POUND"
+            ],
+            [
+                1,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                1,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                1,
+                "MOVE_DOUBLE_SLAP"
+            ],
+            [
+                1,
+                "MOVE_BRICK_BREAK"
+            ],
+            [
+                33,
+                "MOVE_DYNAMIC_PUNCH"
+            ],
+            [
+                43,
+                "MOVE_MIND_READER"
+            ],
+            [
+                53,
+                "MOVE_CLOSE_COMBAT"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -101,7 +146,7 @@
             "MOVE_VACUUM_WAVE"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_POLIWAG",
     "footprint": {
         "has": true,
@@ -121,7 +166,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 4,
         "en": {
-            "name": "POLIWRATH",
+            "name": "Poliwrath",
             "category": "Tadpole Pokémon",
             "entry_text": [
                 "With its extremely tough muscles,\n",

@@ -1,5 +1,5 @@
 {
-  "key": 62555,
+  "key": 53262,
   "messages": [
     {
       "id": "IronIslandHouse_Text_TakeApology",
@@ -27,6 +27,40 @@
         "being traded to evolve.\r",
         "Try using it if you’d like.\n",
         "Farewell!\r"
+      ]
+    },
+    {
+      "id": "IronIslandHouse_Text_Imported_002",
+      "en_US": [
+        "Hm? Who are you?\r",
+        "Ah! That’s Oreburgh’s Gym Badge!\n",
+        "I see, I see!\r",
+        "So you’ve defeated my son, Roark!\r",
+        "Then you must be a Trainer aiming\n",
+        "for the Pokémon League!\r",
+        "I, Byron, am the next wall you\n",
+        "need to overcome.\r"
+      ]
+    },
+    {
+      "id": "IronIslandHouse_Text_Imported_003",
+      "en_US": [
+        "Byron: Oh, you haven’t explored Iron\n",
+        "Island yet, have you?\r",
+        "You should do some training while\n",
+        "you’re on the island.\r",
+        "Come see me when you’re done\n",
+        "exploring underground! Gwahahaha!"
+      ]
+    },
+    {
+      "id": "IronIslandHouse_Text_Imported_004",
+      "en_US": [
+        "Byron: Oh, you’ve explored around\n",
+        "Iron Island, have you?\r",
+        "Do you feel stronger?\r",
+        "I’m ready to go back to the Gym now.\n",
+        "I’ll await your challenge there!\r"
       ]
     }
   ]

@@ -7,7 +7,10 @@
         "special_attack": 40,
         "special_defense": 45
     },
-    "types": [ "TYPE_DRAGON", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_DRAGON",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 67,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_DRAGON" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_DRAGON"
+    ],
     "abilities": [
         "ABILITY_ROUGH_SKIN",
         "ABILITY_SAND_VEIL"
@@ -37,24 +43,78 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_DRAGON_BREATH"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_SAND_ATTACK"],
-                [7, "MOVE_DRAGON_BREATH"],
-                [10, "MOVE_SAND_TOMB"],
-                [13, "MOVE_TAKE_DOWN"],
-                [16, "MOVE_DRAGON_RAGE"],
-                [19, "MOVE_SANDSTORM"],
-                [22, "MOVE_DIG"],
-                [25, "MOVE_SLASH"],
-                [28, "MOVE_DRAGON_CLAW"],
-                [31, "MOVE_SCARY_FACE"],
-                [34, "MOVE_ROCK_SLIDE"],
-                [37, "MOVE_EARTHQUAKE"],
-                [40, "MOVE_DRAGON_RUSH"],
-                [43, "MOVE_IRON_HEAD"],
-                [46, "MOVE_STONE_EDGE"],
-                [49, "MOVE_OUTRAGE"]
+            [
+                1,
+                "MOVE_DRAGON_BREATH"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                7,
+                "MOVE_DRAGON_BREATH"
+            ],
+            [
+                10,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                13,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                16,
+                "MOVE_DRAGON_RAGE"
+            ],
+            [
+                19,
+                "MOVE_SANDSTORM"
+            ],
+            [
+                22,
+                "MOVE_DIG"
+            ],
+            [
+                25,
+                "MOVE_SLASH"
+            ],
+            [
+                28,
+                "MOVE_DRAGON_CLAW"
+            ],
+            [
+                31,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                34,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                37,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                40,
+                "MOVE_DRAGON_RUSH"
+            ],
+            [
+                43,
+                "MOVE_IRON_HEAD"
+            ],
+            [
+                46,
+                "MOVE_STONE_EDGE"
+            ],
+            [
+                49,
+                "MOVE_OUTRAGE"
+            ]
         ],
         "by_tm": [
             "TM02",
@@ -142,7 +202,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 18,
         "en": {
-            "name": "GIBLE",
+            "name": "Gible",
             "category": "Land Shark Pokémon",
             "entry_text": [
                 "It attacks using its huge mouth.\n",

@@ -7,7 +7,10 @@
         "special_attack": 150,
         "special_defense": 50
     },
-    "types": [ "TYPE_PSYCHIC", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 215,
     "ev_yields": {
@@ -26,28 +29,76 @@
     "hatch_cycles": 0,
     "base_friendship": 0,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_PRESSURE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_PRESSURE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_RED",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_LEER"],
-                [1, "MOVE_WRAP"],
-                [6, "MOVE_NIGHT_SHADE"],
-                [10, "MOVE_TELEPORT"],
-                [14, "MOVE_KNOCK_OFF"],
-                [18, "MOVE_PURSUIT"],
-                [22, "MOVE_PSYCHIC"],
-                [26, "MOVE_SNATCH"],
-                [30, "MOVE_PSYCHO_SHIFT"],
-                [34, "MOVE_ZEN_HEADBUTT"],
-                [38, "MOVE_COSMIC_POWER"],
-                [42, "MOVE_RECOVER"],
-                [46, "MOVE_PSYCHO_BOOST"],
-                [50, "MOVE_HYPER_BEAM"]
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_WRAP"
+            ],
+            [
+                6,
+                "MOVE_NIGHT_SHADE"
+            ],
+            [
+                10,
+                "MOVE_TELEPORT"
+            ],
+            [
+                14,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                18,
+                "MOVE_PURSUIT"
+            ],
+            [
+                22,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                26,
+                "MOVE_SNATCH"
+            ],
+            [
+                30,
+                "MOVE_PSYCHO_SHIFT"
+            ],
+            [
+                34,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                38,
+                "MOVE_COSMIC_POWER"
+            ],
+            [
+                42,
+                "MOVE_RECOVER"
+            ],
+            [
+                46,
+                "MOVE_PSYCHO_BOOST"
+            ],
+            [
+                50,
+                "MOVE_HYPER_BEAM"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -120,7 +171,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_DEOXYS",
     "footprint": {
         "has": true,
@@ -140,7 +191,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 2,
         "en": {
-            "name": "DEOXYS",
+            "name": "Deoxys",
             "category": "DNA Pokémon",
             "entry_text": [
                 "An alien virus that fell to earth\n",

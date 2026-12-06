@@ -1,5 +1,5 @@
 {
-  "key": 39560,
+  "key": 53262,
   "messages": [
     {
       "id": "Route214_Text_SignVeilstoneCity",
@@ -14,6 +14,61 @@
         "Rt. 214\n",
         "Lake Valor"
       ]
+    },
+    {
+      "id": "Route214_Text_Imported_002",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "Route214_Text_Imported_003",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "Route214_Text_Imported_004",
+      "en_US": "There is a sweet scent in the air..."
+    },
+    {
+      "id": "Route214_Text_Imported_005",
+      "en_US": [
+        "Hoo! Hah!\n",
+        "Hoo! Hah!\r",
+        "Focus!\n",
+        "Focus is important!\r",
+        "Give this to your Pokémon!\n",
+        "Focus their power!\r"
+      ]
+    },
+    {
+      "id": "Route214_Text_Imported_006",
+      "en_US": [
+        "Hoo! Hah!\n",
+        "Are you and your Pokémon focusing?!"
+      ]
+    },
+    {
+      "id": "Route214_Text_Imported_007",
+      "en_US": [
+        "...\r",
+        "...\r",
+        "...\r"
+      ]
+    },
+    {
+      "id": "Route214_Text_Imported_008",
+      "en_US": [
+        "Excuse me, I’m painting a picture.\n",
+        "A beautiful work of art.\r",
+        "I won’t have you interrupting it!\r",
+        "Go explore Veilstone or whatever.\n",
+        "I’ll be done before long."
+      ]
+    },
+    {
+      "id": "Route214_Text_Imported_009",
+      "en_US": "PSYDUCK: Gwa gwah?!"
     }
   ]
 }

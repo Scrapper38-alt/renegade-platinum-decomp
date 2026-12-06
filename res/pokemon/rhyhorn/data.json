@@ -7,7 +7,10 @@
         "special_attack": 30,
         "special_defense": 30
     },
-    "types": [ "TYPE_GROUND", "TYPE_ROCK" ],
+    "types": [
+        "TYPE_GROUND",
+        "TYPE_ROCK"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 135,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_ROCK_HEAD",
         "ABILITY_RECKLESS"
@@ -37,24 +43,78 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_HORN_ATTACK"],
-                [1, "MOVE_TAIL_WHIP"],
-                [4, "MOVE_FURY_ATTACK"],
-                [7, "MOVE_SCARY_FACE"],
-                [10, "MOVE_SAND_TOMB"],
-                [13, "MOVE_STOMP"],
-                [16, "MOVE_ROCK_BLAST"],
-                [19, "MOVE_MAGNITUDE"],
-                [22, "MOVE_TAKE_DOWN"],
-                [25, "MOVE_HORN_DRILL"],
-                [28, "MOVE_CRUNCH"],
-                [31, "MOVE_ROCK_SLIDE"],
-                [34, "MOVE_POISON_JAB"],
-                [37, "MOVE_MEGAHORN"],
-                [40, "MOVE_EARTHQUAKE"],
-                [43, "MOVE_STONE_EDGE"],
-                [46, "MOVE_DRAGON_RUSH"],
-                [49, "MOVE_SUPERPOWER"]
+            [
+                1,
+                "MOVE_HORN_ATTACK"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                4,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                7,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                10,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                13,
+                "MOVE_STOMP"
+            ],
+            [
+                16,
+                "MOVE_ROCK_BLAST"
+            ],
+            [
+                19,
+                "MOVE_MAGNITUDE"
+            ],
+            [
+                22,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                25,
+                "MOVE_HORN_DRILL"
+            ],
+            [
+                28,
+                "MOVE_CRUNCH"
+            ],
+            [
+                31,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                34,
+                "MOVE_POISON_JAB"
+            ],
+            [
+                37,
+                "MOVE_MEGAHORN"
+            ],
+            [
+                40,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                43,
+                "MOVE_STONE_EDGE"
+            ],
+            [
+                46,
+                "MOVE_DRAGON_RUSH"
+            ],
+            [
+                49,
+                "MOVE_SUPERPOWER"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -129,7 +189,11 @@
         ]
     },
     "evolutions": [
-        ["EVO_LEVEL", 36, "SPECIES_RHYDON"]
+        [
+            "EVO_LEVEL",
+            36,
+            "SPECIES_RHYDON"
+        ]
     ],
     "offspring": "SPECIES_RHYHORN",
     "footprint": {
@@ -150,7 +214,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 16,
         "en": {
-            "name": "RHYHORN",
+            "name": "Rhyhorn",
             "category": "Spikes Pokémon",
             "entry_text": [
                 "Its powerful tackles can destroy\n",

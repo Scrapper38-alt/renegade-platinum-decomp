@@ -7,7 +7,10 @@
         "special_attack": 110,
         "special_defense": 95
     },
-    "types": [ "TYPE_ELECTRIC", "TYPE_ELECTRIC" ],
+    "types": [
+        "TYPE_ELECTRIC",
+        "TYPE_ELECTRIC"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 197,
     "ev_yields": {
@@ -26,33 +29,96 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_VOLT_ABSORB", "ABILITY_VOLT_ABSORB" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_VOLT_ABSORB",
+        "ABILITY_VOLT_ABSORB"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_YELLOW",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_HELPING_HAND"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_TAIL_WHIP"],
-                [1, "MOVE_BITE"],
-                [1, "MOVE_THUNDER_SHOCK"],
-                [7, "MOVE_SAND_ATTACK"],
-                [10, "MOVE_QUICK_ATTACK"],
-                [13, "MOVE_THUNDER_WAVE"],
-                [16, "MOVE_SHOCK_WAVE"],
-                [19, "MOVE_DOUBLE_KICK"],
-                [22, "MOVE_THUNDER_FANG"],
-                [25, "MOVE_DISCHARGE"],
-                [28, "MOVE_EXTRASENSORY"],
-                [31, "MOVE_AGILITY"],
-                [34, "MOVE_THUNDERBOLT"],
-                [37, "MOVE_PIN_MISSILE"],
-                [40, "MOVE_LAST_RESORT"],
-                [43, "MOVE_THUNDER"]
+            [
+                1,
+                "MOVE_HELPING_HAND"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                1,
+                "MOVE_BITE"
+            ],
+            [
+                1,
+                "MOVE_THUNDER_SHOCK"
+            ],
+            [
+                7,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                10,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                13,
+                "MOVE_THUNDER_WAVE"
+            ],
+            [
+                16,
+                "MOVE_SHOCK_WAVE"
+            ],
+            [
+                19,
+                "MOVE_DOUBLE_KICK"
+            ],
+            [
+                22,
+                "MOVE_THUNDER_FANG"
+            ],
+            [
+                25,
+                "MOVE_DISCHARGE"
+            ],
+            [
+                28,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                31,
+                "MOVE_AGILITY"
+            ],
+            [
+                34,
+                "MOVE_THUNDERBOLT"
+            ],
+            [
+                37,
+                "MOVE_PIN_MISSILE"
+            ],
+            [
+                40,
+                "MOVE_LAST_RESORT"
+            ],
+            [
+                43,
+                "MOVE_THUNDER"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -100,7 +166,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_EEVEE",
     "footprint": {
         "has": true,
@@ -120,7 +186,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 16,
         "en": {
-            "name": "JOLTEON",
+            "name": "Jolteon",
             "category": "Lightning Pokémon",
             "entry_text": [
                 "If agitated, it uses electricity to\n",

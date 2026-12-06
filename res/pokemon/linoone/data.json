@@ -7,7 +7,10 @@
         "special_attack": 50,
         "special_defense": 60
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 90,
     "base_exp_reward": 128,
     "ev_yields": {
@@ -26,34 +29,100 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_PICKUP", "ABILITY_GLUTTONY" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_PICKUP",
+        "ABILITY_GLUTTONY"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_WHITE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_EXTREME_SPEED"],
-                [1, "MOVE_SUBMISSION"],
-                [1, "MOVE_SWITCHEROO"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_TAIL_WHIP"],
-                [1, "MOVE_SAND_ATTACK"],
-                [7, "MOVE_COVET"],
-                [10, "MOVE_ODOR_SLEUTH"],
-                [13, "MOVE_HEADBUTT"],
-                [16, "MOVE_FURY_SWIPES"],
-                [19, "MOVE_MUD_SPORT"],
-                [23, "MOVE_SLASH"],
-                [27, "MOVE_TAKE_DOWN"],
-                [31, "MOVE_REST"],
-                [35, "MOVE_DOUBLE_EDGE"],
-                [39, "MOVE_BELLY_DRUM"],
-                [43, "MOVE_FLING"],
-                [47, "MOVE_SUPER_FANG"],
-                [51, "MOVE_EXTREME_SPEED"]
+            [
+                1,
+                "MOVE_EXTREME_SPEED"
+            ],
+            [
+                1,
+                "MOVE_SUBMISSION"
+            ],
+            [
+                1,
+                "MOVE_SWITCHEROO"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                1,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                7,
+                "MOVE_COVET"
+            ],
+            [
+                10,
+                "MOVE_ODOR_SLEUTH"
+            ],
+            [
+                13,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                16,
+                "MOVE_FURY_SWIPES"
+            ],
+            [
+                19,
+                "MOVE_MUD_SPORT"
+            ],
+            [
+                23,
+                "MOVE_SLASH"
+            ],
+            [
+                27,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                31,
+                "MOVE_REST"
+            ],
+            [
+                35,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                39,
+                "MOVE_BELLY_DRUM"
+            ],
+            [
+                43,
+                "MOVE_FLING"
+            ],
+            [
+                47,
+                "MOVE_SUPER_FANG"
+            ],
+            [
+                51,
+                "MOVE_EXTREME_SPEED"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -111,7 +180,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_ZIGZAGOON",
     "footprint": {
         "has": true,
@@ -131,7 +200,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 14,
         "en": {
-            "name": "LINOONE",
+            "name": "Linoone",
             "category": "Rushing Pokémon",
             "entry_text": [
                 "It charges prey at speeds over\n",

@@ -29,34 +29,100 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_AMORPHOUS", "EGG_GROUP_AMORPHOUS" ],
-    "abilities": [ "ABILITY_LEVITATE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_AMORPHOUS",
+        "EGG_GROUP_AMORPHOUS"
+    ],
+    "abilities": [
+        "ABILITY_LEVITATE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GRAY",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_PSYWAVE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_SPITE"],
-                [9, "MOVE_ASTONISH"],
-                [11, "MOVE_SHADOW_SNEAK"],
-                [13, "MOVE_MIST_BALL"],
-                [15, "MOVE_OMINOUS_WIND"],
-                [17, "MOVE_PSYBEAM"],
-                [19, "MOVE_CONFUSE_RAY"],
-                [21, "MOVE_BARRAGE"],
-                [23, "MOVE_PAIN_SPLIT"],
-                [25, "MOVE_SHADOW_BALL"],
-                [27, "MOVE_PAYBACK"],
-                [29, "MOVE_MEAN_LOOK"],
-                [31, "MOVE_PERISH_SONG"],
-                [33, "MOVE_POWER_GEM"],
-                [35, "MOVE_LUNAR_DANCE"],
-                [37, "MOVE_HYPNOSIS"],
-                [39, "MOVE_GRUDGE"],
-                [41, "MOVE_DESTINY_BOND"]
+            [
+                1,
+                "MOVE_PSYWAVE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_SPITE"
+            ],
+            [
+                9,
+                "MOVE_ASTONISH"
+            ],
+            [
+                11,
+                "MOVE_SHADOW_SNEAK"
+            ],
+            [
+                13,
+                "MOVE_MIST_BALL"
+            ],
+            [
+                15,
+                "MOVE_OMINOUS_WIND"
+            ],
+            [
+                17,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                19,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                21,
+                "MOVE_BARRAGE"
+            ],
+            [
+                23,
+                "MOVE_PAIN_SPLIT"
+            ],
+            [
+                25,
+                "MOVE_SHADOW_BALL"
+            ],
+            [
+                27,
+                "MOVE_PAYBACK"
+            ],
+            [
+                29,
+                "MOVE_MEAN_LOOK"
+            ],
+            [
+                31,
+                "MOVE_PERISH_SONG"
+            ],
+            [
+                33,
+                "MOVE_POWER_GEM"
+            ],
+            [
+                35,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                37,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                39,
+                "MOVE_GRUDGE"
+            ],
+            [
+                41,
+                "MOVE_DESTINY_BOND"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -148,7 +214,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65527,
         "en": {
-            "name": "MISDREAVUS",
+            "name": "Misdreavus",
             "category": "Screech Pokémon",
             "entry_text": [
                 "A Pokémon that startles people in\n",

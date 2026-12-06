@@ -7,7 +7,10 @@
         "special_attack": 36,
         "special_defense": 56
     },
-    "types": [ "TYPE_NORMAL", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 58,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
     "abilities": [
         "ABILITY_TINTED_LENS",
         "ABILITY_INSOMNIA"
@@ -37,24 +43,78 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_FORESIGHT"],
-                [1, "MOVE_PECK"],
-                [6, "MOVE_HYPNOSIS"],
-                [9, "MOVE_CONFUSION"],
-                [12, "MOVE_AIR_CUTTER"],
-                [15, "MOVE_UPROAR"],
-                [18, "MOVE_EXTRASENSORY"],
-                [21, "MOVE_PSYCHO_SHIFT"],
-                [24, "MOVE_AIR_SLASH"],
-                [27, "MOVE_REFLECT"],
-                [30, "MOVE_PSYCHIC"],
-                [33, "MOVE_ZEN_HEADBUTT"],
-                [36, "MOVE_LUNAR_DANCE"],
-                [39, "MOVE_ROOST"],
-                [42, "MOVE_DREAM_EATER"],
-                [45, "MOVE_TWISTER"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_FORESIGHT"
+            ],
+            [
+                1,
+                "MOVE_PECK"
+            ],
+            [
+                6,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                9,
+                "MOVE_CONFUSION"
+            ],
+            [
+                12,
+                "MOVE_AIR_CUTTER"
+            ],
+            [
+                15,
+                "MOVE_UPROAR"
+            ],
+            [
+                18,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                21,
+                "MOVE_PSYCHO_SHIFT"
+            ],
+            [
+                24,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                27,
+                "MOVE_REFLECT"
+            ],
+            [
+                30,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                33,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                36,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                39,
+                "MOVE_ROOST"
+            ],
+            [
+                42,
+                "MOVE_DREAM_EATER"
+            ],
+            [
+                45,
+                "MOVE_TWISTER"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -137,7 +197,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 21,
         "en": {
-            "name": "HOOTHOOT",
+            "name": "Hoothoot",
             "category": "Owl Pokémon",
             "entry_text": [
                 "It marks time precisely. Some\n",

@@ -7,7 +7,10 @@
         "special_attack": 80,
         "special_defense": 60
     },
-    "types": [ "TYPE_ELECTRIC", "TYPE_ELECTRIC" ],
+    "types": [
+        "TYPE_ELECTRIC",
+        "TYPE_ELECTRIC"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 117,
     "ev_yields": {
@@ -26,30 +29,84 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_STATIC", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_STATIC",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PINK",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [4, "MOVE_THUNDER_WAVE"],
-                [7, "MOVE_THUNDER_SHOCK"],
-                [10, "MOVE_COTTON_SPORE"],
-                [13, "MOVE_CHARGE"],
-                [17, "MOVE_SHOCK_WAVE"],
-                [21, "MOVE_CONFUSE_RAY"],
-                [25, "MOVE_TAKE_DOWN"],
-                [29, "MOVE_DISCHARGE"],
-                [33, "MOVE_POWER_GEM"],
-                [37, "MOVE_SIGNAL_BEAM"],
-                [41, "MOVE_THUNDERBOLT"],
-                [45, "MOVE_LIGHT_SCREEN"],
-                [49, "MOVE_HEAL_BELL"],
-                [53, "MOVE_THUNDER"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                4,
+                "MOVE_THUNDER_WAVE"
+            ],
+            [
+                7,
+                "MOVE_THUNDER_SHOCK"
+            ],
+            [
+                10,
+                "MOVE_COTTON_SPORE"
+            ],
+            [
+                13,
+                "MOVE_CHARGE"
+            ],
+            [
+                17,
+                "MOVE_SHOCK_WAVE"
+            ],
+            [
+                21,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                25,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                29,
+                "MOVE_DISCHARGE"
+            ],
+            [
+                33,
+                "MOVE_POWER_GEM"
+            ],
+            [
+                37,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                41,
+                "MOVE_THUNDERBOLT"
+            ],
+            [
+                45,
+                "MOVE_LIGHT_SCREEN"
+            ],
+            [
+                49,
+                "MOVE_HEAL_BELL"
+            ],
+            [
+                53,
+                "MOVE_THUNDER"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -117,7 +174,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 18,
         "en": {
-            "name": "FLAAFFY",
+            "name": "Flaaffy",
             "category": "Wool Pokémon",
             "entry_text": [
                 "If its coat becomes fully charged\n",

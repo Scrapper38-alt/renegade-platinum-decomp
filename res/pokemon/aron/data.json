@@ -7,7 +7,10 @@
         "special_attack": 40,
         "special_defense": 40
     },
-    "types": [ "TYPE_STEEL", "TYPE_ROCK" ],
+    "types": [
+        "TYPE_STEEL",
+        "TYPE_ROCK"
+    ],
     "catch_rate": 180,
     "base_exp_reward": 96,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_MONSTER" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_MONSTER"
+    ],
     "abilities": [
         "ABILITY_ROCK_HEAD",
         "ABILITY_STURDY"
@@ -37,24 +43,78 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_HARDEN"],
-                [4, "MOVE_MUD_SLAP"],
-                [7, "MOVE_HEADBUTT"],
-                [10, "MOVE_METAL_CLAW"],
-                [13, "MOVE_ROCK_TOMB"],
-                [16, "MOVE_PROTECT"],
-                [19, "MOVE_ROCK_SLIDE"],
-                [22, "MOVE_ROAR"],
-                [25, "MOVE_IRON_HEAD"],
-                [28, "MOVE_TAKE_DOWN"],
-                [31, "MOVE_METAL_SOUND"],
-                [34, "MOVE_IRON_TAIL"],
-                [37, "MOVE_IRON_DEFENSE"],
-                [40, "MOVE_DOUBLE_EDGE"],
-                [43, "MOVE_DRAGON_RUSH"],
-                [46, "MOVE_HEAD_SMASH"],
-                [49, "MOVE_METAL_BURST"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_HARDEN"
+            ],
+            [
+                4,
+                "MOVE_MUD_SLAP"
+            ],
+            [
+                7,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                10,
+                "MOVE_METAL_CLAW"
+            ],
+            [
+                13,
+                "MOVE_ROCK_TOMB"
+            ],
+            [
+                16,
+                "MOVE_PROTECT"
+            ],
+            [
+                19,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                22,
+                "MOVE_ROAR"
+            ],
+            [
+                25,
+                "MOVE_IRON_HEAD"
+            ],
+            [
+                28,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                31,
+                "MOVE_METAL_SOUND"
+            ],
+            [
+                34,
+                "MOVE_IRON_TAIL"
+            ],
+            [
+                37,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                40,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                43,
+                "MOVE_DRAGON_RUSH"
+            ],
+            [
+                46,
+                "MOVE_HEAD_SMASH"
+            ],
+            [
+                49,
+                "MOVE_METAL_BURST"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -118,7 +178,11 @@
         ]
     },
     "evolutions": [
-        ["EVO_LEVEL", 24, "SPECIES_LAIRON"]
+        [
+            "EVO_LEVEL",
+            24,
+            "SPECIES_LAIRON"
+        ]
     ],
     "offspring": "SPECIES_ARON",
     "footprint": {
@@ -139,7 +203,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 25,
         "en": {
-            "name": "ARON",
+            "name": "Aron",
             "category": "Iron Armor Pokémon",
             "entry_text": [
                 "It usually lives deep in mountains.\n",

@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FAIRY" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FAIRY"
+    ],
     "abilities": [
         "ABILITY_HUGE_POWER",
         "ABILITY_INTIMIDATE"
@@ -40,27 +43,90 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TAUNT"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_ASTONISH"],
-                [4, "MOVE_FAKE_TEARS"],
-                [7, "MOVE_BITE"],
-                [10, "MOVE_SWEET_SCENT"],
-                [13, "MOVE_VICE_GRIP"],
-                [16, "MOVE_FAINT_ATTACK"],
-                [19, "MOVE_BATON_PASS"],
-                [22, "MOVE_ICE_FANG"],
-                [22, "MOVE_THUNDER_FANG"],
-                [22, "MOVE_FIRE_FANG"],
-                [25, "MOVE_IRON_HEAD"],
-                [28, "MOVE_CRUNCH"],
-                [31, "MOVE_SUBMISSION"],
-                [34, "MOVE_IRON_DEFENSE"],
-                [37, "MOVE_SUCKER_PUNCH"],
-                [40, "MOVE_STOCKPILE"],
-                [40, "MOVE_SWALLOW"],
-                [40, "MOVE_SPIT_UP"],
-                [43, "MOVE_METAL_BURST"]
+            [
+                1,
+                "MOVE_TAUNT"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_ASTONISH"
+            ],
+            [
+                4,
+                "MOVE_FAKE_TEARS"
+            ],
+            [
+                7,
+                "MOVE_BITE"
+            ],
+            [
+                10,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                13,
+                "MOVE_VICE_GRIP"
+            ],
+            [
+                16,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                19,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                22,
+                "MOVE_ICE_FANG"
+            ],
+            [
+                22,
+                "MOVE_THUNDER_FANG"
+            ],
+            [
+                22,
+                "MOVE_FIRE_FANG"
+            ],
+            [
+                25,
+                "MOVE_IRON_HEAD"
+            ],
+            [
+                28,
+                "MOVE_CRUNCH"
+            ],
+            [
+                31,
+                "MOVE_SUBMISSION"
+            ],
+            [
+                34,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                37,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                40,
+                "MOVE_STOCKPILE"
+            ],
+            [
+                40,
+                "MOVE_SWALLOW"
+            ],
+            [
+                40,
+                "MOVE_SPIT_UP"
+            ],
+            [
+                43,
+                "MOVE_METAL_BURST"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -133,7 +199,7 @@
             "MOVE_PUNISHMENT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_MAWILE",
     "footprint": {
         "has": true,
@@ -153,7 +219,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 25,
         "en": {
-            "name": "MAWILE",
+            "name": "Mawile",
             "category": "Deceiver Pokémon",
             "entry_text": [
                 "Attached to its head is a huge\n",

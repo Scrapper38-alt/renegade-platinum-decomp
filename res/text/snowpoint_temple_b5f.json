@@ -1,32 +1,38 @@
 {
-  "key": 46175,
+  "key": 53262,
   "messages": [
     {
       "id": "SnowpointTempleB5F_Text_GatherThreePokemon",
       "en_US": [
-        "It’s a statue of a Pokémon.\n",
-        "It seems to exude power...\r",
-        "{STRVAR_1 3, 0, 0} read the engraved\n",
-        "writing...\r",
-        "A body of rock.\r",
-        "A body of ice.\r",
-        "A body of steel.\r",
-        "When gathers the three Pokémon,\n",
-        "the king shall appear."
+        "It’s REGIGIGAS...\n",
+        "But it looks like an immobile statue.\r",
+        "{STRVAR_1 3, 0, 0} read the writing engraved\n",
+        "on its statue-like body...\r",
+        "Bodies of rock, ice, and steel.\r",
+        "Awakened by the one returning from\n",
+        "the reverse dimension.\r",
+        "Summoned by the one who commands the\n",
+        "oldest and largest beings of the sea.\r",
+        "When gathers here the most strong of\n",
+        "Trainers and the bodies of rock, ice\f",
+        "and steel, the king shall appear."
       ]
     },
     {
       "id": "SnowpointTempleB5F_Text_KingShallAppear",
       "en_US": [
-        "It’s a statue of a Pokémon.\n",
-        "It seems to exude power...\r",
-        "{STRVAR_1 3, 0, 0} read the engraved\n",
-        "writing...\r",
-        "A body of rock.\r",
-        "A body of ice.\r",
-        "A body of steel.\r",
-        "When gathers the three Pokémon,\n",
-        "the king shall appear.\r",
+        "It’s REGIGIGAS...\n",
+        "But it looks like an immobile statue.\r",
+        "{STRVAR_1 3, 0, 0} read the writing engraved\n",
+        "on its statue-like body...\r",
+        "Bodies of rock, ice, and steel.\r",
+        "Awakened by the one returning from\n",
+        "the reverse dimension.\r",
+        "Summoned by the one who commands the\n",
+        "oldest and largest beings of the sea.\r",
+        "When gathers here the most strong of\n",
+        "Trainers and the bodies of rock, ice\f",
+        "and steel, the king shall appear.\r",
         "...\n",
         "...\r"
       ]
@@ -38,6 +44,127 @@
     {
       "id": "SnowpointTempleB5F_Text_RegigigasDisappeared",
       "en_US": "REGIGIGAS disappeared from view..."
+    },
+    {
+      "id": "SnowpointTempleB5F_Text_Imported_004",
+      "en_US": [
+        "Maylene: I came to Snowpoint because\n",
+        "Candice asked me to.\r",
+        "She wanted to practice battling against\n",
+        "my Fighting-type Pokémon.\r",
+        "I’m helping her take control of this\n",
+        "situation instead, though.\r",
+        "The Fighting-type has an advantage\n",
+        "against this legendary Pokémon!"
+      ]
+    },
+    {
+      "id": "SnowpointTempleB5F_Text_Imported_005",
+      "en_US": [
+        "Candice: So, you’re {STRVAR_1 3, 0, 0}, right?\n",
+        "Thanks for coming to help us!\r",
+        "But now’s not a good time to talk.\r",
+        "Let’s focus and put REGIGIGAS\n",
+        "back into its slumber!"
+      ]
+    },
+    {
+      "id": "SnowpointTempleB5F_Text_Imported_006",
+      "en_US": [
+        "Maylene: Oh, {STRVAR_1 3, 0, 0}!\n",
+        "I guess you made it to Snowpoint!\r",
+        "You can probably see Candice and I\n",
+        "are in a bit of a situation...\r"
+      ]
+    },
+    {
+      "id": "SnowpointTempleB5F_Text_Imported_007",
+      "en_US": [
+        "Candice: Hiya!\n",
+        "I haven’t seen you before!\r",
+        "Are you here to help Candice?\r",
+        "This big Pokémon here is awakening from\n",
+        "a long slumber.\r",
+        "But that isn’t good for anyone...\n",
+        "We need to put it back to sleep!\r",
+        "We just need a little more power.\n",
+        "So come and help us out!\r"
+      ]
+    },
+    {
+      "id": "SnowpointTempleB5F_Text_Imported_008",
+      "en_US": [
+        "Candice: Wow! You caught it!\n",
+        "You’re one blazing hot Trainer!\r"
+      ]
+    },
+    {
+      "id": "SnowpointTempleB5F_Text_Imported_009",
+      "en_US": [
+        "Candice: That should put it back\n",
+        "to sleep for a while... Whew.\r"
+      ]
+    },
+    {
+      "id": "SnowpointTempleB5F_Text_Imported_010",
+      "en_US": [
+        "Candice: Thanks a bunch for your help!\n",
+        "You’re a real superstar!\r",
+        "Oh, hey, listen!\r",
+        "Did you know that there’s said to be\n",
+        "three other legendary Pokémon that\f",
+        "look up to REGIGIGAS as a leader?\r",
+        "I bet those Pokémon rest in quiet\n",
+        "places like REGIGIGAS does, too.\r",
+        "I wonder if they’d respond if REGIGIGAS\n",
+        "was brought near them...\r",
+        "Anyway, you’ve earned my respect!\n",
+        "And it’s about time we battled!\r",
+        "As the Snowpoint City Gym Leader,\n",
+        "I’ll be waiting inside the Snowpoint Gym.\r",
+        "See you soon!\r"
+      ]
+    },
+    {
+      "id": "SnowpointTempleB5F_Text_Imported_011",
+      "en_US": [
+        "Maylene: {STRVAR_1 3, 0, 0}...\n",
+        "I’d like to thank you as well.\r",
+        "We’ll keep training hard so that\n",
+        "we can battle with you, {STRVAR_1 3, 0, 0}!\r"
+      ]
+    },
+    {
+      "id": "SnowpointTempleB5F_Text_Imported_012",
+      "en_US": "{STRVAR_1 3, 0, 0} agreed to help.\r"
+    },
+    {
+      "id": "SnowpointTempleB5F_Text_Imported_013",
+      "en_US": [
+        "Candice: Thanks for the help!\n",
+        "You’re a real superstar!\r",
+        "This is the legendary REGIGIGAS,\n",
+        "who sleeps within our temple.\r",
+        "But it was like it was waking up...\n",
+        "There were tremors all over town.\r",
+        "Anyway, it didn’t awaken fully, so\n",
+        "there’s no harm done!\r",
+        "Let me give you this as a gift for\n",
+        "helping us out.\r"
+      ]
+    },
+    {
+      "id": "SnowpointTempleB5F_Text_Imported_014",
+      "en_US": [
+        "Rock Climb allows you to scale sheer\n",
+        "cliff faces using your Pokémon.\r",
+        "However, you need the Icicle Badge\n",
+        "to be able to use it.\r",
+        "And that’s where I come in!\r",
+        "As the Snowpoint City Gym Leader,\n",
+        "I’ll be waiting inside the city’s Gym.\r",
+        "See you soon!\r"
+      ]
     }
   ]
 }

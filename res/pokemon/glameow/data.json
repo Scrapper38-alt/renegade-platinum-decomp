@@ -7,7 +7,10 @@
         "special_attack": 45,
         "special_defense": 40
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 71,
     "ev_yields": {
@@ -26,33 +29,96 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_LIMBER", "ABILITY_OWN_TEMPO" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_LIMBER",
+        "ABILITY_OWN_TEMPO"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GRAY",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_FAKE_OUT"],
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_QUICK_ATTACK"],
-                [7, "MOVE_FURY_SWIPES"],
-                [10, "MOVE_HYPNOSIS"],
-                [13, "MOVE_COVET"],
-                [16, "MOVE_FAINT_ATTACK"],
-                [19, "MOVE_CHARM"],
-                [22, "MOVE_SLASH"],
-                [25, "MOVE_ASSIST"],
-                [28, "MOVE_KNOCK_OFF"],
-                [31, "MOVE_CAPTIVATE"],
-                [34, "MOVE_WAKE_UP_SLAP"],
-                [37, "MOVE_SUBMISSION"],
-                [40, "MOVE_ATTRACT"],
-                [43, "MOVE_SUCKER_PUNCH"],
-                [46, "MOVE_FLAIL"],
-                [49, "MOVE_LAST_RESORT"]
+            [
+                1,
+                "MOVE_FAKE_OUT"
+            ],
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                7,
+                "MOVE_FURY_SWIPES"
+            ],
+            [
+                10,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                13,
+                "MOVE_COVET"
+            ],
+            [
+                16,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                19,
+                "MOVE_CHARM"
+            ],
+            [
+                22,
+                "MOVE_SLASH"
+            ],
+            [
+                25,
+                "MOVE_ASSIST"
+            ],
+            [
+                28,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                31,
+                "MOVE_CAPTIVATE"
+            ],
+            [
+                34,
+                "MOVE_WAKE_UP_SLAP"
+            ],
+            [
+                37,
+                "MOVE_SUBMISSION"
+            ],
+            [
+                40,
+                "MOVE_ATTRACT"
+            ],
+            [
+                43,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                46,
+                "MOVE_FLAIL"
+            ],
+            [
+                49,
+                "MOVE_LAST_RESORT"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -111,7 +177,11 @@
         ]
     },
     "evolutions": [
-        ["EVO_LEVEL", 32, "SPECIES_PURUGLY"]
+        [
+            "EVO_LEVEL",
+            32,
+            "SPECIES_PURUGLY"
+        ]
     ],
     "offspring": "SPECIES_GLAMEOW",
     "footprint": {
@@ -132,7 +202,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 24,
         "en": {
-            "name": "GLAMEOW",
+            "name": "Glameow",
             "category": "Catty Pokémon",
             "entry_text": [
                 "It hides its spiteful tendency of\n",

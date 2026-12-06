@@ -1,5 +1,5 @@
 {
-  "key": 29726,
+  "key": 53262,
   "messages": [
     {
       "id": "SolaceonTownNortheastHouse_Text_YourPokemonHasThisNature",
@@ -17,6 +17,93 @@
         "the olden days.\r",
         "They say there were big Pokémon\n",
         "ranches ’round these parts."
+      ]
+    },
+    {
+      "id": "SolaceonTownNortheastHouse_Text_Imported_002",
+      "en_US": [
+        "Greetings, young Trainer.\n",
+        "I have a desire.\r",
+        "Could you show me a Pokémon\n",
+        "whose head is on fire?\r"
+      ]
+    },
+    {
+      "id": "SolaceonTownNortheastHouse_Text_Imported_003",
+      "en_US": "Oh, your PONYTA...\r"
+    },
+    {
+      "id": "SolaceonTownNortheastHouse_Text_Imported_004",
+      "en_US": "Oh, your RAPIDASH...\r"
+    },
+    {
+      "id": "SolaceonTownNortheastHouse_Text_Imported_005",
+      "en_US": "Oh, your MAGMAR...\r"
+    },
+    {
+      "id": "SolaceonTownNortheastHouse_Text_Imported_006",
+      "en_US": [
+        "My word! Is that a MOLTRES?\n",
+        "You have a MOLTRES as a companion?!\r"
+      ]
+    },
+    {
+      "id": "SolaceonTownNortheastHouse_Text_Imported_007",
+      "en_US": "Oh, your QUILAVA...\r"
+    },
+    {
+      "id": "SolaceonTownNortheastHouse_Text_Imported_008",
+      "en_US": "Oh, your SLUGMA...\r"
+    },
+    {
+      "id": "SolaceonTownNortheastHouse_Text_Imported_009",
+      "en_US": "Oh, your INFERNAPE...\r"
+    },
+    {
+      "id": "SolaceonTownNortheastHouse_Text_Imported_010",
+      "en_US": "Oh, your MAGMORTAR...\r"
+    },
+    {
+      "id": "SolaceonTownNortheastHouse_Text_Imported_011",
+      "en_US": [
+        "There is a truly dazzling flame that\n",
+        "burns upon that Pokémon’s head!\r",
+        "What a sight to behold!\n",
+        "Absolutely ravishing!\r",
+        "I can leave a happy woman!\n",
+        "Thank you ever so much.\r"
+      ]
+    },
+    {
+      "id": "SolaceonTownNortheastHouse_Text_Imported_012",
+      "en_US": [
+        "This Pokémon’s head does look a bit\n",
+        "like a flame, doesn’t it...\r",
+        "But I’m afraid this isn’t the ravishing\n",
+        "fire that I seek."
+      ]
+    },
+    {
+      "id": "SolaceonTownNortheastHouse_Text_Imported_013",
+      "en_US": [
+        "Hmm...\r",
+        "You’re not carrying any Pokémon that\n",
+        "have a flame on their head."
+      ]
+    },
+    {
+      "id": "SolaceonTownNortheastHouse_Text_Imported_014",
+      "en_US": [
+        "I can’t thank you enough.\r",
+        "I wanted to see a dazzling flame...\n",
+        "Before I leave for good."
+      ]
+    },
+    {
+      "id": "SolaceonTownNortheastHouse_Text_Imported_015",
+      "en_US": [
+        "Someone, somewhere, saw that you\n",
+        "made somebody’s wish come true."
       ]
     }
   ]

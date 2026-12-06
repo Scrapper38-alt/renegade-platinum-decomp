@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 95
     },
-    "types": [ "TYPE_ELECTRIC", "TYPE_ELECTRIC" ],
+    "types": [
+        "TYPE_ELECTRIC",
+        "TYPE_ELECTRIC"
+    ],
     "catch_rate": 200,
     "base_exp_reward": 120,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FAIRY", "EGG_GROUP_FAIRY" ],
+    "egg_groups": [
+        "EGG_GROUP_FAIRY",
+        "EGG_GROUP_FAIRY"
+    ],
     "abilities": [
         "ABILITY_MINUS",
         "ABILITY_VOLT_ABSORB"
@@ -37,25 +43,82 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_THUNDER_WAVE"],
-                [1, "MOVE_QUICK_ATTACK"],
-                [4, "MOVE_HELPING_HAND"],
-                [7, "MOVE_SPARK"],
-                [10, "MOVE_ENCORE"],
-                [13, "MOVE_CHARGE_BEAM"],
-                [16, "MOVE_SWITCHEROO"],
-                [19, "MOVE_SWIFT"],
-                [22, "MOVE_CHARGE"],
-                [25, "MOVE_DISCHARGE"],
-                [28, "MOVE_COPYCAT"],
-                [31, "MOVE_FAKE_TEARS"],
-                [34, "MOVE_THUNDERBOLT"],
-                [37, "MOVE_BATON_PASS"],
-                [40, "MOVE_AGILITY"],
-                [43, "MOVE_TRUMP_CARD"],
-                [46, "MOVE_THUNDER"],
-                [49, "MOVE_NASTY_PLOT"]
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_THUNDER_WAVE"
+            ],
+            [
+                1,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                4,
+                "MOVE_HELPING_HAND"
+            ],
+            [
+                7,
+                "MOVE_SPARK"
+            ],
+            [
+                10,
+                "MOVE_ENCORE"
+            ],
+            [
+                13,
+                "MOVE_CHARGE_BEAM"
+            ],
+            [
+                16,
+                "MOVE_SWITCHEROO"
+            ],
+            [
+                19,
+                "MOVE_SWIFT"
+            ],
+            [
+                22,
+                "MOVE_CHARGE"
+            ],
+            [
+                25,
+                "MOVE_DISCHARGE"
+            ],
+            [
+                28,
+                "MOVE_COPYCAT"
+            ],
+            [
+                31,
+                "MOVE_FAKE_TEARS"
+            ],
+            [
+                34,
+                "MOVE_THUNDERBOLT"
+            ],
+            [
+                37,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                40,
+                "MOVE_AGILITY"
+            ],
+            [
+                43,
+                "MOVE_TRUMP_CARD"
+            ],
+            [
+                46,
+                "MOVE_THUNDER"
+            ],
+            [
+                49,
+                "MOVE_NASTY_PLOT"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -104,7 +167,7 @@
             "MOVE_SWEET_KISS"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_MINUN",
     "footprint": {
         "has": true,
@@ -124,7 +187,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 28,
         "en": {
-            "name": "MINUN",
+            "name": "Minun",
             "category": "Cheering Pokémon",
             "entry_text": [
                 "It cheers on friends. If its\n",

@@ -7,7 +7,10 @@
         "special_attack": 75,
         "special_defense": 85
     },
-    "types": [ "TYPE_POISON", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_POISON",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 194,
     "ev_yields": {
@@ -26,24 +29,60 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_POISON_POINT", "ABILITY_RIVALRY" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_POISON_POINT",
+        "ABILITY_RIVALRY"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SUPERPOWER"],
-                [1, "MOVE_HORN_DRILL"],
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_TAIL_WHIP"],
-                [1, "MOVE_DOUBLE_KICK"],
-                [1, "MOVE_POISON_STING"],
-                [25, "MOVE_BODY_SLAM"],
-                [35, "MOVE_EARTH_POWER"],
-                [45, "MOVE_EARTHQUAKE"],
-                [55, "MOVE_SUPERPOWER"]
+            [
+                1,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                1,
+                "MOVE_HORN_DRILL"
+            ],
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                1,
+                "MOVE_DOUBLE_KICK"
+            ],
+            [
+                1,
+                "MOVE_POISON_STING"
+            ],
+            [
+                25,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                35,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                45,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                55,
+                "MOVE_SUPERPOWER"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -118,7 +157,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_NIDORAN_F",
     "footprint": {
         "has": true,
@@ -138,7 +177,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 9,
         "en": {
-            "name": "NIDOQUEEN",
+            "name": "Nidoqueen",
             "category": "Drill Pokémon",
             "entry_text": [
                 "Its entire body is armored with\n",

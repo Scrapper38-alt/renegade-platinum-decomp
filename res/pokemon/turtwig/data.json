@@ -7,7 +7,10 @@
         "special_attack": 45,
         "special_defense": 55
     },
-    "types": [ "TYPE_GRASS", "TYPE_GRASS" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_GRASS"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 64,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_OVERGROW",
         "ABILITY_SHELL_ARMOR"
@@ -37,21 +43,66 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_WITHDRAW"],
-                [5, "MOVE_ABSORB"],
-                [8, "MOVE_RAZOR_LEAF"],
-                [11, "MOVE_CURSE"],
-                [14, "MOVE_BULLET_SEED"],
-                [17, "MOVE_BITE"],
-                [20, "MOVE_MEGA_DRAIN"],
-                [23, "MOVE_SEED_BOMB"],
-                [26, "MOVE_LEECH_SEED"],
-                [29, "MOVE_CRUNCH"],
-                [32, "MOVE_BODY_SLAM"],
-                [35, "MOVE_SYNTHESIS"],
-                [38, "MOVE_GIGA_DRAIN"],
-                [41, "MOVE_LEAF_STORM"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_WITHDRAW"
+            ],
+            [
+                5,
+                "MOVE_ABSORB"
+            ],
+            [
+                8,
+                "MOVE_RAZOR_LEAF"
+            ],
+            [
+                11,
+                "MOVE_CURSE"
+            ],
+            [
+                14,
+                "MOVE_BULLET_SEED"
+            ],
+            [
+                17,
+                "MOVE_BITE"
+            ],
+            [
+                20,
+                "MOVE_MEGA_DRAIN"
+            ],
+            [
+                23,
+                "MOVE_SEED_BOMB"
+            ],
+            [
+                26,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                29,
+                "MOVE_CRUNCH"
+            ],
+            [
+                32,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                35,
+                "MOVE_SYNTHESIS"
+            ],
+            [
+                38,
+                "MOVE_GIGA_DRAIN"
+            ],
+            [
+                41,
+                "MOVE_LEAF_STORM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -134,7 +185,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 28,
         "en": {
-            "name": "TURTWIG",
+            "name": "Turtwig",
             "category": "Tiny Leaf Pokémon",
             "entry_text": [
                 "The shell on its back is made of\n",

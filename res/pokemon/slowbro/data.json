@@ -7,7 +7,10 @@
         "special_attack": 100,
         "special_defense": 80
     },
-    "types": [ "TYPE_WATER", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 75,
     "base_exp_reward": 164,
     "ev_yields": {
@@ -26,33 +29,96 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_WATER_1" ],
-    "abilities": [ "ABILITY_OBLIVIOUS", "ABILITY_OWN_TEMPO" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_WATER_1"
+    ],
+    "abilities": [
+        "ABILITY_OBLIVIOUS",
+        "ABILITY_OWN_TEMPO"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PINK",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_CURSE"],
-                [1, "MOVE_YAWN"],
-                [1, "MOVE_TACKLE"],
-                [4, "MOVE_GROWL"],
-                [7, "MOVE_WATER_GUN"],
-                [10, "MOVE_CONFUSION"],
-                [13, "MOVE_DISABLE"],
-                [16, "MOVE_HEADBUTT"],
-                [19, "MOVE_WATER_PULSE"],
-                [22, "MOVE_ZEN_HEADBUTT"],
-                [25, "MOVE_AQUA_TAIL"],
-                [28, "MOVE_SLACK_OFF"],
-                [31, "MOVE_AMNESIA"],
-                [33, "MOVE_WITHDRAW"],
-                [35, "MOVE_PSYCHIC"],
-                [39, "MOVE_RAIN_DANCE"],
-                [43, "MOVE_PSYCH_UP"],
-                [47, "MOVE_FUTURE_SIGHT"],
-                [51, "MOVE_TRICK_ROOM"]
+            [
+                1,
+                "MOVE_CURSE"
+            ],
+            [
+                1,
+                "MOVE_YAWN"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                4,
+                "MOVE_GROWL"
+            ],
+            [
+                7,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                10,
+                "MOVE_CONFUSION"
+            ],
+            [
+                13,
+                "MOVE_DISABLE"
+            ],
+            [
+                16,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                19,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                22,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                25,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                28,
+                "MOVE_SLACK_OFF"
+            ],
+            [
+                31,
+                "MOVE_AMNESIA"
+            ],
+            [
+                33,
+                "MOVE_WITHDRAW"
+            ],
+            [
+                35,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                39,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                43,
+                "MOVE_PSYCH_UP"
+            ],
+            [
+                47,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                51,
+                "MOVE_TRICK_ROOM"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -122,7 +188,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SLOWPOKE",
     "footprint": {
         "has": true,
@@ -142,7 +208,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 8,
         "en": {
-            "name": "SLOWBRO",
+            "name": "Slowbro",
             "category": "Hermit Crab Pokémon",
             "entry_text": [
                 "Though usually dim witted, it\n",

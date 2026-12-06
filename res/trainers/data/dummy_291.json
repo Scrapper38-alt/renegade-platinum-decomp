@@ -20,19 +20,31 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 22
+            "en_US": [
+                "Wow!\n",
+                "You just keep getting stronger!\n"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 19
+            "en_US": [
+                "Wow!\n",
+                "You just keep getting stronger!\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 33
+            "en_US": [
+                "Wow!\n",
+                "You just keep getting stronger!\n"
+            ]
         },
         {
             "type": "TRMSG_REMATCH",
-            "garbage": 47
+            "en_US": [
+                "Wow.\n",
+                "You just keep getting stronger.\n"
+            ]
         }
     ]
 }

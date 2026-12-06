@@ -7,7 +7,10 @@
         "special_attack": 50,
         "special_defense": 70
     },
-    "types": [ "TYPE_GRASS", "TYPE_POISON" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_POISON"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 68,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 180,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_POISON_POINT",
         "ABILITY_NATURAL_CURE"
@@ -37,14 +43,38 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ABSORB"],
-                [1, "MOVE_GROWTH"],
-                [1, "MOVE_WATER_SPORT"],
-                [9, "MOVE_MEGA_DRAIN"],
-                [12, "MOVE_STUN_SPORE"],
-                [12, "MOVE_SLEEP_POWDER"],
-                [15, "MOVE_WORRY_SEED"],
-                [18, "MOVE_EXTRASENSORY"]
+            [
+                1,
+                "MOVE_ABSORB"
+            ],
+            [
+                1,
+                "MOVE_GROWTH"
+            ],
+            [
+                1,
+                "MOVE_WATER_SPORT"
+            ],
+            [
+                9,
+                "MOVE_MEGA_DRAIN"
+            ],
+            [
+                12,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                12,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                15,
+                "MOVE_WORRY_SEED"
+            ],
+            [
+                18,
+                "MOVE_EXTRASENSORY"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -98,7 +128,10 @@
         ]
     },
     "evolutions": [
-        ["EVO_LEVEL_HAPPINESS", "SPECIES_ROSELIA"]
+        [
+            "EVO_LEVEL_HAPPINESS",
+            "SPECIES_ROSELIA"
+        ]
     ],
     "offspring": "SPECIES_BUDEW",
     "footprint": {
@@ -119,7 +152,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 29,
         "en": {
-            "name": "BUDEW",
+            "name": "Budew",
             "category": "Bud Pokémon",
             "entry_text": [
                 "Sensitive to changing temperature,\n",

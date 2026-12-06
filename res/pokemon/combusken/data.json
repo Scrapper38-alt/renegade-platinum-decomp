@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 60
     },
-    "types": [ "TYPE_FIRE", "TYPE_FIGHTING" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_FIGHTING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 142,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_SPEED_BOOST",
         "ABILITY_BLAZE"
@@ -37,24 +43,78 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_EMBER"],
-                [8, "MOVE_SAND_ATTACK"],
-                [11, "MOVE_PECK"],
-                [14, "MOVE_BULK_UP"],
-                [16, "MOVE_DOUBLE_KICK"],
-                [18, "MOVE_QUICK_ATTACK"],
-                [22, "MOVE_FIRE_PUNCH"],
-                [26, "MOVE_FOCUS_ENERGY"],
-                [30, "MOVE_SKY_UPPERCUT"],
-                [34, "MOVE_FLAMETHROWER"],
-                [38, "MOVE_SLASH"],
-                [38, "MOVE_NIGHT_SLASH"],
-                [42, "MOVE_BOUNCE"],
-                [46, "MOVE_SUPERPOWER"],
-                [50, "MOVE_MIRROR_MOVE"],
-                [54, "MOVE_FLARE_BLITZ"]
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_EMBER"
+            ],
+            [
+                8,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                11,
+                "MOVE_PECK"
+            ],
+            [
+                14,
+                "MOVE_BULK_UP"
+            ],
+            [
+                16,
+                "MOVE_DOUBLE_KICK"
+            ],
+            [
+                18,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                22,
+                "MOVE_FIRE_PUNCH"
+            ],
+            [
+                26,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                30,
+                "MOVE_SKY_UPPERCUT"
+            ],
+            [
+                34,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                38,
+                "MOVE_SLASH"
+            ],
+            [
+                38,
+                "MOVE_NIGHT_SLASH"
+            ],
+            [
+                42,
+                "MOVE_BOUNCE"
+            ],
+            [
+                46,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                50,
+                "MOVE_MIRROR_MOVE"
+            ],
+            [
+                54,
+                "MOVE_FLARE_BLITZ"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -133,7 +193,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 17,
         "en": {
-            "name": "COMBUSKEN",
+            "name": "Combusken",
             "category": "Young Fowl Pokémon",
             "entry_text": [
                 "Its kicking mastery lets it loose\n",

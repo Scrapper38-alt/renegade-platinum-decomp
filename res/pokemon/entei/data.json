@@ -7,7 +7,10 @@
         "special_attack": 90,
         "special_defense": 75
     },
-    "types": [ "TYPE_FIRE", "TYPE_FIRE" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_FIRE"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 217,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_PRESSURE",
         "ABILITY_INNER_FOCUS"
@@ -37,23 +43,74 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SACRED_FIRE"],
-                [1, "MOVE_EXTREME_SPEED"],
-                [1, "MOVE_BITE"],
-                [1, "MOVE_LEER"],
-                [1, "MOVE_ROAR"],
-                [6, "MOVE_EMBER"],
-                [10, "MOVE_FIRE_SPIN"],
-                [14, "MOVE_STOMP"],
-                [18, "MOVE_FLAMETHROWER"],
-                [22, "MOVE_SWAGGER"],
-                [26, "MOVE_FIRE_FANG"],
-                [30, "MOVE_LAVA_PLUME"],
-                [34, "MOVE_EXTRASENSORY"],
-                [38, "MOVE_FIRE_BLAST"],
-                [42, "MOVE_CALM_MIND"],
-                [46, "MOVE_ERUPTION"],
-                [50, "MOVE_FLARE_BLITZ"]
+            [
+                1,
+                "MOVE_SACRED_FIRE"
+            ],
+            [
+                1,
+                "MOVE_EXTREME_SPEED"
+            ],
+            [
+                1,
+                "MOVE_BITE"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_ROAR"
+            ],
+            [
+                6,
+                "MOVE_EMBER"
+            ],
+            [
+                10,
+                "MOVE_FIRE_SPIN"
+            ],
+            [
+                14,
+                "MOVE_STOMP"
+            ],
+            [
+                18,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                22,
+                "MOVE_SWAGGER"
+            ],
+            [
+                26,
+                "MOVE_FIRE_FANG"
+            ],
+            [
+                30,
+                "MOVE_LAVA_PLUME"
+            ],
+            [
+                34,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                38,
+                "MOVE_FIRE_BLAST"
+            ],
+            [
+                42,
+                "MOVE_CALM_MIND"
+            ],
+            [
+                46,
+                "MOVE_ERUPTION"
+            ],
+            [
+                50,
+                "MOVE_FLARE_BLITZ"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -101,7 +158,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_ENTEI",
     "footprint": {
         "has": true,
@@ -121,7 +178,7 @@
         "trainer_pos_m": 15,
         "pokemon_pos_m": 3,
         "en": {
-            "name": "ENTEI",
+            "name": "Entei",
             "category": "Volcano Pokémon",
             "entry_text": [
                 "It is said that when it roars, a\n",
@@ -141,7 +198,10 @@
         "de": {
             "name": "ENTEI",
             "category": "Vulkan",
-            "entry_text": [ "Man sagt, wenn es br\u00fcllt, bricht\n", "irgendwo in der Welt ein Vulkan aus." ]
+            "entry_text": [
+                "Man sagt, wenn es brüllt, bricht\n",
+                "irgendwo in der Welt ein Vulkan aus."
+            ]
         },
         "it": {
             "name": "ENTEI",

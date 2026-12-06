@@ -1,5 +1,5 @@
 {
-  "key": 36554,
+  "key": 53262,
   "messages": [
     {
       "id": "Route206CyclingRoadSouthGate_Text_Dummy0",
@@ -36,6 +36,13 @@
         "Contests.\r",
         "You should dress up your Pokémon for\n",
         "Contests with your Accessories."
+      ]
+    },
+    {
+      "id": "Route206CyclingRoadSouthGate_Text_Imported_005",
+      "en_US": [
+        "Today, we’re dancing for no reason. ♪\n",
+        "Someday, we’ll disappear for no reason."
       ]
     }
   ]

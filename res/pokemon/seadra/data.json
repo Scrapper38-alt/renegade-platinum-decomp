@@ -7,7 +7,10 @@
         "special_attack": 95,
         "special_defense": 45
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 75,
     "base_exp_reward": 155,
     "ev_yields": {
@@ -26,32 +29,92 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_DRAGON" ],
-    "abilities": [ "ABILITY_POISON_POINT", "ABILITY_SNIPER" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_DRAGON"
+    ],
+    "abilities": [
+        "ABILITY_POISON_POINT",
+        "ABILITY_SNIPER"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_DISABLE"],
-                [1, "MOVE_BUBBLE"],
-                [1, "MOVE_LEER"],
-                [1, "MOVE_SMOKE_SCREEN"],
-                [7, "MOVE_WATER_GUN"],
-                [10, "MOVE_FOCUS_ENERGY"],
-                [13, "MOVE_DRAGON_BREATH"],
-                [16, "MOVE_AURORA_BEAM"],
-                [19, "MOVE_BUBBLE_BEAM"],
-                [22, "MOVE_DRAGON_RAGE"],
-                [25, "MOVE_OCTAZOOKA"],
-                [28, "MOVE_AGILITY"],
-                [31, "MOVE_MUDDY_WATER"],
-                [35, "MOVE_DRAGON_PULSE"],
-                [39, "MOVE_SIGNAL_BEAM"],
-                [43, "MOVE_DRAGON_DANCE"],
-                [47, "MOVE_OUTRAGE"],
-                [51, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_DISABLE"
+            ],
+            [
+                1,
+                "MOVE_BUBBLE"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_SMOKE_SCREEN"
+            ],
+            [
+                7,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                10,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                13,
+                "MOVE_DRAGON_BREATH"
+            ],
+            [
+                16,
+                "MOVE_AURORA_BEAM"
+            ],
+            [
+                19,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                22,
+                "MOVE_DRAGON_RAGE"
+            ],
+            [
+                25,
+                "MOVE_OCTAZOOKA"
+            ],
+            [
+                28,
+                "MOVE_AGILITY"
+            ],
+            [
+                31,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                35,
+                "MOVE_DRAGON_PULSE"
+            ],
+            [
+                39,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                43,
+                "MOVE_DRAGON_DANCE"
+            ],
+            [
+                47,
+                "MOVE_OUTRAGE"
+            ],
+            [
+                51,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -94,8 +157,16 @@
         ]
     },
     "evolutions": [
-        ["EVO_TRADE_WITH_HELD_ITEM", "ITEM_DRAGON_SCALE", "SPECIES_KINGDRA"],
-        ["EVO_USE_ITEM", "ITEM_DRAGON_SCALE", "SPECIES_KINGDRA"]
+        [
+            "EVO_TRADE_WITH_HELD_ITEM",
+            "ITEM_DRAGON_SCALE",
+            "SPECIES_KINGDRA"
+        ],
+        [
+            "EVO_USE_ITEM",
+            "ITEM_DRAGON_SCALE",
+            "SPECIES_KINGDRA"
+        ]
     ],
     "offspring": "SPECIES_HORSEA",
     "footprint": {
@@ -116,7 +187,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65532,
         "en": {
-            "name": "SEADRA",
+            "name": "Seadra",
             "category": "Dragon Pokémon",
             "entry_text": [
                 "Its spines provide protection.\n",

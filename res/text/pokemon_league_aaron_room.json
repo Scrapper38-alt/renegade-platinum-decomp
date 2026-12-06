@@ -1,5 +1,5 @@
 {
-  "key": 54314,
+  "key": 53262,
   "messages": [
     {
       "id": "PokemonLeagueAaronRoom_Text_AaronIntro",
@@ -41,6 +41,21 @@
         "I’m going to become a top-level\n",
         "Trainer who can’t be outclassed with\f",
         "my beautiful and tough bug Pokémon!"
+      ]
+    },
+    {
+      "id": "PokemonLeagueAaronRoom_Text_Imported_003",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0}! You made it!\n",
+        "Welcome to the Pokémon League.\r",
+        "As I said before, I love bug Pokémon.\n",
+        "They’re nasty-mean, but beautiful.\r",
+        "Would you like to know why I take\n",
+        "on challengers here?\r",
+        "It’s because I want to become\n",
+        "perfect, just like my bug Pokémon!\r",
+        "OK! Let me take you on!\n",
+        "Show me how you’ve grown!\r"
       ]
     }
   ]

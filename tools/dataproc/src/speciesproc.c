@@ -155,8 +155,8 @@ static Driver driver = {
         },
 
         .textBanks = (TextBank[]) {
-            [T_NAMES]                     = { .filename = "species_name.json",                       .key = 30764 },
-            [T_NAMES_WITH_ARTICLES]       = { .filename = "species_name_with_articles.json",         .key = 59681 },
+            [T_NAMES]                     = { .filename = "species_name.json",                       .key = 53262 },
+            [T_NAMES_WITH_ARTICLES]       = { .filename = "species_name_with_articles.json",         .key = 53262 },
             [T_POKEDEX_ENTRY_EN]          = { .filename = "species_pokedex_entry_en.json",           .key = 63572 },
             [T_POKEDEX_ENTRY_FR]          = { .filename = "species_pokedex_entry_fr.json",           .key = 30030 },
             [T_POKEDEX_ENTRY_DE]          = { .filename = "species_pokedex_entry_de.json",           .key = 30034 },

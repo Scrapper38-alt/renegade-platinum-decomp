@@ -7,7 +7,10 @@
         "special_attack": 45,
         "special_defense": 25
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 97,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_3", "EGG_GROUP_WATER_3" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_3",
+        "EGG_GROUP_WATER_3"
+    ],
     "abilities": [
         "ABILITY_SKILL_LINK",
         "ABILITY_SHELL_ARMOR"
@@ -37,22 +43,70 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_WITHDRAW"],
-                [4, "MOVE_WATER_GUN"],
-                [7, "MOVE_SUPERSONIC"],
-                [10, "MOVE_CLAMP"],
-                [13, "MOVE_PROTECT"],
-                [15, "MOVE_ICICLE_SPEAR"],
-                [17, "MOVE_LEER"],
-                [19, "MOVE_BUBBLE_BEAM"],
-                [23, "MOVE_ICE_SHARD"],
-                [25, "MOVE_AURORA_BEAM"],
-                [27, "MOVE_WHIRLPOOL"],
-                [29, "MOVE_IRON_DEFENSE"],
-                [33, "MOVE_ICE_BEAM"],
-                [35, "MOVE_AQUA_RING"],
-                [37, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_WITHDRAW"
+            ],
+            [
+                4,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                7,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                10,
+                "MOVE_CLAMP"
+            ],
+            [
+                13,
+                "MOVE_PROTECT"
+            ],
+            [
+                15,
+                "MOVE_ICICLE_SPEAR"
+            ],
+            [
+                17,
+                "MOVE_LEER"
+            ],
+            [
+                19,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                23,
+                "MOVE_ICE_SHARD"
+            ],
+            [
+                25,
+                "MOVE_AURORA_BEAM"
+            ],
+            [
+                27,
+                "MOVE_WHIRLPOOL"
+            ],
+            [
+                29,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                33,
+                "MOVE_ICE_BEAM"
+            ],
+            [
+                35,
+                "MOVE_AQUA_RING"
+            ],
+            [
+                37,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -124,7 +178,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 29,
         "en": {
-            "name": "SHELLDER",
+            "name": "Shellder",
             "category": "Bivalve Pokémon",
             "entry_text": [
                 "It swims backward by opening and\n",

@@ -7,7 +7,10 @@
         "special_attack": 35,
         "special_defense": 65
     },
-    "types": [ "TYPE_GROUND", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_GROUND",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 60,
     "base_exp_reward": 108,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_IMMUNITY",
         "ABILITY_HYPER_CUTTER"
@@ -37,24 +43,78 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POISON_STING"],
-                [1, "MOVE_SAND_ATTACK"],
-                [1, "MOVE_HARDEN"],
-                [4, "MOVE_QUICK_ATTACK"],
-                [7, "MOVE_FURY_CUTTER"],
-                [10, "MOVE_KNOCK_OFF"],
-                [13, "MOVE_WING_ATTACK"],
-                [16, "MOVE_SAND_TOMB"],
-                [19, "MOVE_FAINT_ATTACK"],
-                [22, "MOVE_SLASH"],
-                [25, "MOVE_U_TURN"],
-                [28, "MOVE_CROSS_POISON"],
-                [31, "MOVE_SCREECH"],
-                [34, "MOVE_X_SCISSOR"],
-                [37, "MOVE_EARTHQUAKE"],
-                [40, "MOVE_SKY_UPPERCUT"],
-                [43, "MOVE_SWORDS_DANCE"],
-                [46, "MOVE_GUILLOTINE"]
+            [
+                1,
+                "MOVE_POISON_STING"
+            ],
+            [
+                1,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                1,
+                "MOVE_HARDEN"
+            ],
+            [
+                4,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                7,
+                "MOVE_FURY_CUTTER"
+            ],
+            [
+                10,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                13,
+                "MOVE_WING_ATTACK"
+            ],
+            [
+                16,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                19,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                22,
+                "MOVE_SLASH"
+            ],
+            [
+                25,
+                "MOVE_U_TURN"
+            ],
+            [
+                28,
+                "MOVE_CROSS_POISON"
+            ],
+            [
+                31,
+                "MOVE_SCREECH"
+            ],
+            [
+                34,
+                "MOVE_X_SCISSOR"
+            ],
+            [
+                37,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                40,
+                "MOVE_SKY_UPPERCUT"
+            ],
+            [
+                43,
+                "MOVE_SWORDS_DANCE"
+            ],
+            [
+                46,
+                "MOVE_GUILLOTINE"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -154,7 +214,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65533,
         "en": {
-            "name": "GLIGAR",
+            "name": "Gligar",
             "category": "FlyScorpion Pokémon",
             "entry_text": [
                 "It glides as if sliding. It startles\n",

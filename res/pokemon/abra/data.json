@@ -7,7 +7,10 @@
         "special_attack": 105,
         "special_defense": 55
     },
-    "types": [ "TYPE_PSYCHIC", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 200,
     "base_exp_reward": 75,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_HUMAN_LIKE", "EGG_GROUP_HUMAN_LIKE" ],
+    "egg_groups": [
+        "EGG_GROUP_HUMAN_LIKE",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
     "abilities": [
         "ABILITY_MAGIC_GUARD",
         "ABILITY_SYNCHRONIZE"
@@ -37,7 +43,10 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_TELEPORT" ]
+            [
+                1,
+                "MOVE_TELEPORT"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -130,7 +139,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 25,
         "en": {
-            "name": "ABRA",
+            "name": "Abra",
             "category": "Psi Pokémon",
             "entry_text": [
                 "Using its psychic power is such a\n",

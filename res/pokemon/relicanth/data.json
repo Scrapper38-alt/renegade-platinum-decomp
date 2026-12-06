@@ -7,7 +7,10 @@
         "special_attack": 45,
         "special_defense": 65
     },
-    "types": [ "TYPE_WATER", "TYPE_ROCK" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_ROCK"
+    ],
     "catch_rate": 25,
     "base_exp_reward": 198,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_WATER_2" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_WATER_2"
+    ],
     "abilities": [
         "ABILITY_ROCK_HEAD",
         "ABILITY_SWIFT_SWIM"
@@ -37,27 +43,90 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_HARDEN"],
-                [1, "MOVE_MUD_SPORT"],
-                [1, "MOVE_WATER_GUN"],
-                [7, "MOVE_ROCK_TOMB"],
-                [10, "MOVE_ANCIENT_POWER"],
-                [13, "MOVE_DIVE"],
-                [16, "MOVE_TAKE_DOWN"],
-                [19, "MOVE_YAWN"],
-                [22, "MOVE_ROCK_SLIDE"],
-                [25, "MOVE_MAGNITUDE"],
-                [28, "MOVE_AQUA_TAIL"],
-                [31, "MOVE_REST"],
-                [34, "MOVE_ZEN_HEADBUTT"],
-                [37, "MOVE_FLAIL"],
-                [40, "MOVE_STONE_EDGE"],
-                [43, "MOVE_AMNESIA"],
-                [46, "MOVE_EARTHQUAKE"],
-                [49, "MOVE_DOUBLE_EDGE"],
-                [52, "MOVE_HYDRO_PUMP"],
-                [55, "MOVE_HEAD_SMASH"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_HARDEN"
+            ],
+            [
+                1,
+                "MOVE_MUD_SPORT"
+            ],
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                7,
+                "MOVE_ROCK_TOMB"
+            ],
+            [
+                10,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                13,
+                "MOVE_DIVE"
+            ],
+            [
+                16,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                19,
+                "MOVE_YAWN"
+            ],
+            [
+                22,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                25,
+                "MOVE_MAGNITUDE"
+            ],
+            [
+                28,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                31,
+                "MOVE_REST"
+            ],
+            [
+                34,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                37,
+                "MOVE_FLAIL"
+            ],
+            [
+                40,
+                "MOVE_STONE_EDGE"
+            ],
+            [
+                43,
+                "MOVE_AMNESIA"
+            ],
+            [
+                46,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                49,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                52,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                55,
+                "MOVE_HEAD_SMASH"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -119,7 +188,7 @@
             "MOVE_MUD_SLAP"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_RELICANTH",
     "footprint": {
         "has": false,
@@ -139,7 +208,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65529,
         "en": {
-            "name": "RELICANTH",
+            "name": "Relicanth",
             "category": "Longevity Pokémon",
             "entry_text": [
                 "A rare Pokémon discovered during\n",

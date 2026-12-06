@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_FILTER",
         "ABILITY_TECHNICIAN"
@@ -40,26 +43,86 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TICKLE"],
-                [1, "MOVE_BARRIER"],
-                [1, "MOVE_POUND"],
-                [1, "MOVE_CONFUSION"],
-                [6, "MOVE_COPYCAT"],
-                [9, "MOVE_MEDITATE"],
-                [12, "MOVE_DOUBLE_SLAP"],
-                [15, "MOVE_ENCORE"],
-                [18, "MOVE_MIMIC"],
-                [21, "MOVE_PSYBEAM"],
-                [24, "MOVE_LIGHT_SCREEN"],
-                [24, "MOVE_REFLECT"],
-                [27, "MOVE_LUSTER_PURGE"],
-                [30, "MOVE_SUBSTITUTE"],
-                [33, "MOVE_PSYCHIC"],
-                [36, "MOVE_TRICK"],
-                [39, "MOVE_NASTY_PLOT"],
-                [42, "MOVE_ROLE_PLAY"],
-                [45, "MOVE_BATON_PASS"],
-                [48, "MOVE_SAFEGUARD"]
+            [
+                1,
+                "MOVE_TICKLE"
+            ],
+            [
+                1,
+                "MOVE_BARRIER"
+            ],
+            [
+                1,
+                "MOVE_POUND"
+            ],
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                6,
+                "MOVE_COPYCAT"
+            ],
+            [
+                9,
+                "MOVE_MEDITATE"
+            ],
+            [
+                12,
+                "MOVE_DOUBLE_SLAP"
+            ],
+            [
+                15,
+                "MOVE_ENCORE"
+            ],
+            [
+                18,
+                "MOVE_MIMIC"
+            ],
+            [
+                21,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                24,
+                "MOVE_LIGHT_SCREEN"
+            ],
+            [
+                24,
+                "MOVE_REFLECT"
+            ],
+            [
+                27,
+                "MOVE_LUSTER_PURGE"
+            ],
+            [
+                30,
+                "MOVE_SUBSTITUTE"
+            ],
+            [
+                33,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                36,
+                "MOVE_TRICK"
+            ],
+            [
+                39,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                42,
+                "MOVE_ROLE_PLAY"
+            ],
+            [
+                45,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                48,
+                "MOVE_SAFEGUARD"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -153,7 +216,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 24,
         "en": {
-            "name": "MIME JR.",
+            "name": "Mime Jr.",
             "category": "Mime Pokémon",
             "entry_text": [
                 "It mimics the expressions and\n",

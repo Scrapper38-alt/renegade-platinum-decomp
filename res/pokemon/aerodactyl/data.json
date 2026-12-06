@@ -7,7 +7,10 @@
         "special_attack": 60,
         "special_defense": 75
     },
-    "types": [ "TYPE_ROCK", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_ROCK",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 202,
     "ev_yields": {
@@ -26,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
-    "abilities": [ "ABILITY_ROCK_HEAD", "ABILITY_PRESSURE" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
+    "abilities": [
+        "ABILITY_ROCK_HEAD",
+        "ABILITY_PRESSURE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PURPLE",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ICE_FANG"],
-                [1, "MOVE_FIRE_FANG"],
-                [1, "MOVE_THUNDER_FANG"],
-                [1, "MOVE_SUPERSONIC"],
-                [1, "MOVE_BITE"],
-                [1, "MOVE_SCARY_FACE"],
-                [9, "MOVE_ROAR"],
-                [13, "MOVE_AGILITY"],
-                [17, "MOVE_WING_ATTACK"],
-                [21, "MOVE_ANCIENT_POWER"],
-                [25, "MOVE_CRUNCH"],
-                [29, "MOVE_ROCK_SLIDE"],
-                [33, "MOVE_TAKE_DOWN"],
-                [37, "MOVE_DRAGON_CLAW"],
-                [41, "MOVE_IRON_HEAD"],
-                [45, "MOVE_EARTHQUAKE"],
-                [49, "MOVE_STONE_EDGE"],
-                [53, "MOVE_BRAVE_BIRD"],
-                [57, "MOVE_HYPER_BEAM"],
-                [61, "MOVE_GIGA_IMPACT"],
-                [65, "MOVE_SKY_ATTACK"]
+            [
+                1,
+                "MOVE_ICE_FANG"
+            ],
+            [
+                1,
+                "MOVE_FIRE_FANG"
+            ],
+            [
+                1,
+                "MOVE_THUNDER_FANG"
+            ],
+            [
+                1,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                1,
+                "MOVE_BITE"
+            ],
+            [
+                1,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                9,
+                "MOVE_ROAR"
+            ],
+            [
+                13,
+                "MOVE_AGILITY"
+            ],
+            [
+                17,
+                "MOVE_WING_ATTACK"
+            ],
+            [
+                21,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                25,
+                "MOVE_CRUNCH"
+            ],
+            [
+                29,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                33,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                37,
+                "MOVE_DRAGON_CLAW"
+            ],
+            [
+                41,
+                "MOVE_IRON_HEAD"
+            ],
+            [
+                45,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                49,
+                "MOVE_STONE_EDGE"
+            ],
+            [
+                53,
+                "MOVE_BRAVE_BIRD"
+            ],
+            [
+                57,
+                "MOVE_HYPER_BEAM"
+            ],
+            [
+                61,
+                "MOVE_GIGA_IMPACT"
+            ],
+            [
+                65,
+                "MOVE_SKY_ATTACK"
+            ]
         ],
         "by_tm": [
             "TM02",
@@ -124,7 +196,7 @@
             "MOVE_ASSURANCE"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_AERODACTYL",
     "footprint": {
         "has": true,
@@ -144,7 +216,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 4,
         "en": {
-            "name": "AERODACTYL",
+            "name": "Aerodactyl",
             "category": "Fossil Pokémon",
             "entry_text": [
                 "A Pokémon that roamed the skies\n",

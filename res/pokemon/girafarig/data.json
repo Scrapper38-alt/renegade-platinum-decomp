@@ -7,7 +7,10 @@
         "special_attack": 90,
         "special_defense": 65
     },
-    "types": [ "TYPE_NORMAL", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 60,
     "base_exp_reward": 149,
     "ev_yields": {
@@ -26,34 +29,100 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_INNER_FOCUS", "ABILITY_EARLY_BIRD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_INNER_FOCUS",
+        "ABILITY_EARLY_BIRD"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_YELLOW",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POWER_SWAP"],
-                [1, "MOVE_GUARD_SWAP"],
-                [1, "MOVE_ASTONISH"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_CONFUSION"],
-                [6, "MOVE_ODOR_SLEUTH"],
-                [9, "MOVE_ASSURANCE"],
-                [12, "MOVE_STOMP"],
-                [15, "MOVE_PSYBEAM"],
-                [18, "MOVE_DOUBLE_HIT"],
-                [21, "MOVE_AGILITY"],
-                [24, "MOVE_UPROAR"],
-                [27, "MOVE_ZEN_HEADBUTT"],
-                [30, "MOVE_MAGIC_COAT"],
-                [33, "MOVE_CRUNCH"],
-                [36, "MOVE_PSYCHIC"],
-                [39, "MOVE_BATON_PASS"],
-                [42, "MOVE_HYPER_VOICE"],
-                [45, "MOVE_NASTY_PLOT"]
+            [
+                1,
+                "MOVE_POWER_SWAP"
+            ],
+            [
+                1,
+                "MOVE_GUARD_SWAP"
+            ],
+            [
+                1,
+                "MOVE_ASTONISH"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                6,
+                "MOVE_ODOR_SLEUTH"
+            ],
+            [
+                9,
+                "MOVE_ASSURANCE"
+            ],
+            [
+                12,
+                "MOVE_STOMP"
+            ],
+            [
+                15,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                18,
+                "MOVE_DOUBLE_HIT"
+            ],
+            [
+                21,
+                "MOVE_AGILITY"
+            ],
+            [
+                24,
+                "MOVE_UPROAR"
+            ],
+            [
+                27,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                30,
+                "MOVE_MAGIC_COAT"
+            ],
+            [
+                33,
+                "MOVE_CRUNCH"
+            ],
+            [
+                36,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                39,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                42,
+                "MOVE_HYPER_VOICE"
+            ],
+            [
+                45,
+                "MOVE_NASTY_PLOT"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -120,7 +189,7 @@
             "MOVE_MIRROR_COAT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_GIRAFARIG",
     "footprint": {
         "has": true,
@@ -140,7 +209,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 4,
         "en": {
-            "name": "GIRAFARIG",
+            "name": "Girafarig",
             "category": "Long Neck Pokémon",
             "entry_text": [
                 "The head on its tail contains a\n",

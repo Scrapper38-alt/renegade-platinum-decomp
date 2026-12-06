@@ -7,7 +7,10 @@
         "special_attack": 65,
         "special_defense": 35
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 78,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_WATER_2" ],
-    "abilities": [ "ABILITY_HUSTLE", "ABILITY_SNIPER" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_WATER_2"
+    ],
+    "abilities": [
+        "ABILITY_HUSTLE",
+        "ABILITY_SNIPER"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GRAY",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_WATER_GUN"],
-                [1, "MOVE_LOCK_ON"],
-                [6, "MOVE_BULLET_SEED"],
-                [9, "MOVE_PSYBEAM"],
-                [12, "MOVE_AURORA_BEAM"],
-                [15, "MOVE_MUD_SHOT"],
-                [18, "MOVE_BUBBLE_BEAM"],
-                [21, "MOVE_FOCUS_ENERGY"],
-                [24, "MOVE_WATER_PULSE"],
-                [27, "MOVE_SIGNAL_BEAM"],
-                [30, "MOVE_ICE_BEAM"],
-                [33, "MOVE_SEED_BOMB"],
-                [36, "MOVE_FLAMETHROWER"],
-                [39, "MOVE_HYDRO_PUMP"],
-                [42, "MOVE_GUNK_SHOT"],
-                [45, "MOVE_HYPER_BEAM"],
-                [48, "MOVE_WATER_SPOUT"]
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                1,
+                "MOVE_LOCK_ON"
+            ],
+            [
+                6,
+                "MOVE_BULLET_SEED"
+            ],
+            [
+                9,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                12,
+                "MOVE_AURORA_BEAM"
+            ],
+            [
+                15,
+                "MOVE_MUD_SHOT"
+            ],
+            [
+                18,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                21,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                24,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                27,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                30,
+                "MOVE_ICE_BEAM"
+            ],
+            [
+                33,
+                "MOVE_SEED_BOMB"
+            ],
+            [
+                36,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                39,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                42,
+                "MOVE_GUNK_SHOT"
+            ],
+            [
+                45,
+                "MOVE_HYPER_BEAM"
+            ],
+            [
+                48,
+                "MOVE_WATER_SPOUT"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -133,7 +193,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 5,
         "en": {
-            "name": "REMORAID",
+            "name": "Remoraid",
             "category": "Jet Pokémon",
             "entry_text": [
                 "It forcefully squirts water. The\n",
@@ -144,7 +204,10 @@
         "fr": {
             "name": "REMORAID",
             "category": "Pokémon Jet",
-            "entry_text": [ "Il crache un puissant jet d\u2019eau\n", "pour abattre les proies volantes." ]
+            "entry_text": [
+                "Il crache un puissant jet d’eau\n",
+                "pour abattre les proies volantes."
+            ]
         },
         "de": {
             "name": "REMORAID",
@@ -167,7 +230,10 @@
         "es": {
             "name": "REMORAID",
             "category": "Pokémon Reactor",
-            "entry_text": [ "Escupe potentes chorros de agua\n", "para derribar presas voladoras." ]
+            "entry_text": [
+                "Escupe potentes chorros de agua\n",
+                "para derribar presas voladoras."
+            ]
         },
         "jp": {
             "name": "テッポウオ",

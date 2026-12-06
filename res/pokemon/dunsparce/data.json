@@ -7,7 +7,10 @@
         "special_attack": 55,
         "special_defense": 55
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 125,
     "ev_yields": {
@@ -26,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_SERENE_GRACE", "ABILITY_RUN_AWAY" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_SERENE_GRACE",
+        "ABILITY_RUN_AWAY"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_YELLOW",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_RAGE"],
-                [1, "MOVE_DEFENSE_CURL"],
-                [4, "MOVE_ROLLOUT"],
-                [7, "MOVE_SPITE"],
-                [11, "MOVE_PURSUIT"],
-                [13, "MOVE_SCREECH"],
-                [15, "MOVE_MUD_SLAP"],
-                [17, "MOVE_YAWN"],
-                [19, "MOVE_ANCIENT_POWER"],
-                [21, "MOVE_BODY_SLAM"],
-                [23, "MOVE_HORN_DRILL"],
-                [25, "MOVE_ROOST"],
-                [27, "MOVE_TAKE_DOWN"],
-                [29, "MOVE_DIG"],
-                [31, "MOVE_GLARE"],
-                [33, "MOVE_DOUBLE_EDGE"],
-                [35, "MOVE_ENDEAVOR"],
-                [37, "MOVE_AIR_SLASH"],
-                [39, "MOVE_DRAGON_RUSH"],
-                [41, "MOVE_ENDURE"],
-                [43, "MOVE_FLAIL"]
+            [
+                1,
+                "MOVE_RAGE"
+            ],
+            [
+                1,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                4,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                7,
+                "MOVE_SPITE"
+            ],
+            [
+                11,
+                "MOVE_PURSUIT"
+            ],
+            [
+                13,
+                "MOVE_SCREECH"
+            ],
+            [
+                15,
+                "MOVE_MUD_SLAP"
+            ],
+            [
+                17,
+                "MOVE_YAWN"
+            ],
+            [
+                19,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                21,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                23,
+                "MOVE_HORN_DRILL"
+            ],
+            [
+                25,
+                "MOVE_ROOST"
+            ],
+            [
+                27,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                29,
+                "MOVE_DIG"
+            ],
+            [
+                31,
+                "MOVE_GLARE"
+            ],
+            [
+                33,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                35,
+                "MOVE_ENDEAVOR"
+            ],
+            [
+                37,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                39,
+                "MOVE_DRAGON_RUSH"
+            ],
+            [
+                41,
+                "MOVE_ENDURE"
+            ],
+            [
+                43,
+                "MOVE_FLAIL"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -125,7 +197,7 @@
             "MOVE_SNORE"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_DUNSPARCE",
     "footprint": {
         "has": false,
@@ -145,7 +217,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 16,
         "en": {
-            "name": "DUNSPARCE",
+            "name": "Dunsparce",
             "category": "Land Snake Pokémon",
             "entry_text": [
                 "It digs into the ground with its\n",

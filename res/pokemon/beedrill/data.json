@@ -7,7 +7,10 @@
         "special_attack": 40,
         "special_defense": 95
     },
-    "types": [ "TYPE_BUG", "TYPE_POISON" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_POISON"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 159,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_ADAPTABILITY",
         "ABILITY_SWARM"
@@ -37,24 +43,78 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_FURY_ATTACK"],
-                [10, "MOVE_TWINEEDLE"],
-                [11, "MOVE_FURY_ATTACK"],
-                [13, "MOVE_RAGE"],
-                [15, "MOVE_TOXIC_SPIKES"],
-                [17, "MOVE_PIN_MISSILE"],
-                [19, "MOVE_PURSUIT"],
-                [21, "MOVE_FOCUS_ENERGY"],
-                [23, "MOVE_POISON_JAB"],
-                [25, "MOVE_ASSURANCE"],
-                [28, "MOVE_X_SCISSOR"],
-                [31, "MOVE_CROSS_POISON"],
-                [34, "MOVE_DRILL_PECK"],
-                [34, "MOVE_HORN_DRILL"],
-                [37, "MOVE_AGILITY"],
-                [40, "MOVE_ENDEAVOR"],
-                [43, "MOVE_OUTRAGE"],
-                [45, "MOVE_MEGAHORN"]
+            [
+                1,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                10,
+                "MOVE_TWINEEDLE"
+            ],
+            [
+                11,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                13,
+                "MOVE_RAGE"
+            ],
+            [
+                15,
+                "MOVE_TOXIC_SPIKES"
+            ],
+            [
+                17,
+                "MOVE_PIN_MISSILE"
+            ],
+            [
+                19,
+                "MOVE_PURSUIT"
+            ],
+            [
+                21,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                23,
+                "MOVE_POISON_JAB"
+            ],
+            [
+                25,
+                "MOVE_ASSURANCE"
+            ],
+            [
+                28,
+                "MOVE_X_SCISSOR"
+            ],
+            [
+                31,
+                "MOVE_CROSS_POISON"
+            ],
+            [
+                34,
+                "MOVE_DRILL_PECK"
+            ],
+            [
+                34,
+                "MOVE_HORN_DRILL"
+            ],
+            [
+                37,
+                "MOVE_AGILITY"
+            ],
+            [
+                40,
+                "MOVE_ENDEAVOR"
+            ],
+            [
+                43,
+                "MOVE_OUTRAGE"
+            ],
+            [
+                45,
+                "MOVE_MEGAHORN"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -105,7 +165,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_WEEDLE",
     "footprint": {
         "has": true,
@@ -125,7 +185,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65529,
         "en": {
-            "name": "BEEDRILL",
+            "name": "Beedrill",
             "category": "Poison Bee Pokémon",
             "entry_text": [
                 "Its best attack involves flying\n",

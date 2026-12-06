@@ -1,5 +1,5 @@
 {
-  "key": 9267,
+  "key": 53262,
   "messages": [
     {
       "id": "VeilstoneCityNortheastHouse_Text_ImNoTrainerTakePorygon",
@@ -79,6 +79,31 @@
         "“awesomely fashionable” at all.\r",
         "Still, Team Galactic does seem to have\n",
         "a huge supply of energy."
+      ]
+    },
+    {
+      "id": "VeilstoneCityNortheastHouse_Text_Imported_009",
+      "en_US": [
+        "I found this creepy looking disc\n",
+        "near Team Galactic’s building.\r",
+        "I have no idea what it is...\n",
+        "It looks kind of dangerous, actually.\r",
+        "Do you want it?\n",
+        "I’d love to have it taken away."
+      ]
+    },
+    {
+      "id": "VeilstoneCityNortheastHouse_Text_Imported_010",
+      "en_US": [
+        "Excellent! Thanks!\n",
+        "Though I wonder what the disc is for...\r"
+      ]
+    },
+    {
+      "id": "VeilstoneCityNortheastHouse_Text_Imported_011",
+      "en_US": [
+        "You don’t? Ahh...\n",
+        "Maybe I should sell it to somebody..."
       ]
     }
   ]

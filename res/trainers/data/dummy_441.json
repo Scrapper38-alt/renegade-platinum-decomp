@@ -20,19 +20,31 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 32
+            "en_US": [
+                "Wow.\n",
+                "You just keep getting stronger.\n"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 23
+            "en_US": [
+                "Wow.\n",
+                "You just keep getting stronger.\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 47
+            "en_US": [
+                "Oh? I was defeated?\n",
+                "Perhaps I misjudged you!\n"
+            ]
         },
         {
             "type": "TRMSG_REMATCH",
-            "garbage": 54
+            "en_US": [
+                "Argh!\n",
+                "I didn’t want to lose money...\n"
+            ]
         }
     ]
 }

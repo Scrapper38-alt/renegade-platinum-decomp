@@ -1,5 +1,5 @@
 {
-  "key": 21180,
+  "key": 53262,
   "messages": [
     {
       "id": "PokemonMansionOffice_Text_WelcomeToMansion",
@@ -196,7 +196,12 @@
         "MANAPHY\r",
         "An extremely rare Pokémon that has\n",
         "never been seen, let alone captured,\f",
-        "in Sinnoh.\r"
+        "in Sinnoh.\r",
+        "However, some say that MANAPHY will\n",
+        "appear in the form of a blue Egg.\r",
+        "One such Egg is rumoured to have been\n",
+        "found by Mr. Backlot, the owner of the\f",
+        "Pokémon Mansion and Trophy Garden.\r"
       ]
     },
     {
@@ -209,6 +214,62 @@
     {
       "id": "PokemonMansionOffice_Text_PlayerPutBookBack",
       "en_US": "{STRVAR_1 3, 0, 0} put the book back."
+    },
+    {
+      "id": "PokemonMansionOffice_Text_Imported_023",
+      "en_US": [
+        "As per my master’s wishes, we shall\n",
+        "bequeath this Egg to you, Trainer.\r"
+      ]
+    },
+    {
+      "id": "PokemonMansionOffice_Text_Imported_024",
+      "en_US": "{STRVAR_1 3, 0, 0} received the Egg!"
+    },
+    {
+      "id": "PokemonMansionOffice_Text_Imported_025",
+      "en_US": [
+        "Please take good care of that Egg.\r",
+        "Master worked extremely hard to\n",
+        "locate it. It is truly one of a kind.\r",
+        "I must return to my duties.\n",
+        "I bid you adieu, Trainer.\r"
+      ]
+    },
+    {
+      "id": "PokemonMansionOffice_Text_Imported_026",
+      "en_US": [
+        "Ah, I’m sorry, but you have too many\n",
+        "Pokémon with you at the moment."
+      ]
+    },
+    {
+      "id": "PokemonMansionOffice_Text_Imported_027",
+      "en_US": [
+        "Trainer, thank you for defeating the\n",
+        "awful man just outside this room.\r",
+        "I would be beside myself if this\n",
+        "precious Egg was taken by them..."
+      ]
+    },
+    {
+      "id": "PokemonMansionOffice_Text_Imported_028",
+      "en_US": [
+        "Backlot: Muhohoho! My lovely assistant\n",
+        "beside me has been taking care of the\f",
+        "Egg I mentioned.\r",
+        "You should speak to her if you want\n",
+        "to receive it."
+      ]
+    },
+    {
+      "id": "PokemonMansionOffice_Text_Imported_029",
+      "en_US": [
+        "Backlot: Er-hem! Have you looked at\n",
+        "the Trophy Garden in detail, yet?\r",
+        "It is simply full of both rare and\n",
+        "cute Pokémon. Muhohoho."
+      ]
     }
   ]
 }

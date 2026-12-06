@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_ERRATIC",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_HUMAN_LIKE" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
     "abilities": [
         "ABILITY_SWARM",
         "ABILITY_ILLUMINATE"
@@ -40,25 +43,82 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_FLASH"],
-                [1, "MOVE_TACKLE"],
-                [6, "MOVE_DOUBLE_TEAM"],
-                [9, "MOVE_CONFUSE_RAY"],
-                [12, "MOVE_QUICK_ATTACK"],
-                [15, "MOVE_BUG_BITE"],
-                [18, "MOVE_CHARGE_BEAM"],
-                [21, "MOVE_MOONLIGHT"],
-                [24, "MOVE_SIGNAL_BEAM"],
-                [27, "MOVE_TAIL_GLOW"],
-                [30, "MOVE_PROTECT"],
-                [33, "MOVE_THUNDERBOLT"],
-                [36, "MOVE_BUG_BUZZ"],
-                [39, "MOVE_ZEN_HEADBUTT"],
-                [42, "MOVE_SUBMISSION"],
-                [45, "MOVE_HELPING_HAND"],
-                [48, "MOVE_DOUBLE_EDGE"],
-                [51, "MOVE_BATON_PASS"],
-                [54, "MOVE_THUNDER"]
+            [
+                1,
+                "MOVE_FLASH"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                6,
+                "MOVE_DOUBLE_TEAM"
+            ],
+            [
+                9,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                12,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                15,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                18,
+                "MOVE_CHARGE_BEAM"
+            ],
+            [
+                21,
+                "MOVE_MOONLIGHT"
+            ],
+            [
+                24,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                27,
+                "MOVE_TAIL_GLOW"
+            ],
+            [
+                30,
+                "MOVE_PROTECT"
+            ],
+            [
+                33,
+                "MOVE_THUNDERBOLT"
+            ],
+            [
+                36,
+                "MOVE_BUG_BUZZ"
+            ],
+            [
+                39,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                42,
+                "MOVE_SUBMISSION"
+            ],
+            [
+                45,
+                "MOVE_HELPING_HAND"
+            ],
+            [
+                48,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                51,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                54,
+                "MOVE_THUNDER"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -119,7 +179,7 @@
             "MOVE_BUG_BUZZ"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_VOLBEAT",
     "footprint": {
         "has": true,
@@ -139,7 +199,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 21,
         "en": {
-            "name": "VOLBEAT",
+            "name": "Volbeat",
             "category": "Firefly Pokémon",
             "entry_text": [
                 "It communicates with others by\n",

@@ -20,15 +20,25 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 32
+            "en_US": [
+                "Your skills are superlative!\n",
+                "My admiration knows no bounds."
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 16
+            "en_US": [
+                "At times we battle, and sometimes we\n",
+                "team up...\r",
+                "It’s great how Trainers can interact.\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 30
+            "en_US": [
+                "Battling a wonderful Trainer is always\n",
+                "a happy occasion!\n"
+            ]
         }
     ]
 }

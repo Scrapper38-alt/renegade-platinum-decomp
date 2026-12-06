@@ -1,5 +1,5 @@
 {
-  "key": 50203,
+  "key": 53262,
   "messages": [
     {
       "id": "SnowpointCityEastHouse_Text_HearTrendySaying",
@@ -153,6 +153,24 @@
       "en_US": [
         "It’s beyond my ability to teach moves\n",
         "to an Egg!"
+      ]
+    },
+    {
+      "id": "SnowpointCityEastHouse_Text_Imported_024",
+      "en_US": [
+        "Hmm!\n",
+        "A Super Rod is really good!\r",
+        "Hmm!\n",
+        "I see that spark in your eyes!\r",
+        "Hmm!\n",
+        "Take this Super Rod with you!\r"
+      ]
+    },
+    {
+      "id": "SnowpointCityEastHouse_Text_Imported_025",
+      "en_US": [
+        "Hmm!\n",
+        "It’s all about the rod and technique!"
       ]
     }
   ]

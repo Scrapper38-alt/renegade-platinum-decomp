@@ -7,7 +7,10 @@
         "special_attack": 58,
         "special_defense": 44
     },
-    "types": [ "TYPE_FIRE", "TYPE_FIRE" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_FIRE"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 65,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_HUMAN_LIKE" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
     "abilities": [
         "ABILITY_IRON_FIST",
         "ABILITY_BLAZE"
@@ -37,21 +43,66 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_LEER"],
-                [5, "MOVE_EMBER"],
-                [8, "MOVE_TAUNT"],
-                [11, "MOVE_FURY_SWIPES"],
-                [14, "MOVE_FLAME_WHEEL"],
-                [17, "MOVE_FOCUS_ENERGY"],
-                [20, "MOVE_FAKE_OUT"],
-                [23, "MOVE_NASTY_PLOT"],
-                [26, "MOVE_TORMENT"],
-                [29, "MOVE_FACADE"],
-                [32, "MOVE_FLAMETHROWER"],
-                [35, "MOVE_SLACK_OFF"],
-                [38, "MOVE_FIRE_SPIN"],
-                [41, "MOVE_FIRE_BLAST"]
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                5,
+                "MOVE_EMBER"
+            ],
+            [
+                8,
+                "MOVE_TAUNT"
+            ],
+            [
+                11,
+                "MOVE_FURY_SWIPES"
+            ],
+            [
+                14,
+                "MOVE_FLAME_WHEEL"
+            ],
+            [
+                17,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                20,
+                "MOVE_FAKE_OUT"
+            ],
+            [
+                23,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                26,
+                "MOVE_TORMENT"
+            ],
+            [
+                29,
+                "MOVE_FACADE"
+            ],
+            [
+                32,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                35,
+                "MOVE_SLACK_OFF"
+            ],
+            [
+                38,
+                "MOVE_FIRE_SPIN"
+            ],
+            [
+                41,
+                "MOVE_FIRE_BLAST"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -146,7 +197,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 25,
         "en": {
-            "name": "CHIMCHAR",
+            "name": "Chimchar",
             "category": "Chimp Pokémon",
             "entry_text": [
                 "It is very agile. Before going to\n",

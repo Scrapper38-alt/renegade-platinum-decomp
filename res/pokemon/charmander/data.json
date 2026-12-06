@@ -7,7 +7,10 @@
         "special_attack": 60,
         "special_defense": 50
     },
-    "types": [ "TYPE_FIRE", "TYPE_FIRE" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_FIRE"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 65,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_DRAGON" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_DRAGON"
+    ],
     "abilities": [
         "ABILITY_SOLAR_POWER",
         "ABILITY_BLAZE"
@@ -37,22 +43,70 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_EMBER"],
-                [8, "MOVE_SMOKE_SCREEN"],
-                [11, "MOVE_METAL_CLAW"],
-                [14, "MOVE_BITE"],
-                [17, "MOVE_DRAGON_RAGE"],
-                [20, "MOVE_FIRE_FANG"],
-                [23, "MOVE_SLASH"],
-                [26, "MOVE_FLAMETHROWER"],
-                [29, "MOVE_SCARY_FACE"],
-                [32, "MOVE_CRUNCH"],
-                [35, "MOVE_DRAGON_PULSE"],
-                [38, "MOVE_FIRE_SPIN"],
-                [41, "MOVE_BELLY_DRUM"],
-                [44, "MOVE_FLARE_BLITZ"]
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_EMBER"
+            ],
+            [
+                8,
+                "MOVE_SMOKE_SCREEN"
+            ],
+            [
+                11,
+                "MOVE_METAL_CLAW"
+            ],
+            [
+                14,
+                "MOVE_BITE"
+            ],
+            [
+                17,
+                "MOVE_DRAGON_RAGE"
+            ],
+            [
+                20,
+                "MOVE_FIRE_FANG"
+            ],
+            [
+                23,
+                "MOVE_SLASH"
+            ],
+            [
+                26,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                29,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                32,
+                "MOVE_CRUNCH"
+            ],
+            [
+                35,
+                "MOVE_DRAGON_PULSE"
+            ],
+            [
+                38,
+                "MOVE_FIRE_SPIN"
+            ],
+            [
+                41,
+                "MOVE_BELLY_DRUM"
+            ],
+            [
+                44,
+                "MOVE_FLARE_BLITZ"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -141,7 +195,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 23,
         "en": {
-            "name": "CHARMANDER",
+            "name": "Charmander",
             "category": "Lizard Pokémon",
             "entry_text": [
                 "The fire on the tip of its tail is a\n",

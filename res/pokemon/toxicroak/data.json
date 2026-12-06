@@ -7,7 +7,10 @@
         "special_attack": 86,
         "special_defense": 65
     },
-    "types": [ "TYPE_POISON", "TYPE_FIGHTING" ],
+    "types": [
+        "TYPE_POISON",
+        "TYPE_FIGHTING"
+    ],
     "catch_rate": 75,
     "base_exp_reward": 181,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_HUMAN_LIKE", "EGG_GROUP_HUMAN_LIKE" ],
+    "egg_groups": [
+        "EGG_GROUP_HUMAN_LIKE",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
     "abilities": [
         "ABILITY_DRY_SKIN",
         "ABILITY_ANTICIPATION"
@@ -37,26 +43,86 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_VACUUM_WAVE"],
-                [1, "MOVE_ASTONISH"],
-                [1, "MOVE_TAUNT"],
-                [1, "MOVE_FAKE_OUT"],
-                [4, "MOVE_MUD_SLAP"],
-                [7, "MOVE_POISON_STING"],
-                [10, "MOVE_TORMENT"],
-                [13, "MOVE_PURSUIT"],
-                [16, "MOVE_FAINT_ATTACK"],
-                [19, "MOVE_REVENGE"],
-                [22, "MOVE_SWAGGER"],
-                [25, "MOVE_MUD_BOMB"],
-                [28, "MOVE_POISON_JAB"],
-                [31, "MOVE_DRAIN_PUNCH"],
-                [35, "MOVE_NASTY_PLOT"],
-                [39, "MOVE_SUCKER_PUNCH"],
-                [43, "MOVE_CROSS_CHOP"],
-                [47, "MOVE_SLUDGE_BOMB"],
-                [51, "MOVE_FLATTER"],
-                [55, "MOVE_GUNK_SHOT"]
+            [
+                1,
+                "MOVE_VACUUM_WAVE"
+            ],
+            [
+                1,
+                "MOVE_ASTONISH"
+            ],
+            [
+                1,
+                "MOVE_TAUNT"
+            ],
+            [
+                1,
+                "MOVE_FAKE_OUT"
+            ],
+            [
+                4,
+                "MOVE_MUD_SLAP"
+            ],
+            [
+                7,
+                "MOVE_POISON_STING"
+            ],
+            [
+                10,
+                "MOVE_TORMENT"
+            ],
+            [
+                13,
+                "MOVE_PURSUIT"
+            ],
+            [
+                16,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                19,
+                "MOVE_REVENGE"
+            ],
+            [
+                22,
+                "MOVE_SWAGGER"
+            ],
+            [
+                25,
+                "MOVE_MUD_BOMB"
+            ],
+            [
+                28,
+                "MOVE_POISON_JAB"
+            ],
+            [
+                31,
+                "MOVE_DRAIN_PUNCH"
+            ],
+            [
+                35,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                39,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                43,
+                "MOVE_CROSS_CHOP"
+            ],
+            [
+                47,
+                "MOVE_SLUDGE_BOMB"
+            ],
+            [
+                51,
+                "MOVE_FLATTER"
+            ],
+            [
+                55,
+                "MOVE_GUNK_SHOT"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -122,7 +188,7 @@
             "MOVE_SUCKER_PUNCH"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_CROAGUNK",
     "footprint": {
         "has": true,
@@ -142,7 +208,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 11,
         "en": {
-            "name": "TOXICROAK",
+            "name": "Toxicroak",
             "category": "Toxic Mouth Pokémon",
             "entry_text": [
                 "It has a poison sac at its throat.\n",

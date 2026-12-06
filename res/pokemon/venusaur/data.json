@@ -7,7 +7,10 @@
         "special_attack": 110,
         "special_defense": 100
     },
-    "types": [ "TYPE_GRASS", "TYPE_POISON" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_POISON"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 208,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_THICK_FAT",
         "ABILITY_OVERGROW"
@@ -37,27 +43,90 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POWER_WHIP"],
-                [1, "MOVE_EARTH_POWER"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_VINE_WHIP"],
-                [8, "MOVE_LEECH_SEED"],
-                [11, "MOVE_RAZOR_LEAF"],
-                [14, "MOVE_POISON_POWDER"],
-                [14, "MOVE_SLEEP_POWDER"],
-                [16, "MOVE_MAGICAL_LEAF"],
-                [18, "MOVE_SLUDGE"],
-                [22, "MOVE_TAKE_DOWN"],
-                [26, "MOVE_SWEET_SCENT"],
-                [30, "MOVE_SLUDGE_BOMB"],
-                [32, "MOVE_PETAL_DANCE"],
-                [35, "MOVE_GROWTH"],
-                [40, "MOVE_WORRY_SEED"],
-                [45, "MOVE_DOUBLE_EDGE"],
-                [50, "MOVE_SYNTHESIS"],
-                [55, "MOVE_SOLAR_BEAM"],
-                [60, "MOVE_LEAF_STORM"]
+            [
+                1,
+                "MOVE_POWER_WHIP"
+            ],
+            [
+                1,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_VINE_WHIP"
+            ],
+            [
+                8,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                11,
+                "MOVE_RAZOR_LEAF"
+            ],
+            [
+                14,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                14,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                16,
+                "MOVE_MAGICAL_LEAF"
+            ],
+            [
+                18,
+                "MOVE_SLUDGE"
+            ],
+            [
+                22,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                26,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                30,
+                "MOVE_SLUDGE_BOMB"
+            ],
+            [
+                32,
+                "MOVE_PETAL_DANCE"
+            ],
+            [
+                35,
+                "MOVE_GROWTH"
+            ],
+            [
+                40,
+                "MOVE_WORRY_SEED"
+            ],
+            [
+                45,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                50,
+                "MOVE_SYNTHESIS"
+            ],
+            [
+                55,
+                "MOVE_SOLAR_BEAM"
+            ],
+            [
+                60,
+                "MOVE_LEAF_STORM"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -103,7 +172,7 @@
             "MOVE_KNOCK_OFF"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_BULBASAUR",
     "footprint": {
         "has": true,
@@ -123,7 +192,7 @@
         "trainer_pos_m": 8,
         "pokemon_pos_m": 1,
         "en": {
-            "name": "VENUSAUR",
+            "name": "Venusaur",
             "category": "Seed Pokémon",
             "entry_text": [
                 "After a rainy day, the flower on\n",

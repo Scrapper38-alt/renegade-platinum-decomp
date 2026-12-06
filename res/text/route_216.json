@@ -1,5 +1,5 @@
 {
-  "key": 39552,
+  "key": 53262,
   "messages": [
     {
       "id": "Route216_Text_CantRideBikeOnSnow",
@@ -20,6 +20,24 @@
       "en_US": [
         "Snowbound Lodge\n",
         "A Warm Bed and Little Else"
+      ]
+    },
+    {
+      "id": "Route216_Text_Imported_003",
+      "en_US": [
+        "We’re very sorry, but this way is\n",
+        "currently closed right now.\r",
+        "The weather is too dangerous for\n",
+        "anyone to continue forward."
+      ]
+    },
+    {
+      "id": "Route216_Text_Imported_004",
+      "en_US": [
+        "There’s an absolutely crazy blizzard\n",
+        "raging on Route 217 right now!\r",
+        "Sorry, but we can’t let you through\n",
+        "here in good conscience!"
       ]
     }
   ]

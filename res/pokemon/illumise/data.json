@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FLUCTUATING",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_HUMAN_LIKE" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
     "abilities": [
         "ABILITY_TINTED_LENS",
         "ABILITY_OBLIVIOUS"
@@ -40,25 +43,82 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TRICK"],
-                [1, "MOVE_TACKLE"],
-                [6, "MOVE_SWEET_SCENT"],
-                [9, "MOVE_CHARM"],
-                [12, "MOVE_QUICK_ATTACK"],
-                [15, "MOVE_SILVER_WIND"],
-                [18, "MOVE_BARRAGE"],
-                [21, "MOVE_MOONLIGHT"],
-                [24, "MOVE_ENCORE"],
-                [27, "MOVE_WISH"],
-                [30, "MOVE_FLATTER"],
-                [33, "MOVE_LUNAR_DANCE"],
-                [36, "MOVE_BUG_BUZZ"],
-                [39, "MOVE_ZEN_HEADBUTT"],
-                [42, "MOVE_SUBMISSION"],
-                [45, "MOVE_HELPING_HAND"],
-                [48, "MOVE_COVET"],
-                [51, "MOVE_BATON_PASS"],
-                [54, "MOVE_THUNDER"]
+            [
+                1,
+                "MOVE_TRICK"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                6,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                9,
+                "MOVE_CHARM"
+            ],
+            [
+                12,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                15,
+                "MOVE_SILVER_WIND"
+            ],
+            [
+                18,
+                "MOVE_BARRAGE"
+            ],
+            [
+                21,
+                "MOVE_MOONLIGHT"
+            ],
+            [
+                24,
+                "MOVE_ENCORE"
+            ],
+            [
+                27,
+                "MOVE_WISH"
+            ],
+            [
+                30,
+                "MOVE_FLATTER"
+            ],
+            [
+                33,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                36,
+                "MOVE_BUG_BUZZ"
+            ],
+            [
+                39,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                42,
+                "MOVE_SUBMISSION"
+            ],
+            [
+                45,
+                "MOVE_HELPING_HAND"
+            ],
+            [
+                48,
+                "MOVE_COVET"
+            ],
+            [
+                51,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                54,
+                "MOVE_THUNDER"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -118,7 +178,7 @@
             "MOVE_BUG_BUZZ"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_ILLUMISE",
     "footprint": {
         "has": true,
@@ -138,7 +198,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 23,
         "en": {
-            "name": "ILLUMISE",
+            "name": "Illumise",
             "category": "Firefly Pokémon",
             "entry_text": [
                 "With its sweet aroma, it guides\n",

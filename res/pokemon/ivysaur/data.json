@@ -7,7 +7,10 @@
         "special_attack": 80,
         "special_defense": 80
     },
-    "types": [ "TYPE_GRASS", "TYPE_POISON" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_POISON"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 141,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_CHLOROPHYLL",
         "ABILITY_OVERGROW"
@@ -37,24 +43,78 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_VINE_WHIP"],
-                [8, "MOVE_LEECH_SEED"],
-                [11, "MOVE_RAZOR_LEAF"],
-                [14, "MOVE_POISON_POWDER"],
-                [14, "MOVE_SLEEP_POWDER"],
-                [16, "MOVE_MAGICAL_LEAF"],
-                [18, "MOVE_SLUDGE"],
-                [22, "MOVE_TAKE_DOWN"],
-                [26, "MOVE_SWEET_SCENT"],
-                [30, "MOVE_SLUDGE_BOMB"],
-                [34, "MOVE_GROWTH"],
-                [38, "MOVE_WORRY_SEED"],
-                [42, "MOVE_DOUBLE_EDGE"],
-                [46, "MOVE_SYNTHESIS"],
-                [50, "MOVE_SOLAR_BEAM"],
-                [54, "MOVE_LEAF_STORM"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_VINE_WHIP"
+            ],
+            [
+                8,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                11,
+                "MOVE_RAZOR_LEAF"
+            ],
+            [
+                14,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                14,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                16,
+                "MOVE_MAGICAL_LEAF"
+            ],
+            [
+                18,
+                "MOVE_SLUDGE"
+            ],
+            [
+                22,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                26,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                30,
+                "MOVE_SLUDGE_BOMB"
+            ],
+            [
+                34,
+                "MOVE_GROWTH"
+            ],
+            [
+                38,
+                "MOVE_WORRY_SEED"
+            ],
+            [
+                42,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                46,
+                "MOVE_SYNTHESIS"
+            ],
+            [
+                50,
+                "MOVE_SOLAR_BEAM"
+            ],
+            [
+                54,
+                "MOVE_LEAF_STORM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -120,7 +180,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 17,
         "en": {
-            "name": "IVYSAUR",
+            "name": "Ivysaur",
             "category": "Seed Pokémon",
             "entry_text": [
                 "When the bud on its back starts\n",

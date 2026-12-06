@@ -7,7 +7,10 @@
         "special_attack": 40,
         "special_defense": 85
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 50,
     "base_exp_reward": 94,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_THICK_FAT",
         "ABILITY_PICKUP"
@@ -37,25 +43,82 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_METRONOME"],
-                [1, "MOVE_ODOR_SLEUTH"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_DEFENSE_CURL"],
-                [9, "MOVE_AMNESIA"],
-                [12, "MOVE_LICK"],
-                [15, "MOVE_RECYCLE"],
-                [18, "MOVE_SCREECH"],
-                [21, "MOVE_BODY_SLAM"],
-                [24, "MOVE_STOCKPILE"],
-                [27, "MOVE_SWALLOW"],
-                [30, "MOVE_ROLLOUT"],
-                [33, "MOVE_ZEN_HEADBUTT"],
-                [36, "MOVE_NATURAL_GIFT"],
-                [39, "MOVE_FLING"],
-                [42, "MOVE_BELLY_DRUM"],
-                [45, "MOVE_DOUBLE_EDGE"],
-                [48, "MOVE_SNATCH"],
-                [51, "MOVE_LAST_RESORT"]
+            [
+                1,
+                "MOVE_METRONOME"
+            ],
+            [
+                1,
+                "MOVE_ODOR_SLEUTH"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                9,
+                "MOVE_AMNESIA"
+            ],
+            [
+                12,
+                "MOVE_LICK"
+            ],
+            [
+                15,
+                "MOVE_RECYCLE"
+            ],
+            [
+                18,
+                "MOVE_SCREECH"
+            ],
+            [
+                21,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                24,
+                "MOVE_STOCKPILE"
+            ],
+            [
+                27,
+                "MOVE_SWALLOW"
+            ],
+            [
+                30,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                33,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                36,
+                "MOVE_NATURAL_GIFT"
+            ],
+            [
+                39,
+                "MOVE_FLING"
+            ],
+            [
+                42,
+                "MOVE_BELLY_DRUM"
+            ],
+            [
+                45,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                48,
+                "MOVE_SNATCH"
+            ],
+            [
+                51,
+                "MOVE_LAST_RESORT"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -127,7 +190,10 @@
         ]
     },
     "evolutions": [
-        [ "EVO_LEVEL_HAPPINESS", "SPECIES_SNORLAX" ]
+        [
+            "EVO_LEVEL_HAPPINESS",
+            "SPECIES_SNORLAX"
+        ]
     ],
     "offspring": "SPECIES_MUNCHLAX",
     "footprint": {
@@ -148,7 +214,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 26,
         "en": {
-            "name": "MUNCHLAX",
+            "name": "Munchlax",
             "category": "Big Eater Pokémon",
             "entry_text": [
                 "In its desperation to gulp down\n",

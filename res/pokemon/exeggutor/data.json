@@ -7,7 +7,10 @@
         "special_attack": 125,
         "special_defense": 75
     },
-    "types": [ "TYPE_GRASS", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 212,
     "ev_yields": {
@@ -26,23 +29,56 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_GRASS", "EGG_GROUP_GRASS" ],
-    "abilities": [ "ABILITY_CHLOROPHYLL", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_GRASS",
+        "EGG_GROUP_GRASS"
+    ],
+    "abilities": [
+        "ABILITY_CHLOROPHYLL",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_YELLOW",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POWER_WHIP"],
-                [1, "MOVE_SEED_BOMB"],
-                [1, "MOVE_EGG_BOMB"],
-                [1, "MOVE_HYPNOSIS"],
-                [1, "MOVE_CONFUSION"],
-                [23, "MOVE_STOMP"],
-                [33, "MOVE_SYNTHESIS"],
-                [43, "MOVE_WOOD_HAMMER"],
-                [53, "MOVE_LEAF_STORM"]
+            [
+                1,
+                "MOVE_POWER_WHIP"
+            ],
+            [
+                1,
+                "MOVE_SEED_BOMB"
+            ],
+            [
+                1,
+                "MOVE_EGG_BOMB"
+            ],
+            [
+                1,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                23,
+                "MOVE_STOMP"
+            ],
+            [
+                33,
+                "MOVE_SYNTHESIS"
+            ],
+            [
+                43,
+                "MOVE_WOOD_HAMMER"
+            ],
+            [
+                53,
+                "MOVE_LEAF_STORM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -90,7 +126,7 @@
             "MOVE_SEED_BOMB"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_EXEGGCUTE",
     "footprint": {
         "has": true,
@@ -110,7 +146,7 @@
         "trainer_pos_m": 14,
         "pokemon_pos_m": 2,
         "en": {
-            "name": "EXEGGUTOR",
+            "name": "Exeggutor",
             "category": "Coconut Pokémon",
             "entry_text": [
                 "It is called “The Walking Jungle.”\n",

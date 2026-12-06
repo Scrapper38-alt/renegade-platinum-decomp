@@ -1,5 +1,5 @@
 {
-  "key": 48768,
+  "key": 53262,
   "messages": [
     {
       "id": "Route226_Text_SignSurvivalArea",
@@ -13,6 +13,110 @@
       "en_US": [
         "Rt. 227\n",
         "Rt. 228"
+      ]
+    },
+    {
+      "id": "Route226_Text_Imported_002",
+      "en_US": [
+        "Hello, challenger.\n",
+        "I am Wyver of the Battle Zone.\r",
+        "Hard training with Dragon-type Pokémon\n",
+        "allows me to endure any heat.\r",
+        "Did you want to challenge me for the\n",
+        "unofficial {COLOR 1}Fang Badge{COLOR 0}?"
+      ]
+    },
+    {
+      "id": "Route226_Text_Imported_003",
+      "en_US": "Show me the tenacity of your Pokémon.\r"
+    },
+    {
+      "id": "Route226_Text_Imported_004",
+      "en_US": [
+        "That Fang Badge...\n",
+        "It’s totally useless, really."
+      ]
+    },
+    {
+      "id": "Route226_Text_Imported_005",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0} received\n",
+        "the Fang Badge from Wyver!"
+      ]
+    },
+    {
+      "id": "Route226_Text_Imported_006",
+      "en_US": [
+        "Impressive. Your Pokémon are strong.\n",
+        "Here you go.\r"
+      ]
+    },
+    {
+      "id": "Route226_Text_Imported_007",
+      "en_US": [
+        "Wyver: Dragon-type Pokémon are hard\n",
+        "to train, but can be very rewarding."
+      ]
+    },
+    {
+      "id": "Route226_Text_Imported_008",
+      "en_US": [
+        "I’m the Fire-type Master!\n",
+        "I aim to find the ultimate Fire-type!\r"
+      ]
+    },
+    {
+      "id": "Route226_Text_Imported_009",
+      "en_US": [
+        "Come at me with only a {COLOR 1}single Pokémon{COLOR 0}\n",
+        "in your party if you want to battle me.\r",
+        "Oh, and there’s one other condition...\n",
+        "That Pokémon must be a {COLOR 1}Fire-type{COLOR 0}!"
+      ]
+    },
+    {
+      "id": "Route226_Text_Imported_010",
+      "en_US": [
+        "Your Fire-type looks pretty strong!\r",
+        "Should we find out who has the\n",
+        "ultimate Fire-type Pokémon?"
+      ]
+    },
+    {
+      "id": "Route226_Text_Imported_011",
+      "en_US": "Time for a Fire-type battle!\r"
+    },
+    {
+      "id": "Route226_Text_Imported_012",
+      "en_US": [
+        "Oh, wow.\r",
+        "It seems the ultimate Fire-type\n",
+        "Pokémon belongs to you!\r",
+        "That means you are the rightful owner\n",
+        "of this precious item!\r"
+      ]
+    },
+    {
+      "id": "Route226_Text_Imported_013",
+      "en_US": [
+        "The ultimate Fire-type Pokémon\n",
+        "belongs to me!\r",
+        "But I’m always ready for another\n",
+        "Fire-type battle."
+      ]
+    },
+    {
+      "id": "Route226_Text_Imported_014",
+      "en_US": [
+        "Thank you for a great Fire-type\n",
+        "Pokémon battle."
+      ]
+    },
+    {
+      "id": "Route226_Text_Imported_015",
+      "en_US": [
+        "Hmm...\n",
+        "Do you feel like you can’t win?"
       ]
     }
   ]

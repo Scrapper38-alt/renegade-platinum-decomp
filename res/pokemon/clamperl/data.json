@@ -7,7 +7,10 @@
         "special_attack": 74,
         "special_defense": 55
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 142,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_ERRATIC",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_WATER_1" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_WATER_1"
+    ],
     "abilities": [
         "ABILITY_SHELL_ARMOR",
         "ABILITY_BATTLE_ARMOR"
@@ -37,12 +43,30 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_CLAMP"],
-                [1, "MOVE_WATER_GUN"],
-                [1, "MOVE_WHIRLPOOL"],
-                [1, "MOVE_IRON_DEFENSE"],
-                [15, "MOVE_WATER_PULSE"],
-                [25, "MOVE_MUDDY_WATER"]
+            [
+                1,
+                "MOVE_CLAMP"
+            ],
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                1,
+                "MOVE_WHIRLPOOL"
+            ],
+            [
+                1,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                15,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                25,
+                "MOVE_MUDDY_WATER"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -86,10 +110,26 @@
         ]
     },
     "evolutions": [
-        ["EVO_TRADE_WITH_HELD_ITEM", "ITEM_DEEPSEATOOTH", "SPECIES_HUNTAIL"],
-        ["EVO_TRADE_WITH_HELD_ITEM", "ITEM_DEEPSEASCALE", "SPECIES_GOREBYSS"],
-        ["EVO_USE_ITEM", "ITEM_DEEPSEATOOTH", "SPECIES_HUNTAIL"],
-        ["EVO_USE_ITEM", "ITEM_DEEPSEASCALE", "SPECIES_GOREBYSS"]
+        [
+            "EVO_TRADE_WITH_HELD_ITEM",
+            "ITEM_DEEPSEATOOTH",
+            "SPECIES_HUNTAIL"
+        ],
+        [
+            "EVO_TRADE_WITH_HELD_ITEM",
+            "ITEM_DEEPSEASCALE",
+            "SPECIES_GOREBYSS"
+        ],
+        [
+            "EVO_USE_ITEM",
+            "ITEM_DEEPSEATOOTH",
+            "SPECIES_HUNTAIL"
+        ],
+        [
+            "EVO_USE_ITEM",
+            "ITEM_DEEPSEASCALE",
+            "SPECIES_GOREBYSS"
+        ]
     ],
     "offspring": "SPECIES_CLAMPERL",
     "footprint": {
@@ -110,7 +150,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 25,
         "en": {
-            "name": "CLAMPERL",
+            "name": "Clamperl",
             "category": "Bivalve Pokémon",
             "entry_text": [
                 "It makes a single pearl during\n",

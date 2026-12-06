@@ -184,3 +184,8 @@ The current build matches 5,896 of 6,492 valid shared NARC member indices change
 ## Target text bank import
 
 `tools/renegade/import_matching_target_text_banks.py` imports target wording for changed banks with the same message count as native source, preserving all existing message IDs. It imported 95 banks from the verified clean/target ROM pair; 70 native JSON files changed. The built message archive matches 103 of 224 target-changed members; 121 remain open because their message counts differ or no native source file exists. Runtime use of these text changes is not established by this import alone.
+
+
+## Generated species and trainer text reconciliation
+
+The English names for all 493 base species and 138 trainer messages are now sourced from target data. The item source for Silver Powder was corrected. Trainer-name compression and trailing empty entries are represented in `trainerproc.c`. Rebuilt text members 393, 412, 413, and 617 are byte-identical to target. Member 618's 1,201 decoded strings are identical, but binary size/layout still differs. The full ROM build remains pending because the NitroSDK subproject passes Metrowerks flags to host GCC; the last packaged ROM remains SHA-1 `ddb99a5889373b02a20226d3164157422ee44f88`.

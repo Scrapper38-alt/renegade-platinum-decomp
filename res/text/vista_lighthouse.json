@@ -1,5 +1,5 @@
 {
-  "key": 54347,
+  "key": 53262,
   "messages": [
     {
       "id": "VistaLighthouse_Text_YoureTheLatestChallenger",
@@ -84,6 +84,68 @@
     {
       "id": "VistaLighthouse_Text_Dummy13",
       "garbage": 27
+    },
+    {
+      "id": "VistaLighthouse_Text_Imported_014",
+      "en_US": [
+        "I’m the Electric-type Master!\n",
+        "I aim to find the ultimate Electric-type!\r"
+      ]
+    },
+    {
+      "id": "VistaLighthouse_Text_Imported_015",
+      "en_US": [
+        "Come at me with only a {COLOR 1}single Pokémon{COLOR 0}\n",
+        "in your party if you want to battle me.\r",
+        "Oh, and there’s one other condition...\n",
+        "That Pokémon must be an {COLOR 1}Electric-type{COLOR 0}!"
+      ]
+    },
+    {
+      "id": "VistaLighthouse_Text_Imported_016",
+      "en_US": [
+        "Your Electric-type looks pretty\n",
+        "strong!\r",
+        "Should we find out who has the\n",
+        "ultimate Electric-type Pokémon?"
+      ]
+    },
+    {
+      "id": "VistaLighthouse_Text_Imported_017",
+      "en_US": "Time for an Electric-type battle!\r"
+    },
+    {
+      "id": "VistaLighthouse_Text_Imported_018",
+      "en_US": [
+        "Oh, wow.\r",
+        "It seems the ultimate Electric-type\n",
+        "Pokémon belongs to you!\r",
+        "That means you are the rightful owner\n",
+        "of this precious item!\r"
+      ]
+    },
+    {
+      "id": "VistaLighthouse_Text_Imported_019",
+      "en_US": [
+        "The ultimate Electric-type Pokémon\n",
+        "belongs to me!\r",
+        "But I’m always ready for another\n",
+        "Electric-type battle."
+      ]
+    },
+    {
+      "id": "VistaLighthouse_Text_Imported_020",
+      "en_US": [
+        "Thank you for a great Electric-type\n",
+        "Pokémon battle."
+      ]
+    },
+    {
+      "id": "VistaLighthouse_Text_Imported_021",
+      "en_US": [
+        "Hmm...\n",
+        "Do you feel like you can’t win?"
+      ]
     }
   ]
 }

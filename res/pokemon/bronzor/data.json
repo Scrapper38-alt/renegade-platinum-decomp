@@ -7,7 +7,10 @@
         "special_attack": 24,
         "special_defense": 86
     },
-    "types": [ "TYPE_STEEL", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_STEEL",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 72,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_MINERAL", "EGG_GROUP_MINERAL" ],
-    "abilities": [ "ABILITY_LEVITATE", "ABILITY_HEATPROOF" ],
+    "egg_groups": [
+        "EGG_GROUP_MINERAL",
+        "EGG_GROUP_MINERAL"
+    ],
+    "abilities": [
+        "ABILITY_LEVITATE",
+        "ABILITY_HEATPROOF"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GREEN",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_CONFUSION"],
-                [5, "MOVE_IMPRISON"],
-                [9, "MOVE_CONFUSE_RAY"],
-                [13, "MOVE_PSYWAVE"],
-                [15, "MOVE_HYPNOSIS"],
-                [17, "MOVE_EXTRASENSORY"],
-                [19, "MOVE_FAINT_ATTACK"],
-                [23, "MOVE_GYRO_BALL"],
-                [25, "MOVE_IRON_DEFENSE"],
-                [27, "MOVE_ZEN_HEADBUTT"],
-                [30, "MOVE_SAFEGUARD"],
-                [33, "MOVE_FLASH_CANNON"],
-                [36, "MOVE_FUTURE_SIGHT"],
-                [39, "MOVE_METAL_SOUND"],
-                [42, "MOVE_PAYBACK"],
-                [45, "MOVE_HEAL_BLOCK"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                5,
+                "MOVE_IMPRISON"
+            ],
+            [
+                9,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                13,
+                "MOVE_PSYWAVE"
+            ],
+            [
+                15,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                17,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                19,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                23,
+                "MOVE_GYRO_BALL"
+            ],
+            [
+                25,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                27,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                30,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                33,
+                "MOVE_FLASH_CANNON"
+            ],
+            [
+                36,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                39,
+                "MOVE_METAL_SOUND"
+            ],
+            [
+                42,
+                "MOVE_PAYBACK"
+            ],
+            [
+                45,
+                "MOVE_HEAL_BLOCK"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -125,7 +185,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65528,
         "en": {
-            "name": "BRONZOR",
+            "name": "Bronzor",
             "category": "Bronze Pokémon",
             "entry_text": [
                 "There are researchers who believe\n",

@@ -29,23 +29,56 @@
     "hatch_cycles": 0,
     "base_friendship": 180,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_CUTE_CHARM", "ABILITY_MAGIC_GUARD" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_CUTE_CHARM",
+        "ABILITY_MAGIC_GUARD"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PINK",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POUND"],
-                [1, "MOVE_CHARM"],
-                [1, "MOVE_MIST_BALL"],
-                [1, "MOVE_SWEET_KISS"],
-                [4, "MOVE_ENCORE"],
-                [7, "MOVE_SING"],
-                [11, "MOVE_COPYCAT"],
-                [13, "MOVE_MAGICAL_LEAF"],
-                [15, "MOVE_BARRAGE"]
+            [
+                1,
+                "MOVE_POUND"
+            ],
+            [
+                1,
+                "MOVE_CHARM"
+            ],
+            [
+                1,
+                "MOVE_MIST_BALL"
+            ],
+            [
+                1,
+                "MOVE_SWEET_KISS"
+            ],
+            [
+                4,
+                "MOVE_ENCORE"
+            ],
+            [
+                7,
+                "MOVE_SING"
+            ],
+            [
+                11,
+                "MOVE_COPYCAT"
+            ],
+            [
+                13,
+                "MOVE_MAGICAL_LEAF"
+            ],
+            [
+                15,
+                "MOVE_BARRAGE"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -112,7 +145,10 @@
         ]
     },
     "evolutions": [
-        [ "EVO_LEVEL_HAPPINESS", "SPECIES_CLEFAIRY" ]
+        [
+            "EVO_LEVEL_HAPPINESS",
+            "SPECIES_CLEFAIRY"
+        ]
     ],
     "offspring": "SPECIES_CLEFFA",
     "footprint": {
@@ -133,7 +169,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 29,
         "en": {
-            "name": "CLEFFA",
+            "name": "Cleffa",
             "category": "Star Shape Pokémon",
             "entry_text": [
                 "It is often seen when shooting\n",

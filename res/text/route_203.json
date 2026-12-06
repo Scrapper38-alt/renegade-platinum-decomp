@@ -1,5 +1,5 @@
 {
-  "key": 40596,
+  "key": 53262,
   "messages": [
     {
       "id": "Route203_Text_IGotTougher",
@@ -71,6 +71,55 @@
         "If the PP of moves runs low, head for\n",
         "any Pokémon Center."
       ]
+    },
+    {
+      "id": "Route203_Text_Imported_007",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0}: Oh, yeah, {STRVAR_1 3, 1, 0}!\r",
+        "There were two of another item\n",
+        "in that parcel. Here, you have one!\r"
+      ]
+    },
+    {
+      "id": "Route203_Text_Imported_008",
+      "en_US": "{STRVAR_1 3, 0, 0}: OK, bye!\r"
+    },
+    {
+      "id": "Route203_Text_Imported_009",
+      "en_US": "SHROOMISH: Pofwaaah?\r"
+    },
+    {
+      "id": "Route203_Text_Imported_010",
+      "en_US": [
+        "SHROOMISH seems hungry.\n",
+        "It may want an Oran Berry.\r"
+      ]
+    },
+    {
+      "id": "Route203_Text_Imported_011",
+      "en_US": "SHROOMISH: Pofwaaah!\r"
+    },
+    {
+      "id": "Route203_Text_Imported_012",
+      "en_US": [
+        "SHROOMISH ate the Oran Berry.\n",
+        "It was pleased!\r"
+      ]
+    },
+    {
+      "id": "Route203_Text_Imported_013",
+      "en_US": "Myuu...\r"
+    },
+    {
+      "id": "Route203_Text_Imported_014",
+      "en_US": [
+        "The strange Pokémon disappeared,\n",
+        "but it looked happy."
+      ]
+    },
+    {
+      "id": "Route203_Text_Imported_015",
+      "en_US": "Give an Oran Berry to SHROOMISH?"
     }
   ]
 }

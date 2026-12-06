@@ -7,7 +7,10 @@
         "special_attack": 10,
         "special_defense": 55
     },
-    "types": [ "TYPE_ROCK", "TYPE_ROCK" ],
+    "types": [
+        "TYPE_ROCK",
+        "TYPE_ROCK"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 68,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_ROCK_HEAD",
         "ABILITY_STURDY"
@@ -37,22 +43,70 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_FAKE_TEARS"],
-                [1, "MOVE_COPYCAT"],
-                [1, "MOVE_DEFENSE_CURL"],
-                [1, "MOVE_ROCK_THROW"],
-                [6, "MOVE_FLAIL"],
-                [9, "MOVE_COVET"],
-                [12, "MOVE_LOW_KICK"],
-                [15, "MOVE_ROCK_TOMB"],
-                [18, "MOVE_MIMIC"],
-                [21, "MOVE_FAINT_ATTACK"],
-                [24, "MOVE_ROLLOUT"],
-                [27, "MOVE_ROCK_SLIDE"],
-                [30, "MOVE_BLOCK"],
-                [33, "MOVE_COUNTER"],
-                [36, "MOVE_SUCKER_PUNCH"],
-                [39, "MOVE_DOUBLE_EDGE"]
+            [
+                1,
+                "MOVE_FAKE_TEARS"
+            ],
+            [
+                1,
+                "MOVE_COPYCAT"
+            ],
+            [
+                1,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                1,
+                "MOVE_ROCK_THROW"
+            ],
+            [
+                6,
+                "MOVE_FLAIL"
+            ],
+            [
+                9,
+                "MOVE_COVET"
+            ],
+            [
+                12,
+                "MOVE_LOW_KICK"
+            ],
+            [
+                15,
+                "MOVE_ROCK_TOMB"
+            ],
+            [
+                18,
+                "MOVE_MIMIC"
+            ],
+            [
+                21,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                24,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                27,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                30,
+                "MOVE_BLOCK"
+            ],
+            [
+                33,
+                "MOVE_COUNTER"
+            ],
+            [
+                36,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                39,
+                "MOVE_DOUBLE_EDGE"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -126,7 +180,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 27,
         "en": {
-            "name": "BONSLY",
+            "name": "Bonsly",
             "category": "Bonsai Pokémon",
             "entry_text": [
                 "It prefers an arid atmosphere. It\n",

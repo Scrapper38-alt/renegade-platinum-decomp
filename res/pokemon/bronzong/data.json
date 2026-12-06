@@ -7,7 +7,10 @@
         "special_attack": 79,
         "special_defense": 116
     },
-    "types": [ "TYPE_STEEL", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_STEEL",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 90,
     "base_exp_reward": 188,
     "ev_yields": {
@@ -26,34 +29,100 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_MINERAL", "EGG_GROUP_MINERAL" ],
-    "abilities": [ "ABILITY_LEVITATE", "ABILITY_HEATPROOF" ],
+    "egg_groups": [
+        "EGG_GROUP_MINERAL",
+        "EGG_GROUP_MINERAL"
+    ],
+    "abilities": [
+        "ABILITY_LEVITATE",
+        "ABILITY_HEATPROOF"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GREEN",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SUNNY_DAY"],
-                [1, "MOVE_RAIN_DANCE"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_CONFUSION"],
-                [5, "MOVE_IMPRISON"],
-                [9, "MOVE_CONFUSE_RAY"],
-                [13, "MOVE_PSYWAVE"],
-                [15, "MOVE_HYPNOSIS"],
-                [17, "MOVE_EXTRASENSORY"],
-                [19, "MOVE_FAINT_ATTACK"],
-                [23, "MOVE_GYRO_BALL"],
-                [25, "MOVE_IRON_DEFENSE"],
-                [27, "MOVE_ZEN_HEADBUTT"],
-                [30, "MOVE_SAFEGUARD"],
-                [33, "MOVE_BLOCK"],
-                [34, "MOVE_FLASH_CANNON"],
-                [38, "MOVE_FUTURE_SIGHT"],
-                [42, "MOVE_METAL_SOUND"],
-                [46, "MOVE_PAYBACK"],
-                [50, "MOVE_HEAL_BLOCK"]
+            [
+                1,
+                "MOVE_SUNNY_DAY"
+            ],
+            [
+                1,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                5,
+                "MOVE_IMPRISON"
+            ],
+            [
+                9,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                13,
+                "MOVE_PSYWAVE"
+            ],
+            [
+                15,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                17,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                19,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                23,
+                "MOVE_GYRO_BALL"
+            ],
+            [
+                25,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                27,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                30,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                33,
+                "MOVE_BLOCK"
+            ],
+            [
+                34,
+                "MOVE_FLASH_CANNON"
+            ],
+            [
+                38,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                42,
+                "MOVE_METAL_SOUND"
+            ],
+            [
+                46,
+                "MOVE_PAYBACK"
+            ],
+            [
+                50,
+                "MOVE_HEAL_BLOCK"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -110,7 +179,7 @@
             "MOVE_TRICK"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_BRONZOR",
     "footprint": {
         "has": false,
@@ -130,7 +199,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 7,
         "en": {
-            "name": "BRONZONG",
+            "name": "Bronzong",
             "category": "Bronze Bell Pokémon",
             "entry_text": [
                 "It brought rains by opening portals\n",

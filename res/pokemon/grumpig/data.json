@@ -7,7 +7,10 @@
         "special_attack": 90,
         "special_defense": 110
     },
-    "types": [ "TYPE_PSYCHIC", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 60,
     "base_exp_reward": 164,
     "ev_yields": {
@@ -26,34 +29,100 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_THICK_FAT", "ABILITY_OWN_TEMPO" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_THICK_FAT",
+        "ABILITY_OWN_TEMPO"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PURPLE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SPLASH"],
-                [1, "MOVE_PSYWAVE"],
-                [7, "MOVE_ODOR_SLEUTH"],
-                [10, "MOVE_PSYBEAM"],
-                [13, "MOVE_PSYCH_UP"],
-                [16, "MOVE_CONFUSE_RAY"],
-                [19, "MOVE_ZEN_HEADBUTT"],
-                [22, "MOVE_MIRROR_COAT"],
-                [22, "MOVE_MAGIC_COAT"],
-                [25, "MOVE_EXTRASENSORY"],
-                [28, "MOVE_POWER_GEM"],
-                [31, "MOVE_REST"],
-                [31, "MOVE_SNORE"],
-                [31, "MOVE_SLEEP_TALK"],
-                [32, "MOVE_TEETER_DANCE"],
-                [35, "MOVE_PSYCHIC"],
-                [39, "MOVE_PAYBACK"],
-                [43, "MOVE_BOUNCE"],
-                [47, "MOVE_FUTURE_SIGHT"],
-                [51, "MOVE_TRICK"]
+            [
+                1,
+                "MOVE_SPLASH"
+            ],
+            [
+                1,
+                "MOVE_PSYWAVE"
+            ],
+            [
+                7,
+                "MOVE_ODOR_SLEUTH"
+            ],
+            [
+                10,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                13,
+                "MOVE_PSYCH_UP"
+            ],
+            [
+                16,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                19,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                22,
+                "MOVE_MIRROR_COAT"
+            ],
+            [
+                22,
+                "MOVE_MAGIC_COAT"
+            ],
+            [
+                25,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                28,
+                "MOVE_POWER_GEM"
+            ],
+            [
+                31,
+                "MOVE_REST"
+            ],
+            [
+                31,
+                "MOVE_SNORE"
+            ],
+            [
+                31,
+                "MOVE_SLEEP_TALK"
+            ],
+            [
+                32,
+                "MOVE_TEETER_DANCE"
+            ],
+            [
+                35,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                39,
+                "MOVE_PAYBACK"
+            ],
+            [
+                43,
+                "MOVE_BOUNCE"
+            ],
+            [
+                47,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                51,
+                "MOVE_TRICK"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -115,7 +184,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SPOINK",
     "footprint": {
         "has": true,
@@ -135,7 +204,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 15,
         "en": {
-            "name": "GRUMPIG",
+            "name": "Grumpig",
             "category": "Manipulate Pokémon",
             "entry_text": [
                 "It uses black pearls to amplify its\n",

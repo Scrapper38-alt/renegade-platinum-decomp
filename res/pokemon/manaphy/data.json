@@ -7,7 +7,10 @@
         "special_attack": 100,
         "special_defense": 100
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 215,
     "ev_yields": {
@@ -26,30 +29,84 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_FAIRY" ],
-    "abilities": [ "ABILITY_HYDRATION", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_FAIRY"
+    ],
+    "abilities": [
+        "ABILITY_HYDRATION",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_HEART_SWAP"],
-                [1, "MOVE_TAIL_GLOW"],
-                [1, "MOVE_BUBBLE"],
-                [1, "MOVE_WATER_SPORT"],
-                [6, "MOVE_CHARM"],
-                [10, "MOVE_SUPERSONIC"],
-                [14, "MOVE_BUBBLE_BEAM"],
-                [18, "MOVE_ACID_ARMOR"],
-                [22, "MOVE_WATER_PULSE"],
-                [26, "MOVE_WHIRLPOOL"],
-                [30, "MOVE_UPROAR"],
-                [34, "MOVE_AQUA_RING"],
-                [38, "MOVE_SIGNAL_BEAM"],
-                [42, "MOVE_DIVE"],
-                [46, "MOVE_RAIN_DANCE"],
-                [50, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_HEART_SWAP"
+            ],
+            [
+                1,
+                "MOVE_TAIL_GLOW"
+            ],
+            [
+                1,
+                "MOVE_BUBBLE"
+            ],
+            [
+                1,
+                "MOVE_WATER_SPORT"
+            ],
+            [
+                6,
+                "MOVE_CHARM"
+            ],
+            [
+                10,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                14,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                18,
+                "MOVE_ACID_ARMOR"
+            ],
+            [
+                22,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                26,
+                "MOVE_WHIRLPOOL"
+            ],
+            [
+                30,
+                "MOVE_UPROAR"
+            ],
+            [
+                34,
+                "MOVE_AQUA_RING"
+            ],
+            [
+                38,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                42,
+                "MOVE_DIVE"
+            ],
+            [
+                46,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                50,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -105,7 +162,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_MANAPHY",
     "footprint": {
         "has": false,
@@ -125,7 +182,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 0,
         "en": {
-            "name": "MANAPHY",
+            "name": "Manaphy",
             "category": "Seafaring Pokémon",
             "entry_text": [
                 "It is born with a wondrous power\n",

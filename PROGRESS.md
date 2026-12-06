@@ -191,3 +191,11 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 - Added `tools/renegade/import_matching_target_text_banks.py`, which imports target text while preserving native message IDs and skips banks whose message counts differ or lack a native JSON source.
 - Compared against the verified clean Platinum NARC, the importer updated 95 changed banks with stable message counts; 70 JSON source files changed. The built `pl_msg.narc` now matches 103 of 224 target-changed members byte-for-byte; 121 still differ and need message-index reconstruction or a special source mapping.
 - Build succeeded with ROM SHA-1 `be71eaf82f67ec8b4ac6e58d4e08d4986b45bf3f`. The scoped exact NARC measure rose from 5,826/6,492 (89.74%) to 5,896/6,492 (90.82%). Neither figure represents total game completion.
+
+
+## Generated Pokémon and trainer text reconciliation
+
+- Updated all 493 English Pokédex display names from the Renegade target bank; the native species generator now emits the target casing. Updated the Silver Powder source label.
+- Replaced 138 trainer-message placeholders with the target dialogue in native trainer JSON. Corrected trainer-name token formatting and extended the generated name bank to the target's 1,201 entries.
+- Updated generated bank keys. The rebuilt `build/res/text/pl_msg.narc` members 393, 412, 413, and 617 match target bytes exactly. Member 618 has all 1,201 decoded strings identical to target, but its generated member remains 1,798 bytes smaller, so raw identity is unresolved.
+- The full ROM was not regenerated: SDK subproject PCH compilation invokes host GCC with unhandled Metrowerks flags (`-wrap:sdk`, `-proc`, `-sym`, `-fp`). The last full ROM remains SHA-1 `ddb99a5889373b02a20226d3164157422ee44f88`; the last measured packaged-ROM NARC metric remains 5,896/6,492 (90.82%). If the four now exact generated members are integrated, the expected scoped raw metric is 5,900/6,492 (90.88%). This remains a NARC-only byte-identity measure, not total game completion.

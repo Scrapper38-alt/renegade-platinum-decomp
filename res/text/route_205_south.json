@@ -1,5 +1,5 @@
 {
-  "key": 3454,
+  "key": 53262,
   "messages": [
     {
       "id": "Route205South_Text_HelpIWantToSeeMyPapa",
@@ -94,6 +94,44 @@
         "It’s very convenient!\n",
         "It’s a Trainer’s best friend!"
       ]
+    },
+    {
+      "id": "Route205South_Text_Imported_010",
+      "garbage": 0
+    },
+    {
+      "id": "Route205South_Text_Imported_011",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "Route205South_Text_Imported_012",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "Route205South_Text_Imported_013",
+      "en_US": "But nothing appeared..."
+    },
+    {
+      "id": "Route205South_Text_Imported_014",
+      "en_US": "There is a sweet scent in the air..."
+    },
+    {
+      "id": "Route205South_Text_Imported_015",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "Route205South_Text_Imported_016",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "Route205South_Text_Imported_017",
+      "en_US": "There is a sweet scent in the air..."
     }
   ]
 }

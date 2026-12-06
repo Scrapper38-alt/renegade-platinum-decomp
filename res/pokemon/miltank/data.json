@@ -7,7 +7,10 @@
         "special_attack": 40,
         "special_defense": 70
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 200,
     "ev_yields": {
@@ -26,29 +29,80 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_THICK_FAT", "ABILITY_SCRAPPY" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_THICK_FAT",
+        "ABILITY_SCRAPPY"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PINK",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_DEFENSE_CURL"],
-                [9, "MOVE_STOMP"],
-                [13, "MOVE_MILK_DRINK"],
-                [17, "MOVE_BIDE"],
-                [21, "MOVE_ROLLOUT"],
-                [25, "MOVE_BODY_SLAM"],
-                [29, "MOVE_ZEN_HEADBUTT"],
-                [33, "MOVE_WAKE_UP_SLAP"],
-                [37, "MOVE_CAPTIVATE"],
-                [41, "MOVE_GYRO_BALL"],
-                [45, "MOVE_HEAL_BELL"],
-                [49, "MOVE_HAMMER_ARM"],
-                [53, "MOVE_DOUBLE_EDGE"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                9,
+                "MOVE_STOMP"
+            ],
+            [
+                13,
+                "MOVE_MILK_DRINK"
+            ],
+            [
+                17,
+                "MOVE_BIDE"
+            ],
+            [
+                21,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                25,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                29,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                33,
+                "MOVE_WAKE_UP_SLAP"
+            ],
+            [
+                37,
+                "MOVE_CAPTIVATE"
+            ],
+            [
+                41,
+                "MOVE_GYRO_BALL"
+            ],
+            [
+                45,
+                "MOVE_HEAL_BELL"
+            ],
+            [
+                49,
+                "MOVE_HAMMER_ARM"
+            ],
+            [
+                53,
+                "MOVE_DOUBLE_EDGE"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -122,7 +176,7 @@
             "MOVE_PUNISHMENT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_MILTANK",
     "footprint": {
         "has": true,
@@ -142,7 +196,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 11,
         "en": {
-            "name": "MILTANK",
+            "name": "Miltank",
             "category": "Milk Cow Pokémon",
             "entry_text": [
                 "It is said that kids who drink\n",

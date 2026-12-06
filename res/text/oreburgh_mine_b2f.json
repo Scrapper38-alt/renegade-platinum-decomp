@@ -1,5 +1,5 @@
 {
-  "key": 9230,
+  "key": 53262,
   "messages": [
     {
       "id": "OreburghMineB2F_Text_StandBackAndWatch",
@@ -39,6 +39,97 @@
         "I met these MACHOP on Route 207.\r",
         "They’ve now become my most trusted\n",
         "partners!"
+      ]
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_006",
+      "en_US": "WATER STONE"
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_007",
+      "en_US": "THUNDER STONE"
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_008",
+      "en_US": "FIRE STONE"
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_009",
+      "en_US": "SUN STONE"
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_010",
+      "en_US": "MOON STONE"
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_011",
+      "en_US": "LEAF STONE"
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_012",
+      "en_US": "ICE STONE"
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_013",
+      "en_US": "DON’T KNOW"
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_014",
+      "en_US": [
+        "Oh, what do you know! There was a\n",
+        "valuable stone inside the rubble.\r",
+        "You don’t normally find treasure from\n",
+        "fallen boulders in this region...\r",
+        "In fact, this is an Evolution stone!\n",
+        "It must be our lucky day.\r"
+      ]
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_015",
+      "en_US": [
+        "Yes, that’s correct!\n",
+        "It’s a {STRVAR_1 8, 0, 0}.\r"
+      ]
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_016",
+      "en_US": [
+        "Oh, yes--if you see fallen boulders,\n",
+        "you can smash them out of the way.\r",
+        "But you need to have the Badge\n",
+        "from Oreburgh Gym to do it.\r",
+        "Of course, you’d have to beat the\n",
+        "Gym Leader first. That’d be me!\r"
+      ]
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_017",
+      "en_US": [
+        "You don’t know? Then I’ll tell you.\n",
+        "It’s a {STRVAR_1 8, 0, 0}.\r"
+      ]
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_018",
+      "en_US": [
+        "I don’t really need it, so I’ll\n",
+        "hand it over to you.\r",
+        "Maybe you can evolve a Pokémon with it?\n",
+        "Like an EEVEE, for instance.\r"
+      ]
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_019",
+      "en_US": [
+        "Come on! Have a guess.\n",
+        "You don’t need to be shy about it.\r"
+      ]
+    },
+    {
+      "id": "OreburghMineB2F_Text_Imported_020",
+      "en_US": [
+        "This stone is very pretty, isn’t it?\n",
+        "Do you recognise what stone it is?"
       ]
     }
   ]

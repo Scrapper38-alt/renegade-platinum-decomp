@@ -7,7 +7,10 @@
         "special_attack": 61,
         "special_defense": 61
     },
-    "types": [ "TYPE_NORMAL", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 90,
     "base_exp_reward": 162,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
     "abilities": [
         "ABILITY_KEEN_EYE",
         "ABILITY_SNIPER"
@@ -37,26 +43,86 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_BRAVE_BIRD"],
-                [1, "MOVE_DOUBLE_EDGE"],
-                [1, "MOVE_PLUCK"],
-                [1, "MOVE_PECK"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_LEER"],
-                [7, "MOVE_PURSUIT"],
-                [10, "MOVE_FURY_ATTACK"],
-                [13, "MOVE_AERIAL_ACE"],
-                [16, "MOVE_MIRROR_MOVE"],
-                [19, "MOVE_FACADE"],
-                [23, "MOVE_ASSURANCE"],
-                [27, "MOVE_DRILL_PECK"],
-                [31, "MOVE_AGILITY"],
-                [35, "MOVE_HORN_DRILL"],
-                [39, "MOVE_FOCUS_ENERGY"],
-                [43, "MOVE_ROOST"],
-                [47, "MOVE_TAILWIND"],
-                [51, "MOVE_DOUBLE_EDGE"],
-                [55, "MOVE_BRAVE_BIRD"]
+            [
+                1,
+                "MOVE_BRAVE_BIRD"
+            ],
+            [
+                1,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                1,
+                "MOVE_PLUCK"
+            ],
+            [
+                1,
+                "MOVE_PECK"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                7,
+                "MOVE_PURSUIT"
+            ],
+            [
+                10,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                13,
+                "MOVE_AERIAL_ACE"
+            ],
+            [
+                16,
+                "MOVE_MIRROR_MOVE"
+            ],
+            [
+                19,
+                "MOVE_FACADE"
+            ],
+            [
+                23,
+                "MOVE_ASSURANCE"
+            ],
+            [
+                27,
+                "MOVE_DRILL_PECK"
+            ],
+            [
+                31,
+                "MOVE_AGILITY"
+            ],
+            [
+                35,
+                "MOVE_HORN_DRILL"
+            ],
+            [
+                39,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                43,
+                "MOVE_ROOST"
+            ],
+            [
+                47,
+                "MOVE_TAILWIND"
+            ],
+            [
+                51,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                55,
+                "MOVE_BRAVE_BIRD"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -97,7 +163,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SPEAROW",
     "footprint": {
         "has": true,
@@ -117,7 +183,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 0,
         "en": {
-            "name": "FEAROW",
+            "name": "Fearow",
             "category": "Beak Pokémon",
             "entry_text": [
                 "It has the stamina to fly all\n",

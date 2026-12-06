@@ -7,7 +7,10 @@
         "special_attack": 45,
         "special_defense": 65
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 92,
     "ev_yields": {
@@ -26,33 +29,96 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_RUN_AWAY", "ABILITY_ADAPTABILITY" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_RUN_AWAY",
+        "ABILITY_ADAPTABILITY"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_HELPING_HAND"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_TAIL_WHIP"],
-                [1, "MOVE_BITE"],
-                [1, "MOVE_COVET"],
-                [7, "MOVE_SAND_ATTACK"],
-                [10, "MOVE_QUICK_ATTACK"],
-                [13, "MOVE_BATON_PASS"],
-                [16, "MOVE_SWIFT"],
-                [19, "MOVE_REFRESH"],
-                [22, "MOVE_WISH"],
-                [25, "MOVE_TAKE_DOWN"],
-                [28, "MOVE_FAKE_TEARS"],
-                [31, "MOVE_CHARM"],
-                [34, "MOVE_DOUBLE_EDGE"],
-                [37, "MOVE_HEAL_BELL"],
-                [40, "MOVE_LAST_RESORT"],
-                [43, "MOVE_TRUMP_CARD"]
+            [
+                1,
+                "MOVE_HELPING_HAND"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                1,
+                "MOVE_BITE"
+            ],
+            [
+                1,
+                "MOVE_COVET"
+            ],
+            [
+                7,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                10,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                13,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                16,
+                "MOVE_SWIFT"
+            ],
+            [
+                19,
+                "MOVE_REFRESH"
+            ],
+            [
+                22,
+                "MOVE_WISH"
+            ],
+            [
+                25,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                28,
+                "MOVE_FAKE_TEARS"
+            ],
+            [
+                31,
+                "MOVE_CHARM"
+            ],
+            [
+                34,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                37,
+                "MOVE_HEAL_BELL"
+            ],
+            [
+                40,
+                "MOVE_LAST_RESORT"
+            ],
+            [
+                43,
+                "MOVE_TRUMP_CARD"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -98,13 +164,41 @@
         ]
     },
     "evolutions": [
-        ["EVO_USE_ITEM", "ITEM_LEAF_STONE", "SPECIES_LEAFEON"],
-        ["EVO_USE_ITEM", "ITEM_CONTEST_PASS", "SPECIES_GLACEON"],
-        ["EVO_USE_ITEM", "ITEM_THUNDERSTONE", "SPECIES_JOLTEON"],
-        ["EVO_USE_ITEM", "ITEM_WATER_STONE", "SPECIES_VAPOREON"],
-        ["EVO_USE_ITEM", "ITEM_FIRE_STONE", "SPECIES_FLAREON"],
-        ["EVO_USE_ITEM", "ITEM_SUN_STONE", "SPECIES_ESPEON"],
-        ["EVO_USE_ITEM", "ITEM_MOON_STONE", "SPECIES_UMBREON"]
+        [
+            "EVO_USE_ITEM",
+            "ITEM_LEAF_STONE",
+            "SPECIES_LEAFEON"
+        ],
+        [
+            "EVO_USE_ITEM",
+            "ITEM_CONTEST_PASS",
+            "SPECIES_GLACEON"
+        ],
+        [
+            "EVO_USE_ITEM",
+            "ITEM_THUNDERSTONE",
+            "SPECIES_JOLTEON"
+        ],
+        [
+            "EVO_USE_ITEM",
+            "ITEM_WATER_STONE",
+            "SPECIES_VAPOREON"
+        ],
+        [
+            "EVO_USE_ITEM",
+            "ITEM_FIRE_STONE",
+            "SPECIES_FLAREON"
+        ],
+        [
+            "EVO_USE_ITEM",
+            "ITEM_SUN_STONE",
+            "SPECIES_ESPEON"
+        ],
+        [
+            "EVO_USE_ITEM",
+            "ITEM_MOON_STONE",
+            "SPECIES_UMBREON"
+        ]
     ],
     "offspring": "SPECIES_EEVEE",
     "footprint": {
@@ -125,7 +219,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 29,
         "en": {
-            "name": "EEVEE",
+            "name": "Eevee",
             "category": "Evolution Pokémon",
             "entry_text": [
                 "Because its genetic makeup is\n",

@@ -7,7 +7,10 @@
         "special_attack": 30,
         "special_defense": 30
     },
-    "types": [ "TYPE_NORMAL", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 56,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
     "abilities": [
         "ABILITY_RECKLESS",
         "ABILITY_KEEN_EYE"
@@ -37,21 +43,66 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_QUICK_ATTACK"],
-                [8, "MOVE_WING_ATTACK"],
-                [11, "MOVE_DOUBLE_TEAM"],
-                [14, "MOVE_FORESIGHT"],
-                [17, "MOVE_AERIAL_ACE"],
-                [20, "MOVE_FACADE"],
-                [23, "MOVE_ENDEAVOR"],
-                [26, "MOVE_WHIRLWIND"],
-                [29, "MOVE_TAKE_DOWN"],
-                [32, "MOVE_ROOST"],
-                [35, "MOVE_AGILITY"],
-                [38, "MOVE_BRAVE_BIRD"],
-                [41, "MOVE_DOUBLE_EDGE"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                8,
+                "MOVE_WING_ATTACK"
+            ],
+            [
+                11,
+                "MOVE_DOUBLE_TEAM"
+            ],
+            [
+                14,
+                "MOVE_FORESIGHT"
+            ],
+            [
+                17,
+                "MOVE_AERIAL_ACE"
+            ],
+            [
+                20,
+                "MOVE_FACADE"
+            ],
+            [
+                23,
+                "MOVE_ENDEAVOR"
+            ],
+            [
+                26,
+                "MOVE_WHIRLWIND"
+            ],
+            [
+                29,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                32,
+                "MOVE_ROOST"
+            ],
+            [
+                35,
+                "MOVE_AGILITY"
+            ],
+            [
+                38,
+                "MOVE_BRAVE_BIRD"
+            ],
+            [
+                41,
+                "MOVE_DOUBLE_EDGE"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -126,7 +177,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 29,
         "en": {
-            "name": "STARLY",
+            "name": "Starly",
             "category": "Starling Pokémon",
             "entry_text": [
                 "Because they are weak individually,\n",

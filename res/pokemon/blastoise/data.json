@@ -7,7 +7,10 @@
         "special_attack": 90,
         "special_defense": 105
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 210,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_WATER_1" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_WATER_1"
+    ],
     "abilities": [
         "ABILITY_DRIZZLE",
         "ABILITY_TORRENT"
@@ -37,27 +43,90 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_FLASH_CANNON"],
-                [1, "MOVE_DARK_PULSE"],
-                [1, "MOVE_DRAGON_PULSE"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_TAIL_WHIP"],
-                [5, "MOVE_WATER_GUN"],
-                [8, "MOVE_WITHDRAW"],
-                [11, "MOVE_BUBBLE"],
-                [14, "MOVE_BITE"],
-                [16, "MOVE_YAWN"],
-                [18, "MOVE_RAPID_SPIN"],
-                [22, "MOVE_WATER_PULSE"],
-                [26, "MOVE_PROTECT"],
-                [30, "MOVE_MUDDY_WATER"],
-                [34, "MOVE_IRON_DEFENSE"],
-                [36, "MOVE_AURA_SPHERE"],
-                [39, "MOVE_SKULL_BASH"],
-                [44, "MOVE_AQUA_TAIL"],
-                [49, "MOVE_RAIN_DANCE"],
-                [54, "MOVE_HYDRO_PUMP"],
-                [59, "MOVE_WATER_SPOUT"]
+            [
+                1,
+                "MOVE_FLASH_CANNON"
+            ],
+            [
+                1,
+                "MOVE_DARK_PULSE"
+            ],
+            [
+                1,
+                "MOVE_DRAGON_PULSE"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                5,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                8,
+                "MOVE_WITHDRAW"
+            ],
+            [
+                11,
+                "MOVE_BUBBLE"
+            ],
+            [
+                14,
+                "MOVE_BITE"
+            ],
+            [
+                16,
+                "MOVE_YAWN"
+            ],
+            [
+                18,
+                "MOVE_RAPID_SPIN"
+            ],
+            [
+                22,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                26,
+                "MOVE_PROTECT"
+            ],
+            [
+                30,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                34,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                36,
+                "MOVE_AURA_SPHERE"
+            ],
+            [
+                39,
+                "MOVE_SKULL_BASH"
+            ],
+            [
+                44,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                49,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                54,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                59,
+                "MOVE_WATER_SPOUT"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -118,7 +187,7 @@
             "MOVE_IRON_DEFENSE"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SQUIRTLE",
     "footprint": {
         "has": true,
@@ -138,7 +207,7 @@
         "trainer_pos_m": 6,
         "pokemon_pos_m": 1,
         "en": {
-            "name": "BLASTOISE",
+            "name": "Blastoise",
             "category": "Shellfish Pokémon",
             "entry_text": [
                 "The jets of water it spouts from\n",

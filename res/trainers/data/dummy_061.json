@@ -20,15 +20,21 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 30
+            "en_US": [
+                "I’d rather lose than have to look\n",
+                "at that weird Egg!"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 26
+            "en_US": "You kids are tough!\n"
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 28
+            "en_US": [
+                "Ah...\n",
+                "My poor, poor Pokémon...\n"
+            ]
         }
     ]
 }

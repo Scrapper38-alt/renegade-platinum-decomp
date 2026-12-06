@@ -7,7 +7,10 @@
         "special_attack": 73,
         "special_defense": 115
     },
-    "types": [ "TYPE_PSYCHIC", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 75,
     "base_exp_reward": 165,
     "ev_yields": {
@@ -26,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_HUMAN_LIKE", "EGG_GROUP_HUMAN_LIKE" ],
-    "abilities": [ "ABILITY_INSOMNIA", "ABILITY_FOREWARN" ],
+    "egg_groups": [
+        "EGG_GROUP_HUMAN_LIKE",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
+    "abilities": [
+        "ABILITY_INSOMNIA",
+        "ABILITY_FOREWARN"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_YELLOW",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_NIGHTMARE"],
-                [1, "MOVE_SWITCHEROO"],
-                [1, "MOVE_DREAM_EATER"],
-                [1, "MOVE_POUND"],
-                [1, "MOVE_HYPNOSIS"],
-                [6, "MOVE_DISABLE"],
-                [9, "MOVE_CONFUSION"],
-                [12, "MOVE_HEADBUTT"],
-                [15, "MOVE_POISON_GAS"],
-                [18, "MOVE_PSYBEAM"],
-                [21, "MOVE_MEDITATE"],
-                [24, "MOVE_PSYCHO_CUT"],
-                [27, "MOVE_WAKE_UP_SLAP"],
-                [30, "MOVE_PSYCH_UP"],
-                [33, "MOVE_ZEN_HEADBUTT"],
-                [36, "MOVE_PSYCHIC"],
-                [39, "MOVE_SWAGGER"],
-                [42, "MOVE_DRAIN_PUNCH"],
-                [45, "MOVE_NASTY_PLOT"],
-                [48, "MOVE_GUARD_SWAP"],
-                [51, "MOVE_FUTURE_SIGHT"]
+            [
+                1,
+                "MOVE_NIGHTMARE"
+            ],
+            [
+                1,
+                "MOVE_SWITCHEROO"
+            ],
+            [
+                1,
+                "MOVE_DREAM_EATER"
+            ],
+            [
+                1,
+                "MOVE_POUND"
+            ],
+            [
+                1,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                6,
+                "MOVE_DISABLE"
+            ],
+            [
+                9,
+                "MOVE_CONFUSION"
+            ],
+            [
+                12,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                15,
+                "MOVE_POISON_GAS"
+            ],
+            [
+                18,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                21,
+                "MOVE_MEDITATE"
+            ],
+            [
+                24,
+                "MOVE_PSYCHO_CUT"
+            ],
+            [
+                27,
+                "MOVE_WAKE_UP_SLAP"
+            ],
+            [
+                30,
+                "MOVE_PSYCH_UP"
+            ],
+            [
+                33,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                36,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                39,
+                "MOVE_SWAGGER"
+            ],
+            [
+                42,
+                "MOVE_DRAIN_PUNCH"
+            ],
+            [
+                45,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                48,
+                "MOVE_GUARD_SWAP"
+            ],
+            [
+                51,
+                "MOVE_FUTURE_SIGHT"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -109,7 +181,7 @@
             "MOVE_TRICK"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_DROWZEE",
     "footprint": {
         "has": true,
@@ -129,7 +201,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 4,
         "en": {
-            "name": "HYPNO",
+            "name": "Hypno",
             "category": "Hypnosis Pokémon",
             "entry_text": [
                 "Seeing its swinging pendulum can\n",

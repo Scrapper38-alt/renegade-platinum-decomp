@@ -7,7 +7,10 @@
         "special_attack": 30,
         "special_defense": 30
     },
-    "types": [ "TYPE_DARK", "TYPE_DARK" ],
+    "types": [
+        "TYPE_DARK",
+        "TYPE_DARK"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 55,
     "ev_yields": {
@@ -26,30 +29,84 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_RUN_AWAY", "ABILITY_QUICK_FEET" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_RUN_AWAY",
+        "ABILITY_QUICK_FEET"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GRAY",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_HOWL"],
-                [1, "MOVE_SAND_ATTACK"],
-                [7, "MOVE_BITE"],
-                [10, "MOVE_ODOR_SLEUTH"],
-                [13, "MOVE_ASSURANCE"],
-                [16, "MOVE_ROAR"],
-                [19, "MOVE_SWAGGER"],
-                [22, "MOVE_CRUNCH"],
-                [25, "MOVE_SCARY_FACE"],
-                [28, "MOVE_EMBARGO"],
-                [31, "MOVE_TAUNT"],
-                [34, "MOVE_YAWN"],
-                [37, "MOVE_TAKE_DOWN"],
-                [40, "MOVE_SUBMISSION"],
-                [43, "MOVE_SUCKER_PUNCH"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_HOWL"
+            ],
+            [
+                1,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                7,
+                "MOVE_BITE"
+            ],
+            [
+                10,
+                "MOVE_ODOR_SLEUTH"
+            ],
+            [
+                13,
+                "MOVE_ASSURANCE"
+            ],
+            [
+                16,
+                "MOVE_ROAR"
+            ],
+            [
+                19,
+                "MOVE_SWAGGER"
+            ],
+            [
+                22,
+                "MOVE_CRUNCH"
+            ],
+            [
+                25,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                28,
+                "MOVE_EMBARGO"
+            ],
+            [
+                31,
+                "MOVE_TAUNT"
+            ],
+            [
+                34,
+                "MOVE_YAWN"
+            ],
+            [
+                37,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                40,
+                "MOVE_SUBMISSION"
+            ],
+            [
+                43,
+                "MOVE_SUCKER_PUNCH"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -129,7 +186,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 26,
         "en": {
-            "name": "POOCHYENA",
+            "name": "Poochyena",
             "category": "Bite Pokémon",
             "entry_text": [
                 "A Pokémon with a persistent\n",

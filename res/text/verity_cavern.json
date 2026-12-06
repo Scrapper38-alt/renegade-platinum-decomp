@@ -1,9 +1,9 @@
 {
-  "key": 50251,
+  "key": 53262,
   "messages": [
     {
       "id": "VerityCavern_Text_MespritCry",
-      "en_US": "Kyauun.\r"
+      "en_US": "Kyauun!\r"
     },
     {
       "id": "VerityCavern_Text_MespritFlewOff",
@@ -61,6 +61,24 @@
         "you in their own special ways.\r",
         "I hope you’ll enjoy that experience!\n",
         "Take care, {STRVAR_1 3, 0, 0}.\r"
+      ]
+    },
+    {
+      "id": "VerityCavern_Text_Imported_006",
+      "en_US": [
+        "MESPRIT disappeared deep into\n",
+        "the cavern..."
+      ]
+    },
+    {
+      "id": "VerityCavern_Text_Imported_007",
+      "en_US": [
+        "That {STRVAR_1 8, 0, 0} contains the\n",
+        "move {STRVAR_1 6, 1, 0}.\r",
+        "It’s a strong Water-type move that\n",
+        "can flinch the opponent.\r",
+        "It has its use in the field too, but\n",
+        "my Badge won’t help with that! Ha!"
       ]
     }
   ]

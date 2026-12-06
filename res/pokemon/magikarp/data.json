@@ -7,7 +7,10 @@
         "special_attack": 15,
         "special_defense": 20
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 20,
     "ev_yields": {
@@ -26,21 +29,41 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_2", "EGG_GROUP_DRAGON" ],
-    "abilities": [ "ABILITY_SWIFT_SWIM", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_2",
+        "EGG_GROUP_DRAGON"
+    ],
+    "abilities": [
+        "ABILITY_SWIFT_SWIM",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 90,
     "body_color": "MON_COLOR_RED",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SPLASH"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_FLAIL"],
-                [15, "MOVE_BOUNCE"]
+            [
+                1,
+                "MOVE_SPLASH"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_FLAIL"
+            ],
+            [
+                15,
+                "MOVE_BOUNCE"
+            ]
         ],
-        "by_tm": [  ],
-        "by_tutor": [ "MOVE_BOUNCE" ]
+        "by_tm": [],
+        "by_tutor": [
+            "MOVE_BOUNCE"
+        ]
     },
     "evolutions": [
         [
@@ -68,7 +91,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65531,
         "en": {
-            "name": "MAGIKARP",
+            "name": "Magikarp",
             "category": "Fish Pokémon",
             "entry_text": [
                 "A MAGIKARP living for many years\n",

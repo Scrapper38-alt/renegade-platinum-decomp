@@ -7,7 +7,10 @@
         "special_attack": 35,
         "special_defense": 45
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 57,
     "ev_yields": {
@@ -26,32 +29,92 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_RUN_AWAY", "ABILITY_KEEN_EYE" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_RUN_AWAY",
+        "ABILITY_KEEN_EYE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_FORESIGHT"],
-                [1, "MOVE_DEFENSE_CURL"],
-                [1, "MOVE_QUICK_ATTACK"],
-                [5, "MOVE_FURY_SWIPES"],
-                [8, "MOVE_HELPING_HAND"],
-                [11, "MOVE_SLAM"],
-                [14, "MOVE_FOLLOW_ME"],
-                [17, "MOVE_REST"],
-                [20, "MOVE_FLAME_WHEEL"],
-                [23, "MOVE_ZEN_HEADBUTT"],
-                [26, "MOVE_AMNESIA"],
-                [29, "MOVE_REVERSAL"],
-                [32, "MOVE_BATON_PASS"],
-                [35, "MOVE_SUBMISSION"],
-                [38, "MOVE_ME_FIRST"],
-                [41, "MOVE_HYPER_VOICE"],
-                [44, "MOVE_DOUBLE_EDGE"]
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_FORESIGHT"
+            ],
+            [
+                1,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                1,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                5,
+                "MOVE_FURY_SWIPES"
+            ],
+            [
+                8,
+                "MOVE_HELPING_HAND"
+            ],
+            [
+                11,
+                "MOVE_SLAM"
+            ],
+            [
+                14,
+                "MOVE_FOLLOW_ME"
+            ],
+            [
+                17,
+                "MOVE_REST"
+            ],
+            [
+                20,
+                "MOVE_FLAME_WHEEL"
+            ],
+            [
+                23,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                26,
+                "MOVE_AMNESIA"
+            ],
+            [
+                29,
+                "MOVE_REVERSAL"
+            ],
+            [
+                32,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                35,
+                "MOVE_SUBMISSION"
+            ],
+            [
+                38,
+                "MOVE_ME_FIRST"
+            ],
+            [
+                41,
+                "MOVE_HYPER_VOICE"
+            ],
+            [
+                44,
+                "MOVE_DOUBLE_EDGE"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -147,7 +210,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 18,
         "en": {
-            "name": "SENTRET",
+            "name": "Sentret",
             "category": "Scout Pokémon",
             "entry_text": [
                 "It has a very nervous nature.\n",

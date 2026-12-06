@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 45
     },
-    "types": [ "TYPE_WATER", "TYPE_ICE" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_ICE"
+    ],
     "catch_rate": 60,
     "base_exp_reward": 203,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_3", "EGG_GROUP_WATER_3" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_3",
+        "EGG_GROUP_WATER_3"
+    ],
     "abilities": [
         "ABILITY_SKILL_LINK",
         "ABILITY_SHELL_ARMOR"
@@ -37,17 +43,50 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_HYDRO_PUMP"],
-                [1, "MOVE_TOXIC_SPIKES"],
-                [1, "MOVE_WITHDRAW"],
-                [1, "MOVE_SUPERSONIC"],
-                [1, "MOVE_PROTECT"],
-                [1, "MOVE_AURORA_BEAM"],
-                [19, "MOVE_SPIKE_CANNON"],
-                [25, "MOVE_SPIKES"],
-                [31, "MOVE_TWINEEDLE"],
-                [37, "MOVE_ROCK_BLAST"],
-                [43, "MOVE_CONSTRICT"]
+            [
+                1,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                1,
+                "MOVE_TOXIC_SPIKES"
+            ],
+            [
+                1,
+                "MOVE_WITHDRAW"
+            ],
+            [
+                1,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                1,
+                "MOVE_PROTECT"
+            ],
+            [
+                1,
+                "MOVE_AURORA_BEAM"
+            ],
+            [
+                19,
+                "MOVE_SPIKE_CANNON"
+            ],
+            [
+                25,
+                "MOVE_SPIKES"
+            ],
+            [
+                31,
+                "MOVE_TWINEEDLE"
+            ],
+            [
+                37,
+                "MOVE_ROCK_BLAST"
+            ],
+            [
+                43,
+                "MOVE_CONSTRICT"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -89,7 +128,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SHELLDER",
     "footprint": {
         "has": false,
@@ -109,7 +148,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 9,
         "en": {
-            "name": "CLOYSTER",
+            "name": "Cloyster",
             "category": "Bivalve Pokémon",
             "entry_text": [
                 "It fights by keeping its shell\n",

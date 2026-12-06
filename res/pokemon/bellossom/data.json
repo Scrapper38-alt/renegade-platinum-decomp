@@ -7,7 +7,10 @@
         "special_attack": 90,
         "special_defense": 100
     },
-    "types": [ "TYPE_GRASS", "TYPE_GRASS" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_GRASS"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 184,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_GRASS", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_GRASS",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_CHLOROPHYLL",
         "ABILITY_OWN_TEMPO"
@@ -37,19 +43,58 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_LUNAR_DANCE"],
-                [1, "MOVE_MAGICAL_LEAF"],
-                [1, "MOVE_LEAF_STORM"],
-                [1, "MOVE_LEAF_BLADE"],
-                [1, "MOVE_MEGA_DRAIN"],
-                [1, "MOVE_SWEET_SCENT"],
-                [1, "MOVE_STUN_SPORE"],
-                [1, "MOVE_SUNNY_DAY"],
-                [17, "MOVE_MAGICAL_LEAF"],
-                [27, "MOVE_EARTH_POWER"],
-                [37, "MOVE_TEETER_DANCE"],
-                [47, "MOVE_PETAL_DANCE"],
-                [57, "MOVE_SOLAR_BEAM"]
+            [
+                1,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                1,
+                "MOVE_MAGICAL_LEAF"
+            ],
+            [
+                1,
+                "MOVE_LEAF_STORM"
+            ],
+            [
+                1,
+                "MOVE_LEAF_BLADE"
+            ],
+            [
+                1,
+                "MOVE_MEGA_DRAIN"
+            ],
+            [
+                1,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                1,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                1,
+                "MOVE_SUNNY_DAY"
+            ],
+            [
+                17,
+                "MOVE_MAGICAL_LEAF"
+            ],
+            [
+                27,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                37,
+                "MOVE_TEETER_DANCE"
+            ],
+            [
+                47,
+                "MOVE_PETAL_DANCE"
+            ],
+            [
+                57,
+                "MOVE_SOLAR_BEAM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -92,7 +137,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_ODDISH",
     "footprint": {
         "has": false,
@@ -112,7 +157,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 27,
         "en": {
-            "name": "BELLOSSOM",
+            "name": "Bellossom",
             "category": "Flower Pokémon",
             "entry_text": [
                 "When the heavy rainfall season\n",

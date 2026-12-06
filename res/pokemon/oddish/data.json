@@ -7,7 +7,10 @@
         "special_attack": 75,
         "special_defense": 65
     },
-    "types": [ "TYPE_GRASS", "TYPE_POISON" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_POISON"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 78,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_GRASS", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_GRASS",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_CHLOROPHYLL",
         "ABILITY_RUN_AWAY"
@@ -37,23 +43,74 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ABSORB"],
-                [1, "MOVE_GROWTH"],
-                [4, "MOVE_ACID"],
-                [7, "MOVE_SWEET_SCENT"],
-                [10, "MOVE_SLEEP_POWDER"],
-                [10, "MOVE_POISON_POWDER"],
-                [10, "MOVE_STUN_SPORE"],
-                [13, "MOVE_MEGA_DRAIN"],
-                [16, "MOVE_LUCKY_CHANT"],
-                [19, "MOVE_SLUDGE"],
-                [22, "MOVE_MOONLIGHT"],
-                [25, "MOVE_GIGA_DRAIN"],
-                [28, "MOVE_TOXIC"],
-                [31, "MOVE_LUNAR_DANCE"],
-                [34, "MOVE_SLUDGE_BOMB"],
-                [37, "MOVE_NATURAL_GIFT"],
-                [40, "MOVE_PETAL_DANCE"]
+            [
+                1,
+                "MOVE_ABSORB"
+            ],
+            [
+                1,
+                "MOVE_GROWTH"
+            ],
+            [
+                4,
+                "MOVE_ACID"
+            ],
+            [
+                7,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                10,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                10,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                10,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                13,
+                "MOVE_MEGA_DRAIN"
+            ],
+            [
+                16,
+                "MOVE_LUCKY_CHANT"
+            ],
+            [
+                19,
+                "MOVE_SLUDGE"
+            ],
+            [
+                22,
+                "MOVE_MOONLIGHT"
+            ],
+            [
+                25,
+                "MOVE_GIGA_DRAIN"
+            ],
+            [
+                28,
+                "MOVE_TOXIC"
+            ],
+            [
+                31,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                34,
+                "MOVE_SLUDGE_BOMB"
+            ],
+            [
+                37,
+                "MOVE_NATURAL_GIFT"
+            ],
+            [
+                40,
+                "MOVE_PETAL_DANCE"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -125,7 +182,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 27,
         "en": {
-            "name": "ODDISH",
+            "name": "Oddish",
             "category": "Weed Pokémon",
             "entry_text": [
                 "It often plants its root feet in the\n",

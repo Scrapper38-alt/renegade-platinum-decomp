@@ -7,7 +7,10 @@
         "special_attack": 65,
         "special_defense": 135
     },
-    "types": [ "TYPE_GHOST", "TYPE_GHOST" ],
+    "types": [
+        "TYPE_GHOST",
+        "TYPE_GHOST"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 210,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_AMORPHOUS", "EGG_GROUP_AMORPHOUS" ],
+    "egg_groups": [
+        "EGG_GROUP_AMORPHOUS",
+        "EGG_GROUP_AMORPHOUS"
+    ],
     "abilities": [
         "ABILITY_IRON_FIST",
         "ABILITY_PRESSURE"
@@ -37,27 +43,90 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_FIRE_PUNCH"],
-                [1, "MOVE_ICE_PUNCH"],
-                [1, "MOVE_THUNDER_PUNCH"],
-                [1, "MOVE_GRAVITY"],
-                [1, "MOVE_BIND"],
-                [1, "MOVE_LEER"],
-                [1, "MOVE_NIGHT_SHADE"],
-                [7, "MOVE_DISABLE"],
-                [10, "MOVE_ASTONISH"],
-                [13, "MOVE_FORESIGHT"],
-                [16, "MOVE_SHADOW_SNEAK"],
-                [19, "MOVE_PURSUIT"],
-                [22, "MOVE_WILL_O_WISP"],
-                [25, "MOVE_PAYBACK"],
-                [28, "MOVE_CURSE"],
-                [31, "MOVE_SHADOW_BALL"],
-                [32, "MOVE_SHADOW_PUNCH"],
-                [35, "MOVE_CONFUSE_RAY"],
-                [39, "MOVE_MEAN_LOOK"],
-                [43, "MOVE_FUTURE_SIGHT"],
-                [47, "MOVE_DESTINY_BOND"]
+            [
+                1,
+                "MOVE_FIRE_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_ICE_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_THUNDER_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_GRAVITY"
+            ],
+            [
+                1,
+                "MOVE_BIND"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_NIGHT_SHADE"
+            ],
+            [
+                7,
+                "MOVE_DISABLE"
+            ],
+            [
+                10,
+                "MOVE_ASTONISH"
+            ],
+            [
+                13,
+                "MOVE_FORESIGHT"
+            ],
+            [
+                16,
+                "MOVE_SHADOW_SNEAK"
+            ],
+            [
+                19,
+                "MOVE_PURSUIT"
+            ],
+            [
+                22,
+                "MOVE_WILL_O_WISP"
+            ],
+            [
+                25,
+                "MOVE_PAYBACK"
+            ],
+            [
+                28,
+                "MOVE_CURSE"
+            ],
+            [
+                31,
+                "MOVE_SHADOW_BALL"
+            ],
+            [
+                32,
+                "MOVE_SHADOW_PUNCH"
+            ],
+            [
+                35,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                39,
+                "MOVE_MEAN_LOOK"
+            ],
+            [
+                43,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                47,
+                "MOVE_DESTINY_BOND"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -120,7 +189,7 @@
             "MOVE_SUCKER_PUNCH"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_DUSKULL",
     "footprint": {
         "has": false,
@@ -140,7 +209,7 @@
         "trainer_pos_m": 15,
         "pokemon_pos_m": 6,
         "en": {
-            "name": "DUSKNOIR",
+            "name": "Dusknoir",
             "category": "Gripper Pokémon",
             "entry_text": [
                 "It is said to take lost spirits\n",

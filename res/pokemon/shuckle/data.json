@@ -7,7 +7,10 @@
         "special_attack": 10,
         "special_defense": 230
     },
-    "types": [ "TYPE_BUG", "TYPE_ROCK" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_ROCK"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 80,
     "ev_yields": {
@@ -26,32 +29,92 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
-    "abilities": [ "ABILITY_STURDY", "ABILITY_GLUTTONY" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
+    "abilities": [
+        "ABILITY_STURDY",
+        "ABILITY_GLUTTONY"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_YELLOW",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_BIDE"],
-                [1, "MOVE_WITHDRAW"],
-                [1, "MOVE_ROLLOUT"],
-                [6, "MOVE_ENCORE"],
-                [9, "MOVE_WRAP"],
-                [12, "MOVE_SAFEGUARD"],
-                [15, "MOVE_ROCK_THROW"],
-                [18, "MOVE_REST"],
-                [21, "MOVE_BUG_BITE"],
-                [24, "MOVE_ROCK_SLIDE"],
-                [27, "MOVE_POWER_TRICK"],
-                [30, "MOVE_GASTRO_ACID"],
-                [33, "MOVE_ROCK_BLAST"],
-                [36, "MOVE_KNOCK_OFF"],
-                [39, "MOVE_SWEET_SCENT"],
-                [42, "MOVE_EARTH_POWER"],
-                [45, "MOVE_STEALTH_ROCK"],
-                [48, "MOVE_STONE_EDGE"]
+            [
+                1,
+                "MOVE_BIDE"
+            ],
+            [
+                1,
+                "MOVE_WITHDRAW"
+            ],
+            [
+                1,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                6,
+                "MOVE_ENCORE"
+            ],
+            [
+                9,
+                "MOVE_WRAP"
+            ],
+            [
+                12,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                15,
+                "MOVE_ROCK_THROW"
+            ],
+            [
+                18,
+                "MOVE_REST"
+            ],
+            [
+                21,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                24,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                27,
+                "MOVE_POWER_TRICK"
+            ],
+            [
+                30,
+                "MOVE_GASTRO_ACID"
+            ],
+            [
+                33,
+                "MOVE_ROCK_BLAST"
+            ],
+            [
+                36,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                39,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                42,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                45,
+                "MOVE_STEALTH_ROCK"
+            ],
+            [
+                48,
+                "MOVE_STONE_EDGE"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -104,7 +167,7 @@
             "MOVE_MUD_SLAP"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SHUCKLE",
     "footprint": {
         "has": true,
@@ -124,7 +187,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 25,
         "en": {
-            "name": "SHUCKLE",
+            "name": "Shuckle",
             "category": "Mold Pokémon",
             "entry_text": [
                 "It stores berries in its shell.\n",

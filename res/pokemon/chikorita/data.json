@@ -7,7 +7,10 @@
         "special_attack": 49,
         "special_defense": 65
     },
-    "types": [ "TYPE_GRASS", "TYPE_GRASS" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_GRASS"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 64,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_SERENE_GRACE",
         "ABILITY_OVERGROW"
@@ -37,23 +43,74 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_RAZOR_LEAF"],
-                [8, "MOVE_POISON_POWDER"],
-                [11, "MOVE_SYNTHESIS"],
-                [14, "MOVE_MAGICAL_LEAF"],
-                [17, "MOVE_REFLECT"],
-                [17, "MOVE_LIGHT_SCREEN"],
-                [20, "MOVE_BARRAGE"],
-                [23, "MOVE_ENERGY_BALL"],
-                [26, "MOVE_SWEET_SCENT"],
-                [29, "MOVE_BODY_SLAM"],
-                [32, "MOVE_LUNAR_DANCE"],
-                [35, "MOVE_SAFEGUARD"],
-                [38, "MOVE_AROMATHERAPY"],
-                [41, "MOVE_SOLAR_BEAM"],
-                [44, "MOVE_LEAF_STORM"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_RAZOR_LEAF"
+            ],
+            [
+                8,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                11,
+                "MOVE_SYNTHESIS"
+            ],
+            [
+                14,
+                "MOVE_MAGICAL_LEAF"
+            ],
+            [
+                17,
+                "MOVE_REFLECT"
+            ],
+            [
+                17,
+                "MOVE_LIGHT_SCREEN"
+            ],
+            [
+                20,
+                "MOVE_BARRAGE"
+            ],
+            [
+                23,
+                "MOVE_ENERGY_BALL"
+            ],
+            [
+                26,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                29,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                32,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                35,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                38,
+                "MOVE_AROMATHERAPY"
+            ],
+            [
+                41,
+                "MOVE_SOLAR_BEAM"
+            ],
+            [
+                44,
+                "MOVE_LEAF_STORM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -134,7 +191,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 17,
         "en": {
-            "name": "CHIKORITA",
+            "name": "Chikorita",
             "category": "Leaf Pokémon",
             "entry_text": [
                 "It uses the leaf on its head to\n",

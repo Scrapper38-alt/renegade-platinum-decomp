@@ -7,7 +7,10 @@
         "special_attack": 43,
         "special_defense": 53
     },
-    "types": [ "TYPE_POISON", "TYPE_POISON" ],
+    "types": [
+        "TYPE_POISON",
+        "TYPE_POISON"
+    ],
     "catch_rate": 225,
     "base_exp_reward": 75,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FLUCTUATING",
-    "egg_groups": [ "EGG_GROUP_AMORPHOUS", "EGG_GROUP_AMORPHOUS" ],
-    "abilities": [ "ABILITY_LIQUID_OOZE", "ABILITY_STICKY_HOLD" ],
+    "egg_groups": [
+        "EGG_GROUP_AMORPHOUS",
+        "EGG_GROUP_AMORPHOUS"
+    ],
+    "abilities": [
+        "ABILITY_LIQUID_OOZE",
+        "ABILITY_STICKY_HOLD"
+    ],
     "safari_flee_rate": 120,
     "body_color": "MON_COLOR_GREEN",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POUND"],
-                [5, "MOVE_YAWN"],
-                [8, "MOVE_SMOG"],
-                [11, "MOVE_POISON_GAS"],
-                [14, "MOVE_AMNESIA"],
-                [17, "MOVE_SLUDGE"],
-                [20, "MOVE_ENCORE"],
-                [23, "MOVE_PAIN_SPLIT"],
-                [26, "MOVE_SLUDGE_BOMB"],
-                [29, "MOVE_TOXIC"],
-                [32, "MOVE_STOCKPILE"],
-                [32, "MOVE_SPIT_UP"],
-                [32, "MOVE_SWALLOW"],
-                [35, "MOVE_GASTRO_ACID"],
-                [38, "MOVE_DESTINY_BOND"],
-                [41, "MOVE_WRING_OUT"],
-                [44, "MOVE_GUNK_SHOT"]
+            [
+                1,
+                "MOVE_POUND"
+            ],
+            [
+                5,
+                "MOVE_YAWN"
+            ],
+            [
+                8,
+                "MOVE_SMOG"
+            ],
+            [
+                11,
+                "MOVE_POISON_GAS"
+            ],
+            [
+                14,
+                "MOVE_AMNESIA"
+            ],
+            [
+                17,
+                "MOVE_SLUDGE"
+            ],
+            [
+                20,
+                "MOVE_ENCORE"
+            ],
+            [
+                23,
+                "MOVE_PAIN_SPLIT"
+            ],
+            [
+                26,
+                "MOVE_SLUDGE_BOMB"
+            ],
+            [
+                29,
+                "MOVE_TOXIC"
+            ],
+            [
+                32,
+                "MOVE_STOCKPILE"
+            ],
+            [
+                32,
+                "MOVE_SPIT_UP"
+            ],
+            [
+                32,
+                "MOVE_SWALLOW"
+            ],
+            [
+                35,
+                "MOVE_GASTRO_ACID"
+            ],
+            [
+                38,
+                "MOVE_DESTINY_BOND"
+            ],
+            [
+                41,
+                "MOVE_WRING_OUT"
+            ],
+            [
+                44,
+                "MOVE_GUNK_SHOT"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -129,7 +189,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 27,
         "en": {
-            "name": "GULPIN",
+            "name": "Gulpin",
             "category": "Stomach Pokémon",
             "entry_text": [
                 "Almost all its body is its stomach.\n",

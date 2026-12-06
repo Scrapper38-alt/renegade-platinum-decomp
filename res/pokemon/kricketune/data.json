@@ -7,7 +7,10 @@
         "special_attack": 50,
         "special_defense": 70
     },
-    "types": [ "TYPE_BUG", "TYPE_BUG" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_BUG"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 159,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_TECHNICIAN",
         "ABILITY_SWARM"
@@ -37,27 +43,90 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_PERISH_SONG"],
-                [1, "MOVE_FURY_CUTTER"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_BIDE"],
-                [1, "MOVE_BUG_BITE"],
-                [1, "MOVE_STRING_SHOT"],
-                [10, "MOVE_FURY_CUTTER"],
-                [13, "MOVE_ABSORB"],
-                [16, "MOVE_SING"],
-                [19, "MOVE_LEECH_LIFE"],
-                [22, "MOVE_FOCUS_ENERGY"],
-                [25, "MOVE_SLASH"],
-                [25, "MOVE_NIGHT_SLASH"],
-                [28, "MOVE_X_SCISSOR"],
-                [31, "MOVE_SCREECH"],
-                [34, "MOVE_KNOCK_OFF"],
-                [37, "MOVE_TAUNT"],
-                [40, "MOVE_HEAL_BELL"],
-                [43, "MOVE_BUG_BUZZ"],
-                [46, "MOVE_HYPER_VOICE"],
-                [49, "MOVE_PERISH_SONG"]
+            [
+                1,
+                "MOVE_PERISH_SONG"
+            ],
+            [
+                1,
+                "MOVE_FURY_CUTTER"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_BIDE"
+            ],
+            [
+                1,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                1,
+                "MOVE_STRING_SHOT"
+            ],
+            [
+                10,
+                "MOVE_FURY_CUTTER"
+            ],
+            [
+                13,
+                "MOVE_ABSORB"
+            ],
+            [
+                16,
+                "MOVE_SING"
+            ],
+            [
+                19,
+                "MOVE_LEECH_LIFE"
+            ],
+            [
+                22,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                25,
+                "MOVE_SLASH"
+            ],
+            [
+                25,
+                "MOVE_NIGHT_SLASH"
+            ],
+            [
+                28,
+                "MOVE_X_SCISSOR"
+            ],
+            [
+                31,
+                "MOVE_SCREECH"
+            ],
+            [
+                34,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                37,
+                "MOVE_TAUNT"
+            ],
+            [
+                40,
+                "MOVE_HEAL_BELL"
+            ],
+            [
+                43,
+                "MOVE_BUG_BUZZ"
+            ],
+            [
+                46,
+                "MOVE_HYPER_VOICE"
+            ],
+            [
+                49,
+                "MOVE_PERISH_SONG"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -100,7 +169,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_KRICKETOT",
     "footprint": {
         "has": true,
@@ -120,7 +189,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 17,
         "en": {
-            "name": "KRICKETUNE",
+            "name": "Kricketune",
             "category": "Cricket Pokémon",
             "entry_text": [
                 "There is a village that hosts a\n",

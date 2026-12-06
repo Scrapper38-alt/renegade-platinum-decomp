@@ -7,7 +7,10 @@
         "special_attack": 30,
         "special_defense": 30
     },
-    "types": [ "TYPE_ROCK", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_ROCK",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 73,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MINERAL", "EGG_GROUP_MINERAL" ],
-    "abilities": [ "ABILITY_ROCK_HEAD", "ABILITY_STURDY" ],
+    "egg_groups": [
+        "EGG_GROUP_MINERAL",
+        "EGG_GROUP_MINERAL"
+    ],
+    "abilities": [
+        "ABILITY_ROCK_HEAD",
+        "ABILITY_STURDY"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_DEFENSE_CURL"],
-                [1, "MOVE_MUD_SPORT"],
-                [7, "MOVE_ROCK_POLISH"],
-                [10, "MOVE_ROCK_THROW"],
-                [13, "MOVE_SAND_TOMB"],
-                [16, "MOVE_ROLLOUT"],
-                [19, "MOVE_MAGNITUDE"],
-                [22, "MOVE_SELFDESTRUCT"],
-                [25, "MOVE_ROCK_SLIDE"],
-                [28, "MOVE_STEALTH_ROCK"],
-                [31, "MOVE_EARTHQUAKE"],
-                [34, "MOVE_ROCK_BLAST"],
-                [37, "MOVE_EXPLOSION"],
-                [40, "MOVE_DOUBLE_EDGE"],
-                [43, "MOVE_STONE_EDGE"],
-                [46, "MOVE_HAMMER_ARM"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                1,
+                "MOVE_MUD_SPORT"
+            ],
+            [
+                7,
+                "MOVE_ROCK_POLISH"
+            ],
+            [
+                10,
+                "MOVE_ROCK_THROW"
+            ],
+            [
+                13,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                16,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                19,
+                "MOVE_MAGNITUDE"
+            ],
+            [
+                22,
+                "MOVE_SELFDESTRUCT"
+            ],
+            [
+                25,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                28,
+                "MOVE_STEALTH_ROCK"
+            ],
+            [
+                31,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                34,
+                "MOVE_ROCK_BLAST"
+            ],
+            [
+                37,
+                "MOVE_EXPLOSION"
+            ],
+            [
+                40,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                43,
+                "MOVE_STONE_EDGE"
+            ],
+            [
+                46,
+                "MOVE_HAMMER_ARM"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -133,7 +193,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 23,
         "en": {
-            "name": "GEODUDE",
+            "name": "Geodude",
             "category": "Rock Pokémon",
             "entry_text": [
                 "At rest, it looks just like a rock.\n",

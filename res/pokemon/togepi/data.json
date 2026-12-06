@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 180,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_SERENE_GRACE",
         "ABILITY_SUPER_LUCK"
@@ -40,25 +43,82 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_CHARM"],
-                [1, "MOVE_EXTRASENSORY"],
-                [1, "MOVE_MIST_BALL"],
-                [5, "MOVE_METRONOME"],
-                [8, "MOVE_SWEET_KISS"],
-                [11, "MOVE_YAWN"],
-                [13, "MOVE_ENCORE"],
-                [15, "MOVE_BARRAGE"],
-                [17, "MOVE_FOLLOW_ME"],
-                [19, "MOVE_WISH"],
-                [21, "MOVE_SAFEGUARD"],
-                [23, "MOVE_ANCIENT_POWER"],
-                [25, "MOVE_SOFTBOILED"],
-                [27, "MOVE_BATON_PASS"],
-                [29, "MOVE_LUNAR_DANCE"],
-                [31, "MOVE_NASTY_PLOT"],
-                [33, "MOVE_DOUBLE_EDGE"],
-                [35, "MOVE_LAST_RESORT"]
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_CHARM"
+            ],
+            [
+                1,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                1,
+                "MOVE_MIST_BALL"
+            ],
+            [
+                5,
+                "MOVE_METRONOME"
+            ],
+            [
+                8,
+                "MOVE_SWEET_KISS"
+            ],
+            [
+                11,
+                "MOVE_YAWN"
+            ],
+            [
+                13,
+                "MOVE_ENCORE"
+            ],
+            [
+                15,
+                "MOVE_BARRAGE"
+            ],
+            [
+                17,
+                "MOVE_FOLLOW_ME"
+            ],
+            [
+                19,
+                "MOVE_WISH"
+            ],
+            [
+                21,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                23,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                25,
+                "MOVE_SOFTBOILED"
+            ],
+            [
+                27,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                29,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                31,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                33,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                35,
+                "MOVE_LAST_RESORT"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -124,7 +184,10 @@
         ]
     },
     "evolutions": [
-        [ "EVO_LEVEL_HAPPINESS", "SPECIES_TOGETIC" ]
+        [
+            "EVO_LEVEL_HAPPINESS",
+            "SPECIES_TOGETIC"
+        ]
     ],
     "offspring": "SPECIES_TOGEPI",
     "footprint": {
@@ -145,7 +208,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 29,
         "en": {
-            "name": "TOGEPI",
+            "name": "Togepi",
             "category": "Spike Ball Pokémon",
             "entry_text": [
                 "It transforms the kindness and joy\n",

@@ -7,7 +7,10 @@
         "special_attack": 35,
         "special_defense": 41
     },
-    "types": [ "TYPE_BUG", "TYPE_BUG" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_BUG"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 54,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_RUN_AWAY",
         "ABILITY_SHED_SKIN"
@@ -37,12 +43,24 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_BIDE"],
-                [1, "MOVE_BUG_BITE"],
-                [1, "MOVE_STRING_SHOT"]
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_BIDE"
+            ],
+            [
+                1,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                1,
+                "MOVE_STRING_SHOT"
+            ]
         ],
-        "by_tm": [  ],
+        "by_tm": [],
         "by_tutor": [
             "MOVE_MUD_SLAP",
             "MOVE_SNORE",
@@ -76,7 +94,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 28,
         "en": {
-            "name": "KRICKETOT",
+            "name": "Kricketot",
             "category": "Cricket Pokémon",
             "entry_text": [
                 "Its legs are short. Whenever it\n",

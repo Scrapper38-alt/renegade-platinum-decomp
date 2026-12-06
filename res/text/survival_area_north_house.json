@@ -1,5 +1,5 @@
 {
-  "key": 54295,
+  "key": 53262,
   "messages": [
     {
       "id": "SurvivalAreaNorthHouse_Text_WantToTeachMove",
@@ -123,6 +123,10 @@
         "Yellow Shards are for status problems.\r",
         "Red Shards are what I like!"
       ]
+    },
+    {
+      "id": "SurvivalAreaNorthHouse_Text_Imported_019",
+      "en_US": "PSYDUCK: Gwah?!"
     }
   ]
 }

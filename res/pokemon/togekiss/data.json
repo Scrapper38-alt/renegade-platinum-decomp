@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FAIRY" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FAIRY"
+    ],
     "abilities": [
         "ABILITY_SERENE_GRACE",
         "ABILITY_SUPER_LUCK"
@@ -40,12 +43,30 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_HEAT_WAVE"],
-                [1, "MOVE_MAGICAL_LEAF"],
-                [1, "MOVE_SKY_ATTACK"],
-                [1, "MOVE_EXTREME_SPEED"],
-                [1, "MOVE_AURA_SPHERE"],
-                [1, "MOVE_AIR_SLASH"]
+            [
+                1,
+                "MOVE_HEAT_WAVE"
+            ],
+            [
+                1,
+                "MOVE_MAGICAL_LEAF"
+            ],
+            [
+                1,
+                "MOVE_SKY_ATTACK"
+            ],
+            [
+                1,
+                "MOVE_EXTREME_SPEED"
+            ],
+            [
+                1,
+                "MOVE_AURA_SPHERE"
+            ],
+            [
+                1,
+                "MOVE_AIR_SLASH"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -112,7 +133,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_TOGEPI",
     "footprint": {
         "has": true,
@@ -132,7 +153,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65534,
         "en": {
-            "name": "TOGEKISS",
+            "name": "Togekiss",
             "category": "Jubilee Pokémon",
             "entry_text": [
                 "It shares many blessings with\n",

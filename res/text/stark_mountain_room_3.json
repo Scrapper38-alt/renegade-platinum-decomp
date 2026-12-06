@@ -1,5 +1,5 @@
 {
-  "key": 54315,
+  "key": 53262,
   "messages": [
     {
       "id": "StarkMountainRoom3_Text_MagmaStoneWillBeMine",
@@ -172,6 +172,10 @@
     {
       "id": "StarkMountainRoom3_Text_Dummy19",
       "garbage": 127
+    },
+    {
+      "id": "StarkMountainRoom3_Text_Imported_020",
+      "en_US": "Oh?\r"
     }
   ]
 }

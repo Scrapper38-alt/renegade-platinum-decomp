@@ -20,15 +20,24 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 26
+            "en_US": [
+                "Amazing!\n",
+                "You have the ultimate Flying-type!\n"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 17
+            "en_US": [
+                "Awesome!\n",
+                "Well done.\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 25
+            "en_US": [
+                "Your Pokémon just keep getting\n",
+                "stronger, don’t they?\n"
+            ]
         }
     ]
 }

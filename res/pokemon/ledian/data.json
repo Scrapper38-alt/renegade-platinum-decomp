@@ -7,7 +7,10 @@
         "special_attack": 35,
         "special_defense": 110
     },
-    "types": [ "TYPE_BUG", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 90,
     "base_exp_reward": 134,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_TECHNICIAN",
         "ABILITY_IRON_FIST"
@@ -37,27 +43,90 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ICE_PUNCH"],
-                [1, "MOVE_THUNDER_PUNCH"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_SUPERSONIC"],
-                [1, "MOVE_COMET_PUNCH"],
-                [7, "MOVE_SWIFT"],
-                [9, "MOVE_BUG_BITE"],
-                [11, "MOVE_LIGHT_SCREEN"],
-                [11, "MOVE_REFLECT"],
-                [11, "MOVE_SAFEGUARD"],
-                [13, "MOVE_MACH_PUNCH"],
-                [15, "MOVE_AERIAL_ACE"],
-                [19, "MOVE_SILVER_WIND"],
-                [23, "MOVE_U_TURN"],
-                [27, "MOVE_BATON_PASS"],
-                [31, "MOVE_KNOCK_OFF"],
-                [35, "MOVE_AGILITY"],
-                [39, "MOVE_AIR_SLASH"],
-                [43, "MOVE_BUG_BUZZ"],
-                [47, "MOVE_DOUBLE_EDGE"],
-                [51, "MOVE_METEOR_MASH"]
+            [
+                1,
+                "MOVE_ICE_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_THUNDER_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                1,
+                "MOVE_COMET_PUNCH"
+            ],
+            [
+                7,
+                "MOVE_SWIFT"
+            ],
+            [
+                9,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                11,
+                "MOVE_LIGHT_SCREEN"
+            ],
+            [
+                11,
+                "MOVE_REFLECT"
+            ],
+            [
+                11,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                13,
+                "MOVE_MACH_PUNCH"
+            ],
+            [
+                15,
+                "MOVE_AERIAL_ACE"
+            ],
+            [
+                19,
+                "MOVE_SILVER_WIND"
+            ],
+            [
+                23,
+                "MOVE_U_TURN"
+            ],
+            [
+                27,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                31,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                35,
+                "MOVE_AGILITY"
+            ],
+            [
+                39,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                43,
+                "MOVE_BUG_BUZZ"
+            ],
+            [
+                47,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                51,
+                "MOVE_METEOR_MASH"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -112,7 +181,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_LEDYBA",
     "footprint": {
         "has": true,
@@ -132,7 +201,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65529,
         "en": {
-            "name": "LEDIAN",
+            "name": "Ledian",
             "category": "Five Star Pokémon",
             "entry_text": [
                 "It uses starlight as energy. When\n",

@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 42
     },
-    "types": [ "TYPE_DARK", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_DARK",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 30,
     "base_exp_reward": 107,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
     "abilities": [
         "ABILITY_SUPER_LUCK",
         "ABILITY_INSOMNIA"
@@ -37,22 +43,70 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_PECK"],
-                [1, "MOVE_ASTONISH"],
-                [5, "MOVE_PURSUIT"],
-                [9, "MOVE_HAZE"],
-                [13, "MOVE_WING_ATTACK"],
-                [15, "MOVE_ASSURANCE"],
-                [17, "MOVE_NIGHT_SHADE"],
-                [19, "MOVE_TAUNT"],
-                [23, "MOVE_FAINT_ATTACK"],
-                [25, "MOVE_DRILL_PECK"],
-                [27, "MOVE_MEAN_LOOK"],
-                [29, "MOVE_SUCKER_PUNCH"],
-                [33, "MOVE_TAILWIND"],
-                [35, "MOVE_DARK_PULSE"],
-                [37, "MOVE_TORMENT"],
-                [39, "MOVE_BRAVE_BIRD"]
+            [
+                1,
+                "MOVE_PECK"
+            ],
+            [
+                1,
+                "MOVE_ASTONISH"
+            ],
+            [
+                5,
+                "MOVE_PURSUIT"
+            ],
+            [
+                9,
+                "MOVE_HAZE"
+            ],
+            [
+                13,
+                "MOVE_WING_ATTACK"
+            ],
+            [
+                15,
+                "MOVE_ASSURANCE"
+            ],
+            [
+                17,
+                "MOVE_NIGHT_SHADE"
+            ],
+            [
+                19,
+                "MOVE_TAUNT"
+            ],
+            [
+                23,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                25,
+                "MOVE_DRILL_PECK"
+            ],
+            [
+                27,
+                "MOVE_MEAN_LOOK"
+            ],
+            [
+                29,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                33,
+                "MOVE_TAILWIND"
+            ],
+            [
+                35,
+                "MOVE_DARK_PULSE"
+            ],
+            [
+                37,
+                "MOVE_TORMENT"
+            ],
+            [
+                39,
+                "MOVE_BRAVE_BIRD"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -143,7 +197,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 23,
         "en": {
-            "name": "MURKROW",
+            "name": "Murkrow",
             "category": "Darkness Pokémon",
             "entry_text": [
                 "If spotted, it will lure an unwary\n",
@@ -163,7 +217,10 @@
         "de": {
             "name": "KRAMURX",
             "category": "Finsternis",
-            "entry_text": [ "Sieht man dieses PKMN bei Nacht,\n", "sollen merkw\u00fcrdige Dinge passieren." ]
+            "entry_text": [
+                "Sieht man dieses PKMN bei Nacht,\n",
+                "sollen merkwürdige Dinge passieren."
+            ]
         },
         "it": {
             "name": "MURKROW",

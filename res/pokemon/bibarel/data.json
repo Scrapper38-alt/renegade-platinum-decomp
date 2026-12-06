@@ -7,7 +7,10 @@
         "special_attack": 55,
         "special_defense": 65
     },
-    "types": [ "TYPE_NORMAL", "TYPE_WATER" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_WATER"
+    ],
     "catch_rate": 127,
     "base_exp_reward": 116,
     "ev_yields": {
@@ -26,32 +29,92 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_SIMPLE", "ABILITY_UNAWARE" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_SIMPLE",
+        "ABILITY_UNAWARE"
+    ],
     "safari_flee_rate": 60,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_WATER_GUN"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_DEFENSE_CURL"],
-                [8, "MOVE_HEADBUTT"],
-                [11, "MOVE_ROLLOUT"],
-                [14, "MOVE_HYPER_FANG"],
-                [15, "MOVE_AQUA_JET"],
-                [18, "MOVE_YAWN"],
-                [22, "MOVE_CRUNCH"],
-                [26, "MOVE_AQUA_TAIL"],
-                [30, "MOVE_TAKE_DOWN"],
-                [34, "MOVE_SUPER_FANG"],
-                [38, "MOVE_AMNESIA"],
-                [38, "MOVE_SWORDS_DANCE"],
-                [42, "MOVE_SUPERPOWER"],
-                [46, "MOVE_CURSE"],
-                [50, "MOVE_DOUBLE_EDGE"]
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                8,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                11,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                14,
+                "MOVE_HYPER_FANG"
+            ],
+            [
+                15,
+                "MOVE_AQUA_JET"
+            ],
+            [
+                18,
+                "MOVE_YAWN"
+            ],
+            [
+                22,
+                "MOVE_CRUNCH"
+            ],
+            [
+                26,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                30,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                34,
+                "MOVE_SUPER_FANG"
+            ],
+            [
+                38,
+                "MOVE_AMNESIA"
+            ],
+            [
+                38,
+                "MOVE_SWORDS_DANCE"
+            ],
+            [
+                42,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                46,
+                "MOVE_CURSE"
+            ],
+            [
+                50,
+                "MOVE_DOUBLE_EDGE"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -111,7 +174,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_BIDOOF",
     "footprint": {
         "has": true,
@@ -131,7 +194,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 15,
         "en": {
-            "name": "BIBAREL",
+            "name": "Bibarel",
             "category": "Beaver Pokémon",
             "entry_text": [
                 "A river dammed by BIBAREL will\n",

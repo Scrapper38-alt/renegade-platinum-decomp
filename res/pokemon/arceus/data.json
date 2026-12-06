@@ -7,7 +7,10 @@
         "special_attack": 120,
         "special_defense": 120
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 255,
     "ev_yields": {
@@ -26,34 +29,100 @@
     "hatch_cycles": 0,
     "base_friendship": 0,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_MULTITYPE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_MULTITYPE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GRAY",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ROAR_OF_TIME"],
-                [1, "MOVE_SPACIAL_REND"],
-                [1, "MOVE_SHADOW_FORCE"],
-                [1, "MOVE_SEISMIC_TOSS"],
-                [1, "MOVE_COSMIC_POWER"],
-                [1, "MOVE_NATURAL_GIFT"],
-                [1, "MOVE_PUNISHMENT"],
-                [6, "MOVE_GRAVITY"],
-                [10, "MOVE_EARTH_POWER"],
-                [14, "MOVE_HYPER_VOICE"],
-                [18, "MOVE_EXTREME_SPEED"],
-                [22, "MOVE_REFRESH"],
-                [26, "MOVE_FUTURE_SIGHT"],
-                [30, "MOVE_HYPER_BEAM"],
-                [34, "MOVE_PERISH_SONG"],
-                [38, "MOVE_OUTRAGE"],
-                [42, "MOVE_RECOVER"],
-                [46, "MOVE_BLAST_BURN"],
-                [46, "MOVE_HYDRO_CANNON"],
-                [50, "MOVE_JUDGMENT"]
+            [
+                1,
+                "MOVE_ROAR_OF_TIME"
+            ],
+            [
+                1,
+                "MOVE_SPACIAL_REND"
+            ],
+            [
+                1,
+                "MOVE_SHADOW_FORCE"
+            ],
+            [
+                1,
+                "MOVE_SEISMIC_TOSS"
+            ],
+            [
+                1,
+                "MOVE_COSMIC_POWER"
+            ],
+            [
+                1,
+                "MOVE_NATURAL_GIFT"
+            ],
+            [
+                1,
+                "MOVE_PUNISHMENT"
+            ],
+            [
+                6,
+                "MOVE_GRAVITY"
+            ],
+            [
+                10,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                14,
+                "MOVE_HYPER_VOICE"
+            ],
+            [
+                18,
+                "MOVE_EXTREME_SPEED"
+            ],
+            [
+                22,
+                "MOVE_REFRESH"
+            ],
+            [
+                26,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                30,
+                "MOVE_HYPER_BEAM"
+            ],
+            [
+                34,
+                "MOVE_PERISH_SONG"
+            ],
+            [
+                38,
+                "MOVE_OUTRAGE"
+            ],
+            [
+                42,
+                "MOVE_RECOVER"
+            ],
+            [
+                46,
+                "MOVE_BLAST_BURN"
+            ],
+            [
+                46,
+                "MOVE_HYDRO_CANNON"
+            ],
+            [
+                50,
+                "MOVE_JUDGMENT"
+            ]
         ],
         "by_tm": [
             "TM02",
@@ -155,7 +224,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_ARCEUS",
     "footprint": {
         "has": true,
@@ -175,7 +244,7 @@
         "trainer_pos_m": 23,
         "pokemon_pos_m": 0,
         "en": {
-            "name": "ARCEUS",
+            "name": "Arceus",
             "category": "Alpha Pokémon",
             "entry_text": [
                 "It is said to have emerged from an\n",

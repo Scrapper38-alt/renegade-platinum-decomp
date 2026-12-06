@@ -7,7 +7,10 @@
         "special_attack": 90,
         "special_defense": 54
     },
-    "types": [ "TYPE_GHOST", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_GHOST",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 60,
     "base_exp_reward": 204,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FLUCTUATING",
-    "egg_groups": [ "EGG_GROUP_AMORPHOUS", "EGG_GROUP_AMORPHOUS" ],
+    "egg_groups": [
+        "EGG_GROUP_AMORPHOUS",
+        "EGG_GROUP_AMORPHOUS"
+    ],
     "abilities": [
         "ABILITY_UNBURDEN",
         "ABILITY_AFTERMATH"
@@ -37,25 +43,82 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_DESTINY_BOND"],
-                [1, "MOVE_ASTONISH"],
-                [4, "MOVE_MINIMIZE"],
-                [7, "MOVE_GUST"],
-                [10, "MOVE_FOCUS_ENERGY"],
-                [13, "MOVE_PAYBACK"],
-                [16, "MOVE_OMINOUS_WIND"],
-                [19, "MOVE_AIR_CUTTER"],
-                [22, "MOVE_STOCKPILE"],
-                [22, "MOVE_SWALLOW"],
-                [22, "MOVE_SPIT_UP"],
-                [25, "MOVE_SHADOW_BALL"],
-                [29, "MOVE_AMNESIA"],
-                [33, "MOVE_AIR_SLASH"],
-                [37, "MOVE_HYPNOSIS"],
-                [41, "MOVE_BATON_PASS"],
-                [45, "MOVE_WEATHER_BALL"],
-                [49, "MOVE_TWISTER"],
-                [53, "MOVE_EXPLOSION"]
+            [
+                1,
+                "MOVE_DESTINY_BOND"
+            ],
+            [
+                1,
+                "MOVE_ASTONISH"
+            ],
+            [
+                4,
+                "MOVE_MINIMIZE"
+            ],
+            [
+                7,
+                "MOVE_GUST"
+            ],
+            [
+                10,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                13,
+                "MOVE_PAYBACK"
+            ],
+            [
+                16,
+                "MOVE_OMINOUS_WIND"
+            ],
+            [
+                19,
+                "MOVE_AIR_CUTTER"
+            ],
+            [
+                22,
+                "MOVE_STOCKPILE"
+            ],
+            [
+                22,
+                "MOVE_SWALLOW"
+            ],
+            [
+                22,
+                "MOVE_SPIT_UP"
+            ],
+            [
+                25,
+                "MOVE_SHADOW_BALL"
+            ],
+            [
+                29,
+                "MOVE_AMNESIA"
+            ],
+            [
+                33,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                37,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                41,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                45,
+                "MOVE_WEATHER_BALL"
+            ],
+            [
+                49,
+                "MOVE_TWISTER"
+            ],
+            [
+                53,
+                "MOVE_EXPLOSION"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -114,7 +177,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_DRIFLOON",
     "footprint": {
         "has": false,
@@ -134,7 +197,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65528,
         "en": {
-            "name": "DRIFBLIM",
+            "name": "Drifblim",
             "category": "Blimp Pokémon",
             "entry_text": [
                 "At dusk, swarms of them are\n",

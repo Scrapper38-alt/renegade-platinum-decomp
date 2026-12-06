@@ -1,5 +1,5 @@
 {
-  "key": 32458,
+  "key": 53262,
   "messages": [
     {
       "id": "Route209LostTower1F_Text_ThisIsWhereSpiritsRest",
@@ -14,9 +14,101 @@
         "This is the Lost Tower.\r",
         "There is a persistent fog that thickens\n",
         "the higher you climb.\r",
-        "If you can’t use the hidden move Defog\n",
-        "and you have no business here, there\f",
-        "is no need to go up."
+        "Or, at least, there was.\n",
+        "Strangely, it just vanished recently."
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Imported_002",
+      "en_US": [
+        "Oh, hello!\n",
+        "Welcome to the Lost Tower.\r",
+        "Are you interested in hearing about\n",
+        "Ghost-type Pokémon?\r",
+        "Did you know--there’s an old folk tale\n",
+        "that tells of a nefarious Ghost-type\f",
+        "Pokémon that was somehow able to\f",
+        "travel across time.\r",
+        "He was famous for his deeds, but\n",
+        "was secretly cunning and dangerous.\r",
+        "That’s said to be in another universe...\n",
+        "But Ghost-types do sound scary, huh?\r",
+        "Anyway, this cloth is said to be\n",
+        "a memoir of that nefarious Pokémon.\r",
+        "If that is the case, it certainly is\n",
+        "a mystery how it got here!\r",
+        "But as thanks for listening,\n",
+        "I’d like to make it a gift to you!\r"
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Imported_003",
+      "en_US": [
+        "Ghost-types can be strong allies like\n",
+        "any other type of Pokémon.\r",
+        "But there’s always a sinister feeling\n",
+        "about them, wouldn’t you agree?"
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Imported_004",
+      "en_US": [
+        "I’m the Ghost-type Master!\n",
+        "I aim to find the ultimate Ghost-type!\r"
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Imported_005",
+      "en_US": [
+        "Come at me with only a {COLOR 1}single Pokémon{COLOR 0}\n",
+        "in your party if you want to battle me.\r",
+        "Oh, and there’s one other condition...\n",
+        "That Pokémon must be a {COLOR 1}Ghost-type{COLOR 0}!"
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Imported_006",
+      "en_US": [
+        "Your Ghost-type looks pretty strong!\r",
+        "Should we find out who has the\n",
+        "ultimate Ghost-type Pokémon?"
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Imported_007",
+      "en_US": "Time for a Ghost-type battle!\r"
+    },
+    {
+      "id": "Route209LostTower1F_Text_Imported_008",
+      "en_US": [
+        "Oh, wow.\r",
+        "It seems the ultimate Ghost-type\n",
+        "Pokémon belongs to you!\r",
+        "That means you are the rightful owner\n",
+        "of this precious item!\r"
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Imported_009",
+      "en_US": [
+        "The ultimate Ghost-type Pokémon\n",
+        "belongs to me!\r",
+        "But I’m always ready for another\n",
+        "Ghost-type battle."
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Imported_010",
+      "en_US": [
+        "Thank you for a great Ghost-type\n",
+        "Pokémon battle."
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Imported_011",
+      "en_US": [
+        "Hmm...\n",
+        "Do you feel like you can’t win?"
       ]
     }
   ]

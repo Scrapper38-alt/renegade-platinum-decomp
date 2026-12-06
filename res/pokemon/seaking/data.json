@@ -7,7 +7,10 @@
         "special_attack": 45,
         "special_defense": 80
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 60,
     "base_exp_reward": 170,
     "ev_yields": {
@@ -26,34 +29,100 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_2", "EGG_GROUP_WATER_2" ],
-    "abilities": [ "ABILITY_SWIFT_SWIM", "ABILITY_WATER_VEIL" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_2",
+        "EGG_GROUP_WATER_2"
+    ],
+    "abilities": [
+        "ABILITY_SWIFT_SWIM",
+        "ABILITY_WATER_VEIL"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_RED",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POISON_JAB"],
-                [1, "MOVE_PECK"],
-                [1, "MOVE_TAIL_WHIP"],
-                [1, "MOVE_WATER_SPORT"],
-                [1, "MOVE_QUICK_ATTACK"],
-                [4, "MOVE_SUPERSONIC"],
-                [7, "MOVE_HORN_ATTACK"],
-                [10, "MOVE_FLAIL"],
-                [13, "MOVE_WATER_PULSE"],
-                [16, "MOVE_AQUA_RING"],
-                [19, "MOVE_FURY_ATTACK"],
-                [22, "MOVE_WATERFALL"],
-                [25, "MOVE_AGILITY"],
-                [28, "MOVE_BODY_SLAM"],
-                [31, "MOVE_AQUA_TAIL"],
-                [35, "MOVE_KNOCK_OFF"],
-                [39, "MOVE_HORN_DRILL"],
-                [43, "MOVE_BOUNCE"],
-                [47, "MOVE_MEGAHORN"],
-                [51, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_POISON_JAB"
+            ],
+            [
+                1,
+                "MOVE_PECK"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                1,
+                "MOVE_WATER_SPORT"
+            ],
+            [
+                1,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                4,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                7,
+                "MOVE_HORN_ATTACK"
+            ],
+            [
+                10,
+                "MOVE_FLAIL"
+            ],
+            [
+                13,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                16,
+                "MOVE_AQUA_RING"
+            ],
+            [
+                19,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                22,
+                "MOVE_WATERFALL"
+            ],
+            [
+                25,
+                "MOVE_AGILITY"
+            ],
+            [
+                28,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                31,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                35,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                39,
+                "MOVE_HORN_DRILL"
+            ],
+            [
+                43,
+                "MOVE_BOUNCE"
+            ],
+            [
+                47,
+                "MOVE_MEGAHORN"
+            ],
+            [
+                51,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -95,7 +164,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_GOLDEEN",
     "footprint": {
         "has": false,
@@ -115,7 +184,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65533,
         "en": {
-            "name": "SEAKING",
+            "name": "Seaking",
             "category": "Goldfish Pokémon",
             "entry_text": [
                 "In autumn, its body becomes more\n",

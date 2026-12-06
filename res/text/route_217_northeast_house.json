@@ -1,5 +1,5 @@
 {
-  "key": 7923,
+  "key": 53262,
   "messages": [
     {
       "id": "Route217NortheastHouse_Text_PersonRareSight",
@@ -16,6 +16,51 @@
         "...The Spell Tag...\n",
         "It intensifies Ghost-type moves...\f",
         "May it serve you well..."
+      ]
+    },
+    {
+      "id": "Route217NortheastHouse_Text_Imported_002",
+      "en_US": [
+        "...Kekeke...\n",
+        "What a wonderful nightmare...\r",
+        "I hope nobody ever wakes me up...\n",
+        "Thank you, DARKRAI... Zzz..."
+      ]
+    },
+    {
+      "id": "Route217NortheastHouse_Text_Imported_003",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0}’s Lunar Wing began\n",
+        "to glow...\r"
+      ]
+    },
+    {
+      "id": "Route217NortheastHouse_Text_Imported_004",
+      "en_US": "The muttering woman woke up!\r"
+    },
+    {
+      "id": "Route217NortheastHouse_Text_Imported_005",
+      "en_US": [
+        "Keh! How dare you!\n",
+        "I was enjoying that lovely nightmare!\r",
+        "You! You don’t get it, do you?\n",
+        "The power of the Pitch-Black Pokémon!\r",
+        "Why don’t you learn about it?!\n",
+        "Here, you scoundrel!\r"
+      ]
+    },
+    {
+      "id": "Route217NortheastHouse_Text_Imported_006",
+      "en_US": [
+        "Go to the abandoned house in Canalave!\n",
+        "Meet the amazing DARKRAI for yourself!"
+      ]
+    },
+    {
+      "id": "Route217NortheastHouse_Text_Imported_007",
+      "en_US": [
+        "Vivid! Memorable! Mind-numbing!\n",
+        "Nightmares from DARKRAI are the best!"
       ]
     }
   ]

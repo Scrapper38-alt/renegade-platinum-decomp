@@ -7,7 +7,10 @@
         "special_attack": 90,
         "special_defense": 154
     },
-    "types": [ "TYPE_PSYCHIC", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 220,
     "ev_yields": {
@@ -26,30 +29,84 @@
     "hatch_cycles": 0,
     "base_friendship": 0,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_PRESSURE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_PRESSURE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_WHITE",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_WHIRLWIND"],
-                [1, "MOVE_WEATHER_BALL"],
-                [1, "MOVE_GUST"],
-                [1, "MOVE_RAIN_DANCE"],
-                [6, "MOVE_CALM_MIND"],
-                [10, "MOVE_EXTRASENSORY"],
-                [14, "MOVE_NATURAL_GIFT"],
-                [18, "MOVE_PUNISHMENT"],
-                [22, "MOVE_ANCIENT_POWER"],
-                [26, "MOVE_SAFEGUARD"],
-                [30, "MOVE_RECOVER"],
-                [34, "MOVE_FUTURE_SIGHT"],
-                [38, "MOVE_HYDRO_PUMP"],
-                [42, "MOVE_DRAGON_RUSH"],
-                [46, "MOVE_AEROBLAST"],
-                [50, "MOVE_SKY_ATTACK"]
+            [
+                1,
+                "MOVE_WHIRLWIND"
+            ],
+            [
+                1,
+                "MOVE_WEATHER_BALL"
+            ],
+            [
+                1,
+                "MOVE_GUST"
+            ],
+            [
+                1,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                6,
+                "MOVE_CALM_MIND"
+            ],
+            [
+                10,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                14,
+                "MOVE_NATURAL_GIFT"
+            ],
+            [
+                18,
+                "MOVE_PUNISHMENT"
+            ],
+            [
+                22,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                26,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                30,
+                "MOVE_RECOVER"
+            ],
+            [
+                34,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                38,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                42,
+                "MOVE_DRAGON_RUSH"
+            ],
+            [
+                46,
+                "MOVE_AEROBLAST"
+            ],
+            [
+                50,
+                "MOVE_SKY_ATTACK"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -123,7 +180,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_LUGIA",
     "footprint": {
         "has": true,
@@ -143,7 +200,7 @@
         "trainer_pos_m": 26,
         "pokemon_pos_m": 0,
         "en": {
-            "name": "LUGIA",
+            "name": "Lugia",
             "category": "Diving Pokémon",
             "entry_text": [
                 "It sleeps in a deep-sea trench.\n",

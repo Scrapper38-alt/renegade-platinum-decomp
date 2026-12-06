@@ -7,7 +7,10 @@
         "special_attack": 70,
         "special_defense": 55
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 225,
     "base_exp_reward": 106,
     "ev_yields": {
@@ -26,32 +29,92 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_3", "EGG_GROUP_WATER_3" ],
-    "abilities": [ "ABILITY_ILLUMINATE", "ABILITY_NATURAL_CURE" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_3",
+        "EGG_GROUP_WATER_3"
+    ],
+    "abilities": [
+        "ABILITY_ILLUMINATE",
+        "ABILITY_NATURAL_CURE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": true,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_HARDEN"],
-                [1, "MOVE_WATER_GUN"],
-                [4, "MOVE_RAPID_SPIN"],
-                [7, "MOVE_PSYWAVE"],
-                [11, "MOVE_RECOVER"],
-                [13, "MOVE_SWIFT"],
-                [15, "MOVE_WATER_PULSE"],
-                [17, "MOVE_CAMOUFLAGE"],
-                [21, "MOVE_BUBBLE_BEAM"],
-                [23, "MOVE_GYRO_BALL"],
-                [25, "MOVE_MINIMIZE"],
-                [27, "MOVE_POWER_GEM"],
-                [31, "MOVE_PSYCHIC"],
-                [33, "MOVE_CONFUSE_RAY"],
-                [35, "MOVE_LIGHT_SCREEN"],
-                [37, "MOVE_COSMIC_POWER"],
-                [41, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_HARDEN"
+            ],
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                4,
+                "MOVE_RAPID_SPIN"
+            ],
+            [
+                7,
+                "MOVE_PSYWAVE"
+            ],
+            [
+                11,
+                "MOVE_RECOVER"
+            ],
+            [
+                13,
+                "MOVE_SWIFT"
+            ],
+            [
+                15,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                17,
+                "MOVE_CAMOUFLAGE"
+            ],
+            [
+                21,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                23,
+                "MOVE_GYRO_BALL"
+            ],
+            [
+                25,
+                "MOVE_MINIMIZE"
+            ],
+            [
+                27,
+                "MOVE_POWER_GEM"
+            ],
+            [
+                31,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                33,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                35,
+                "MOVE_LIGHT_SCREEN"
+            ],
+            [
+                37,
+                "MOVE_COSMIC_POWER"
+            ],
+            [
+                41,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -124,7 +187,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 19,
         "en": {
-            "name": "STARYU",
+            "name": "Staryu",
             "category": "Star Shape Pokémon",
             "entry_text": [
                 "If its body is torn, it can grow\n",

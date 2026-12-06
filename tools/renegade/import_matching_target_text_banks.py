@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Import target text into native JSON banks when message indices are stable.
+"""Import target text into native JSON banks without shifting existing IDs.
 
-Banks with a different message count are intentionally skipped: they need
-explicit symbol mapping before existing scripts can safely reference them.
+Banks with more target messages can be imported with --append-messages. New
+indices receive deterministic symbols; banks with fewer target messages stay
+untouched so existing source references cannot disappear.
 """
 
 from __future__ import annotations
@@ -38,6 +39,11 @@ def main() -> None:
     parser.add_argument("--bank-list", type=Path, default=Path("generated/text_banks.txt"))
     parser.add_argument("--msgenc", type=Path, default=Path("build/tools/msgenc/msgenc"))
     parser.add_argument("--charmap", type=Path, default=Path("tools/msgenc/charmap.txt"))
+    parser.add_argument(
+        "--append-messages",
+        action="store_true",
+        help="append new target messages with generated symbols when the target bank is larger",
+    )
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
 
@@ -51,7 +57,11 @@ def main() -> None:
             f"{len(clean_members)}/{len(target_members)} members"
         )
 
-    report = {"imported": [], "skipped_count_mismatch": [], "skipped_missing_source": []}
+    report = {
+        "imported": [],
+        "skipped_count_mismatch": [],
+        "skipped_missing_source": [],
+    }
     tmp_root = root / ".toolchain/tmp"
     tmp_root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="matching-target-text-", dir=tmp_root) as tmp_name:
@@ -88,7 +98,9 @@ def main() -> None:
             decoded = json.loads(target_json.read_text(encoding="utf-8"))
             source_messages = source.get("messages", [])
             target_messages = decoded.get("messages", [])
-            if len(source_messages) != len(target_messages):
+            if len(target_messages) < len(source_messages) or (
+                len(target_messages) != len(source_messages) and not args.append_messages
+            ):
                 report["skipped_count_mismatch"].append(
                     {
                         "index": index,
@@ -100,15 +112,39 @@ def main() -> None:
                 continue
 
             source["key"] = decoded["key"]
-            source["messages"] = [
+            messages = [
                 dict(target_message, id=source_message["id"])
                 for source_message, target_message in zip(source_messages, target_messages)
             ]
+            added_messages = []
+            if len(target_messages) > len(source_messages):
+                existing_ids = {message["id"] for message in source_messages}
+                prefix = next(
+                    (
+                        message["id"].split("_Text_", 1)[0]
+                        for message in source_messages
+                        if "_Text_" in message["id"]
+                    ),
+                    f"TextBank{index:03d}",
+                )
+                for message_index in range(len(source_messages), len(target_messages)):
+                    message_id = f"{prefix}_Text_Imported_{message_index:03d}"
+                    if message_id in existing_ids:
+                        message_id = f"{prefix}_Text_Renegade_{message_index:03d}"
+                    existing_ids.add(message_id)
+                    messages.append(dict(target_messages[message_index], id=message_id))
+                    added_messages.append(message_id)
+            source["messages"] = messages
             source_path.write_text(
                 json.dumps(source, indent=indent, ensure_ascii=False) + "\n", encoding="utf-8"
             )
             report["imported"].append(
-                {"index": index, "bank": name, "messages": len(target_messages)}
+                {
+                    "index": index,
+                    "bank": name,
+                    "messages": len(target_messages),
+                    "added_ids": added_messages,
+                }
             )
 
     if args.report:
@@ -117,7 +153,8 @@ def main() -> None:
         report_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(
         f"Imported {len(report['imported'])} target text banks; "
-        f"skipped {len(report['skipped_count_mismatch'])} banks with a different message count "
+        f"added {sum(len(x['added_ids']) for x in report['imported'])} new message IDs; "
+        f"skipped {len(report['skipped_count_mismatch'])} banks with too few target messages "
         f"and {len(report['skipped_missing_source'])} banks without a native JSON source."
     )
 

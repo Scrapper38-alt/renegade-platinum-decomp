@@ -1,5 +1,5 @@
 {
-  "key": 3442,
+  "key": 53262,
   "messages": [
     {
       "id": "Route205North_Text_FishCasually",
@@ -21,6 +21,21 @@
         "Rt. 205\n",
         "Eterna City"
       ]
+    },
+    {
+      "id": "Route205North_Text_Imported_003",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "Route205North_Text_Imported_004",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "Route205North_Text_Imported_005",
+      "en_US": "There is a sweet scent in the air..."
     }
   ]
 }

@@ -20,15 +20,24 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 27
+            "en_US": [
+                "You just keep improving.\n",
+                "Do you think I’m stronger, too?"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 8
+            "en_US": [
+                "You just keep improving.\n",
+                "Do you think I’m stronger, too?"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 32
+            "en_US": [
+                "You just keep improving.\n",
+                "Do you think I’m stronger, too?"
+            ]
         }
     ]
 }

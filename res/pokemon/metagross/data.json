@@ -7,7 +7,10 @@
         "special_attack": 95,
         "special_defense": 90
     },
-    "types": [ "TYPE_STEEL", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_STEEL",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 210,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_MINERAL", "EGG_GROUP_MINERAL" ],
+    "egg_groups": [
+        "EGG_GROUP_MINERAL",
+        "EGG_GROUP_MINERAL"
+    ],
     "abilities": [
         "ABILITY_IRON_FIST",
         "ABILITY_CLEAR_BODY"
@@ -37,26 +43,86 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_MAGNET_RISE"],
-                [1, "MOVE_ICE_PUNCH"],
-                [1, "MOVE_THUNDER_PUNCH"],
-                [1, "MOVE_TAKE_DOWN"],
-                [1, "MOVE_ZEN_HEADBUTT"],
-                [1, "MOVE_IRON_HEAD"],
-                [1, "MOVE_IRON_DEFENSE"],
-                [1, "MOVE_METAL_CLAW"],
-                [1, "MOVE_CONFUSION"],
-                [23, "MOVE_PURSUIT"],
-                [26, "MOVE_BULLET_PUNCH"],
-                [29, "MOVE_MIRACLE_EYE"],
-                [32, "MOVE_FLASH_CANNON"],
-                [35, "MOVE_SCARY_FACE"],
-                [38, "MOVE_PSYCHIC"],
-                [41, "MOVE_AGILITY"],
-                [44, "MOVE_METEOR_MASH"],
-                [45, "MOVE_HAMMER_ARM"],
-                [51, "MOVE_IRON_DEFENSE"],
-                [59, "MOVE_HYPER_BEAM"]
+            [
+                1,
+                "MOVE_MAGNET_RISE"
+            ],
+            [
+                1,
+                "MOVE_ICE_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_THUNDER_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                1,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                1,
+                "MOVE_IRON_HEAD"
+            ],
+            [
+                1,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                1,
+                "MOVE_METAL_CLAW"
+            ],
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                23,
+                "MOVE_PURSUIT"
+            ],
+            [
+                26,
+                "MOVE_BULLET_PUNCH"
+            ],
+            [
+                29,
+                "MOVE_MIRACLE_EYE"
+            ],
+            [
+                32,
+                "MOVE_FLASH_CANNON"
+            ],
+            [
+                35,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                38,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                41,
+                "MOVE_AGILITY"
+            ],
+            [
+                44,
+                "MOVE_METEOR_MASH"
+            ],
+            [
+                45,
+                "MOVE_HAMMER_ARM"
+            ],
+            [
+                51,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                59,
+                "MOVE_HYPER_BEAM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -117,7 +183,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_BELDUM",
     "footprint": {
         "has": true,
@@ -137,7 +203,7 @@
         "trainer_pos_m": 14,
         "pokemon_pos_m": 9,
         "en": {
-            "name": "METAGROSS",
+            "name": "Metagross",
             "category": "Iron Leg Pokémon",
             "entry_text": [
                 "METANG combined to form it.\n",

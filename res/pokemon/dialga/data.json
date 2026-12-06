@@ -7,7 +7,10 @@
         "special_attack": 150,
         "special_defense": 100
     },
-    "types": [ "TYPE_STEEL", "TYPE_DRAGON" ],
+    "types": [
+        "TYPE_STEEL",
+        "TYPE_DRAGON"
+    ],
     "catch_rate": 30,
     "base_exp_reward": 220,
     "ev_yields": {
@@ -26,28 +29,76 @@
     "hatch_cycles": 0,
     "base_friendship": 0,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_PRESSURE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_PRESSURE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_WHITE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_DRAGON_BREATH"],
-                [1, "MOVE_SCARY_FACE"],
-                [6, "MOVE_METAL_CLAW"],
-                [10, "MOVE_ANCIENT_POWER"],
-                [14, "MOVE_SLASH"],
-                [18, "MOVE_POWER_GEM"],
-                [22, "MOVE_METAL_BURST"],
-                [26, "MOVE_DRAGON_CLAW"],
-                [30, "MOVE_DRAGON_PULSE"],
-                [34, "MOVE_IRON_TAIL"],
-                [38, "MOVE_AURA_SPHERE"],
-                [42, "MOVE_EARTH_POWER"],
-                [46, "MOVE_FLASH_CANNON"],
-                [50, "MOVE_ROAR_OF_TIME"]
+            [
+                1,
+                "MOVE_DRAGON_BREATH"
+            ],
+            [
+                1,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                6,
+                "MOVE_METAL_CLAW"
+            ],
+            [
+                10,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                14,
+                "MOVE_SLASH"
+            ],
+            [
+                18,
+                "MOVE_POWER_GEM"
+            ],
+            [
+                22,
+                "MOVE_METAL_BURST"
+            ],
+            [
+                26,
+                "MOVE_DRAGON_CLAW"
+            ],
+            [
+                30,
+                "MOVE_DRAGON_PULSE"
+            ],
+            [
+                34,
+                "MOVE_IRON_TAIL"
+            ],
+            [
+                38,
+                "MOVE_AURA_SPHERE"
+            ],
+            [
+                42,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                46,
+                "MOVE_FLASH_CANNON"
+            ],
+            [
+                50,
+                "MOVE_ROAR_OF_TIME"
+            ]
         ],
         "by_tm": [
             "TM02",
@@ -114,7 +165,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_DIALGA",
     "footprint": {
         "has": true,
@@ -134,7 +185,7 @@
         "trainer_pos_m": 26,
         "pokemon_pos_m": 2,
         "en": {
-            "name": "DIALGA",
+            "name": "Dialga",
             "category": "Temporal Pokémon",
             "entry_text": [
                 "A legendary Pokémon of Sinnoh.\n",

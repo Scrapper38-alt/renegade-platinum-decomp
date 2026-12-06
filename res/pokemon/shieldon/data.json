@@ -7,7 +7,10 @@
         "special_attack": 22,
         "special_defense": 88
     },
-    "types": [ "TYPE_ROCK", "TYPE_STEEL" ],
+    "types": [
+        "TYPE_ROCK",
+        "TYPE_STEEL"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 99,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_ERRATIC",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_MONSTER" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_MONSTER"
+    ],
     "abilities": [
         "ABILITY_SOUNDPROOF",
         "ABILITY_STURDY"
@@ -37,23 +43,74 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_PROTECT"],
-                [6, "MOVE_TAUNT"],
-                [9, "MOVE_METAL_SOUND"],
-                [12, "MOVE_TAKE_DOWN"],
-                [15, "MOVE_IRON_DEFENSE"],
-                [18, "MOVE_ROCK_SLIDE"],
-                [21, "MOVE_SWAGGER"],
-                [24, "MOVE_ANCIENT_POWER"],
-                [27, "MOVE_IRON_HEAD"],
-                [30, "MOVE_ENDURE"],
-                [33, "MOVE_STEALTH_ROCK"],
-                [36, "MOVE_METAL_BURST"],
-                [39, "MOVE_IRON_TAIL"],
-                [42, "MOVE_STONE_EDGE"],
-                [45, "MOVE_MAGNET_RISE"],
-                [48, "MOVE_HEAD_SMASH"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_PROTECT"
+            ],
+            [
+                6,
+                "MOVE_TAUNT"
+            ],
+            [
+                9,
+                "MOVE_METAL_SOUND"
+            ],
+            [
+                12,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                15,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                18,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                21,
+                "MOVE_SWAGGER"
+            ],
+            [
+                24,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                27,
+                "MOVE_IRON_HEAD"
+            ],
+            [
+                30,
+                "MOVE_ENDURE"
+            ],
+            [
+                33,
+                "MOVE_STEALTH_ROCK"
+            ],
+            [
+                36,
+                "MOVE_METAL_BURST"
+            ],
+            [
+                39,
+                "MOVE_IRON_TAIL"
+            ],
+            [
+                42,
+                "MOVE_STONE_EDGE"
+            ],
+            [
+                45,
+                "MOVE_MAGNET_RISE"
+            ],
+            [
+                48,
+                "MOVE_HEAD_SMASH"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -143,7 +200,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 26,
         "en": {
-            "name": "SHIELDON",
+            "name": "Shieldon",
             "category": "Shield Pokémon",
             "entry_text": [
                 "It is outstandingly armored. As a\n",

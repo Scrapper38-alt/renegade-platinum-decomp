@@ -7,7 +7,10 @@
         "special_attack": 48,
         "special_defense": 48
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 35,
     "base_exp_reward": 61,
     "ev_yields": {
@@ -26,20 +29,29 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_DITTO", "EGG_GROUP_DITTO" ],
-    "abilities": [ "ABILITY_LIMBER", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_DITTO",
+        "EGG_GROUP_DITTO"
+    ],
+    "abilities": [
+        "ABILITY_LIMBER",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PURPLE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-            [ 1, "MOVE_TRANSFORM" ]
+            [
+                1,
+                "MOVE_TRANSFORM"
+            ]
         ],
-        "by_tm": [  ],
-        "by_tutor": [  ]
+        "by_tm": [],
+        "by_tutor": []
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_DITTO",
     "footprint": {
         "has": false,
@@ -59,7 +71,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 30,
         "en": {
-            "name": "DITTO",
+            "name": "Ditto",
             "category": "Transform Pokémon",
             "entry_text": [
                 "It has the ability to reconstitute\n",

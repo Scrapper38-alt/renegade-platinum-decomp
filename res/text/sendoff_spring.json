@@ -1,5 +1,5 @@
 {
-  "key": 50211,
+  "key": 53262,
   "messages": [
     {
       "id": "SendoffSpring_Text_ThisPlace",
@@ -47,6 +47,67 @@
         "I’m only musing out loud.\r",
         "You deserve the glory and all the\n",
         "thanks for what you did."
+      ]
+    },
+    {
+      "id": "SendoffSpring_Text_Imported_005",
+      "en_US": [
+        "I’m the Dark-type Master!\n",
+        "I aim to find the ultimate Dark-type!\r"
+      ]
+    },
+    {
+      "id": "SendoffSpring_Text_Imported_006",
+      "en_US": [
+        "Come at me with only a {COLOR 1}single Pokémon{COLOR 0}\n",
+        "in your party if you want to battle me.\r",
+        "Oh, and there’s one other condition...\n",
+        "That Pokémon must be a {COLOR 1}Dark-type{COLOR 0}!"
+      ]
+    },
+    {
+      "id": "SendoffSpring_Text_Imported_007",
+      "en_US": [
+        "Your Dark-type looks pretty strong!\r",
+        "Should we find out who has the\n",
+        "ultimate Dark-type Pokémon?"
+      ]
+    },
+    {
+      "id": "SendoffSpring_Text_Imported_008",
+      "en_US": "Time for a Dark-type battle!\r"
+    },
+    {
+      "id": "SendoffSpring_Text_Imported_009",
+      "en_US": [
+        "Oh, wow.\r",
+        "It seems the ultimate Dark-type\n",
+        "Pokémon belongs to you!\r",
+        "That means you are the rightful owner\n",
+        "of this precious item!\r"
+      ]
+    },
+    {
+      "id": "SendoffSpring_Text_Imported_010",
+      "en_US": [
+        "The ultimate Dark-type Pokémon\n",
+        "belongs to me!\r",
+        "But I’m always ready for another\n",
+        "Dark-type battle."
+      ]
+    },
+    {
+      "id": "SendoffSpring_Text_Imported_011",
+      "en_US": [
+        "Thank you for a great Dark-type\n",
+        "Pokémon battle."
+      ]
+    },
+    {
+      "id": "SendoffSpring_Text_Imported_012",
+      "en_US": [
+        "Hmm...\n",
+        "Do you feel like you can’t win?"
       ]
     }
   ]

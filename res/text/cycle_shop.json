@@ -1,5 +1,5 @@
 {
-  "key": 5123,
+  "key": 53262,
   "messages": [
     {
       "id": "CycleShop_Text_ThanksForRescuingMe",
@@ -13,14 +13,10 @@
     {
       "id": "CycleShop_Text_IllReadOperatingManual",
       "en_US": [
-        "It’s the latest model, so I’ll read\n",
-        "the operating manual to you.\r",
-        "“Press the B Button to shift up\n",
-        "or down.”\r",
-        "In third gear, you can’t go all that\n",
-        "fast, but it’s easier to control.\r",
-        "In fourth gear, it gets harder to\n",
-        "steer and stop, but it’s fast! Really!"
+        "My CLEFAIRY loves to pick up shiny\n",
+        "things when we’re out and about.\r",
+        "A lot of it ends up being complete\n",
+        "junk, though...."
       ]
     },
     {
@@ -62,6 +58,17 @@
         "for blazing speed!\r",
         "Acro Bike--a folding Bike designed for\n",
         "stunts like jumps and wheelies!"
+      ]
+    },
+    {
+      "id": "CycleShop_Text_Imported_007",
+      "en_US": [
+        "Oh, what’s that? You already own\n",
+        "this exact bicycle?\r",
+        "Hah! Looks like your mother has some\n",
+        "good taste in vehicles!\r",
+        "Then, I’ll let you have this rare stone\n",
+        "my CLEFAIRY found instead!\r"
       ]
     }
   ]

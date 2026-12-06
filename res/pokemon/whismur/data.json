@@ -7,7 +7,10 @@
         "special_attack": 51,
         "special_defense": 23
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 68,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_SOUNDPROOF",
         "ABILITY_SCRAPPY"
@@ -37,22 +43,70 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POUND"],
-                [1, "MOVE_HOWL"],
-                [1, "MOVE_MIST_BALL"],
-                [7, "MOVE_ASTONISH"],
-                [10, "MOVE_UPROAR"],
-                [13, "MOVE_SCREECH"],
-                [16, "MOVE_STOMP"],
-                [19, "MOVE_SUPERSONIC"],
-                [22, "MOVE_EXTRASENSORY"],
-                [25, "MOVE_FAKE_TEARS"],
-                [28, "MOVE_HYPER_VOICE"],
-                [31, "MOVE_ROAR"],
-                [34, "MOVE_REST"],
-                [34, "MOVE_SLEEP_TALK"],
-                [37, "MOVE_HAMMER_ARM"],
-                [40, "MOVE_ENDEAVOR"]
+            [
+                1,
+                "MOVE_POUND"
+            ],
+            [
+                1,
+                "MOVE_HOWL"
+            ],
+            [
+                1,
+                "MOVE_MIST_BALL"
+            ],
+            [
+                7,
+                "MOVE_ASTONISH"
+            ],
+            [
+                10,
+                "MOVE_UPROAR"
+            ],
+            [
+                13,
+                "MOVE_SCREECH"
+            ],
+            [
+                16,
+                "MOVE_STOMP"
+            ],
+            [
+                19,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                22,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                25,
+                "MOVE_FAKE_TEARS"
+            ],
+            [
+                28,
+                "MOVE_HYPER_VOICE"
+            ],
+            [
+                31,
+                "MOVE_ROAR"
+            ],
+            [
+                34,
+                "MOVE_REST"
+            ],
+            [
+                34,
+                "MOVE_SLEEP_TALK"
+            ],
+            [
+                37,
+                "MOVE_HAMMER_ARM"
+            ],
+            [
+                40,
+                "MOVE_ENDEAVOR"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -132,7 +186,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 23,
         "en": {
-            "name": "WHISMUR",
+            "name": "Whismur",
             "category": "Whisper Pokémon",
             "entry_text": [
                 "Usually, its cries are like quiet\n",

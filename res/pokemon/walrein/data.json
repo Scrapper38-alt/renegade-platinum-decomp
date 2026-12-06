@@ -7,7 +7,10 @@
         "special_attack": 95,
         "special_defense": 90
     },
-    "types": [ "TYPE_ICE", "TYPE_WATER" ],
+    "types": [
+        "TYPE_ICE",
+        "TYPE_WATER"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 192,
     "ev_yields": {
@@ -26,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_THICK_FAT", "ABILITY_ICE_BODY" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_THICK_FAT",
+        "ABILITY_ICE_BODY"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ICE_FANG"],
-                [1, "MOVE_DEFENSE_CURL"],
-                [1, "MOVE_POWDER_SNOW"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_WATER_GUN"],
-                [7, "MOVE_ROLLOUT"],
-                [10, "MOVE_ENCORE"],
-                [13, "MOVE_ICE_BALL"],
-                [16, "MOVE_WATER_PULSE"],
-                [19, "MOVE_AURORA_BEAM"],
-                [22, "MOVE_BODY_SLAM"],
-                [24, "MOVE_SWAGGER"],
-                [26, "MOVE_SNORE"],
-                [26, "MOVE_REST"],
-                [30, "MOVE_HAIL"],
-                [34, "MOVE_ICE_BEAM"],
-                [38, "MOVE_AQUA_TAIL"],
-                [40, "MOVE_CRUNCH"],
-                [44, "MOVE_BELLY_DRUM"],
-                [50, "MOVE_BLIZZARD"],
-                [56, "MOVE_SHEER_COLD"]
+            [
+                1,
+                "MOVE_ICE_FANG"
+            ],
+            [
+                1,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                1,
+                "MOVE_POWDER_SNOW"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                7,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                10,
+                "MOVE_ENCORE"
+            ],
+            [
+                13,
+                "MOVE_ICE_BALL"
+            ],
+            [
+                16,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                19,
+                "MOVE_AURORA_BEAM"
+            ],
+            [
+                22,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                24,
+                "MOVE_SWAGGER"
+            ],
+            [
+                26,
+                "MOVE_SNORE"
+            ],
+            [
+                26,
+                "MOVE_REST"
+            ],
+            [
+                30,
+                "MOVE_HAIL"
+            ],
+            [
+                34,
+                "MOVE_ICE_BEAM"
+            ],
+            [
+                38,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                40,
+                "MOVE_CRUNCH"
+            ],
+            [
+                44,
+                "MOVE_BELLY_DRUM"
+            ],
+            [
+                50,
+                "MOVE_BLIZZARD"
+            ],
+            [
+                56,
+                "MOVE_SHEER_COLD"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -102,7 +174,7 @@
             "MOVE_SIGNAL_BEAM"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SPHEAL",
     "footprint": {
         "has": false,
@@ -122,7 +194,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 8,
         "en": {
-            "name": "WALREIN",
+            "name": "Walrein",
             "category": "Ice Break Pokémon",
             "entry_text": [
                 "It shatters ice with its big tusks.\n",

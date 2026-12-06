@@ -7,7 +7,10 @@
         "special_attack": 40,
         "special_defense": 50
     },
-    "types": [ "TYPE_ROCK", "TYPE_BUG" ],
+    "types": [
+        "TYPE_ROCK",
+        "TYPE_BUG"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 99,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_ERRATIC",
-    "egg_groups": [ "EGG_GROUP_WATER_3", "EGG_GROUP_WATER_3" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_3",
+        "EGG_GROUP_WATER_3"
+    ],
     "abilities": [
         "ABILITY_BATTLE_ARMOR",
         "ABILITY_SWIFT_SWIM"
@@ -37,23 +43,74 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_HARDEN"],
-                [1, "MOVE_WATER_GUN"],
-                [6, "MOVE_MUD_SPORT"],
-                [9, "MOVE_AQUA_JET"],
-                [12, "MOVE_FURY_CUTTER"],
-                [15, "MOVE_ANCIENT_POWER"],
-                [18, "MOVE_BUG_BITE"],
-                [21, "MOVE_ROCK_SLIDE"],
-                [24, "MOVE_METAL_CLAW"],
-                [27, "MOVE_WATER_PULSE"],
-                [30, "MOVE_X_SCISSOR"],
-                [33, "MOVE_SLASH"],
-                [36, "MOVE_CRUSH_CLAW"],
-                [39, "MOVE_KNOCK_OFF"],
-                [42, "MOVE_PROTECT"],
-                [45, "MOVE_ROCK_BLAST"]
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_HARDEN"
+            ],
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                6,
+                "MOVE_MUD_SPORT"
+            ],
+            [
+                9,
+                "MOVE_AQUA_JET"
+            ],
+            [
+                12,
+                "MOVE_FURY_CUTTER"
+            ],
+            [
+                15,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                18,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                21,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                24,
+                "MOVE_METAL_CLAW"
+            ],
+            [
+                27,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                30,
+                "MOVE_X_SCISSOR"
+            ],
+            [
+                33,
+                "MOVE_SLASH"
+            ],
+            [
+                36,
+                "MOVE_CRUSH_CLAW"
+            ],
+            [
+                39,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                42,
+                "MOVE_PROTECT"
+            ],
+            [
+                45,
+                "MOVE_ROCK_BLAST"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -108,7 +165,11 @@
         ]
     },
     "evolutions": [
-        ["EVO_LEVEL", 30, "SPECIES_ARMALDO"]
+        [
+            "EVO_LEVEL",
+            30,
+            "SPECIES_ARMALDO"
+        ]
     ],
     "offspring": "SPECIES_ANORITH",
     "footprint": {
@@ -129,7 +190,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 3,
         "en": {
-            "name": "ANORITH",
+            "name": "Anorith",
             "category": "Old Shrimp Pokémon",
             "entry_text": [
                 "A Pokémon ancestor that was\n",

@@ -7,7 +7,10 @@
         "special_attack": 70,
         "special_defense": 30
     },
-    "types": [ "TYPE_GRASS", "TYPE_POISON" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_POISON"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 84,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_GRASS", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_GRASS",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_CHLOROPHYLL",
         "ABILITY_GLUTTONY"
@@ -37,23 +43,74 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_VINE_WHIP"],
-                [1, "MOVE_GROWTH"],
-                [1, "MOVE_ACID"],
-                [7, "MOVE_WRAP"],
-                [10, "MOVE_SLEEP_POWDER"],
-                [10, "MOVE_POISON_POWDER"],
-                [10, "MOVE_STUN_SPORE"],
-                [13, "MOVE_RAZOR_LEAF"],
-                [16, "MOVE_SWEET_SCENT"],
-                [19, "MOVE_GASTRO_ACID"],
-                [22, "MOVE_LEECH_LIFE"],
-                [25, "MOVE_POISON_JAB"],
-                [28, "MOVE_SEED_BOMB"],
-                [31, "MOVE_KNOCK_OFF"],
-                [34, "MOVE_SLAM"],
-                [37, "MOVE_WRING_OUT"],
-                [40, "MOVE_POWER_WHIP"]
+            [
+                1,
+                "MOVE_VINE_WHIP"
+            ],
+            [
+                1,
+                "MOVE_GROWTH"
+            ],
+            [
+                1,
+                "MOVE_ACID"
+            ],
+            [
+                7,
+                "MOVE_WRAP"
+            ],
+            [
+                10,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                10,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                10,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                13,
+                "MOVE_RAZOR_LEAF"
+            ],
+            [
+                16,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                19,
+                "MOVE_GASTRO_ACID"
+            ],
+            [
+                22,
+                "MOVE_LEECH_LIFE"
+            ],
+            [
+                25,
+                "MOVE_POISON_JAB"
+            ],
+            [
+                28,
+                "MOVE_SEED_BOMB"
+            ],
+            [
+                31,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                34,
+                "MOVE_SLAM"
+            ],
+            [
+                37,
+                "MOVE_WRING_OUT"
+            ],
+            [
+                40,
+                "MOVE_POWER_WHIP"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -129,7 +186,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 22,
         "en": {
-            "name": "BELLSPROUT",
+            "name": "Bellsprout",
             "category": "Flower Pokémon",
             "entry_text": [
                 "It prefers hot and humid\n",

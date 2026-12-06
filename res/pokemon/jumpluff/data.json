@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 95
     },
-    "types": [ "TYPE_GRASS", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 176,
     "ev_yields": {
@@ -26,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FAIRY", "EGG_GROUP_GRASS" ],
-    "abilities": [ "ABILITY_CHLOROPHYLL", "ABILITY_LEAF_GUARD" ],
+    "egg_groups": [
+        "EGG_GROUP_FAIRY",
+        "EGG_GROUP_GRASS"
+    ],
+    "abilities": [
+        "ABILITY_CHLOROPHYLL",
+        "ABILITY_LEAF_GUARD"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SPLASH"],
-                [1, "MOVE_ABSORB"],
-                [1, "MOVE_TACKLE"],
-                [5, "MOVE_SYNTHESIS"],
-                [7, "MOVE_TAIL_WHIP"],
-                [9, "MOVE_BULLET_SEED"],
-                [11, "MOVE_AIR_CUTTER"],
-                [13, "MOVE_MEGA_DRAIN"],
-                [15, "MOVE_POISON_POWDER"],
-                [15, "MOVE_STUN_SPORE"],
-                [15, "MOVE_SLEEP_POWDER"],
-                [17, "MOVE_LEECH_SEED"],
-                [20, "MOVE_COTTON_SPORE"],
-                [23, "MOVE_WORRY_SEED"],
-                [26, "MOVE_GIGA_DRAIN"],
-                [30, "MOVE_AIR_SLASH"],
-                [34, "MOVE_U_TURN"],
-                [38, "MOVE_WORRY_SEED"],
-                [42, "MOVE_ENERGY_BALL"],
-                [46, "MOVE_AROMATHERAPY"],
-                [50, "MOVE_MEMENTO"]
+            [
+                1,
+                "MOVE_SPLASH"
+            ],
+            [
+                1,
+                "MOVE_ABSORB"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                5,
+                "MOVE_SYNTHESIS"
+            ],
+            [
+                7,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                9,
+                "MOVE_BULLET_SEED"
+            ],
+            [
+                11,
+                "MOVE_AIR_CUTTER"
+            ],
+            [
+                13,
+                "MOVE_MEGA_DRAIN"
+            ],
+            [
+                15,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                15,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                15,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                17,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                20,
+                "MOVE_COTTON_SPORE"
+            ],
+            [
+                23,
+                "MOVE_WORRY_SEED"
+            ],
+            [
+                26,
+                "MOVE_GIGA_DRAIN"
+            ],
+            [
+                30,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                34,
+                "MOVE_U_TURN"
+            ],
+            [
+                38,
+                "MOVE_WORRY_SEED"
+            ],
+            [
+                42,
+                "MOVE_ENERGY_BALL"
+            ],
+            [
+                46,
+                "MOVE_AROMATHERAPY"
+            ],
+            [
+                50,
+                "MOVE_MEMENTO"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -96,7 +168,7 @@
             "MOVE_BOUNCE"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_HOPPIP",
     "footprint": {
         "has": true,
@@ -116,7 +188,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65529,
         "en": {
-            "name": "JUMPLUFF",
+            "name": "Jumpluff",
             "category": "Cottonweed Pokémon",
             "entry_text": [
                 "Blown by seasonal winds, it\n",

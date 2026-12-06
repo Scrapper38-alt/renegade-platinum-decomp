@@ -1,5 +1,5 @@
 {
-  "key": 24598,
+  "key": 53262,
   "messages": [
     {
       "id": "SpearPillar_Text_TakeYouDown",
@@ -464,6 +464,31 @@
     {
       "id": "SpearPillar_Text_Dummy77",
       "garbage": 25
+    },
+    {
+      "id": "SpearPillar_Text_Imported_078",
+      "en_US": [
+        "The Azure Flute echoed hollowly...\r",
+        "It appears to be meaningless using\n",
+        "the Azure Flute here..."
+      ]
+    },
+    {
+      "id": "SpearPillar_Text_Imported_079",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0}’s Azure Flute is making\n",
+        "a sound!\r",
+        "Would you like to blow into the\n",
+        "Azure Flute?"
+      ]
+    },
+    {
+      "id": "SpearPillar_Text_Imported_080",
+      "en_US": "{STRVAR_1 3, 0, 0} blew the Azure Flute.\r"
+    },
+    {
+      "id": "SpearPillar_Text_Imported_081",
+      "en_US": "A glowing stairway appeared!"
     }
   ]
 }

@@ -7,7 +7,10 @@
         "special_attack": 70,
         "special_defense": 45
     },
-    "types": [ "TYPE_PSYCHIC", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 73,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
-    "abilities": [ "ABILITY_SYNCHRONIZE", "ABILITY_EARLY_BIRD" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
+    "abilities": [
+        "ABILITY_SYNCHRONIZE",
+        "ABILITY_EARLY_BIRD"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GREEN",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_PECK"],
-                [1, "MOVE_LEER"],
-                [6, "MOVE_NIGHT_SHADE"],
-                [9, "MOVE_TELEPORT"],
-                [11, "MOVE_LUCKY_CHANT"],
-                [14, "MOVE_CONFUSION"],
-                [17, "MOVE_AIR_CUTTER"],
-                [19, "MOVE_OMINOUS_WIND"],
-                [22, "MOVE_CONFUSE_RAY"],
-                [25, "MOVE_WISH"],
-                [28, "MOVE_PSYCHIC"],
-                [31, "MOVE_MIRACLE_EYE"],
-                [34, "MOVE_PSYCHO_SHIFT"],
-                [37, "MOVE_FUTURE_SIGHT"],
-                [40, "MOVE_POWER_SWAP"],
-                [40, "MOVE_GUARD_SWAP"],
-                [43, "MOVE_ME_FIRST"]
+            [
+                1,
+                "MOVE_PECK"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                6,
+                "MOVE_NIGHT_SHADE"
+            ],
+            [
+                9,
+                "MOVE_TELEPORT"
+            ],
+            [
+                11,
+                "MOVE_LUCKY_CHANT"
+            ],
+            [
+                14,
+                "MOVE_CONFUSION"
+            ],
+            [
+                17,
+                "MOVE_AIR_CUTTER"
+            ],
+            [
+                19,
+                "MOVE_OMINOUS_WIND"
+            ],
+            [
+                22,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                25,
+                "MOVE_WISH"
+            ],
+            [
+                28,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                31,
+                "MOVE_MIRACLE_EYE"
+            ],
+            [
+                34,
+                "MOVE_PSYCHO_SHIFT"
+            ],
+            [
+                37,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                40,
+                "MOVE_POWER_SWAP"
+            ],
+            [
+                40,
+                "MOVE_GUARD_SWAP"
+            ],
+            [
+                43,
+                "MOVE_ME_FIRST"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -141,7 +201,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 31,
         "en": {
-            "name": "NATU",
+            "name": "Natu",
             "category": "Tiny Bird Pokémon",
             "entry_text": [
                 "It picks food from cactus plants,\n",

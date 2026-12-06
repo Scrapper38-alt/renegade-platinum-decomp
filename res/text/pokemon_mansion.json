@@ -1,5 +1,5 @@
 {
-  "key": 21172,
+  "key": 53262,
   "messages": [
     {
       "id": "PokemonMansion_Text_MrBacklotOffice",
@@ -252,6 +252,328 @@
       "en_US": [
         "The expensive-looking book Mr. Backlot\n",
         "has... It tugs at my attention."
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_030",
+      "en_US": [
+        "You’re not allowed through here!\r",
+        "Unless you can beat three of us,\n",
+        "in a row, and in exactly 6 turns.\r",
+        "Fwahahaha!\n",
+        "Are you up to the challenge?"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_031",
+      "en_US": "Fwahahaha! Too bad!"
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_032",
+      "en_US": [
+        "Fwahahaha! Very well then!\r",
+        "Again, you need to beat three of us\n",
+        "in exactly 6 turns! No more, no less!\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_033",
+      "en_US": [
+        "You beat all three of us!\n",
+        "It took you {STRVAR_1 52, 1, 0} turns in all.\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_034",
+      "en_US": [
+        "Fwahahaha! That isn’t 6, is it?!\n",
+        "Try again if you want, kiddo!"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_035",
+      "en_US": [
+        "Oh, hey. Nice job, kiddo.\r",
+        "You met the requirement alright.\n",
+        "But who said we have to keep promises!\r",
+        "Fwahahaha..."
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_036",
+      "en_US": "CLEFAIRY: Pippi!\r"
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_037",
+      "en_US": [
+        "Shoot, the space Pokémon escaped!\n",
+        "But you’re still not allowed through!\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_038",
+      "en_US": [
+        "You’re absolutely not allowed through!\n",
+        "Not that it matters much now..."
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_039",
+      "en_US": [
+        "The Trophy Garden in the back is\n",
+        "chock full of rare Pokémon!\r",
+        "We can sell them for a high price,\n",
+        "and fund our research!\r",
+        "You want to go through? No chance.\n",
+        "I’m not moving an inch.\r",
+        "Not even if I get surrounded by five\n",
+        "dangerous looking Pokémon!"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_040",
+      "en_US": "CLEFAIRY: Pippi!"
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_041",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0}: Win in exactly 6 turns?\r",
+        "No way! Watch me! I’ll win in 1 turn!\n",
+        "Who’s got time for 6?"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_042",
+      "en_US": [
+        "Ugh...\n",
+        "I don’t think this kid understands..."
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_043",
+      "en_US": [
+        "So far, you’ve taken {STRVAR_1 52, 1, 0} turns.\n",
+        "Do you think you’re in good time?\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_044",
+      "en_US": [
+        "You’ve had {STRVAR_1 52, 1, 0} turns.\n",
+        "Still think you can do it?\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_045",
+      "en_US": [
+        "You want to play, little kid?\n",
+        "I’ll show you not to mess with us!\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_046",
+      "en_US": [
+        "Ah... you’re strong.\n",
+        "I’m sorry, Commander Saturn!\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_047",
+      "en_US": [
+        "What’s that? You wanted a nap?\n",
+        "I’ll give you one--permanently!\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_048",
+      "en_US": [
+        "Ah... Perhaps I’m the one who\n",
+        "is going to sleep for a while...\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_049",
+      "en_US": [
+        "You wish to see the lady of the house?\n",
+        "Too bad, she’s busy!\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_050",
+      "en_US": "The lady will see you now...\r"
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_051",
+      "en_US": [
+        "The maid in this room has a weird Egg.\n",
+        "It’s blue! With some strange red core!\r",
+        "It’s totally disturbing.\n",
+        "Pokémon Eggs are meant to be yellow!\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_052",
+      "en_US": [
+        "Gah! At least I don’t need\n",
+        "to look at that Egg anymore...\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_053",
+      "en_US": "HAPPINY: Pinny haaa!\r"
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_054",
+      "en_US": [
+        "HAPPINY: Pinny haaa!\r",
+        "It seems to be waiting for more\n",
+        "CLEFAIRY to arrive."
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_055",
+      "en_US": [
+        "HAPPINY: Pinny haaa!\r",
+        "The HAPPINY seems to be giving\n",
+        "instructions to the CLEFAIRY...\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_056",
+      "en_US": "HAPPINY wagged its finger...\r"
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_057",
+      "en_US": [
+        "The CLEFAIRY used Metronome!\r",
+        "The CLEFAIRY used Teleport!\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_058",
+      "en_US": "CLEFAIRY: Pippi!\r"
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_059",
+      "en_US": "HAPPINY held out something to you...\r"
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_060",
+      "en_US": "{STRVAR_1 3, 0, 0}: {STRVAR_1 3, 1, 0}!\r"
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_061",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0}: Whew! I thought that wouldn’t\n",
+        "ever end!\r",
+        "Keeping to turn limits is hard!\r",
+        "So, have we beat all the goons?\n",
+        "Or are there still more?\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_062",
+      "en_US": [
+        "Hm? Who are you children?\n",
+        "Where are the grunts I left?\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_063",
+      "en_US": "Come along, Mr. Backlot.\r"
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_064",
+      "en_US": [
+        "Backlot: Yes, yes, I suppose I must...\n",
+        "Ah... My poor Pokémon Mansion...\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_065",
+      "en_US": [
+        "You... I recognise your face!\r",
+        "You’re the child who raided the\n",
+        "Team Galactic Building in Eterna!\r",
+        "Humph! Anything that continues to\n",
+        "oppose Team Galactic must be crushed!\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_066",
+      "en_US": [
+        "Come, Mr. Backlot. You’ll help me eject\n",
+        "these children from your home, yes?\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_067",
+      "en_US": [
+        "Backlot: Ahh! I would prefer not...\n",
+        "But I suppose I must...\r",
+        "My poor beautiful Pokémon, used for\n",
+        "such a boorish task...\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_068",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0}: OK, {STRVAR_1 3, 1, 0}, no problem!\n",
+        "Let’s team up and win this!\r",
+        "We can just heal the old man’s Pokémon\n",
+        "afterwards! Don’t worry about him!\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_069",
+      "en_US": [
+        "Gah! What makes you so tough?\r",
+        "Not to mention this old man is\n",
+        "completely useless.\r",
+        "Fine, we’ll leave. We’ve bargained with\n",
+        "this old man for the riches we need.\r",
+        "Next time, you won’t be so lucky.\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_070",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0}: There, {STRVAR_1 3, 1, 0}, all sorted!\n",
+        "Now it’s time to dash!\r",
+        "I’m off to Solaceon Town!\n",
+        "See ya, {STRVAR_1 3, 1, 0}!\r",
+        "You’ll be shocked by my growth the\n",
+        "next time we meet!\r"
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_Imported_071",
+      "en_US": [
+        "Backlot: That friend of yours takes\n",
+        "off very quickly, doesn’t he?\r",
+        "Thank you for coming to the aid\n",
+        "of my Pokémon Mansion.\r",
+        "Those Team Galactic people wanted some\n",
+        "of my most valuable objects.\r",
+        "With their threats against my lovely\n",
+        "staff and the people of this mansion,\f",
+        "I had no choice but to co-operate...\r",
+        "Alas, I’m sure things will mostly\n",
+        "return to normal, now.\r",
+        "There’s one particularly valuable item\n",
+        "that was not taken by them.\r",
+        "It is an unusual deep blue Pokémon Egg.\n",
+        "Looking at it is like looking straight\f",
+        "into the sea.\r",
+        "I’m mentioning this because I’d like\n",
+        "you to have it as a reward for your\f",
+        "bold actions and bravery today.\r",
+        "Please come to my office on the\n",
+        "right when you’re ready.\r",
+        "Oh, and please do visit the\n",
+        "Trophy Garden in the back.\r",
+        "The wild Pokémon in there are\n",
+        "simply exquisite!\r"
       ]
     }
   ]

@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 85
     },
-    "types": [ "TYPE_DARK", "TYPE_GHOST" ],
+    "types": [
+        "TYPE_DARK",
+        "TYPE_GHOST"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 98,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_HUMAN_LIKE", "EGG_GROUP_HUMAN_LIKE" ],
+    "egg_groups": [
+        "EGG_GROUP_HUMAN_LIKE",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
     "abilities": [
         "ABILITY_MAGIC_GUARD",
         "ABILITY_STALL"
@@ -37,27 +43,90 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_LEER"],
-                [1, "MOVE_FORESIGHT"],
-                [4, "MOVE_NIGHT_SHADE"],
-                [7, "MOVE_ASTONISH"],
-                [11, "MOVE_FURY_SWIPES"],
-                [13, "MOVE_DETECT"],
-                [15, "MOVE_SHADOW_SNEAK"],
-                [17, "MOVE_FAINT_ATTACK"],
-                [21, "MOVE_FAKE_OUT"],
-                [23, "MOVE_PUNISHMENT"],
-                [25, "MOVE_SHADOW_CLAW"],
-                [27, "MOVE_KNOCK_OFF"],
-                [31, "MOVE_CONFUSE_RAY"],
-                [33, "MOVE_ZEN_HEADBUTT"],
-                [35, "MOVE_POWER_GEM"],
-                [37, "MOVE_SUCKER_PUNCH"],
-                [41, "MOVE_SHADOW_BALL"],
-                [43, "MOVE_MEAN_LOOK"],
-                [45, "MOVE_NASTY_PLOT"],
-                [47, "MOVE_RECOVER"]
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_FORESIGHT"
+            ],
+            [
+                4,
+                "MOVE_NIGHT_SHADE"
+            ],
+            [
+                7,
+                "MOVE_ASTONISH"
+            ],
+            [
+                11,
+                "MOVE_FURY_SWIPES"
+            ],
+            [
+                13,
+                "MOVE_DETECT"
+            ],
+            [
+                15,
+                "MOVE_SHADOW_SNEAK"
+            ],
+            [
+                17,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                21,
+                "MOVE_FAKE_OUT"
+            ],
+            [
+                23,
+                "MOVE_PUNISHMENT"
+            ],
+            [
+                25,
+                "MOVE_SHADOW_CLAW"
+            ],
+            [
+                27,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                31,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                33,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                35,
+                "MOVE_POWER_GEM"
+            ],
+            [
+                37,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                41,
+                "MOVE_SHADOW_BALL"
+            ],
+            [
+                43,
+                "MOVE_MEAN_LOOK"
+            ],
+            [
+                45,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                47,
+                "MOVE_RECOVER"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -128,7 +197,7 @@
             "MOVE_FLATTER"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SABLEYE",
     "footprint": {
         "has": true,
@@ -148,7 +217,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 25,
         "en": {
-            "name": "SABLEYE",
+            "name": "Sableye",
             "category": "Darkness Pokémon",
             "entry_text": [
                 "It hides in the darkness of caves.\n",

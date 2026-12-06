@@ -1,5 +1,5 @@
 {
-  "key": 62547,
+  "key": 53262,
   "messages": [
     {
       "id": "IronIslandB2FLeftRoom_Text_LetsTeamUp",
@@ -198,6 +198,37 @@
         "I don’t like this...\n",
         "Let’s hurry."
       ]
+    },
+    {
+      "id": "IronIslandB2FLeftRoom_Text_Imported_023",
+      "en_US": [
+        "Riley: Thanks.\n",
+        "You really helped me out.\r",
+        "Here, I’ve got a gift for you.\n",
+        "As a token of our friendship.\r"
+      ]
+    },
+    {
+      "id": "IronIslandB2FLeftRoom_Text_Imported_024",
+      "en_US": [
+        "Riley: Spending time with you was\n",
+        "very enjoyable.\r",
+        "I intend to test my skills in other\n",
+        "places from now on.\r",
+        "Let’s meet again!\n",
+        "Take care on the way out."
+      ]
+    },
+    {
+      "id": "IronIslandB2FLeftRoom_Text_Imported_025",
+      "en_US": [
+        "Let’s get those sweet Pokémon of\n",
+        "yours all healed up!\r"
+      ]
+    },
+    {
+      "id": "IronIslandB2FLeftRoom_Text_Imported_026",
+      "en_US": "Keep on going, sweethearts!"
     }
   ]
 }

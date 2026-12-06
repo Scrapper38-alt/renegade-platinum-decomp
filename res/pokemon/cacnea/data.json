@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 40
     },
-    "types": [ "TYPE_GRASS", "TYPE_GRASS" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_GRASS"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 97,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_GRASS", "EGG_GROUP_HUMAN_LIKE" ],
+    "egg_groups": [
+        "EGG_GROUP_GRASS",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
     "abilities": [
         "ABILITY_WATER_ABSORB",
         "ABILITY_SAND_VEIL"
@@ -37,26 +43,86 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POISON_STING"],
-                [1, "MOVE_LEER"],
-                [4, "MOVE_ABSORB"],
-                [7, "MOVE_GROWTH"],
-                [10, "MOVE_LEECH_SEED"],
-                [13, "MOVE_SAND_ATTACK"],
-                [16, "MOVE_BULLET_SEED"],
-                [19, "MOVE_FAINT_ATTACK"],
-                [22, "MOVE_INGRAIN"],
-                [25, "MOVE_NEEDLE_ARM"],
-                [28, "MOVE_PAYBACK"],
-                [31, "MOVE_SPIKES"],
-                [34, "MOVE_SUCKER_PUNCH"],
-                [37, "MOVE_ENERGY_BALL"],
-                [40, "MOVE_NASTY_PLOT"],
-                [43, "MOVE_PIN_MISSILE"],
-                [46, "MOVE_COTTON_SPORE"],
-                [49, "MOVE_DARK_PULSE"],
-                [52, "MOVE_SANDSTORM"],
-                [55, "MOVE_DESTINY_BOND"]
+            [
+                1,
+                "MOVE_POISON_STING"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                4,
+                "MOVE_ABSORB"
+            ],
+            [
+                7,
+                "MOVE_GROWTH"
+            ],
+            [
+                10,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                13,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                16,
+                "MOVE_BULLET_SEED"
+            ],
+            [
+                19,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                22,
+                "MOVE_INGRAIN"
+            ],
+            [
+                25,
+                "MOVE_NEEDLE_ARM"
+            ],
+            [
+                28,
+                "MOVE_PAYBACK"
+            ],
+            [
+                31,
+                "MOVE_SPIKES"
+            ],
+            [
+                34,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                37,
+                "MOVE_ENERGY_BALL"
+            ],
+            [
+                40,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                43,
+                "MOVE_PIN_MISSILE"
+            ],
+            [
+                46,
+                "MOVE_COTTON_SPORE"
+            ],
+            [
+                49,
+                "MOVE_DARK_PULSE"
+            ],
+            [
+                52,
+                "MOVE_SANDSTORM"
+            ],
+            [
+                55,
+                "MOVE_DESTINY_BOND"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -140,7 +206,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 27,
         "en": {
-            "name": "CACNEA",
+            "name": "Cacnea",
             "category": "Cactus Pokémon",
             "entry_text": [
                 "By storing water in its body, this\n",

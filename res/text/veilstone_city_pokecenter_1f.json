@@ -1,5 +1,5 @@
 {
-  "key": 11123,
+  "key": 53262,
   "messages": [
     {
       "id": "VeilstoneCityPokecenter1F_Text_IfYouUseFly",
@@ -86,6 +86,75 @@
       "en_US": [
         "I lost but I’m totally thrilled!\n",
         "We made a wonderful spectacle!"
+      ]
+    },
+    {
+      "id": "VeilstoneCityPokecenter1F_Text_Imported_012",
+      "en_US": [
+        "A duel with dragons!\n",
+        "Isn’t the idea simply exquisite?\r",
+        "What say you to a battle against\n",
+        "my lovely Dragon-type squad?"
+      ]
+    },
+    {
+      "id": "VeilstoneCityPokecenter1F_Text_Imported_013",
+      "en_US": [
+        "Oh, yes!\n",
+        "Prepare for my draconic force!\r"
+      ]
+    },
+    {
+      "id": "VeilstoneCityPokecenter1F_Text_Imported_014",
+      "en_US": [
+        "...\r",
+        "Well, perhaps draconic force isn’t\n",
+        "enough to win a battle by itself.\r",
+        "You are an impressive Trainer!\n",
+        "I bequeath this item upon you!\r"
+      ]
+    },
+    {
+      "id": "VeilstoneCityPokecenter1F_Text_Imported_015",
+      "en_US": [
+        "The Dragon Scale will allow you to\n",
+        "unleash the power of Dragon Pokémon!\r",
+        "Assuming you have a Seadra to evolve\n",
+        "using that Dragon Scale, of course."
+      ]
+    },
+    {
+      "id": "VeilstoneCityPokecenter1F_Text_Imported_016",
+      "en_US": [
+        "Dragons have always been strong.\n",
+        "They will continue to be strong.\r",
+        "But those Fairy-type Pokémon...\n",
+        "What a nuisance! They are truly awful!"
+      ]
+    },
+    {
+      "id": "VeilstoneCityPokecenter1F_Text_Imported_017",
+      "en_US": [
+        "I see...\n",
+        "Perhaps you think I’ll win, yes?"
+      ]
+    },
+    {
+      "id": "VeilstoneCityPokecenter1F_Text_Imported_018",
+      "en_US": [
+        "Hello, {STRVAR_1 3, 0, 0}!\r",
+        "You’ve kept your Renegade Platinum\n",
+        "save from an earlier version, yes?\r",
+        "Let’s get your save ready for v1.1.0.\n",
+        "Just a moment, please...\r"
+      ]
+    },
+    {
+      "id": "VeilstoneCityPokecenter1F_Text_Imported_019",
+      "en_US": [
+        "Great! That’s all done for you.\n",
+        "You can now continue to play.\r",
+        "Bye!\r"
       ]
     }
   ]

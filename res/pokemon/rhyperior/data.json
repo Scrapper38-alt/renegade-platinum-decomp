@@ -7,7 +7,10 @@
         "special_attack": 55,
         "special_defense": 55
     },
-    "types": [ "TYPE_GROUND", "TYPE_ROCK" ],
+    "types": [
+        "TYPE_GROUND",
+        "TYPE_ROCK"
+    ],
     "catch_rate": 30,
     "base_exp_reward": 217,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_SOLID_ROCK",
         "ABILITY_RECKLESS"
@@ -37,27 +43,90 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_THUNDER_FANG"],
-                [1, "MOVE_HORN_ATTACK"],
-                [1, "MOVE_TAIL_WHIP"],
-                [4, "MOVE_FURY_ATTACK"],
-                [7, "MOVE_SCARY_FACE"],
-                [10, "MOVE_SAND_TOMB"],
-                [13, "MOVE_STOMP"],
-                [16, "MOVE_ROCK_BLAST"],
-                [19, "MOVE_MAGNITUDE"],
-                [22, "MOVE_TAKE_DOWN"],
-                [25, "MOVE_HORN_DRILL"],
-                [28, "MOVE_CRUNCH"],
-                [31, "MOVE_ROCK_SLIDE"],
-                [34, "MOVE_POISON_JAB"],
-                [36, "MOVE_HAMMER_ARM"],
-                [38, "MOVE_MEGAHORN"],
-                [42, "MOVE_EARTHQUAKE"],
-                [46, "MOVE_STONE_EDGE"],
-                [50, "MOVE_DRAGON_RUSH"],
-                [54, "MOVE_SUPERPOWER"],
-                [58, "MOVE_ROCK_WRECKER"]
+            [
+                1,
+                "MOVE_THUNDER_FANG"
+            ],
+            [
+                1,
+                "MOVE_HORN_ATTACK"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                4,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                7,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                10,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                13,
+                "MOVE_STOMP"
+            ],
+            [
+                16,
+                "MOVE_ROCK_BLAST"
+            ],
+            [
+                19,
+                "MOVE_MAGNITUDE"
+            ],
+            [
+                22,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                25,
+                "MOVE_HORN_DRILL"
+            ],
+            [
+                28,
+                "MOVE_CRUNCH"
+            ],
+            [
+                31,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                34,
+                "MOVE_POISON_JAB"
+            ],
+            [
+                36,
+                "MOVE_HAMMER_ARM"
+            ],
+            [
+                38,
+                "MOVE_MEGAHORN"
+            ],
+            [
+                42,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                46,
+                "MOVE_STONE_EDGE"
+            ],
+            [
+                50,
+                "MOVE_DRAGON_RUSH"
+            ],
+            [
+                54,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                58,
+                "MOVE_ROCK_WRECKER"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -134,7 +203,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_RHYHORN",
     "footprint": {
         "has": true,
@@ -154,7 +223,7 @@
         "trainer_pos_m": 17,
         "pokemon_pos_m": 3,
         "en": {
-            "name": "RHYPERIOR",
+            "name": "Rhyperior",
             "category": "Drill Pokémon",
             "entry_text": [
                 "It can launch a rock held in its\n",

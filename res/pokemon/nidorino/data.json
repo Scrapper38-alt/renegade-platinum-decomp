@@ -7,7 +7,10 @@
         "special_attack": 55,
         "special_defense": 55
     },
-    "types": [ "TYPE_POISON", "TYPE_POISON" ],
+    "types": [
+        "TYPE_POISON",
+        "TYPE_POISON"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 118,
     "ev_yields": {
@@ -26,30 +29,84 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_POISON_POINT", "ABILITY_RIVALRY" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_POISON_POINT",
+        "ABILITY_RIVALRY"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PURPLE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_LEER"],
-                [1, "MOVE_PECK"],
-                [1, "MOVE_FOCUS_ENERGY"],
-                [1, "MOVE_POISON_STING"],
-                [6, "MOVE_FURY_ATTACK"],
-                [9, "MOVE_DOUBLE_KICK"],
-                [12, "MOVE_POISON_FANG"],
-                [15, "MOVE_HORN_ATTACK"],
-                [19, "MOVE_HELPING_HAND"],
-                [23, "MOVE_TOXIC_SPIKES"],
-                [27, "MOVE_POISON_JAB"],
-                [31, "MOVE_FLATTER"],
-                [35, "MOVE_SUCKER_PUNCH"],
-                [39, "MOVE_POISON_TAIL"],
-                [43, "MOVE_CAPTIVATE"],
-                [47, "MOVE_HEAD_SMASH"]
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_PECK"
+            ],
+            [
+                1,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                1,
+                "MOVE_POISON_STING"
+            ],
+            [
+                6,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                9,
+                "MOVE_DOUBLE_KICK"
+            ],
+            [
+                12,
+                "MOVE_POISON_FANG"
+            ],
+            [
+                15,
+                "MOVE_HORN_ATTACK"
+            ],
+            [
+                19,
+                "MOVE_HELPING_HAND"
+            ],
+            [
+                23,
+                "MOVE_TOXIC_SPIKES"
+            ],
+            [
+                27,
+                "MOVE_POISON_JAB"
+            ],
+            [
+                31,
+                "MOVE_FLATTER"
+            ],
+            [
+                35,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                39,
+                "MOVE_POISON_TAIL"
+            ],
+            [
+                43,
+                "MOVE_CAPTIVATE"
+            ],
+            [
+                47,
+                "MOVE_HEAD_SMASH"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -118,7 +175,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 16,
         "en": {
-            "name": "NIDORINO",
+            "name": "Nidorino",
             "category": "Poison Pin Pokémon",
             "entry_text": [
                 "It has a violent disposition and\n",

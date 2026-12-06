@@ -1,5 +1,5 @@
 {
-  "key": 16414,
+  "key": 53262,
   "messages": [
     {
       "id": "SolaceonRuinsRoom7_Text_AllLivesTouchOtherLives",
@@ -10,6 +10,101 @@
         "LIVES TO CREATE\n",
         "SOMETHING\f",
         "ANEW AND ALIVE"
+      ]
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_001",
+      "en_US": [
+        "The UNOWN...\n",
+        "They are a very mysterious species.\r",
+        "I wonder if they have any connection\n",
+        "to The Original One...\r",
+        "Even with Unown-like speech, it is\n",
+        "difficult to draw a conclusion...\r"
+      ]
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_002",
+      "en_US": [
+        "Oh, Original One.\n",
+        "Can you hear my call?"
+      ]
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_003",
+      "en_US": [
+        "You know of The Original One?\n",
+        "I see...\r",
+        "I hold the Mind Plate.\n",
+        "It’s the essence of the Psychic-type.\r",
+        "You wish to challenge me for it?"
+      ]
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_004",
+      "en_US": "OK. As you wish.\r"
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_005",
+      "en_US": "No? I suppose I was mistaken."
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_006",
+      "en_US": [
+        "Ah. You’ve prevailed...\n",
+        "Very well then. This is yours.\r"
+      ]
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_007",
+      "en_US": [
+        "Ye who desires a wish fulfilled must\n",
+        "first be one who grants three wishes."
+      ]
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_008",
+      "en_US": "The Pokémon is in a deep sleep."
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_009",
+      "en_US": [
+        "The Pokémon is in a deep sleep.\r",
+        "Do you want to ask JIGGLYPUFF\n",
+        "to sing to the Pokémon?"
+      ]
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_010",
+      "en_US": "The Pokémon woke up!\r"
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_011",
+      "en_US": "Raa raa!\r"
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_012",
+      "en_US": "JIGGLYPUFF: Pwff!\r"
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_013",
+      "en_US": "The writing on the sign changed..."
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_014",
+      "en_US": [
+        "Trainer, dear Trainer.\n",
+        "I have a request.\r",
+        "Bring me the Pokémon whose\n",
+        "voice sounds the best."
+      ]
+    },
+    {
+      "id": "SolaceonRuinsRoom7_Text_Imported_015",
+      "en_US": [
+        "The sign is blank...\r",
+        "Was JIRACHI communicating to you\n",
+        "through the sign?"
       ]
     }
   ]

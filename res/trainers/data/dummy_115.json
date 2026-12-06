@@ -20,15 +20,24 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 55
+            "en_US": [
+                "Amazing!\n",
+                "You have the ultimate Poison-type!\n"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 16
+            "en_US": [
+                "Amazing!\n",
+                "You have the ultimate Ground-type!\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 27
+            "en_US": [
+                "Amazing!\n",
+                "You have the ultimate Rock-type!\n"
+            ]
         }
     ]
 }

@@ -1,5 +1,5 @@
 {
-  "key": 54322,
+  "key": 53262,
   "messages": [
     {
       "id": "PokemonLeagueBerthaRoom_Text_BerthaIntro",
@@ -35,6 +35,15 @@
         "about you.\r",
         "However, I think you can go as far\n",
         "as you desire. Ahahaha!"
+      ]
+    },
+    {
+      "id": "PokemonLeagueBerthaRoom_Text_Imported_003",
+      "en_US": [
+        "Well, well. You finally made it here!\n",
+        "You’re definitely something, youngster.\r",
+        "Well, would you show this old lady\n",
+        "how much you’ve learned?\r"
       ]
     }
   ]

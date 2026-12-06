@@ -7,7 +7,10 @@
         "special_attack": 55,
         "special_defense": 80
     },
-    "types": [ "TYPE_BUG", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 187,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_TECHNICIAN",
         "ABILITY_SWARM"
@@ -37,27 +43,90 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_VACUUM_WAVE"],
-                [1, "MOVE_QUICK_ATTACK"],
-                [1, "MOVE_LEER"],
-                [4, "MOVE_FOCUS_ENERGY"],
-                [7, "MOVE_PURSUIT"],
-                [10, "MOVE_FALSE_SWIPE"],
-                [13, "MOVE_FURY_CUTTER"],
-                [16, "MOVE_AGILITY"],
-                [19, "MOVE_WING_ATTACK"],
-                [22, "MOVE_SLASH"],
-                [22, "MOVE_NIGHT_SLASH"],
-                [25, "MOVE_BUG_BITE"],
-                [28, "MOVE_RAZOR_WIND"],
-                [31, "MOVE_DOUBLE_TEAM"],
-                [34, "MOVE_X_SCISSOR"],
-                [37, "MOVE_DOUBLE_HIT"],
-                [40, "MOVE_AIR_SLASH"],
-                [43, "MOVE_SWORDS_DANCE"],
-                [46, "MOVE_BATON_PASS"],
-                [49, "MOVE_REVERSAL"],
-                [52, "MOVE_FEINT"]
+            [
+                1,
+                "MOVE_VACUUM_WAVE"
+            ],
+            [
+                1,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                4,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                7,
+                "MOVE_PURSUIT"
+            ],
+            [
+                10,
+                "MOVE_FALSE_SWIPE"
+            ],
+            [
+                13,
+                "MOVE_FURY_CUTTER"
+            ],
+            [
+                16,
+                "MOVE_AGILITY"
+            ],
+            [
+                19,
+                "MOVE_WING_ATTACK"
+            ],
+            [
+                22,
+                "MOVE_SLASH"
+            ],
+            [
+                22,
+                "MOVE_NIGHT_SLASH"
+            ],
+            [
+                25,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                28,
+                "MOVE_RAZOR_WIND"
+            ],
+            [
+                31,
+                "MOVE_DOUBLE_TEAM"
+            ],
+            [
+                34,
+                "MOVE_X_SCISSOR"
+            ],
+            [
+                37,
+                "MOVE_DOUBLE_HIT"
+            ],
+            [
+                40,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                43,
+                "MOVE_SWORDS_DANCE"
+            ],
+            [
+                46,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                49,
+                "MOVE_REVERSAL"
+            ],
+            [
+                52,
+                "MOVE_FEINT"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -114,8 +183,16 @@
         ]
     },
     "evolutions": [
-        ["EVO_TRADE_WITH_HELD_ITEM", "ITEM_METAL_COAT", "SPECIES_SCIZOR"],
-        ["EVO_USE_ITEM", "ITEM_METAL_COAT", "SPECIES_SCIZOR"]
+        [
+            "EVO_TRADE_WITH_HELD_ITEM",
+            "ITEM_METAL_COAT",
+            "SPECIES_SCIZOR"
+        ],
+        [
+            "EVO_USE_ITEM",
+            "ITEM_METAL_COAT",
+            "SPECIES_SCIZOR"
+        ]
     ],
     "offspring": "SPECIES_SCYTHER",
     "footprint": {
@@ -136,7 +213,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 7,
         "en": {
-            "name": "SCYTHER",
+            "name": "Scyther",
             "category": "Mantis Pokémon",
             "entry_text": [
                 "The sharp scythes on its forearms\n",

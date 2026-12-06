@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 90
     },
-    "types": [ "TYPE_WATER", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 210,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_WATER_1" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_WATER_1"
+    ],
     "abilities": [
         "ABILITY_TORRENT",
         "ABILITY_DAMP"
@@ -37,27 +43,90 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_AVALANCHE"],
-                [1, "MOVE_CURSE"],
-                [1, "MOVE_MUD_SHOT"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_WATER_GUN"],
-                [8, "MOVE_MUD_SLAP"],
-                [11, "MOVE_FORESIGHT"],
-                [14, "MOVE_BIDE"],
-                [16, "MOVE_SAND_TOMB"],
-                [18, "MOVE_MUD_BOMB"],
-                [22, "MOVE_ROCK_SLIDE"],
-                [26, "MOVE_AQUA_TAIL"],
-                [30, "MOVE_PROTECT"],
-                [34, "MOVE_TAKE_DOWN"],
-                [36, "MOVE_HAMMER_ARM"],
-                [39, "MOVE_EARTHQUAKE"],
-                [44, "MOVE_MUDDY_WATER"],
-                [49, "MOVE_MIRROR_COAT"],
-                [54, "MOVE_HYDRO_PUMP"],
-                [59, "MOVE_ENDEAVOR"]
+            [
+                1,
+                "MOVE_AVALANCHE"
+            ],
+            [
+                1,
+                "MOVE_CURSE"
+            ],
+            [
+                1,
+                "MOVE_MUD_SHOT"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                8,
+                "MOVE_MUD_SLAP"
+            ],
+            [
+                11,
+                "MOVE_FORESIGHT"
+            ],
+            [
+                14,
+                "MOVE_BIDE"
+            ],
+            [
+                16,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                18,
+                "MOVE_MUD_BOMB"
+            ],
+            [
+                22,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                26,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                30,
+                "MOVE_PROTECT"
+            ],
+            [
+                34,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                36,
+                "MOVE_HAMMER_ARM"
+            ],
+            [
+                39,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                44,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                49,
+                "MOVE_MIRROR_COAT"
+            ],
+            [
+                54,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                59,
+                "MOVE_ENDEAVOR"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -117,7 +186,7 @@
             "MOVE_EARTH_POWER"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_MUDKIP",
     "footprint": {
         "has": true,
@@ -137,7 +206,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 4,
         "en": {
-            "name": "SWAMPERT",
+            "name": "Swampert",
             "category": "Mud Fish Pokémon",
             "entry_text": [
                 "It can swim while towing a large\n",

@@ -7,7 +7,10 @@
         "special_attack": 45,
         "special_defense": 75
     },
-    "types": [ "TYPE_GROUND", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_GROUND",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 30,
     "base_exp_reward": 192,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_POISON_HEAL",
         "ABILITY_HYPER_CUTTER"
@@ -37,27 +43,90 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_THUNDER_FANG"],
-                [1, "MOVE_ICE_FANG"],
-                [1, "MOVE_FIRE_FANG"],
-                [1, "MOVE_POISON_JAB"],
-                [1, "MOVE_SAND_ATTACK"],
-                [1, "MOVE_HARDEN"],
-                [4, "MOVE_QUICK_ATTACK"],
-                [7, "MOVE_FURY_CUTTER"],
-                [10, "MOVE_KNOCK_OFF"],
-                [13, "MOVE_WING_ATTACK"],
-                [16, "MOVE_SAND_TOMB"],
-                [19, "MOVE_FAINT_ATTACK"],
-                [22, "MOVE_NIGHT_SLASH"],
-                [25, "MOVE_U_TURN"],
-                [28, "MOVE_CROSS_POISON"],
-                [31, "MOVE_SCREECH"],
-                [34, "MOVE_X_SCISSOR"],
-                [37, "MOVE_EARTHQUAKE"],
-                [40, "MOVE_SKY_UPPERCUT"],
-                [43, "MOVE_SWORDS_DANCE"],
-                [46, "MOVE_GUILLOTINE"]
+            [
+                1,
+                "MOVE_THUNDER_FANG"
+            ],
+            [
+                1,
+                "MOVE_ICE_FANG"
+            ],
+            [
+                1,
+                "MOVE_FIRE_FANG"
+            ],
+            [
+                1,
+                "MOVE_POISON_JAB"
+            ],
+            [
+                1,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                1,
+                "MOVE_HARDEN"
+            ],
+            [
+                4,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                7,
+                "MOVE_FURY_CUTTER"
+            ],
+            [
+                10,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                13,
+                "MOVE_WING_ATTACK"
+            ],
+            [
+                16,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                19,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                22,
+                "MOVE_NIGHT_SLASH"
+            ],
+            [
+                25,
+                "MOVE_U_TURN"
+            ],
+            [
+                28,
+                "MOVE_CROSS_POISON"
+            ],
+            [
+                31,
+                "MOVE_SCREECH"
+            ],
+            [
+                34,
+                "MOVE_X_SCISSOR"
+            ],
+            [
+                37,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                40,
+                "MOVE_SKY_UPPERCUT"
+            ],
+            [
+                43,
+                "MOVE_SWORDS_DANCE"
+            ],
+            [
+                46,
+                "MOVE_GUILLOTINE"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -122,7 +191,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_GLIGAR",
     "footprint": {
         "has": true,
@@ -142,7 +211,7 @@
         "trainer_pos_m": 10,
         "pokemon_pos_m": 0,
         "en": {
-            "name": "GLISCOR",
+            "name": "Gliscor",
             "category": "Fang Scorp Pokémon",
             "entry_text": [
                 "If it succeeds in catching even a\n",

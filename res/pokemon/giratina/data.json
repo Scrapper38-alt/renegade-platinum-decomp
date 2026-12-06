@@ -7,7 +7,10 @@
         "special_attack": 100,
         "special_defense": 120
     },
-    "types": [ "TYPE_GHOST", "TYPE_DRAGON" ],
+    "types": [
+        "TYPE_GHOST",
+        "TYPE_DRAGON"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 220,
     "ev_yields": {
@@ -26,28 +29,76 @@
     "hatch_cycles": 0,
     "base_friendship": 0,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_PRESSURE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_PRESSURE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLACK",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_DRAGON_BREATH"],
-                [1, "MOVE_SCARY_FACE"],
-                [6, "MOVE_OMINOUS_WIND"],
-                [10, "MOVE_ANCIENT_POWER"],
-                [14, "MOVE_SLASH"],
-                [18, "MOVE_SHADOW_SNEAK"],
-                [22, "MOVE_DESTINY_BOND"],
-                [26, "MOVE_DRAGON_CLAW"],
-                [30, "MOVE_SHADOW_BALL"],
-                [34, "MOVE_SHADOW_CLAW"],
-                [38, "MOVE_AURA_SPHERE"],
-                [42, "MOVE_EARTH_POWER"],
-                [46, "MOVE_DRAGON_PULSE"],
-                [50, "MOVE_SHADOW_FORCE"]
+            [
+                1,
+                "MOVE_DRAGON_BREATH"
+            ],
+            [
+                1,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                6,
+                "MOVE_OMINOUS_WIND"
+            ],
+            [
+                10,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                14,
+                "MOVE_SLASH"
+            ],
+            [
+                18,
+                "MOVE_SHADOW_SNEAK"
+            ],
+            [
+                22,
+                "MOVE_DESTINY_BOND"
+            ],
+            [
+                26,
+                "MOVE_DRAGON_CLAW"
+            ],
+            [
+                30,
+                "MOVE_SHADOW_BALL"
+            ],
+            [
+                34,
+                "MOVE_SHADOW_CLAW"
+            ],
+            [
+                38,
+                "MOVE_AURA_SPHERE"
+            ],
+            [
+                42,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                46,
+                "MOVE_DRAGON_PULSE"
+            ],
+            [
+                50,
+                "MOVE_SHADOW_FORCE"
+            ]
         ],
         "by_tm": [
             "TM02",
@@ -114,7 +165,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_GIRATINA",
     "footprint": {
         "has": true,
@@ -147,7 +198,7 @@
             "pokemon_pos_m": 1
         },
         "en": {
-            "name": "GIRATINA",
+            "name": "Giratina",
             "category": "Renegade Pokémon",
             "entry_text": [
                 "It was banished for its violence.\n",

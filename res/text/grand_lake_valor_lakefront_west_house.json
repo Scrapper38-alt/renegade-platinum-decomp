@@ -1,5 +1,5 @@
 {
-  "key": 37905,
+  "key": 53262,
   "messages": [
     {
       "id": "GrandLakeValorLakefrontWestHouse_Text_ImTheGameDirector",
@@ -54,6 +54,55 @@
         "Though everyone’s Pokédexes may\n",
         "look the same, the stories they\f",
         "contain are all unique."
+      ]
+    },
+    {
+      "id": "GrandLakeValorLakefrontWestHouse_Text_Imported_004",
+      "en_US": [
+        "Dray: Hey! Call me Dray.\n",
+        "I created this enhancement hack.\r",
+        "Are you having fun playing\n",
+        "Renegade Platinum?\r",
+        "Come back if you become the Champion.\n",
+        "We can have a fun battle together."
+      ]
+    },
+    {
+      "id": "GrandLakeValorLakefrontWestHouse_Text_Imported_005",
+      "en_US": [
+        "Dray: Congratulations on becoming\n",
+        "the Champion in Renegade Platinum!\r",
+        "Your team must be super strong, now.\n",
+        "Do you want to have a battle?"
+      ]
+    },
+    {
+      "id": "GrandLakeValorLakefrontWestHouse_Text_Imported_006",
+      "en_US": "Dray: No worries. Come back any time."
+    },
+    {
+      "id": "GrandLakeValorLakefrontWestHouse_Text_Imported_007",
+      "en_US": [
+        "Dray: Alright, great.\n",
+        "Let’s get started!\r"
+      ]
+    },
+    {
+      "id": "GrandLakeValorLakefrontWestHouse_Text_Imported_008",
+      "en_US": [
+        "Dray: Oof! You’re pretty good.\n",
+        "I didn’t expect you’d be so strong!\r",
+        "Thanks for playing Renegade Platinum.\n",
+        "I hope you found it to be a lot of fun!"
+      ]
+    },
+    {
+      "id": "GrandLakeValorLakefrontWestHouse_Text_Imported_009",
+      "en_US": [
+        "Dray: Hey!\n",
+        "It’s good to see you.\r",
+        "Thanks for playing Renegade Platinum.\n",
+        "I hope you found it to be a lot of fun!"
       ]
     }
   ]

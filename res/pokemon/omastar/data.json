@@ -7,7 +7,10 @@
         "special_attack": 115,
         "special_defense": 70
     },
-    "types": [ "TYPE_ROCK", "TYPE_WATER" ],
+    "types": [
+        "TYPE_ROCK",
+        "TYPE_WATER"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 199,
     "ev_yields": {
@@ -26,34 +29,100 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_WATER_3" ],
-    "abilities": [ "ABILITY_SWIFT_SWIM", "ABILITY_SHELL_ARMOR" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_WATER_3"
+    ],
+    "abilities": [
+        "ABILITY_SWIFT_SWIM",
+        "ABILITY_SHELL_ARMOR"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SPIKES"],
-                [1, "MOVE_TOXIC_SPIKES"],
-                [1, "MOVE_WATER_GUN"],
-                [4, "MOVE_WITHDRAW"],
-                [7, "MOVE_LEER"],
-                [10, "MOVE_BITE"],
-                [13, "MOVE_ROLLOUT"],
-                [16, "MOVE_MUD_SHOT"],
-                [19, "MOVE_AURORA_BEAM"],
-                [22, "MOVE_BUBBLE_BEAM"],
-                [25, "MOVE_ANCIENT_POWER"],
-                [28, "MOVE_PROTECT"],
-                [30, "MOVE_SPIKE_CANNON"],
-                [32, "MOVE_MUDDY_WATER"],
-                [36, "MOVE_EARTH_POWER"],
-                [40, "MOVE_TICKLE"],
-                [44, "MOVE_POWER_GEM"],
-                [48, "MOVE_ROCK_BLAST"],
-                [52, "MOVE_HYDRO_PUMP"],
-                [56, "MOVE_WRING_OUT"]
+            [
+                1,
+                "MOVE_SPIKES"
+            ],
+            [
+                1,
+                "MOVE_TOXIC_SPIKES"
+            ],
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                4,
+                "MOVE_WITHDRAW"
+            ],
+            [
+                7,
+                "MOVE_LEER"
+            ],
+            [
+                10,
+                "MOVE_BITE"
+            ],
+            [
+                13,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                16,
+                "MOVE_MUD_SHOT"
+            ],
+            [
+                19,
+                "MOVE_AURORA_BEAM"
+            ],
+            [
+                22,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                25,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                28,
+                "MOVE_PROTECT"
+            ],
+            [
+                30,
+                "MOVE_SPIKE_CANNON"
+            ],
+            [
+                32,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                36,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                40,
+                "MOVE_TICKLE"
+            ],
+            [
+                44,
+                "MOVE_POWER_GEM"
+            ],
+            [
+                48,
+                "MOVE_ROCK_BLAST"
+            ],
+            [
+                52,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                56,
+                "MOVE_WRING_OUT"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -103,7 +172,7 @@
             "MOVE_KNOCK_OFF"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_OMANYTE",
     "footprint": {
         "has": true,
@@ -123,7 +192,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 14,
         "en": {
-            "name": "OMASTAR",
+            "name": "Omastar",
             "category": "Spiral Pokémon",
             "entry_text": [
                 "It is thought that this Pokémon\n",

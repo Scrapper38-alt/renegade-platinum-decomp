@@ -7,7 +7,10 @@
         "special_attack": 105,
         "special_defense": 75
     },
-    "types": [ "TYPE_FIRE", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 150,
     "base_exp_reward": 175,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_SOLID_ROCK",
         "ABILITY_MAGMA_ARMOR"
@@ -37,24 +43,78 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_TACKLE"],
-                [7, "MOVE_EMBER"],
-                [10, "MOVE_FOCUS_ENERGY"],
-                [13, "MOVE_MAGNITUDE"],
-                [16, "MOVE_ANCIENT_POWER"],
-                [19, "MOVE_AMNESIA"],
-                [22, "MOVE_LAVA_PLUME"],
-                [25, "MOVE_EARTH_POWER"],
-                [28, "MOVE_CURSE"],
-                [31, "MOVE_TAKE_DOWN"],
-                [33, "MOVE_ROCK_SLIDE"],
-                [35, "MOVE_FLAMETHROWER"],
-                [39, "MOVE_YAWN"],
-                [43, "MOVE_EARTHQUAKE"],
-                [47, "MOVE_DOUBLE_EDGE"],
-                [51, "MOVE_ERUPTION"],
-                [55, "MOVE_FISSURE"]
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                7,
+                "MOVE_EMBER"
+            ],
+            [
+                10,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                13,
+                "MOVE_MAGNITUDE"
+            ],
+            [
+                16,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                19,
+                "MOVE_AMNESIA"
+            ],
+            [
+                22,
+                "MOVE_LAVA_PLUME"
+            ],
+            [
+                25,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                28,
+                "MOVE_CURSE"
+            ],
+            [
+                31,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                33,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                35,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                39,
+                "MOVE_YAWN"
+            ],
+            [
+                43,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                47,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                51,
+                "MOVE_ERUPTION"
+            ],
+            [
+                55,
+                "MOVE_FISSURE"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -103,7 +163,7 @@
             "MOVE_HEAT_WAVE"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_NUMEL",
     "footprint": {
         "has": true,
@@ -123,7 +183,7 @@
         "trainer_pos_m": 16,
         "pokemon_pos_m": 3,
         "en": {
-            "name": "CAMERUPT",
+            "name": "Camerupt",
             "category": "Eruption Pokémon",
             "entry_text": [
                 "It has volcanoes on its back. If\n",

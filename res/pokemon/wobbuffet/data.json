@@ -7,7 +7,10 @@
         "special_attack": 33,
         "special_defense": 58
     },
-    "types": [ "TYPE_PSYCHIC", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 177,
     "ev_yields": {
@@ -26,26 +29,53 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_AMORPHOUS", "EGG_GROUP_AMORPHOUS" ],
-    "abilities": [ "ABILITY_SHADOW_TAG", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_AMORPHOUS",
+        "EGG_GROUP_AMORPHOUS"
+    ],
+    "abilities": [
+        "ABILITY_SHADOW_TAG",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SPLASH"],
-                [1, "MOVE_CHARM"],
-                [1, "MOVE_ENCORE"],
-                [1, "MOVE_COUNTER"],
-                [1, "MOVE_MIRROR_COAT"],
-                [1, "MOVE_SAFEGUARD"],
-                [1, "MOVE_DESTINY_BOND"]
+            [
+                1,
+                "MOVE_SPLASH"
+            ],
+            [
+                1,
+                "MOVE_CHARM"
+            ],
+            [
+                1,
+                "MOVE_ENCORE"
+            ],
+            [
+                1,
+                "MOVE_COUNTER"
+            ],
+            [
+                1,
+                "MOVE_MIRROR_COAT"
+            ],
+            [
+                1,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                1,
+                "MOVE_DESTINY_BOND"
+            ]
         ],
-        "by_tm": [  ],
-        "by_tutor": [  ]
+        "by_tm": [],
+        "by_tutor": []
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_WYNAUT",
     "footprint": {
         "has": true,
@@ -65,7 +95,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 8,
         "en": {
-            "name": "WOBBUFFET",
+            "name": "Wobbuffet",
             "category": "Patient Pokémon",
             "entry_text": [
                 "It desperately tries to keep its\n",

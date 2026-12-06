@@ -7,7 +7,10 @@
         "special_attack": 20,
         "special_defense": 80
     },
-    "types": [ "TYPE_BUG", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 54,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_TECHNICIAN",
         "ABILITY_IRON_FIST"
@@ -37,25 +43,82 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_SUPERSONIC"],
-                [1, "MOVE_COMET_PUNCH"],
-                [7, "MOVE_SWIFT"],
-                [9, "MOVE_BUG_BITE"],
-                [11, "MOVE_LIGHT_SCREEN"],
-                [11, "MOVE_REFLECT"],
-                [11, "MOVE_SAFEGUARD"],
-                [13, "MOVE_MACH_PUNCH"],
-                [15, "MOVE_AERIAL_ACE"],
-                [18, "MOVE_SILVER_WIND"],
-                [21, "MOVE_U_TURN"],
-                [24, "MOVE_BATON_PASS"],
-                [27, "MOVE_KNOCK_OFF"],
-                [30, "MOVE_AGILITY"],
-                [33, "MOVE_AIR_SLASH"],
-                [36, "MOVE_BUG_BUZZ"],
-                [39, "MOVE_DOUBLE_EDGE"],
-                [42, "MOVE_METEOR_MASH"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                1,
+                "MOVE_COMET_PUNCH"
+            ],
+            [
+                7,
+                "MOVE_SWIFT"
+            ],
+            [
+                9,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                11,
+                "MOVE_LIGHT_SCREEN"
+            ],
+            [
+                11,
+                "MOVE_REFLECT"
+            ],
+            [
+                11,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                13,
+                "MOVE_MACH_PUNCH"
+            ],
+            [
+                15,
+                "MOVE_AERIAL_ACE"
+            ],
+            [
+                18,
+                "MOVE_SILVER_WIND"
+            ],
+            [
+                21,
+                "MOVE_U_TURN"
+            ],
+            [
+                24,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                27,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                30,
+                "MOVE_AGILITY"
+            ],
+            [
+                33,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                36,
+                "MOVE_BUG_BUZZ"
+            ],
+            [
+                39,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                42,
+                "MOVE_METEOR_MASH"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -140,7 +203,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65531,
         "en": {
-            "name": "LEDYBA",
+            "name": "Ledyba",
             "category": "Five Star Pokémon",
             "entry_text": [
                 "It is so timid, it can’t move if it\n",

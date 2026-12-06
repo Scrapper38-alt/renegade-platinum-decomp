@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_2", "EGG_GROUP_WATER_2" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_2",
+        "EGG_GROUP_WATER_2"
+    ],
     "abilities": [
         "ABILITY_SWIFT_SWIM",
         "ABILITY_HYDRATION"
@@ -40,24 +43,78 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_CHARM"],
-                [4, "MOVE_WATER_GUN"],
-                [7, "MOVE_AGILITY"],
-                [10, "MOVE_AQUA_JET"],
-                [13, "MOVE_LUCKY_CHANT"],
-                [16, "MOVE_WATER_PULSE"],
-                [19, "MOVE_BARRAGE"],
-                [22, "MOVE_ATTRACT"],
-                [25, "MOVE_FLAIL"],
-                [28, "MOVE_SWEET_KISS"],
-                [31, "MOVE_TAKE_DOWN"],
-                [34, "MOVE_CAPTIVATE"],
-                [37, "MOVE_LUNAR_DANCE"],
-                [40, "MOVE_AQUA_RING"],
-                [43, "MOVE_BOUNCE"],
-                [46, "MOVE_SAFEGUARD"],
-                [49, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_CHARM"
+            ],
+            [
+                4,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                7,
+                "MOVE_AGILITY"
+            ],
+            [
+                10,
+                "MOVE_AQUA_JET"
+            ],
+            [
+                13,
+                "MOVE_LUCKY_CHANT"
+            ],
+            [
+                16,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                19,
+                "MOVE_BARRAGE"
+            ],
+            [
+                22,
+                "MOVE_ATTRACT"
+            ],
+            [
+                25,
+                "MOVE_FLAIL"
+            ],
+            [
+                28,
+                "MOVE_SWEET_KISS"
+            ],
+            [
+                31,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                34,
+                "MOVE_CAPTIVATE"
+            ],
+            [
+                37,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                40,
+                "MOVE_AQUA_RING"
+            ],
+            [
+                43,
+                "MOVE_BOUNCE"
+            ],
+            [
+                46,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                49,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -103,7 +160,7 @@
             "MOVE_AQUA_RING"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_LUVDISC",
     "footprint": {
         "has": false,
@@ -123,7 +180,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65527,
         "en": {
-            "name": "LUVDISC",
+            "name": "Luvdisc",
             "category": "Rendezvous Pokémon",
             "entry_text": [
                 "It lives in warm seas. It is said\n",

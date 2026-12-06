@@ -1,5 +1,5 @@
 {
-  "key": 18323,
+  "key": 53262,
   "messages": [
     {
       "id": "JubilifeCity_Text_DawnAreYouCatchingPokemon",
@@ -303,8 +303,7 @@
         "There are no shady characters about.\r",
         "Incidentally, have you not obtained\n",
         "a Pokétch?\r",
-        "I believe a Pokétch is now free in\n",
-        "exchange for some Coupons?"
+        "I believe a Pokétch is now free?"
       ]
     },
     {
@@ -312,8 +311,7 @@
       "en_US": [
         "Looker: Tell me, have you not obtained\n",
         "a Pokétch?\r",
-        "I believe a Pokétch is now free in\n",
-        "exchange for some Coupons?\r"
+        "I believe a Pokétch is now free?\r"
       ]
     },
     {
@@ -370,7 +368,9 @@
         "That is, Pokémon Watch, or Pokétch\n",
         "for short!\r",
         "Oh my, you are a rare case\n",
-        "indeed!\r"
+        "indeed!\r",
+        "Well, this simply cannot do!\n",
+        "Here, a Pokétch for you!\r"
       ]
     },
     {
@@ -418,8 +418,8 @@
     {
       "id": "JubilifeCity_Text_AddAppsToPoketch",
       "en_US": [
-        "You can add apps to your Pokétch\n",
-        "to make it even more versatile!\r",
+        "You’re a lucky one today!\n",
+        "That Pokétch has every app installed!\r",
         "Touch the Pokétch screen and find the\n",
         "apps that are right for you!\r"
       ]
@@ -947,6 +947,113 @@
       "en_US": [
         "The Global Terminal\n",
         "Your Gateway to the Whole World!"
+      ]
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_101",
+      "en_US": [
+        "Hi there! Jubilife TV is currently busy\n",
+        "filming an important set.\r",
+        "You’ll have to come back later if\n",
+        "you want to look around!"
+      ]
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_102",
+      "en_US": [
+        "elOhrh n od.OaWet?r nuann yP T odo\n",
+        "ellg aéikeeaGmrotlo,ol uhukeyui,r"
+      ]
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_103",
+      "en_US": "{SIZE 200}un atu asaaqei. diaO ttGde elsr c{SIZE 100}\r"
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_104",
+      "en_US": "{SIZE 200}?uhsau t ybArourea otte{SIZE 100}"
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_105",
+      "en_US": [
+        "n srceu tedc HaTrh eo\n",
+        "si.eiye.le s maix tlscee hrsotot\r"
+      ]
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_106",
+      "en_US": [
+        "oo  e ivYfeIe mcu swle hei eyueu\n",
+        "t lroeny yar yoa,ocsnu. b i\r",
+        "e yodrs giyeerrsnt iuens,r e r.uHaTo\r"
+      ]
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_107",
+      "en_US": [
+        "aello Gsieod kam.kor mPtoiw\n",
+        "es mfeuli lua,ysu Odpsaeely\r",
+        "...\r",
+        ":)"
+      ]
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_108",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0}.\n",
+        "Turn the game console off right now."
+      ]
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_109",
+      "en_US": [
+        "I hear it’s amazing when the famous\n",
+        "purple stuffed worm in flap-jaw space,\f",
+        "with the tuning fork, does a raw blink\f",
+        "on Hara-kiri Rock.\r",
+        "{SIZE 200}I need scissors! 61!{SIZE 100}"
+      ]
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_110",
+      "en_US": [
+        "Piercing red eyes are staring at you.\r",
+        "You can suddenly feel a chill."
+      ]
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_111",
+      "en_US": "...It appears as if it is glaring..."
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_112",
+      "en_US": [
+        "Mmmmmmmmmmmmmmmmmmmmmmmmmmmmm.\r",
+        "Dooooo yooooou looooove\n",
+        "Ooooold Gateaaaaau?\r",
+        "Letmetakealook.\r",
+        "...\r"
+      ]
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_113",
+      "en_US": [
+        "Yooooou dooooo.\n",
+        "Yooooou haaaaave sooooome!"
+      ]
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_114",
+      "en_US": [
+        "WhydontyouhaveanyOldGateauyoureally\n",
+        "needtoeatsomeherehavesomerightnow.\r"
+      ]
+    },
+    {
+      "id": "JubilifeCity_Text_Imported_115",
+      "en_US": [
+        "Ihopeyouenjoythatbecauseitisverynice\n",
+        "nowgoandeatitgoodbye."
       ]
     }
   ]

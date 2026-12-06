@@ -7,7 +7,10 @@
         "special_attack": 35,
         "special_defense": 110
     },
-    "types": [ "TYPE_FIGHTING", "TYPE_FIGHTING" ],
+    "types": [
+        "TYPE_FIGHTING",
+        "TYPE_FIGHTING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 138,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_HUMAN_LIKE", "EGG_GROUP_HUMAN_LIKE" ],
+    "egg_groups": [
+        "EGG_GROUP_HUMAN_LIKE",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
     "abilities": [
         "ABILITY_TECHNICIAN",
         "ABILITY_INTIMIDATE"
@@ -37,23 +43,74 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_REVENGE"],
-                [1, "MOVE_RAPID_SPIN"],
-                [1, "MOVE_FOCUS_ENERGY"],
-                [20, "MOVE_ROLLING_KICK"],
-                [21, "MOVE_AGILITY"],
-                [23, "MOVE_PURSUIT"],
-                [25, "MOVE_BRICK_BREAK"],
-                [27, "MOVE_QUICK_ATTACK"],
-                [29, "MOVE_TRIPLE_KICK"],
-                [31, "MOVE_FEINT"],
-                [33, "MOVE_DETECT"],
-                [35, "MOVE_CLOSE_COMBAT"],
-                [37, "MOVE_COUNTER"],
-                [39, "MOVE_HORN_DRILL"],
-                [41, "MOVE_BULLET_PUNCH"],
-                [43, "MOVE_ENDEAVOR"],
-                [45, "MOVE_HI_JUMP_KICK"]
+            [
+                1,
+                "MOVE_REVENGE"
+            ],
+            [
+                1,
+                "MOVE_RAPID_SPIN"
+            ],
+            [
+                1,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                20,
+                "MOVE_ROLLING_KICK"
+            ],
+            [
+                21,
+                "MOVE_AGILITY"
+            ],
+            [
+                23,
+                "MOVE_PURSUIT"
+            ],
+            [
+                25,
+                "MOVE_BRICK_BREAK"
+            ],
+            [
+                27,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                29,
+                "MOVE_TRIPLE_KICK"
+            ],
+            [
+                31,
+                "MOVE_FEINT"
+            ],
+            [
+                33,
+                "MOVE_DETECT"
+            ],
+            [
+                35,
+                "MOVE_CLOSE_COMBAT"
+            ],
+            [
+                37,
+                "MOVE_COUNTER"
+            ],
+            [
+                39,
+                "MOVE_HORN_DRILL"
+            ],
+            [
+                41,
+                "MOVE_BULLET_PUNCH"
+            ],
+            [
+                43,
+                "MOVE_ENDEAVOR"
+            ],
+            [
+                45,
+                "MOVE_HI_JUMP_KICK"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -98,7 +155,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_TYROGUE",
     "footprint": {
         "has": true,
@@ -118,7 +175,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 10,
         "en": {
-            "name": "HITMONTOP",
+            "name": "Hitmontop",
             "category": "Handstand Pokémon",
             "entry_text": [
                 "It fights while spinning like a top.\n",

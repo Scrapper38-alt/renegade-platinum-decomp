@@ -7,7 +7,10 @@
         "special_attack": 60,
         "special_defense": 44
     },
-    "types": [ "TYPE_GHOST", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_GHOST",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 125,
     "base_exp_reward": 127,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FLUCTUATING",
-    "egg_groups": [ "EGG_GROUP_AMORPHOUS", "EGG_GROUP_AMORPHOUS" ],
+    "egg_groups": [
+        "EGG_GROUP_AMORPHOUS",
+        "EGG_GROUP_AMORPHOUS"
+    ],
     "abilities": [
         "ABILITY_UNBURDEN",
         "ABILITY_AFTERMATH"
@@ -37,24 +43,78 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ASTONISH"],
-                [4, "MOVE_MINIMIZE"],
-                [7, "MOVE_GUST"],
-                [10, "MOVE_FOCUS_ENERGY"],
-                [13, "MOVE_PAYBACK"],
-                [16, "MOVE_OMINOUS_WIND"],
-                [19, "MOVE_AIR_CUTTER"],
-                [22, "MOVE_STOCKPILE"],
-                [22, "MOVE_SWALLOW"],
-                [22, "MOVE_SPIT_UP"],
-                [25, "MOVE_SHADOW_BALL"],
-                [28, "MOVE_AMNESIA"],
-                [31, "MOVE_AIR_SLASH"],
-                [34, "MOVE_HYPNOSIS"],
-                [37, "MOVE_BATON_PASS"],
-                [40, "MOVE_WEATHER_BALL"],
-                [43, "MOVE_TWISTER"],
-                [46, "MOVE_EXPLOSION"]
+            [
+                1,
+                "MOVE_ASTONISH"
+            ],
+            [
+                4,
+                "MOVE_MINIMIZE"
+            ],
+            [
+                7,
+                "MOVE_GUST"
+            ],
+            [
+                10,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                13,
+                "MOVE_PAYBACK"
+            ],
+            [
+                16,
+                "MOVE_OMINOUS_WIND"
+            ],
+            [
+                19,
+                "MOVE_AIR_CUTTER"
+            ],
+            [
+                22,
+                "MOVE_STOCKPILE"
+            ],
+            [
+                22,
+                "MOVE_SWALLOW"
+            ],
+            [
+                22,
+                "MOVE_SPIT_UP"
+            ],
+            [
+                25,
+                "MOVE_SHADOW_BALL"
+            ],
+            [
+                28,
+                "MOVE_AMNESIA"
+            ],
+            [
+                31,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                34,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                37,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                40,
+                "MOVE_WEATHER_BALL"
+            ],
+            [
+                43,
+                "MOVE_TWISTER"
+            ],
+            [
+                46,
+                "MOVE_EXPLOSION"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -143,7 +203,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65522,
         "en": {
-            "name": "DRIFLOON",
+            "name": "Drifloon",
             "category": "Balloon Pokémon",
             "entry_text": [
                 "Because of the way it floats\n",

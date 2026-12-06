@@ -7,7 +7,10 @@
         "special_attack": 65,
         "special_defense": 115
     },
-    "types": [ "TYPE_PSYCHIC", "TYPE_FIGHTING" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_FIGHTING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 208,
     "ev_yields": {
@@ -26,32 +29,92 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_AMORPHOUS", "EGG_GROUP_AMORPHOUS" ],
-    "abilities": [ "ABILITY_STEADFAST", "ABILITY_STEADFAST" ],
+    "egg_groups": [
+        "EGG_GROUP_AMORPHOUS",
+        "EGG_GROUP_AMORPHOUS"
+    ],
+    "abilities": [
+        "ABILITY_STEADFAST",
+        "ABILITY_STEADFAST"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_WHITE",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_LEAF_BLADE"],
-                [1, "MOVE_TELEPORT"],
-                [1, "MOVE_LEER"],
-                [1, "MOVE_CONFUSION"],
-                [1, "MOVE_DOUBLE_TEAM"],
-                [7, "MOVE_SLASH"],
-                [10, "MOVE_FURY_CUTTER"],
-                [13, "MOVE_PSYCHO_CUT"],
-                [16, "MOVE_NIGHT_SLASH"],
-                [19, "MOVE_AERIAL_ACE"],
-                [23, "MOVE_PROTECT"],
-                [27, "MOVE_ZEN_HEADBUTT"],
-                [32, "MOVE_SWORDS_DANCE"],
-                [37, "MOVE_CLOSE_COMBAT"],
-                [42, "MOVE_HELPING_HAND"],
-                [47, "MOVE_FALSE_SWIPE"],
-                [52, "MOVE_FEINT"],
-                [57, "MOVE_MEMENTO"]
+            [
+                1,
+                "MOVE_LEAF_BLADE"
+            ],
+            [
+                1,
+                "MOVE_TELEPORT"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                1,
+                "MOVE_DOUBLE_TEAM"
+            ],
+            [
+                7,
+                "MOVE_SLASH"
+            ],
+            [
+                10,
+                "MOVE_FURY_CUTTER"
+            ],
+            [
+                13,
+                "MOVE_PSYCHO_CUT"
+            ],
+            [
+                16,
+                "MOVE_NIGHT_SLASH"
+            ],
+            [
+                19,
+                "MOVE_AERIAL_ACE"
+            ],
+            [
+                23,
+                "MOVE_PROTECT"
+            ],
+            [
+                27,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                32,
+                "MOVE_SWORDS_DANCE"
+            ],
+            [
+                37,
+                "MOVE_CLOSE_COMBAT"
+            ],
+            [
+                42,
+                "MOVE_HELPING_HAND"
+            ],
+            [
+                47,
+                "MOVE_FALSE_SWIPE"
+            ],
+            [
+                52,
+                "MOVE_FEINT"
+            ],
+            [
+                57,
+                "MOVE_MEMENTO"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -129,7 +192,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_RALTS",
     "footprint": {
         "has": true,
@@ -149,7 +212,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 4,
         "en": {
-            "name": "GALLADE",
+            "name": "Gallade",
             "category": "Blade Pokémon",
             "entry_text": [
                 "When trying to protect someone,\n",

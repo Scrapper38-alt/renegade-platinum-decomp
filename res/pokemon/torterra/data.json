@@ -7,7 +7,10 @@
         "special_attack": 75,
         "special_defense": 85
     },
-    "types": [ "TYPE_GRASS", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 208,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_OVERGROW",
         "ABILITY_SHELL_ARMOR"
@@ -37,26 +43,86 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_WOOD_HAMMER"],
-                [1, "MOVE_IRON_HEAD"],
-                [1, "MOVE_SUPERPOWER"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_WITHDRAW"],
-                [5, "MOVE_ABSORB"],
-                [8, "MOVE_RAZOR_LEAF"],
-                [11, "MOVE_CURSE"],
-                [14, "MOVE_BULLET_SEED"],
-                [17, "MOVE_BITE"],
-                [18, "MOVE_SAND_TOMB"],
-                [21, "MOVE_MEGA_DRAIN"],
-                [25, "MOVE_SEED_BOMB"],
-                [29, "MOVE_LEECH_SEED"],
-                [32, "MOVE_EARTHQUAKE"],
-                [34, "MOVE_CRUNCH"],
-                [39, "MOVE_BODY_SLAM"],
-                [44, "MOVE_SYNTHESIS"],
-                [49, "MOVE_GIGA_DRAIN"],
-                [54, "MOVE_LEAF_STORM"]
+            [
+                1,
+                "MOVE_WOOD_HAMMER"
+            ],
+            [
+                1,
+                "MOVE_IRON_HEAD"
+            ],
+            [
+                1,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_WITHDRAW"
+            ],
+            [
+                5,
+                "MOVE_ABSORB"
+            ],
+            [
+                8,
+                "MOVE_RAZOR_LEAF"
+            ],
+            [
+                11,
+                "MOVE_CURSE"
+            ],
+            [
+                14,
+                "MOVE_BULLET_SEED"
+            ],
+            [
+                17,
+                "MOVE_BITE"
+            ],
+            [
+                18,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                21,
+                "MOVE_MEGA_DRAIN"
+            ],
+            [
+                25,
+                "MOVE_SEED_BOMB"
+            ],
+            [
+                29,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                32,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                34,
+                "MOVE_CRUNCH"
+            ],
+            [
+                39,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                44,
+                "MOVE_SYNTHESIS"
+            ],
+            [
+                49,
+                "MOVE_GIGA_DRAIN"
+            ],
+            [
+                54,
+                "MOVE_LEAF_STORM"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -112,7 +178,7 @@
             "MOVE_SEED_BOMB"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_TURTWIG",
     "footprint": {
         "has": true,
@@ -132,7 +198,7 @@
         "trainer_pos_m": 16,
         "pokemon_pos_m": 0,
         "en": {
-            "name": "TORTERRA",
+            "name": "Torterra",
             "category": "Continent Pokémon",
             "entry_text": [
                 "Some Pokémon are born on a\n",

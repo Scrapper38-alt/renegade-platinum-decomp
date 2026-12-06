@@ -7,7 +7,10 @@
         "special_attack": 31,
         "special_defense": 31
     },
-    "types": [ "TYPE_NORMAL", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 58,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
     "abilities": [
         "ABILITY_KEEN_EYE",
         "ABILITY_SNIPER"
@@ -37,23 +43,74 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_PECK"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_LEER"],
-                [7, "MOVE_PURSUIT"],
-                [10, "MOVE_FURY_ATTACK"],
-                [13, "MOVE_AERIAL_ACE"],
-                [16, "MOVE_MIRROR_MOVE"],
-                [19, "MOVE_FACADE"],
-                [22, "MOVE_ASSURANCE"],
-                [25, "MOVE_DRILL_PECK"],
-                [28, "MOVE_AGILITY"],
-                [31, "MOVE_HORN_DRILL"],
-                [34, "MOVE_FOCUS_ENERGY"],
-                [37, "MOVE_ROOST"],
-                [40, "MOVE_TAILWIND"],
-                [43, "MOVE_DOUBLE_EDGE"],
-                [46, "MOVE_BRAVE_BIRD"]
+            [
+                1,
+                "MOVE_PECK"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                7,
+                "MOVE_PURSUIT"
+            ],
+            [
+                10,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                13,
+                "MOVE_AERIAL_ACE"
+            ],
+            [
+                16,
+                "MOVE_MIRROR_MOVE"
+            ],
+            [
+                19,
+                "MOVE_FACADE"
+            ],
+            [
+                22,
+                "MOVE_ASSURANCE"
+            ],
+            [
+                25,
+                "MOVE_DRILL_PECK"
+            ],
+            [
+                28,
+                "MOVE_AGILITY"
+            ],
+            [
+                31,
+                "MOVE_HORN_DRILL"
+            ],
+            [
+                34,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                37,
+                "MOVE_ROOST"
+            ],
+            [
+                40,
+                "MOVE_TAILWIND"
+            ],
+            [
+                43,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                46,
+                "MOVE_BRAVE_BIRD"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -129,7 +186,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 30,
         "en": {
-            "name": "SPEAROW",
+            "name": "Spearow",
             "category": "Tiny Bird Pokémon",
             "entry_text": [
                 "It flaps its small wings busily to\n",

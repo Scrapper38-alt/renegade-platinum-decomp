@@ -1,5 +1,5 @@
 {
-  "key": 39564,
+  "key": 53262,
   "messages": [
     {
       "id": "Route215_Text_Dummy0",
@@ -63,6 +63,21 @@
         "Likewise, a special attack is based\n",
         "on the Special Attack stat."
       ]
+    },
+    {
+      "id": "Route215_Text_Imported_008",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "Route215_Text_Imported_009",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "Route215_Text_Imported_010",
+      "en_US": "There is a sweet scent in the air..."
     }
   ]
 }

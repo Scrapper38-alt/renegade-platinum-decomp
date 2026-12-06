@@ -1,5 +1,5 @@
 {
-  "key": 32395,
+  "key": 53262,
   "messages": [
     {
       "id": "PalParkLobby_Text_Oak_ThisIsPalPark_PlayerMale",
@@ -643,6 +643,277 @@
     {
       "id": "PalParkLobby_Text_Dummy74",
       "garbage": 52
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_075",
+      "en_US": [
+        "{STRVAR_1 3, 1, 0}: Hey, {STRVAR_1 3, 0, 0}!\n",
+        "Are you here to see Pal Park?\f",
+        "It’s wicked awesome!\r",
+        "You get to catch rare Pokémon while\n",
+        "the crowd cheers you on!\r",
+        "Though apparently you normally have\n",
+        "to supply the Pokémon by yourself...\r",
+        "I didn’t really understand it.\n",
+        "I mean, what’s a DS Game Card?\r",
+        "Oh, there’s some important looking\n",
+        "people watching the Catching Shows.\r",
+        "Why don’t you take a look?\n",
+        "Just go up the stairs over there.\r",
+        "Anyway, I’m off to Canalave City!\n",
+        "See you there!\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_076",
+      "en_US": "Oak: Wow! Well done!\r"
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_077",
+      "en_US": [
+        "Oak: Oh, hello. Who might you be?\r",
+        "Ah, is that a Pokédex?\r",
+        "You must be the young assistant that\n",
+        "I’ve heard Professor Rowan talk about!\r",
+        "So, {STRVAR_1 3, 0, 0}, I’m very glad to meet you!\n",
+        "My name is Professor Oak.\r",
+        "Just like Professor Rowan, I’m also\n",
+        "a Pokémon researcher, though I come\f",
+        "from the Kanto region.\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_078",
+      "en_US": [
+        "Oak: The Pal Park is stunning.\n",
+        "Wouldn’t you agree, {STRVAR_1 3, 0, 0}?\r",
+        "It has a special system that attracts\n",
+        "every imaginable kind of Pokémon from\f",
+        "every region.\r",
+        "I came to make certain that system\n",
+        "is operating properly.\r",
+        "But I’ve found myself rather enjoying\n",
+        "the Catching Shows taking place here!\r",
+        "You don’t often get to see some\n",
+        "of these exotic Pokémon species.\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_079",
+      "en_US": "Oak: You were close!\r"
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_080",
+      "en_US": "Oak: Wonderful!\r"
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_081",
+      "en_US": [
+        "Oak: Ah, it appears the Catching Show\n",
+        "has ended. It was fun while it lasted!\r",
+        "I plan to stay in the Sinnoh region\n",
+        "for some time.\r",
+        "Being here, I should make the best\n",
+        "of my time studying the local Pokémon.\r",
+        "You’re welcome to visit my home\n",
+        "in Eterna City, if you like.\r",
+        "Oh, yes. Do you see those two people\n",
+        "over there, by the window?\r",
+        "You should get acquainted with them.\n",
+        "They’re experts at Pokémon battling!\r",
+        "OK, it was a pleasure to meet you.\n",
+        "Bye, now!\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_082",
+      "en_US": [
+        "Greetings.\r",
+        "May I please request that you do not\n",
+        "disturb us during the Catching Show?\r",
+        "If you must talk to somebody, perhaps\n",
+        "another audience member will oblige."
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_083",
+      "en_US": "..."
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_084",
+      "en_US": [
+        "Greetings. The Catching Show was very\n",
+        "enjoyable, was it not?\r",
+        "My name is Darach, and to my left is\n",
+        "my employer, Lady Caitlin.\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_085",
+      "en_US": [
+        "Caitlin: ...\n",
+        "Darach! This person is a Trainer, yes?\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_086",
+      "en_US": "Darach: Yes, my lady. I believe so.\r"
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_087",
+      "en_US": [
+        "Darach: Lady Caitlin is the owner of\n",
+        "the Battle Castle, you see.\r",
+        "You will find that she can be very\n",
+        "taken by superlative battles.\r",
+        "However, for a reason I’m not able to\n",
+        "disclose, Lady Caitlin cannot battle\f",
+        "you herself.\r",
+        "Consequently, I partake in battle\n",
+        "in her ladyship’s place.\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_088",
+      "en_US": [
+        "Darach: Lady Caitlin would very much\n",
+        "appreciate viewing a Pokémon battle.\r",
+        "As such, I would like to humbly request\n",
+        "that you and I partake in one now."
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_089",
+      "en_US": [
+        "Darach: That is a disappointment...\n",
+        "Do you feel your Pokémon aren’t ready?"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_090",
+      "en_US": [
+        "Darach: Let me assure you that you\n",
+        "won’t be shortchanged by facing me.\r",
+        "En garde!\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_091",
+      "en_US": [
+        "Darach: Bravo! My hat’s off to you.\r",
+        "I shall see to appeasing Lady Caitlin’s\n",
+        "displeasure at my loss.\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_092",
+      "en_US": [
+        "Darach: Ah, a most valiant effort.\r",
+        "Lady Caitlin is not one to accept\n",
+        "defeat willingly.\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_093",
+      "en_US": [
+        "Darach: My lady, was this battle most\n",
+        "enjoyable for you?\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_094",
+      "en_US": [
+        "Caitlin: ...\r",
+        "Fight.\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_095",
+      "en_US": [
+        "Caitlin: Fight. Fight. Fight. Fight.\n",
+        "Fight. Fight. Fight. Fight. Fight.\r",
+        "Fight. Fight. Fight. Fight. Fight. Fight.\n",
+        "Fight. Fight. Fight. Fight. Fight. Fight.\r",
+        "Fight. Fight. Fight. Fight. Fight. Fight.\n",
+        "Fight. Fight. Fight. Fight. Fight. Fight.\r",
+        "Fight. Fight. Fight. Fight. Fight. Fight.\n",
+        "Fight. Fight. Fight. Fight. Fight. Fight.\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_096",
+      "en_US": "Darach: My lady?\r"
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_097",
+      "en_US": [
+        "Darach: Ah. Lady Caitlin’s psychic\n",
+        "powers...\r",
+        "The intensity of our fight must have\n",
+        "stimulated her latent talent.\r",
+        "Alas, she still cannot control it...\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_098",
+      "en_US": [
+        "Darach: Do not fear.\r",
+        "An offer of fresh Tea should defuse\n",
+        "this situation.\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_099",
+      "en_US": [
+        "Caitlin: Fight. Fight. Fight. Fight.\n",
+        "Fight. Fight. Fight. Fight. Fight.\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_100",
+      "en_US": [
+        "Darach: Lady Caitlin, some freshly\n",
+        "brewed Tea for you.\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_101",
+      "en_US": [
+        "Caitlin: ...\r",
+        "...\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_102",
+      "en_US": [
+        "Darach: Here is some Tea for you, too.\n",
+        "It really is divine.\r",
+        "The flavour of this beverage can quench\n",
+        "the thirst of anyone in this world.\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_103",
+      "en_US": [
+        "Darach: We should be going.\n",
+        "But our battle was stupendous.\r",
+        "Please come visit the Battle Frontier\n",
+        "and look for us in the Battle Castle.\r",
+        "We would be delighted to host another\n",
+        "battle with you in the future.\r",
+        "Goodbye for now!\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_104",
+      "en_US": [
+        "Caitlin: ...\r",
+        "...\r"
+      ]
+    },
+    {
+      "id": "PalParkLobby_Text_Imported_105",
+      "en_US": "Caitlin: Ah. Thank you, Darach.\r"
     }
   ]
 }

@@ -7,7 +7,10 @@
         "special_attack": 65,
         "special_defense": 45
     },
-    "types": [ "TYPE_FIRE", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 88,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_SIMPLE",
         "ABILITY_OBLIVIOUS"
@@ -37,21 +43,66 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_TACKLE"],
-                [7, "MOVE_EMBER"],
-                [10, "MOVE_FOCUS_ENERGY"],
-                [13, "MOVE_MAGNITUDE"],
-                [16, "MOVE_ANCIENT_POWER"],
-                [19, "MOVE_AMNESIA"],
-                [22, "MOVE_LAVA_PLUME"],
-                [25, "MOVE_EARTH_POWER"],
-                [28, "MOVE_CURSE"],
-                [31, "MOVE_TAKE_DOWN"],
-                [34, "MOVE_FLAMETHROWER"],
-                [37, "MOVE_YAWN"],
-                [40, "MOVE_EARTHQUAKE"],
-                [43, "MOVE_DOUBLE_EDGE"]
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                7,
+                "MOVE_EMBER"
+            ],
+            [
+                10,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                13,
+                "MOVE_MAGNITUDE"
+            ],
+            [
+                16,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                19,
+                "MOVE_AMNESIA"
+            ],
+            [
+                22,
+                "MOVE_LAVA_PLUME"
+            ],
+            [
+                25,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                28,
+                "MOVE_CURSE"
+            ],
+            [
+                31,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                34,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                37,
+                "MOVE_YAWN"
+            ],
+            [
+                40,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                43,
+                "MOVE_DOUBLE_EDGE"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -129,7 +180,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 22,
         "en": {
-            "name": "NUMEL",
+            "name": "Numel",
             "category": "Numb Pokémon",
             "entry_text": [
                 "Its humped back stores intensely\n",

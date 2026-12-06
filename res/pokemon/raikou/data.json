@@ -7,7 +7,10 @@
         "special_attack": 115,
         "special_defense": 100
     },
-    "types": [ "TYPE_ELECTRIC", "TYPE_ELECTRIC" ],
+    "types": [
+        "TYPE_ELECTRIC",
+        "TYPE_ELECTRIC"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 216,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_PRESSURE",
         "ABILITY_INNER_FOCUS"
@@ -37,23 +43,74 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ZAP_CANNON"],
-                [1, "MOVE_EXTREME_SPEED"],
-                [1, "MOVE_BITE"],
-                [1, "MOVE_LEER"],
-                [1, "MOVE_ROAR"],
-                [6, "MOVE_THUNDER_SHOCK"],
-                [10, "MOVE_QUICK_ATTACK"],
-                [14, "MOVE_SPARK"],
-                [18, "MOVE_REFLECT"],
-                [22, "MOVE_CRUNCH"],
-                [26, "MOVE_THUNDER_FANG"],
-                [30, "MOVE_DISCHARGE"],
-                [34, "MOVE_EXTRASENSORY"],
-                [38, "MOVE_RAIN_DANCE"],
-                [42, "MOVE_CALM_MIND"],
-                [46, "MOVE_THUNDER"],
-                [50, "MOVE_AURA_SPHERE"]
+            [
+                1,
+                "MOVE_ZAP_CANNON"
+            ],
+            [
+                1,
+                "MOVE_EXTREME_SPEED"
+            ],
+            [
+                1,
+                "MOVE_BITE"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_ROAR"
+            ],
+            [
+                6,
+                "MOVE_THUNDER_SHOCK"
+            ],
+            [
+                10,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                14,
+                "MOVE_SPARK"
+            ],
+            [
+                18,
+                "MOVE_REFLECT"
+            ],
+            [
+                22,
+                "MOVE_CRUNCH"
+            ],
+            [
+                26,
+                "MOVE_THUNDER_FANG"
+            ],
+            [
+                30,
+                "MOVE_DISCHARGE"
+            ],
+            [
+                34,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                38,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                42,
+                "MOVE_CALM_MIND"
+            ],
+            [
+                46,
+                "MOVE_THUNDER"
+            ],
+            [
+                50,
+                "MOVE_AURA_SPHERE"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -102,7 +159,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_RAIKOU",
     "footprint": {
         "has": true,
@@ -122,7 +179,7 @@
         "trainer_pos_m": 15,
         "pokemon_pos_m": 3,
         "en": {
-            "name": "RAIKOU",
+            "name": "Raikou",
             "category": "Thunder Pokémon",
             "entry_text": [
                 "It is said to have fallen with\n",

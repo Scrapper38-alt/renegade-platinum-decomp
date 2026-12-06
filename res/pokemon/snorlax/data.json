@@ -7,7 +7,10 @@
         "special_attack": 65,
         "special_defense": 110
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 25,
     "base_exp_reward": 154,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_MONSTER" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_MONSTER"
+    ],
     "abilities": [
         "ABILITY_THICK_FAT",
         "ABILITY_IMMUNITY"
@@ -37,26 +43,86 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SLACK_OFF"],
-                [1, "MOVE_SUPERPOWER"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_DEFENSE_CURL"],
-                [9, "MOVE_AMNESIA"],
-                [12, "MOVE_LICK"],
-                [15, "MOVE_RECYCLE"],
-                [18, "MOVE_YAWN"],
-                [21, "MOVE_BODY_SLAM"],
-                [24, "MOVE_REST"],
-                [24, "MOVE_SNORE"],
-                [27, "MOVE_SLEEP_TALK"],
-                [30, "MOVE_ROLLOUT"],
-                [33, "MOVE_ZEN_HEADBUTT"],
-                [36, "MOVE_CRUNCH"],
-                [39, "MOVE_BLOCK"],
-                [42, "MOVE_BELLY_DRUM"],
-                [45, "MOVE_DOUBLE_EDGE"],
-                [48, "MOVE_SNATCH"],
-                [51, "MOVE_LAST_RESORT"]
+            [
+                1,
+                "MOVE_SLACK_OFF"
+            ],
+            [
+                1,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                9,
+                "MOVE_AMNESIA"
+            ],
+            [
+                12,
+                "MOVE_LICK"
+            ],
+            [
+                15,
+                "MOVE_RECYCLE"
+            ],
+            [
+                18,
+                "MOVE_YAWN"
+            ],
+            [
+                21,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                24,
+                "MOVE_REST"
+            ],
+            [
+                24,
+                "MOVE_SNORE"
+            ],
+            [
+                27,
+                "MOVE_SLEEP_TALK"
+            ],
+            [
+                30,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                33,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                36,
+                "MOVE_CRUNCH"
+            ],
+            [
+                39,
+                "MOVE_BLOCK"
+            ],
+            [
+                42,
+                "MOVE_BELLY_DRUM"
+            ],
+            [
+                45,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                48,
+                "MOVE_SNATCH"
+            ],
+            [
+                51,
+                "MOVE_LAST_RESORT"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -132,7 +198,7 @@
             "MOVE_PURSUIT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_MUNCHLAX",
     "footprint": {
         "has": true,
@@ -152,7 +218,7 @@
         "trainer_pos_m": 16,
         "pokemon_pos_m": 7,
         "en": {
-            "name": "SNORLAX",
+            "name": "Snorlax",
             "category": "Sleeping Pokémon",
             "entry_text": [
                 "When its belly is full, it becomes\n",

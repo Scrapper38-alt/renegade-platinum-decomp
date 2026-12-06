@@ -1,5 +1,5 @@
 {
-  "key": 40632,
+  "key": 53262,
   "messages": [
     {
       "id": "Route208_Text_JustTakeIt",
@@ -12,9 +12,8 @@
       "id": "Route208_Text_GoToRoute209",
       "en_US": [
         "Go to Route 209!\n",
-        "Go underground!\r",
-        "Listen to the stone pillar!\n",
-        "Talk to people underground!"
+        "\r",
+        "Listen to the stone pillar!"
       ]
     },
     {
@@ -48,6 +47,49 @@
         "plenty of moisture.\r",
         "If the soil is lighter in color,\n",
         "water it with your Sprayduck."
+      ]
+    },
+    {
+      "id": "Route208_Text_Imported_006",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "Route208_Text_Imported_007",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "Route208_Text_Imported_008",
+      "en_US": "There is a sweet scent in the air..."
+    },
+    {
+      "id": "Route208_Text_Imported_009",
+      "en_US": "Rararaiiiii!\r"
+    },
+    {
+      "id": "Route208_Text_Imported_010",
+      "en_US": [
+        "It’s a rift across time and space.\r",
+        "You feel an electrifying, piercing gaze\n",
+        "from the other side.\r",
+        "Do you want to link to the other side\n",
+        "with the Red Chain?"
+      ]
+    },
+    {
+      "id": "Route208_Text_Imported_011",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0} threw the Red Chain\n",
+        "into the rift...\r"
+      ]
+    },
+    {
+      "id": "Route208_Text_Imported_012",
+      "en_US": [
+        "The rift across time and space\n",
+        "disappeared."
       ]
     }
   ]

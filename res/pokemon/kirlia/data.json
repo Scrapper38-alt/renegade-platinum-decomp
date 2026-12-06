@@ -29,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_AMORPHOUS", "EGG_GROUP_AMORPHOUS" ],
-    "abilities": [ "ABILITY_SYNCHRONIZE", "ABILITY_TRACE" ],
+    "egg_groups": [
+        "EGG_GROUP_AMORPHOUS",
+        "EGG_GROUP_AMORPHOUS"
+    ],
+    "abilities": [
+        "ABILITY_SYNCHRONIZE",
+        "ABILITY_TRACE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_WHITE",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TELEPORT"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_CONFUSION"],
-                [1, "MOVE_DOUBLE_TEAM"],
-                [7, "MOVE_MIST_BALL"],
-                [10, "MOVE_LUCKY_CHANT"],
-                [13, "MOVE_PSYBEAM"],
-                [16, "MOVE_BARRAGE"],
-                [19, "MOVE_MAGICAL_LEAF"],
-                [23, "MOVE_HYPNOSIS"],
-                [27, "MOVE_PSYCHIC"],
-                [31, "MOVE_CALM_MIND"],
-                [35, "MOVE_LUNAR_DANCE"],
-                [39, "MOVE_IMPRISON"],
-                [43, "MOVE_CHARM"],
-                [47, "MOVE_DREAM_EATER"],
-                [51, "MOVE_FUTURE_SIGHT"]
+            [
+                1,
+                "MOVE_TELEPORT"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                1,
+                "MOVE_DOUBLE_TEAM"
+            ],
+            [
+                7,
+                "MOVE_MIST_BALL"
+            ],
+            [
+                10,
+                "MOVE_LUCKY_CHANT"
+            ],
+            [
+                13,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                16,
+                "MOVE_BARRAGE"
+            ],
+            [
+                19,
+                "MOVE_MAGICAL_LEAF"
+            ],
+            [
+                23,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                27,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                31,
+                "MOVE_CALM_MIND"
+            ],
+            [
+                35,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                39,
+                "MOVE_IMPRISON"
+            ],
+            [
+                43,
+                "MOVE_CHARM"
+            ],
+            [
+                47,
+                "MOVE_DREAM_EATER"
+            ],
+            [
+                51,
+                "MOVE_FUTURE_SIGHT"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -141,7 +198,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 19,
         "en": {
-            "name": "KIRLIA",
+            "name": "Kirlia",
             "category": "Emotion Pokémon",
             "entry_text": [
                 "If its Trainer becomes happy, it\n",

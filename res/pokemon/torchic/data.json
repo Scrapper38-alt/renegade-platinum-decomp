@@ -7,7 +7,10 @@
         "special_attack": 70,
         "special_defense": 50
     },
-    "types": [ "TYPE_FIRE", "TYPE_FIRE" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_FIRE"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 65,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_SPEED_BOOST",
         "ABILITY_BLAZE"
@@ -37,23 +43,74 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_EMBER"],
-                [8, "MOVE_SAND_ATTACK"],
-                [11, "MOVE_PECK"],
-                [14, "MOVE_FIRE_SPIN"],
-                [17, "MOVE_QUICK_ATTACK"],
-                [20, "MOVE_BATON_PASS"],
-                [23, "MOVE_FOCUS_ENERGY"],
-                [26, "MOVE_FEATHER_DANCE"],
-                [29, "MOVE_FLAMETHROWER"],
-                [32, "MOVE_SLASH"],
-                [32, "MOVE_NIGHT_SLASH"],
-                [35, "MOVE_BOUNCE"],
-                [38, "MOVE_LAST_RESORT"],
-                [41, "MOVE_MIRROR_MOVE"],
-                [44, "MOVE_FIRE_BLAST"]
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_EMBER"
+            ],
+            [
+                8,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                11,
+                "MOVE_PECK"
+            ],
+            [
+                14,
+                "MOVE_FIRE_SPIN"
+            ],
+            [
+                17,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                20,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                23,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                26,
+                "MOVE_FEATHER_DANCE"
+            ],
+            [
+                29,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                32,
+                "MOVE_SLASH"
+            ],
+            [
+                32,
+                "MOVE_NIGHT_SLASH"
+            ],
+            [
+                35,
+                "MOVE_BOUNCE"
+            ],
+            [
+                38,
+                "MOVE_LAST_RESORT"
+            ],
+            [
+                41,
+                "MOVE_MIRROR_MOVE"
+            ],
+            [
+                44,
+                "MOVE_FIRE_BLAST"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -136,7 +193,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 27,
         "en": {
-            "name": "TORCHIC",
+            "name": "Torchic",
             "category": "Chick Pokémon",
             "entry_text": [
                 "A fire burns inside, so it feels\n",

@@ -7,7 +7,10 @@
         "special_attack": 25,
         "special_defense": 25
     },
-    "types": [ "TYPE_BUG", "TYPE_BUG" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_BUG"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 72,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_SHED_SKIN",
         "ABILITY_SHED_SKIN"
@@ -37,12 +43,23 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_HARDEN"],
-                [7, "MOVE_HARDEN"],
-                [7, "MOVE_IRON_DEFENSE"]
+            [
+                1,
+                "MOVE_HARDEN"
+            ],
+            [
+                7,
+                "MOVE_HARDEN"
+            ],
+            [
+                7,
+                "MOVE_IRON_DEFENSE"
+            ]
         ],
-        "by_tm": [  ],
-        "by_tutor": [ "MOVE_IRON_DEFENSE" ]
+        "by_tm": [],
+        "by_tutor": [
+            "MOVE_IRON_DEFENSE"
+        ]
     },
     "evolutions": [
         [
@@ -70,7 +87,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 22,
         "en": {
-            "name": "SILCOON",
+            "name": "Silcoon",
             "category": "Cocoon Pokémon",
             "entry_text": [
                 "It wraps silk around the branches\n",

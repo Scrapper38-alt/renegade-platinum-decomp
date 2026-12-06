@@ -7,7 +7,10 @@
         "special_attack": 65,
         "special_defense": 65
     },
-    "types": [ "TYPE_GRASS", "TYPE_POISON" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_POISON"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 64,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_CHLOROPHYLL",
         "ABILITY_OVERGROW"
@@ -37,23 +43,74 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_VINE_WHIP"],
-                [8, "MOVE_LEECH_SEED"],
-                [11, "MOVE_RAZOR_LEAF"],
-                [14, "MOVE_POISON_POWDER"],
-                [14, "MOVE_SLEEP_POWDER"],
-                [17, "MOVE_SLUDGE"],
-                [20, "MOVE_TAKE_DOWN"],
-                [23, "MOVE_SWEET_SCENT"],
-                [26, "MOVE_SLUDGE_BOMB"],
-                [29, "MOVE_GROWTH"],
-                [32, "MOVE_WORRY_SEED"],
-                [35, "MOVE_DOUBLE_EDGE"],
-                [38, "MOVE_SYNTHESIS"],
-                [41, "MOVE_SEED_BOMB"],
-                [44, "MOVE_LEAF_STORM"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_VINE_WHIP"
+            ],
+            [
+                8,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                11,
+                "MOVE_RAZOR_LEAF"
+            ],
+            [
+                14,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                14,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                17,
+                "MOVE_SLUDGE"
+            ],
+            [
+                20,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                23,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                26,
+                "MOVE_SLUDGE_BOMB"
+            ],
+            [
+                29,
+                "MOVE_GROWTH"
+            ],
+            [
+                32,
+                "MOVE_WORRY_SEED"
+            ],
+            [
+                35,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                38,
+                "MOVE_SYNTHESIS"
+            ],
+            [
+                41,
+                "MOVE_SEED_BOMB"
+            ],
+            [
+                44,
+                "MOVE_LEAF_STORM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -133,7 +190,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 22,
         "en": {
-            "name": "BULBASAUR",
+            "name": "Bulbasaur",
             "category": "Seed Pokémon",
             "entry_text": [
                 "For some time after its birth, it\n",

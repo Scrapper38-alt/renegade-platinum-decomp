@@ -7,7 +7,10 @@
         "special_attack": 65,
         "special_defense": 65
     },
-    "types": [ "TYPE_WATER", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 90,
     "base_exp_reward": 137,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_WATER_ABSORB",
         "ABILITY_UNAWARE"
@@ -37,25 +43,82 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_WATER_GUN"],
-                [1, "MOVE_TAIL_WHIP"],
-                [1, "MOVE_MUD_SPORT"],
-                [7, "MOVE_MUD_SHOT"],
-                [10, "MOVE_SLAM"],
-                [13, "MOVE_DOUBLE_KICK"],
-                [15, "MOVE_MUD_BOMB"],
-                [17, "MOVE_CURSE"],
-                [19, "MOVE_AMNESIA"],
-                [23, "MOVE_AQUA_TAIL"],
-                [27, "MOVE_YAWN"],
-                [31, "MOVE_BODY_SLAM"],
-                [35, "MOVE_EARTHQUAKE"],
-                [39, "MOVE_COUNTER"],
-                [43, "MOVE_RAIN_DANCE"],
-                [47, "MOVE_MUDDY_WATER"],
-                [51, "MOVE_MIST"],
-                [51, "MOVE_HAZE"],
-                [55, "MOVE_RECOVER"]
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                1,
+                "MOVE_MUD_SPORT"
+            ],
+            [
+                7,
+                "MOVE_MUD_SHOT"
+            ],
+            [
+                10,
+                "MOVE_SLAM"
+            ],
+            [
+                13,
+                "MOVE_DOUBLE_KICK"
+            ],
+            [
+                15,
+                "MOVE_MUD_BOMB"
+            ],
+            [
+                17,
+                "MOVE_CURSE"
+            ],
+            [
+                19,
+                "MOVE_AMNESIA"
+            ],
+            [
+                23,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                27,
+                "MOVE_YAWN"
+            ],
+            [
+                31,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                35,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                39,
+                "MOVE_COUNTER"
+            ],
+            [
+                43,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                47,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                51,
+                "MOVE_MIST"
+            ],
+            [
+                51,
+                "MOVE_HAZE"
+            ],
+            [
+                55,
+                "MOVE_RECOVER"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -111,7 +174,7 @@
             "MOVE_EARTH_POWER"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_WOOPER",
     "footprint": {
         "has": true,
@@ -131,7 +194,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 6,
         "en": {
-            "name": "QUAGSIRE",
+            "name": "Quagsire",
             "category": "Water Fish Pokémon",
             "entry_text": [
                 "It has an easygoing nature. It\n",

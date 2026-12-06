@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 50
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 75,
     "base_exp_reward": 178,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_SWIFT_SWIM",
         "ABILITY_WATER_VEIL"
@@ -37,22 +43,70 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SONIC_BOOM"],
-                [4, "MOVE_GROWL"],
-                [7, "MOVE_WATER_GUN"],
-                [10, "MOVE_QUICK_ATTACK"],
-                [13, "MOVE_WATER_SPORT"],
-                [16, "MOVE_AQUA_JET"],
-                [19, "MOVE_PURSUIT"],
-                [22, "MOVE_SWIFT"],
-                [25, "MOVE_AQUA_TAIL"],
-                [26, "MOVE_CRUNCH"],
-                [29, "MOVE_DOUBLE_HIT"],
-                [33, "MOVE_ICE_FANG"],
-                [37, "MOVE_RAZOR_WIND"],
-                [41, "MOVE_AGILITY"],
-                [45, "MOVE_ME_FIRST"],
-                [49, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_SONIC_BOOM"
+            ],
+            [
+                4,
+                "MOVE_GROWL"
+            ],
+            [
+                7,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                10,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                13,
+                "MOVE_WATER_SPORT"
+            ],
+            [
+                16,
+                "MOVE_AQUA_JET"
+            ],
+            [
+                19,
+                "MOVE_PURSUIT"
+            ],
+            [
+                22,
+                "MOVE_SWIFT"
+            ],
+            [
+                25,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                26,
+                "MOVE_CRUNCH"
+            ],
+            [
+                29,
+                "MOVE_DOUBLE_HIT"
+            ],
+            [
+                33,
+                "MOVE_ICE_FANG"
+            ],
+            [
+                37,
+                "MOVE_RAZOR_WIND"
+            ],
+            [
+                41,
+                "MOVE_AGILITY"
+            ],
+            [
+                45,
+                "MOVE_ME_FIRST"
+            ],
+            [
+                49,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -104,7 +158,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_BUIZEL",
     "footprint": {
         "has": true,
@@ -124,7 +178,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 10,
         "en": {
-            "name": "FLOATZEL",
+            "name": "Floatzel",
             "category": "Sea Weasel Pokémon",
             "entry_text": [
                 "It is a common sight around\n",

@@ -7,7 +7,10 @@
         "special_attack": 80,
         "special_defense": 50
     },
-    "types": [ "TYPE_DARK", "TYPE_FIRE" ],
+    "types": [
+        "TYPE_DARK",
+        "TYPE_FIRE"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 114,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_INTIMIDATE",
         "ABILITY_FLASH_FIRE"
@@ -37,22 +43,70 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_EMBER"],
-                [1, "MOVE_LEER"],
-                [1, "MOVE_HOWL"],
-                [7, "MOVE_BITE"],
-                [10, "MOVE_ROAR"],
-                [13, "MOVE_SMOG"],
-                [16, "MOVE_FIRE_FANG"],
-                [16, "MOVE_THUNDER_FANG"],
-                [19, "MOVE_ODOR_SLEUTH"],
-                [22, "MOVE_BEAT_UP"],
-                [25, "MOVE_FAINT_ATTACK"],
-                [28, "MOVE_CRUNCH"],
-                [31, "MOVE_FLAMETHROWER"],
-                [34, "MOVE_DARK_PULSE"],
-                [37, "MOVE_EMBARGO"],
-                [40, "MOVE_NASTY_PLOT"]
+            [
+                1,
+                "MOVE_EMBER"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_HOWL"
+            ],
+            [
+                7,
+                "MOVE_BITE"
+            ],
+            [
+                10,
+                "MOVE_ROAR"
+            ],
+            [
+                13,
+                "MOVE_SMOG"
+            ],
+            [
+                16,
+                "MOVE_FIRE_FANG"
+            ],
+            [
+                16,
+                "MOVE_THUNDER_FANG"
+            ],
+            [
+                19,
+                "MOVE_ODOR_SLEUTH"
+            ],
+            [
+                22,
+                "MOVE_BEAT_UP"
+            ],
+            [
+                25,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                28,
+                "MOVE_CRUNCH"
+            ],
+            [
+                31,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                34,
+                "MOVE_DARK_PULSE"
+            ],
+            [
+                37,
+                "MOVE_EMBARGO"
+            ],
+            [
+                40,
+                "MOVE_NASTY_PLOT"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -140,7 +194,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 23,
         "en": {
-            "name": "HOUNDOUR",
+            "name": "Houndour",
             "category": "Dark Pokémon",
             "entry_text": [
                 "It is smart enough to hunt in\n",

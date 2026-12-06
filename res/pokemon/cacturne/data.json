@@ -7,7 +7,10 @@
         "special_attack": 115,
         "special_defense": 60
     },
-    "types": [ "TYPE_GRASS", "TYPE_DARK" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_DARK"
+    ],
     "catch_rate": 60,
     "base_exp_reward": 177,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_GRASS", "EGG_GROUP_HUMAN_LIKE" ],
+    "egg_groups": [
+        "EGG_GROUP_GRASS",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
     "abilities": [
         "ABILITY_WATER_ABSORB",
         "ABILITY_SAND_VEIL"
@@ -37,27 +43,90 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POISON_STING"],
-                [1, "MOVE_LEER"],
-                [4, "MOVE_ABSORB"],
-                [7, "MOVE_GROWTH"],
-                [10, "MOVE_LEECH_SEED"],
-                [13, "MOVE_SAND_ATTACK"],
-                [16, "MOVE_BULLET_SEED"],
-                [19, "MOVE_FAINT_ATTACK"],
-                [22, "MOVE_INGRAIN"],
-                [25, "MOVE_NEEDLE_ARM"],
-                [28, "MOVE_PAYBACK"],
-                [31, "MOVE_SPIKES"],
-                [32, "MOVE_REVENGE"],
-                [35, "MOVE_SUCKER_PUNCH"],
-                [39, "MOVE_ENERGY_BALL"],
-                [43, "MOVE_NASTY_PLOT"],
-                [47, "MOVE_PIN_MISSILE"],
-                [51, "MOVE_COTTON_SPORE"],
-                [55, "MOVE_DARK_PULSE"],
-                [59, "MOVE_SANDSTORM"],
-                [63, "MOVE_DESTINY_BOND"]
+            [
+                1,
+                "MOVE_POISON_STING"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                4,
+                "MOVE_ABSORB"
+            ],
+            [
+                7,
+                "MOVE_GROWTH"
+            ],
+            [
+                10,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                13,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                16,
+                "MOVE_BULLET_SEED"
+            ],
+            [
+                19,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                22,
+                "MOVE_INGRAIN"
+            ],
+            [
+                25,
+                "MOVE_NEEDLE_ARM"
+            ],
+            [
+                28,
+                "MOVE_PAYBACK"
+            ],
+            [
+                31,
+                "MOVE_SPIKES"
+            ],
+            [
+                32,
+                "MOVE_REVENGE"
+            ],
+            [
+                35,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                39,
+                "MOVE_ENERGY_BALL"
+            ],
+            [
+                43,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                47,
+                "MOVE_PIN_MISSILE"
+            ],
+            [
+                51,
+                "MOVE_COTTON_SPORE"
+            ],
+            [
+                55,
+                "MOVE_DARK_PULSE"
+            ],
+            [
+                59,
+                "MOVE_SANDSTORM"
+            ],
+            [
+                63,
+                "MOVE_DESTINY_BOND"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -110,7 +179,7 @@
             "MOVE_SUCKER_PUNCH"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_CACNEA",
     "footprint": {
         "has": true,
@@ -130,7 +199,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 10,
         "en": {
-            "name": "CACTURNE",
+            "name": "Cacturne",
             "category": "Scarecrow Pokémon",
             "entry_text": [
                 "It becomes active at night,\n",

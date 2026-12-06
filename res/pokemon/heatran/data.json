@@ -7,7 +7,10 @@
         "special_attack": 130,
         "special_defense": 106
     },
-    "types": [ "TYPE_FIRE", "TYPE_STEEL" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_STEEL"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 215,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 100,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_FLASH_FIRE",
         "ABILITY_FLAME_BODY"
@@ -37,20 +43,62 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ERUPTION"],
-                [1, "MOVE_ANCIENT_POWER"],
-                [6, "MOVE_LEER"],
-                [10, "MOVE_FIRE_FANG"],
-                [14, "MOVE_METAL_SOUND"],
-                [18, "MOVE_CRUNCH"],
-                [22, "MOVE_SCARY_FACE"],
-                [26, "MOVE_LAVA_PLUME"],
-                [30, "MOVE_FIRE_SPIN"],
-                [34, "MOVE_IRON_HEAD"],
-                [38, "MOVE_EARTH_POWER"],
-                [42, "MOVE_HEAT_WAVE"],
-                [46, "MOVE_STONE_EDGE"],
-                [50, "MOVE_MAGMA_STORM"]
+            [
+                1,
+                "MOVE_ERUPTION"
+            ],
+            [
+                1,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                6,
+                "MOVE_LEER"
+            ],
+            [
+                10,
+                "MOVE_FIRE_FANG"
+            ],
+            [
+                14,
+                "MOVE_METAL_SOUND"
+            ],
+            [
+                18,
+                "MOVE_CRUNCH"
+            ],
+            [
+                22,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                26,
+                "MOVE_LAVA_PLUME"
+            ],
+            [
+                30,
+                "MOVE_FIRE_SPIN"
+            ],
+            [
+                34,
+                "MOVE_IRON_HEAD"
+            ],
+            [
+                38,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                42,
+                "MOVE_HEAT_WAVE"
+            ],
+            [
+                46,
+                "MOVE_STONE_EDGE"
+            ],
+            [
+                50,
+                "MOVE_MAGMA_STORM"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -105,7 +153,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_HEATRAN",
     "footprint": {
         "has": true,
@@ -125,7 +173,7 @@
         "trainer_pos_m": 7,
         "pokemon_pos_m": 1,
         "en": {
-            "name": "HEATRAN",
+            "name": "Heatran",
             "category": "Lava Dome Pokémon",
             "entry_text": [
                 "Its body is made of rugged steel.\n",

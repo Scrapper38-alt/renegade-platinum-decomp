@@ -7,7 +7,10 @@
         "special_attack": 105,
         "special_defense": 70
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 145,
     "ev_yields": {
@@ -26,26 +29,68 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FAIRY", "EGG_GROUP_AMORPHOUS" ],
-    "abilities": [ "ABILITY_FORECAST", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_FAIRY",
+        "EGG_GROUP_AMORPHOUS"
+    ],
+    "abilities": [
+        "ABILITY_FORECAST",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_WHITE",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [10, "MOVE_WATER_GUN"],
-                [10, "MOVE_EMBER"],
-                [10, "MOVE_POWDER_SNOW"],
-                [20, "MOVE_RAIN_DANCE"],
-                [20, "MOVE_SUNNY_DAY"],
-                [20, "MOVE_HAIL"],
-                [25, "MOVE_WEATHER_BALL"],
-                [35, "MOVE_HYDRO_PUMP"],
-                [35, "MOVE_FIRE_BLAST"],
-                [35, "MOVE_BLIZZARD"],
-                [45, "MOVE_TWISTER"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                10,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                10,
+                "MOVE_EMBER"
+            ],
+            [
+                10,
+                "MOVE_POWDER_SNOW"
+            ],
+            [
+                20,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                20,
+                "MOVE_SUNNY_DAY"
+            ],
+            [
+                20,
+                "MOVE_HAIL"
+            ],
+            [
+                25,
+                "MOVE_WEATHER_BALL"
+            ],
+            [
+                35,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                35,
+                "MOVE_FIRE_BLAST"
+            ],
+            [
+                35,
+                "MOVE_BLIZZARD"
+            ],
+            [
+                45,
+                "MOVE_TWISTER"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -102,7 +147,7 @@
             "MOVE_OMINOUS_WIND"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_CASTFORM",
     "footprint": {
         "has": false,
@@ -122,7 +167,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65523,
         "en": {
-            "name": "CASTFORM",
+            "name": "Castform",
             "category": "Weather Pokémon",
             "entry_text": [
                 "Its appearance changes with the\n",

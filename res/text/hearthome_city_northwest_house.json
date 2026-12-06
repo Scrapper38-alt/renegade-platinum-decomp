@@ -1,5 +1,5 @@
 {
-  "key": 33858,
+  "key": 53262,
   "messages": [
     {
       "id": "HearthomeCityNorthwestHouse_Text_MyNamesBebeDoYouWantEevee",
@@ -15,8 +15,8 @@
         "My name’s Bebe!\r",
         "You know the PC Pokémon Boxes?\n",
         "I’m the system administrator!\r",
-        "I know this is out of the blue, but do\n",
-        "you want a Pokémon named EEVEE?"
+        "Hey, do you have a PORYGON?\n",
+        "Give it an Up-Grade with this!\r"
       ]
     },
     {
@@ -86,6 +86,20 @@
         "Well, I always thought a good Trainer\n",
         "ought to juggle Boxes smartly, though.\f",
         "I shouldn’t be the one to say so."
+      ]
+    },
+    {
+      "id": "HearthomeCityNorthwestHouse_Text_Imported_009",
+      "en_US": [
+        "Bebe: Sorry to be so sudden. I’ve\n",
+        "had that Up-Grade for a while now,\f",
+        "but I’ve never had a use for it.\r",
+        "It’s great for any PORYGON--otherwise\n",
+        "known as the Virtual Pokémon!\r",
+        "I don’t have a partner PORYGON,\n",
+        "unfortunately.\r",
+        "A PORYGON will evolve into PORYGON2\n",
+        "if it gets exposed to that Up-Grade."
       ]
     }
   ]

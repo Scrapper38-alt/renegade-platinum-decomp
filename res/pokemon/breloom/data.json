@@ -7,7 +7,10 @@
         "special_attack": 60,
         "special_defense": 60
     },
-    "types": [ "TYPE_GRASS", "TYPE_FIGHTING" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_FIGHTING"
+    ],
     "catch_rate": 90,
     "base_exp_reward": 165,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FLUCTUATING",
-    "egg_groups": [ "EGG_GROUP_FAIRY", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_FAIRY",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_TECHNICIAN",
         "ABILITY_POISON_HEAL"
@@ -37,25 +43,82 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_FEINT"],
-                [1, "MOVE_ABSORB"],
-                [4, "MOVE_TACKLE"],
-                [7, "MOVE_MEGA_DRAIN"],
-                [10, "MOVE_LEECH_SEED"],
-                [13, "MOVE_BULLET_SEED"],
-                [16, "MOVE_HEADBUTT"],
-                [19, "MOVE_POISON_POWDER"],
-                [19, "MOVE_SPORE"],
-                [19, "MOVE_STUN_SPORE"],
-                [22, "MOVE_SEED_BOMB"],
-                [23, "MOVE_MACH_PUNCH"],
-                [26, "MOVE_FORCE_PALM"],
-                [30, "MOVE_DRAIN_PUNCH"],
-                [34, "MOVE_MIND_READER"],
-                [38, "MOVE_SKY_UPPERCUT"],
-                [42, "MOVE_COUNTER"],
-                [46, "MOVE_DYNAMIC_PUNCH"],
-                [50, "MOVE_SUPERPOWER"]
+            [
+                1,
+                "MOVE_FEINT"
+            ],
+            [
+                1,
+                "MOVE_ABSORB"
+            ],
+            [
+                4,
+                "MOVE_TACKLE"
+            ],
+            [
+                7,
+                "MOVE_MEGA_DRAIN"
+            ],
+            [
+                10,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                13,
+                "MOVE_BULLET_SEED"
+            ],
+            [
+                16,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                19,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                19,
+                "MOVE_SPORE"
+            ],
+            [
+                19,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                22,
+                "MOVE_SEED_BOMB"
+            ],
+            [
+                23,
+                "MOVE_MACH_PUNCH"
+            ],
+            [
+                26,
+                "MOVE_FORCE_PALM"
+            ],
+            [
+                30,
+                "MOVE_DRAIN_PUNCH"
+            ],
+            [
+                34,
+                "MOVE_MIND_READER"
+            ],
+            [
+                38,
+                "MOVE_SKY_UPPERCUT"
+            ],
+            [
+                42,
+                "MOVE_COUNTER"
+            ],
+            [
+                46,
+                "MOVE_DYNAMIC_PUNCH"
+            ],
+            [
+                50,
+                "MOVE_SUPERPOWER"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -113,7 +176,7 @@
             "MOVE_SEED_BOMB"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SHROOMISH",
     "footprint": {
         "has": true,
@@ -133,7 +196,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 8,
         "en": {
-            "name": "BRELOOM",
+            "name": "Breloom",
             "category": "Mushroom Pokémon",
             "entry_text": [
                 "Its short arms stretch when it\n",

@@ -7,7 +7,10 @@
         "special_attack": 110,
         "special_defense": 100
     },
-    "types": [ "TYPE_PSYCHIC", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 147,
     "ev_yields": {
@@ -26,33 +29,96 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_AMORPHOUS", "EGG_GROUP_AMORPHOUS" ],
-    "abilities": [ "ABILITY_LEVITATE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_AMORPHOUS",
+        "EGG_GROUP_AMORPHOUS"
+    ],
+    "abilities": [
+        "ABILITY_LEVITATE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_HEALING_WISH"],
-                [1, "MOVE_HYPER_VOICE"],
-                [1, "MOVE_WRAP"],
-                [4, "MOVE_GROWL"],
-                [7, "MOVE_ASTONISH"],
-                [10, "MOVE_CONFUSION"],
-                [13, "MOVE_YAWN"],
-                [16, "MOVE_PSYWAVE"],
-                [19, "MOVE_TAKE_DOWN"],
-                [22, "MOVE_UPROAR"],
-                [25, "MOVE_EXTRASENSORY"],
-                [28, "MOVE_HEAL_BELL"],
-                [31, "MOVE_SAFEGUARD"],
-                [34, "MOVE_PSYCHIC"],
-                [37, "MOVE_HYPNOSIS"],
-                [40, "MOVE_DOUBLE_EDGE"],
-                [43, "MOVE_RECOVER"],
-                [46, "MOVE_HYPER_VOICE"],
-                [49, "MOVE_HEALING_WISH"]
+            [
+                1,
+                "MOVE_HEALING_WISH"
+            ],
+            [
+                1,
+                "MOVE_HYPER_VOICE"
+            ],
+            [
+                1,
+                "MOVE_WRAP"
+            ],
+            [
+                4,
+                "MOVE_GROWL"
+            ],
+            [
+                7,
+                "MOVE_ASTONISH"
+            ],
+            [
+                10,
+                "MOVE_CONFUSION"
+            ],
+            [
+                13,
+                "MOVE_YAWN"
+            ],
+            [
+                16,
+                "MOVE_PSYWAVE"
+            ],
+            [
+                19,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                22,
+                "MOVE_UPROAR"
+            ],
+            [
+                25,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                28,
+                "MOVE_HEAL_BELL"
+            ],
+            [
+                31,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                34,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                37,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                40,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                43,
+                "MOVE_RECOVER"
+            ],
+            [
+                46,
+                "MOVE_HYPER_VOICE"
+            ],
+            [
+                49,
+                "MOVE_HEALING_WISH"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -114,7 +180,7 @@
             "MOVE_FUTURE_SIGHT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_CHINGLING",
     "footprint": {
         "has": false,
@@ -134,7 +200,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65523,
         "en": {
-            "name": "CHIMECHO",
+            "name": "Chimecho",
             "category": "Wind Chime Pokémon",
             "entry_text": [
                 "Its cries echo inside its hollow\n",

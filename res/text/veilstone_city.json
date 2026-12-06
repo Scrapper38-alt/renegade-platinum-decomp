@@ -1,5 +1,5 @@
 {
-  "key": 18315,
+  "key": 53262,
   "messages": [
     {
       "id": "VeilstoneCity_Text_DawnPleaseCanYouHelpMe",
@@ -55,7 +55,7 @@
     {
       "id": "VeilstoneCity_Text_CrashCrashCrasherWake",
       "en_US": [
-        "The ring is my roiling sea. ♫\n",
+        "The ring is my roiling sea. ♪\n",
         "The towering waves shaped me.\r",
         "Crash! Crash! Crasher Wake!\n",
         "Crash! Crash! Crasher Wake!\r",
@@ -64,7 +64,7 @@
         "Put out the fire, Crasher Wake!\n",
         "Run from electricity, Crasher Wake!\r",
         "Ah, ah, aaaah!\n",
-        "The ring is my sea. ♫\r"
+        "The ring is my sea. ♪\r"
       ]
     },
     {
@@ -466,7 +466,7 @@
       "id": "VeilstoneCity_Text_IGotATMFromGameCorner",
       "en_US": [
         "I got a TM as a prize from the\n",
-        "Game Corner.\r",
+        "Gym Leader.\r",
         "I used it on my Pokémon right away!"
       ]
     },
@@ -646,6 +646,47 @@
       "en_US": [
         "Visit Beautiful Lake Valor!\n",
         "Right off Rt. 214!"
+      ]
+    },
+    {
+      "id": "VeilstoneCity_Text_Imported_069",
+      "en_US": [
+        "Suddenly, you got the feeling that\n",
+        "something was slightly angry..."
+      ]
+    },
+    {
+      "id": "VeilstoneCity_Text_Imported_070",
+      "en_US": [
+        "Suddenly, you got the feeling that\n",
+        "something was quite angry..."
+      ]
+    },
+    {
+      "id": "VeilstoneCity_Text_Imported_071",
+      "en_US": [
+        "Suddenly, you got the feeling that\n",
+        "something was very angry..."
+      ]
+    },
+    {
+      "id": "VeilstoneCity_Text_Imported_072",
+      "en_US": [
+        "Suddenly, you got the feeling that\n",
+        "something was seething with rage..."
+      ]
+    },
+    {
+      "id": "VeilstoneCity_Text_Imported_073",
+      "en_US": "...!\r"
+    },
+    {
+      "id": "VeilstoneCity_Text_Imported_074",
+      "en_US": [
+        "The rift across time and space\n",
+        "disappeared, as did the Pokémon.\r",
+        "But the unmistakable feeling of rage\n",
+        "was still hanging in the air..."
       ]
     }
   ]

@@ -7,7 +7,10 @@
         "special_attack": 60,
         "special_defense": 60
     },
-    "types": [ "TYPE_BUG", "TYPE_STEEL" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_STEEL"
+    ],
     "catch_rate": 75,
     "base_exp_reward": 118,
     "ev_yields": {
@@ -26,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
-    "abilities": [ "ABILITY_STURDY", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
+    "abilities": [
+        "ABILITY_STURDY",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PURPLE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POWER_TRICK"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_PROTECT"],
-                [6, "MOVE_BUG_BITE"],
-                [9, "MOVE_SELFDESTRUCT"],
-                [12, "MOVE_RAPID_SPIN"],
-                [15, "MOVE_PIN_MISSILE"],
-                [18, "MOVE_TAKE_DOWN"],
-                [21, "MOVE_BIDE"],
-                [24, "MOVE_NATURAL_GIFT"],
-                [27, "MOVE_SPIKES"],
-                [27, "MOVE_TOXIC_SPIKES"],
-                [30, "MOVE_PAYBACK"],
-                [31, "MOVE_MIRROR_SHOT"],
-                [34, "MOVE_GYRO_BALL"],
-                [38, "MOVE_HORN_DRILL"],
-                [42, "MOVE_EXPLOSION"],
-                [46, "MOVE_IRON_DEFENSE"],
-                [50, "MOVE_DOUBLE_EDGE"],
-                [54, "MOVE_MAGNET_RISE"],
-                [58, "MOVE_ZAP_CANNON"]
+            [
+                1,
+                "MOVE_POWER_TRICK"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_PROTECT"
+            ],
+            [
+                6,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                9,
+                "MOVE_SELFDESTRUCT"
+            ],
+            [
+                12,
+                "MOVE_RAPID_SPIN"
+            ],
+            [
+                15,
+                "MOVE_PIN_MISSILE"
+            ],
+            [
+                18,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                21,
+                "MOVE_BIDE"
+            ],
+            [
+                24,
+                "MOVE_NATURAL_GIFT"
+            ],
+            [
+                27,
+                "MOVE_SPIKES"
+            ],
+            [
+                27,
+                "MOVE_TOXIC_SPIKES"
+            ],
+            [
+                30,
+                "MOVE_PAYBACK"
+            ],
+            [
+                31,
+                "MOVE_MIRROR_SHOT"
+            ],
+            [
+                34,
+                "MOVE_GYRO_BALL"
+            ],
+            [
+                38,
+                "MOVE_HORN_DRILL"
+            ],
+            [
+                42,
+                "MOVE_EXPLOSION"
+            ],
+            [
+                46,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                50,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                54,
+                "MOVE_MAGNET_RISE"
+            ],
+            [
+                58,
+                "MOVE_ZAP_CANNON"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -102,7 +174,7 @@
             "MOVE_MAGNET_RISE"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_PINECO",
     "footprint": {
         "has": false,
@@ -122,7 +194,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 9,
         "en": {
-            "name": "FORRETRESS",
+            "name": "Forretress",
             "category": "Bagworm Pokémon",
             "entry_text": [
                 "It is encased in a steel shell. Its\n",

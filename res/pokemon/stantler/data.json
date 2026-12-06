@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 65
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 165,
     "ev_yields": {
@@ -26,34 +29,100 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_INTIMIDATE", "ABILITY_FRISK" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_INTIMIDATE",
+        "ABILITY_FRISK"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ME_FIRST"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_LEER"],
-                [7, "MOVE_ASTONISH"],
-                [10, "MOVE_HYPNOSIS"],
-                [13, "MOVE_STOMP"],
-                [16, "MOVE_SAND_ATTACK"],
-                [18, "MOVE_CONFUSE_RAY"],
-                [21, "MOVE_TAKE_DOWN"],
-                [24, "MOVE_CALM_MIND"],
-                [27, "MOVE_ZEN_HEADBUTT"],
-                [31, "MOVE_ROLE_PLAY"],
-                [34, "MOVE_THRASH"],
-                [37, "MOVE_JUMP_KICK"],
-                [40, "MOVE_IMPRISON"],
-                [43, "MOVE_BOUNCE"],
-                [46, "MOVE_CAPTIVATE"],
-                [48, "MOVE_MEGAHORN"],
-                [51, "MOVE_DOUBLE_EDGE"],
-                [54, "MOVE_ME_FIRST"]
+            [
+                1,
+                "MOVE_ME_FIRST"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                7,
+                "MOVE_ASTONISH"
+            ],
+            [
+                10,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                13,
+                "MOVE_STOMP"
+            ],
+            [
+                16,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                18,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                21,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                24,
+                "MOVE_CALM_MIND"
+            ],
+            [
+                27,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                31,
+                "MOVE_ROLE_PLAY"
+            ],
+            [
+                34,
+                "MOVE_THRASH"
+            ],
+            [
+                37,
+                "MOVE_JUMP_KICK"
+            ],
+            [
+                40,
+                "MOVE_IMPRISON"
+            ],
+            [
+                43,
+                "MOVE_BOUNCE"
+            ],
+            [
+                46,
+                "MOVE_CAPTIVATE"
+            ],
+            [
+                48,
+                "MOVE_MEGAHORN"
+            ],
+            [
+                51,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                54,
+                "MOVE_ME_FIRST"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -119,7 +188,7 @@
             "MOVE_ZEN_HEADBUTT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_STANTLER",
     "footprint": {
         "has": true,
@@ -139,7 +208,7 @@
         "trainer_pos_m": 8,
         "pokemon_pos_m": 7,
         "en": {
-            "name": "STANTLER",
+            "name": "Stantler",
             "category": "Big Horn Pokémon",
             "entry_text": [
                 "Staring at its antlers creates\n",

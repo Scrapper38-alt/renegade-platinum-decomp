@@ -7,7 +7,10 @@
         "special_attack": 135,
         "special_defense": 75
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 30,
     "base_exp_reward": 185,
     "ev_yields": {
@@ -26,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_MINERAL", "EGG_GROUP_MINERAL" ],
-    "abilities": [ "ABILITY_ADAPTABILITY", "ABILITY_DOWNLOAD" ],
+    "egg_groups": [
+        "EGG_GROUP_MINERAL",
+        "EGG_GROUP_MINERAL"
+    ],
+    "abilities": [
+        "ABILITY_ADAPTABILITY",
+        "ABILITY_DOWNLOAD"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_RED",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_CONVERSION_2"],
-                [1, "MOVE_CONVERSION"],
-                [1, "MOVE_MAGNET_RISE"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_UPROAR"],
-                [1, "MOVE_NASTY_PLOT"],
-                [7, "MOVE_PSYBEAM"],
-                [10, "MOVE_AGILITY"],
-                [13, "MOVE_RECOVER"],
-                [16, "MOVE_CHARGE_BEAM"],
-                [19, "MOVE_SIGNAL_BEAM"],
-                [22, "MOVE_RECYCLE"],
-                [25, "MOVE_TRI_ATTACK"],
-                [28, "MOVE_DISCHARGE"],
-                [31, "MOVE_LOCK_ON"],
-                [34, "MOVE_MAGIC_COAT"],
-                [37, "MOVE_THUNDERBOLT"],
-                [40, "MOVE_TRICK_ROOM"],
-                [43, "MOVE_PSYCHIC"],
-                [46, "MOVE_ZAP_CANNON"],
-                [49, "MOVE_HYPER_BEAM"]
+            [
+                1,
+                "MOVE_CONVERSION_2"
+            ],
+            [
+                1,
+                "MOVE_CONVERSION"
+            ],
+            [
+                1,
+                "MOVE_MAGNET_RISE"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_UPROAR"
+            ],
+            [
+                1,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                7,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                10,
+                "MOVE_AGILITY"
+            ],
+            [
+                13,
+                "MOVE_RECOVER"
+            ],
+            [
+                16,
+                "MOVE_CHARGE_BEAM"
+            ],
+            [
+                19,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                22,
+                "MOVE_RECYCLE"
+            ],
+            [
+                25,
+                "MOVE_TRI_ATTACK"
+            ],
+            [
+                28,
+                "MOVE_DISCHARGE"
+            ],
+            [
+                31,
+                "MOVE_LOCK_ON"
+            ],
+            [
+                34,
+                "MOVE_MAGIC_COAT"
+            ],
+            [
+                37,
+                "MOVE_THUNDERBOLT"
+            ],
+            [
+                40,
+                "MOVE_TRICK_ROOM"
+            ],
+            [
+                43,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                46,
+                "MOVE_ZAP_CANNON"
+            ],
+            [
+                49,
+                "MOVE_HYPER_BEAM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -104,7 +176,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_PORYGON",
     "footprint": {
         "has": true,
@@ -124,7 +196,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65531,
         "en": {
-            "name": "PORYGON-Z",
+            "name": "Porygon-Z",
             "category": "Virtual Pokémon",
             "entry_text": [
                 "Its programming was modified to\n",

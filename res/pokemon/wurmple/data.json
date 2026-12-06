@@ -7,7 +7,10 @@
         "special_attack": 20,
         "special_defense": 30
     },
-    "types": [ "TYPE_BUG", "TYPE_BUG" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_BUG"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 54,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_SHIELD_DUST",
         "ABILITY_RUN_AWAY"
@@ -37,13 +43,27 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_STRING_SHOT"],
-                [1, "MOVE_POISON_STING"],
-                [1, "MOVE_BUG_BITE"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_STRING_SHOT"
+            ],
+            [
+                1,
+                "MOVE_POISON_STING"
+            ],
+            [
+                1,
+                "MOVE_BUG_BITE"
+            ]
         ],
-        "by_tm": [  ],
-        "by_tutor": [ "MOVE_SNORE" ]
+        "by_tm": [],
+        "by_tutor": [
+            "MOVE_SNORE"
+        ]
     },
     "evolutions": [
         [
@@ -76,7 +96,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 27,
         "en": {
-            "name": "WURMPLE",
+            "name": "Wurmple",
             "category": "Worm Pokémon",
             "entry_text": [
                 "Often targeted by bird Pokémon,\n",

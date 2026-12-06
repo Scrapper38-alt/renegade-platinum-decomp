@@ -527,5 +527,51 @@
     "percent": 89.75,
     "scope": "Fresh comparisons of clean Platinum, the official Renegade Platinum target, and the current build. Counts member indices present and valid in both clean and target archives where payloads differ; compares rebuilt SHA-256 with target. This excludes 308 missing or invalid indices recorded in the raw NARC changed-member count.",
     "limitations": "This is not an overall Renegade Platinum implementation percentage. It excludes ARM9, overlays, non-NARC files, missing or invalid members, semantic equivalence, and runtime behavior. Previous coverage totals used a broader and inconsistent denominator and are not directly comparable."
+  },
+  "latest_source_batch": {
+    "name": "generated_species_and_trainer_text_reconciliation",
+    "source_changes": {
+      "species_display_names_updated": 493,
+      "trainer_messages_updated": 138,
+      "item_name": "Silver Powder",
+      "trainer_name_bank_entries": 1201
+    },
+    "generated_target_banks": {
+      "393": {
+        "byte_identical": true
+      },
+      "412": {
+        "byte_identical": true
+      },
+      "413": {
+        "byte_identical": true
+      },
+      "617": {
+        "byte_identical": true
+      },
+      "618": {
+        "decoded_message_count": 1201,
+        "decoded_strings_equal": true,
+        "byte_identical": false,
+        "target_bytes": 24666,
+        "generated_bytes": 22868
+      }
+    },
+    "full_rom_build": {
+      "completed": false,
+      "last_rom_sha1": "ddb99a5889373b02a20226d3164157422ee44f88",
+      "blocker": "NitroSDK PCH build uses host GCC with unhandled Metrowerks flags."
+    },
+    "packaged_rom_narc_metric": {
+      "matched_members": 5896,
+      "compared_members": 6492,
+      "percent": 90.82,
+      "note": "Last full ROM only; source updates are not yet packaged."
+    },
+    "expected_after_full_build_if_only_four_byte_differences_resolve": {
+      "matched_members": 5900,
+      "compared_members": 6492,
+      "percent": 90.88
+    }
   }
 }

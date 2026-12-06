@@ -1,5 +1,5 @@
 {
-  "key": 54274,
+  "key": 53262,
   "messages": [
     {
       "id": "PokemonLeagueLucianRoom_Text_LucianIntro",
@@ -42,6 +42,23 @@
         "That will calm my nerves, so that\n",
         "I may deal with all situations without\f",
         "panicking."
+      ]
+    },
+    {
+      "id": "PokemonLeagueLucianRoom_Text_Imported_003",
+      "en_US": [
+        "Ah, you timed your arrival well.\r",
+        "I’ve just finished reading a book,\n",
+        "you see.\r",
+        "You’re the Trainer I met in Solaceon,\n",
+        "are you not?\r",
+        "You must have become an outstanding\n",
+        "Trainer to get this far.\r",
+        "They say I am the toughest of the\n",
+        "Elite Four.\r",
+        "I’m afraid I will have to go all out\n",
+        "against you to live up to that\f",
+        "reputation.\r"
       ]
     }
   ]

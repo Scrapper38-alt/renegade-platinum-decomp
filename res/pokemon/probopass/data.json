@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 150
     },
-    "types": [ "TYPE_ROCK", "TYPE_STEEL" ],
+    "types": [
+        "TYPE_ROCK",
+        "TYPE_STEEL"
+    ],
     "catch_rate": 60,
     "base_exp_reward": 198,
     "ev_yields": {
@@ -26,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_MINERAL", "EGG_GROUP_MINERAL" ],
-    "abilities": [ "ABILITY_STURDY", "ABILITY_MAGNET_PULL" ],
+    "egg_groups": [
+        "EGG_GROUP_MINERAL",
+        "EGG_GROUP_MINERAL"
+    ],
+    "abilities": [
+        "ABILITY_STURDY",
+        "ABILITY_MAGNET_PULL"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GRAY",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TRI_ATTACK"],
-                [1, "MOVE_MAGNET_RISE"],
-                [1, "MOVE_GRAVITY"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_HARDEN"],
-                [4, "MOVE_BLOCK"],
-                [7, "MOVE_ROCK_THROW"],
-                [10, "MOVE_THUNDER_WAVE"],
-                [13, "MOVE_SPARK"],
-                [16, "MOVE_ROCK_SLIDE"],
-                [19, "MOVE_REST"],
-                [22, "MOVE_POWER_GEM"],
-                [25, "MOVE_DISCHARGE"],
-                [28, "MOVE_ROCK_BLAST"],
-                [31, "MOVE_SANDSTORM"],
-                [34, "MOVE_THUNDERBOLT"],
-                [37, "MOVE_EARTH_POWER"],
-                [40, "MOVE_STONE_EDGE"],
-                [43, "MOVE_LOCK_ON"],
-                [43, "MOVE_ZAP_CANNON"],
-                [46, "MOVE_HEAD_SMASH"]
+            [
+                1,
+                "MOVE_TRI_ATTACK"
+            ],
+            [
+                1,
+                "MOVE_MAGNET_RISE"
+            ],
+            [
+                1,
+                "MOVE_GRAVITY"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_HARDEN"
+            ],
+            [
+                4,
+                "MOVE_BLOCK"
+            ],
+            [
+                7,
+                "MOVE_ROCK_THROW"
+            ],
+            [
+                10,
+                "MOVE_THUNDER_WAVE"
+            ],
+            [
+                13,
+                "MOVE_SPARK"
+            ],
+            [
+                16,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                19,
+                "MOVE_REST"
+            ],
+            [
+                22,
+                "MOVE_POWER_GEM"
+            ],
+            [
+                25,
+                "MOVE_DISCHARGE"
+            ],
+            [
+                28,
+                "MOVE_ROCK_BLAST"
+            ],
+            [
+                31,
+                "MOVE_SANDSTORM"
+            ],
+            [
+                34,
+                "MOVE_THUNDERBOLT"
+            ],
+            [
+                37,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                40,
+                "MOVE_STONE_EDGE"
+            ],
+            [
+                43,
+                "MOVE_LOCK_ON"
+            ],
+            [
+                43,
+                "MOVE_ZAP_CANNON"
+            ],
+            [
+                46,
+                "MOVE_HEAD_SMASH"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -108,7 +180,7 @@
             "MOVE_MAGNET_RISE"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_NOSEPASS",
     "footprint": {
         "has": true,
@@ -128,7 +200,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 4,
         "en": {
-            "name": "PROBOPASS",
+            "name": "Probopass",
             "category": "Compass Pokémon",
             "entry_text": [
                 "It freely controls three small\n",

@@ -7,7 +7,10 @@
         "special_attack": 116,
         "special_defense": 101
     },
-    "types": [ "TYPE_WATER", "TYPE_STEEL" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_STEEL"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 210,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_TORRENT",
         "ABILITY_VITAL_SPIRIT"
@@ -37,26 +43,86 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_FEATHER_DANCE"],
-                [1, "MOVE_AGILITY"],
-                [1, "MOVE_AQUA_JET"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_BUBBLE"],
-                [8, "MOVE_SWORDS_DANCE"],
-                [11, "MOVE_PECK"],
-                [14, "MOVE_SWAGGER"],
-                [16, "MOVE_METAL_CLAW"],
-                [18, "MOVE_BUBBLE_BEAM"],
-                [22, "MOVE_ICY_WIND"],
-                [26, "MOVE_BRINE"],
-                [30, "MOVE_FURY_ATTACK"],
-                [34, "MOVE_MIST"],
-                [36, "MOVE_FLASH_CANNON"],
-                [39, "MOVE_WHIRLPOOL"],
-                [44, "MOVE_YAWN"],
-                [49, "MOVE_DRILL_PECK"],
-                [54, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_FEATHER_DANCE"
+            ],
+            [
+                1,
+                "MOVE_AGILITY"
+            ],
+            [
+                1,
+                "MOVE_AQUA_JET"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_BUBBLE"
+            ],
+            [
+                8,
+                "MOVE_SWORDS_DANCE"
+            ],
+            [
+                11,
+                "MOVE_PECK"
+            ],
+            [
+                14,
+                "MOVE_SWAGGER"
+            ],
+            [
+                16,
+                "MOVE_METAL_CLAW"
+            ],
+            [
+                18,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                22,
+                "MOVE_ICY_WIND"
+            ],
+            [
+                26,
+                "MOVE_BRINE"
+            ],
+            [
+                30,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                34,
+                "MOVE_MIST"
+            ],
+            [
+                36,
+                "MOVE_FLASH_CANNON"
+            ],
+            [
+                39,
+                "MOVE_WHIRLPOOL"
+            ],
+            [
+                44,
+                "MOVE_YAWN"
+            ],
+            [
+                49,
+                "MOVE_DRILL_PECK"
+            ],
+            [
+                54,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -116,7 +182,7 @@
             "MOVE_KNOCK_OFF"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_PIPLUP",
     "footprint": {
         "has": true,
@@ -136,7 +202,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 3,
         "en": {
-            "name": "EMPOLEON",
+            "name": "Empoleon",
             "category": "Emperor Pokémon",
             "entry_text": [
                 "If anyone were to hurt its pride,\n",

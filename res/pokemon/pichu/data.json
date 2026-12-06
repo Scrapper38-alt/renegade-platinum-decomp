@@ -7,7 +7,10 @@
         "special_attack": 35,
         "special_defense": 35
     },
-    "types": [ "TYPE_ELECTRIC", "TYPE_ELECTRIC" ],
+    "types": [
+        "TYPE_ELECTRIC",
+        "TYPE_ELECTRIC"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 42,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 180,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_STATIC",
         "ABILITY_LIGHTNING_ROD"
@@ -37,14 +43,38 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_THUNDER_SHOCK"],
-                [1, "MOVE_TAIL_WHIP"],
-                [1, "MOVE_MIST_BALL"],
-                [4, "MOVE_CHARM"],
-                [7, "MOVE_SWEET_KISS"],
-                [11, "MOVE_THUNDER_WAVE"],
-                [13, "MOVE_NASTY_PLOT"],
-                [15, "MOVE_MIST_BALL"]
+            [
+                1,
+                "MOVE_THUNDER_SHOCK"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                1,
+                "MOVE_MIST_BALL"
+            ],
+            [
+                4,
+                "MOVE_CHARM"
+            ],
+            [
+                7,
+                "MOVE_SWEET_KISS"
+            ],
+            [
+                11,
+                "MOVE_THUNDER_WAVE"
+            ],
+            [
+                13,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                15,
+                "MOVE_MIST_BALL"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -99,7 +129,10 @@
         ]
     },
     "evolutions": [
-        [ "EVO_LEVEL_HAPPINESS", "SPECIES_PIKACHU" ]
+        [
+            "EVO_LEVEL_HAPPINESS",
+            "SPECIES_PIKACHU"
+        ]
     ],
     "offspring": "SPECIES_PICHU",
     "footprint": {
@@ -120,7 +153,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 27,
         "en": {
-            "name": "PICHU",
+            "name": "Pichu",
             "category": "Tiny Mouse Pokémon",
             "entry_text": [
                 "The electric sacs in its cheeks are\n",

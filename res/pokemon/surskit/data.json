@@ -7,7 +7,10 @@
         "special_attack": 55,
         "special_defense": 55
     },
-    "types": [ "TYPE_BUG", "TYPE_WATER" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_WATER"
+    ],
     "catch_rate": 200,
     "base_exp_reward": 63,
     "ev_yields": {
@@ -26,29 +29,80 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_BUG" ],
-    "abilities": [ "ABILITY_SWIFT_SWIM", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_BUG"
+    ],
+    "abilities": [
+        "ABILITY_SWIFT_SWIM",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_BUBBLE"],
-                [1, "MOVE_SWEET_SCENT"],
-                [1, "MOVE_QUICK_ATTACK"],
-                [6, "MOVE_BUG_BITE"],
-                [9, "MOVE_WATER_SPORT"],
-                [12, "MOVE_MUD_SHOT"],
-                [15, "MOVE_BUBBLE_BEAM"],
-                [18, "MOVE_AGILITY"],
-                [21, "MOVE_SIGNAL_BEAM"],
-                [24, "MOVE_PSYBEAM"],
-                [27, "MOVE_AQUA_JET"],
-                [30, "MOVE_MIST"],
-                [30, "MOVE_HAZE"],
-                [33, "MOVE_BATON_PASS"],
-                [36, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_BUBBLE"
+            ],
+            [
+                1,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                1,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                6,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                9,
+                "MOVE_WATER_SPORT"
+            ],
+            [
+                12,
+                "MOVE_MUD_SHOT"
+            ],
+            [
+                15,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                18,
+                "MOVE_AGILITY"
+            ],
+            [
+                21,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                24,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                27,
+                "MOVE_AQUA_JET"
+            ],
+            [
+                30,
+                "MOVE_MIST"
+            ],
+            [
+                30,
+                "MOVE_HAZE"
+            ],
+            [
+                33,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                36,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -125,7 +179,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 27,
         "en": {
-            "name": "SURSKIT",
+            "name": "Surskit",
             "category": "Pond Skater Pokémon",
             "entry_text": [
                 "It appears as if it is skating on\n",

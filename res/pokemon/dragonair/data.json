@@ -7,7 +7,10 @@
         "special_attack": 70,
         "special_defense": 70
     },
-    "types": [ "TYPE_DRAGON", "TYPE_DRAGON" ],
+    "types": [
+        "TYPE_DRAGON",
+        "TYPE_DRAGON"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 144,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_DRAGON" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_DRAGON"
+    ],
     "abilities": [
         "ABILITY_MARVEL_SCALE",
         "ABILITY_SHED_SKIN"
@@ -37,22 +43,70 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_WRAP"],
-                [1, "MOVE_LEER"],
-                [7, "MOVE_THUNDER_WAVE"],
-                [10, "MOVE_DRAGON_BREATH"],
-                [13, "MOVE_AQUA_JET"],
-                [16, "MOVE_DRAGON_RAGE"],
-                [19, "MOVE_SLAM"],
-                [22, "MOVE_AGILITY"],
-                [25, "MOVE_DRAGON_PULSE"],
-                [28, "MOVE_AQUA_TAIL"],
-                [32, "MOVE_SAFEGUARD"],
-                [36, "MOVE_DRAGON_RUSH"],
-                [40, "MOVE_DRAGON_DANCE"],
-                [44, "MOVE_EXTREME_SPEED"],
-                [48, "MOVE_OUTRAGE"],
-                [52, "MOVE_HYPER_BEAM"]
+            [
+                1,
+                "MOVE_WRAP"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                7,
+                "MOVE_THUNDER_WAVE"
+            ],
+            [
+                10,
+                "MOVE_DRAGON_BREATH"
+            ],
+            [
+                13,
+                "MOVE_AQUA_JET"
+            ],
+            [
+                16,
+                "MOVE_DRAGON_RAGE"
+            ],
+            [
+                19,
+                "MOVE_SLAM"
+            ],
+            [
+                22,
+                "MOVE_AGILITY"
+            ],
+            [
+                25,
+                "MOVE_DRAGON_PULSE"
+            ],
+            [
+                28,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                32,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                36,
+                "MOVE_DRAGON_RUSH"
+            ],
+            [
+                40,
+                "MOVE_DRAGON_DANCE"
+            ],
+            [
+                44,
+                "MOVE_EXTREME_SPEED"
+            ],
+            [
+                48,
+                "MOVE_OUTRAGE"
+            ],
+            [
+                52,
+                "MOVE_HYPER_BEAM"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -125,7 +179,7 @@
         "trainer_pos_m": 15,
         "pokemon_pos_m": 4,
         "en": {
-            "name": "DRAGONAIR",
+            "name": "Dragonair",
             "category": "Dragon Pokémon",
             "entry_text": [
                 "If its body takes on an aura, the\n",

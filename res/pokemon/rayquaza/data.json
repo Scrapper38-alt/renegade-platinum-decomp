@@ -7,7 +7,10 @@
         "special_attack": 150,
         "special_defense": 90
     },
-    "types": [ "TYPE_DRAGON", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_DRAGON",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 220,
     "ev_yields": {
@@ -26,27 +29,72 @@
     "hatch_cycles": 0,
     "base_friendship": 0,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_AIR_LOCK", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_AIR_LOCK",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GREEN",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_DRAGON_BREATH"],
-                [6, "MOVE_SCARY_FACE"],
-                [10, "MOVE_ANCIENT_POWER"],
-                [14, "MOVE_CRUNCH"],
-                [18, "MOVE_AIR_SLASH"],
-                [22, "MOVE_REST"],
-                [26, "MOVE_EXTREME_SPEED"],
-                [30, "MOVE_DRAGON_PULSE"],
-                [34, "MOVE_DRAGON_DANCE"],
-                [38, "MOVE_FLY"],
-                [42, "MOVE_HYPER_VOICE"],
-                [46, "MOVE_OUTRAGE"],
-                [50, "MOVE_HYPER_BEAM"]
+            [
+                1,
+                "MOVE_DRAGON_BREATH"
+            ],
+            [
+                6,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                10,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                14,
+                "MOVE_CRUNCH"
+            ],
+            [
+                18,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                22,
+                "MOVE_REST"
+            ],
+            [
+                26,
+                "MOVE_EXTREME_SPEED"
+            ],
+            [
+                30,
+                "MOVE_DRAGON_PULSE"
+            ],
+            [
+                34,
+                "MOVE_DRAGON_DANCE"
+            ],
+            [
+                38,
+                "MOVE_FLY"
+            ],
+            [
+                42,
+                "MOVE_HYPER_VOICE"
+            ],
+            [
+                46,
+                "MOVE_OUTRAGE"
+            ],
+            [
+                50,
+                "MOVE_HYPER_BEAM"
+            ]
         ],
         "by_tm": [
             "TM02",
@@ -120,7 +168,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_RAYQUAZA",
     "footprint": {
         "has": false,
@@ -140,7 +188,7 @@
         "trainer_pos_m": 22,
         "pokemon_pos_m": 0,
         "en": {
-            "name": "RAYQUAZA",
+            "name": "Rayquaza",
             "category": "Sky High Pokémon",
             "entry_text": [
                 "It lives in the ozone layer far\n",

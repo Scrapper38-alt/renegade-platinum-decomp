@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_FAIRY", "EGG_GROUP_FAIRY" ],
+    "egg_groups": [
+        "EGG_GROUP_FAIRY",
+        "EGG_GROUP_FAIRY"
+    ],
     "abilities": [
         "ABILITY_CUTE_CHARM",
         "ABILITY_MAGIC_GUARD"
@@ -40,27 +43,90 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SING"],
-                [1, "MOVE_DEFENSE_CURL"],
-                [4, "MOVE_POUND"],
-                [7, "MOVE_FAKE_TEARS"],
-                [9, "MOVE_MIST_BALL"],
-                [11, "MOVE_DOUBLE_SLAP"],
-                [13, "MOVE_DISABLE"],
-                [15, "MOVE_BARRAGE"],
-                [17, "MOVE_ROLLOUT"],
-                [19, "MOVE_BODY_SLAM"],
-                [21, "MOVE_STOCKPILE"],
-                [21, "MOVE_SWALLOW"],
-                [21, "MOVE_SPIT_UP"],
-                [23, "MOVE_WAKE_UP_SLAP"],
-                [25, "MOVE_HYPER_VOICE"],
-                [27, "MOVE_REST"],
-                [29, "MOVE_LUNAR_DANCE"],
-                [31, "MOVE_GYRO_BALL"],
-                [33, "MOVE_MIMIC"],
-                [35, "MOVE_DOUBLE_EDGE"],
-                [37, "MOVE_LAST_RESORT"]
+            [
+                1,
+                "MOVE_SING"
+            ],
+            [
+                1,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                4,
+                "MOVE_POUND"
+            ],
+            [
+                7,
+                "MOVE_FAKE_TEARS"
+            ],
+            [
+                9,
+                "MOVE_MIST_BALL"
+            ],
+            [
+                11,
+                "MOVE_DOUBLE_SLAP"
+            ],
+            [
+                13,
+                "MOVE_DISABLE"
+            ],
+            [
+                15,
+                "MOVE_BARRAGE"
+            ],
+            [
+                17,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                19,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                21,
+                "MOVE_STOCKPILE"
+            ],
+            [
+                21,
+                "MOVE_SWALLOW"
+            ],
+            [
+                21,
+                "MOVE_SPIT_UP"
+            ],
+            [
+                23,
+                "MOVE_WAKE_UP_SLAP"
+            ],
+            [
+                25,
+                "MOVE_HYPER_VOICE"
+            ],
+            [
+                27,
+                "MOVE_REST"
+            ],
+            [
+                29,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                31,
+                "MOVE_GYRO_BALL"
+            ],
+            [
+                33,
+                "MOVE_MIMIC"
+            ],
+            [
+                35,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                37,
+                "MOVE_LAST_RESORT"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -153,7 +219,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 22,
         "en": {
-            "name": "JIGGLYPUFF",
+            "name": "Jigglypuff",
             "category": "Balloon Pokémon",
             "entry_text": [
                 "When it wavers its big, round\n",

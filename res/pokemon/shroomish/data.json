@@ -7,7 +7,10 @@
         "special_attack": 40,
         "special_defense": 60
     },
-    "types": [ "TYPE_GRASS", "TYPE_GRASS" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_GRASS"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 65,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FLUCTUATING",
-    "egg_groups": [ "EGG_GROUP_FAIRY", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_FAIRY",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_TECHNICIAN",
         "ABILITY_POISON_HEAL"
@@ -37,23 +43,74 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ABSORB"],
-                [4, "MOVE_TACKLE"],
-                [7, "MOVE_MEGA_DRAIN"],
-                [10, "MOVE_LEECH_SEED"],
-                [13, "MOVE_BULLET_SEED"],
-                [16, "MOVE_HEADBUTT"],
-                [19, "MOVE_POISON_POWDER"],
-                [19, "MOVE_STUN_SPORE"],
-                [19, "MOVE_SPORE"],
-                [22, "MOVE_SEED_BOMB"],
-                [25, "MOVE_GIGA_DRAIN"],
-                [28, "MOVE_GROWTH"],
-                [31, "MOVE_ENERGY_BALL"],
-                [34, "MOVE_TOXIC"],
-                [37, "MOVE_WORRY_SEED"],
-                [40, "MOVE_CHARM"],
-                [43, "MOVE_SOLAR_BEAM"]
+            [
+                1,
+                "MOVE_ABSORB"
+            ],
+            [
+                4,
+                "MOVE_TACKLE"
+            ],
+            [
+                7,
+                "MOVE_MEGA_DRAIN"
+            ],
+            [
+                10,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                13,
+                "MOVE_BULLET_SEED"
+            ],
+            [
+                16,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                19,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                19,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                19,
+                "MOVE_SPORE"
+            ],
+            [
+                22,
+                "MOVE_SEED_BOMB"
+            ],
+            [
+                25,
+                "MOVE_GIGA_DRAIN"
+            ],
+            [
+                28,
+                "MOVE_GROWTH"
+            ],
+            [
+                31,
+                "MOVE_ENERGY_BALL"
+            ],
+            [
+                34,
+                "MOVE_TOXIC"
+            ],
+            [
+                37,
+                "MOVE_WORRY_SEED"
+            ],
+            [
+                40,
+                "MOVE_CHARM"
+            ],
+            [
+                43,
+                "MOVE_SOLAR_BEAM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -126,7 +183,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 27,
         "en": {
-            "name": "SHROOMISH",
+            "name": "Shroomish",
             "category": "Mushroom Pokémon",
             "entry_text": [
                 "It spouts poison spores from the\n",

@@ -7,7 +7,10 @@
         "special_attack": 25,
         "special_defense": 25
     },
-    "types": [ "TYPE_WATER", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 52,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_WATER_ABSORB",
         "ABILITY_UNAWARE"
@@ -37,25 +43,82 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_WATER_GUN"],
-                [1, "MOVE_TAIL_WHIP"],
-                [1, "MOVE_MUD_SPORT"],
-                [7, "MOVE_MUD_SHOT"],
-                [10, "MOVE_SLAM"],
-                [13, "MOVE_DOUBLE_KICK"],
-                [15, "MOVE_MUD_BOMB"],
-                [17, "MOVE_CURSE"],
-                [19, "MOVE_AMNESIA"],
-                [22, "MOVE_AQUA_TAIL"],
-                [25, "MOVE_YAWN"],
-                [28, "MOVE_BODY_SLAM"],
-                [31, "MOVE_EARTHQUAKE"],
-                [34, "MOVE_COUNTER"],
-                [37, "MOVE_RAIN_DANCE"],
-                [40, "MOVE_MUDDY_WATER"],
-                [43, "MOVE_MIST"],
-                [43, "MOVE_HAZE"],
-                [46, "MOVE_RECOVER"]
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                1,
+                "MOVE_MUD_SPORT"
+            ],
+            [
+                7,
+                "MOVE_MUD_SHOT"
+            ],
+            [
+                10,
+                "MOVE_SLAM"
+            ],
+            [
+                13,
+                "MOVE_DOUBLE_KICK"
+            ],
+            [
+                15,
+                "MOVE_MUD_BOMB"
+            ],
+            [
+                17,
+                "MOVE_CURSE"
+            ],
+            [
+                19,
+                "MOVE_AMNESIA"
+            ],
+            [
+                22,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                25,
+                "MOVE_YAWN"
+            ],
+            [
+                28,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                31,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                34,
+                "MOVE_COUNTER"
+            ],
+            [
+                37,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                40,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                43,
+                "MOVE_MIST"
+            ],
+            [
+                43,
+                "MOVE_HAZE"
+            ],
+            [
+                46,
+                "MOVE_RECOVER"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -140,7 +203,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 26,
         "en": {
-            "name": "WOOPER",
+            "name": "Wooper",
             "category": "Water Fish Pokémon",
             "entry_text": [
                 "When walking on land, it covers its\n",

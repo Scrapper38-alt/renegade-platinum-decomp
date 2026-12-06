@@ -7,7 +7,10 @@
         "special_attack": 50,
         "special_defense": 60
     },
-    "types": [ "TYPE_NORMAL", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 172,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
     "abilities": [
         "ABILITY_RECKLESS",
         "ABILITY_INTIMIDATE"
@@ -37,24 +43,78 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_DOUBLE_EDGE"],
-                [1, "MOVE_BRAVE_BIRD"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_QUICK_ATTACK"],
-                [8, "MOVE_WING_ATTACK"],
-                [11, "MOVE_DOUBLE_TEAM"],
-                [14, "MOVE_FORESIGHT"],
-                [18, "MOVE_AERIAL_ACE"],
-                [22, "MOVE_FACADE"],
-                [26, "MOVE_ENDEAVOR"],
-                [30, "MOVE_WHIRLWIND"],
-                [34, "MOVE_CLOSE_COMBAT"],
-                [35, "MOVE_TAKE_DOWN"],
-                [40, "MOVE_ROOST"],
-                [45, "MOVE_AGILITY"],
-                [50, "MOVE_BRAVE_BIRD"],
-                [55, "MOVE_DOUBLE_EDGE"]
+            [
+                1,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                1,
+                "MOVE_BRAVE_BIRD"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                8,
+                "MOVE_WING_ATTACK"
+            ],
+            [
+                11,
+                "MOVE_DOUBLE_TEAM"
+            ],
+            [
+                14,
+                "MOVE_FORESIGHT"
+            ],
+            [
+                18,
+                "MOVE_AERIAL_ACE"
+            ],
+            [
+                22,
+                "MOVE_FACADE"
+            ],
+            [
+                26,
+                "MOVE_ENDEAVOR"
+            ],
+            [
+                30,
+                "MOVE_WHIRLWIND"
+            ],
+            [
+                34,
+                "MOVE_CLOSE_COMBAT"
+            ],
+            [
+                35,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                40,
+                "MOVE_ROOST"
+            ],
+            [
+                45,
+                "MOVE_AGILITY"
+            ],
+            [
+                50,
+                "MOVE_BRAVE_BIRD"
+            ],
+            [
+                55,
+                "MOVE_DOUBLE_EDGE"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -96,7 +156,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_STARLY",
     "footprint": {
         "has": true,
@@ -116,7 +176,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 12,
         "en": {
-            "name": "STARAPTOR",
+            "name": "Staraptor",
             "category": "Predator Pokémon",
             "entry_text": [
                 "It never stops attacking even\n",

@@ -7,7 +7,10 @@
         "special_attack": 110,
         "special_defense": 100
     },
-    "types": [ "TYPE_BUG", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 160,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_TINTED_LENS",
         "ABILITY_COMPOUND_EYES"
@@ -37,25 +43,82 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_CONFUSION"],
-                [10, "MOVE_GUST"],
-                [11, "MOVE_CONFUSION"],
-                [13, "MOVE_POISON_POWDER"],
-                [13, "MOVE_STUN_SPORE"],
-                [13, "MOVE_SLEEP_POWDER"],
-                [15, "MOVE_SILVER_WIND"],
-                [17, "MOVE_AIR_CUTTER"],
-                [19, "MOVE_PSYBEAM"],
-                [21, "MOVE_SUPERSONIC"],
-                [23, "MOVE_AIR_SLASH"],
-                [25, "MOVE_SAFEGUARD"],
-                [28, "MOVE_BUG_BUZZ"],
-                [31, "MOVE_CAPTIVATE"],
-                [34, "MOVE_PSYCHIC"],
-                [37, "MOVE_WHIRLWIND"],
-                [40, "MOVE_TAILWIND"],
-                [43, "MOVE_TELEPORT"],
-                [45, "MOVE_TWISTER"]
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                10,
+                "MOVE_GUST"
+            ],
+            [
+                11,
+                "MOVE_CONFUSION"
+            ],
+            [
+                13,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                13,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                13,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                15,
+                "MOVE_SILVER_WIND"
+            ],
+            [
+                17,
+                "MOVE_AIR_CUTTER"
+            ],
+            [
+                19,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                21,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                23,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                25,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                28,
+                "MOVE_BUG_BUZZ"
+            ],
+            [
+                31,
+                "MOVE_CAPTIVATE"
+            ],
+            [
+                34,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                37,
+                "MOVE_WHIRLWIND"
+            ],
+            [
+                40,
+                "MOVE_TAILWIND"
+            ],
+            [
+                43,
+                "MOVE_TELEPORT"
+            ],
+            [
+                45,
+                "MOVE_TWISTER"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -104,7 +167,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_CATERPIE",
     "footprint": {
         "has": true,
@@ -124,7 +187,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65532,
         "en": {
-            "name": "BUTTERFREE",
+            "name": "Butterfree",
             "category": "Butterfly Pokémon",
             "entry_text": [
                 "It loves the honey of flowers and\n",

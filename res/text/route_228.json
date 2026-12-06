@@ -1,5 +1,5 @@
 {
-  "key": 38584,
+  "key": 53262,
   "messages": [
     {
       "id": "Route228_Text_SignRt226",
@@ -13,6 +13,52 @@
       "en_US": [
         "Rt. 228\n",
         "Rt. 229"
+      ]
+    },
+    {
+      "id": "Route228_Text_Imported_002",
+      "en_US": [
+        "...Greetings.\n",
+        "Me? I’m Shade.\n",
+        "A leader in the Battle Zone.\r",
+        "The darkness... It’s compelling.\n",
+        "It shields against the harsh light...\r",
+        "Do you want to test your light\n",
+        "against me for a {COLOR 1}Shadow Badge{COLOR 0}?"
+      ]
+    },
+    {
+      "id": "Route228_Text_Imported_003",
+      "en_US": "Show me what light means...\r"
+    },
+    {
+      "id": "Route228_Text_Imported_004",
+      "en_US": [
+        "The Shadow Badge.\n",
+        "It’s a reminder of impending darkness.\r",
+        "Functionally speaking?\n",
+        "It’ll do nothing for you.\r",
+        "But it’s nothing personal, kid."
+      ]
+    },
+    {
+      "id": "Route228_Text_Imported_005",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0} received\n",
+        "the Shadow Badge from Shade!"
+      ]
+    },
+    {
+      "id": "Route228_Text_Imported_006",
+      "en_US": "...\r"
+    },
+    {
+      "id": "Route228_Text_Imported_007",
+      "en_US": [
+        "Shade: Dark-type Pokémon...\n",
+        "They can be vicious and difficult.\r",
+        "But they can understand you in a\n",
+        "way other Pokémon are incapable of."
       ]
     }
   ]

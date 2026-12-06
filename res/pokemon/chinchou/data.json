@@ -7,7 +7,10 @@
         "special_attack": 56,
         "special_defense": 56
     },
-    "types": [ "TYPE_WATER", "TYPE_ELECTRIC" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_ELECTRIC"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 90,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_2", "EGG_GROUP_WATER_2" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_2",
+        "EGG_GROUP_WATER_2"
+    ],
     "abilities": [
         "ABILITY_VOLT_ABSORB",
         "ABILITY_WATER_ABSORB"
@@ -37,23 +43,74 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_BUBBLE"],
-                [1, "MOVE_SUPERSONIC"],
-                [1, "MOVE_THUNDER_WAVE"],
-                [6, "MOVE_SHOCK_WAVE"],
-                [9, "MOVE_WATER_GUN"],
-                [12, "MOVE_SPARK"],
-                [15, "MOVE_CONFUSE_RAY"],
-                [18, "MOVE_CHARGE_BEAM"],
-                [21, "MOVE_BUBBLE_BEAM"],
-                [24, "MOVE_SIGNAL_BEAM"],
-                [27, "MOVE_DISCHARGE"],
-                [30, "MOVE_FLAIL"],
-                [33, "MOVE_THUNDERBOLT"],
-                [36, "MOVE_TAKE_DOWN"],
-                [39, "MOVE_AQUA_RING"],
-                [42, "MOVE_HYDRO_PUMP"],
-                [45, "MOVE_CHARGE"]
+            [
+                1,
+                "MOVE_BUBBLE"
+            ],
+            [
+                1,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                1,
+                "MOVE_THUNDER_WAVE"
+            ],
+            [
+                6,
+                "MOVE_SHOCK_WAVE"
+            ],
+            [
+                9,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                12,
+                "MOVE_SPARK"
+            ],
+            [
+                15,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                18,
+                "MOVE_CHARGE_BEAM"
+            ],
+            [
+                21,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                24,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                27,
+                "MOVE_DISCHARGE"
+            ],
+            [
+                30,
+                "MOVE_FLAIL"
+            ],
+            [
+                33,
+                "MOVE_THUNDERBOLT"
+            ],
+            [
+                36,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                39,
+                "MOVE_AQUA_RING"
+            ],
+            [
+                42,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                45,
+                "MOVE_CHARGE"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -131,7 +188,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 5,
         "en": {
-            "name": "CHINCHOU",
+            "name": "Chinchou",
             "category": "Angler Pokémon",
             "entry_text": [
                 "It discharges positive and\n",

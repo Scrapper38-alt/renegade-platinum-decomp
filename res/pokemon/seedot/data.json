@@ -7,7 +7,10 @@
         "special_attack": 30,
         "special_defense": 30
     },
-    "types": [ "TYPE_GRASS", "TYPE_GRASS" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_GRASS"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 74,
     "ev_yields": {
@@ -26,23 +29,56 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_GRASS" ],
-    "abilities": [ "ABILITY_CHLOROPHYLL", "ABILITY_EARLY_BIRD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_GRASS"
+    ],
+    "abilities": [
+        "ABILITY_CHLOROPHYLL",
+        "ABILITY_EARLY_BIRD"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_BIDE"],
-                [1, "MOVE_HARDEN"],
-                [1, "MOVE_GROWTH"],
-                [1, "MOVE_BULLET_SEED"],
-                [10, "MOVE_NATURE_POWER"],
-                [15, "MOVE_SYNTHESIS"],
-                [20, "MOVE_SEED_BOMB"],
-                [25, "MOVE_SUNNY_DAY"],
-                [30, "MOVE_EXPLOSION"]
+            [
+                1,
+                "MOVE_BIDE"
+            ],
+            [
+                1,
+                "MOVE_HARDEN"
+            ],
+            [
+                1,
+                "MOVE_GROWTH"
+            ],
+            [
+                1,
+                "MOVE_BULLET_SEED"
+            ],
+            [
+                10,
+                "MOVE_NATURE_POWER"
+            ],
+            [
+                15,
+                "MOVE_SYNTHESIS"
+            ],
+            [
+                20,
+                "MOVE_SEED_BOMB"
+            ],
+            [
+                25,
+                "MOVE_SUNNY_DAY"
+            ],
+            [
+                30,
+                "MOVE_EXPLOSION"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -117,7 +153,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 24,
         "en": {
-            "name": "SEEDOT",
+            "name": "Seedot",
             "category": "Acorn Pokémon",
             "entry_text": [
                 "When it dangles from a tree\n",

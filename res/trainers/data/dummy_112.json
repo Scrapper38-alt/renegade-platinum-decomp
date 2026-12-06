@@ -29,35 +29,66 @@
     "messages": [
         {
             "type": "TRMSG_PRE_DOUBLE_BATTLE_1",
-            "garbage": 29
+            "en_US": [
+                "Congratulations.\n",
+                "You have earned the Fang Badge.\n",
+                "     "
+            ]
         },
         {
             "type": "TRMSG_DOUBLE_BATTLE_DEFEAT_1",
-            "garbage": 23
+            "en_US": [
+                "Mm. You’re a very powerful Trainer,\n",
+                "aren’t you?\r",
+                "I will gladly give you the\n",
+                "Acid Badge.\n"
+            ]
         },
         {
             "type": "TRMSG_POST_DOUBLE_BATTLE_1",
-            "garbage": 36
+            "en_US": [
+                "I am blinded by your light.\n",
+                "This Shadow Badge is well earned.\n",
+                "                   "
+            ]
         },
         {
             "type": "TRMSG_DOUBLE_BATTLE_NOT_ENOUGH_POKEMON_1",
-            "garbage": 23
+            "en_US": [
+                "Your Pokémon are most certainly\n",
+                "not ordinary. Very impressive!\r",
+                "The General Badge is all yours.\n"
+            ]
         },
         {
             "type": "TRMSG_PRE_DOUBLE_BATTLE_2",
-            "garbage": 29
+            "en_US": [
+                "Your Pokémon are shining as\n",
+                "brightly as the moon!\r",
+                "Well done.\n",
+                "You’ve earned the Moon Badge!\n"
+            ]
         },
         {
             "type": "TRMSG_DOUBLE_BATTLE_DEFEAT_2",
-            "garbage": 30
+            "en_US": [
+                "Amazing!\n",
+                "You have the ultimate Ghost-type!\n"
+            ]
         },
         {
             "type": "TRMSG_POST_DOUBLE_BATTLE_2",
-            "garbage": 26
+            "en_US": [
+                "Amazing!\n",
+                "You have the ultimate Bug-type!\n"
+            ]
         },
         {
             "type": "TRMSG_DOUBLE_BATTLE_NOT_ENOUGH_POKEMON_2",
-            "garbage": 34
+            "en_US": [
+                "Amazing!\n",
+                "You have the ultimate Fighting-type!\n"
+            ]
         }
     ]
 }

@@ -7,7 +7,10 @@
         "special_attack": 95,
         "special_defense": 65
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 210,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_TRUANT", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_TRUANT",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_YAWN"],
-                [7, "MOVE_ENCORE"],
-                [11, "MOVE_SLACK_OFF"],
-                [15, "MOVE_CRUSH_CLAW"],
-                [19, "MOVE_FAINT_ATTACK"],
-                [23, "MOVE_COVET"],
-                [27, "MOVE_AMNESIA"],
-                [31, "MOVE_BODY_SLAM"],
-                [35, "MOVE_NIGHT_SLASH"],
-                [36, "MOVE_SWAGGER"],
-                [39, "MOVE_COUNTER"],
-                [43, "MOVE_FLAIL"],
-                [47, "MOVE_SUBMISSION"],
-                [51, "MOVE_FLING"],
-                [55, "MOVE_PUNISHMENT"],
-                [59, "MOVE_HAMMER_ARM"]
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_YAWN"
+            ],
+            [
+                7,
+                "MOVE_ENCORE"
+            ],
+            [
+                11,
+                "MOVE_SLACK_OFF"
+            ],
+            [
+                15,
+                "MOVE_CRUSH_CLAW"
+            ],
+            [
+                19,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                23,
+                "MOVE_COVET"
+            ],
+            [
+                27,
+                "MOVE_AMNESIA"
+            ],
+            [
+                31,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                35,
+                "MOVE_NIGHT_SLASH"
+            ],
+            [
+                36,
+                "MOVE_SWAGGER"
+            ],
+            [
+                39,
+                "MOVE_COUNTER"
+            ],
+            [
+                43,
+                "MOVE_FLAIL"
+            ],
+            [
+                47,
+                "MOVE_SUBMISSION"
+            ],
+            [
+                51,
+                "MOVE_FLING"
+            ],
+            [
+                55,
+                "MOVE_PUNISHMENT"
+            ],
+            [
+                59,
+                "MOVE_HAMMER_ARM"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -111,7 +171,7 @@
             "MOVE_SUCKER_PUNCH"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SLAKOTH",
     "footprint": {
         "has": true,
@@ -131,7 +191,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 7,
         "en": {
-            "name": "SLAKING",
+            "name": "Slaking",
             "category": "Lazy Pokémon",
             "entry_text": [
                 "The world’s laziest Pokémon. When\n",

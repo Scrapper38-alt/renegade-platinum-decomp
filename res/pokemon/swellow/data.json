@@ -7,7 +7,10 @@
         "special_attack": 80,
         "special_defense": 50
     },
-    "types": [ "TYPE_NORMAL", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 162,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
     "abilities": [
         "ABILITY_GUTS",
         "ABILITY_SCRAPPY"
@@ -37,22 +43,70 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_EXTREME_SPEED"],
-                [1, "MOVE_PLUCK"],
-                [1, "MOVE_PECK"],
-                [1, "MOVE_GROWL"],
-                [7, "MOVE_FOCUS_ENERGY"],
-                [10, "MOVE_QUICK_ATTACK"],
-                [13, "MOVE_WING_ATTACK"],
-                [16, "MOVE_DOUBLE_TEAM"],
-                [19, "MOVE_AERIAL_ACE"],
-                [23, "MOVE_REVERSAL"],
-                [27, "MOVE_AGILITY"],
-                [31, "MOVE_U_TURN"],
-                [35, "MOVE_AIR_SLASH"],
-                [39, "MOVE_ENDEAVOR"],
-                [43, "MOVE_BRAVE_BIRD"],
-                [47, "MOVE_TWISTER"]
+            [
+                1,
+                "MOVE_EXTREME_SPEED"
+            ],
+            [
+                1,
+                "MOVE_PLUCK"
+            ],
+            [
+                1,
+                "MOVE_PECK"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                7,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                10,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                13,
+                "MOVE_WING_ATTACK"
+            ],
+            [
+                16,
+                "MOVE_DOUBLE_TEAM"
+            ],
+            [
+                19,
+                "MOVE_AERIAL_ACE"
+            ],
+            [
+                23,
+                "MOVE_REVERSAL"
+            ],
+            [
+                27,
+                "MOVE_AGILITY"
+            ],
+            [
+                31,
+                "MOVE_U_TURN"
+            ],
+            [
+                35,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                39,
+                "MOVE_ENDEAVOR"
+            ],
+            [
+                43,
+                "MOVE_BRAVE_BIRD"
+            ],
+            [
+                47,
+                "MOVE_TWISTER"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -94,7 +148,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_TAILLOW",
     "footprint": {
         "has": true,
@@ -114,7 +168,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65531,
         "en": {
-            "name": "SWELLOW",
+            "name": "Swellow",
             "category": "Swallow Pokémon",
             "entry_text": [
                 "It circles the sky in search of\n",

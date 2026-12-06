@@ -7,7 +7,10 @@
         "special_attack": 110,
         "special_defense": 50
     },
-    "types": [ "TYPE_BUG", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 159,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_TINTED_LENS",
         "ABILITY_SWARM"
@@ -37,22 +43,70 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TWISTER"],
-                [1, "MOVE_PROTECT"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_BUG_BITE"],
-                [1, "MOVE_HIDDEN_POWER"],
-                [20, "MOVE_GUST"],
-                [23, "MOVE_CONFUSION"],
-                [26, "MOVE_BUG_BUZZ"],
-                [29, "MOVE_POISON_POWDER"],
-                [32, "MOVE_AIR_CUTTER"],
-                [35, "MOVE_PSYBEAM"],
-                [38, "MOVE_AIR_SLASH"],
-                [41, "MOVE_PSYCHIC"],
-                [44, "MOVE_FLAIL"],
-                [47, "MOVE_CAMOUFLAGE"],
-                [50, "MOVE_TWISTER"]
+            [
+                1,
+                "MOVE_TWISTER"
+            ],
+            [
+                1,
+                "MOVE_PROTECT"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                1,
+                "MOVE_HIDDEN_POWER"
+            ],
+            [
+                20,
+                "MOVE_GUST"
+            ],
+            [
+                23,
+                "MOVE_CONFUSION"
+            ],
+            [
+                26,
+                "MOVE_BUG_BUZZ"
+            ],
+            [
+                29,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                32,
+                "MOVE_AIR_CUTTER"
+            ],
+            [
+                35,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                38,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                41,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                44,
+                "MOVE_FLAIL"
+            ],
+            [
+                47,
+                "MOVE_CAMOUFLAGE"
+            ],
+            [
+                50,
+                "MOVE_TWISTER"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -101,7 +155,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_BURMY",
     "footprint": {
         "has": true,
@@ -121,7 +175,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65525,
         "en": {
-            "name": "MOTHIM",
+            "name": "Mothim",
             "category": "Moth Pokémon",
             "entry_text": [
                 "While it loves floral honey, it won’t\n",

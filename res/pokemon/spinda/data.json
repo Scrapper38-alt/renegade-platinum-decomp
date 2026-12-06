@@ -7,7 +7,10 @@
         "special_attack": 75,
         "special_defense": 75
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 85,
     "ev_yields": {
@@ -26,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_HUMAN_LIKE" ],
-    "abilities": [ "ABILITY_OWN_TEMPO", "ABILITY_TANGLED_FEET" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
+    "abilities": [
+        "ABILITY_OWN_TEMPO",
+        "ABILITY_TANGLED_FEET"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": true,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_PSYCHO_BOOST"],
-                [1, "MOVE_SUPERPOWER"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_COPYCAT"],
-                [4, "MOVE_DISABLE"],
-                [7, "MOVE_FAINT_ATTACK"],
-                [10, "MOVE_HYPNOSIS"],
-                [13, "MOVE_PSYBEAM"],
-                [16, "MOVE_DIZZY_PUNCH"],
-                [19, "MOVE_SUCKER_PUNCH"],
-                [22, "MOVE_TEETER_DANCE"],
-                [25, "MOVE_UPROAR"],
-                [28, "MOVE_FAKE_OUT"],
-                [31, "MOVE_ZEN_HEADBUTT"],
-                [34, "MOVE_PSYCH_UP"],
-                [37, "MOVE_DOUBLE_EDGE"],
-                [40, "MOVE_FLAIL"],
-                [43, "MOVE_WISH"],
-                [46, "MOVE_THRASH"],
-                [49, "MOVE_TRICK_ROOM"],
-                [52, "MOVE_HYPER_VOICE"]
+            [
+                1,
+                "MOVE_PSYCHO_BOOST"
+            ],
+            [
+                1,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_COPYCAT"
+            ],
+            [
+                4,
+                "MOVE_DISABLE"
+            ],
+            [
+                7,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                10,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                13,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                16,
+                "MOVE_DIZZY_PUNCH"
+            ],
+            [
+                19,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                22,
+                "MOVE_TEETER_DANCE"
+            ],
+            [
+                25,
+                "MOVE_UPROAR"
+            ],
+            [
+                28,
+                "MOVE_FAKE_OUT"
+            ],
+            [
+                31,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                34,
+                "MOVE_PSYCH_UP"
+            ],
+            [
+                37,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                40,
+                "MOVE_FLAIL"
+            ],
+            [
+                43,
+                "MOVE_WISH"
+            ],
+            [
+                46,
+                "MOVE_THRASH"
+            ],
+            [
+                49,
+                "MOVE_TRICK_ROOM"
+            ],
+            [
+                52,
+                "MOVE_HYPER_VOICE"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -128,7 +200,7 @@
             "MOVE_PSYCHO_CUT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SPINDA",
     "footprint": {
         "has": true,
@@ -148,7 +220,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 16,
         "en": {
-            "name": "SPINDA",
+            "name": "Spinda",
             "category": "Spot Panda Pokémon",
             "entry_text": [
                 "No two SPINDA have the same\n",

@@ -7,7 +7,10 @@
         "special_attack": 30,
         "special_defense": 42
     },
-    "types": [ "TYPE_BUG", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 63,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_HUSTLE",
         "ABILITY_HONEY_GATHER"
@@ -37,10 +43,22 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SWEET_SCENT"],
-                [1, "MOVE_GUST"],
-                [1, "MOVE_BUG_BITE"],
-                [1, "MOVE_BUG_BUZZ"]
+            [
+                1,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                1,
+                "MOVE_GUST"
+            ],
+            [
+                1,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                1,
+                "MOVE_BUG_BUZZ"
+            ]
         ],
         "by_tm": [
             "TM62"
@@ -80,7 +98,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65528,
         "en": {
-            "name": "COMBEE",
+            "name": "Combee",
             "category": "Tiny Bee Pokémon",
             "entry_text": [
                 "The trio is together from birth.\n",

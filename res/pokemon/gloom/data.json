@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 75
     },
-    "types": [ "TYPE_GRASS", "TYPE_POISON" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_POISON"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 132,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_GRASS", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_GRASS",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_CHLOROPHYLL",
         "ABILITY_STENCH"
@@ -37,23 +43,74 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ABSORB"],
-                [1, "MOVE_GROWTH"],
-                [4, "MOVE_ACID"],
-                [7, "MOVE_SWEET_SCENT"],
-                [10, "MOVE_SLEEP_POWDER"],
-                [10, "MOVE_POISON_POWDER"],
-                [10, "MOVE_STUN_SPORE"],
-                [13, "MOVE_MEGA_DRAIN"],
-                [16, "MOVE_LUCKY_CHANT"],
-                [19, "MOVE_SLUDGE"],
-                [23, "MOVE_MOONLIGHT"],
-                [27, "MOVE_GIGA_DRAIN"],
-                [31, "MOVE_TOXIC"],
-                [35, "MOVE_LUNAR_DANCE"],
-                [39, "MOVE_SLUDGE_BOMB"],
-                [43, "MOVE_NATURAL_GIFT"],
-                [47, "MOVE_PETAL_DANCE"]
+            [
+                1,
+                "MOVE_ABSORB"
+            ],
+            [
+                1,
+                "MOVE_GROWTH"
+            ],
+            [
+                4,
+                "MOVE_ACID"
+            ],
+            [
+                7,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                10,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                10,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                10,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                13,
+                "MOVE_MEGA_DRAIN"
+            ],
+            [
+                16,
+                "MOVE_LUCKY_CHANT"
+            ],
+            [
+                19,
+                "MOVE_SLUDGE"
+            ],
+            [
+                23,
+                "MOVE_MOONLIGHT"
+            ],
+            [
+                27,
+                "MOVE_GIGA_DRAIN"
+            ],
+            [
+                31,
+                "MOVE_TOXIC"
+            ],
+            [
+                35,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                39,
+                "MOVE_SLUDGE_BOMB"
+            ],
+            [
+                43,
+                "MOVE_NATURAL_GIFT"
+            ],
+            [
+                47,
+                "MOVE_PETAL_DANCE"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -123,7 +180,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 19,
         "en": {
-            "name": "GLOOM",
+            "name": "Gloom",
             "category": "Weed Pokémon",
             "entry_text": [
                 "The honey it drools from its mouth\n",

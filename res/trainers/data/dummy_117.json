@@ -20,15 +20,24 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 26
+            "en_US": [
+                "Amazing!\n",
+                "You have the ultimate Grass-type!\n"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 16
+            "en_US": [
+                "Amazing!\n",
+                "You have the ultimate Electric-type!\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 24
+            "en_US": [
+                "Amazing!\n",
+                "You have the ultimate Psychic-type!\n"
+            ]
         }
     ]
 }

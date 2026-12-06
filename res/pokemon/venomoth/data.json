@@ -7,7 +7,10 @@
         "special_attack": 100,
         "special_defense": 75
     },
-    "types": [ "TYPE_BUG", "TYPE_POISON" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_POISON"
+    ],
     "catch_rate": 75,
     "base_exp_reward": 138,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_TINTED_LENS",
         "ABILITY_SHIELD_DUST"
@@ -37,26 +43,86 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SILVER_WIND"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_DISABLE"],
-                [1, "MOVE_FORESIGHT"],
-                [7, "MOVE_SUPERSONIC"],
-                [10, "MOVE_BUG_BITE"],
-                [13, "MOVE_CONFUSION"],
-                [15, "MOVE_POISON_POWDER"],
-                [15, "MOVE_STUN_SPORE"],
-                [15, "MOVE_SLEEP_POWDER"],
-                [17, "MOVE_PSYBEAM"],
-                [21, "MOVE_POISON_FANG"],
-                [24, "MOVE_LEECH_LIFE"],
-                [27, "MOVE_ZEN_HEADBUTT"],
-                [30, "MOVE_SIGNAL_BEAM"],
-                [31, "MOVE_GUST"],
-                [34, "MOVE_BATON_PASS"],
-                [38, "MOVE_PSYCHIC"],
-                [42, "MOVE_MORNING_SUN"],
-                [46, "MOVE_BUG_BUZZ"]
+            [
+                1,
+                "MOVE_SILVER_WIND"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_DISABLE"
+            ],
+            [
+                1,
+                "MOVE_FORESIGHT"
+            ],
+            [
+                7,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                10,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                13,
+                "MOVE_CONFUSION"
+            ],
+            [
+                15,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                15,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                15,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                17,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                21,
+                "MOVE_POISON_FANG"
+            ],
+            [
+                24,
+                "MOVE_LEECH_LIFE"
+            ],
+            [
+                27,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                30,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                31,
+                "MOVE_GUST"
+            ],
+            [
+                34,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                38,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                42,
+                "MOVE_MORNING_SUN"
+            ],
+            [
+                46,
+                "MOVE_BUG_BUZZ"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -103,7 +169,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_VENONAT",
     "footprint": {
         "has": true,
@@ -123,7 +189,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65530,
         "en": {
-            "name": "VENOMOTH",
+            "name": "Venomoth",
             "category": "Poison Moth Pokémon",
             "entry_text": [
                 "It flutters its wings to scatter\n",

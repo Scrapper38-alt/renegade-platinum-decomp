@@ -7,7 +7,10 @@
         "special_attack": 45,
         "special_defense": 45
     },
-    "types": [ "TYPE_BUG", "TYPE_BUG" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_BUG"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 61,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_BATTLE_ARMOR",
         "ABILITY_SHED_SKIN"
@@ -35,19 +41,42 @@
     "body_color": "MON_COLOR_GRAY",
     "flip_sprite": false,
     "icon_palette": [
-        [ "base", 1 ],
-        [ "sandy", 1 ],
-        [ "trash", 0 ]
+        [
+            "base",
+            1
+        ],
+        [
+            "sandy",
+            1
+        ],
+        [
+            "trash",
+            0
+        ]
     ],
     "learnset": {
         "by_level": [
-                [1, "MOVE_PROTECT"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_BUG_BITE"],
-                [1, "MOVE_HIDDEN_POWER"]
+            [
+                1,
+                "MOVE_PROTECT"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                1,
+                "MOVE_HIDDEN_POWER"
+            ]
         ],
-        "by_tm": [  ],
-        "by_tutor": [ "MOVE_SNORE" ]
+        "by_tm": [],
+        "by_tutor": [
+            "MOVE_SNORE"
+        ]
     },
     "evolutions": [
         [
@@ -80,7 +109,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65530,
         "en": {
-            "name": "BURMY",
+            "name": "Burmy",
             "category": "Bagworm Pokémon",
             "entry_text": [
                 "Even if it is born where there are\n",

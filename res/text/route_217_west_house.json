@@ -1,5 +1,5 @@
 {
-  "key": 7915,
+  "key": 53262,
   "messages": [
     {
       "id": "Route217WestHouse_Text_IDroppedHM",
@@ -38,6 +38,33 @@
         "of ancient origin.\r",
         "Even as old as the time when Sinnoh\n",
         "came into being..."
+      ]
+    },
+    {
+      "id": "Route217WestHouse_Text_Imported_003",
+      "en_US": [
+        "Hello, Trainer! Are you cold?\n",
+        "Please, take some rest here.\r"
+      ]
+    },
+    {
+      "id": "Route217WestHouse_Text_Imported_004",
+      "en_US": [
+        "Keep yourself warm, Trainer.\r",
+        "Don’t catch a cold from being in the\n",
+        "cold for too long!"
+      ]
+    },
+    {
+      "id": "Route217WestHouse_Text_Imported_005",
+      "en_US": [
+        "Have you heard of Rock Climb?\r",
+        "It’s a hidden move that allows you to\n",
+        "scale sheer cliffs with your Pokémon.\r",
+        "I wonder where you can find the HM\n",
+        "that contains the move?\r",
+        "I don’t think it’s likely to just be\n",
+        "lying on the ground..."
       ]
     }
   ]

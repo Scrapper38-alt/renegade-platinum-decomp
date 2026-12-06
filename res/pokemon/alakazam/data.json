@@ -7,7 +7,10 @@
         "special_attack": 135,
         "special_defense": 95
     },
-    "types": [ "TYPE_PSYCHIC", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 50,
     "base_exp_reward": 186,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_HUMAN_LIKE", "EGG_GROUP_HUMAN_LIKE" ],
+    "egg_groups": [
+        "EGG_GROUP_HUMAN_LIKE",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
     "abilities": [
         "ABILITY_MAGIC_GUARD",
         "ABILITY_SYNCHRONIZE"
@@ -37,26 +43,86 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ENCORE"],
-                [1, "MOVE_FLASH"],
-                [1, "MOVE_BARRIER"],
-                [1, "MOVE_KINESIS"],
-                [1, "MOVE_TELEPORT"],
-                [1, "MOVE_CONFUSION"],
-                [16, "MOVE_PSYBEAM"],
-                [19, "MOVE_DISABLE"],
-                [22, "MOVE_NIGHT_SHADE"],
-                [25, "MOVE_MIRACLE_EYE"],
-                [28, "MOVE_REFLECT"],
-                [28, "MOVE_LIGHT_SCREEN"],
-                [31, "MOVE_PSYCHO_CUT"],
-                [34, "MOVE_RECOVER"],
-                [37, "MOVE_PSYCHIC"],
-                [40, "MOVE_CALM_MIND"],
-                [43, "MOVE_FUTURE_SIGHT"],
-                [46, "MOVE_SUBSTITUTE"],
-                [49, "MOVE_TRICK"],
-                [52, "MOVE_AURA_SPHERE"]
+            [
+                1,
+                "MOVE_ENCORE"
+            ],
+            [
+                1,
+                "MOVE_FLASH"
+            ],
+            [
+                1,
+                "MOVE_BARRIER"
+            ],
+            [
+                1,
+                "MOVE_KINESIS"
+            ],
+            [
+                1,
+                "MOVE_TELEPORT"
+            ],
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                16,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                19,
+                "MOVE_DISABLE"
+            ],
+            [
+                22,
+                "MOVE_NIGHT_SHADE"
+            ],
+            [
+                25,
+                "MOVE_MIRACLE_EYE"
+            ],
+            [
+                28,
+                "MOVE_REFLECT"
+            ],
+            [
+                28,
+                "MOVE_LIGHT_SCREEN"
+            ],
+            [
+                31,
+                "MOVE_PSYCHO_CUT"
+            ],
+            [
+                34,
+                "MOVE_RECOVER"
+            ],
+            [
+                37,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                40,
+                "MOVE_CALM_MIND"
+            ],
+            [
+                43,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                46,
+                "MOVE_SUBSTITUTE"
+            ],
+            [
+                49,
+                "MOVE_TRICK"
+            ],
+            [
+                52,
+                "MOVE_AURA_SPHERE"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -116,7 +182,7 @@
             "MOVE_KNOCK_OFF"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_ABRA",
     "footprint": {
         "has": true,
@@ -136,7 +202,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 7,
         "en": {
-            "name": "ALAKAZAM",
+            "name": "Alakazam",
             "category": "Psi Pokémon",
             "entry_text": [
                 "The spoons clutched in its hands\n",

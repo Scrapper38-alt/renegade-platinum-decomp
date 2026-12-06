@@ -7,7 +7,10 @@
         "special_attack": 30,
         "special_defense": 40
     },
-    "types": [ "TYPE_POISON", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_POISON",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 54,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
-    "abilities": [ "ABILITY_INNER_FOCUS", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
+    "abilities": [
+        "ABILITY_INNER_FOCUS",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PURPLE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ABSORB"],
-                [1, "MOVE_SUPERSONIC"],
-                [1, "MOVE_ASTONISH"],
-                [7, "MOVE_BITE"],
-                [10, "MOVE_WING_ATTACK"],
-                [13, "MOVE_POISON_FANG"],
-                [15, "MOVE_CONFUSE_RAY"],
-                [17, "MOVE_AIR_CUTTER"],
-                [19, "MOVE_MEAN_LOOK"],
-                [22, "MOVE_LEECH_LIFE"],
-                [25, "MOVE_SWIFT"],
-                [28, "MOVE_HYPNOSIS"],
-                [31, "MOVE_AIR_SLASH"],
-                [34, "MOVE_HAZE"],
-                [37, "MOVE_ZEN_HEADBUTT"],
-                [40, "MOVE_NASTY_PLOT"],
-                [43, "MOVE_BRAVE_BIRD"]
+            [
+                1,
+                "MOVE_ABSORB"
+            ],
+            [
+                1,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                1,
+                "MOVE_ASTONISH"
+            ],
+            [
+                7,
+                "MOVE_BITE"
+            ],
+            [
+                10,
+                "MOVE_WING_ATTACK"
+            ],
+            [
+                13,
+                "MOVE_POISON_FANG"
+            ],
+            [
+                15,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                17,
+                "MOVE_AIR_CUTTER"
+            ],
+            [
+                19,
+                "MOVE_MEAN_LOOK"
+            ],
+            [
+                22,
+                "MOVE_LEECH_LIFE"
+            ],
+            [
+                25,
+                "MOVE_SWIFT"
+            ],
+            [
+                28,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                31,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                34,
+                "MOVE_HAZE"
+            ],
+            [
+                37,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                40,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                43,
+                "MOVE_BRAVE_BIRD"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -135,7 +195,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65525,
         "en": {
-            "name": "ZUBAT",
+            "name": "Zubat",
             "category": "Bat Pokémon",
             "entry_text": [
                 "It checks its surroundings and\n",

@@ -20,15 +20,15 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 30
+            "en_US": "...\n"
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 7
+            "en_US": "...\n"
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 20
+            "en_US": "...\n"
         }
     ]
 }

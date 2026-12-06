@@ -7,7 +7,10 @@
         "special_attack": 114,
         "special_defense": 75
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 60,
     "base_exp_reward": 178,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_ERRATIC",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_WATER_1" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_WATER_1"
+    ],
     "abilities": [
         "ABILITY_SWIFT_SWIM",
         "ABILITY_HYDRATION"
@@ -37,22 +43,70 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_WHIRLPOOL"],
-                [1, "MOVE_CONFUSION"],
-                [1, "MOVE_WATER_SPORT"],
-                [1, "MOVE_AGILITY"],
-                [7, "MOVE_BARRAGE"],
-                [11, "MOVE_WATER_PULSE"],
-                [15, "MOVE_AMNESIA"],
-                [19, "MOVE_AQUA_RING"],
-                [23, "MOVE_DIVE"],
-                [27, "MOVE_CAPTIVATE"],
-                [31, "MOVE_MUDDY_WATER"],
-                [35, "MOVE_PSYCHIC"],
-                [39, "MOVE_BATON_PASS"],
-                [43, "MOVE_CONFUSE_RAY"],
-                [47, "MOVE_BARRIER"],
-                [51, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_WHIRLPOOL"
+            ],
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                1,
+                "MOVE_WATER_SPORT"
+            ],
+            [
+                1,
+                "MOVE_AGILITY"
+            ],
+            [
+                7,
+                "MOVE_BARRAGE"
+            ],
+            [
+                11,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                15,
+                "MOVE_AMNESIA"
+            ],
+            [
+                19,
+                "MOVE_AQUA_RING"
+            ],
+            [
+                23,
+                "MOVE_DIVE"
+            ],
+            [
+                27,
+                "MOVE_CAPTIVATE"
+            ],
+            [
+                31,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                35,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                39,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                43,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                47,
+                "MOVE_BARRIER"
+            ],
+            [
+                51,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -96,7 +150,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_CLAMPERL",
     "footprint": {
         "has": false,
@@ -116,7 +170,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65531,
         "en": {
-            "name": "GOREBYSS",
+            "name": "Gorebyss",
             "category": "South Sea Pokémon",
             "entry_text": [
                 "It lives at the bottom of the sea.\n",

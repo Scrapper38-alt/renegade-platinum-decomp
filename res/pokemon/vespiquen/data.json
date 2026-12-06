@@ -7,7 +7,10 @@
         "special_attack": 80,
         "special_defense": 102
     },
-    "types": [ "TYPE_BUG", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 188,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_INTIMIDATE",
         "ABILITY_PRESSURE"
@@ -37,26 +43,86 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SWEET_SCENT"],
-                [1, "MOVE_GUST"],
-                [1, "MOVE_BUG_BITE"],
-                [1, "MOVE_BUG_BUZZ"],
-                [1, "MOVE_POISON_STING"],
-                [1, "MOVE_CONFUSE_RAY"],
-                [5, "MOVE_FURY_CUTTER"],
-                [9, "MOVE_PURSUIT"],
-                [13, "MOVE_FURY_SWIPES"],
-                [17, "MOVE_SLASH"],
-                [21, "MOVE_DEFEND_ORDER"],
-                [21, "MOVE_HEAL_ORDER"],
-                [21, "MOVE_ATTACK_ORDER"],
-                [25, "MOVE_AIR_SLASH"],
-                [29, "MOVE_TOXIC"],
-                [33, "MOVE_POWER_GEM"],
-                [37, "MOVE_CAPTIVATE"],
-                [41, "MOVE_SWAGGER"],
-                [45, "MOVE_TAILWIND"],
-                [49, "MOVE_DESTINY_BOND"]
+            [
+                1,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                1,
+                "MOVE_GUST"
+            ],
+            [
+                1,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                1,
+                "MOVE_BUG_BUZZ"
+            ],
+            [
+                1,
+                "MOVE_POISON_STING"
+            ],
+            [
+                1,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                5,
+                "MOVE_FURY_CUTTER"
+            ],
+            [
+                9,
+                "MOVE_PURSUIT"
+            ],
+            [
+                13,
+                "MOVE_FURY_SWIPES"
+            ],
+            [
+                17,
+                "MOVE_SLASH"
+            ],
+            [
+                21,
+                "MOVE_DEFEND_ORDER"
+            ],
+            [
+                21,
+                "MOVE_HEAL_ORDER"
+            ],
+            [
+                21,
+                "MOVE_ATTACK_ORDER"
+            ],
+            [
+                25,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                29,
+                "MOVE_TOXIC"
+            ],
+            [
+                33,
+                "MOVE_POWER_GEM"
+            ],
+            [
+                37,
+                "MOVE_CAPTIVATE"
+            ],
+            [
+                41,
+                "MOVE_SWAGGER"
+            ],
+            [
+                45,
+                "MOVE_TAILWIND"
+            ],
+            [
+                49,
+                "MOVE_DESTINY_BOND"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -103,7 +169,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_COMBEE",
     "footprint": {
         "has": false,
@@ -123,7 +189,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65532,
         "en": {
-            "name": "VESPIQUEN",
+            "name": "Vespiquen",
             "category": "Beehive Pokémon",
             "entry_text": [
                 "It releases various pheromones\n",

@@ -1,5 +1,5 @@
 {
-  "key": 18335,
+  "key": 53262,
   "messages": [
     {
       "id": "CanalaveCity_Text_CheckIfYoureReady",
@@ -362,6 +362,22 @@
       "en_US": [
         "The door is tightly shut.\n",
         "It appears impossible to open."
+      ]
+    },
+    {
+      "id": "CanalaveCity_Text_Imported_044",
+      "en_US": [
+        "How’s it going, Champ-to-be?\n",
+        "The Gym Leader isn’t here right now.\r",
+        "After our last challenger bolted off,\n",
+        "Byron went over to Iron Island for\f",
+        "a break.\r",
+        "You can go over there to look for him,\n",
+        "if you’d like.\r",
+        "Just talk to Eldritch!\n",
+        "He’s the sailor at the port.\r",
+        "You should get some training in, too.\n",
+        "Iron Island is a popular spot for it!"
       ]
     }
   ]

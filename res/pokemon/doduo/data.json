@@ -7,7 +7,10 @@
         "special_attack": 35,
         "special_defense": 35
     },
-    "types": [ "TYPE_NORMAL", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 96,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
     "abilities": [
         "ABILITY_TANGLED_FEET",
         "ABILITY_EARLY_BIRD"
@@ -37,24 +43,78 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_PECK"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_QUICK_ATTACK"],
-                [6, "MOVE_RAGE"],
-                [9, "MOVE_FURY_ATTACK"],
-                [12, "MOVE_PURSUIT"],
-                [15, "MOVE_PLUCK"],
-                [18, "MOVE_DOUBLE_HIT"],
-                [21, "MOVE_AGILITY"],
-                [24, "MOVE_JUMP_KICK"],
-                [27, "MOVE_UPROAR"],
-                [30, "MOVE_DRILL_PECK"],
-                [33, "MOVE_ACUPRESSURE"],
-                [36, "MOVE_MIRROR_MOVE"],
-                [39, "MOVE_SWORDS_DANCE"],
-                [42, "MOVE_ENDEAVOR"],
-                [45, "MOVE_THRASH"],
-                [48, "MOVE_BRAVE_BIRD"]
+            [
+                1,
+                "MOVE_PECK"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                6,
+                "MOVE_RAGE"
+            ],
+            [
+                9,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                12,
+                "MOVE_PURSUIT"
+            ],
+            [
+                15,
+                "MOVE_PLUCK"
+            ],
+            [
+                18,
+                "MOVE_DOUBLE_HIT"
+            ],
+            [
+                21,
+                "MOVE_AGILITY"
+            ],
+            [
+                24,
+                "MOVE_JUMP_KICK"
+            ],
+            [
+                27,
+                "MOVE_UPROAR"
+            ],
+            [
+                30,
+                "MOVE_DRILL_PECK"
+            ],
+            [
+                33,
+                "MOVE_ACUPRESSURE"
+            ],
+            [
+                36,
+                "MOVE_MIRROR_MOVE"
+            ],
+            [
+                39,
+                "MOVE_SWORDS_DANCE"
+            ],
+            [
+                42,
+                "MOVE_ENDEAVOR"
+            ],
+            [
+                45,
+                "MOVE_THRASH"
+            ],
+            [
+                48,
+                "MOVE_BRAVE_BIRD"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -125,7 +185,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 12,
         "en": {
-            "name": "DODUO",
+            "name": "Doduo",
             "category": "Twin Bird Pokémon",
             "entry_text": [
                 "The brains in its two heads appear\n",

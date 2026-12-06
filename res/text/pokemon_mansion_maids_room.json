@@ -1,5 +1,5 @@
 {
-  "key": 21176,
+  "key": 53262,
   "messages": [
     {
       "id": "PokemonMansionMaidsRoom_Text_PutThisOnPokemon",
@@ -47,6 +47,42 @@
       "en_US": [
         "{STRVAR_1 3, 0, 0} and the Pokémon became\n",
         "fully healed from the nap!"
+      ]
+    },
+    {
+      "id": "PokemonMansionMaidsRoom_Text_Imported_006",
+      "en_US": [
+        "Ah... thank you.\r",
+        "That goon was blocking the door.\n",
+        "I didn’t know if I’d ever leave...\r",
+        "Actually, my CLEFAIRY ran off...\n",
+        "Do you know where it went?"
+      ]
+    },
+    {
+      "id": "PokemonMansionMaidsRoom_Text_Imported_007",
+      "en_US": [
+        "You ejected that oddly dressed goon\n",
+        "that was in front of the door?\r",
+        "That’s a relief!\r",
+        "Oh, if you want some relief as well,\n",
+        "you can rest in that bed there."
+      ]
+    },
+    {
+      "id": "PokemonMansionMaidsRoom_Text_Imported_008",
+      "en_US": "JIGGLYPUFF: Pwff!"
+    },
+    {
+      "id": "PokemonMansionMaidsRoom_Text_Imported_009",
+      "en_US": [
+        "A fair lady does not enjoy this\n",
+        "horrible stress!\r",
+        "I get locked in here by some awful\n",
+        "people with bad fashion sense.\r",
+        "Then my HAPPINY decides to run off\n",
+        "somewhere when we’re free...\r",
+        "What am I to do?"
       ]
     }
   ]

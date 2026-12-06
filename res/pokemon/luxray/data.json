@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_INTIMIDATE",
         "ABILITY_GUTS"
@@ -40,25 +43,82 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SUPERPOWER"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_LEER"],
-                [1, "MOVE_HOWL"],
-                [6, "MOVE_QUICK_ATTACK"],
-                [9, "MOVE_SPARK"],
-                [12, "MOVE_BITE"],
-                [16, "MOVE_CHARGE"],
-                [20, "MOVE_DOUBLE_KICK"],
-                [24, "MOVE_THUNDER_FANG"],
-                [24, "MOVE_ICE_FANG"],
-                [24, "MOVE_FIRE_FANG"],
-                [28, "MOVE_ROAR"],
-                [33, "MOVE_CRUNCH"],
-                [38, "MOVE_SWAGGER"],
-                [43, "MOVE_VOLT_TACKLE"],
-                [48, "MOVE_SCARY_FACE"],
-                [53, "MOVE_DISCHARGE"],
-                [58, "MOVE_SUCKER_PUNCH"]
+            [
+                1,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_HOWL"
+            ],
+            [
+                6,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                9,
+                "MOVE_SPARK"
+            ],
+            [
+                12,
+                "MOVE_BITE"
+            ],
+            [
+                16,
+                "MOVE_CHARGE"
+            ],
+            [
+                20,
+                "MOVE_DOUBLE_KICK"
+            ],
+            [
+                24,
+                "MOVE_THUNDER_FANG"
+            ],
+            [
+                24,
+                "MOVE_ICE_FANG"
+            ],
+            [
+                24,
+                "MOVE_FIRE_FANG"
+            ],
+            [
+                28,
+                "MOVE_ROAR"
+            ],
+            [
+                33,
+                "MOVE_CRUNCH"
+            ],
+            [
+                38,
+                "MOVE_SWAGGER"
+            ],
+            [
+                43,
+                "MOVE_VOLT_TACKLE"
+            ],
+            [
+                48,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                53,
+                "MOVE_DISCHARGE"
+            ],
+            [
+                58,
+                "MOVE_SUCKER_PUNCH"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -102,7 +162,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SHINX",
     "footprint": {
         "has": true,
@@ -122,7 +182,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 8,
         "en": {
-            "name": "LUXRAY",
+            "name": "Luxray",
             "category": "Gleam Eyes Pokémon",
             "entry_text": [
                 "It can see clearly through walls\n",

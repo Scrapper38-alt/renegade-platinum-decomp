@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_FAIRY", "EGG_GROUP_FAIRY" ],
+    "egg_groups": [
+        "EGG_GROUP_FAIRY",
+        "EGG_GROUP_FAIRY"
+    ],
     "abilities": [
         "ABILITY_CUTE_CHARM",
         "ABILITY_MAGIC_GUARD"
@@ -40,15 +43,42 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SUBMISSION"],
-                [1, "MOVE_DOUBLE_EDGE"],
-                [1, "MOVE_PERISH_SONG"],
-                [1, "MOVE_SING"],
-                [1, "MOVE_DISABLE"],
-                [1, "MOVE_DEFENSE_CURL"],
-                [1, "MOVE_DOUBLE_SLAP"],
-                [33, "MOVE_HYPER_VOICE"],
-                [43, "MOVE_LUNAR_DANCE"]
+            [
+                1,
+                "MOVE_SUBMISSION"
+            ],
+            [
+                1,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                1,
+                "MOVE_PERISH_SONG"
+            ],
+            [
+                1,
+                "MOVE_SING"
+            ],
+            [
+                1,
+                "MOVE_DISABLE"
+            ],
+            [
+                1,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                1,
+                "MOVE_DOUBLE_SLAP"
+            ],
+            [
+                33,
+                "MOVE_HYPER_VOICE"
+            ],
+            [
+                43,
+                "MOVE_LUNAR_DANCE"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -118,7 +148,7 @@
             "MOVE_KNOCK_OFF"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_IGGLYBUFF",
     "footprint": {
         "has": true,
@@ -138,7 +168,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 16,
         "en": {
-            "name": "WIGGLYTUFF",
+            "name": "Wigglytuff",
             "category": "Balloon Pokémon",
             "entry_text": [
                 "Its fine fur feels sublime to the\n",

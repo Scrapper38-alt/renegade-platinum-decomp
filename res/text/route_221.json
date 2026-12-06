@@ -1,5 +1,5 @@
 {
-  "key": 38556,
+  "key": 53262,
   "messages": [
     {
       "id": "Route221_Text_PalParkIsntOpenYet",
@@ -21,6 +21,37 @@
         "Pal Park\n",
         "A Place for New Beginnings"
       ]
+    },
+    {
+      "id": "Route221_Text_Imported_003",
+      "en_US": [
+        "Hello, Trainer!\n",
+        "Do you need healing?\r",
+        "Don’t worry. Pokémon never faint\n",
+        "when I’m on the job!\r"
+      ]
+    },
+    {
+      "id": "Route221_Text_Imported_004",
+      "en_US": [
+        "All better!\n",
+        "Enjoy yourself at Pal Park!"
+      ]
+    },
+    {
+      "id": "Route221_Text_Imported_005",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "Route221_Text_Imported_006",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "Route221_Text_Imported_007",
+      "en_US": "There is a sweet scent in the air..."
     }
   ]
 }

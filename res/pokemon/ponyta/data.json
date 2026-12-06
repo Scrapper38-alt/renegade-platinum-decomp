@@ -7,7 +7,10 @@
         "special_attack": 65,
         "special_defense": 65
     },
-    "types": [ "TYPE_FIRE", "TYPE_FIRE" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_FIRE"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 152,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_FLAME_BODY",
         "ABILITY_FLASH_FIRE"
@@ -37,23 +43,74 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_TAIL_WHIP"],
-                [7, "MOVE_EMBER"],
-                [10, "MOVE_STOMP"],
-                [13, "MOVE_DOUBLE_KICK"],
-                [16, "MOVE_FLAME_WHEEL"],
-                [19, "MOVE_TAKE_DOWN"],
-                [22, "MOVE_FIRE_SPIN"],
-                [25, "MOVE_AGILITY"],
-                [28, "MOVE_HYPNOSIS"],
-                [31, "MOVE_LOW_KICK"],
-                [34, "MOVE_FLARE_BLITZ"],
-                [37, "MOVE_DOUBLE_EDGE"],
-                [40, "MOVE_BOUNCE"],
-                [43, "MOVE_JUMP_KICK"],
-                [46, "MOVE_FIRE_BLAST"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                7,
+                "MOVE_EMBER"
+            ],
+            [
+                10,
+                "MOVE_STOMP"
+            ],
+            [
+                13,
+                "MOVE_DOUBLE_KICK"
+            ],
+            [
+                16,
+                "MOVE_FLAME_WHEEL"
+            ],
+            [
+                19,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                22,
+                "MOVE_FIRE_SPIN"
+            ],
+            [
+                25,
+                "MOVE_AGILITY"
+            ],
+            [
+                28,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                31,
+                "MOVE_LOW_KICK"
+            ],
+            [
+                34,
+                "MOVE_FLARE_BLITZ"
+            ],
+            [
+                37,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                40,
+                "MOVE_BOUNCE"
+            ],
+            [
+                43,
+                "MOVE_JUMP_KICK"
+            ],
+            [
+                46,
+                "MOVE_FIRE_BLAST"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -98,7 +155,11 @@
         ]
     },
     "evolutions": [
-        ["EVO_LEVEL", 35, "SPECIES_RAPIDASH"]
+        [
+            "EVO_LEVEL",
+            35,
+            "SPECIES_RAPIDASH"
+        ]
     ],
     "offspring": "SPECIES_PONYTA",
     "footprint": {
@@ -119,7 +180,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 17,
         "en": {
-            "name": "PONYTA",
+            "name": "Ponyta",
             "category": "Fire Horse Pokémon",
             "entry_text": [
                 "As a newborn, it can barely stand.\n",

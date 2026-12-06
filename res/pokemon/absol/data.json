@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 60
     },
-    "types": [ "TYPE_DARK", "TYPE_DARK" ],
+    "types": [
+        "TYPE_DARK",
+        "TYPE_DARK"
+    ],
     "catch_rate": 30,
     "base_exp_reward": 174,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_SUPER_LUCK",
         "ABILITY_PRESSURE"
@@ -37,27 +43,90 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_KNOCK_OFF"],
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_FEINT"],
-                [4, "MOVE_LEER"],
-                [7, "MOVE_QUICK_ATTACK"],
-                [10, "MOVE_PURSUIT"],
-                [13, "MOVE_TAUNT"],
-                [16, "MOVE_BITE"],
-                [19, "MOVE_DOUBLE_TEAM"],
-                [22, "MOVE_SLASH"],
-                [22, "MOVE_NIGHT_SLASH"],
-                [25, "MOVE_SWORDS_DANCE"],
-                [28, "MOVE_PSYCHO_CUT"],
-                [31, "MOVE_DETECT"],
-                [34, "MOVE_ME_FIRST"],
-                [37, "MOVE_SUCKER_PUNCH"],
-                [40, "MOVE_RAZOR_WIND"],
-                [43, "MOVE_MEGAHORN"],
-                [46, "MOVE_SUBMISSION"],
-                [49, "MOVE_FUTURE_SIGHT"],
-                [52, "MOVE_PERISH_SONG"]
+            [
+                1,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_FEINT"
+            ],
+            [
+                4,
+                "MOVE_LEER"
+            ],
+            [
+                7,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                10,
+                "MOVE_PURSUIT"
+            ],
+            [
+                13,
+                "MOVE_TAUNT"
+            ],
+            [
+                16,
+                "MOVE_BITE"
+            ],
+            [
+                19,
+                "MOVE_DOUBLE_TEAM"
+            ],
+            [
+                22,
+                "MOVE_SLASH"
+            ],
+            [
+                22,
+                "MOVE_NIGHT_SLASH"
+            ],
+            [
+                25,
+                "MOVE_SWORDS_DANCE"
+            ],
+            [
+                28,
+                "MOVE_PSYCHO_CUT"
+            ],
+            [
+                31,
+                "MOVE_DETECT"
+            ],
+            [
+                34,
+                "MOVE_ME_FIRST"
+            ],
+            [
+                37,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                40,
+                "MOVE_RAZOR_WIND"
+            ],
+            [
+                43,
+                "MOVE_MEGAHORN"
+            ],
+            [
+                46,
+                "MOVE_SUBMISSION"
+            ],
+            [
+                49,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                52,
+                "MOVE_PERISH_SONG"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -142,7 +211,7 @@
             "MOVE_ME_FIRST"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_ABSOL",
     "footprint": {
         "has": true,
@@ -162,7 +231,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 14,
         "en": {
-            "name": "ABSOL",
+            "name": "Absol",
             "category": "Disaster Pokémon",
             "entry_text": [
                 "Rumored to sense disasters with its\n",

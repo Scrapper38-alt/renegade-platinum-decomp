@@ -7,7 +7,10 @@
         "special_attack": 80,
         "special_defense": 110
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 220,
     "ev_yields": {
@@ -26,30 +29,84 @@
     "hatch_cycles": 0,
     "base_friendship": 0,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_SLOW_START", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_SLOW_START",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_WHITE",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_FIRE_PUNCH"],
-                [1, "MOVE_ICE_PUNCH"],
-                [1, "MOVE_THUNDER_PUNCH"],
-                [1, "MOVE_DIZZY_PUNCH"],
-                [6, "MOVE_KNOCK_OFF"],
-                [10, "MOVE_CONFUSE_RAY"],
-                [14, "MOVE_FORESIGHT"],
-                [18, "MOVE_DRAIN_PUNCH"],
-                [22, "MOVE_REVENGE"],
-                [26, "MOVE_ZEN_HEADBUTT"],
-                [30, "MOVE_PAYBACK"],
-                [34, "MOVE_BLOCK"],
-                [38, "MOVE_NATURE_POWER"],
-                [42, "MOVE_CRUSH_GRIP"],
-                [46, "MOVE_SUPERPOWER"],
-                [50, "MOVE_GIGA_IMPACT"]
+            [
+                1,
+                "MOVE_FIRE_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_ICE_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_THUNDER_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_DIZZY_PUNCH"
+            ],
+            [
+                6,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                10,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                14,
+                "MOVE_FORESIGHT"
+            ],
+            [
+                18,
+                "MOVE_DRAIN_PUNCH"
+            ],
+            [
+                22,
+                "MOVE_REVENGE"
+            ],
+            [
+                26,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                30,
+                "MOVE_PAYBACK"
+            ],
+            [
+                34,
+                "MOVE_BLOCK"
+            ],
+            [
+                38,
+                "MOVE_NATURE_POWER"
+            ],
+            [
+                42,
+                "MOVE_CRUSH_GRIP"
+            ],
+            [
+                46,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                50,
+                "MOVE_GIGA_IMPACT"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -103,7 +160,7 @@
             "MOVE_EARTH_POWER"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_REGIGIGAS",
     "footprint": {
         "has": true,
@@ -123,7 +180,7 @@
         "trainer_pos_m": 23,
         "pokemon_pos_m": 1,
         "en": {
-            "name": "REGIGIGAS",
+            "name": "Regigigas",
             "category": "Colossal Pokémon",
             "entry_text": [
                 "It is said to have made Pokémon\n",

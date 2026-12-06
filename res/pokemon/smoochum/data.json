@@ -7,7 +7,10 @@
         "special_attack": 95,
         "special_defense": 65
     },
-    "types": [ "TYPE_ICE", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_ICE",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 87,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_HYDRATION",
         "ABILITY_FOREWARN"
@@ -37,25 +43,82 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POUND"],
-                [1, "MOVE_SWEET_KISS"],
-                [1, "MOVE_LICK"],
-                [1, "MOVE_POWDER_SNOW"],
-                [6, "MOVE_CONFUSION"],
-                [9, "MOVE_SING"],
-                [12, "MOVE_FAKE_OUT"],
-                [15, "MOVE_ICY_WIND"],
-                [18, "MOVE_MEAN_LOOK"],
-                [21, "MOVE_EXTRASENSORY"],
-                [24, "MOVE_FAKE_TEARS"],
-                [27, "MOVE_LUCKY_CHANT"],
-                [30, "MOVE_ICE_BEAM"],
-                [33, "MOVE_COPYCAT"],
-                [36, "MOVE_PSYCHIC"],
-                [39, "MOVE_AVALANCHE"],
-                [42, "MOVE_PERISH_SONG"],
-                [45, "MOVE_BLIZZARD"],
-                [48, "MOVE_NASTY_PLOT"]
+            [
+                1,
+                "MOVE_POUND"
+            ],
+            [
+                1,
+                "MOVE_SWEET_KISS"
+            ],
+            [
+                1,
+                "MOVE_LICK"
+            ],
+            [
+                1,
+                "MOVE_POWDER_SNOW"
+            ],
+            [
+                6,
+                "MOVE_CONFUSION"
+            ],
+            [
+                9,
+                "MOVE_SING"
+            ],
+            [
+                12,
+                "MOVE_FAKE_OUT"
+            ],
+            [
+                15,
+                "MOVE_ICY_WIND"
+            ],
+            [
+                18,
+                "MOVE_MEAN_LOOK"
+            ],
+            [
+                21,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                24,
+                "MOVE_FAKE_TEARS"
+            ],
+            [
+                27,
+                "MOVE_LUCKY_CHANT"
+            ],
+            [
+                30,
+                "MOVE_ICE_BEAM"
+            ],
+            [
+                33,
+                "MOVE_COPYCAT"
+            ],
+            [
+                36,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                39,
+                "MOVE_AVALANCHE"
+            ],
+            [
+                42,
+                "MOVE_PERISH_SONG"
+            ],
+            [
+                45,
+                "MOVE_BLIZZARD"
+            ],
+            [
+                48,
+                "MOVE_NASTY_PLOT"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -140,7 +203,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 28,
         "en": {
-            "name": "SMOOCHUM",
+            "name": "Smoochum",
             "category": "Kiss Pokémon",
             "entry_text": [
                 "It tests everything by touching\n",

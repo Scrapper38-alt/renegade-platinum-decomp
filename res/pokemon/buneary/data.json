@@ -7,7 +7,10 @@
         "special_attack": 44,
         "special_defense": 56
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 84,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 0,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_HUMAN_LIKE" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
     "abilities": [
         "ABILITY_LIMBER",
         "ABILITY_RUN_AWAY"
@@ -37,24 +43,78 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SPLASH"],
-                [1, "MOVE_POUND"],
-                [1, "MOVE_DEFENSE_CURL"],
-                [1, "MOVE_FORESIGHT"],
-                [7, "MOVE_ENDURE"],
-                [10, "MOVE_QUICK_ATTACK"],
-                [13, "MOVE_FRUSTRATION"],
-                [16, "MOVE_JUMP_KICK"],
-                [19, "MOVE_FAKE_OUT"],
-                [22, "MOVE_BATON_PASS"],
-                [25, "MOVE_DIZZY_PUNCH"],
-                [28, "MOVE_AGILITY"],
-                [31, "MOVE_SWITCHEROO"],
-                [34, "MOVE_CHARM"],
-                [37, "MOVE_FLAIL"],
-                [40, "MOVE_BOUNCE"],
-                [43, "MOVE_FOCUS_PUNCH"],
-                [46, "MOVE_HEALING_WISH"]
+            [
+                1,
+                "MOVE_SPLASH"
+            ],
+            [
+                1,
+                "MOVE_POUND"
+            ],
+            [
+                1,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                1,
+                "MOVE_FORESIGHT"
+            ],
+            [
+                7,
+                "MOVE_ENDURE"
+            ],
+            [
+                10,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                13,
+                "MOVE_FRUSTRATION"
+            ],
+            [
+                16,
+                "MOVE_JUMP_KICK"
+            ],
+            [
+                19,
+                "MOVE_FAKE_OUT"
+            ],
+            [
+                22,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                25,
+                "MOVE_DIZZY_PUNCH"
+            ],
+            [
+                28,
+                "MOVE_AGILITY"
+            ],
+            [
+                31,
+                "MOVE_SWITCHEROO"
+            ],
+            [
+                34,
+                "MOVE_CHARM"
+            ],
+            [
+                37,
+                "MOVE_FLAIL"
+            ],
+            [
+                40,
+                "MOVE_BOUNCE"
+            ],
+            [
+                43,
+                "MOVE_FOCUS_PUNCH"
+            ],
+            [
+                46,
+                "MOVE_HEALING_WISH"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -117,7 +177,10 @@
         ]
     },
     "evolutions": [
-        [ "EVO_LEVEL_HAPPINESS", "SPECIES_LOPUNNY" ]
+        [
+            "EVO_LEVEL_HAPPINESS",
+            "SPECIES_LOPUNNY"
+        ]
     ],
     "offspring": "SPECIES_BUNEARY",
     "footprint": {
@@ -138,7 +201,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 16,
         "en": {
-            "name": "BUNEARY",
+            "name": "Buneary",
             "category": "Rabbit Pokémon",
             "entry_text": [
                 "Its ears are always rolled up. They\n",

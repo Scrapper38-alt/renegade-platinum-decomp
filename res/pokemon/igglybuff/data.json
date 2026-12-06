@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 180,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_CUTE_CHARM",
         "ABILITY_MAGIC_GUARD"
@@ -40,14 +43,38 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SING"],
-                [1, "MOVE_CHARM"],
-                [1, "MOVE_MIST_BALL"],
-                [1, "MOVE_DEFENSE_CURL"],
-                [4, "MOVE_POUND"],
-                [7, "MOVE_SWEET_KISS"],
-                [11, "MOVE_COPYCAT"],
-                [15, "MOVE_BARRAGE"]
+            [
+                1,
+                "MOVE_SING"
+            ],
+            [
+                1,
+                "MOVE_CHARM"
+            ],
+            [
+                1,
+                "MOVE_MIST_BALL"
+            ],
+            [
+                1,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                4,
+                "MOVE_POUND"
+            ],
+            [
+                7,
+                "MOVE_SWEET_KISS"
+            ],
+            [
+                11,
+                "MOVE_COPYCAT"
+            ],
+            [
+                15,
+                "MOVE_BARRAGE"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -110,7 +137,10 @@
         ]
     },
     "evolutions": [
-        [ "EVO_LEVEL_HAPPINESS", "SPECIES_JIGGLYPUFF" ]
+        [
+            "EVO_LEVEL_HAPPINESS",
+            "SPECIES_JIGGLYPUFF"
+        ]
     ],
     "offspring": "SPECIES_IGGLYBUFF",
     "footprint": {
@@ -131,7 +161,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 29,
         "en": {
-            "name": "IGGLYBUFF",
+            "name": "Igglybuff",
             "category": "Balloon Pokémon",
             "entry_text": [
                 "It has a soft and bouncy body.\n",

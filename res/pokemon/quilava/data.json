@@ -7,7 +7,10 @@
         "special_attack": 80,
         "special_defense": 65
     },
-    "types": [ "TYPE_FIRE", "TYPE_FIRE" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_FIRE"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 142,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_ADAPTABILITY",
         "ABILITY_BLAZE"
@@ -37,23 +43,74 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_LEER"],
-                [5, "MOVE_EMBER"],
-                [8, "MOVE_SMOKE_SCREEN"],
-                [11, "MOVE_QUICK_ATTACK"],
-                [14, "MOVE_DOUBLE_KICK"],
-                [15, "MOVE_FLAME_WHEEL"],
-                [19, "MOVE_DEFENSE_CURL"],
-                [23, "MOVE_REVERSAL"],
-                [27, "MOVE_LAVA_PLUME"],
-                [31, "MOVE_SWIFT"],
-                [35, "MOVE_EXTRASENSORY"],
-                [39, "MOVE_FLAMETHROWER"],
-                [43, "MOVE_ROLLOUT"],
-                [47, "MOVE_DOUBLE_EDGE"],
-                [51, "MOVE_FLARE_BLITZ"],
-                [55, "MOVE_ERUPTION"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                5,
+                "MOVE_EMBER"
+            ],
+            [
+                8,
+                "MOVE_SMOKE_SCREEN"
+            ],
+            [
+                11,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                14,
+                "MOVE_DOUBLE_KICK"
+            ],
+            [
+                15,
+                "MOVE_FLAME_WHEEL"
+            ],
+            [
+                19,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                23,
+                "MOVE_REVERSAL"
+            ],
+            [
+                27,
+                "MOVE_LAVA_PLUME"
+            ],
+            [
+                31,
+                "MOVE_SWIFT"
+            ],
+            [
+                35,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                39,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                43,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                47,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                51,
+                "MOVE_FLARE_BLITZ"
+            ],
+            [
+                55,
+                "MOVE_ERUPTION"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -121,7 +178,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 19,
         "en": {
-            "name": "QUILAVA",
+            "name": "Quilava",
             "category": "Volcano Pokémon",
             "entry_text": [
                 "It intimidates foes with the heat\n",

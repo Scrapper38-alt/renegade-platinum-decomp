@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_DRAGON" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_DRAGON"
+    ],
     "abilities": [
         "ABILITY_UNBURDEN",
         "ABILITY_OVERGROW"
@@ -40,27 +43,90 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_GRASS_WHISTLE"],
-                [1, "MOVE_NIGHT_SLASH"],
-                [1, "MOVE_OUTRAGE"],
-                [1, "MOVE_POUND"],
-                [1, "MOVE_LEER"],
-                [5, "MOVE_ABSORB"],
-                [8, "MOVE_QUICK_ATTACK"],
-                [11, "MOVE_MEGA_DRAIN"],
-                [14, "MOVE_PURSUIT"],
-                [16, "MOVE_FURY_CUTTER"],
-                [18, "MOVE_AGILITY"],
-                [22, "MOVE_GIGA_DRAIN"],
-                [26, "MOVE_SLAM"],
-                [30, "MOVE_LEAF_BLADE"],
-                [34, "MOVE_DETECT"],
-                [36, "MOVE_DRAGON_PULSE"],
-                [39, "MOVE_ENERGY_BALL"],
-                [44, "MOVE_X_SCISSOR"],
-                [49, "MOVE_SCREECH"],
-                [54, "MOVE_ENDEAVOR"],
-                [59, "MOVE_LEAF_STORM"]
+            [
+                1,
+                "MOVE_GRASS_WHISTLE"
+            ],
+            [
+                1,
+                "MOVE_NIGHT_SLASH"
+            ],
+            [
+                1,
+                "MOVE_OUTRAGE"
+            ],
+            [
+                1,
+                "MOVE_POUND"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                5,
+                "MOVE_ABSORB"
+            ],
+            [
+                8,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                11,
+                "MOVE_MEGA_DRAIN"
+            ],
+            [
+                14,
+                "MOVE_PURSUIT"
+            ],
+            [
+                16,
+                "MOVE_FURY_CUTTER"
+            ],
+            [
+                18,
+                "MOVE_AGILITY"
+            ],
+            [
+                22,
+                "MOVE_GIGA_DRAIN"
+            ],
+            [
+                26,
+                "MOVE_SLAM"
+            ],
+            [
+                30,
+                "MOVE_LEAF_BLADE"
+            ],
+            [
+                34,
+                "MOVE_DETECT"
+            ],
+            [
+                36,
+                "MOVE_DRAGON_PULSE"
+            ],
+            [
+                39,
+                "MOVE_ENERGY_BALL"
+            ],
+            [
+                44,
+                "MOVE_X_SCISSOR"
+            ],
+            [
+                49,
+                "MOVE_SCREECH"
+            ],
+            [
+                54,
+                "MOVE_ENDEAVOR"
+            ],
+            [
+                59,
+                "MOVE_LEAF_STORM"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -122,7 +188,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_TREECKO",
     "footprint": {
         "has": true,
@@ -142,7 +208,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 1,
         "en": {
-            "name": "SCEPTILE",
+            "name": "Sceptile",
             "category": "Forest Pokémon",
             "entry_text": [
                 "The leaves that grow on its arms\n",

@@ -7,7 +7,10 @@
         "special_attack": 70,
         "special_defense": 25
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 225,
     "base_exp_reward": 83,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_DRAGON" ],
-    "abilities": [ "ABILITY_SWIFT_SWIM", "ABILITY_SNIPER" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_DRAGON"
+    ],
+    "abilities": [
+        "ABILITY_SWIFT_SWIM",
+        "ABILITY_SNIPER"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_BUBBLE"],
-                [1, "MOVE_LEER"],
-                [1, "MOVE_SMOKE_SCREEN"],
-                [7, "MOVE_WATER_GUN"],
-                [10, "MOVE_FOCUS_ENERGY"],
-                [13, "MOVE_DRAGON_BREATH"],
-                [16, "MOVE_AURORA_BEAM"],
-                [19, "MOVE_BUBBLE_BEAM"],
-                [22, "MOVE_DRAGON_RAGE"],
-                [25, "MOVE_OCTAZOOKA"],
-                [28, "MOVE_AGILITY"],
-                [31, "MOVE_MUDDY_WATER"],
-                [34, "MOVE_DRAGON_PULSE"],
-                [37, "MOVE_SIGNAL_BEAM"],
-                [40, "MOVE_DRAGON_DANCE"],
-                [43, "MOVE_OUTRAGE"],
-                [46, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_BUBBLE"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_SMOKE_SCREEN"
+            ],
+            [
+                7,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                10,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                13,
+                "MOVE_DRAGON_BREATH"
+            ],
+            [
+                16,
+                "MOVE_AURORA_BEAM"
+            ],
+            [
+                19,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                22,
+                "MOVE_DRAGON_RAGE"
+            ],
+            [
+                25,
+                "MOVE_OCTAZOOKA"
+            ],
+            [
+                28,
+                "MOVE_AGILITY"
+            ],
+            [
+                31,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                34,
+                "MOVE_DRAGON_PULSE"
+            ],
+            [
+                37,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                40,
+                "MOVE_DRAGON_DANCE"
+            ],
+            [
+                43,
+                "MOVE_OUTRAGE"
+            ],
+            [
+                46,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -126,7 +186,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65530,
         "en": {
-            "name": "HORSEA",
+            "name": "Horsea",
             "category": "Dragon Pokémon",
             "entry_text": [
                 "It makes its nest in the shade of\n",

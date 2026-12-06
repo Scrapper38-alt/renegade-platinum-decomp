@@ -7,7 +7,10 @@
         "special_attack": 40,
         "special_defense": 40
     },
-    "types": [ "TYPE_WATER", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 99,
     "ev_yields": {
@@ -26,32 +29,92 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_WATER_1" ],
-    "abilities": [ "ABILITY_OBLIVIOUS", "ABILITY_OWN_TEMPO" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_WATER_1"
+    ],
+    "abilities": [
+        "ABILITY_OBLIVIOUS",
+        "ABILITY_OWN_TEMPO"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PINK",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_CURSE"],
-                [1, "MOVE_YAWN"],
-                [1, "MOVE_TACKLE"],
-                [4, "MOVE_GROWL"],
-                [7, "MOVE_WATER_GUN"],
-                [10, "MOVE_CONFUSION"],
-                [13, "MOVE_DISABLE"],
-                [16, "MOVE_HEADBUTT"],
-                [19, "MOVE_WATER_PULSE"],
-                [22, "MOVE_ZEN_HEADBUTT"],
-                [25, "MOVE_AQUA_TAIL"],
-                [28, "MOVE_SLACK_OFF"],
-                [31, "MOVE_AMNESIA"],
-                [34, "MOVE_PSYCHIC"],
-                [37, "MOVE_RAIN_DANCE"],
-                [40, "MOVE_PSYCH_UP"],
-                [43, "MOVE_FUTURE_SIGHT"],
-                [46, "MOVE_TRICK_ROOM"]
+            [
+                1,
+                "MOVE_CURSE"
+            ],
+            [
+                1,
+                "MOVE_YAWN"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                4,
+                "MOVE_GROWL"
+            ],
+            [
+                7,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                10,
+                "MOVE_CONFUSION"
+            ],
+            [
+                13,
+                "MOVE_DISABLE"
+            ],
+            [
+                16,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                19,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                22,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                25,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                28,
+                "MOVE_SLACK_OFF"
+            ],
+            [
+                31,
+                "MOVE_AMNESIA"
+            ],
+            [
+                34,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                37,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                40,
+                "MOVE_PSYCH_UP"
+            ],
+            [
+                43,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                46,
+                "MOVE_TRICK_ROOM"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -122,9 +185,21 @@
         ]
     },
     "evolutions": [
-        ["EVO_LEVEL", 33, "SPECIES_SLOWBRO"],
-        ["EVO_TRADE_WITH_HELD_ITEM", "ITEM_KINGS_ROCK", "SPECIES_SLOWKING"],
-        ["EVO_USE_ITEM", "ITEM_KINGS_ROCK", "SPECIES_SLOWKING"]
+        [
+            "EVO_LEVEL",
+            33,
+            "SPECIES_SLOWBRO"
+        ],
+        [
+            "EVO_TRADE_WITH_HELD_ITEM",
+            "ITEM_KINGS_ROCK",
+            "SPECIES_SLOWKING"
+        ],
+        [
+            "EVO_USE_ITEM",
+            "ITEM_KINGS_ROCK",
+            "SPECIES_SLOWKING"
+        ]
     ],
     "offspring": "SPECIES_SLOWPOKE",
     "footprint": {
@@ -145,7 +220,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 19,
         "en": {
-            "name": "SLOWPOKE",
+            "name": "Slowpoke",
             "category": "Dopey Pokémon",
             "entry_text": [
                 "Although slow, it is skilled at\n",

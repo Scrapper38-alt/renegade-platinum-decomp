@@ -1,14 +1,15 @@
 {
-  "key": 39291,
+  "key": 53262,
   "messages": [
     {
       "id": "Route210North_Text_HowDoesDefogWork",
       "en_US": [
-        "If I could use the hidden move Defog,\n",
-        "I’d clear up the fog so I can see.\r",
-        "How does Defog work?\r",
-        "Don’t bird and bug Pokémon flap their\n",
-        "wings to blow the fog away?"
+        "These mountains used to be so foggy\n",
+        "that it was difficult to see.\r",
+        "Pokémon would frequently miss their\n",
+        "attacks in battle, too.\r",
+        "I’m so thankful that the fog seems\n",
+        "to have disappeared!"
       ]
     },
     {
@@ -21,6 +22,131 @@
     {
       "id": "Route210North_Text_SignGrandmaWilmasHouse",
       "en_US": "Grandma Wilma’s House"
+    },
+    {
+      "id": "Route210North_Text_Imported_003",
+      "en_US": [
+        "Hello! Let’s get you all fixed up!\n",
+        "Just leave it to me!\r"
+      ]
+    },
+    {
+      "id": "Route210North_Text_Imported_004",
+      "en_US": [
+        "Now you’re ready to keep exploring!\n",
+        "Feel free to come back anytime."
+      ]
+    },
+    {
+      "id": "Route210North_Text_Imported_005",
+      "en_US": [
+        "Dawn: Hi, {STRVAR_1 3, 0, 0}!\n",
+        "I didn’t expect to bump into you!\r",
+        "I was exploring around this area\n",
+        "to get some entries in my Pokédex.\r",
+        "There’s lots of rare Pokémon here.\n",
+        "There’s even a few Dragon-types!\f",
+        "It’s pretty incredible, right?\r",
+        "Oh, how are your Pokémon doing?\n",
+        "Let me heal them for you!\r"
+      ]
+    },
+    {
+      "id": "Route210North_Text_Imported_006",
+      "en_US": [
+        "Dawn: When did I last see you?\n",
+        "It was when we met at Veilstone City...\r",
+        "That was when those Team Galactic\n",
+        "goons stole my Pokédex from me...\r",
+        "Honestly, that ordeal was upsetting.\n",
+        "So I’ve been trying to get stronger.\n",
+        "While still filling the Pokédex, of course!\r",
+        "In fact, {STRVAR_1 3, 0, 0}, why don’t I just show\n",
+        "you how much stronger I’ve gotten?\r",
+        "Don’t be too surprised when I win\n",
+        "our battle!\r"
+      ]
+    },
+    {
+      "id": "Route210North_Text_Imported_007",
+      "en_US": [
+        "Dawn: That was a good battle, {STRVAR_1 3, 0, 0}.\n",
+        "You’ve gotten stronger, too!\r",
+        "Even though I lost, I feel like I’ve\n",
+        "gotten so much stronger than before.\r",
+        "Anyway, I’m going to keep exploring\n",
+        "to fill up the pages in my Pokédex.\r",
+        "See you another time!\r"
+      ]
+    },
+    {
+      "id": "Route210North_Text_Imported_008",
+      "en_US": [
+        "Lucas: Hi, {STRVAR_1 3, 0, 0}.\n",
+        "I’m surprised to see you here.\r",
+        "I was searching for some Pokémon\n",
+        "to fill up my Pokédex.\r",
+        "There’s lots of rare Pokémon here.\n",
+        "Even some Dragon-types. Cool, right?\r",
+        "Oh, your Pokémon look a bit hurt.\n",
+        "Let me heal them for you.\r"
+      ]
+    },
+    {
+      "id": "Route210North_Text_Imported_009",
+      "en_US": [
+        "Lucas: I last saw you in Veilstone City,\n",
+        "when we battled those Team Galactic\f",
+        "goons who stole my Pokédex.\r",
+        "I was frustrated that ever happened,\n",
+        "so I’ve been trying to get stronger\f",
+        "to protect myself and my Pokémon.\r",
+        "{STRVAR_1 3, 0, 0}, let me battle you with the\n",
+        "skills we’ve learnt from our training!\r"
+      ]
+    },
+    {
+      "id": "Route210North_Text_Imported_010",
+      "en_US": [
+        "Lucas: Thanks for the battle, {STRVAR_1 3, 0, 0}.\n",
+        "You’ve grown very strong, too.\r",
+        "I may have lost, but I still think that\n",
+        "battle was worthwhile for pushing us\f",
+        "forward.\r",
+        "I need to keep investigating the rare\n",
+        "Pokémon around here, so I’ll see you\f",
+        "around!\r"
+      ]
+    },
+    {
+      "id": "Route210North_Text_Imported_011",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "Route210North_Text_Imported_012",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "Route210North_Text_Imported_013",
+      "en_US": "There is a sweet scent in the air..."
+    },
+    {
+      "id": "Route210North_Text_Imported_014",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "Route210North_Text_Imported_015",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "Route210North_Text_Imported_016",
+      "en_US": "There is a sweet scent in the air..."
     }
   ]
 }

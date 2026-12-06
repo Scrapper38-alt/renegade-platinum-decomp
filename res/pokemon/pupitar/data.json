@@ -7,7 +7,10 @@
         "special_attack": 65,
         "special_defense": 70
     },
-    "types": [ "TYPE_ROCK", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_ROCK",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 144,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_MONSTER" ],
-    "abilities": [ "ABILITY_SHED_SKIN", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_MONSTER"
+    ],
+    "abilities": [
+        "ABILITY_SHED_SKIN",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GRAY",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_LEER"],
-                [1, "MOVE_BITE"],
-                [1, "MOVE_SCREECH"],
-                [4, "MOVE_SANDSTORM"],
-                [7, "MOVE_PURSUIT"],
-                [10, "MOVE_ROCK_TOMB"],
-                [13, "MOVE_SAND_TOMB"],
-                [16, "MOVE_SCARY_FACE"],
-                [19, "MOVE_ROCK_SLIDE"],
-                [22, "MOVE_THRASH"],
-                [25, "MOVE_CRUNCH"],
-                [28, "MOVE_PAYBACK"],
-                [33, "MOVE_DRAGON_DANCE"],
-                [38, "MOVE_EARTHQUAKE"],
-                [43, "MOVE_OUTRAGE"],
-                [48, "MOVE_STONE_EDGE"],
-                [53, "MOVE_HYPER_BEAM"]
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_BITE"
+            ],
+            [
+                1,
+                "MOVE_SCREECH"
+            ],
+            [
+                4,
+                "MOVE_SANDSTORM"
+            ],
+            [
+                7,
+                "MOVE_PURSUIT"
+            ],
+            [
+                10,
+                "MOVE_ROCK_TOMB"
+            ],
+            [
+                13,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                16,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                19,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                22,
+                "MOVE_THRASH"
+            ],
+            [
+                25,
+                "MOVE_CRUNCH"
+            ],
+            [
+                28,
+                "MOVE_PAYBACK"
+            ],
+            [
+                33,
+                "MOVE_DRAGON_DANCE"
+            ],
+            [
+                38,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                43,
+                "MOVE_OUTRAGE"
+            ],
+            [
+                48,
+                "MOVE_STONE_EDGE"
+            ],
+            [
+                53,
+                "MOVE_HYPER_BEAM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -124,7 +184,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 10,
         "en": {
-            "name": "PUPITAR",
+            "name": "Pupitar",
             "category": "Hard Shell Pokémon",
             "entry_text": [
                 "Its body is as hard as bedrock.\n",

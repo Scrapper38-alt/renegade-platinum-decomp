@@ -7,7 +7,10 @@
         "special_attack": 100,
         "special_defense": 80
     },
-    "types": [ "TYPE_GRASS", "TYPE_POISON" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_POISON"
+    ],
     "catch_rate": 150,
     "base_exp_reward": 152,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FAIRY", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_FAIRY",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_POISON_POINT",
         "ABILITY_NATURAL_CURE"
@@ -37,27 +43,90 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ABSORB"],
-                [1, "MOVE_GROWTH"],
-                [1, "MOVE_POISON_STING"],
-                [1, "MOVE_GRASS_WHISTLE"],
-                [9, "MOVE_MEGA_DRAIN"],
-                [12, "MOVE_STUN_SPORE"],
-                [12, "MOVE_SLEEP_POWDER"],
-                [15, "MOVE_LEECH_SEED"],
-                [18, "MOVE_MAGICAL_LEAF"],
-                [21, "MOVE_SLUDGE"],
-                [24, "MOVE_SPIKES"],
-                [24, "MOVE_TOXIC_SPIKES"],
-                [27, "MOVE_GIGA_DRAIN"],
-                [30, "MOVE_SWEET_SCENT"],
-                [33, "MOVE_SLUDGE_BOMB"],
-                [36, "MOVE_INGRAIN"],
-                [39, "MOVE_PETAL_DANCE"],
-                [42, "MOVE_TOXIC"],
-                [45, "MOVE_AROMATHERAPY"],
-                [48, "MOVE_SYNTHESIS"],
-                [51, "MOVE_POWER_WHIP"]
+            [
+                1,
+                "MOVE_ABSORB"
+            ],
+            [
+                1,
+                "MOVE_GROWTH"
+            ],
+            [
+                1,
+                "MOVE_POISON_STING"
+            ],
+            [
+                1,
+                "MOVE_GRASS_WHISTLE"
+            ],
+            [
+                9,
+                "MOVE_MEGA_DRAIN"
+            ],
+            [
+                12,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                12,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                15,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                18,
+                "MOVE_MAGICAL_LEAF"
+            ],
+            [
+                21,
+                "MOVE_SLUDGE"
+            ],
+            [
+                24,
+                "MOVE_SPIKES"
+            ],
+            [
+                24,
+                "MOVE_TOXIC_SPIKES"
+            ],
+            [
+                27,
+                "MOVE_GIGA_DRAIN"
+            ],
+            [
+                30,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                33,
+                "MOVE_SLUDGE_BOMB"
+            ],
+            [
+                36,
+                "MOVE_INGRAIN"
+            ],
+            [
+                39,
+                "MOVE_PETAL_DANCE"
+            ],
+            [
+                42,
+                "MOVE_TOXIC"
+            ],
+            [
+                45,
+                "MOVE_AROMATHERAPY"
+            ],
+            [
+                48,
+                "MOVE_SYNTHESIS"
+            ],
+            [
+                51,
+                "MOVE_POWER_WHIP"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -136,7 +205,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 29,
         "en": {
-            "name": "ROSELIA",
+            "name": "Roselia",
             "category": "Thorn Pokémon",
             "entry_text": [
                 "The more healthy the ROSELIA, the\n",

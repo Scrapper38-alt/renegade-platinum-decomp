@@ -7,7 +7,10 @@
         "special_attack": 68,
         "special_defense": 72
     },
-    "types": [ "TYPE_GROUND", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_GROUND",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 60,
     "base_exp_reward": 198,
     "ev_yields": {
@@ -26,33 +29,96 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_SAND_STREAM", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_SAND_STREAM",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ICE_FANG"],
-                [1, "MOVE_FIRE_FANG"],
-                [1, "MOVE_THUNDER_FANG"],
-                [1, "MOVE_CURSE"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_SAND_ATTACK"],
-                [7, "MOVE_BITE"],
-                [11, "MOVE_YAWN"],
-                [15, "MOVE_SAND_TOMB"],
-                [19, "MOVE_TAKE_DOWN"],
-                [23, "MOVE_DIG"],
-                [27, "MOVE_CRUNCH"],
-                [31, "MOVE_BODY_SLAM"],
-                [36, "MOVE_SLACK_OFF"],
-                [41, "MOVE_EARTHQUAKE"],
-                [46, "MOVE_STEALTH_ROCK"],
-                [51, "MOVE_DOUBLE_EDGE"],
-                [56, "MOVE_FISSURE"],
-                [61, "MOVE_SUPERPOWER"]
+            [
+                1,
+                "MOVE_ICE_FANG"
+            ],
+            [
+                1,
+                "MOVE_FIRE_FANG"
+            ],
+            [
+                1,
+                "MOVE_THUNDER_FANG"
+            ],
+            [
+                1,
+                "MOVE_CURSE"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                7,
+                "MOVE_BITE"
+            ],
+            [
+                11,
+                "MOVE_YAWN"
+            ],
+            [
+                15,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                19,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                23,
+                "MOVE_DIG"
+            ],
+            [
+                27,
+                "MOVE_CRUNCH"
+            ],
+            [
+                31,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                36,
+                "MOVE_SLACK_OFF"
+            ],
+            [
+                41,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                46,
+                "MOVE_STEALTH_ROCK"
+            ],
+            [
+                51,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                56,
+                "MOVE_FISSURE"
+            ],
+            [
+                61,
+                "MOVE_SUPERPOWER"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -93,7 +159,7 @@
             "MOVE_EARTH_POWER"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_HIPPOPOTAS",
     "footprint": {
         "has": true,
@@ -113,7 +179,7 @@
         "trainer_pos_m": 10,
         "pokemon_pos_m": 3,
         "en": {
-            "name": "HIPPOWDON",
+            "name": "Hippowdon",
             "category": "Heavyweight Pokémon",
             "entry_text": [
                 "It is surprisingly quick to anger.\n",

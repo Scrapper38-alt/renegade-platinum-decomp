@@ -7,7 +7,10 @@
         "special_attack": 50,
         "special_defense": 64
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 66,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_WATER_1" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_WATER_1"
+    ],
     "abilities": [
         "ABILITY_RAIN_DISH",
         "ABILITY_TORRENT"
@@ -37,22 +43,70 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_TAIL_WHIP"],
-                [5, "MOVE_WATER_GUN"],
-                [8, "MOVE_WITHDRAW"],
-                [11, "MOVE_BUBBLE"],
-                [14, "MOVE_BITE"],
-                [17, "MOVE_RAPID_SPIN"],
-                [20, "MOVE_WATER_PULSE"],
-                [23, "MOVE_PROTECT"],
-                [26, "MOVE_MUDDY_WATER"],
-                [29, "MOVE_IRON_DEFENSE"],
-                [32, "MOVE_SKULL_BASH"],
-                [35, "MOVE_AQUA_TAIL"],
-                [38, "MOVE_RAIN_DANCE"],
-                [41, "MOVE_HYDRO_PUMP"],
-                [44, "MOVE_WATER_SPOUT"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                5,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                8,
+                "MOVE_WITHDRAW"
+            ],
+            [
+                11,
+                "MOVE_BUBBLE"
+            ],
+            [
+                14,
+                "MOVE_BITE"
+            ],
+            [
+                17,
+                "MOVE_RAPID_SPIN"
+            ],
+            [
+                20,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                23,
+                "MOVE_PROTECT"
+            ],
+            [
+                26,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                29,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                32,
+                "MOVE_SKULL_BASH"
+            ],
+            [
+                35,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                38,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                41,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                44,
+                "MOVE_WATER_SPOUT"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -140,7 +194,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 24,
         "en": {
-            "name": "SQUIRTLE",
+            "name": "Squirtle",
             "category": "Tiny Turtle Pokémon",
             "entry_text": [
                 "It shelters itself in its shell,\n",

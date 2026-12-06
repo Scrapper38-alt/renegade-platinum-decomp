@@ -7,7 +7,10 @@
         "special_attack": 65,
         "special_defense": 50
     },
-    "types": [ "TYPE_ROCK", "TYPE_ROCK" ],
+    "types": [
+        "TYPE_ROCK",
+        "TYPE_ROCK"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 199,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_ERRATIC",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_MONSTER" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_MONSTER"
+    ],
     "abilities": [
         "ABILITY_ROCK_HEAD",
         "ABILITY_MOLD_BREAKER"
@@ -37,25 +43,82 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SUPERPOWER"],
-                [1, "MOVE_HEADBUTT"],
-                [1, "MOVE_LEER"],
-                [6, "MOVE_FOCUS_ENERGY"],
-                [9, "MOVE_PURSUIT"],
-                [12, "MOVE_TAKE_DOWN"],
-                [15, "MOVE_SCARY_FACE"],
-                [18, "MOVE_ROCK_SLIDE"],
-                [21, "MOVE_ASSURANCE"],
-                [24, "MOVE_ANCIENT_POWER"],
-                [27, "MOVE_ZEN_HEADBUTT"],
-                [30, "MOVE_ENDEAVOR"],
-                [31, "MOVE_SCREECH"],
-                [35, "MOVE_CRUNCH"],
-                [39, "MOVE_ROCK_POLISH"],
-                [43, "MOVE_IRON_HEAD"],
-                [47, "MOVE_STONE_EDGE"],
-                [51, "MOVE_HAMMER_ARM"],
-                [55, "MOVE_HEAD_SMASH"]
+            [
+                1,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                1,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                6,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                9,
+                "MOVE_PURSUIT"
+            ],
+            [
+                12,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                15,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                18,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                21,
+                "MOVE_ASSURANCE"
+            ],
+            [
+                24,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                27,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                30,
+                "MOVE_ENDEAVOR"
+            ],
+            [
+                31,
+                "MOVE_SCREECH"
+            ],
+            [
+                35,
+                "MOVE_CRUNCH"
+            ],
+            [
+                39,
+                "MOVE_ROCK_POLISH"
+            ],
+            [
+                43,
+                "MOVE_IRON_HEAD"
+            ],
+            [
+                47,
+                "MOVE_STONE_EDGE"
+            ],
+            [
+                51,
+                "MOVE_HAMMER_ARM"
+            ],
+            [
+                55,
+                "MOVE_HEAD_SMASH"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -125,7 +188,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_CRANIDOS",
     "footprint": {
         "has": true,
@@ -145,7 +208,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 3,
         "en": {
-            "name": "RAMPARDOS",
+            "name": "Rampardos",
             "category": "Head Butt Pokémon",
             "entry_text": [
                 "If two were to smash their heads\n",
@@ -174,12 +237,18 @@
         "it": {
             "name": "RAMPARDOS",
             "category": "Pokémon Cranioso",
-            "entry_text": [ "Tira testate talmente potenti da\n", "frantumare anche oggetti durissimi." ]
+            "entry_text": [
+                "Tira testate talmente potenti da\n",
+                "frantumare anche oggetti durissimi."
+            ]
         },
         "es": {
             "name": "RAMPARDOS",
             "category": "Pokémon Cabezazo",
-            "entry_text": [ "Su potente cabezazo puede\n", "hacer a\u00f1icos cualquier cosa." ]
+            "entry_text": [
+                "Su potente cabezazo puede\n",
+                "hacer añicos cualquier cosa."
+            ]
         },
         "jp": {
             "name": "ラムパルド",

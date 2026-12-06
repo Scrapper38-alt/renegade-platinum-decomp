@@ -20,15 +20,26 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 23
+            "en_US": [
+                "Nephenee: That was an excellent\n",
+                "display of strength.\n"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 11
+            "en_US": [
+                "Your Pokémon are so unbelievably\n",
+                "graceful in battle.\r",
+                "You are absolutely worthy of\n",
+                "the Wind Badge!\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 24
+            "en_US": [
+                "Curses! How am I meant to steal\n",
+                "Pokémon that are this strong?!\n"
+            ]
         }
     ]
 }

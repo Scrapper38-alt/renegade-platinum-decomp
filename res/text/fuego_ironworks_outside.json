@@ -1,5 +1,5 @@
 {
-  "key": 51134,
+  "key": 53262,
   "messages": [
     {
       "id": "FuegoIronworksOutside_Text_SignFuegoIronworks",
@@ -7,6 +7,21 @@
         "Fuego Ironworks\n",
         "Home to Molten Foundries"
       ]
+    },
+    {
+      "id": "FuegoIronworksOutside_Text_Imported_001",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "FuegoIronworksOutside_Text_Imported_002",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "FuegoIronworksOutside_Text_Imported_003",
+      "en_US": "There is a sweet scent in the air..."
     }
   ]
 }

@@ -7,7 +7,10 @@
         "special_attack": 135,
         "special_defense": 90
     },
-    "types": [ "TYPE_DARK", "TYPE_DARK" ],
+    "types": [
+        "TYPE_DARK",
+        "TYPE_DARK"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 210,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 0,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_BAD_DREAMS", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_BAD_DREAMS",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLACK",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ROAR_OF_TIME"],
-                [1, "MOVE_SPACIAL_REND"],
-                [1, "MOVE_OMINOUS_WIND"],
-                [1, "MOVE_DISABLE"],
-                [1, "MOVE_KNOCK_OFF"],
-                [6, "MOVE_QUICK_ATTACK"],
-                [10, "MOVE_HYPNOSIS"],
-                [14, "MOVE_FAINT_ATTACK"],
-                [18, "MOVE_NIGHTMARE"],
-                [22, "MOVE_DOUBLE_TEAM"],
-                [26, "MOVE_HAZE"],
-                [30, "MOVE_NIGHT_SHADE"],
-                [34, "MOVE_SUCKER_PUNCH"],
-                [38, "MOVE_DARK_VOID"],
-                [42, "MOVE_NASTY_PLOT"],
-                [46, "MOVE_DREAM_EATER"],
-                [50, "MOVE_DARK_PULSE"]
+            [
+                1,
+                "MOVE_ROAR_OF_TIME"
+            ],
+            [
+                1,
+                "MOVE_SPACIAL_REND"
+            ],
+            [
+                1,
+                "MOVE_OMINOUS_WIND"
+            ],
+            [
+                1,
+                "MOVE_DISABLE"
+            ],
+            [
+                1,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                6,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                10,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                14,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                18,
+                "MOVE_NIGHTMARE"
+            ],
+            [
+                22,
+                "MOVE_DOUBLE_TEAM"
+            ],
+            [
+                26,
+                "MOVE_HAZE"
+            ],
+            [
+                30,
+                "MOVE_NIGHT_SHADE"
+            ],
+            [
+                34,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                38,
+                "MOVE_DARK_VOID"
+            ],
+            [
+                42,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                46,
+                "MOVE_DREAM_EATER"
+            ],
+            [
+                50,
+                "MOVE_DARK_PULSE"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -120,7 +180,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_DARKRAI",
     "footprint": {
         "has": true,
@@ -140,7 +200,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 4,
         "en": {
-            "name": "DARKRAI",
+            "name": "Darkrai",
             "category": "Pitch-Black Pokémon",
             "entry_text": [
                 "To protect itself, it afflicts those\n",

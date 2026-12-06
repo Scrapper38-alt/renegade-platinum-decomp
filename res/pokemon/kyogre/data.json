@@ -7,7 +7,10 @@
         "special_attack": 150,
         "special_defense": 140
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 5,
     "base_exp_reward": 218,
     "ev_yields": {
@@ -26,28 +29,76 @@
     "hatch_cycles": 0,
     "base_friendship": 0,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_DRIZZLE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_DRIZZLE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ANCIENT_POWER"],
-                [1, "MOVE_WATER_PULSE"],
-                [6, "MOVE_SCARY_FACE"],
-                [10, "MOVE_AQUA_TAIL"],
-                [14, "MOVE_BODY_SLAM"],
-                [18, "MOVE_AQUA_RING"],
-                [22, "MOVE_ICE_BEAM"],
-                [26, "MOVE_CALM_MIND"],
-                [30, "MOVE_MUDDY_WATER"],
-                [34, "MOVE_SHEER_COLD"],
-                [38, "MOVE_HYDRO_PUMP"],
-                [42, "MOVE_THUNDER"],
-                [46, "MOVE_DOUBLE_EDGE"],
-                [50, "MOVE_WATER_SPOUT"]
+            [
+                1,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                1,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                6,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                10,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                14,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                18,
+                "MOVE_AQUA_RING"
+            ],
+            [
+                22,
+                "MOVE_ICE_BEAM"
+            ],
+            [
+                26,
+                "MOVE_CALM_MIND"
+            ],
+            [
+                30,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                34,
+                "MOVE_SHEER_COLD"
+            ],
+            [
+                38,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                42,
+                "MOVE_THUNDER"
+            ],
+            [
+                46,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                50,
+                "MOVE_WATER_SPOUT"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -102,7 +153,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_KYOGRE",
     "footprint": {
         "has": true,
@@ -122,7 +173,7 @@
         "trainer_pos_m": 26,
         "pokemon_pos_m": 0,
         "en": {
-            "name": "KYOGRE",
+            "name": "Kyogre",
             "category": "Sea Basin Pokémon",
             "entry_text": [
                 "It is said to have widened the\n",

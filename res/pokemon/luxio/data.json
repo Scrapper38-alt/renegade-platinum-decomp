@@ -7,7 +7,10 @@
         "special_attack": 60,
         "special_defense": 49
     },
-    "types": [ "TYPE_ELECTRIC", "TYPE_ELECTRIC" ],
+    "types": [
+        "TYPE_ELECTRIC",
+        "TYPE_ELECTRIC"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 117,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 100,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_INTIMIDATE",
         "ABILITY_GUTS"
@@ -37,24 +43,78 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_LEER"],
-                [1, "MOVE_HOWL"],
-                [6, "MOVE_QUICK_ATTACK"],
-                [9, "MOVE_SPARK"],
-                [12, "MOVE_BITE"],
-                [16, "MOVE_CHARGE"],
-                [20, "MOVE_DOUBLE_KICK"],
-                [24, "MOVE_THUNDER_FANG"],
-                [24, "MOVE_ICE_FANG"],
-                [24, "MOVE_FIRE_FANG"],
-                [28, "MOVE_ROAR"],
-                [32, "MOVE_CRUNCH"],
-                [36, "MOVE_SWAGGER"],
-                [40, "MOVE_VOLT_TACKLE"],
-                [44, "MOVE_SCARY_FACE"],
-                [48, "MOVE_DISCHARGE"],
-                [52, "MOVE_SUCKER_PUNCH"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_HOWL"
+            ],
+            [
+                6,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                9,
+                "MOVE_SPARK"
+            ],
+            [
+                12,
+                "MOVE_BITE"
+            ],
+            [
+                16,
+                "MOVE_CHARGE"
+            ],
+            [
+                20,
+                "MOVE_DOUBLE_KICK"
+            ],
+            [
+                24,
+                "MOVE_THUNDER_FANG"
+            ],
+            [
+                24,
+                "MOVE_ICE_FANG"
+            ],
+            [
+                24,
+                "MOVE_FIRE_FANG"
+            ],
+            [
+                28,
+                "MOVE_ROAR"
+            ],
+            [
+                32,
+                "MOVE_CRUNCH"
+            ],
+            [
+                36,
+                "MOVE_SWAGGER"
+            ],
+            [
+                40,
+                "MOVE_VOLT_TACKLE"
+            ],
+            [
+                44,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                48,
+                "MOVE_DISCHARGE"
+            ],
+            [
+                52,
+                "MOVE_SUCKER_PUNCH"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -120,7 +180,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 17,
         "en": {
-            "name": "LUXIO",
+            "name": "Luxio",
             "category": "Spark Pokémon",
             "entry_text": [
                 "Strong electricity courses through\n",

@@ -7,7 +7,10 @@
         "special_attack": 110,
         "special_defense": 95
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 196,
     "ev_yields": {
@@ -26,33 +29,96 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_WATER_ABSORB", "ABILITY_WATER_ABSORB" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_WATER_ABSORB",
+        "ABILITY_WATER_ABSORB"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_HELPING_HAND"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_TAIL_WHIP"],
-                [1, "MOVE_BITE"],
-                [1, "MOVE_WATER_GUN"],
-                [7, "MOVE_SAND_ATTACK"],
-                [10, "MOVE_QUICK_ATTACK"],
-                [13, "MOVE_HAZE"],
-                [16, "MOVE_WATER_PULSE"],
-                [19, "MOVE_AURORA_BEAM"],
-                [22, "MOVE_AQUA_RING"],
-                [25, "MOVE_BRINE"],
-                [28, "MOVE_EXTRASENSORY"],
-                [31, "MOVE_ACID_ARMOR"],
-                [34, "MOVE_MUDDY_WATER"],
-                [37, "MOVE_ICE_BEAM"],
-                [40, "MOVE_LAST_RESORT"],
-                [43, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_HELPING_HAND"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                1,
+                "MOVE_BITE"
+            ],
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                7,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                10,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                13,
+                "MOVE_HAZE"
+            ],
+            [
+                16,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                19,
+                "MOVE_AURORA_BEAM"
+            ],
+            [
+                22,
+                "MOVE_AQUA_RING"
+            ],
+            [
+                25,
+                "MOVE_BRINE"
+            ],
+            [
+                28,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                31,
+                "MOVE_ACID_ARMOR"
+            ],
+            [
+                34,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                37,
+                "MOVE_ICE_BEAM"
+            ],
+            [
+                40,
+                "MOVE_LAST_RESORT"
+            ],
+            [
+                43,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -102,7 +168,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_EEVEE",
     "footprint": {
         "has": true,
@@ -122,7 +188,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 10,
         "en": {
-            "name": "VAPOREON",
+            "name": "Vaporeon",
             "category": "Bubble Jet Pokémon",
             "entry_text": [
                 "Its cell composition is similar\n",

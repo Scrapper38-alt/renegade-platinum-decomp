@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FAIRY", "EGG_GROUP_MINERAL" ],
+    "egg_groups": [
+        "EGG_GROUP_FAIRY",
+        "EGG_GROUP_MINERAL"
+    ],
     "abilities": [
         "ABILITY_LEVITATE",
         "ABILITY_ICE_BODY"
@@ -40,27 +43,90 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_EXPLOSION"],
-                [1, "MOVE_HEAD_SMASH"],
-                [1, "MOVE_WEATHER_BALL"],
-                [1, "MOVE_POWDER_SNOW"],
-                [1, "MOVE_LEER"],
-                [6, "MOVE_DOUBLE_TEAM"],
-                [9, "MOVE_ICE_SHARD"],
-                [12, "MOVE_ICY_WIND"],
-                [15, "MOVE_BITE"],
-                [18, "MOVE_DISABLE"],
-                [21, "MOVE_ICE_FANG"],
-                [24, "MOVE_HEADBUTT"],
-                [27, "MOVE_AVALANCHE"],
-                [30, "MOVE_CRUNCH"],
-                [32, "MOVE_ROCK_SLIDE"],
-                [34, "MOVE_CONSTRICT"],
-                [38, "MOVE_PROTECT"],
-                [42, "MOVE_SWITCHEROO"],
-                [46, "MOVE_HAIL"],
-                [50, "MOVE_BLIZZARD"],
-                [54, "MOVE_SHEER_COLD"]
+            [
+                1,
+                "MOVE_EXPLOSION"
+            ],
+            [
+                1,
+                "MOVE_HEAD_SMASH"
+            ],
+            [
+                1,
+                "MOVE_WEATHER_BALL"
+            ],
+            [
+                1,
+                "MOVE_POWDER_SNOW"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                6,
+                "MOVE_DOUBLE_TEAM"
+            ],
+            [
+                9,
+                "MOVE_ICE_SHARD"
+            ],
+            [
+                12,
+                "MOVE_ICY_WIND"
+            ],
+            [
+                15,
+                "MOVE_BITE"
+            ],
+            [
+                18,
+                "MOVE_DISABLE"
+            ],
+            [
+                21,
+                "MOVE_ICE_FANG"
+            ],
+            [
+                24,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                27,
+                "MOVE_AVALANCHE"
+            ],
+            [
+                30,
+                "MOVE_CRUNCH"
+            ],
+            [
+                32,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                34,
+                "MOVE_CONSTRICT"
+            ],
+            [
+                38,
+                "MOVE_PROTECT"
+            ],
+            [
+                42,
+                "MOVE_SWITCHEROO"
+            ],
+            [
+                46,
+                "MOVE_HAIL"
+            ],
+            [
+                50,
+                "MOVE_BLIZZARD"
+            ],
+            [
+                54,
+                "MOVE_SHEER_COLD"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -113,7 +179,7 @@
             "MOVE_SIGNAL_BEAM"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SNORUNT",
     "footprint": {
         "has": false,
@@ -133,7 +199,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65535,
         "en": {
-            "name": "GLALIE",
+            "name": "Glalie",
             "category": "Face Pokémon",
             "entry_text": [
                 "It prevents prey from escaping by\n",

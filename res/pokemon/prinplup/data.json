@@ -7,7 +7,10 @@
         "special_attack": 81,
         "special_defense": 76
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 143,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_TORRENT",
         "ABILITY_VITAL_SPIRIT"
@@ -37,22 +43,70 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_BUBBLE"],
-                [8, "MOVE_WATER_SPORT"],
-                [11, "MOVE_PECK"],
-                [14, "MOVE_BIDE"],
-                [16, "MOVE_METAL_CLAW"],
-                [18, "MOVE_BUBBLE_BEAM"],
-                [22, "MOVE_ICY_WIND"],
-                [26, "MOVE_BRINE"],
-                [30, "MOVE_FURY_ATTACK"],
-                [34, "MOVE_MIST"],
-                [38, "MOVE_WHIRLPOOL"],
-                [42, "MOVE_YAWN"],
-                [46, "MOVE_DRILL_PECK"],
-                [50, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_BUBBLE"
+            ],
+            [
+                8,
+                "MOVE_WATER_SPORT"
+            ],
+            [
+                11,
+                "MOVE_PECK"
+            ],
+            [
+                14,
+                "MOVE_BIDE"
+            ],
+            [
+                16,
+                "MOVE_METAL_CLAW"
+            ],
+            [
+                18,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                22,
+                "MOVE_ICY_WIND"
+            ],
+            [
+                26,
+                "MOVE_BRINE"
+            ],
+            [
+                30,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                34,
+                "MOVE_MIST"
+            ],
+            [
+                38,
+                "MOVE_WHIRLPOOL"
+            ],
+            [
+                42,
+                "MOVE_YAWN"
+            ],
+            [
+                46,
+                "MOVE_DRILL_PECK"
+            ],
+            [
+                50,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -125,7 +179,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 18,
         "en": {
-            "name": "PRINPLUP",
+            "name": "Prinplup",
             "category": "Penguin Pokémon",
             "entry_text": [
                 "Because every PRINPLUP considers\n",

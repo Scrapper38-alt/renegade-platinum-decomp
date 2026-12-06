@@ -7,7 +7,10 @@
         "special_attack": 60,
         "special_defense": 30
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 75,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_SWIFT_SWIM",
         "ABILITY_WATER_VEIL"
@@ -37,21 +43,66 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SONIC_BOOM"],
-                [4, "MOVE_GROWL"],
-                [7, "MOVE_WATER_GUN"],
-                [10, "MOVE_QUICK_ATTACK"],
-                [13, "MOVE_WATER_SPORT"],
-                [16, "MOVE_AQUA_JET"],
-                [19, "MOVE_PURSUIT"],
-                [22, "MOVE_SWIFT"],
-                [25, "MOVE_AQUA_TAIL"],
-                [28, "MOVE_DOUBLE_HIT"],
-                [31, "MOVE_WHIRLPOOL"],
-                [34, "MOVE_RAZOR_WIND"],
-                [37, "MOVE_AGILITY"],
-                [40, "MOVE_ME_FIRST"],
-                [43, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_SONIC_BOOM"
+            ],
+            [
+                4,
+                "MOVE_GROWL"
+            ],
+            [
+                7,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                10,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                13,
+                "MOVE_WATER_SPORT"
+            ],
+            [
+                16,
+                "MOVE_AQUA_JET"
+            ],
+            [
+                19,
+                "MOVE_PURSUIT"
+            ],
+            [
+                22,
+                "MOVE_SWIFT"
+            ],
+            [
+                25,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                28,
+                "MOVE_DOUBLE_HIT"
+            ],
+            [
+                31,
+                "MOVE_WHIRLPOOL"
+            ],
+            [
+                34,
+                "MOVE_RAZOR_WIND"
+            ],
+            [
+                37,
+                "MOVE_AGILITY"
+            ],
+            [
+                40,
+                "MOVE_ME_FIRST"
+            ],
+            [
+                43,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -131,7 +182,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 23,
         "en": {
-            "name": "BUIZEL",
+            "name": "Buizel",
             "category": "Sea Weasel Pokémon",
             "entry_text": [
                 "It spins its two tails like a screw\n",

@@ -7,7 +7,10 @@
         "special_attack": 70,
         "special_defense": 80
     },
-    "types": [ "TYPE_ROCK", "TYPE_BUG" ],
+    "types": [
+        "TYPE_ROCK",
+        "TYPE_BUG"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 199,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_ERRATIC",
-    "egg_groups": [ "EGG_GROUP_WATER_3", "EGG_GROUP_WATER_3" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_3",
+        "EGG_GROUP_WATER_3"
+    ],
     "abilities": [
         "ABILITY_BATTLE_ARMOR",
         "ABILITY_SWIFT_SWIM"
@@ -37,25 +43,82 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_CROSS_POISON"],
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_HARDEN"],
-                [1, "MOVE_WATER_GUN"],
-                [6, "MOVE_MUD_SPORT"],
-                [9, "MOVE_AQUA_JET"],
-                [12, "MOVE_FURY_CUTTER"],
-                [15, "MOVE_ANCIENT_POWER"],
-                [18, "MOVE_BUG_BITE"],
-                [21, "MOVE_ROCK_SLIDE"],
-                [24, "MOVE_METAL_CLAW"],
-                [27, "MOVE_WATER_PULSE"],
-                [31, "MOVE_X_SCISSOR"],
-                [35, "MOVE_SLASH"],
-                [39, "MOVE_CRUSH_CLAW"],
-                [43, "MOVE_KNOCK_OFF"],
-                [47, "MOVE_PROTECT"],
-                [51, "MOVE_ROCK_BLAST"],
-                [55, "MOVE_STONE_EDGE"]
+            [
+                1,
+                "MOVE_CROSS_POISON"
+            ],
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_HARDEN"
+            ],
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                6,
+                "MOVE_MUD_SPORT"
+            ],
+            [
+                9,
+                "MOVE_AQUA_JET"
+            ],
+            [
+                12,
+                "MOVE_FURY_CUTTER"
+            ],
+            [
+                15,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                18,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                21,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                24,
+                "MOVE_METAL_CLAW"
+            ],
+            [
+                27,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                31,
+                "MOVE_X_SCISSOR"
+            ],
+            [
+                35,
+                "MOVE_SLASH"
+            ],
+            [
+                39,
+                "MOVE_CRUSH_CLAW"
+            ],
+            [
+                43,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                47,
+                "MOVE_PROTECT"
+            ],
+            [
+                51,
+                "MOVE_ROCK_BLAST"
+            ],
+            [
+                55,
+                "MOVE_STONE_EDGE"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -109,7 +172,7 @@
             "MOVE_KNOCK_OFF"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_ANORITH",
     "footprint": {
         "has": true,
@@ -129,7 +192,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 6,
         "en": {
-            "name": "ARMALDO",
+            "name": "Armaldo",
             "category": "Plate Pokémon",
             "entry_text": [
                 "It went ashore after evolving.\n",

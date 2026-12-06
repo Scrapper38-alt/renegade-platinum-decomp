@@ -29,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_STATIC", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_STATIC",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_YELLOW",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TAIL_GLOW"],
-                [1, "MOVE_ZAP_CANNON"],
-                [1, "MOVE_THUNDER_PUNCH"],
-                [1, "MOVE_FIRE_PUNCH"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [4, "MOVE_THUNDER_WAVE"],
-                [7, "MOVE_THUNDER_SHOCK"],
-                [10, "MOVE_COTTON_SPORE"],
-                [13, "MOVE_CHARGE"],
-                [17, "MOVE_CHARGE_BEAM"],
-                [21, "MOVE_CONFUSE_RAY"],
-                [25, "MOVE_TAKE_DOWN"],
-                [29, "MOVE_DISCHARGE"],
-                [30, "MOVE_DRAGON_PULSE"],
-                [34, "MOVE_POWER_GEM"],
-                [39, "MOVE_SIGNAL_BEAM"],
-                [44, "MOVE_THUNDERBOLT"],
-                [49, "MOVE_LIGHT_SCREEN"],
-                [54, "MOVE_HEAL_BELL"],
-                [59, "MOVE_THUNDER"]
+            [
+                1,
+                "MOVE_TAIL_GLOW"
+            ],
+            [
+                1,
+                "MOVE_ZAP_CANNON"
+            ],
+            [
+                1,
+                "MOVE_THUNDER_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_FIRE_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                4,
+                "MOVE_THUNDER_WAVE"
+            ],
+            [
+                7,
+                "MOVE_THUNDER_SHOCK"
+            ],
+            [
+                10,
+                "MOVE_COTTON_SPORE"
+            ],
+            [
+                13,
+                "MOVE_CHARGE"
+            ],
+            [
+                17,
+                "MOVE_CHARGE_BEAM"
+            ],
+            [
+                21,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                25,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                29,
+                "MOVE_DISCHARGE"
+            ],
+            [
+                30,
+                "MOVE_DRAGON_PULSE"
+            ],
+            [
+                34,
+                "MOVE_POWER_GEM"
+            ],
+            [
+                39,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                44,
+                "MOVE_THUNDERBOLT"
+            ],
+            [
+                49,
+                "MOVE_LIGHT_SCREEN"
+            ],
+            [
+                54,
+                "MOVE_HEAL_BELL"
+            ],
+            [
+                59,
+                "MOVE_THUNDER"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -107,7 +176,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_MAREEP",
     "footprint": {
         "has": true,
@@ -127,7 +196,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 8,
         "en": {
-            "name": "AMPHAROS",
+            "name": "Ampharos",
             "category": "Light Pokémon",
             "entry_text": [
                 "The tip of its tail shines brightly.\n",

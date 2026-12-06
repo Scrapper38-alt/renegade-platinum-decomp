@@ -7,7 +7,10 @@
         "special_attack": 125,
         "special_defense": 85
     },
-    "types": [ "TYPE_FIRE", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 217,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_PRESSURE",
         "ABILITY_FLAME_BODY"
@@ -37,22 +43,70 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_WING_ATTACK"],
-                [1, "MOVE_EMBER"],
-                [1, "MOVE_FIRE_SPIN"],
-                [1, "MOVE_AGILITY"],
-                [6, "MOVE_ENDURE"],
-                [10, "MOVE_ANCIENT_POWER"],
-                [14, "MOVE_FLAMETHROWER"],
-                [18, "MOVE_SAFEGUARD"],
-                [22, "MOVE_AIR_SLASH"],
-                [26, "MOVE_SUNNY_DAY"],
-                [30, "MOVE_HEAT_WAVE"],
-                [34, "MOVE_SOLAR_BEAM"],
-                [38, "MOVE_SKY_ATTACK"],
-                [42, "MOVE_ROOST"],
-                [46, "MOVE_TWISTER"],
-                [50, "MOVE_OVERHEAT"]
+            [
+                1,
+                "MOVE_WING_ATTACK"
+            ],
+            [
+                1,
+                "MOVE_EMBER"
+            ],
+            [
+                1,
+                "MOVE_FIRE_SPIN"
+            ],
+            [
+                1,
+                "MOVE_AGILITY"
+            ],
+            [
+                6,
+                "MOVE_ENDURE"
+            ],
+            [
+                10,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                14,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                18,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                22,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                26,
+                "MOVE_SUNNY_DAY"
+            ],
+            [
+                30,
+                "MOVE_HEAT_WAVE"
+            ],
+            [
+                34,
+                "MOVE_SOLAR_BEAM"
+            ],
+            [
+                38,
+                "MOVE_SKY_ATTACK"
+            ],
+            [
+                42,
+                "MOVE_ROOST"
+            ],
+            [
+                46,
+                "MOVE_TWISTER"
+            ],
+            [
+                50,
+                "MOVE_OVERHEAT"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -100,7 +154,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_MOLTRES",
     "footprint": {
         "has": true,
@@ -120,7 +174,7 @@
         "trainer_pos_m": 15,
         "pokemon_pos_m": 1,
         "en": {
-            "name": "MOLTRES",
+            "name": "Moltres",
             "category": "Flame Pokémon",
             "entry_text": [
                 "One of the legendary bird Pokémon.\n",

@@ -7,7 +7,10 @@
         "special_attack": 60,
         "special_defense": 45
     },
-    "types": [ "TYPE_GRASS", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 90,
     "base_exp_reward": 98,
     "ev_yields": {
@@ -26,32 +29,92 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_GRASS", "EGG_GROUP_GRASS" ],
-    "abilities": [ "ABILITY_CHLOROPHYLL", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_GRASS",
+        "EGG_GROUP_GRASS"
+    ],
+    "abilities": [
+        "ABILITY_CHLOROPHYLL",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 120,
     "body_color": "MON_COLOR_PINK",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_EGG_BOMB"],
-                [1, "MOVE_HYPNOSIS"],
-                [1, "MOVE_UPROAR"],
-                [7, "MOVE_REFLECT"],
-                [13, "MOVE_CONFUSION"],
-                [15, "MOVE_BULLET_SEED"],
-                [17, "MOVE_LEECH_SEED"],
-                [19, "MOVE_STUN_SPORE"],
-                [19, "MOVE_POISON_POWDER"],
-                [19, "MOVE_SLEEP_POWDER"],
-                [23, "MOVE_EXTRASENSORY"],
-                [25, "MOVE_ENERGY_BALL"],
-                [27, "MOVE_WORRY_SEED"],
-                [29, "MOVE_ANCIENT_POWER"],
-                [33, "MOVE_PSYCHIC"],
-                [35, "MOVE_NATURAL_GIFT"],
-                [37, "MOVE_SOLAR_BEAM"],
-                [39, "MOVE_LEAF_STORM"]
+            [
+                1,
+                "MOVE_EGG_BOMB"
+            ],
+            [
+                1,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                1,
+                "MOVE_UPROAR"
+            ],
+            [
+                7,
+                "MOVE_REFLECT"
+            ],
+            [
+                13,
+                "MOVE_CONFUSION"
+            ],
+            [
+                15,
+                "MOVE_BULLET_SEED"
+            ],
+            [
+                17,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                19,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                19,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                19,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                23,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                25,
+                "MOVE_ENERGY_BALL"
+            ],
+            [
+                27,
+                "MOVE_WORRY_SEED"
+            ],
+            [
+                29,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                33,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                35,
+                "MOVE_NATURAL_GIFT"
+            ],
+            [
+                37,
+                "MOVE_SOLAR_BEAM"
+            ],
+            [
+                39,
+                "MOVE_LEAF_STORM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -135,7 +198,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 28,
         "en": {
-            "name": "EXEGGCUTE",
+            "name": "Exeggcute",
             "category": "Egg Pokémon",
             "entry_text": [
                 "Its six eggs converse using\n",

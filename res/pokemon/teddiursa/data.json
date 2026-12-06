@@ -7,7 +7,10 @@
         "special_attack": 50,
         "special_defense": 50
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 124,
     "ev_yields": {
@@ -26,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_PICKUP", "ABILITY_QUICK_FEET" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_PICKUP",
+        "ABILITY_QUICK_FEET"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": true,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_LICK"],
-                [1, "MOVE_FAKE_TEARS"],
-                [6, "MOVE_FURY_SWIPES"],
-                [9, "MOVE_FAINT_ATTACK"],
-                [12, "MOVE_COVET"],
-                [15, "MOVE_SWEET_SCENT"],
-                [18, "MOVE_METAL_CLAW"],
-                [21, "MOVE_CHARM"],
-                [24, "MOVE_SLASH"],
-                [24, "MOVE_NIGHT_SLASH"],
-                [27, "MOVE_YAWN"],
-                [30, "MOVE_CROSS_CHOP"],
-                [33, "MOVE_REST"],
-                [33, "MOVE_SNORE"],
-                [36, "MOVE_CRUNCH"],
-                [39, "MOVE_THRASH"],
-                [42, "MOVE_FLING"],
-                [45, "MOVE_SUBMISSION"],
-                [48, "MOVE_CLOSE_COMBAT"],
-                [51, "MOVE_DOUBLE_EDGE"]
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_LICK"
+            ],
+            [
+                1,
+                "MOVE_FAKE_TEARS"
+            ],
+            [
+                6,
+                "MOVE_FURY_SWIPES"
+            ],
+            [
+                9,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                12,
+                "MOVE_COVET"
+            ],
+            [
+                15,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                18,
+                "MOVE_METAL_CLAW"
+            ],
+            [
+                21,
+                "MOVE_CHARM"
+            ],
+            [
+                24,
+                "MOVE_SLASH"
+            ],
+            [
+                24,
+                "MOVE_NIGHT_SLASH"
+            ],
+            [
+                27,
+                "MOVE_YAWN"
+            ],
+            [
+                30,
+                "MOVE_CROSS_CHOP"
+            ],
+            [
+                33,
+                "MOVE_REST"
+            ],
+            [
+                33,
+                "MOVE_SNORE"
+            ],
+            [
+                36,
+                "MOVE_CRUNCH"
+            ],
+            [
+                39,
+                "MOVE_THRASH"
+            ],
+            [
+                42,
+                "MOVE_FLING"
+            ],
+            [
+                45,
+                "MOVE_SUBMISSION"
+            ],
+            [
+                48,
+                "MOVE_CLOSE_COMBAT"
+            ],
+            [
+                51,
+                "MOVE_DOUBLE_EDGE"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -150,7 +222,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 23,
         "en": {
-            "name": "TEDDIURSA",
+            "name": "Teddiursa",
             "category": "Little Bear Pokémon",
             "entry_text": [
                 "It lets honey soak into its paws\n",

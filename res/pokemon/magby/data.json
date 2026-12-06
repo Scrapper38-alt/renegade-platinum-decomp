@@ -7,7 +7,10 @@
         "special_attack": 70,
         "special_defense": 55
     },
-    "types": [ "TYPE_FIRE", "TYPE_FIRE" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_FIRE"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 117,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_FLAME_BODY",
         "ABILITY_VITAL_SPIRIT"
@@ -37,23 +43,74 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SMOG"],
-                [1, "MOVE_LEER"],
-                [1, "MOVE_EMBER"],
-                [7, "MOVE_SMOKE_SCREEN"],
-                [10, "MOVE_FAINT_ATTACK"],
-                [13, "MOVE_FIRE_SPIN"],
-                [16, "MOVE_WILL_O_WISP"],
-                [19, "MOVE_FIRE_PUNCH"],
-                [22, "MOVE_CONFUSE_RAY"],
-                [25, "MOVE_BRICK_BREAK"],
-                [28, "MOVE_LAVA_PLUME"],
-                [31, "MOVE_SUNNY_DAY"],
-                [34, "MOVE_CROSS_CHOP"],
-                [37, "MOVE_FLAMETHROWER"],
-                [40, "MOVE_FLARE_BLITZ"],
-                [43, "MOVE_AURA_SPHERE"],
-                [46, "MOVE_FIRE_BLAST"]
+            [
+                1,
+                "MOVE_SMOG"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_EMBER"
+            ],
+            [
+                7,
+                "MOVE_SMOKE_SCREEN"
+            ],
+            [
+                10,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                13,
+                "MOVE_FIRE_SPIN"
+            ],
+            [
+                16,
+                "MOVE_WILL_O_WISP"
+            ],
+            [
+                19,
+                "MOVE_FIRE_PUNCH"
+            ],
+            [
+                22,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                25,
+                "MOVE_BRICK_BREAK"
+            ],
+            [
+                28,
+                "MOVE_LAVA_PLUME"
+            ],
+            [
+                31,
+                "MOVE_SUNNY_DAY"
+            ],
+            [
+                34,
+                "MOVE_CROSS_CHOP"
+            ],
+            [
+                37,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                40,
+                "MOVE_FLARE_BLITZ"
+            ],
+            [
+                43,
+                "MOVE_AURA_SPHERE"
+            ],
+            [
+                46,
+                "MOVE_FIRE_BLAST"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -131,7 +188,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 20,
         "en": {
-            "name": "MAGBY",
+            "name": "Magby",
             "category": "Live Coal Pokémon",
             "entry_text": [
                 "Its magma-like blood circulates\n",

@@ -7,7 +7,10 @@
         "special_attack": 75,
         "special_defense": 130
     },
-    "types": [ "TYPE_PSYCHIC", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 210,
     "ev_yields": {
@@ -26,29 +29,80 @@
     "hatch_cycles": 0,
     "base_friendship": 100,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_LEVITATE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_LEVITATE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_YELLOW",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_CONFUSION"],
-                [1, "MOVE_DOUBLE_TEAM"],
-                [6, "MOVE_SAFEGUARD"],
-                [10, "MOVE_MIST"],
-                [14, "MOVE_AURORA_BEAM"],
-                [18, "MOVE_FUTURE_SIGHT"],
-                [22, "MOVE_SLASH"],
-                [26, "MOVE_REFLECT"],
-                [26, "MOVE_LIGHT_SCREEN"],
-                [30, "MOVE_PSYCHO_SHIFT"],
-                [34, "MOVE_PSYCHO_CUT"],
-                [38, "MOVE_MOONLIGHT"],
-                [42, "MOVE_ICE_BEAM"],
-                [46, "MOVE_PSYCHIC"],
-                [50, "MOVE_LUNAR_DANCE"]
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                1,
+                "MOVE_DOUBLE_TEAM"
+            ],
+            [
+                6,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                10,
+                "MOVE_MIST"
+            ],
+            [
+                14,
+                "MOVE_AURORA_BEAM"
+            ],
+            [
+                18,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                22,
+                "MOVE_SLASH"
+            ],
+            [
+                26,
+                "MOVE_REFLECT"
+            ],
+            [
+                26,
+                "MOVE_LIGHT_SCREEN"
+            ],
+            [
+                30,
+                "MOVE_PSYCHO_SHIFT"
+            ],
+            [
+                34,
+                "MOVE_PSYCHO_CUT"
+            ],
+            [
+                38,
+                "MOVE_MOONLIGHT"
+            ],
+            [
+                42,
+                "MOVE_ICE_BEAM"
+            ],
+            [
+                46,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                50,
+                "MOVE_LUNAR_DANCE"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -99,7 +153,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_CRESSELIA",
     "footprint": {
         "has": false,
@@ -119,7 +173,7 @@
         "trainer_pos_m": 7,
         "pokemon_pos_m": 65533,
         "en": {
-            "name": "CRESSELIA",
+            "name": "Cresselia",
             "category": "Lunar Pokémon",
             "entry_text": [
                 "On nights around the quarter moon,\n",

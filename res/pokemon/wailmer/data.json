@@ -7,7 +7,10 @@
         "special_attack": 70,
         "special_defense": 35
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 125,
     "base_exp_reward": 137,
     "ev_yields": {
@@ -26,34 +29,100 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FLUCTUATING",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_WATER_2" ],
-    "abilities": [ "ABILITY_WATER_VEIL", "ABILITY_OBLIVIOUS" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_WATER_2"
+    ],
+    "abilities": [
+        "ABILITY_WATER_VEIL",
+        "ABILITY_OBLIVIOUS"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_CURSE"],
-                [1, "MOVE_SPLASH"],
-                [1, "MOVE_GROWL"],
-                [4, "MOVE_DEFENSE_CURL"],
-                [7, "MOVE_WATER_GUN"],
-                [10, "MOVE_ROLLOUT"],
-                [13, "MOVE_WATER_PULSE"],
-                [16, "MOVE_ASTONISH"],
-                [19, "MOVE_WHIRLPOOL"],
-                [22, "MOVE_MIST"],
-                [25, "MOVE_DIVE"],
-                [28, "MOVE_REST"],
-                [31, "MOVE_WATER_SPOUT"],
-                [34, "MOVE_ZEN_HEADBUTT"],
-                [37, "MOVE_BODY_SLAM"],
-                [40, "MOVE_AQUA_RING"],
-                [43, "MOVE_BOUNCE"],
-                [46, "MOVE_AMNESIA"],
-                [49, "MOVE_HYDRO_PUMP"],
-                [52, "MOVE_FISSURE"]
+            [
+                1,
+                "MOVE_CURSE"
+            ],
+            [
+                1,
+                "MOVE_SPLASH"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                4,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                7,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                10,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                13,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                16,
+                "MOVE_ASTONISH"
+            ],
+            [
+                19,
+                "MOVE_WHIRLPOOL"
+            ],
+            [
+                22,
+                "MOVE_MIST"
+            ],
+            [
+                25,
+                "MOVE_DIVE"
+            ],
+            [
+                28,
+                "MOVE_REST"
+            ],
+            [
+                31,
+                "MOVE_WATER_SPOUT"
+            ],
+            [
+                34,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                37,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                40,
+                "MOVE_AQUA_RING"
+            ],
+            [
+                43,
+                "MOVE_BOUNCE"
+            ],
+            [
+                46,
+                "MOVE_AMNESIA"
+            ],
+            [
+                49,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                52,
+                "MOVE_FISSURE"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -108,7 +177,11 @@
         ]
     },
     "evolutions": [
-        ["EVO_LEVEL", 36, "SPECIES_WAILORD"]
+        [
+            "EVO_LEVEL",
+            36,
+            "SPECIES_WAILORD"
+        ]
     ],
     "offspring": "SPECIES_WAILMER",
     "footprint": {
@@ -129,7 +202,7 @@
         "trainer_pos_m": 16,
         "pokemon_pos_m": 9,
         "en": {
-            "name": "WAILMER",
+            "name": "Wailmer",
             "category": "Ball Whale Pokémon",
             "entry_text": [
                 "On sunny days, it lands on beaches\n",

@@ -1,5 +1,5 @@
 {
-  "key": 40592,
+  "key": 53262,
   "messages": [
     {
       "id": "Route202_Text_DawnDidYouTellYourFamily",
@@ -26,29 +26,19 @@
       "id": "Route202_Text_DawnIllDemonstrateHowToCatch",
       "en_US": [
         "Dawn: Oh, that’s right!\r",
-        "{STRVAR_1 3, 1, 0}, I haven’t shown you\n",
-        "how to catch a Pokémon.\r",
-        "I’ll demonstrate how to catch \n",
-        "one, so just watch me, OK?\r"
+        "{STRVAR_1 3, 1, 0}, we should have a battle!\n",
+        "I’ll heal your Pokémon first, though.\r"
       ]
     },
     {
       "id": "Route202_Text_DawnIllGiveYouFivePokeBalls",
       "en_US": [
         "Dawn: Giggle...\n",
-        "See? Isn’t it neat?\r",
-        "Actually, it’s better to lower your\n",
-        "target’s HP more than I did.\r",
-        "It’s important to get the Pokémon’s\n",
-        "HP down as low as possible.\r",
-        "This is because a healthy Pokémon\n",
-        "is very difficult to catch.\r",
-        "Oh, Pokémon also get easier to catch\n",
-        "if you make them sleep or something\f",
-        "by using a Pokémon’s move.\r",
-        "OK, {STRVAR_1 3, 0, 0}, to get you\n",
-        "started, I’ll give you five\f",
-        "Poké Balls!\r"
+        "Wasn’t that fun?\r",
+        "It’s even better if you have\n",
+        "more Pokémon with you!\r",
+        "OK, {STRVAR_1 3, 0, 0}, to get you started,\n",
+        "I’ll give you thirty Poké Balls!\r"
       ]
     },
     {
@@ -87,27 +77,19 @@
     {
       "id": "Route202_Text_LucasIllDemonstrateHowToCatch",
       "en_US": [
-        "Lucas: {STRVAR_1 3, 1, 0}, do you know\n",
-        "how to catch a Pokémon?\r",
-        "I’ll demonstrate how to catch\n",
-        "one, so just watch, OK?\r"
+        "Lucas: {STRVAR_1 3, 1, 0}, we should have a\n",
+        "Pokémon battle!\r",
+        "Let me heal your Pokémon...\r"
       ]
     },
     {
       "id": "Route202_Text_LucasIllGiveYouFivePokeBalls",
       "en_US": [
         "Lucas: And that’s how it’s done.\r",
-        "Actually, I should have lowered the\n",
-        "target’s HP some more.\r",
-        "Yup, the important thing is to lower\n",
-        "the Pokémon’s HP as much as possible.\r",
-        "See, a healthy Pokémon isn’t easy to\n",
-        "catch.\r",
-        "Oh, yeah. They also get easier to\n",
-        "catch if you make one of your\f",
-        "Pokémon put them to sleep or such.\r",
-        "Here, {STRVAR_1 3, 0, 0}, I’ll give you\n",
-        "five Poké Balls to get you started.\r"
+        "It gets a whole lot more interesting\n",
+        "if you have more Pokémon with you, too.\r",
+        "Here, {STRVAR_1 3, 0, 0}, I’ll give you thirty\n",
+        "Poké Balls to get you started.\r"
       ]
     },
     {
@@ -220,6 +202,78 @@
         "So, if your aim is to keep seeing the\n",
         "same kind of Pokémon, you should\f",
         "consider using Repels.\r"
+      ]
+    },
+    {
+      "id": "Route202_Text_Imported_020",
+      "en_US": "Dawn: Let’s get started, {STRVAR_1 3, 1, 0}!\r"
+    },
+    {
+      "id": "Route202_Text_Imported_021",
+      "en_US": [
+        "Lucas: Now, I hope you’re ready\n",
+        "to battle, {STRVAR_1 3, 1, 0}!\r"
+      ]
+    },
+    {
+      "id": "Route202_Text_Imported_022",
+      "en_US": [
+        "I’m the Bug-type Master!\n",
+        "I aim to find the ultimate Bug-type!\r"
+      ]
+    },
+    {
+      "id": "Route202_Text_Imported_023",
+      "en_US": [
+        "Come at me with only a {COLOR 1}single Pokémon{COLOR 0}\n",
+        "in your party if you want to battle me.\r",
+        "Oh, and there’s one other condition...\n",
+        "That Pokémon must be a {COLOR 1}Bug-type{COLOR 0}!"
+      ]
+    },
+    {
+      "id": "Route202_Text_Imported_024",
+      "en_US": [
+        "Your Bug-type looks pretty strong!\r",
+        "Should we find out who has the\n",
+        "ultimate Bug-type Pokémon?"
+      ]
+    },
+    {
+      "id": "Route202_Text_Imported_025",
+      "en_US": "Time for a Bug-type battle!\r"
+    },
+    {
+      "id": "Route202_Text_Imported_026",
+      "en_US": [
+        "Oh, wow.\r",
+        "It seems the ultimate Bug-type\n",
+        "Pokémon belongs to you!\r",
+        "That means you are the rightful owner\n",
+        "of this precious item!\r"
+      ]
+    },
+    {
+      "id": "Route202_Text_Imported_027",
+      "en_US": [
+        "The ultimate Bug-type Pokémon\n",
+        "belongs to me!\r",
+        "But I’m always ready for another\n",
+        "Bug-type battle."
+      ]
+    },
+    {
+      "id": "Route202_Text_Imported_028",
+      "en_US": [
+        "Thank you for a great Bug-type\n",
+        "Pokémon battle."
+      ]
+    },
+    {
+      "id": "Route202_Text_Imported_029",
+      "en_US": [
+        "Hmm...\n",
+        "Do you feel like you can’t win?"
       ]
     }
   ]

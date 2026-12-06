@@ -7,7 +7,10 @@
         "special_attack": 55,
         "special_defense": 55
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 126,
     "ev_yields": {
@@ -26,28 +29,76 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_VITAL_SPIRIT", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_VITAL_SPIRIT",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_WHITE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_FOCUS_ENERGY"],
-                [7, "MOVE_ENCORE"],
-                [11, "MOVE_UPROAR"],
-                [15, "MOVE_CRUSH_CLAW"],
-                [19, "MOVE_FURY_SWIPES"],
-                [23, "MOVE_SLASH"],
-                [27, "MOVE_ENDURE"],
-                [31, "MOVE_FACADE"],
-                [35, "MOVE_NIGHT_SLASH"],
-                [39, "MOVE_COUNTER"],
-                [43, "MOVE_REVERSAL"],
-                [47, "MOVE_SUBMISSION"],
-                [51, "MOVE_FOCUS_PUNCH"]
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                7,
+                "MOVE_ENCORE"
+            ],
+            [
+                11,
+                "MOVE_UPROAR"
+            ],
+            [
+                15,
+                "MOVE_CRUSH_CLAW"
+            ],
+            [
+                19,
+                "MOVE_FURY_SWIPES"
+            ],
+            [
+                23,
+                "MOVE_SLASH"
+            ],
+            [
+                27,
+                "MOVE_ENDURE"
+            ],
+            [
+                31,
+                "MOVE_FACADE"
+            ],
+            [
+                35,
+                "MOVE_NIGHT_SLASH"
+            ],
+            [
+                39,
+                "MOVE_COUNTER"
+            ],
+            [
+                43,
+                "MOVE_REVERSAL"
+            ],
+            [
+                47,
+                "MOVE_SUBMISSION"
+            ],
+            [
+                51,
+                "MOVE_FOCUS_PUNCH"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -132,7 +183,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 1,
         "en": {
-            "name": "VIGOROTH",
+            "name": "Vigoroth",
             "category": "Wild Monkey Pokémon",
             "entry_text": [
                 "Its heart beats at a tenfold\n",

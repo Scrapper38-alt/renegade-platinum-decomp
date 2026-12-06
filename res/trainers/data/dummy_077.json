@@ -20,15 +20,21 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 17
+            "en_US": [
+                "What?\n",
+                "Do my eyes deceive me?\n"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 18
+            "en_US": [
+                "This child was able to best the\n",
+                "mythical Pokémon of time and space?"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 14
+            "en_US": "...Awww.\n"
         }
     ]
 }

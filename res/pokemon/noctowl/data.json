@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
     "abilities": [
         "ABILITY_TINTED_LENS",
         "ABILITY_INSOMNIA"
@@ -40,27 +43,90 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SKY_ATTACK"],
-                [1, "MOVE_MEAN_LOOK"],
-                [1, "MOVE_NASTY_PLOT"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_FORESIGHT"],
-                [1, "MOVE_PECK"],
-                [6, "MOVE_HYPNOSIS"],
-                [9, "MOVE_CONFUSION"],
-                [12, "MOVE_AIR_CUTTER"],
-                [15, "MOVE_UPROAR"],
-                [18, "MOVE_EXTRASENSORY"],
-                [22, "MOVE_PSYCHO_SHIFT"],
-                [26, "MOVE_AIR_SLASH"],
-                [30, "MOVE_REFLECT"],
-                [34, "MOVE_PSYCHIC"],
-                [38, "MOVE_ZEN_HEADBUTT"],
-                [42, "MOVE_LUNAR_DANCE"],
-                [46, "MOVE_ROOST"],
-                [50, "MOVE_DREAM_EATER"],
-                [54, "MOVE_TWISTER"]
+            [
+                1,
+                "MOVE_SKY_ATTACK"
+            ],
+            [
+                1,
+                "MOVE_MEAN_LOOK"
+            ],
+            [
+                1,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_FORESIGHT"
+            ],
+            [
+                1,
+                "MOVE_PECK"
+            ],
+            [
+                6,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                9,
+                "MOVE_CONFUSION"
+            ],
+            [
+                12,
+                "MOVE_AIR_CUTTER"
+            ],
+            [
+                15,
+                "MOVE_UPROAR"
+            ],
+            [
+                18,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                22,
+                "MOVE_PSYCHO_SHIFT"
+            ],
+            [
+                26,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                30,
+                "MOVE_REFLECT"
+            ],
+            [
+                34,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                38,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                42,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                46,
+                "MOVE_ROOST"
+            ],
+            [
+                50,
+                "MOVE_DREAM_EATER"
+            ],
+            [
+                54,
+                "MOVE_TWISTER"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -108,7 +174,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_HOOTHOOT",
     "footprint": {
         "has": true,
@@ -128,7 +194,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 3,
         "en": {
-            "name": "NOCTOWL",
+            "name": "Noctowl",
             "category": "Owl Pokémon",
             "entry_text": [
                 "Its eyes are specially developed\n",

@@ -20,15 +20,18 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 16
+            "en_US": "We have a winner...\n"
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 9
+            "en_US": "We have a winner!\n"
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 31
+            "en_US": [
+                "Heeheehee!\n",
+                "So hot, you!\n"
+            ]
         }
     ]
 }

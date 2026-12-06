@@ -7,7 +7,10 @@
         "special_attack": 38,
         "special_defense": 42
     },
-    "types": [ "TYPE_GROUND", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_GROUND",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 140,
     "base_exp_reward": 95,
     "ev_yields": {
@@ -26,30 +29,84 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_SAND_STREAM", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_SAND_STREAM",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_CURSE"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_SAND_ATTACK"],
-                [7, "MOVE_BITE"],
-                [11, "MOVE_YAWN"],
-                [15, "MOVE_SAND_TOMB"],
-                [19, "MOVE_TAKE_DOWN"],
-                [23, "MOVE_DIG"],
-                [27, "MOVE_CRUNCH"],
-                [31, "MOVE_BODY_SLAM"],
-                [35, "MOVE_SLACK_OFF"],
-                [39, "MOVE_EARTHQUAKE"],
-                [43, "MOVE_STEALTH_ROCK"],
-                [47, "MOVE_DOUBLE_EDGE"],
-                [51, "MOVE_FISSURE"],
-                [55, "MOVE_SUPERPOWER"]
+            [
+                1,
+                "MOVE_CURSE"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                7,
+                "MOVE_BITE"
+            ],
+            [
+                11,
+                "MOVE_YAWN"
+            ],
+            [
+                15,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                19,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                23,
+                "MOVE_DIG"
+            ],
+            [
+                27,
+                "MOVE_CRUNCH"
+            ],
+            [
+                31,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                35,
+                "MOVE_SLACK_OFF"
+            ],
+            [
+                39,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                43,
+                "MOVE_STEALTH_ROCK"
+            ],
+            [
+                47,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                51,
+                "MOVE_FISSURE"
+            ],
+            [
+                55,
+                "MOVE_SUPERPOWER"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -121,7 +178,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 16,
         "en": {
-            "name": "HIPPOPOTAS",
+            "name": "Hippopotas",
             "category": "Hippo Pokémon",
             "entry_text": [
                 "It shuts its nostrils tight then\n",

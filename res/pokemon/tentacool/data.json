@@ -7,7 +7,10 @@
         "special_attack": 50,
         "special_defense": 100
     },
-    "types": [ "TYPE_WATER", "TYPE_POISON" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_POISON"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 105,
     "ev_yields": {
@@ -26,30 +29,84 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_3", "EGG_GROUP_WATER_3" ],
-    "abilities": [ "ABILITY_CLEAR_BODY", "ABILITY_LIQUID_OOZE" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_3",
+        "EGG_GROUP_WATER_3"
+    ],
+    "abilities": [
+        "ABILITY_CLEAR_BODY",
+        "ABILITY_LIQUID_OOZE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POISON_STING"],
-                [1, "MOVE_SUPERSONIC"],
-                [7, "MOVE_ACID"],
-                [10, "MOVE_TOXIC_SPIKES"],
-                [13, "MOVE_WATER_PULSE"],
-                [16, "MOVE_WRAP"],
-                [19, "MOVE_MEGA_DRAIN"],
-                [22, "MOVE_BUBBLE_BEAM"],
-                [25, "MOVE_BARRIER"],
-                [28, "MOVE_POISON_JAB"],
-                [31, "MOVE_MUDDY_WATER"],
-                [34, "MOVE_SLUDGE_BOMB"],
-                [37, "MOVE_SCREECH"],
-                [40, "MOVE_GIGA_DRAIN"],
-                [43, "MOVE_HYDRO_PUMP"],
-                [46, "MOVE_WRING_OUT"]
+            [
+                1,
+                "MOVE_POISON_STING"
+            ],
+            [
+                1,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                7,
+                "MOVE_ACID"
+            ],
+            [
+                10,
+                "MOVE_TOXIC_SPIKES"
+            ],
+            [
+                13,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                16,
+                "MOVE_WRAP"
+            ],
+            [
+                19,
+                "MOVE_MEGA_DRAIN"
+            ],
+            [
+                22,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                25,
+                "MOVE_BARRIER"
+            ],
+            [
+                28,
+                "MOVE_POISON_JAB"
+            ],
+            [
+                31,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                34,
+                "MOVE_SLUDGE_BOMB"
+            ],
+            [
+                37,
+                "MOVE_SCREECH"
+            ],
+            [
+                40,
+                "MOVE_GIGA_DRAIN"
+            ],
+            [
+                43,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                46,
+                "MOVE_WRING_OUT"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -127,7 +184,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65533,
         "en": {
-            "name": "TENTACOOL",
+            "name": "Tentacool",
             "category": "Jellyfish Pokémon",
             "entry_text": [
                 "Because its body is almost entirely\n",

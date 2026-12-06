@@ -20,11 +20,17 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 31
+            "en_US": [
+                "Striking the right balance of offense\n",
+                "and defense... It’s not easy to do.\n"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 30
+            "en_US": [
+                "Ah!\n",
+                "Did Mira make a mistake?\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",

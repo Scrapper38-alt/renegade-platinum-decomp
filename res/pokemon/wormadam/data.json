@@ -7,7 +7,10 @@
         "special_attack": 110,
         "special_defense": 110
     },
-    "types": [ "TYPE_BUG", "TYPE_GRASS" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_GRASS"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 159,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_BATTLE_ARMOR",
         "ABILITY_ANTICIPATION"
@@ -37,23 +43,74 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_LEAF_STORM"],
-                [1, "MOVE_SUCKER_PUNCH"],
-                [1, "MOVE_PROTECT"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_BUG_BITE"],
-                [1, "MOVE_HIDDEN_POWER"],
-                [20, "MOVE_RAZOR_LEAF"],
-                [23, "MOVE_CONFUSION"],
-                [26, "MOVE_BUG_BUZZ"],
-                [29, "MOVE_GROWTH"],
-                [32, "MOVE_ENERGY_BALL"],
-                [35, "MOVE_PSYBEAM"],
-                [38, "MOVE_ATTRACT"],
-                [41, "MOVE_PSYCHIC"],
-                [44, "MOVE_FLAIL"],
-                [47, "MOVE_CAPTIVATE"],
-                [50, "MOVE_LEAF_STORM"]
+            [
+                1,
+                "MOVE_LEAF_STORM"
+            ],
+            [
+                1,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_PROTECT"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                1,
+                "MOVE_HIDDEN_POWER"
+            ],
+            [
+                20,
+                "MOVE_RAZOR_LEAF"
+            ],
+            [
+                23,
+                "MOVE_CONFUSION"
+            ],
+            [
+                26,
+                "MOVE_BUG_BUZZ"
+            ],
+            [
+                29,
+                "MOVE_GROWTH"
+            ],
+            [
+                32,
+                "MOVE_ENERGY_BALL"
+            ],
+            [
+                35,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                38,
+                "MOVE_ATTRACT"
+            ],
+            [
+                41,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                44,
+                "MOVE_FLAIL"
+            ],
+            [
+                47,
+                "MOVE_CAPTIVATE"
+            ],
+            [
+                50,
+                "MOVE_LEAF_STORM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -99,7 +156,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_BURMY",
     "footprint": {
         "has": false,
@@ -119,7 +176,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65524,
         "en": {
-            "name": "WORMADAM",
+            "name": "Wormadam",
             "category": "Bagworm Pokémon",
             "entry_text": [
                 "When evolving, its body takes in\n",

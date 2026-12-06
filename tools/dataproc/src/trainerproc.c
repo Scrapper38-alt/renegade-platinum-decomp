@@ -73,7 +73,7 @@ static Driver driver = {
 
         .textBanks = (TextBank[]) {
             [T_TRAINER_MESSAGES] = { .filename = "npc_trainer_messages.json", .key = 6120  },
-            [T_TRAINER_NAMES]    = { .filename = "npc_trainer_names.json",    .key = 55533 },
+            [T_TRAINER_NAMES]    = { .filename = "npc_trainer_names.json",    .key = 53262 },
             { 0 },
         },
     },
@@ -106,6 +106,9 @@ static const u16 trtblOrder[MAX_TRAINERS];
 static TrainerMessages withMessages[MAX_TRAINERS];
 static size_t          numWithMessages = 0;
 static size_t          numMessages     = 0;
+static size_t          numTrainerNames = 0;
+
+enum { RENEGADE_TRAINER_NAME_COUNT = 1201 };
 
 static void EmitTrainerScripts(void)
 {
@@ -220,48 +223,14 @@ static TrainerHeader ProcTrainer(dp_node root, size_t index)
     return header;
 }
 
-static bool IsNameCompressed(size_t trainer, u8 class)
-{
-    static const enum TrainerClass uncompressedClasses[] = {
-        TRAINER_CLASS_RIVAL,
-        TRAINER_CLASS_TOWER_TYCOON,
-        TRAINER_CLASS_HALL_MATRON,
-        TRAINER_CLASS_FACTORY_HEAD,
-        TRAINER_CLASS_ARCADE_STAR,
-        TRAINER_CLASS_CASTLE_VALET,
-    };
-
-    static const enum TrainerID uncompressedTrainers[] = {
-        TRAINER_RILEY_BATTLEGROUND,
-        TRAINER_BUCK_BATTLEGROUND,
-        TRAINER_MARLEY_BATTLEGROUND,
-        TRAINER_MIRA_BATTLEGROUND,
-        TRAINER_CHERYL_BATTLEGROUND,
-    };
-
-    for (size_t i = 0; i < NELEMS(uncompressedClasses); i++) {
-        if (uncompressedClasses[i] == class) return false;
-    }
-
-    for (size_t i = 0; i < NELEMS(uncompressedTrainers); i++) {
-        if (uncompressedTrainers[i] == trainer) return false;
-    }
-
-    return true;
-}
-
-static void ProcName(dp_node root, size_t index, u8 class, const char *stem)
+static void ProcName(dp_node root, const char *stem)
 {
     const char *name = dp_string_at(root, ".name");
     if (name == NULL) return; // error is already staged
 
-    if (!IsNameCompressed(index, class)) {
-        TextBank_PushString(T_TRAINER_NAMES, name, "NPCTrainerNames_Text_%s", stem);
-        return;
-    }
-
     char *compressed = String_Format("{TRNAME}%s", name);
     TextBank_PushString(T_TRAINER_NAMES, compressed, "NPCTrainerNames_Text_%s", stem);
+    numTrainerNames++;
     free(compressed);
 }
 
@@ -384,9 +353,14 @@ int main(int argc, char **argv)
     EmitTrainerScripts();
 
     for (EachEntry(entry, Entries_FromEnum(enumFile, "TrainerID", "TRAINER_", "%s/%s.json", baseDir))) {
-        TrainerHeader header = ProcTrainer(entry.root, entry.index);
-        ProcName(entry.root, entry.index, header.trainerType, entry.stem);
+        ProcTrainer(entry.root, entry.index);
+        ProcName(entry.root, entry.stem);
         ProcMessages(entry.root, entry.index, entry.stem);
+    }
+
+    // Renegade Platinum has 135 trailing empty trainer-name records.
+    for (size_t i = numTrainerNames; i < RENEGADE_TRAINER_NAME_COUNT; i++) {
+        TextBank_PushString(T_TRAINER_NAMES, "{TRNAME}", "NPCTrainerNames_Text_Empty_%zu", i);
     }
 
     EmitMessages();

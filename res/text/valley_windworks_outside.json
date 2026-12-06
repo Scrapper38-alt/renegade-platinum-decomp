@@ -1,5 +1,5 @@
 {
-  "key": 51110,
+  "key": 53262,
   "messages": [
     {
       "id": "ValleyWindworksOutside_Text_BattleMeForIt",
@@ -90,6 +90,64 @@
       "en_US": [
         "Valley Windworks\n",
         "Ecological, Wind-Driven Energy"
+      ]
+    },
+    {
+      "id": "ValleyWindworksOutside_Text_Imported_010",
+      "en_US": [
+        "A Pokémon appeared in response to\n",
+        "the Honey slathered on the bark!\r"
+      ]
+    },
+    {
+      "id": "ValleyWindworksOutside_Text_Imported_011",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "ValleyWindworksOutside_Text_Imported_012",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "ValleyWindworksOutside_Text_Imported_013",
+      "en_US": "But nothing appeared..."
+    },
+    {
+      "id": "ValleyWindworksOutside_Text_Imported_014",
+      "en_US": "There is a sweet scent in the air..."
+    },
+    {
+      "id": "ValleyWindworksOutside_Text_Imported_015",
+      "en_US": "Gyaoo!\r"
+    },
+    {
+      "id": "ValleyWindworksOutside_Text_Imported_016",
+      "en_US": [
+        "It’s a rift across time and space.\r",
+        "You can feel a heavy thunderstorm is\n",
+        "raging on the other side.\r",
+        "Do you want to link to the other side\n",
+        "with the Red Chain?"
+      ]
+    },
+    {
+      "id": "ValleyWindworksOutside_Text_Imported_017",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0} threw the Red Chain\n",
+        "into the rift...\r"
+      ]
+    },
+    {
+      "id": "ValleyWindworksOutside_Text_Imported_018",
+      "en_US": "...\r"
+    },
+    {
+      "id": "ValleyWindworksOutside_Text_Imported_019",
+      "en_US": [
+        "The rift across time and space\n",
+        "disappeared."
       ]
     }
   ]

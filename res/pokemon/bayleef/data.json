@@ -7,7 +7,10 @@
         "special_attack": 63,
         "special_defense": 80
     },
-    "types": [ "TYPE_GRASS", "TYPE_GRASS" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_GRASS"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 141,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_SERENE_GRACE",
         "ABILITY_OVERGROW"
@@ -37,24 +43,78 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_RAZOR_LEAF"],
-                [8, "MOVE_POISON_POWDER"],
-                [11, "MOVE_SYNTHESIS"],
-                [14, "MOVE_MAGICAL_LEAF"],
-                [16, "MOVE_GRASS_WHISTLE"],
-                [18, "MOVE_REFLECT"],
-                [18, "MOVE_LIGHT_SCREEN"],
-                [22, "MOVE_BARRAGE"],
-                [26, "MOVE_ENERGY_BALL"],
-                [30, "MOVE_SWEET_SCENT"],
-                [34, "MOVE_BODY_SLAM"],
-                [38, "MOVE_LUNAR_DANCE"],
-                [42, "MOVE_SAFEGUARD"],
-                [46, "MOVE_AROMATHERAPY"],
-                [50, "MOVE_SOLAR_BEAM"],
-                [54, "MOVE_LEAF_STORM"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_RAZOR_LEAF"
+            ],
+            [
+                8,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                11,
+                "MOVE_SYNTHESIS"
+            ],
+            [
+                14,
+                "MOVE_MAGICAL_LEAF"
+            ],
+            [
+                16,
+                "MOVE_GRASS_WHISTLE"
+            ],
+            [
+                18,
+                "MOVE_REFLECT"
+            ],
+            [
+                18,
+                "MOVE_LIGHT_SCREEN"
+            ],
+            [
+                22,
+                "MOVE_BARRAGE"
+            ],
+            [
+                26,
+                "MOVE_ENERGY_BALL"
+            ],
+            [
+                30,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                34,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                38,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                42,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                46,
+                "MOVE_AROMATHERAPY"
+            ],
+            [
+                50,
+                "MOVE_SOLAR_BEAM"
+            ],
+            [
+                54,
+                "MOVE_LEAF_STORM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -124,7 +184,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 7,
         "en": {
-            "name": "BAYLEEF",
+            "name": "Bayleef",
             "category": "Leaf Pokémon",
             "entry_text": [
                 "The buds that ring its neck give\n",

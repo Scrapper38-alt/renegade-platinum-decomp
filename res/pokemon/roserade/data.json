@@ -7,7 +7,10 @@
         "special_attack": 125,
         "special_defense": 105
     },
-    "types": [ "TYPE_GRASS", "TYPE_POISON" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_POISON"
+    ],
     "catch_rate": 75,
     "base_exp_reward": 204,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FAIRY", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_FAIRY",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_TECHNICIAN",
         "ABILITY_NATURAL_CURE"
@@ -37,12 +43,30 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_WEATHER_BALL"],
-                [1, "MOVE_POISON_STING"],
-                [1, "MOVE_MEGA_DRAIN"],
-                [1, "MOVE_MAGICAL_LEAF"],
-                [1, "MOVE_SWEET_SCENT"],
-                [53, "MOVE_LEAF_STORM"]
+            [
+                1,
+                "MOVE_WEATHER_BALL"
+            ],
+            [
+                1,
+                "MOVE_POISON_STING"
+            ],
+            [
+                1,
+                "MOVE_MEGA_DRAIN"
+            ],
+            [
+                1,
+                "MOVE_MAGICAL_LEAF"
+            ],
+            [
+                1,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                53,
+                "MOVE_LEAF_STORM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -87,7 +111,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_BUDEW",
     "footprint": {
         "has": true,
@@ -107,7 +131,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 16,
         "en": {
-            "name": "ROSERADE",
+            "name": "Roserade",
             "category": "Bouquet Pokémon",
             "entry_text": [
                 "Each of its hands contains\n",

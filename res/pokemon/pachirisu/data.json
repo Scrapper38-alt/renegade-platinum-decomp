@@ -7,7 +7,10 @@
         "special_attack": 80,
         "special_defense": 90
     },
-    "types": [ "TYPE_ELECTRIC", "TYPE_ELECTRIC" ],
+    "types": [
+        "TYPE_ELECTRIC",
+        "TYPE_ELECTRIC"
+    ],
     "catch_rate": 200,
     "base_exp_reward": 120,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 100,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FAIRY" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FAIRY"
+    ],
     "abilities": [
         "ABILITY_VOLT_ABSORB",
         "ABILITY_PICKUP"
@@ -37,24 +43,78 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_BIDE"],
-                [5, "MOVE_QUICK_ATTACK"],
-                [9, "MOVE_CHARM"],
-                [13, "MOVE_SPARK"],
-                [15, "MOVE_ENDURE"],
-                [17, "MOVE_CHARGE_BEAM"],
-                [19, "MOVE_HYPER_FANG"],
-                [23, "MOVE_SWIFT"],
-                [25, "MOVE_DISCHARGE"],
-                [27, "MOVE_UPROAR"],
-                [29, "MOVE_SWEET_KISS"],
-                [33, "MOVE_THUNDER_WAVE"],
-                [35, "MOVE_THUNDERBOLT"],
-                [37, "MOVE_FAKE_TEARS"],
-                [39, "MOVE_SUPER_FANG"],
-                [43, "MOVE_THUNDER"],
-                [45, "MOVE_LAST_RESORT"]
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_BIDE"
+            ],
+            [
+                5,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                9,
+                "MOVE_CHARM"
+            ],
+            [
+                13,
+                "MOVE_SPARK"
+            ],
+            [
+                15,
+                "MOVE_ENDURE"
+            ],
+            [
+                17,
+                "MOVE_CHARGE_BEAM"
+            ],
+            [
+                19,
+                "MOVE_HYPER_FANG"
+            ],
+            [
+                23,
+                "MOVE_SWIFT"
+            ],
+            [
+                25,
+                "MOVE_DISCHARGE"
+            ],
+            [
+                27,
+                "MOVE_UPROAR"
+            ],
+            [
+                29,
+                "MOVE_SWEET_KISS"
+            ],
+            [
+                33,
+                "MOVE_THUNDER_WAVE"
+            ],
+            [
+                35,
+                "MOVE_THUNDERBOLT"
+            ],
+            [
+                37,
+                "MOVE_FAKE_TEARS"
+            ],
+            [
+                39,
+                "MOVE_SUPER_FANG"
+            ],
+            [
+                43,
+                "MOVE_THUNDER"
+            ],
+            [
+                45,
+                "MOVE_LAST_RESORT"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -109,7 +169,7 @@
             "MOVE_FLAIL"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_PACHIRISU",
     "footprint": {
         "has": true,
@@ -129,7 +189,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 23,
         "en": {
-            "name": "PACHIRISU",
+            "name": "Pachirisu",
             "category": "EleSquirrel Pokémon",
             "entry_text": [
                 "A pair may be seen rubbing their\n",

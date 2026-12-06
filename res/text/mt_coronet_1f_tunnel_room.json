@@ -1,5 +1,5 @@
 {
-  "key": 24582,
+  "key": 53262,
   "messages": [
     {
       "id": "MtCoronet1FTunnelRoom_Text_ImHopelesslyLost",
@@ -9,6 +9,147 @@
         "Please don’t pay attention to a lowly\n",
         "grunt like me without any Pokémon!"
       ]
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_001",
+      "en_US": [
+        "Mt. Coronet holds the keys to all of\n",
+        "Team Galactic’s plans!"
+      ]
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_002",
+      "en_US": [
+        "Team Galactic are doing research here!\n",
+        "Get lost, kid!"
+      ]
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_003",
+      "en_US": [
+        "Are you hiking up Mt. Coronet?\n",
+        "It’s very chilly, isn’t it?\r",
+        "Oh, your Pokémon are injured.\n",
+        "Let me heal them for you.\r"
+      ]
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_004",
+      "en_US": [
+        "It’s important to be fit and healthy\n",
+        "when climbing up a mountain!"
+      ]
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_005",
+      "en_US": "Gyaoo!\r"
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_006",
+      "en_US": [
+        "It’s a rift across time and space.\r",
+        "You can feel a harsh blizzard passing\n",
+        "through from the other side.\r",
+        "Do you want to link to the other side\n",
+        "with the Red Chain?"
+      ]
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_007",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0} threw the Red Chain\n",
+        "into the rift...\r"
+      ]
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_008",
+      "en_US": "...\r"
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_009",
+      "en_US": "ARTICUNO fled back into the rift."
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_010",
+      "en_US": [
+        "The rift across time and space\n",
+        "disappeared."
+      ]
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_011",
+      "en_US": [
+        "It’s a rift across time and space.\r",
+        "You can feel scorching embers passing\n",
+        "through from the other side.\r",
+        "Do you want to link to the other side\n",
+        "with the Red Chain?"
+      ]
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_012",
+      "en_US": [
+        "It’s a rift across time and space.\r",
+        "You can feel a mystical presence\n",
+        "from the other side.\r",
+        "Do you want to link to the other side\n",
+        "with the Red Chain?"
+      ]
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_013",
+      "en_US": [
+        "Hello, child. Have you ever heard of\n",
+        "the three legendary birds of Kanto?\r",
+        "ARTICUNO, who appears to doomed\n",
+        "people that are lost in icy mountains.\r",
+        "ZAPDOS, who appears from clouds while\n",
+        "dropping enormous lightning bolts.\r",
+        "MOLTRES, who scatters embers with\n",
+        "every flap of its wings.\r",
+        "There’s also a fourth legendary, who\n",
+        "mediates between these three titans.\f",
+        "The guardian of the sea.\r",
+        "In fact, there’s a legendary artifact\n",
+        "known as the Silver Wing, said to be\f",
+        "a feather from that very guardian.\r",
+        "I’d be very interested to see it\n",
+        "in person. Fufufu."
+      ]
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_014",
+      "en_US": "Gyaaas!\r"
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_015",
+      "en_US": "Gyararoooah!\r"
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_016",
+      "en_US": [
+        "It’s a rift across time and space.\r",
+        "You can feel spray from a stormy sea\n",
+        "passing through from the other side.\r",
+        "Do you want to link to the other side\n",
+        "with the Red Chain?"
+      ]
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_017",
+      "en_US": "The Blue Orb is reacting...\r"
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_018",
+      "en_US": [
+        "Nothing happened...\r",
+        "You may need something else to link to\n",
+        "the other side of this rift."
+      ]
+    },
+    {
+      "id": "MtCoronet1FTunnelRoom_Text_Imported_019",
+      "en_US": "The Silver Wing is reacting...\r"
     }
   ]
 }

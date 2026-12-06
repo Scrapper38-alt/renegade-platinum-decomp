@@ -7,7 +7,10 @@
         "special_attack": 65,
         "special_defense": 80
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 143,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_WATER_1" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_WATER_1"
+    ],
     "abilities": [
         "ABILITY_RAIN_DISH",
         "ABILITY_TORRENT"
@@ -37,23 +43,74 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_TAIL_WHIP"],
-                [5, "MOVE_WATER_GUN"],
-                [8, "MOVE_WITHDRAW"],
-                [11, "MOVE_BUBBLE"],
-                [14, "MOVE_BITE"],
-                [16, "MOVE_YAWN"],
-                [18, "MOVE_RAPID_SPIN"],
-                [22, "MOVE_WATER_PULSE"],
-                [26, "MOVE_PROTECT"],
-                [30, "MOVE_MUDDY_WATER"],
-                [34, "MOVE_IRON_DEFENSE"],
-                [38, "MOVE_SKULL_BASH"],
-                [42, "MOVE_AQUA_TAIL"],
-                [46, "MOVE_RAIN_DANCE"],
-                [50, "MOVE_HYDRO_PUMP"],
-                [54, "MOVE_WATER_SPOUT"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                5,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                8,
+                "MOVE_WITHDRAW"
+            ],
+            [
+                11,
+                "MOVE_BUBBLE"
+            ],
+            [
+                14,
+                "MOVE_BITE"
+            ],
+            [
+                16,
+                "MOVE_YAWN"
+            ],
+            [
+                18,
+                "MOVE_RAPID_SPIN"
+            ],
+            [
+                22,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                26,
+                "MOVE_PROTECT"
+            ],
+            [
+                30,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                34,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                38,
+                "MOVE_SKULL_BASH"
+            ],
+            [
+                42,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                46,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                50,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                54,
+                "MOVE_WATER_SPOUT"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -127,7 +184,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 17,
         "en": {
-            "name": "WARTORTLE",
+            "name": "Wartortle",
             "category": "Turtle Pokémon",
             "entry_text": [
                 "It is said to live 10,000 years.\n",

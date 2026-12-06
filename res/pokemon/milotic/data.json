@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_ERRATIC",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_DRAGON" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_DRAGON"
+    ],
     "abilities": [
         "ABILITY_MARVEL_SCALE",
         "ABILITY_CUTE_CHARM"
@@ -40,27 +43,90 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_WRAP"],
-                [1, "MOVE_WATER_GUN"],
-                [1, "MOVE_WATER_SPORT"],
-                [5, "MOVE_REFRESH"],
-                [7, "MOVE_TICKLE"],
-                [9, "MOVE_MIST_BALL"],
-                [11, "MOVE_CAPTIVATE"],
-                [13, "MOVE_WATER_PULSE"],
-                [15, "MOVE_AQUA_RING"],
-                [18, "MOVE_CONFUSE_RAY"],
-                [21, "MOVE_DRAGON_BREATH"],
-                [24, "MOVE_AQUA_TAIL"],
-                [27, "MOVE_RECOVER"],
-                [30, "MOVE_HYPNOSIS"],
-                [33, "MOVE_ATTRACT"],
-                [36, "MOVE_LUNAR_DANCE"],
-                [39, "MOVE_DRAGON_PULSE"],
-                [42, "MOVE_RAIN_DANCE"],
-                [45, "MOVE_SAFEGUARD"],
-                [48, "MOVE_MIRROR_COAT"],
-                [51, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_WRAP"
+            ],
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                1,
+                "MOVE_WATER_SPORT"
+            ],
+            [
+                5,
+                "MOVE_REFRESH"
+            ],
+            [
+                7,
+                "MOVE_TICKLE"
+            ],
+            [
+                9,
+                "MOVE_MIST_BALL"
+            ],
+            [
+                11,
+                "MOVE_CAPTIVATE"
+            ],
+            [
+                13,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                15,
+                "MOVE_AQUA_RING"
+            ],
+            [
+                18,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                21,
+                "MOVE_DRAGON_BREATH"
+            ],
+            [
+                24,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                27,
+                "MOVE_RECOVER"
+            ],
+            [
+                30,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                33,
+                "MOVE_ATTRACT"
+            ],
+            [
+                36,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                39,
+                "MOVE_DRAGON_PULSE"
+            ],
+            [
+                42,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                45,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                48,
+                "MOVE_MIRROR_COAT"
+            ],
+            [
+                51,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -106,7 +172,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_FEEBAS",
     "footprint": {
         "has": false,
@@ -126,7 +192,7 @@
         "trainer_pos_m": 15,
         "pokemon_pos_m": 3,
         "en": {
-            "name": "MILOTIC",
+            "name": "Milotic",
             "category": "Tender Pokémon",
             "entry_text": [
                 "Its lovely scales are described as\n",

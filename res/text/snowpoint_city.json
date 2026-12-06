@@ -1,5 +1,5 @@
 {
-  "key": 18355,
+  "key": 53262,
   "messages": [
     {
       "id": "SnowpointCity_Text_OnlyChosenMayEnterTemple",
@@ -70,7 +70,7 @@
         "I want to take a look around in the\n",
         "Snowpoint Temple.\r",
         "But only really tough Trainers are\n",
-        "allowed inside."
+        "allowed inside..."
       ]
     },
     {
@@ -186,6 +186,294 @@
         "Snowpoint City Pokémon Gym\n",
         "Leader: Candice\f",
         "The Diamond Dust Girl!"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_020",
+      "en_US": [
+        "Welcome to Snowpoint, Champ-to-be!\n",
+        "It’s chilly, but it’s a sight to see.\r",
+        "You’ve probably noticed the tremors\n",
+        "happening around the city, right?\r",
+        "Snowpoint’s Gym Leader is currently\n",
+        "dealing with the source of them.\r",
+        "The Gym Leaders in Sinnoh sure are a\n",
+        "busy bunch, huh?\r",
+        "Candice went to the Snowpoint Temple,\n",
+        "located at the north end of the city.\r",
+        "You’re welcome to go look for her if\n",
+        "you’re desperate to get your Badge.\r",
+        "But... don’t get too relaxed.\n",
+        "Access to the temple  is restricted.\r",
+        "You won’t be allowed to enter unless\n",
+        "you prove your strength!"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_021",
+      "en_US": [
+        "Palmer: Ah! If it isn’t {STRVAR_1 3, 0, 0}!\n",
+        "It’s been a long time!\r",
+        "How are you? And {STRVAR_1 3, 1, 0}, too?\n",
+        "Are you both doing well?\r",
+        "Hm? Why am I here? Well...\r",
+        "There’s a legendary Pokémon slumbering\n",
+        "inside the Snowpoint Temple.\r",
+        "Or at least, it’s supposed to be...\n",
+        "But it’s starting to wake up.\r",
+        "It’s the reason these tremors keep\n",
+        "happening within the city.\r",
+        "I have some experience with legendary\n",
+        "Pokémon like the one in the temple.\r",
+        "So I was asked to help subdue it and\n",
+        "get things under control.\r",
+        "It helps that there’s a boat service\n",
+        "between here and the Battle Zone.\r"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_022",
+      "en_US": [
+        "Palmer: So, {STRVAR_1 3, 0, 0}, you’re looking to\n",
+        "enter the Snowpoint Temple yourself?\r",
+        "This town has a custom that only\n",
+        "worthy Trainers may enter the temple.\r",
+        "How about I test your bond with your\n",
+        "Pokémon, and see if you’re worthy?"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_023",
+      "en_US": [
+        "Palmer: Wonderful!\n",
+        "Now, show me your skill as a Trainer!\r",
+        "And in return, I’ll show you what it\n",
+        "means to face a legendary Pokémon!\r"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_024",
+      "en_US": [
+        "Palmer: I won’t take no for an answer!\n",
+        "Now, show me your skill as a Trainer!\r",
+        "And in return, I’ll show you what it\n",
+        "means to face a legendary Pokémon!\r"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_025",
+      "en_US": [
+        "Palmer: A magnificent bout that was!\n",
+        "I feel inspired in my heart!\r",
+        "Don’t worry about your loss, {STRVAR_1 3, 0, 0}.\r",
+        "I’m satisfied to see that you’re\n",
+        "growing into a spectacular Trainer!\r"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_026",
+      "en_US": [
+        "Palmer: Bravo! That was fantastic!\n",
+        "I feel inspired in my heart!\r",
+        "I’m very impressed by your win, {STRVAR_1 3, 0, 0}!\r",
+        "I’m satisfied to see that you’re\n",
+        "growing into a spectacular Trainer!\r"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_027",
+      "en_US": [
+        "Palmer: I want you and {STRVAR_1 3, 1, 0} to\n",
+        "both keep rising to the top, {STRVAR_1 3, 0, 0}!\r",
+        "Now, here’s a gift for you so that\n",
+        "you can literally rise up!\r"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_028",
+      "en_US": [
+        "Palmer: That HM contains Rock Climb.\r",
+        "It’ll allow you to scale sheer cliffs\n",
+        "once you get the Icicle Badge.\r"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_029",
+      "en_US": [
+        "Palmer: So, did you see the legendary\n",
+        "Pokémon I battle with during our bout?\r",
+        "REGIGIGAS, HEATRAN and CRESSELIA...\r",
+        "They’re all Pokémon of legend, and\n",
+        "unbelievably rare to find in the wild.\r",
+        "However, there’s one right here.\n",
+        "Inside the temple is a REGIGIGAS.\r",
+        "And after our battle, I think you\n",
+        "might be up to the task, {STRVAR_1 3, 0, 0}.\r",
+        "Go inside the temple, and help the\n",
+        "Gym Leader subdue REGIGIGAS.\r",
+        "Or, if you’re feeling brave...\n",
+        "You can even try and catch it!\r"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_030",
+      "en_US": [
+        "Palmer: I need to get back to my\n",
+        "usual place in the Battle Zone.\r",
+        "I wish you the best of luck!\r",
+        "And please tell {STRVAR_1 3, 1, 0} I said hello.\n",
+        "I would have liked to see him, too.\r",
+        "OK, see you, {STRVAR_1 3, 0, 0}!\r",
+        "I’ll look forward to a no holds barred\n",
+        "battle in the future!\r"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_031",
+      "en_US": [
+        "Brrr... This snowbound town is always\n",
+        "freezing cold.\r",
+        "But these tremors... They’re abnormal.\n",
+        "It’s honestly very strange."
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_032",
+      "en_US": [
+        "There is nothing exceptional here.\n",
+        "Well, normally...\r",
+        "But these earthquakes keep happening!\n",
+        "It’s making the city stand out!"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_033",
+      "en_US": [
+        "I want to take a look around in the\n",
+        "Snowpoint Temple.\r",
+        "But it’s off-limits to civilians right\n",
+        "now because of these tremors.\r",
+        "But even then, they usually only\n",
+        "allow strong Trainers to enter."
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_034",
+      "en_US": [
+        "Candice is teaching me about Pokémon.\r",
+        "You know, she went to Snowpoint Temple\n",
+        "to try and stop these tremors.\r",
+        "She’s an amazing person, right?\n",
+        "I’m glad to have her as a teacher."
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_035",
+      "en_US": [
+        "Your scarf looks nice and warm...\r",
+        "You were expecting a cosy walk in\n",
+        "this snowy town, right?\r",
+        "On a normal day, it’s very pleasant.\r",
+        "But because the ground is shaking,\n",
+        "it isn’t very appealing right now...\r",
+        "They’re saying something is up with a\n",
+        "Pokémon that sleeps inside the temple."
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_036",
+      "en_US": [
+        "Only the strong may enter the\n",
+        "Snowpoint Temple.\r",
+        "Do you wish to prove your strength\n",
+        "to us in a battle?"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_037",
+      "en_US": [
+        "Very well.\n",
+        "Let the battle begin.\r"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_038",
+      "en_US": [
+        "You are indeed strong.\n",
+        "Then you may enter.\r",
+        "We would be grateful if you could\n",
+        "assist with handling the chaos in the\f",
+        "basement of the temple.\r"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_039",
+      "en_US": [
+        "I’m the Ice-type Master!\n",
+        "I aim to find the ultimate Ice-type!\r"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_040",
+      "en_US": [
+        "Come at me with only a {COLOR 1}single Pokémon{COLOR 0}\n",
+        "in your party if you want to battle me.\r",
+        "Oh, and there’s one other condition...\n",
+        "That Pokémon must be an {COLOR 1}Ice-type{COLOR 0}!"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_041",
+      "en_US": [
+        "Your Ice-type looks pretty strong!\r",
+        "Should we find out who has the\n",
+        "ultimate Ice-type Pokémon?"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_042",
+      "en_US": "Time for an Ice-type battle!\r"
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_043",
+      "en_US": [
+        "Oh, wow.\r",
+        "It seems the ultimate Ice-type\n",
+        "Pokémon belongs to you!\r",
+        "That means you are the rightful owner\n",
+        "of this precious item!\r"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_044",
+      "en_US": [
+        "The ultimate Ice-type Pokémon\n",
+        "belongs to me!\r",
+        "But I’m always ready for another\n",
+        "Ice-type battle."
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_045",
+      "en_US": [
+        "Thank you for a great Ice-type\n",
+        "Pokémon battle."
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_046",
+      "en_US": [
+        "Hmm...\n",
+        "Do you feel like you can’t win?"
+      ]
+    },
+    {
+      "id": "SnowpointCity_Text_Imported_047",
+      "en_US": [
+        "Hmm...\n",
+        "You only have one Pokémon.\r",
+        "I’m sorry, but you’ll need at least\n",
+        "two Pokémon to battle us."
       ]
     }
   ]

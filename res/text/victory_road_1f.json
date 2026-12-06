@@ -1,5 +1,5 @@
 {
-  "key": 41986,
+  "key": 53262,
   "messages": [
     {
       "id": "VictoryRoad1F_Text_AimForPokemonLeague",
@@ -62,6 +62,48 @@
     {
       "id": "VictoryRoad1F_Text_Dummy12",
       "garbage": 11
+    },
+    {
+      "id": "VictoryRoad1F_Text_Imported_013",
+      "en_US": [
+        "Let me size you up...\r",
+        "...\n",
+        "...\r",
+        "You’re not quite ready yet.\r",
+        "Have you been to Route 224?\n",
+        "It’s through a passage to the east.\f",
+        "You can hone your skills there."
+      ]
+    },
+    {
+      "id": "VictoryRoad1F_Text_Imported_014",
+      "en_US": "Hold it!\r"
+    },
+    {
+      "id": "VictoryRoad1F_Text_Imported_015",
+      "en_US": [
+        "Let me size you up...\r",
+        "...\n",
+        "...\r",
+        "You’re not quite ready yet.\r",
+        "Have you been to Route 224?\n",
+        "It’s through a passage to the east.\f",
+        "You can hone your skills there.\r"
+      ]
+    },
+    {
+      "id": "VictoryRoad1F_Text_Imported_016",
+      "en_US": [
+        "Hello, Trainer!\n",
+        "Allow me heal your Pokémon.\r"
+      ]
+    },
+    {
+      "id": "VictoryRoad1F_Text_Imported_017",
+      "en_US": [
+        "Good luck with your challenge!\n",
+        "You can do it!"
+      ]
     }
   ]
 }

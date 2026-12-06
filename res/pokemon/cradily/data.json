@@ -7,7 +7,10 @@
         "special_attack": 81,
         "special_defense": 107
     },
-    "types": [ "TYPE_ROCK", "TYPE_GRASS" ],
+    "types": [
+        "TYPE_ROCK",
+        "TYPE_GRASS"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 199,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_ERRATIC",
-    "egg_groups": [ "EGG_GROUP_WATER_3", "EGG_GROUP_WATER_3" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_3",
+        "EGG_GROUP_WATER_3"
+    ],
     "abilities": [
         "ABILITY_SUCTION_CUPS",
         "ABILITY_STORM_DRAIN"
@@ -37,25 +43,82 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POWER_WHIP"],
-                [1, "MOVE_ASTONISH"],
-                [6, "MOVE_ACID"],
-                [9, "MOVE_INGRAIN"],
-                [12, "MOVE_CONFUSE_RAY"],
-                [15, "MOVE_ANCIENT_POWER"],
-                [18, "MOVE_BARRIER"],
-                [21, "MOVE_ROCK_SLIDE"],
-                [24, "MOVE_GIGA_DRAIN"],
-                [27, "MOVE_GASTRO_ACID"],
-                [31, "MOVE_AMNESIA"],
-                [35, "MOVE_EARTH_POWER"],
-                [39, "MOVE_RECOVER"],
-                [43, "MOVE_ENERGY_BALL"],
-                [47, "MOVE_MIRROR_COAT"],
-                [51, "MOVE_STOCKPILE"],
-                [51, "MOVE_SPIT_UP"],
-                [51, "MOVE_SWALLOW"],
-                [55, "MOVE_WRING_OUT"]
+            [
+                1,
+                "MOVE_POWER_WHIP"
+            ],
+            [
+                1,
+                "MOVE_ASTONISH"
+            ],
+            [
+                6,
+                "MOVE_ACID"
+            ],
+            [
+                9,
+                "MOVE_INGRAIN"
+            ],
+            [
+                12,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                15,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                18,
+                "MOVE_BARRIER"
+            ],
+            [
+                21,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                24,
+                "MOVE_GIGA_DRAIN"
+            ],
+            [
+                27,
+                "MOVE_GASTRO_ACID"
+            ],
+            [
+                31,
+                "MOVE_AMNESIA"
+            ],
+            [
+                35,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                39,
+                "MOVE_RECOVER"
+            ],
+            [
+                43,
+                "MOVE_ENERGY_BALL"
+            ],
+            [
+                47,
+                "MOVE_MIRROR_COAT"
+            ],
+            [
+                51,
+                "MOVE_STOCKPILE"
+            ],
+            [
+                51,
+                "MOVE_SPIT_UP"
+            ],
+            [
+                51,
+                "MOVE_SWALLOW"
+            ],
+            [
+                55,
+                "MOVE_WRING_OUT"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -104,7 +167,7 @@
             "MOVE_SEED_BOMB"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_LILEEP",
     "footprint": {
         "has": true,
@@ -124,7 +187,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 6,
         "en": {
-            "name": "CRADILY",
+            "name": "Cradily",
             "category": "Barnacle Pokémon",
             "entry_text": [
                 "It lives in the shallows of warm\n",

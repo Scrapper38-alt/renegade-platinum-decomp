@@ -7,7 +7,10 @@
         "special_attack": 75,
         "special_defense": 150
     },
-    "types": [ "TYPE_STEEL", "TYPE_STEEL" ],
+    "types": [
+        "TYPE_STEEL",
+        "TYPE_STEEL"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 215,
     "ev_yields": {
@@ -26,32 +29,92 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_CLEAR_BODY", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_CLEAR_BODY",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GRAY",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_EXPLOSION"],
-                [1, "MOVE_STOMP"],
-                [1, "MOVE_SAND_TOMB"],
-                [6, "MOVE_METAL_CLAW"],
-                [10, "MOVE_CHARGE_BEAM"],
-                [14, "MOVE_BLOCK"],
-                [18, "MOVE_CURSE"],
-                [22, "MOVE_ANCIENT_POWER"],
-                [26, "MOVE_IRON_DEFENSE"],
-                [26, "MOVE_AMNESIA"],
-                [30, "MOVE_HAMMER_ARM"],
-                [34, "MOVE_LOCK_ON"],
-                [34, "MOVE_ZAP_CANNON"],
-                [38, "MOVE_GRAVITY"],
-                [42, "MOVE_IRON_HEAD"],
-                [42, "MOVE_FLASH_CANNON"],
-                [46, "MOVE_SUPERPOWER"],
-                [50, "MOVE_HYPER_BEAM"]
+            [
+                1,
+                "MOVE_EXPLOSION"
+            ],
+            [
+                1,
+                "MOVE_STOMP"
+            ],
+            [
+                1,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                6,
+                "MOVE_METAL_CLAW"
+            ],
+            [
+                10,
+                "MOVE_CHARGE_BEAM"
+            ],
+            [
+                14,
+                "MOVE_BLOCK"
+            ],
+            [
+                18,
+                "MOVE_CURSE"
+            ],
+            [
+                22,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                26,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                26,
+                "MOVE_AMNESIA"
+            ],
+            [
+                30,
+                "MOVE_HAMMER_ARM"
+            ],
+            [
+                34,
+                "MOVE_LOCK_ON"
+            ],
+            [
+                34,
+                "MOVE_ZAP_CANNON"
+            ],
+            [
+                38,
+                "MOVE_GRAVITY"
+            ],
+            [
+                42,
+                "MOVE_IRON_HEAD"
+            ],
+            [
+                42,
+                "MOVE_FLASH_CANNON"
+            ],
+            [
+                46,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                50,
+                "MOVE_HYPER_BEAM"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -108,7 +171,7 @@
             "MOVE_MAGNET_RISE"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_REGISTEEL",
     "footprint": {
         "has": true,
@@ -128,7 +191,7 @@
         "trainer_pos_m": 14,
         "pokemon_pos_m": 4,
         "en": {
-            "name": "REGISTEEL",
+            "name": "Registeel",
             "category": "Iron Pokémon",
             "entry_text": [
                 "Tempered by pressure underground\n",

@@ -1,5 +1,5 @@
 {
-  "key": 40604,
+  "key": 53262,
   "messages": [
     {
       "id": "Route201_Text_TooSlow",
@@ -493,10 +493,8 @@
         "faints and can’t battle anymore.\r",
         "If a Pokémon’s HP gets low, you\n",
         "should heal it with a Potion.\r",
-        "Here, let me give you a Potion as\n",
-        "a free sample. First one’s free!\r",
-        "It will automatically go in the\n",
-        "Medicine Pocket of your Bag.\r"
+        "Here, let me give you some Potions\n",
+        "as a free sample.\r"
       ]
     },
     {
@@ -552,6 +550,18 @@
         "By talking to people, you will get\n",
         "invaluable information and advice."
       ]
+    },
+    {
+      "id": "Route201_Text_Imported_063",
+      "en_US": "PACHIRISU: Pachipachi pacchipachii!\r"
+    },
+    {
+      "id": "Route201_Text_Imported_064",
+      "en_US": "Myuu."
+    },
+    {
+      "id": "Route201_Text_Imported_065",
+      "en_US": "Myuu...\r"
     }
   ]
 }

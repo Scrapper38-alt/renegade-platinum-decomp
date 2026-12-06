@@ -1,5 +1,5 @@
 {
-  "key": 5138,
+  "key": 53262,
   "messages": [
     {
       "id": "SandgemTownCounterpartHouse2F_Text_PlayerCheckedPCScreen",
@@ -10,6 +10,23 @@
         "Adventure Rule No. 2\n",
         "Record your progress with SAVE.\r",
         "There is nothing else on here..."
+      ]
+    },
+    {
+      "id": "SandgemTownCounterpartHouse2F_Text_Imported_001",
+      "en_US": [
+        "Dawn: Hmm...\n",
+        "I wonder if that would work...\r"
+      ]
+    },
+    {
+      "id": "SandgemTownCounterpartHouse2F_Text_Imported_002",
+      "en_US": [
+        "Dawn: Hi, {STRVAR_1 3, 0, 0}!\r",
+        "I was just doing some research about\n",
+        "Pokémon battles.\r",
+        "You have great timing, actually.\n",
+        "Would you have a battle with me?"
       ]
     }
   ]

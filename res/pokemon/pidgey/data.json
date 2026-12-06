@@ -7,7 +7,10 @@
         "special_attack": 50,
         "special_defense": 35
     },
-    "types": [ "TYPE_NORMAL", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 55,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
-    "abilities": [ "ABILITY_KEEN_EYE", "ABILITY_TANGLED_FEET" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
+    "abilities": [
+        "ABILITY_KEEN_EYE",
+        "ABILITY_TANGLED_FEET"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_SAND_ATTACK"],
-                [1, "MOVE_GUST"],
-                [6, "MOVE_QUICK_ATTACK"],
-                [9, "MOVE_WING_ATTACK"],
-                [12, "MOVE_SWIFT"],
-                [15, "MOVE_AIR_CUTTER"],
-                [18, "MOVE_FEATHER_DANCE"],
-                [21, "MOVE_UPROAR"],
-                [24, "MOVE_AIR_SLASH"],
-                [27, "MOVE_AGILITY"],
-                [30, "MOVE_ROOST"],
-                [33, "MOVE_WHIRLWIND"],
-                [36, "MOVE_TAILWIND"],
-                [39, "MOVE_MIRROR_MOVE"],
-                [42, "MOVE_TWISTER"],
-                [45, "MOVE_BRAVE_BIRD"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                1,
+                "MOVE_GUST"
+            ],
+            [
+                6,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                9,
+                "MOVE_WING_ATTACK"
+            ],
+            [
+                12,
+                "MOVE_SWIFT"
+            ],
+            [
+                15,
+                "MOVE_AIR_CUTTER"
+            ],
+            [
+                18,
+                "MOVE_FEATHER_DANCE"
+            ],
+            [
+                21,
+                "MOVE_UPROAR"
+            ],
+            [
+                24,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                27,
+                "MOVE_AGILITY"
+            ],
+            [
+                30,
+                "MOVE_ROOST"
+            ],
+            [
+                33,
+                "MOVE_WHIRLWIND"
+            ],
+            [
+                36,
+                "MOVE_TAILWIND"
+            ],
+            [
+                39,
+                "MOVE_MIRROR_MOVE"
+            ],
+            [
+                42,
+                "MOVE_TWISTER"
+            ],
+            [
+                45,
+                "MOVE_BRAVE_BIRD"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -127,7 +187,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 31,
         "en": {
-            "name": "PIDGEY",
+            "name": "Pidgey",
             "category": "Tiny Bird Pokémon",
             "entry_text": [
                 "It is docile and prefers to avoid\n",
@@ -147,7 +207,10 @@
         "de": {
             "name": "TAUBSI",
             "category": "Kleinvogel",
-            "entry_text": [ "Reizt man dieses an sich gutm\u00fctige\n", "Pok\u00e9mon, wehrt es sich w\u00fctend." ]
+            "entry_text": [
+                "Reizt man dieses an sich gutmütige\n",
+                "Pokémon, wehrt es sich wütend."
+            ]
         },
         "it": {
             "name": "PIDGEY",

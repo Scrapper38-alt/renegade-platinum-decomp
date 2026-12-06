@@ -7,7 +7,10 @@
         "special_attack": 92,
         "special_defense": 82
     },
-    "types": [ "TYPE_WATER", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 75,
     "base_exp_reward": 176,
     "ev_yields": {
@@ -26,35 +29,101 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_AMORPHOUS" ],
-    "abilities": [ "ABILITY_STICKY_HOLD", "ABILITY_STORM_DRAIN" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_AMORPHOUS"
+    ],
+    "abilities": [
+        "ABILITY_STICKY_HOLD",
+        "ABILITY_STORM_DRAIN"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PURPLE",
     "flip_sprite": false,
     "icon_palette": [
-        [ "base", 0 ],
-        [ "east_sea", 0 ]
+        [
+            "base",
+            0
+        ],
+        [
+            "east_sea",
+            0
+        ]
     ],
     "learnset": {
         "by_level": [
-                [1, "MOVE_MUD_SLAP"],
-                [1, "MOVE_MUD_SPORT"],
-                [7, "MOVE_HARDEN"],
-                [10, "MOVE_WATER_PULSE"],
-                [13, "MOVE_MUD_BOMB"],
-                [16, "MOVE_HIDDEN_POWER"],
-                [19, "MOVE_SLUDGE"],
-                [22, "MOVE_WHIRLPOOL"],
-                [25, "MOVE_RAIN_DANCE"],
-                [28, "MOVE_EARTH_POWER"],
-                [30, "MOVE_SLUDGE_BOMB"],
-                [32, "MOVE_MUDDY_WATER"],
-                [36, "MOVE_BODY_SLAM"],
-                [40, "MOVE_MIRROR_COAT"],
-                [40, "MOVE_COUNTER"],
-                [44, "MOVE_AMNESIA"],
-                [44, "MOVE_ACID_ARMOR"],
-                [48, "MOVE_RECOVER"]
+            [
+                1,
+                "MOVE_MUD_SLAP"
+            ],
+            [
+                1,
+                "MOVE_MUD_SPORT"
+            ],
+            [
+                7,
+                "MOVE_HARDEN"
+            ],
+            [
+                10,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                13,
+                "MOVE_MUD_BOMB"
+            ],
+            [
+                16,
+                "MOVE_HIDDEN_POWER"
+            ],
+            [
+                19,
+                "MOVE_SLUDGE"
+            ],
+            [
+                22,
+                "MOVE_WHIRLPOOL"
+            ],
+            [
+                25,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                28,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                30,
+                "MOVE_SLUDGE_BOMB"
+            ],
+            [
+                32,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                36,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                40,
+                "MOVE_MIRROR_COAT"
+            ],
+            [
+                40,
+                "MOVE_COUNTER"
+            ],
+            [
+                44,
+                "MOVE_AMNESIA"
+            ],
+            [
+                44,
+                "MOVE_ACID_ARMOR"
+            ],
+            [
+                48,
+                "MOVE_RECOVER"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -102,7 +171,7 @@
             "MOVE_EARTH_POWER"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SHELLOS",
     "footprint": {
         "has": true,
@@ -122,7 +191,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 17,
         "en": {
-            "name": "GASTRODON",
+            "name": "Gastrodon",
             "category": "Sea Slug Pokémon",
             "entry_text": [
                 "Long ago, its entire back was\n",

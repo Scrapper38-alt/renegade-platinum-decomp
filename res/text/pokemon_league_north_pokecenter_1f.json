@@ -1,5 +1,5 @@
 {
-  "key": 54306,
+  "key": 53262,
   "messages": [
     {
       "id": "PokemonLeagueNorthPokecenter1F_Text_RivalIntro",
@@ -89,14 +89,24 @@
     {
       "id": "PokemonLeagueNorthPokecenter1F_Text_TMResetPrompt",
       "en_US": [
-        "I can reset the stock of all TMs in\nyour Bag to 99. Would you like that?\r"
+        "Hello, strong Trainer!\r",
+        "I am the Technical Machine collector!\n",
+        "I’ve got all the TMs you’ll ever need.\r",
+        "Do you need me to give you a full use\n",
+        "set of every Technical Machine?"
       ]
     },
     {
       "id": "PokemonLeagueNorthPokecenter1F_Text_TMResetComplete",
       "en_US": [
-        "There! Your Bag now has 99 of each TM."
+        "Excellent! Here I go, then.\r",
+        "Please be patient.\n",
+        "This may take a moment...\r"
       ]
+    },
+    {
+      "id": "PokemonLeagueNorthPokecenter1F_Text_Imported_009",
+      "en_US": "Alright. Come back again!"
     }
   ]
 }

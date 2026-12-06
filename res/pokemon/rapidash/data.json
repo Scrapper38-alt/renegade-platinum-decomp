@@ -7,7 +7,10 @@
         "special_attack": 80,
         "special_defense": 80
     },
-    "types": [ "TYPE_FIRE", "TYPE_FIRE" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_FIRE"
+    ],
     "catch_rate": 60,
     "base_exp_reward": 192,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_FLAME_BODY",
         "ABILITY_FLASH_FIRE"
@@ -37,27 +43,90 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POISON_JAB"],
-                [1, "MOVE_HORN_DRILL"],
-                [1, "MOVE_MEGAHORN"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_TAIL_WHIP"],
-                [7, "MOVE_EMBER"],
-                [10, "MOVE_STOMP"],
-                [13, "MOVE_DOUBLE_KICK"],
-                [16, "MOVE_FLAME_WHEEL"],
-                [19, "MOVE_TAKE_DOWN"],
-                [22, "MOVE_FIRE_SPIN"],
-                [25, "MOVE_AGILITY"],
-                [28, "MOVE_HYPNOSIS"],
-                [31, "MOVE_LOW_KICK"],
-                [34, "MOVE_FLARE_BLITZ"],
-                [35, "MOVE_FURY_ATTACK"],
-                [38, "MOVE_DOUBLE_EDGE"],
-                [42, "MOVE_BOUNCE"],
-                [46, "MOVE_JUMP_KICK"],
-                [50, "MOVE_FIRE_BLAST"]
+            [
+                1,
+                "MOVE_POISON_JAB"
+            ],
+            [
+                1,
+                "MOVE_HORN_DRILL"
+            ],
+            [
+                1,
+                "MOVE_MEGAHORN"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                7,
+                "MOVE_EMBER"
+            ],
+            [
+                10,
+                "MOVE_STOMP"
+            ],
+            [
+                13,
+                "MOVE_DOUBLE_KICK"
+            ],
+            [
+                16,
+                "MOVE_FLAME_WHEEL"
+            ],
+            [
+                19,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                22,
+                "MOVE_FIRE_SPIN"
+            ],
+            [
+                25,
+                "MOVE_AGILITY"
+            ],
+            [
+                28,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                31,
+                "MOVE_LOW_KICK"
+            ],
+            [
+                34,
+                "MOVE_FLARE_BLITZ"
+            ],
+            [
+                35,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                38,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                42,
+                "MOVE_BOUNCE"
+            ],
+            [
+                46,
+                "MOVE_JUMP_KICK"
+            ],
+            [
+                50,
+                "MOVE_FIRE_BLAST"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -95,7 +164,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_PONYTA",
     "footprint": {
         "has": true,
@@ -115,7 +184,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 4,
         "en": {
-            "name": "RAPIDASH",
+            "name": "Rapidash",
             "category": "Fire Horse Pokémon",
             "entry_text": [
                 "When at an all-out gallop, its\n",

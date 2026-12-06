@@ -1,13 +1,78 @@
 {
-  "key": 58403,
+  "key": 53262,
   "messages": [
     {
       "id": "FullmoonIslandForest_Text_SomethingSparkling",
       "en_US": [
-        "The Pokémon flew off somewhere...\r",
         "There is something sparkling where\n",
-        "the Pokémon once was..."
+        "the Pokémon once was...\r"
       ]
+    },
+    {
+      "id": "FullmoonIslandForest_Text_Imported_001",
+      "en_US": "Lunaaan...\r"
+    },
+    {
+      "id": "FullmoonIslandForest_Text_Imported_002",
+      "en_US": "Oh?\r"
+    },
+    {
+      "id": "FullmoonIslandForest_Text_Imported_003",
+      "en_US": [
+        "It’s a mysterious rock.\n",
+        "It glows with a mystical light.\r",
+        "There appears to be a carving\n",
+        "on the front of the rock. "
+      ]
+    },
+    {
+      "id": "FullmoonIslandForest_Text_Imported_004",
+      "en_US": [
+        "The Soul Dew in your bag is glowing...\n",
+        "It revealed a second carving.\r"
+      ]
+    },
+    {
+      "id": "FullmoonIslandForest_Text_Imported_005",
+      "en_US": "Hyahhn!\r"
+    },
+    {
+      "id": "FullmoonIslandForest_Text_Imported_006",
+      "en_US": [
+        "It’s a mysterious rock.\n",
+        "It glows with a mystical light.\r",
+        "There is a carving on the rock\n",
+        "on this side...\r",
+        "All dreams are but another reality.\n",
+        "Never forget..."
+      ]
+    },
+    {
+      "id": "FullmoonIslandForest_Text_Imported_007",
+      "en_US": [
+        "Ye who hold the solid soul.\n",
+        "Do ye dream in red or blue?"
+      ]
+    },
+    {
+      "id": "FullmoonIslandForest_Text_Imported_008",
+      "en_US": "RED"
+    },
+    {
+      "id": "FullmoonIslandForest_Text_Imported_009",
+      "en_US": "BLUE"
+    },
+    {
+      "id": "FullmoonIslandForest_Text_Imported_010",
+      "en_US": "NEITHER"
+    },
+    {
+      "id": "FullmoonIslandForest_Text_Imported_011",
+      "en_US": "But nothing happened..."
+    },
+    {
+      "id": "FullmoonIslandForest_Text_Imported_012",
+      "en_US": "Shwahhn!\r"
     }
   ]
 }

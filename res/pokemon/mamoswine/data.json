@@ -7,7 +7,10 @@
         "special_attack": 70,
         "special_defense": 60
     },
-    "types": [ "TYPE_ICE", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_ICE",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 50,
     "base_exp_reward": 207,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_THICK_FAT",
         "ABILITY_SNOW_CLOAK"
@@ -37,27 +43,90 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_FURY_ATTACK"],
-                [1, "MOVE_ANCIENT_POWER"],
-                [1, "MOVE_PECK"],
-                [1, "MOVE_ODOR_SLEUTH"],
-                [1, "MOVE_HAIL"],
-                [4, "MOVE_MUD_SLAP"],
-                [7, "MOVE_MUD_SPORT"],
-                [10, "MOVE_POWDER_SNOW"],
-                [13, "MOVE_ICE_FANG"],
-                [16, "MOVE_SAND_TOMB"],
-                [19, "MOVE_ENDURE"],
-                [22, "MOVE_MUD_BOMB"],
-                [25, "MOVE_AVALANCHE"],
-                [28, "MOVE_TAKE_DOWN"],
-                [31, "MOVE_MIST"],
-                [33, "MOVE_DOUBLE_HIT"],
-                [35, "MOVE_EARTHQUAKE"],
-                [39, "MOVE_THRASH"],
-                [43, "MOVE_CONSTRICT"],
-                [47, "MOVE_SCARY_FACE"],
-                [51, "MOVE_BLIZZARD"]
+            [
+                1,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                1,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                1,
+                "MOVE_PECK"
+            ],
+            [
+                1,
+                "MOVE_ODOR_SLEUTH"
+            ],
+            [
+                1,
+                "MOVE_HAIL"
+            ],
+            [
+                4,
+                "MOVE_MUD_SLAP"
+            ],
+            [
+                7,
+                "MOVE_MUD_SPORT"
+            ],
+            [
+                10,
+                "MOVE_POWDER_SNOW"
+            ],
+            [
+                13,
+                "MOVE_ICE_FANG"
+            ],
+            [
+                16,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                19,
+                "MOVE_ENDURE"
+            ],
+            [
+                22,
+                "MOVE_MUD_BOMB"
+            ],
+            [
+                25,
+                "MOVE_AVALANCHE"
+            ],
+            [
+                28,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                31,
+                "MOVE_MIST"
+            ],
+            [
+                33,
+                "MOVE_DOUBLE_HIT"
+            ],
+            [
+                35,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                39,
+                "MOVE_THRASH"
+            ],
+            [
+                43,
+                "MOVE_CONSTRICT"
+            ],
+            [
+                47,
+                "MOVE_SCARY_FACE"
+            ],
+            [
+                51,
+                "MOVE_BLIZZARD"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -109,7 +178,7 @@
             "MOVE_KNOCK_OFF"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SWINUB",
     "footprint": {
         "has": true,
@@ -129,7 +198,7 @@
         "trainer_pos_m": 18,
         "pokemon_pos_m": 5,
         "en": {
-            "name": "MAMOSWINE",
+            "name": "Mamoswine",
             "category": "Twin Tusk Pokémon",
             "entry_text": [
                 "A frozen one was dug up from\n",

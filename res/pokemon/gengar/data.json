@@ -7,7 +7,10 @@
         "special_attack": 130,
         "special_defense": 75
     },
-    "types": [ "TYPE_GHOST", "TYPE_POISON" ],
+    "types": [
+        "TYPE_GHOST",
+        "TYPE_POISON"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 190,
     "ev_yields": {
@@ -26,34 +29,100 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_AMORPHOUS", "EGG_GROUP_AMORPHOUS" ],
-    "abilities": [ "ABILITY_LEVITATE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_AMORPHOUS",
+        "EGG_GROUP_AMORPHOUS"
+    ],
+    "abilities": [
+        "ABILITY_LEVITATE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PURPLE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POISON_GAS"],
-                [1, "MOVE_MEAN_LOOK"],
-                [1, "MOVE_LICK"],
-                [1, "MOVE_SPITE"],
-                [4, "MOVE_HYPNOSIS"],
-                [7, "MOVE_NIGHT_SHADE"],
-                [10, "MOVE_SMOG"],
-                [13, "MOVE_CONFUSE_RAY"],
-                [16, "MOVE_OMINOUS_WIND"],
-                [19, "MOVE_CURSE"],
-                [22, "MOVE_SUCKER_PUNCH"],
-                [25, "MOVE_SHADOW_PUNCH"],
-                [26, "MOVE_SHADOW_BALL"],
-                [30, "MOVE_PAYBACK"],
-                [34, "MOVE_SLUDGE_BOMB"],
-                [38, "MOVE_DREAM_EATER"],
-                [42, "MOVE_DARK_PULSE"],
-                [46, "MOVE_NIGHTMARE"],
-                [50, "MOVE_DESTINY_BOND"],
-                [54, "MOVE_AURA_SPHERE"]
+            [
+                1,
+                "MOVE_POISON_GAS"
+            ],
+            [
+                1,
+                "MOVE_MEAN_LOOK"
+            ],
+            [
+                1,
+                "MOVE_LICK"
+            ],
+            [
+                1,
+                "MOVE_SPITE"
+            ],
+            [
+                4,
+                "MOVE_HYPNOSIS"
+            ],
+            [
+                7,
+                "MOVE_NIGHT_SHADE"
+            ],
+            [
+                10,
+                "MOVE_SMOG"
+            ],
+            [
+                13,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                16,
+                "MOVE_OMINOUS_WIND"
+            ],
+            [
+                19,
+                "MOVE_CURSE"
+            ],
+            [
+                22,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                25,
+                "MOVE_SHADOW_PUNCH"
+            ],
+            [
+                26,
+                "MOVE_SHADOW_BALL"
+            ],
+            [
+                30,
+                "MOVE_PAYBACK"
+            ],
+            [
+                34,
+                "MOVE_SLUDGE_BOMB"
+            ],
+            [
+                38,
+                "MOVE_DREAM_EATER"
+            ],
+            [
+                42,
+                "MOVE_DARK_PULSE"
+            ],
+            [
+                46,
+                "MOVE_NIGHTMARE"
+            ],
+            [
+                50,
+                "MOVE_DESTINY_BOND"
+            ],
+            [
+                54,
+                "MOVE_AURA_SPHERE"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -119,7 +188,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_GASTLY",
     "footprint": {
         "has": true,
@@ -139,7 +208,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65535,
         "en": {
-            "name": "GENGAR",
+            "name": "Gengar",
             "category": "Shadow Pokémon",
             "entry_text": [
                 "The leer that floats in darkness\n",

@@ -7,7 +7,10 @@
         "special_attack": 40,
         "special_defense": 40
     },
-    "types": [ "TYPE_GROUND", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_GROUND",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 124,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_SAND_VEIL",
         "ABILITY_PICKUP"
@@ -37,25 +43,82 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ODOR_SLEUTH"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_DEFENSE_CURL"],
-                [4, "MOVE_MUD_SLAP"],
-                [7, "MOVE_HEADBUTT"],
-                [10, "MOVE_ROLLOUT"],
-                [13, "MOVE_SAND_TOMB"],
-                [16, "MOVE_FLAIL"],
-                [19, "MOVE_NATURAL_GIFT"],
-                [22, "MOVE_SLAM"],
-                [25, "MOVE_TAKE_DOWN"],
-                [28, "MOVE_ENDURE"],
-                [31, "MOVE_CHARM"],
-                [34, "MOVE_LAST_RESORT"],
-                [37, "MOVE_ICE_SHARD"],
-                [40, "MOVE_DOUBLE_EDGE"],
-                [43, "MOVE_SUBMISSION"],
-                [46, "MOVE_HEAD_SMASH"]
+            [
+                1,
+                "MOVE_ODOR_SLEUTH"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                4,
+                "MOVE_MUD_SLAP"
+            ],
+            [
+                7,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                10,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                13,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                16,
+                "MOVE_FLAIL"
+            ],
+            [
+                19,
+                "MOVE_NATURAL_GIFT"
+            ],
+            [
+                22,
+                "MOVE_SLAM"
+            ],
+            [
+                25,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                28,
+                "MOVE_ENDURE"
+            ],
+            [
+                31,
+                "MOVE_CHARM"
+            ],
+            [
+                34,
+                "MOVE_LAST_RESORT"
+            ],
+            [
+                37,
+                "MOVE_ICE_SHARD"
+            ],
+            [
+                40,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                43,
+                "MOVE_SUBMISSION"
+            ],
+            [
+                46,
+                "MOVE_HEAD_SMASH"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -134,7 +197,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 25,
         "en": {
-            "name": "PHANPY",
+            "name": "Phanpy",
             "category": "Long Nose Pokémon",
             "entry_text": [
                 "It is strong despite its compact\n",

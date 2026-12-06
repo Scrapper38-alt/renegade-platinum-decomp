@@ -1,5 +1,5 @@
 {
-  "key": 40636,
+  "key": 53262,
   "messages": [
     {
       "id": "Route209_Text_ThisIsTheLostTower",
@@ -30,9 +30,7 @@
       "id": "Route209_Text_PlayerUsedTheOddKeystone",
       "en_US": [
         "{STRVAR_1 3, 0, 0} pushed the Odd Keystone\n",
-        "into the stone tower.\r",
-        "The stone tower has been restored!\n",
-        "“Hallowed Tower” is written on it."
+        "into the stone tower.\r"
       ]
     },
     {
@@ -167,6 +165,82 @@
         "Simply press the Y Button to use the\n",
         "registered item instantly."
       ]
+    },
+    {
+      "id": "Route209_Text_Imported_021",
+      "en_US": [
+        "Excuse me!\r",
+        "We currently have a hostile situation\n",
+        "occurring at the Pokémon Mansion.\r",
+        "This path has been blocked off to\n",
+        "stop the criminals from escaping.\r",
+        "Thank you for your co-operation\n",
+        "at this time."
+      ]
+    },
+    {
+      "id": "Route209_Text_Imported_022",
+      "en_US": [
+        "Excuse me!\r",
+        "We currently have a hostile situation\n",
+        "occurring at the Pokémon Mansion.\r",
+        "This path has been blocked off to\n",
+        "stop the criminals from escaping.\r",
+        "Thank you for your co-operation\n",
+        "at this time.\r"
+      ]
+    },
+    {
+      "id": "Route209_Text_Imported_023",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "Route209_Text_Imported_024",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "Route209_Text_Imported_025",
+      "en_US": "There is a sweet scent in the air..."
+    },
+    {
+      "id": "Route209_Text_Imported_026",
+      "en_US": "BUNEARY: Kukuuh...\r"
+    },
+    {
+      "id": "Route209_Text_Imported_027",
+      "en_US": [
+        "BUNEARY seems very hungry.\n",
+        "It may want a Sitrus Berry.\r"
+      ]
+    },
+    {
+      "id": "Route209_Text_Imported_028",
+      "en_US": "BUNEARY: Nii nii!\r"
+    },
+    {
+      "id": "Route209_Text_Imported_029",
+      "en_US": [
+        "BUNEARY ate the Sitrus Berry.\n",
+        "It was delighted!\r"
+      ]
+    },
+    {
+      "id": "Route209_Text_Imported_030",
+      "en_US": "Myuu!\r"
+    },
+    {
+      "id": "Route209_Text_Imported_031",
+      "en_US": [
+        "The strange Pokémon disappeared,\n",
+        "but it looked very happy."
+      ]
+    },
+    {
+      "id": "Route209_Text_Imported_032",
+      "en_US": "Give a Sitrus Berry to BUNEARY?"
     }
   ]
 }

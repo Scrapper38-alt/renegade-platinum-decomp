@@ -7,7 +7,10 @@
         "special_attack": 30,
         "special_defense": 30
     },
-    "types": [ "TYPE_NORMAL", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 200,
     "base_exp_reward": 59,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
     "abilities": [
         "ABILITY_GUTS",
         "ABILITY_SCRAPPY"
@@ -37,20 +43,62 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_PECK"],
-                [1, "MOVE_GROWL"],
-                [7, "MOVE_FOCUS_ENERGY"],
-                [10, "MOVE_QUICK_ATTACK"],
-                [13, "MOVE_WING_ATTACK"],
-                [16, "MOVE_DOUBLE_TEAM"],
-                [19, "MOVE_AERIAL_ACE"],
-                [22, "MOVE_REVERSAL"],
-                [25, "MOVE_AGILITY"],
-                [28, "MOVE_U_TURN"],
-                [31, "MOVE_AIR_SLASH"],
-                [34, "MOVE_ENDEAVOR"],
-                [37, "MOVE_BRAVE_BIRD"],
-                [40, "MOVE_TWISTER"]
+            [
+                1,
+                "MOVE_PECK"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                7,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                10,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                13,
+                "MOVE_WING_ATTACK"
+            ],
+            [
+                16,
+                "MOVE_DOUBLE_TEAM"
+            ],
+            [
+                19,
+                "MOVE_AERIAL_ACE"
+            ],
+            [
+                22,
+                "MOVE_REVERSAL"
+            ],
+            [
+                25,
+                "MOVE_AGILITY"
+            ],
+            [
+                28,
+                "MOVE_U_TURN"
+            ],
+            [
+                31,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                34,
+                "MOVE_ENDEAVOR"
+            ],
+            [
+                37,
+                "MOVE_BRAVE_BIRD"
+            ],
+            [
+                40,
+                "MOVE_TWISTER"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -126,7 +174,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65519,
         "en": {
-            "name": "TAILLOW",
+            "name": "Taillow",
             "category": "TinySwallow Pokémon",
             "entry_text": [
                 "It has a gutsy spirit that makes\n",

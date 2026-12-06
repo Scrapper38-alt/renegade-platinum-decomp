@@ -7,7 +7,10 @@
         "special_attack": 100,
         "special_defense": 85
     },
-    "types": [ "TYPE_WATER", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 60,
     "base_exp_reward": 207,
     "ev_yields": {
@@ -26,21 +29,48 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_3", "EGG_GROUP_WATER_3" ],
-    "abilities": [ "ABILITY_ILLUMINATE", "ABILITY_NATURAL_CURE" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_3",
+        "EGG_GROUP_WATER_3"
+    ],
+    "abilities": [
+        "ABILITY_ILLUMINATE",
+        "ABILITY_NATURAL_CURE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PURPLE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_HYDRO_PUMP"],
-                [1, "MOVE_WATER_GUN"],
-                [1, "MOVE_RAPID_SPIN"],
-                [1, "MOVE_RECOVER"],
-                [1, "MOVE_SWIFT"],
-                [1, "MOVE_PSYWAVE"],
-                [43, "MOVE_CONFUSE_RAY"]
+            [
+                1,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                1,
+                "MOVE_RAPID_SPIN"
+            ],
+            [
+                1,
+                "MOVE_RECOVER"
+            ],
+            [
+                1,
+                "MOVE_SWIFT"
+            ],
+            [
+                1,
+                "MOVE_PSYWAVE"
+            ],
+            [
+                43,
+                "MOVE_CONFUSE_RAY"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -94,7 +124,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_STARYU",
     "footprint": {
         "has": true,
@@ -114,7 +144,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 13,
         "en": {
-            "name": "STARMIE",
+            "name": "Starmie",
             "category": "Mysterious Pokémon",
             "entry_text": [
                 "At the center of its body is a red\n",

@@ -1,5 +1,5 @@
 {
-  "key": 62499,
+  "key": 53262,
   "messages": [
     {
       "id": "OreburghGate1F_Text_MakeAGiftOfThisHM",
@@ -20,12 +20,13 @@
         "That Hidden Machine, or HM for short,\n",
         "contains the hidden move Rock Smash.\r",
         "A Pokémon learning Rock Smash can\n",
-        "smash small boulders in the field.\r",
-        "But the Trainer has to have \n",
-        "the Gym Badge from Oreburgh City.\r",
-        "If you don’t have that Badge, you\n",
-        "can’t make a Pokémon use the hidden\f",
-        "move Rock Smash outside of battle."
+        "smash small boulders in the field,\f",
+        "as long as you have Oreburgh City’s\f",
+        "Gym Badge.\r",
+        "Though there aren’t all that many\n",
+        "small boulders to smash these days!\r",
+        "Ho ho ho!\n",
+        "Maybe it’ll be good in battle instead!"
       ]
     },
     {
@@ -35,6 +36,67 @@
         "That’s Oreburgh City’s Gym Badge!\r",
         "All right! Now you can use the hidden\n",
         "move Rock Smash on small boulders!"
+      ]
+    },
+    {
+      "id": "OreburghGate1F_Text_Imported_003",
+      "en_US": [
+        "I’m the Ground-type Master!\n",
+        "I aim to find the ultimate Ground-type!\r"
+      ]
+    },
+    {
+      "id": "OreburghGate1F_Text_Imported_004",
+      "en_US": [
+        "Come at me with only a {COLOR 1}single Pokémon{COLOR 0}\n",
+        "in your party if you want to battle me.\r",
+        "Oh, and there’s one other condition...\n",
+        "That Pokémon must be a {COLOR 1}Ground-type{COLOR 0}!"
+      ]
+    },
+    {
+      "id": "OreburghGate1F_Text_Imported_005",
+      "en_US": [
+        "Your Ground-type looks pretty strong!\r",
+        "Should we find out who has the\n",
+        "ultimate Ground-type Pokémon?"
+      ]
+    },
+    {
+      "id": "OreburghGate1F_Text_Imported_006",
+      "en_US": "Time for a Ground-type battle!\r"
+    },
+    {
+      "id": "OreburghGate1F_Text_Imported_007",
+      "en_US": [
+        "Oh, wow.\r",
+        "It seems the ultimate Ground-type\n",
+        "Pokémon belongs to you!\r",
+        "That means you are the rightful owner\n",
+        "of this precious item!\r"
+      ]
+    },
+    {
+      "id": "OreburghGate1F_Text_Imported_008",
+      "en_US": [
+        "The ultimate Ground-type Pokémon\n",
+        "belongs to me!\r",
+        "But I’m always ready for another\n",
+        "Ground-type battle."
+      ]
+    },
+    {
+      "id": "OreburghGate1F_Text_Imported_009",
+      "en_US": [
+        "Thank you for a great Ground-type\n",
+        "Pokémon battle."
+      ]
+    },
+    {
+      "id": "OreburghGate1F_Text_Imported_010",
+      "en_US": [
+        "Hmm...\n",
+        "Do you feel like you can’t win?"
       ]
     }
   ]

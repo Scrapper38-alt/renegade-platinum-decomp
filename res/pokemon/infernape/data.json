@@ -7,7 +7,10 @@
         "special_attack": 104,
         "special_defense": 71
     },
-    "types": [ "TYPE_FIRE", "TYPE_FIGHTING" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_FIGHTING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 209,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_HUMAN_LIKE" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
     "abilities": [
         "ABILITY_IRON_FIST",
         "ABILITY_BLAZE"
@@ -37,25 +43,82 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_FIRE_PUNCH"],
-                [1, "MOVE_THUNDER_PUNCH"],
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_LEER"],
-                [5, "MOVE_EMBER"],
-                [8, "MOVE_TAUNT"],
-                [11, "MOVE_FURY_SWIPES"],
-                [14, "MOVE_MACH_PUNCH"],
-                [15, "MOVE_FLAME_WHEEL"],
-                [19, "MOVE_LOW_KICK"],
-                [23, "MOVE_FAKE_OUT"],
-                [27, "MOVE_FLAMETHROWER"],
-                [31, "MOVE_FEINT"],
-                [35, "MOVE_CLOSE_COMBAT"],
-                [36, "MOVE_VACUUM_WAVE"],
-                [41, "MOVE_TORMENT"],
-                [46, "MOVE_FIRE_SPIN"],
-                [51, "MOVE_SLACK_OFF"],
-                [56, "MOVE_FLARE_BLITZ"]
+            [
+                1,
+                "MOVE_FIRE_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_THUNDER_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                5,
+                "MOVE_EMBER"
+            ],
+            [
+                8,
+                "MOVE_TAUNT"
+            ],
+            [
+                11,
+                "MOVE_FURY_SWIPES"
+            ],
+            [
+                14,
+                "MOVE_MACH_PUNCH"
+            ],
+            [
+                15,
+                "MOVE_FLAME_WHEEL"
+            ],
+            [
+                19,
+                "MOVE_LOW_KICK"
+            ],
+            [
+                23,
+                "MOVE_FAKE_OUT"
+            ],
+            [
+                27,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                31,
+                "MOVE_FEINT"
+            ],
+            [
+                35,
+                "MOVE_CLOSE_COMBAT"
+            ],
+            [
+                36,
+                "MOVE_VACUUM_WAVE"
+            ],
+            [
+                41,
+                "MOVE_TORMENT"
+            ],
+            [
+                46,
+                "MOVE_FIRE_SPIN"
+            ],
+            [
+                51,
+                "MOVE_SLACK_OFF"
+            ],
+            [
+                56,
+                "MOVE_FLARE_BLITZ"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -123,7 +186,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_CHIMCHAR",
     "footprint": {
         "has": true,
@@ -143,7 +206,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 13,
         "en": {
-            "name": "INFERNAPE",
+            "name": "Infernape",
             "category": "Flame Pokémon",
             "entry_text": [
                 "It uses unique fighting moves with\n",

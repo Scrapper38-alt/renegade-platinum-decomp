@@ -7,7 +7,10 @@
         "special_attack": 50,
         "special_defense": 80
     },
-    "types": [ "TYPE_GROUND", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_GROUND",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 75,
     "base_exp_reward": 124,
     "ev_yields": {
@@ -26,34 +29,100 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_MONSTER" ],
-    "abilities": [ "ABILITY_ROCK_HEAD", "ABILITY_LIGHTNING_ROD" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_MONSTER"
+    ],
+    "abilities": [
+        "ABILITY_ROCK_HEAD",
+        "ABILITY_LIGHTNING_ROD"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_TAIL_WHIP"],
-                [1, "MOVE_BONE_CLUB"],
-                [1, "MOVE_SING"],
-                [7, "MOVE_HEADBUTT"],
-                [10, "MOVE_LEER"],
-                [13, "MOVE_FOCUS_ENERGY"],
-                [16, "MOVE_RAGE"],
-                [19, "MOVE_BONEMERANG"],
-                [22, "MOVE_FALSE_SWIPE"],
-                [25, "MOVE_KNOCK_OFF"],
-                [28, "MOVE_SWORDS_DANCE"],
-                [29, "MOVE_BONE_RUSH"],
-                [33, "MOVE_THRASH"],
-                [37, "MOVE_FLING"],
-                [41, "MOVE_ENDEAVOR"],
-                [45, "MOVE_IRON_HEAD"],
-                [49, "MOVE_BELLY_DRUM"],
-                [53, "MOVE_DOUBLE_EDGE"],
-                [57, "MOVE_EARTHQUAKE"]
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                1,
+                "MOVE_BONE_CLUB"
+            ],
+            [
+                1,
+                "MOVE_SING"
+            ],
+            [
+                7,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                10,
+                "MOVE_LEER"
+            ],
+            [
+                13,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                16,
+                "MOVE_RAGE"
+            ],
+            [
+                19,
+                "MOVE_BONEMERANG"
+            ],
+            [
+                22,
+                "MOVE_FALSE_SWIPE"
+            ],
+            [
+                25,
+                "MOVE_KNOCK_OFF"
+            ],
+            [
+                28,
+                "MOVE_SWORDS_DANCE"
+            ],
+            [
+                29,
+                "MOVE_BONE_RUSH"
+            ],
+            [
+                33,
+                "MOVE_THRASH"
+            ],
+            [
+                37,
+                "MOVE_FLING"
+            ],
+            [
+                41,
+                "MOVE_ENDEAVOR"
+            ],
+            [
+                45,
+                "MOVE_IRON_HEAD"
+            ],
+            [
+                49,
+                "MOVE_BELLY_DRUM"
+            ],
+            [
+                53,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                57,
+                "MOVE_EARTHQUAKE"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -113,7 +182,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_CUBONE",
     "footprint": {
         "has": true,
@@ -133,7 +202,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 19,
         "en": {
-            "name": "MAROWAK",
+            "name": "Marowak",
             "category": "Bone Keeper Pokémon",
             "entry_text": [
                 "From its birth, this savage Pokémon\n",

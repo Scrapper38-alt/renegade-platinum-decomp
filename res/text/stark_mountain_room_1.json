@@ -1,5 +1,5 @@
 {
-  "key": 54307,
+  "key": 53262,
   "messages": [
     {
       "id": "StarkMountainRoom1_Text_IllMakeYouTalk",
@@ -108,6 +108,46 @@
         "who did all suffered consequences.\r",
         "We’ll be off to collect the Magma Stone.\n",
         "It’s all for the money!\r"
+      ]
+    },
+    {
+      "id": "StarkMountainRoom1_Text_Imported_010",
+      "en_US": [
+        "It’s a rift across time and space.\r",
+        "You can feel waves of raging heat\n",
+        "passing through from the other side.\r",
+        "Do you want to link to the other side\n",
+        "with the Red Chain?"
+      ]
+    },
+    {
+      "id": "StarkMountainRoom1_Text_Imported_011",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0} threw the Red Chain\n",
+        "into the rift...\r"
+      ]
+    },
+    {
+      "id": "StarkMountainRoom1_Text_Imported_012",
+      "en_US": "Grrgggrrrrah!\r"
+    },
+    {
+      "id": "StarkMountainRoom1_Text_Imported_013",
+      "en_US": [
+        "The rift across time and space\n",
+        "disappeared."
+      ]
+    },
+    {
+      "id": "StarkMountainRoom1_Text_Imported_014",
+      "en_US": "The Red Orb is reacting...\r"
+    },
+    {
+      "id": "StarkMountainRoom1_Text_Imported_015",
+      "en_US": [
+        "Nothing happened...\r",
+        "You may need something else to link to\n",
+        "the other side of this rift."
       ]
     }
   ]

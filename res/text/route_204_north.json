@@ -1,5 +1,5 @@
 {
-  "key": 2418,
+  "key": 53262,
   "messages": [
     {
       "id": "Route204North_Text_RaisingDifferentPokemon",
@@ -32,11 +32,7 @@
         "For example, it only works when used\n",
         "by a male Pokémon on a female.\r",
         "The move sharply lowers the target’s\n",
-        "Special Attack, or Sp. Atk for short.\r",
-        "You also probably know this, but a\n",
-        "TM is good for only one use.\r",
-        "Choose the Pokémon wisely if you\n",
-        "do decide to use it."
+        "Special Attack, or Sp. Atk for short."
       ]
     },
     {
@@ -44,6 +40,30 @@
       "en_US": [
         "Rt. 204\n",
         "Floaroma Town"
+      ]
+    },
+    {
+      "id": "Route204North_Text_Imported_004",
+      "en_US": [
+        "Team Galactic!\n",
+        "The kings of renewable energy!"
+      ]
+    },
+    {
+      "id": "Route204North_Text_Imported_005",
+      "en_US": [
+        "Team Galactic is currently providing\n",
+        "assistance at the Valley Windworks.\r",
+        "As part of Team Galactic, we’ve been\n",
+        "instructed to guard this path.\r",
+        "Come back later when we’re finished!"
+      ]
+    },
+    {
+      "id": "Route204North_Text_Imported_006",
+      "en_US": [
+        "Team Galactic!\n",
+        "We’ll bring change to the world!"
       ]
     }
   ]

@@ -7,7 +7,10 @@
         "special_attack": 90,
         "special_defense": 115
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 215,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_PRESSURE",
         "ABILITY_INNER_FOCUS"
@@ -37,23 +43,74 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SHEER_COLD"],
-                [1, "MOVE_EXTREME_SPEED"],
-                [1, "MOVE_BITE"],
-                [1, "MOVE_LEER"],
-                [1, "MOVE_RAIN_DANCE"],
-                [6, "MOVE_BUBBLE_BEAM"],
-                [10, "MOVE_GUST"],
-                [14, "MOVE_AURORA_BEAM"],
-                [18, "MOVE_MIST"],
-                [22, "MOVE_MIRROR_COAT"],
-                [26, "MOVE_ICE_FANG"],
-                [30, "MOVE_TAILWIND"],
-                [34, "MOVE_EXTRASENSORY"],
-                [38, "MOVE_HYDRO_PUMP"],
-                [42, "MOVE_CALM_MIND"],
-                [46, "MOVE_BLIZZARD"],
-                [50, "MOVE_AIR_SLASH"]
+            [
+                1,
+                "MOVE_SHEER_COLD"
+            ],
+            [
+                1,
+                "MOVE_EXTREME_SPEED"
+            ],
+            [
+                1,
+                "MOVE_BITE"
+            ],
+            [
+                1,
+                "MOVE_LEER"
+            ],
+            [
+                1,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                6,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                10,
+                "MOVE_GUST"
+            ],
+            [
+                14,
+                "MOVE_AURORA_BEAM"
+            ],
+            [
+                18,
+                "MOVE_MIST"
+            ],
+            [
+                22,
+                "MOVE_MIRROR_COAT"
+            ],
+            [
+                26,
+                "MOVE_ICE_FANG"
+            ],
+            [
+                30,
+                "MOVE_TAILWIND"
+            ],
+            [
+                34,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                38,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                42,
+                "MOVE_CALM_MIND"
+            ],
+            [
+                46,
+                "MOVE_BLIZZARD"
+            ],
+            [
+                50,
+                "MOVE_AIR_SLASH"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -105,7 +162,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SUICUNE",
     "footprint": {
         "has": true,
@@ -125,7 +182,7 @@
         "trainer_pos_m": 15,
         "pokemon_pos_m": 9,
         "en": {
-            "name": "SUICUNE",
+            "name": "Suicune",
             "category": "Aurora Pokémon",
             "entry_text": [
                 "It races around the world to\n",

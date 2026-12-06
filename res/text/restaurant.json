@@ -1,5 +1,5 @@
 {
-  "key": 5120,
+  "key": 53262,
   "messages": [
     {
       "id": "Restaurant_Text_PartakeInBattles",
@@ -1684,6 +1684,24 @@
         "Oh, dear, if we take in too many\n",
         "calories, we can always work them off\f",
         "by battling!"
+      ]
+    },
+    {
+      "id": "Restaurant_Text_Imported_236",
+      "en_US": [
+        "Welcome to the Seven Stars\n",
+        "Restaurant.\r",
+        "Home to the most succulent of dishes\n",
+        "and the most exciting of battles.\r",
+        "What’s that? You’re asking if we serve\n",
+        "any steamed clams?\r",
+        "No, we do not, I’m afraid. But we do\n",
+        "serve a dish called steamed hams.\r",
+        "It’s a patented dish of the Seven\n",
+        "Stars Restaurant, and an old family\f",
+        "recipe.\r",
+        "I’m certain it will be an unforgettable\n",
+        "luncheon, if you were to order it."
       ]
     }
   ]

@@ -7,7 +7,10 @@
         "special_attack": 61,
         "special_defense": 56
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 66,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_TORRENT",
         "ABILITY_VITAL_SPIRIT"
@@ -37,21 +43,66 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POUND"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_BUBBLE"],
-                [8, "MOVE_WATER_SPORT"],
-                [11, "MOVE_PECK"],
-                [14, "MOVE_BIDE"],
-                [17, "MOVE_BUBBLE_BEAM"],
-                [20, "MOVE_ICY_WIND"],
-                [23, "MOVE_BRINE"],
-                [26, "MOVE_FURY_ATTACK"],
-                [29, "MOVE_MIST"],
-                [32, "MOVE_WHIRLPOOL"],
-                [35, "MOVE_YAWN"],
-                [38, "MOVE_DRILL_PECK"],
-                [41, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_POUND"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_BUBBLE"
+            ],
+            [
+                8,
+                "MOVE_WATER_SPORT"
+            ],
+            [
+                11,
+                "MOVE_PECK"
+            ],
+            [
+                14,
+                "MOVE_BIDE"
+            ],
+            [
+                17,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                20,
+                "MOVE_ICY_WIND"
+            ],
+            [
+                23,
+                "MOVE_BRINE"
+            ],
+            [
+                26,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                29,
+                "MOVE_MIST"
+            ],
+            [
+                32,
+                "MOVE_WHIRLPOOL"
+            ],
+            [
+                35,
+                "MOVE_YAWN"
+            ],
+            [
+                38,
+                "MOVE_DRILL_PECK"
+            ],
+            [
+                41,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -133,7 +184,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 28,
         "en": {
-            "name": "PIPLUP",
+            "name": "Piplup",
             "category": "Penguin Pokémon",
             "entry_text": [
                 "A poor walker, it often falls down.\n",

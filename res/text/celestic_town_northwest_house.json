@@ -1,5 +1,5 @@
 {
-  "key": 25630,
+  "key": 53262,
   "messages": [
     {
       "id": "CelesticTownNorthwestHouse_Text_AWhileSinceCustomer",
@@ -36,7 +36,7 @@
       "id": "CelesticTownNorthwestHouse_Text_DayBlackGlasses",
       "en_US": [
         "The sunlight is bright in the day.\n",
-        "How about a pair of BlackGlasses?\r"
+        "How about a pair of Black Glasses?\r"
       ]
     },
     {
@@ -58,7 +58,7 @@
     {
       "id": "CelesticTownNorthwestHouse_Text_ExplainBlackGlasses",
       "en_US": [
-        "BlackGlasses raise the power of\n",
+        "Black Glasses raise the power of\n",
         "Dark-type moves."
       ]
     },
@@ -72,6 +72,13 @@
     {
       "id": "CelesticTownNorthwestHouse_Text_BagIsFull",
       "en_US": "Your Bag is full!"
+    },
+    {
+      "id": "CelesticTownNorthwestHouse_Text_Imported_010",
+      "en_US": [
+        "Are you letting your Pokémon see how\n",
+        "the world looks in a whole new way?"
+      ]
     }
   ]
 }

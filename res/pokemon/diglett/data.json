@@ -7,7 +7,10 @@
         "special_attack": 35,
         "special_defense": 45
     },
-    "types": [ "TYPE_GROUND", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_GROUND",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 81,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_SAND_VEIL", "ABILITY_ARENA_TRAP" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_SAND_VEIL",
+        "ABILITY_ARENA_TRAP"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SAND_ATTACK"],
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_MUD_SLAP"],
-                [4, "MOVE_GROWL"],
-                [7, "MOVE_ASTONISH"],
-                [10, "MOVE_SAND_TOMB"],
-                [13, "MOVE_MAGNITUDE"],
-                [16, "MOVE_FAINT_ATTACK"],
-                [19, "MOVE_DIG"],
-                [22, "MOVE_SUCKER_PUNCH"],
-                [25, "MOVE_MUD_BOMB"],
-                [28, "MOVE_ROCK_SLIDE"],
-                [31, "MOVE_EARTH_POWER"],
-                [34, "MOVE_SLASH"],
-                [37, "MOVE_EARTHQUAKE"],
-                [40, "MOVE_MEMENTO"],
-                [43, "MOVE_FISSURE"]
+            [
+                1,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_MUD_SLAP"
+            ],
+            [
+                4,
+                "MOVE_GROWL"
+            ],
+            [
+                7,
+                "MOVE_ASTONISH"
+            ],
+            [
+                10,
+                "MOVE_SAND_TOMB"
+            ],
+            [
+                13,
+                "MOVE_MAGNITUDE"
+            ],
+            [
+                16,
+                "MOVE_FAINT_ATTACK"
+            ],
+            [
+                19,
+                "MOVE_DIG"
+            ],
+            [
+                22,
+                "MOVE_SUCKER_PUNCH"
+            ],
+            [
+                25,
+                "MOVE_MUD_BOMB"
+            ],
+            [
+                28,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                31,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                34,
+                "MOVE_SLASH"
+            ],
+            [
+                37,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                40,
+                "MOVE_MEMENTO"
+            ],
+            [
+                43,
+                "MOVE_FISSURE"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -126,7 +186,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 32,
         "en": {
-            "name": "DIGLETT",
+            "name": "Diglett",
             "category": "Mole Pokémon",
             "entry_text": [
                 "A Pokémon that lives underground.\n",

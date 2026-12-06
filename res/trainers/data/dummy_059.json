@@ -20,19 +20,22 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 22
+            "en_US": "Team Galactic’s moon is waning...\n"
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 16
+            "en_US": "The clock is ticking!"
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 25
+            "en_US": "The clock keeps ticking!"
         },
         {
             "type": "TRMSG_NOT_MORNING_UNUSED",
-            "garbage": 47
+            "en_US": [
+                "Let’s see if you beat all of us\n",
+                "within 6 turns!"
+            ]
         }
     ]
 }

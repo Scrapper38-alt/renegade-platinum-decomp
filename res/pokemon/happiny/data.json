@@ -7,7 +7,10 @@
         "special_attack": 15,
         "special_defense": 65
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 130,
     "base_exp_reward": 255,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 180,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_SERENE_GRACE",
         "ABILITY_NATURAL_CURE"
@@ -37,12 +43,30 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_POUND"],
-                [1, "MOVE_CHARM"],
-                [1, "MOVE_UPROAR"],
-                [4, "MOVE_COPYCAT"],
-                [7, "MOVE_REFRESH"],
-                [10, "MOVE_SWEET_KISS"]
+            [
+                1,
+                "MOVE_POUND"
+            ],
+            [
+                1,
+                "MOVE_CHARM"
+            ],
+            [
+                1,
+                "MOVE_UPROAR"
+            ],
+            [
+                4,
+                "MOVE_COPYCAT"
+            ],
+            [
+                7,
+                "MOVE_REFRESH"
+            ],
+            [
+                10,
+                "MOVE_SWEET_KISS"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -130,7 +154,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 24,
         "en": {
-            "name": "HAPPINY",
+            "name": "Happiny",
             "category": "Playhouse Pokémon",
             "entry_text": [
                 "It likes to carry around a small\n",

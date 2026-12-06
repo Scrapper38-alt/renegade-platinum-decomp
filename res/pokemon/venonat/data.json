@@ -7,7 +7,10 @@
         "special_attack": 40,
         "special_defense": 55
     },
-    "types": [ "TYPE_BUG", "TYPE_POISON" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_POISON"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 75,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
+    "egg_groups": [
+        "EGG_GROUP_BUG",
+        "EGG_GROUP_BUG"
+    ],
     "abilities": [
         "ABILITY_TINTED_LENS",
         "ABILITY_COMPOUND_EYES"
@@ -37,23 +43,74 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_DISABLE"],
-                [1, "MOVE_FORESIGHT"],
-                [7, "MOVE_SUPERSONIC"],
-                [10, "MOVE_BUG_BITE"],
-                [13, "MOVE_CONFUSION"],
-                [15, "MOVE_POISON_POWDER"],
-                [15, "MOVE_STUN_SPORE"],
-                [15, "MOVE_SLEEP_POWDER"],
-                [17, "MOVE_PSYBEAM"],
-                [21, "MOVE_POISON_FANG"],
-                [24, "MOVE_LEECH_LIFE"],
-                [27, "MOVE_ZEN_HEADBUTT"],
-                [30, "MOVE_SIGNAL_BEAM"],
-                [33, "MOVE_BATON_PASS"],
-                [36, "MOVE_PSYCHIC"],
-                [39, "MOVE_MORNING_SUN"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_DISABLE"
+            ],
+            [
+                1,
+                "MOVE_FORESIGHT"
+            ],
+            [
+                7,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                10,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                13,
+                "MOVE_CONFUSION"
+            ],
+            [
+                15,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                15,
+                "MOVE_STUN_SPORE"
+            ],
+            [
+                15,
+                "MOVE_SLEEP_POWDER"
+            ],
+            [
+                17,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                21,
+                "MOVE_POISON_FANG"
+            ],
+            [
+                24,
+                "MOVE_LEECH_LIFE"
+            ],
+            [
+                27,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                30,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                33,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                36,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                39,
+                "MOVE_MORNING_SUN"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -124,7 +181,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 20,
         "en": {
-            "name": "VENONAT",
+            "name": "Venonat",
             "category": "Insect Pokémon",
             "entry_text": [
                 "Its big eyes are actually clusters\n",

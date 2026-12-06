@@ -7,7 +7,10 @@
         "special_attack": 100,
         "special_defense": 100
     },
-    "types": [ "TYPE_PSYCHIC", "TYPE_GRASS" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_GRASS"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 64,
     "ev_yields": {
@@ -26,30 +29,84 @@
     "hatch_cycles": 0,
     "base_friendship": 100,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_NATURAL_CURE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_NATURAL_CURE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_GREEN",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_LEECH_SEED"],
-                [1, "MOVE_CONFUSION"],
-                [1, "MOVE_RECOVER"],
-                [1, "MOVE_HEAL_BELL"],
-                [6, "MOVE_SAFEGUARD"],
-                [10, "MOVE_MAGICAL_LEAF"],
-                [14, "MOVE_ANCIENT_POWER"],
-                [18, "MOVE_BATON_PASS"],
-                [22, "MOVE_NATURAL_GIFT"],
-                [26, "MOVE_HEAL_BLOCK"],
-                [30, "MOVE_PSYCHIC"],
-                [34, "MOVE_FUTURE_SIGHT"],
-                [38, "MOVE_NASTY_PLOT"],
-                [42, "MOVE_HEALING_WISH"],
-                [46, "MOVE_PERISH_SONG"],
-                [50, "MOVE_LEAF_STORM"]
+            [
+                1,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                1,
+                "MOVE_RECOVER"
+            ],
+            [
+                1,
+                "MOVE_HEAL_BELL"
+            ],
+            [
+                6,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                10,
+                "MOVE_MAGICAL_LEAF"
+            ],
+            [
+                14,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                18,
+                "MOVE_BATON_PASS"
+            ],
+            [
+                22,
+                "MOVE_NATURAL_GIFT"
+            ],
+            [
+                26,
+                "MOVE_HEAL_BLOCK"
+            ],
+            [
+                30,
+                "MOVE_PSYCHIC"
+            ],
+            [
+                34,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                38,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                42,
+                "MOVE_HEALING_WISH"
+            ],
+            [
+                46,
+                "MOVE_PERISH_SONG"
+            ],
+            [
+                50,
+                "MOVE_LEAF_STORM"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -112,7 +169,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_CELEBI",
     "footprint": {
         "has": true,
@@ -132,7 +189,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65535,
         "en": {
-            "name": "CELEBI",
+            "name": "Celebi",
             "category": "Time Travel Pokémon",
             "entry_text": [
                 "It has the power to travel across\n",

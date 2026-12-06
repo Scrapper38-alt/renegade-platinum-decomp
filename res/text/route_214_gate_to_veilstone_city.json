@@ -1,5 +1,5 @@
 {
-  "key": 12011,
+  "key": 53262,
   "messages": [
     {
       "id": "Route214GateToVeilstoneCity_Text_Dummy0",
@@ -23,6 +23,24 @@
       "en_US": [
         "That Ruin Maniac! It takes effort and\n",
         "dedication to do what he did!"
+      ]
+    },
+    {
+      "id": "Route214GateToVeilstoneCity_Text_Imported_003",
+      "en_US": [
+        "...\r",
+        "...\r",
+        "...\r"
+      ]
+    },
+    {
+      "id": "Route214GateToVeilstoneCity_Text_Imported_004",
+      "en_US": [
+        "Excuse me, I’m painting a picture.\n",
+        "A beautiful work of art.\r",
+        "I won’t have you interrupting it!\r",
+        "Go explore Veilstone or whatever.\n",
+        "I’ll be done before long."
       ]
     }
   ]

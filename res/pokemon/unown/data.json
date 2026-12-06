@@ -7,7 +7,10 @@
         "special_attack": 108,
         "special_defense": 54
     },
-    "types": [ "TYPE_PSYCHIC", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 61,
     "ev_yields": {
@@ -26,55 +29,166 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_LEVITATE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_LEVITATE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLACK",
     "flip_sprite": true,
     "icon_palette": [
-        [ "base", 0 ],
-        [ "a", 0 ],
-        [ "b", 0 ],
-        [ "c", 0 ],
-        [ "d", 0 ],
-        [ "e", 0 ],
-        [ "f", 0 ],
-        [ "g", 0 ],
-        [ "h", 0 ],
-        [ "i", 0 ],
-        [ "j", 0 ],
-        [ "k", 0 ],
-        [ "l", 0 ],
-        [ "m", 0 ],
-        [ "n", 0 ],
-        [ "o", 0 ],
-        [ "p", 0 ],
-        [ "q", 0 ],
-        [ "r", 0 ],
-        [ "s", 0 ],
-        [ "t", 0 ],
-        [ "u", 0 ],
-        [ "v", 0 ],
-        [ "w", 0 ],
-        [ "x", 0 ],
-        [ "y", 0 ],
-        [ "z", 0 ],
-        [ "exc", 0 ],
-        [ "que", 0 ]
+        [
+            "base",
+            0
+        ],
+        [
+            "a",
+            0
+        ],
+        [
+            "b",
+            0
+        ],
+        [
+            "c",
+            0
+        ],
+        [
+            "d",
+            0
+        ],
+        [
+            "e",
+            0
+        ],
+        [
+            "f",
+            0
+        ],
+        [
+            "g",
+            0
+        ],
+        [
+            "h",
+            0
+        ],
+        [
+            "i",
+            0
+        ],
+        [
+            "j",
+            0
+        ],
+        [
+            "k",
+            0
+        ],
+        [
+            "l",
+            0
+        ],
+        [
+            "m",
+            0
+        ],
+        [
+            "n",
+            0
+        ],
+        [
+            "o",
+            0
+        ],
+        [
+            "p",
+            0
+        ],
+        [
+            "q",
+            0
+        ],
+        [
+            "r",
+            0
+        ],
+        [
+            "s",
+            0
+        ],
+        [
+            "t",
+            0
+        ],
+        [
+            "u",
+            0
+        ],
+        [
+            "v",
+            0
+        ],
+        [
+            "w",
+            0
+        ],
+        [
+            "x",
+            0
+        ],
+        [
+            "y",
+            0
+        ],
+        [
+            "z",
+            0
+        ],
+        [
+            "exc",
+            0
+        ],
+        [
+            "que",
+            0
+        ]
     ],
     "learnset": {
         "by_level": [
-                [1, "MOVE_SECRET_POWER"],
-                [1, "MOVE_NATURE_POWER"],
-                [1, "MOVE_HIDDEN_POWER"],
-                [1, "MOVE_COSMIC_POWER"],
-                [1, "MOVE_EARTH_POWER"],
-                [1, "MOVE_ANCIENT_POWER"]
+            [
+                1,
+                "MOVE_SECRET_POWER"
+            ],
+            [
+                1,
+                "MOVE_NATURE_POWER"
+            ],
+            [
+                1,
+                "MOVE_HIDDEN_POWER"
+            ],
+            [
+                1,
+                "MOVE_COSMIC_POWER"
+            ],
+            [
+                1,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                1,
+                "MOVE_ANCIENT_POWER"
+            ]
         ],
-        "by_tm": [  ],
-        "by_tutor": [  ]
+        "by_tm": [],
+        "by_tutor": []
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_UNOWN",
     "footprint": {
         "has": false,
@@ -94,7 +208,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 1,
         "en": {
-            "name": "UNOWN",
+            "name": "Unown",
             "category": "Symbol Pokémon",
             "entry_text": [
                 "When alone, nothing happens.\n",

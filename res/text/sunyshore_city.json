@@ -1,5 +1,5 @@
 {
-  "key": 18359,
+  "key": 53262,
   "messages": [
     {
       "id": "SunyshoreCity_Text_TheNamesFlint",
@@ -94,10 +94,6 @@
     {
       "id": "SunyshoreCity_Text_ThatHMContainsWaterfall",
       "en_US": [
-        "...That Hidden Machine...\n",
-        "It contains Waterfall.\r",
-        "If you use it, you can get to the\n",
-        "Pokémon League.\r",
         "...Um... I... I don’t know how I should\n",
         "say this, but good luck.\r"
       ]
@@ -282,6 +278,89 @@
       "en_US": [
         "Pokémon Rock\n",
         "Sunyshore’s Heritage Site"
+      ]
+    },
+    {
+      "id": "SunyshoreCity_Text_Imported_028",
+      "en_US": [
+        "Flint: Yo! Hiya!\n",
+        "He’s finally come back!\r",
+        "He seemed to be feeling upbeat, too.\r",
+        "I have a hunch that he recognized\n",
+        "your toughness right away.\r",
+        "I bet he’s getting excited over\n",
+        "the thought of battling you.\r",
+        "Remember what you have to do,\n",
+        "hotshot.\r",
+        "Give him a battle that’s so hot, it\n",
+        "will reignite his passion for battling!\r"
+      ]
+    },
+    {
+      "id": "SunyshoreCity_Text_Imported_029",
+      "en_US": [
+        "Flint: All right, hotshot! I’ll be\n",
+        "waiting at the Pokémon League!\r"
+      ]
+    },
+    {
+      "id": "SunyshoreCity_Text_Imported_030",
+      "en_US": [
+        "I’ve got a reward for you, hotshot.\n",
+        "Consider it payment in advance.\r",
+        "It’s a Technical Machine containing a\n",
+        "real scorcher of a move!\r"
+      ]
+    },
+    {
+      "id": "SunyshoreCity_Text_Imported_031",
+      "en_US": [
+        "Dahlia: No need to worry. ♪\n",
+        "Let chance do what it does.\r",
+        "Life goes through twists and turns. ♪\n",
+        "Things will go as they will.\r",
+        "The sea here is so beautiful.\r",
+        "It’s relaxing to forget about your\n",
+        "troubles and simply watch the tides.\r"
+      ]
+    },
+    {
+      "id": "SunyshoreCity_Text_Imported_032",
+      "en_US": [
+        "What brings you to Sunyshore?\n",
+        "You’re completing your Gym challenge?\r",
+        "Good luck! No need to worry. ♪"
+      ]
+    },
+    {
+      "id": "SunyshoreCity_Text_Imported_033",
+      "en_US": [
+        "You’ve completed the Gym challenge?\n",
+        "You must be a wonderful Trainer!\f",
+        "I’d love to have a battle with you!"
+      ]
+    },
+    {
+      "id": "SunyshoreCity_Text_Imported_034",
+      "en_US": [
+        "Oh, not now? Do come back again\n",
+        "if you change your mind."
+      ]
+    },
+    {
+      "id": "SunyshoreCity_Text_Imported_035",
+      "en_US": "Fabulous! Let’s begin!\r"
+    },
+    {
+      "id": "SunyshoreCity_Text_Imported_036",
+      "en_US": [
+        "Dahlia: How fabulous of you!\n",
+        "A most wonderful victory it was!\r",
+        "I wish to see how you’d perform\n",
+        "in the Battle Arcade at the Frontier.\r",
+        "Be sure to visit if you get an\n",
+        "opportunity to drop in!\r",
+        "Bye-bye for now!\r"
       ]
     }
   ]

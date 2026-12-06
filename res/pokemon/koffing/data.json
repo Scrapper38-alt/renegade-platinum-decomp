@@ -7,7 +7,10 @@
         "special_attack": 60,
         "special_defense": 45
     },
-    "types": [ "TYPE_POISON", "TYPE_POISON" ],
+    "types": [
+        "TYPE_POISON",
+        "TYPE_POISON"
+    ],
     "catch_rate": 190,
     "base_exp_reward": 114,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_AMORPHOUS", "EGG_GROUP_AMORPHOUS" ],
-    "abilities": [ "ABILITY_LEVITATE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_AMORPHOUS",
+        "EGG_GROUP_AMORPHOUS"
+    ],
+    "abilities": [
+        "ABILITY_LEVITATE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PURPLE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_POISON_GAS"],
-                [4, "MOVE_SMOG"],
-                [7, "MOVE_SMOKE_SCREEN"],
-                [10, "MOVE_ASSURANCE"],
-                [13, "MOVE_PAIN_SPLIT"],
-                [16, "MOVE_SLUDGE"],
-                [19, "MOVE_SELFDESTRUCT"],
-                [22, "MOVE_HAZE"],
-                [25, "MOVE_GYRO_BALL"],
-                [28, "MOVE_SLUDGE_BOMB"],
-                [31, "MOVE_LAVA_PLUME"],
-                [34, "MOVE_DESTINY_BOND"],
-                [37, "MOVE_DARK_PULSE"],
-                [40, "MOVE_GUNK_SHOT"],
-                [43, "MOVE_EXPLOSION"],
-                [46, "MOVE_MEMENTO"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_POISON_GAS"
+            ],
+            [
+                4,
+                "MOVE_SMOG"
+            ],
+            [
+                7,
+                "MOVE_SMOKE_SCREEN"
+            ],
+            [
+                10,
+                "MOVE_ASSURANCE"
+            ],
+            [
+                13,
+                "MOVE_PAIN_SPLIT"
+            ],
+            [
+                16,
+                "MOVE_SLUDGE"
+            ],
+            [
+                19,
+                "MOVE_SELFDESTRUCT"
+            ],
+            [
+                22,
+                "MOVE_HAZE"
+            ],
+            [
+                25,
+                "MOVE_GYRO_BALL"
+            ],
+            [
+                28,
+                "MOVE_SLUDGE_BOMB"
+            ],
+            [
+                31,
+                "MOVE_LAVA_PLUME"
+            ],
+            [
+                34,
+                "MOVE_DESTINY_BOND"
+            ],
+            [
+                37,
+                "MOVE_DARK_PULSE"
+            ],
+            [
+                40,
+                "MOVE_GUNK_SHOT"
+            ],
+            [
+                43,
+                "MOVE_EXPLOSION"
+            ],
+            [
+                46,
+                "MOVE_MEMENTO"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -131,7 +191,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65526,
         "en": {
-            "name": "KOFFING",
+            "name": "Koffing",
             "category": "Poison Gas Pokémon",
             "entry_text": [
                 "Lighter-than-air gases in its body\n",

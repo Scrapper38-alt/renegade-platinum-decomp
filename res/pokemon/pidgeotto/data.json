@@ -7,7 +7,10 @@
         "special_attack": 65,
         "special_defense": 50
     },
-    "types": [ "TYPE_NORMAL", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 113,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
-    "abilities": [ "ABILITY_KEEN_EYE", "ABILITY_TANGLED_FEET" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
+    "abilities": [
+        "ABILITY_KEEN_EYE",
+        "ABILITY_TANGLED_FEET"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_SAND_ATTACK"],
-                [1, "MOVE_GUST"],
-                [6, "MOVE_QUICK_ATTACK"],
-                [9, "MOVE_WING_ATTACK"],
-                [12, "MOVE_SWIFT"],
-                [15, "MOVE_AIR_CUTTER"],
-                [19, "MOVE_FEATHER_DANCE"],
-                [23, "MOVE_UPROAR"],
-                [27, "MOVE_AIR_SLASH"],
-                [31, "MOVE_AGILITY"],
-                [35, "MOVE_ROOST"],
-                [39, "MOVE_WHIRLWIND"],
-                [43, "MOVE_TAILWIND"],
-                [47, "MOVE_MIRROR_MOVE"],
-                [51, "MOVE_TWISTER"],
-                [55, "MOVE_BRAVE_BIRD"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                1,
+                "MOVE_GUST"
+            ],
+            [
+                6,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                9,
+                "MOVE_WING_ATTACK"
+            ],
+            [
+                12,
+                "MOVE_SWIFT"
+            ],
+            [
+                15,
+                "MOVE_AIR_CUTTER"
+            ],
+            [
+                19,
+                "MOVE_FEATHER_DANCE"
+            ],
+            [
+                23,
+                "MOVE_UPROAR"
+            ],
+            [
+                27,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                31,
+                "MOVE_AGILITY"
+            ],
+            [
+                35,
+                "MOVE_ROOST"
+            ],
+            [
+                39,
+                "MOVE_WHIRLWIND"
+            ],
+            [
+                43,
+                "MOVE_TAILWIND"
+            ],
+            [
+                47,
+                "MOVE_MIRROR_MOVE"
+            ],
+            [
+                51,
+                "MOVE_TWISTER"
+            ],
+            [
+                55,
+                "MOVE_BRAVE_BIRD"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -117,7 +177,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65529,
         "en": {
-            "name": "PIDGEOTTO",
+            "name": "Pidgeotto",
             "category": "Bird Pokémon",
             "entry_text": [
                 "It flies over its wide territory in\n",

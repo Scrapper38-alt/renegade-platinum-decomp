@@ -7,7 +7,10 @@
         "special_attack": 60,
         "special_defense": 60
     },
-    "types": [ "TYPE_STEEL", "TYPE_ROCK" ],
+    "types": [
+        "TYPE_STEEL",
+        "TYPE_ROCK"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 205,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_MONSTER" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_MONSTER"
+    ],
     "abilities": [
         "ABILITY_ROCK_HEAD",
         "ABILITY_STURDY"
@@ -37,27 +43,90 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_METAL_BURST"],
-                [1, "MOVE_HEAD_SMASH"],
-                [1, "MOVE_SUPERPOWER"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_HARDEN"],
-                [4, "MOVE_MUD_SLAP"],
-                [7, "MOVE_HEADBUTT"],
-                [10, "MOVE_METAL_CLAW"],
-                [13, "MOVE_ROCK_TOMB"],
-                [16, "MOVE_PROTECT"],
-                [19, "MOVE_ROCK_SLIDE"],
-                [22, "MOVE_ROAR"],
-                [26, "MOVE_IRON_HEAD"],
-                [30, "MOVE_TAKE_DOWN"],
-                [34, "MOVE_METAL_SOUND"],
-                [38, "MOVE_IRON_TAIL"],
-                [43, "MOVE_IRON_DEFENSE"],
-                [48, "MOVE_DOUBLE_EDGE"],
-                [53, "MOVE_DRAGON_RUSH"],
-                [58, "MOVE_HEAD_SMASH"],
-                [63, "MOVE_METAL_BURST"]
+            [
+                1,
+                "MOVE_METAL_BURST"
+            ],
+            [
+                1,
+                "MOVE_HEAD_SMASH"
+            ],
+            [
+                1,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_HARDEN"
+            ],
+            [
+                4,
+                "MOVE_MUD_SLAP"
+            ],
+            [
+                7,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                10,
+                "MOVE_METAL_CLAW"
+            ],
+            [
+                13,
+                "MOVE_ROCK_TOMB"
+            ],
+            [
+                16,
+                "MOVE_PROTECT"
+            ],
+            [
+                19,
+                "MOVE_ROCK_SLIDE"
+            ],
+            [
+                22,
+                "MOVE_ROAR"
+            ],
+            [
+                26,
+                "MOVE_IRON_HEAD"
+            ],
+            [
+                30,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                34,
+                "MOVE_METAL_SOUND"
+            ],
+            [
+                38,
+                "MOVE_IRON_TAIL"
+            ],
+            [
+                43,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                48,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                53,
+                "MOVE_DRAGON_RUSH"
+            ],
+            [
+                58,
+                "MOVE_HEAD_SMASH"
+            ],
+            [
+                63,
+                "MOVE_METAL_BURST"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -140,7 +209,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_ARON",
     "footprint": {
         "has": true,
@@ -160,7 +229,7 @@
         "trainer_pos_m": 15,
         "pokemon_pos_m": 6,
         "en": {
-            "name": "AGGRON",
+            "name": "Aggron",
             "category": "Iron Armor Pokémon",
             "entry_text": [
                 "While seeking iron for food, it\n",

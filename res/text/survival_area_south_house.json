@@ -1,5 +1,5 @@
 {
-  "key": 21534,
+  "key": 53262,
   "messages": [
     {
       "id": "SurvivalAreaSouthHouse_Text_YouWantTM",
@@ -18,6 +18,21 @@
         "to have.\r",
         "Your opponent will think twice about\n",
         "poisoning or paralyzing your Pokémon."
+      ]
+    },
+    {
+      "id": "SurvivalAreaSouthHouse_Text_Imported_002",
+      "en_US": [
+        "Hoo!\n",
+        "Hah!\r",
+        "The hot climate of the Battle Zone\n",
+        "is perfect for training your body.\r",
+        "I wonder what’s the hottest place.\n",
+        "It could be here...\r",
+        "Or it could be the Hoenn region...\n",
+        "Or even the Alola region...\r",
+        "So many climates to experience!\n",
+        "Hoo hah!"
       ]
     }
   ]

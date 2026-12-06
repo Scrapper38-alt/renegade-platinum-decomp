@@ -7,7 +7,10 @@
         "special_attack": 60,
         "special_defense": 60
     },
-    "types": [ "TYPE_NORMAL", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 158,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FLYING", "EGG_GROUP_FLYING" ],
+    "egg_groups": [
+        "EGG_GROUP_FLYING",
+        "EGG_GROUP_FLYING"
+    ],
     "abilities": [
         "ABILITY_TANGLED_FEET",
         "ABILITY_EARLY_BIRD"
@@ -37,27 +43,90 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_HI_JUMP_KICK"],
-                [1, "MOVE_BRAVE_BIRD"],
-                [1, "MOVE_PECK"],
-                [1, "MOVE_GROWL"],
-                [1, "MOVE_QUICK_ATTACK"],
-                [6, "MOVE_RAGE"],
-                [9, "MOVE_FURY_ATTACK"],
-                [12, "MOVE_PURSUIT"],
-                [15, "MOVE_PLUCK"],
-                [18, "MOVE_DOUBLE_HIT"],
-                [21, "MOVE_AGILITY"],
-                [24, "MOVE_JUMP_KICK"],
-                [27, "MOVE_UPROAR"],
-                [30, "MOVE_DRILL_PECK"],
-                [31, "MOVE_TRI_ATTACK"],
-                [34, "MOVE_ACUPRESSURE"],
-                [38, "MOVE_MIRROR_MOVE"],
-                [42, "MOVE_SWORDS_DANCE"],
-                [46, "MOVE_ENDEAVOR"],
-                [50, "MOVE_THRASH"],
-                [54, "MOVE_BRAVE_BIRD"]
+            [
+                1,
+                "MOVE_HI_JUMP_KICK"
+            ],
+            [
+                1,
+                "MOVE_BRAVE_BIRD"
+            ],
+            [
+                1,
+                "MOVE_PECK"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                1,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                6,
+                "MOVE_RAGE"
+            ],
+            [
+                9,
+                "MOVE_FURY_ATTACK"
+            ],
+            [
+                12,
+                "MOVE_PURSUIT"
+            ],
+            [
+                15,
+                "MOVE_PLUCK"
+            ],
+            [
+                18,
+                "MOVE_DOUBLE_HIT"
+            ],
+            [
+                21,
+                "MOVE_AGILITY"
+            ],
+            [
+                24,
+                "MOVE_JUMP_KICK"
+            ],
+            [
+                27,
+                "MOVE_UPROAR"
+            ],
+            [
+                30,
+                "MOVE_DRILL_PECK"
+            ],
+            [
+                31,
+                "MOVE_TRI_ATTACK"
+            ],
+            [
+                34,
+                "MOVE_ACUPRESSURE"
+            ],
+            [
+                38,
+                "MOVE_MIRROR_MOVE"
+            ],
+            [
+                42,
+                "MOVE_SWORDS_DANCE"
+            ],
+            [
+                46,
+                "MOVE_ENDEAVOR"
+            ],
+            [
+                50,
+                "MOVE_THRASH"
+            ],
+            [
+                54,
+                "MOVE_BRAVE_BIRD"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -97,7 +166,7 @@
             "MOVE_UPROAR"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_DODUO",
     "footprint": {
         "has": true,
@@ -117,7 +186,7 @@
         "trainer_pos_m": 12,
         "pokemon_pos_m": 2,
         "en": {
-            "name": "DODRIO",
+            "name": "Dodrio",
             "category": "Triple Bird Pokémon",
             "entry_text": [
                 "When DODUO evolves into this odd\n",

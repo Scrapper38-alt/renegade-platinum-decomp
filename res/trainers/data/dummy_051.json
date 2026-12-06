@@ -20,15 +20,24 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 19
+            "en_US": [
+                "Wow.\n",
+                "You’re that strong already?\n"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 25
+            "en_US": [
+                "Wow.\n",
+                "You’re that strong already?\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 38
+            "en_US": [
+                "Wow.\n",
+                "You’re that strong already?\n"
+            ]
         }
     ]
 }

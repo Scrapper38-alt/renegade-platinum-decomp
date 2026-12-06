@@ -7,7 +7,10 @@
         "special_attack": 76,
         "special_defense": 71
     },
-    "types": [ "TYPE_WATER", "TYPE_GROUND" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_GROUND"
+    ],
     "catch_rate": 75,
     "base_exp_reward": 158,
     "ev_yields": {
@@ -26,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_2", "EGG_GROUP_WATER_2" ],
-    "abilities": [ "ABILITY_OBLIVIOUS", "ABILITY_ANTICIPATION" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_2",
+        "EGG_GROUP_WATER_2"
+    ],
+    "abilities": [
+        "ABILITY_OBLIVIOUS",
+        "ABILITY_ANTICIPATION"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ZEN_HEADBUTT"],
-                [1, "MOVE_TICKLE"],
-                [1, "MOVE_MUD_SLAP"],
-                [1, "MOVE_MUD_SPORT"],
-                [1, "MOVE_WATER_SPORT"],
-                [7, "MOVE_WATER_GUN"],
-                [10, "MOVE_MUD_BOMB"],
-                [13, "MOVE_AMNESIA"],
-                [16, "MOVE_WATER_PULSE"],
-                [19, "MOVE_MAGNITUDE"],
-                [22, "MOVE_REST"],
-                [22, "MOVE_SNORE"],
-                [25, "MOVE_AQUA_TAIL"],
-                [28, "MOVE_EARTH_POWER"],
-                [30, "MOVE_THRASH"],
-                [33, "MOVE_MUDDY_WATER"],
-                [37, "MOVE_FUTURE_SIGHT"],
-                [41, "MOVE_EARTHQUAKE"],
-                [45, "MOVE_DRAGON_DANCE"],
-                [49, "MOVE_HYDRO_PUMP"],
-                [53, "MOVE_FISSURE"]
+            [
+                1,
+                "MOVE_ZEN_HEADBUTT"
+            ],
+            [
+                1,
+                "MOVE_TICKLE"
+            ],
+            [
+                1,
+                "MOVE_MUD_SLAP"
+            ],
+            [
+                1,
+                "MOVE_MUD_SPORT"
+            ],
+            [
+                1,
+                "MOVE_WATER_SPORT"
+            ],
+            [
+                7,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                10,
+                "MOVE_MUD_BOMB"
+            ],
+            [
+                13,
+                "MOVE_AMNESIA"
+            ],
+            [
+                16,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                19,
+                "MOVE_MAGNITUDE"
+            ],
+            [
+                22,
+                "MOVE_REST"
+            ],
+            [
+                22,
+                "MOVE_SNORE"
+            ],
+            [
+                25,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                28,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                30,
+                "MOVE_THRASH"
+            ],
+            [
+                33,
+                "MOVE_MUDDY_WATER"
+            ],
+            [
+                37,
+                "MOVE_FUTURE_SIGHT"
+            ],
+            [
+                41,
+                "MOVE_EARTHQUAKE"
+            ],
+            [
+                45,
+                "MOVE_DRAGON_DANCE"
+            ],
+            [
+                49,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                53,
+                "MOVE_FISSURE"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -101,7 +173,7 @@
             "MOVE_BOUNCE"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_BARBOACH",
     "footprint": {
         "has": false,
@@ -121,7 +193,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 2,
         "en": {
-            "name": "WHISCASH",
+            "name": "Whiscash",
             "category": "Whiskers Pokémon",
             "entry_text": [
                 "It is extremely protective of its\n",

@@ -1,5 +1,5 @@
 {
-  "key": 43826,
+  "key": 53262,
   "messages": [
     {
       "id": "HearthomeCityPokecenter1F_Text_HaveYouCheckedGlobalTerminal",
@@ -99,6 +99,24 @@
       "en_US": [
         "So, did you come to Hearthome to\n",
         "compete in Contests?"
+      ]
+    },
+    {
+      "id": "HearthomeCityPokecenter1F_Text_Imported_013",
+      "en_US": [
+        "Hello, {STRVAR_1 3, 0, 0}!\r",
+        "You’ve kept your Renegade Platinum\n",
+        "save from an earlier version, yes?\r",
+        "Let’s get your save ready for v1.1.0.\n",
+        "Just a moment, please...\r"
+      ]
+    },
+    {
+      "id": "HearthomeCityPokecenter1F_Text_Imported_014",
+      "en_US": [
+        "Great! That’s all done for you.\n",
+        "You can now continue to play.\r",
+        "Bye!\r"
       ]
     }
   ]

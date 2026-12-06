@@ -7,7 +7,10 @@
         "special_attack": 65,
         "special_defense": 45
     },
-    "types": [ "TYPE_ELECTRIC", "TYPE_ELECTRIC" ],
+    "types": [
+        "TYPE_ELECTRIC",
+        "TYPE_ELECTRIC"
+    ],
     "catch_rate": 235,
     "base_exp_reward": 59,
     "ev_yields": {
@@ -26,30 +29,84 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_STATIC", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_STATIC",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_WHITE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [4, "MOVE_THUNDER_WAVE"],
-                [7, "MOVE_THUNDER_SHOCK"],
-                [10, "MOVE_COTTON_SPORE"],
-                [13, "MOVE_CHARGE"],
-                [16, "MOVE_CHARGE_BEAM"],
-                [19, "MOVE_CONFUSE_RAY"],
-                [22, "MOVE_TAKE_DOWN"],
-                [25, "MOVE_DISCHARGE"],
-                [28, "MOVE_POWER_GEM"],
-                [31, "MOVE_SIGNAL_BEAM"],
-                [34, "MOVE_THUNDERBOLT"],
-                [37, "MOVE_LIGHT_SCREEN"],
-                [40, "MOVE_HEAL_BELL"],
-                [43, "MOVE_THUNDER"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                4,
+                "MOVE_THUNDER_WAVE"
+            ],
+            [
+                7,
+                "MOVE_THUNDER_SHOCK"
+            ],
+            [
+                10,
+                "MOVE_COTTON_SPORE"
+            ],
+            [
+                13,
+                "MOVE_CHARGE"
+            ],
+            [
+                16,
+                "MOVE_CHARGE_BEAM"
+            ],
+            [
+                19,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                22,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                25,
+                "MOVE_DISCHARGE"
+            ],
+            [
+                28,
+                "MOVE_POWER_GEM"
+            ],
+            [
+                31,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                34,
+                "MOVE_THUNDERBOLT"
+            ],
+            [
+                37,
+                "MOVE_LIGHT_SCREEN"
+            ],
+            [
+                40,
+                "MOVE_HEAL_BELL"
+            ],
+            [
+                43,
+                "MOVE_THUNDER"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -121,7 +178,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 19,
         "en": {
-            "name": "MAREEP",
+            "name": "Mareep",
             "category": "Wool Pokémon",
             "entry_text": [
                 "Its fluffy coat swells to double\n",

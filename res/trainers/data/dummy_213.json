@@ -20,11 +20,17 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 45
+            "en_US": [
+                "Yee-haw!\n",
+                "That was some fantastic training!\n"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 16
+            "en_US": [
+                "Yee-haw!\n",
+                "That was some fantastic training!\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",

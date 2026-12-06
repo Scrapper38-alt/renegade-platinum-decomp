@@ -7,7 +7,10 @@
         "special_attack": 80,
         "special_defense": 60
     },
-    "types": [ "TYPE_PSYCHIC", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_PSYCHIC",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 120,
     "base_exp_reward": 74,
     "ev_yields": {
@@ -26,23 +29,56 @@
     "hatch_cycles": 0,
     "base_friendship": 180,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
-    "abilities": [ "ABILITY_LEVITATE", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
+    "abilities": [
+        "ABILITY_LEVITATE",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_YELLOW",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_CONFUSION"],
-                [1, "MOVE_WRAP"],
-                [4, "MOVE_GROWL"],
-                [7, "MOVE_ASTONISH"],
-                [10, "MOVE_PSYWAVE"],
-                [13, "MOVE_YAWN"],
-                [16, "MOVE_EXTRASENSORY"],
-                [19, "MOVE_TAKE_DOWN"],
-                [22, "MOVE_UPROAR"]
+            [
+                1,
+                "MOVE_CONFUSION"
+            ],
+            [
+                1,
+                "MOVE_WRAP"
+            ],
+            [
+                4,
+                "MOVE_GROWL"
+            ],
+            [
+                7,
+                "MOVE_ASTONISH"
+            ],
+            [
+                10,
+                "MOVE_PSYWAVE"
+            ],
+            [
+                13,
+                "MOVE_YAWN"
+            ],
+            [
+                16,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                19,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                22,
+                "MOVE_UPROAR"
+            ]
         ],
         "by_tm": [
             "TM04",
@@ -106,7 +142,10 @@
         ]
     },
     "evolutions": [
-        ["EVO_LEVEL_HAPPINESS", "SPECIES_CHIMECHO"]
+        [
+            "EVO_LEVEL_HAPPINESS",
+            "SPECIES_CHIMECHO"
+        ]
     ],
     "offspring": "SPECIES_CHINGLING",
     "footprint": {
@@ -127,7 +166,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65527,
         "en": {
-            "name": "CHINGLING",
+            "name": "Chingling",
             "category": "Bell Pokémon",
             "entry_text": [
                 "There is an orb inside its mouth.\n",

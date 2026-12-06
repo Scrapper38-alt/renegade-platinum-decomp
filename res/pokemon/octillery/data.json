@@ -7,7 +7,10 @@
         "special_attack": 105,
         "special_defense": 75
     },
-    "types": [ "TYPE_WATER", "TYPE_WATER" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_WATER"
+    ],
     "catch_rate": 75,
     "base_exp_reward": 164,
     "ev_yields": {
@@ -26,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_WATER_2" ],
-    "abilities": [ "ABILITY_SUCTION_CUPS", "ABILITY_SNIPER" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_WATER_2"
+    ],
+    "abilities": [
+        "ABILITY_SUCTION_CUPS",
+        "ABILITY_SNIPER"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_RED",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_ROCK_BLAST"],
-                [1, "MOVE_FLASH_CANNON"],
-                [1, "MOVE_CHARGE_BEAM"],
-                [1, "MOVE_WATER_GUN"],
-                [1, "MOVE_LOCK_ON"],
-                [6, "MOVE_BULLET_SEED"],
-                [9, "MOVE_PSYBEAM"],
-                [12, "MOVE_AURORA_BEAM"],
-                [15, "MOVE_MUD_SHOT"],
-                [18, "MOVE_BUBBLE_BEAM"],
-                [21, "MOVE_FOCUS_ENERGY"],
-                [24, "MOVE_WATER_PULSE"],
-                [25, "MOVE_OCTAZOOKA"],
-                [28, "MOVE_SIGNAL_BEAM"],
-                [32, "MOVE_ICE_BEAM"],
-                [36, "MOVE_SEED_BOMB"],
-                [40, "MOVE_FLAMETHROWER"],
-                [44, "MOVE_HYDRO_PUMP"],
-                [48, "MOVE_GUNK_SHOT"],
-                [52, "MOVE_HYPER_BEAM"],
-                [56, "MOVE_WATER_SPOUT"]
+            [
+                1,
+                "MOVE_ROCK_BLAST"
+            ],
+            [
+                1,
+                "MOVE_FLASH_CANNON"
+            ],
+            [
+                1,
+                "MOVE_CHARGE_BEAM"
+            ],
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                1,
+                "MOVE_LOCK_ON"
+            ],
+            [
+                6,
+                "MOVE_BULLET_SEED"
+            ],
+            [
+                9,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                12,
+                "MOVE_AURORA_BEAM"
+            ],
+            [
+                15,
+                "MOVE_MUD_SHOT"
+            ],
+            [
+                18,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                21,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                24,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                25,
+                "MOVE_OCTAZOOKA"
+            ],
+            [
+                28,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                32,
+                "MOVE_ICE_BEAM"
+            ],
+            [
+                36,
+                "MOVE_SEED_BOMB"
+            ],
+            [
+                40,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                44,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                48,
+                "MOVE_GUNK_SHOT"
+            ],
+            [
+                52,
+                "MOVE_HYPER_BEAM"
+            ],
+            [
+                56,
+                "MOVE_WATER_SPOUT"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -105,7 +177,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_REMORAID",
     "footprint": {
         "has": true,
@@ -125,7 +197,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 5,
         "en": {
-            "name": "OCTILLERY",
+            "name": "Octillery",
             "category": "Jet Pokémon",
             "entry_text": [
                 "It loves to lurk inside holes in\n",

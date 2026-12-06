@@ -7,7 +7,10 @@
         "special_attack": 125,
         "special_defense": 95
     },
-    "types": [ "TYPE_ICE", "TYPE_PSYCHIC" ],
+    "types": [
+        "TYPE_ICE",
+        "TYPE_PSYCHIC"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 137,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_HUMAN_LIKE", "EGG_GROUP_HUMAN_LIKE" ],
+    "egg_groups": [
+        "EGG_GROUP_HUMAN_LIKE",
+        "EGG_GROUP_HUMAN_LIKE"
+    ],
     "abilities": [
         "ABILITY_DRY_SKIN",
         "ABILITY_FOREWARN"
@@ -37,27 +43,90 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_BARRAGE"],
-                [1, "MOVE_POUND"],
-                [1, "MOVE_LOVELY_KISS"],
-                [1, "MOVE_LICK"],
-                [1, "MOVE_POWDER_SNOW"],
-                [6, "MOVE_DOUBLE_SLAP"],
-                [9, "MOVE_ICE_PUNCH"],
-                [12, "MOVE_FAKE_OUT"],
-                [15, "MOVE_ICY_WIND"],
-                [18, "MOVE_MEAN_LOOK"],
-                [21, "MOVE_EXTRASENSORY"],
-                [24, "MOVE_FAKE_TEARS"],
-                [27, "MOVE_WAKE_UP_SLAP"],
-                [31, "MOVE_ICE_BEAM"],
-                [35, "MOVE_WRING_OUT"],
-                [39, "MOVE_BODY_SLAM"],
-                [43, "MOVE_AVALANCHE"],
-                [47, "MOVE_PERISH_SONG"],
-                [51, "MOVE_BLIZZARD"],
-                [55, "MOVE_NASTY_PLOT"],
-                [59, "MOVE_PSYCHO_BOOST"]
+            [
+                1,
+                "MOVE_BARRAGE"
+            ],
+            [
+                1,
+                "MOVE_POUND"
+            ],
+            [
+                1,
+                "MOVE_LOVELY_KISS"
+            ],
+            [
+                1,
+                "MOVE_LICK"
+            ],
+            [
+                1,
+                "MOVE_POWDER_SNOW"
+            ],
+            [
+                6,
+                "MOVE_DOUBLE_SLAP"
+            ],
+            [
+                9,
+                "MOVE_ICE_PUNCH"
+            ],
+            [
+                12,
+                "MOVE_FAKE_OUT"
+            ],
+            [
+                15,
+                "MOVE_ICY_WIND"
+            ],
+            [
+                18,
+                "MOVE_MEAN_LOOK"
+            ],
+            [
+                21,
+                "MOVE_EXTRASENSORY"
+            ],
+            [
+                24,
+                "MOVE_FAKE_TEARS"
+            ],
+            [
+                27,
+                "MOVE_WAKE_UP_SLAP"
+            ],
+            [
+                31,
+                "MOVE_ICE_BEAM"
+            ],
+            [
+                35,
+                "MOVE_WRING_OUT"
+            ],
+            [
+                39,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                43,
+                "MOVE_AVALANCHE"
+            ],
+            [
+                47,
+                "MOVE_PERISH_SONG"
+            ],
+            [
+                51,
+                "MOVE_BLIZZARD"
+            ],
+            [
+                55,
+                "MOVE_NASTY_PLOT"
+            ],
+            [
+                59,
+                "MOVE_PSYCHO_BOOST"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -117,7 +186,7 @@
             "MOVE_TRICK"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_SMOOCHUM",
     "footprint": {
         "has": false,
@@ -137,7 +206,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 5,
         "en": {
-            "name": "JYNX",
+            "name": "Jynx",
             "category": "Human Shape Pokémon",
             "entry_text": [
                 "Its cries sound like human speech.\n",

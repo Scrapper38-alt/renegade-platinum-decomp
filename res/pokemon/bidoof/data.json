@@ -7,7 +7,10 @@
         "special_attack": 35,
         "special_defense": 40
     },
-    "types": [ "TYPE_NORMAL", "TYPE_NORMAL" ],
+    "types": [
+        "TYPE_NORMAL",
+        "TYPE_NORMAL"
+    ],
     "catch_rate": 255,
     "base_exp_reward": 58,
     "ev_yields": {
@@ -26,30 +29,84 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_FIELD" ],
-    "abilities": [ "ABILITY_SIMPLE", "ABILITY_UNAWARE" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_FIELD"
+    ],
+    "abilities": [
+        "ABILITY_SIMPLE",
+        "ABILITY_UNAWARE"
+    ],
     "safari_flee_rate": 90,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_DEFENSE_CURL"],
-                [8, "MOVE_HEADBUTT"],
-                [11, "MOVE_ROLLOUT"],
-                [14, "MOVE_HYPER_FANG"],
-                [17, "MOVE_YAWN"],
-                [20, "MOVE_CRUNCH"],
-                [23, "MOVE_AQUA_TAIL"],
-                [26, "MOVE_TAKE_DOWN"],
-                [29, "MOVE_SUPER_FANG"],
-                [32, "MOVE_SWORDS_DANCE"],
-                [32, "MOVE_AMNESIA"],
-                [35, "MOVE_SUPERPOWER"],
-                [38, "MOVE_CURSE"],
-                [41, "MOVE_DOUBLE_EDGE"]
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                8,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                11,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                14,
+                "MOVE_HYPER_FANG"
+            ],
+            [
+                17,
+                "MOVE_YAWN"
+            ],
+            [
+                20,
+                "MOVE_CRUNCH"
+            ],
+            [
+                23,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                26,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                29,
+                "MOVE_SUPER_FANG"
+            ],
+            [
+                32,
+                "MOVE_SWORDS_DANCE"
+            ],
+            [
+                32,
+                "MOVE_AMNESIA"
+            ],
+            [
+                35,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                38,
+                "MOVE_CURSE"
+            ],
+            [
+                41,
+                "MOVE_DOUBLE_EDGE"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -134,7 +191,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 25,
         "en": {
-            "name": "BIDOOF",
+            "name": "Bidoof",
             "category": "Plump Mouse Pokémon",
             "entry_text": [
                 "A comparison revealed that\n",

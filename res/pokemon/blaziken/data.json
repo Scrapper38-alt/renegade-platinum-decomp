@@ -7,7 +7,10 @@
         "special_attack": 110,
         "special_defense": 70
     },
-    "types": [ "TYPE_FIRE", "TYPE_FIGHTING" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_FIGHTING"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 209,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_SPEED_BOOST",
         "ABILITY_BLAZE"
@@ -37,27 +43,90 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_HI_JUMP_KICK"],
-                [1, "MOVE_THUNDER_PUNCH"],
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_EMBER"],
-                [8, "MOVE_SAND_ATTACK"],
-                [11, "MOVE_PECK"],
-                [14, "MOVE_BULK_UP"],
-                [16, "MOVE_DOUBLE_KICK"],
-                [18, "MOVE_QUICK_ATTACK"],
-                [22, "MOVE_FIRE_PUNCH"],
-                [26, "MOVE_FOCUS_ENERGY"],
-                [30, "MOVE_SKY_UPPERCUT"],
-                [34, "MOVE_FLAMETHROWER"],
-                [36, "MOVE_BLAZE_KICK"],
-                [39, "MOVE_SLASH"],
-                [39, "MOVE_NIGHT_SLASH"],
-                [44, "MOVE_BOUNCE"],
-                [49, "MOVE_SUPERPOWER"],
-                [54, "MOVE_BRAVE_BIRD"],
-                [59, "MOVE_FLARE_BLITZ"]
+            [
+                1,
+                "MOVE_HI_JUMP_KICK"
+            ],
+            [
+                1,
+                "MOVE_THUNDER_PUNCH"
+            ],
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_EMBER"
+            ],
+            [
+                8,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                11,
+                "MOVE_PECK"
+            ],
+            [
+                14,
+                "MOVE_BULK_UP"
+            ],
+            [
+                16,
+                "MOVE_DOUBLE_KICK"
+            ],
+            [
+                18,
+                "MOVE_QUICK_ATTACK"
+            ],
+            [
+                22,
+                "MOVE_FIRE_PUNCH"
+            ],
+            [
+                26,
+                "MOVE_FOCUS_ENERGY"
+            ],
+            [
+                30,
+                "MOVE_SKY_UPPERCUT"
+            ],
+            [
+                34,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                36,
+                "MOVE_BLAZE_KICK"
+            ],
+            [
+                39,
+                "MOVE_SLASH"
+            ],
+            [
+                39,
+                "MOVE_NIGHT_SLASH"
+            ],
+            [
+                44,
+                "MOVE_BOUNCE"
+            ],
+            [
+                49,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                54,
+                "MOVE_BRAVE_BIRD"
+            ],
+            [
+                59,
+                "MOVE_FLARE_BLITZ"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -119,7 +188,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_TORCHIC",
     "footprint": {
         "has": true,
@@ -139,7 +208,7 @@
         "trainer_pos_m": 13,
         "pokemon_pos_m": 5,
         "en": {
-            "name": "BLAZIKEN",
+            "name": "Blaziken",
             "category": "Blaze Pokémon",
             "entry_text": [
                 "Flames spout from its wrists,\n",

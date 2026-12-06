@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_FAST",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_FAIRY" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_FAIRY"
+    ],
     "abilities": [
         "ABILITY_HUGE_POWER",
         "ABILITY_THICK_FAT"
@@ -40,27 +43,90 @@
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_HYDRO_PUMP"],
-                [1, "MOVE_SUPERPOWER"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_WATER_GUN"],
-                [1, "MOVE_TAIL_WHIP"],
-                [1, "MOVE_WATER_SPORT"],
-                [6, "MOVE_BUBBLE"],
-                [9, "MOVE_DEFENSE_CURL"],
-                [9, "MOVE_ROLLOUT"],
-                [12, "MOVE_BUBBLE_BEAM"],
-                [15, "MOVE_AQUA_JET"],
-                [18, "MOVE_BODY_SLAM"],
-                [19, "MOVE_HELPING_HAND"],
-                [23, "MOVE_AQUA_TAIL"],
-                [27, "MOVE_SUBMISSION"],
-                [31, "MOVE_AQUA_RING"],
-                [35, "MOVE_RAIN_DANCE"],
-                [39, "MOVE_BELLY_DRUM"],
-                [43, "MOVE_DOUBLE_EDGE"],
-                [47, "MOVE_SUPERPOWER"],
-                [51, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_HYDRO_PUMP"
+            ],
+            [
+                1,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_WATER_GUN"
+            ],
+            [
+                1,
+                "MOVE_TAIL_WHIP"
+            ],
+            [
+                1,
+                "MOVE_WATER_SPORT"
+            ],
+            [
+                6,
+                "MOVE_BUBBLE"
+            ],
+            [
+                9,
+                "MOVE_DEFENSE_CURL"
+            ],
+            [
+                9,
+                "MOVE_ROLLOUT"
+            ],
+            [
+                12,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                15,
+                "MOVE_AQUA_JET"
+            ],
+            [
+                18,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                19,
+                "MOVE_HELPING_HAND"
+            ],
+            [
+                23,
+                "MOVE_AQUA_TAIL"
+            ],
+            [
+                27,
+                "MOVE_SUBMISSION"
+            ],
+            [
+                31,
+                "MOVE_AQUA_RING"
+            ],
+            [
+                35,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                39,
+                "MOVE_BELLY_DRUM"
+            ],
+            [
+                43,
+                "MOVE_DOUBLE_EDGE"
+            ],
+            [
+                47,
+                "MOVE_SUPERPOWER"
+            ],
+            [
+                51,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM01",
@@ -114,7 +180,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_AZURILL",
     "footprint": {
         "has": true,
@@ -134,7 +200,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 19,
         "en": {
-            "name": "AZUMARILL",
+            "name": "Azumarill",
             "category": "Aqua Rabbit Pokémon",
             "entry_text": [
                 "It can spend all day in water,\n",

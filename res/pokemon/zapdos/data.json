@@ -7,7 +7,10 @@
         "special_attack": 125,
         "special_defense": 90
     },
-    "types": [ "TYPE_ELECTRIC", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_ELECTRIC",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 3,
     "base_exp_reward": 216,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 35,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_UNDISCOVERED", "EGG_GROUP_UNDISCOVERED" ],
+    "egg_groups": [
+        "EGG_GROUP_UNDISCOVERED",
+        "EGG_GROUP_UNDISCOVERED"
+    ],
     "abilities": [
         "ABILITY_PRESSURE",
         "ABILITY_STATIC"
@@ -37,22 +43,70 @@
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_PECK"],
-                [1, "MOVE_THUNDER_SHOCK"],
-                [1, "MOVE_THUNDER_WAVE"],
-                [1, "MOVE_DETECT"],
-                [6, "MOVE_PLUCK"],
-                [10, "MOVE_ANCIENT_POWER"],
-                [14, "MOVE_CHARGE"],
-                [18, "MOVE_AGILITY"],
-                [22, "MOVE_DISCHARGE"],
-                [26, "MOVE_RAIN_DANCE"],
-                [30, "MOVE_TAILWIND"],
-                [34, "MOVE_DRILL_PECK"],
-                [38, "MOVE_THUNDER"],
-                [42, "MOVE_ROOST"],
-                [46, "MOVE_LIGHT_SCREEN"],
-                [50, "MOVE_ZAP_CANNON"]
+            [
+                1,
+                "MOVE_PECK"
+            ],
+            [
+                1,
+                "MOVE_THUNDER_SHOCK"
+            ],
+            [
+                1,
+                "MOVE_THUNDER_WAVE"
+            ],
+            [
+                1,
+                "MOVE_DETECT"
+            ],
+            [
+                6,
+                "MOVE_PLUCK"
+            ],
+            [
+                10,
+                "MOVE_ANCIENT_POWER"
+            ],
+            [
+                14,
+                "MOVE_CHARGE"
+            ],
+            [
+                18,
+                "MOVE_AGILITY"
+            ],
+            [
+                22,
+                "MOVE_DISCHARGE"
+            ],
+            [
+                26,
+                "MOVE_RAIN_DANCE"
+            ],
+            [
+                30,
+                "MOVE_TAILWIND"
+            ],
+            [
+                34,
+                "MOVE_DRILL_PECK"
+            ],
+            [
+                38,
+                "MOVE_THUNDER"
+            ],
+            [
+                42,
+                "MOVE_ROOST"
+            ],
+            [
+                46,
+                "MOVE_LIGHT_SCREEN"
+            ],
+            [
+                50,
+                "MOVE_ZAP_CANNON"
+            ]
         ],
         "by_tm": [
             "TM05",
@@ -102,7 +156,7 @@
             "MOVE_SWIFT"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_ZAPDOS",
     "footprint": {
         "has": true,
@@ -122,7 +176,7 @@
         "trainer_pos_m": 5,
         "pokemon_pos_m": 0,
         "en": {
-            "name": "ZAPDOS",
+            "name": "Zapdos",
             "category": "Electric Pokémon",
             "entry_text": [
                 "A legendary Pokémon that is said\n",

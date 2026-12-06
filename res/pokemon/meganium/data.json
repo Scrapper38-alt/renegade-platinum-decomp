@@ -29,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
-    "egg_groups": [ "EGG_GROUP_MONSTER", "EGG_GROUP_GRASS" ],
+    "egg_groups": [
+        "EGG_GROUP_MONSTER",
+        "EGG_GROUP_GRASS"
+    ],
     "abilities": [
         "ABILITY_SERENE_GRACE",
         "ABILITY_OVERGROW"
@@ -40,27 +43,90 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_LEAF_STORM"],
-                [1, "MOVE_EARTH_POWER"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_GROWL"],
-                [5, "MOVE_RAZOR_LEAF"],
-                [8, "MOVE_POISON_POWDER"],
-                [11, "MOVE_SYNTHESIS"],
-                [14, "MOVE_MAGICAL_LEAF"],
-                [16, "MOVE_GRASS_WHISTLE"],
-                [18, "MOVE_REFLECT"],
-                [18, "MOVE_LIGHT_SCREEN"],
-                [22, "MOVE_BARRAGE"],
-                [26, "MOVE_ENERGY_BALL"],
-                [30, "MOVE_SWEET_SCENT"],
-                [32, "MOVE_PETAL_DANCE"],
-                [35, "MOVE_BODY_SLAM"],
-                [40, "MOVE_LUNAR_DANCE"],
-                [45, "MOVE_SAFEGUARD"],
-                [50, "MOVE_AROMATHERAPY"],
-                [55, "MOVE_SOLAR_BEAM"],
-                [60, "MOVE_LEAF_STORM"]
+            [
+                1,
+                "MOVE_LEAF_STORM"
+            ],
+            [
+                1,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_GROWL"
+            ],
+            [
+                5,
+                "MOVE_RAZOR_LEAF"
+            ],
+            [
+                8,
+                "MOVE_POISON_POWDER"
+            ],
+            [
+                11,
+                "MOVE_SYNTHESIS"
+            ],
+            [
+                14,
+                "MOVE_MAGICAL_LEAF"
+            ],
+            [
+                16,
+                "MOVE_GRASS_WHISTLE"
+            ],
+            [
+                18,
+                "MOVE_REFLECT"
+            ],
+            [
+                18,
+                "MOVE_LIGHT_SCREEN"
+            ],
+            [
+                22,
+                "MOVE_BARRAGE"
+            ],
+            [
+                26,
+                "MOVE_ENERGY_BALL"
+            ],
+            [
+                30,
+                "MOVE_SWEET_SCENT"
+            ],
+            [
+                32,
+                "MOVE_PETAL_DANCE"
+            ],
+            [
+                35,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                40,
+                "MOVE_LUNAR_DANCE"
+            ],
+            [
+                45,
+                "MOVE_SAFEGUARD"
+            ],
+            [
+                50,
+                "MOVE_AROMATHERAPY"
+            ],
+            [
+                55,
+                "MOVE_SOLAR_BEAM"
+            ],
+            [
+                60,
+                "MOVE_LEAF_STORM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -109,7 +175,7 @@
             "MOVE_SEED_BOMB"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_CHIKORITA",
     "footprint": {
         "has": true,
@@ -129,7 +195,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 0,
         "en": {
-            "name": "MEGANIUM",
+            "name": "Meganium",
             "category": "Herb Pokémon",
             "entry_text": [
                 "Its breath has the fantastic\n",

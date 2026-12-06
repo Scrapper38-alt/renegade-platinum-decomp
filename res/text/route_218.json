@@ -1,5 +1,5 @@
 {
-  "key": 39608,
+  "key": 53262,
   "messages": [
     {
       "id": "Route218_Text_ClefairyCuterNow",
@@ -40,6 +40,51 @@
         "Rt. 218\n",
         "Jubilife City"
       ]
+    },
+    {
+      "id": "Route218_Text_Imported_007",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "Route218_Text_Imported_008",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "Route218_Text_Imported_009",
+      "en_US": "There is a sweet scent in the air..."
+    },
+    {
+      "id": "Route218_Text_Imported_010",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "Route218_Text_Imported_011",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "Route218_Text_Imported_012",
+      "en_US": "There is a sweet scent in the air..."
+    },
+    {
+      "id": "Route218_Text_Imported_013",
+      "en_US": [
+        "There is a sweet scent in the air...\r",
+        "Slather the bark with Honey?"
+      ]
+    },
+    {
+      "id": "Route218_Text_Imported_014",
+      "en_US": "The bark was slathered with Honey."
+    },
+    {
+      "id": "Route218_Text_Imported_015",
+      "en_US": "There is a sweet scent in the air..."
     }
   ]
 }

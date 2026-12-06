@@ -20,15 +20,31 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 28
+            "en_US": [
+                "...!\r",
+                "I don’t believe it! I lost!\n",
+                "I didn’t take you for granted...\r",
+                "But I didn’t expect you to win!\n",
+                "I’d never even considered it!\r",
+                "I’m blown away by this!\n",
+                "You and your Pokémon are hot stuff!\n"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 7
+            "en_US": [
+                "I see...\r",
+                "You getting past the three before\n",
+                "me was no fluke. Your power is real.\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 33
+            "en_US": [
+                "I see...\r",
+                "You getting past the three before\n",
+                "me was no fluke. Your power is real.\n"
+            ]
         }
     ]
 }

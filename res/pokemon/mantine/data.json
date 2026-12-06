@@ -7,7 +7,10 @@
         "special_attack": 80,
         "special_defense": 140
     },
-    "types": [ "TYPE_WATER", "TYPE_FLYING" ],
+    "types": [
+        "TYPE_WATER",
+        "TYPE_FLYING"
+    ],
     "catch_rate": 25,
     "base_exp_reward": 168,
     "ev_yields": {
@@ -26,35 +29,104 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_SLOW",
-    "egg_groups": [ "EGG_GROUP_WATER_1", "EGG_GROUP_WATER_1" ],
-    "abilities": [ "ABILITY_SWIFT_SWIM", "ABILITY_WATER_ABSORB" ],
+    "egg_groups": [
+        "EGG_GROUP_WATER_1",
+        "EGG_GROUP_WATER_1"
+    ],
+    "abilities": [
+        "ABILITY_SWIFT_SWIM",
+        "ABILITY_WATER_ABSORB"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PURPLE",
     "flip_sprite": false,
     "icon_palette": 2,
     "learnset": {
         "by_level": [
-                [1, "MOVE_PSYBEAM"],
-                [1, "MOVE_BULLET_SEED"],
-                [1, "MOVE_ROOST"],
-                [1, "MOVE_TACKLE"],
-                [1, "MOVE_BUBBLE"],
-                [1, "MOVE_AIR_CUTTER"],
-                [4, "MOVE_SUPERSONIC"],
-                [7, "MOVE_CONFUSE_RAY"],
-                [10, "MOVE_WATER_PULSE"],
-                [13, "MOVE_WING_ATTACK"],
-                [16, "MOVE_HEADBUTT"],
-                [19, "MOVE_BUBBLE_BEAM"],
-                [22, "MOVE_SIGNAL_BEAM"],
-                [25, "MOVE_TAKE_DOWN"],
-                [28, "MOVE_AGILITY"],
-                [31, "MOVE_AIR_SLASH"],
-                [34, "MOVE_AQUA_RING"],
-                [37, "MOVE_MIRROR_COAT"],
-                [40, "MOVE_BOUNCE"],
-                [43, "MOVE_TAILWIND"],
-                [46, "MOVE_HYDRO_PUMP"]
+            [
+                1,
+                "MOVE_PSYBEAM"
+            ],
+            [
+                1,
+                "MOVE_BULLET_SEED"
+            ],
+            [
+                1,
+                "MOVE_ROOST"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                1,
+                "MOVE_BUBBLE"
+            ],
+            [
+                1,
+                "MOVE_AIR_CUTTER"
+            ],
+            [
+                4,
+                "MOVE_SUPERSONIC"
+            ],
+            [
+                7,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                10,
+                "MOVE_WATER_PULSE"
+            ],
+            [
+                13,
+                "MOVE_WING_ATTACK"
+            ],
+            [
+                16,
+                "MOVE_HEADBUTT"
+            ],
+            [
+                19,
+                "MOVE_BUBBLE_BEAM"
+            ],
+            [
+                22,
+                "MOVE_SIGNAL_BEAM"
+            ],
+            [
+                25,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                28,
+                "MOVE_AGILITY"
+            ],
+            [
+                31,
+                "MOVE_AIR_SLASH"
+            ],
+            [
+                34,
+                "MOVE_AQUA_RING"
+            ],
+            [
+                37,
+                "MOVE_MIRROR_COAT"
+            ],
+            [
+                40,
+                "MOVE_BOUNCE"
+            ],
+            [
+                43,
+                "MOVE_TAILWIND"
+            ],
+            [
+                46,
+                "MOVE_HYDRO_PUMP"
+            ]
         ],
         "by_tm": [
             "TM03",
@@ -118,7 +190,7 @@
             "MOVE_SPLASH"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_MANTYKE",
     "footprint": {
         "has": false,
@@ -138,7 +210,7 @@
         "trainer_pos_m": 16,
         "pokemon_pos_m": 65535,
         "en": {
-            "name": "MANTINE",
+            "name": "Mantine",
             "category": "Kite Pokémon",
             "entry_text": [
                 "While elegantly swimming in the sea,\n",

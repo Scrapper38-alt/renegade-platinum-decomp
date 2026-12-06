@@ -1,5 +1,5 @@
 {
-  "key": 9222,
+  "key": 53262,
   "messages": [
     {
       "id": "TwinleafTownRivalHouse1F_Text_LookingForRival",
@@ -28,21 +28,23 @@
     {
       "id": "TwinleafTownRivalHouse1F_Text_RocketedOffLikeUsual",
       "en_US": [
-        "{STRVAR_1 3, 1, 0}’s mom: That kid rocketed\n",
-        "off again like usual.\r",
-        "I’d guess he would be out on\n",
-        "Route 201 by now?\r",
-        "He just can’t sit still, that boy.\n",
-        "I wonder who he takes after?"
+        "{STRVAR_1 3, 1, 0}’s mom: My husband and {STRVAR_1 3, 1, 0}\n",
+        "both rocketed off again like usual.\r",
+        "I’d guess {STRVAR_1 3, 1, 0} would be out on\n",
+        "Route 201 by now?"
       ]
     },
     {
       "id": "TwinleafTownRivalHouse1F_Text_HeShouldBeOnRoute201",
       "en_US": [
-        "{STRVAR_1 3, 1, 0}’s mom: My {STRVAR_1 3, 1, 0}\n",
-        "should be out on Route 201 by now.\r",
-        "He just can’t sit still, that boy.\n",
-        "I wonder who he takes after?"
+        "{STRVAR_1 3, 1, 0}’s mom: My husband holds the\n",
+        "title of Frontier Brain at a place\f",
+        "called the Battle Frontier.\r",
+        "Have you heard of the Battle Frontier\n",
+        "before?\r",
+        "It’s a park dedicated to many\n",
+        "different styles of battling.\r",
+        "It’s perfect for strong Trainers!"
       ]
     },
     {
@@ -61,6 +63,26 @@
         "becoming the greatest Trainer ever...\r",
         "He just can’t sit still, that boy.\n",
         "I wonder who he takes after?"
+      ]
+    },
+    {
+      "id": "TwinleafTownRivalHouse1F_Text_Imported_006",
+      "en_US": [
+        "Palmer: Hi, {STRVAR_1 3, 0, 0}!\r",
+        "You’re here to play with my son,\n",
+        "{STRVAR_1 3, 1, 0}, right?\r",
+        "Great! Enjoy yourselves!\n",
+        "Don’t get into too much trouble!"
+      ]
+    },
+    {
+      "id": "TwinleafTownRivalHouse1F_Text_Imported_007",
+      "en_US": [
+        "{STRVAR_1 3, 1, 0}’s mom: Oh, hi, {STRVAR_1 3, 0, 0}.\r",
+        "My husband, Palmer, is home for once.\n",
+        "Have you spoken to him?\r",
+        "{STRVAR_1 3, 1, 0} and him are so alike.\r",
+        "Neither of them can ever sit still..."
       ]
     }
   ]

@@ -7,7 +7,10 @@
         "special_attack": 30,
         "special_defense": 30
     },
-    "types": [ "TYPE_BUG", "TYPE_GHOST" ],
+    "types": [
+        "TYPE_BUG",
+        "TYPE_GHOST"
+    ],
     "catch_rate": 45,
     "base_exp_reward": 95,
     "ev_yields": {
@@ -26,29 +29,80 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_ERRATIC",
-    "egg_groups": [ "EGG_GROUP_MINERAL", "EGG_GROUP_MINERAL" ],
-    "abilities": [ "ABILITY_WONDER_GUARD", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_MINERAL",
+        "EGG_GROUP_MINERAL"
+    ],
+    "abilities": [
+        "ABILITY_WONDER_GUARD",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BROWN",
     "flip_sprite": false,
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_SCRATCH"],
-                [1, "MOVE_HARDEN"],
-                [1, "MOVE_ABSORB"],
-                [1, "MOVE_BUG_BITE"],
-                [4, "MOVE_SAND_ATTACK"],
-                [7, "MOVE_FURY_SWIPES"],
-                [11, "MOVE_SPITE"],
-                [15, "MOVE_LEECH_LIFE"],
-                [19, "MOVE_MIND_READER"],
-                [23, "MOVE_SHADOW_SNEAK"],
-                [27, "MOVE_X_SCISSOR"],
-                [31, "MOVE_CONFUSE_RAY"],
-                [35, "MOVE_SHADOW_BALL"],
-                [39, "MOVE_HEAL_BLOCK"],
-                [43, "MOVE_GRUDGE"]
+            [
+                1,
+                "MOVE_SCRATCH"
+            ],
+            [
+                1,
+                "MOVE_HARDEN"
+            ],
+            [
+                1,
+                "MOVE_ABSORB"
+            ],
+            [
+                1,
+                "MOVE_BUG_BITE"
+            ],
+            [
+                4,
+                "MOVE_SAND_ATTACK"
+            ],
+            [
+                7,
+                "MOVE_FURY_SWIPES"
+            ],
+            [
+                11,
+                "MOVE_SPITE"
+            ],
+            [
+                15,
+                "MOVE_LEECH_LIFE"
+            ],
+            [
+                19,
+                "MOVE_MIND_READER"
+            ],
+            [
+                23,
+                "MOVE_SHADOW_SNEAK"
+            ],
+            [
+                27,
+                "MOVE_X_SCISSOR"
+            ],
+            [
+                31,
+                "MOVE_CONFUSE_RAY"
+            ],
+            [
+                35,
+                "MOVE_SHADOW_BALL"
+            ],
+            [
+                39,
+                "MOVE_HEAL_BLOCK"
+            ],
+            [
+                43,
+                "MOVE_GRUDGE"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -92,7 +146,7 @@
             "MOVE_SUCKER_PUNCH"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_NINCADA",
     "footprint": {
         "has": true,
@@ -112,7 +166,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 65533,
         "en": {
-            "name": "SHEDINJA",
+            "name": "Shedinja",
             "category": "Shed Pokémon",
             "entry_text": [
                 "A discarded bug shell that came to\n",

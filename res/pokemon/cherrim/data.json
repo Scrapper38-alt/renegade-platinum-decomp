@@ -7,7 +7,10 @@
         "special_attack": 107,
         "special_defense": 83
     },
-    "types": [ "TYPE_GRASS", "TYPE_GRASS" ],
+    "types": [
+        "TYPE_GRASS",
+        "TYPE_GRASS"
+    ],
     "catch_rate": 75,
     "base_exp_reward": 133,
     "ev_yields": {
@@ -26,31 +29,88 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FAIRY", "EGG_GROUP_GRASS" ],
-    "abilities": [ "ABILITY_FLOWER_GIFT", "ABILITY_NONE" ],
+    "egg_groups": [
+        "EGG_GROUP_FAIRY",
+        "EGG_GROUP_GRASS"
+    ],
+    "abilities": [
+        "ABILITY_FLOWER_GIFT",
+        "ABILITY_NONE"
+    ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_PINK",
     "flip_sprite": false,
     "icon_palette": 0,
     "learnset": {
         "by_level": [
-                [1, "MOVE_MORNING_SUN"],
-                [1, "MOVE_WEATHER_BALL"],
-                [1, "MOVE_TACKLE"],
-                [7, "MOVE_GROWTH"],
-                [10, "MOVE_LEECH_SEED"],
-                [13, "MOVE_HELPING_HAND"],
-                [16, "MOVE_MAGICAL_LEAF"],
-                [19, "MOVE_WORRY_SEED"],
-                [22, "MOVE_SUNNY_DAY"],
-                [25, "MOVE_PETAL_DANCE"],
-                [26, "MOVE_GIGA_DRAIN"],
-                [30, "MOVE_TAKE_DOWN"],
-                [34, "MOVE_GRASS_WHISTLE"],
-                [38, "MOVE_ENERGY_BALL"],
-                [42, "MOVE_LUCKY_CHANT"],
-                [46, "MOVE_HEALING_WISH"],
-                [50, "MOVE_SOLAR_BEAM"]
+            [
+                1,
+                "MOVE_MORNING_SUN"
+            ],
+            [
+                1,
+                "MOVE_WEATHER_BALL"
+            ],
+            [
+                1,
+                "MOVE_TACKLE"
+            ],
+            [
+                7,
+                "MOVE_GROWTH"
+            ],
+            [
+                10,
+                "MOVE_LEECH_SEED"
+            ],
+            [
+                13,
+                "MOVE_HELPING_HAND"
+            ],
+            [
+                16,
+                "MOVE_MAGICAL_LEAF"
+            ],
+            [
+                19,
+                "MOVE_WORRY_SEED"
+            ],
+            [
+                22,
+                "MOVE_SUNNY_DAY"
+            ],
+            [
+                25,
+                "MOVE_PETAL_DANCE"
+            ],
+            [
+                26,
+                "MOVE_GIGA_DRAIN"
+            ],
+            [
+                30,
+                "MOVE_TAKE_DOWN"
+            ],
+            [
+                34,
+                "MOVE_GRASS_WHISTLE"
+            ],
+            [
+                38,
+                "MOVE_ENERGY_BALL"
+            ],
+            [
+                42,
+                "MOVE_LUCKY_CHANT"
+            ],
+            [
+                46,
+                "MOVE_HEALING_WISH"
+            ],
+            [
+                50,
+                "MOVE_SOLAR_BEAM"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -89,7 +149,7 @@
             "MOVE_SEED_BOMB"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_CHERUBI",
     "footprint": {
         "has": true,
@@ -109,7 +169,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 25,
         "en": {
-            "name": "CHERRIM",
+            "name": "Cherrim",
             "category": "Blossom Pokémon",
             "entry_text": [
                 "If it senses strong sunlight, it\n",

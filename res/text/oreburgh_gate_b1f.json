@@ -1,5 +1,5 @@
 {
-  "key": 62511,
+  "key": 53262,
   "messages": [
     {
       "id": "OreburghGateB1F_Text_DoYouSeeThoseBumps",
@@ -9,6 +9,46 @@
         "It feels awesome taking those fast\n",
         "on a Bicycle."
       ]
+    },
+    {
+      "id": "OreburghGateB1F_Text_Imported_001",
+      "en_US": [
+        "It’s a rift across time and space.\r",
+        "You can feel an overwhelming power\n",
+        "from the other side.\r",
+        "Do you want to link to the other side\n",
+        "with the Red Chain?"
+      ]
+    },
+    {
+      "id": "OreburghGateB1F_Text_Imported_002",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0} threw the Red Chain\n",
+        "into the rift...\r"
+      ]
+    },
+    {
+      "id": "OreburghGateB1F_Text_Imported_003",
+      "en_US": "Mew!\r"
+    },
+    {
+      "id": "OreburghGateB1F_Text_Imported_004",
+      "en_US": [
+        "The rift across time and space\n",
+        "disappeared."
+      ]
+    },
+    {
+      "id": "OreburghGateB1F_Text_Imported_005",
+      "en_US": [
+        "Nothing happened...\r",
+        "You may need something else to link to\n",
+        "the other side of this rift."
+      ]
+    },
+    {
+      "id": "OreburghGateB1F_Text_Imported_006",
+      "en_US": "The Odd Invitation is reacting...\r"
     }
   ]
 }

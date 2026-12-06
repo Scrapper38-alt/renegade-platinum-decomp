@@ -7,7 +7,10 @@
         "special_attack": 85,
         "special_defense": 70
     },
-    "types": [ "TYPE_FIRE", "TYPE_FIRE" ],
+    "types": [
+        "TYPE_FIRE",
+        "TYPE_FIRE"
+    ],
     "catch_rate": 90,
     "base_exp_reward": 161,
     "ev_yields": {
@@ -26,7 +29,10 @@
     "hatch_cycles": 0,
     "base_friendship": 70,
     "exp_rate": "EXP_RATE_MEDIUM_FAST",
-    "egg_groups": [ "EGG_GROUP_FIELD", "EGG_GROUP_FIELD" ],
+    "egg_groups": [
+        "EGG_GROUP_FIELD",
+        "EGG_GROUP_FIELD"
+    ],
     "abilities": [
         "ABILITY_DROUGHT",
         "ABILITY_WHITE_SMOKE"
@@ -37,24 +43,78 @@
     "icon_palette": 1,
     "learnset": {
         "by_level": [
-                [1, "MOVE_EMBER"],
-                [1, "MOVE_WITHDRAW"],
-                [1, "MOVE_SMOG"],
-                [7, "MOVE_RAPID_SPIN"],
-                [10, "MOVE_FIRE_SPIN"],
-                [13, "MOVE_SMOKE_SCREEN"],
-                [16, "MOVE_FLAME_WHEEL"],
-                [19, "MOVE_CURSE"],
-                [22, "MOVE_BODY_SLAM"],
-                [25, "MOVE_LAVA_PLUME"],
-                [28, "MOVE_PROTECT"],
-                [31, "MOVE_EARTH_POWER"],
-                [34, "MOVE_FLAMETHROWER"],
-                [37, "MOVE_IRON_DEFENSE"],
-                [40, "MOVE_HEAT_WAVE"],
-                [43, "MOVE_AMNESIA"],
-                [46, "MOVE_FLAIL"],
-                [49, "MOVE_ERUPTION"]
+            [
+                1,
+                "MOVE_EMBER"
+            ],
+            [
+                1,
+                "MOVE_WITHDRAW"
+            ],
+            [
+                1,
+                "MOVE_SMOG"
+            ],
+            [
+                7,
+                "MOVE_RAPID_SPIN"
+            ],
+            [
+                10,
+                "MOVE_FIRE_SPIN"
+            ],
+            [
+                13,
+                "MOVE_SMOKE_SCREEN"
+            ],
+            [
+                16,
+                "MOVE_FLAME_WHEEL"
+            ],
+            [
+                19,
+                "MOVE_CURSE"
+            ],
+            [
+                22,
+                "MOVE_BODY_SLAM"
+            ],
+            [
+                25,
+                "MOVE_LAVA_PLUME"
+            ],
+            [
+                28,
+                "MOVE_PROTECT"
+            ],
+            [
+                31,
+                "MOVE_EARTH_POWER"
+            ],
+            [
+                34,
+                "MOVE_FLAMETHROWER"
+            ],
+            [
+                37,
+                "MOVE_IRON_DEFENSE"
+            ],
+            [
+                40,
+                "MOVE_HEAT_WAVE"
+            ],
+            [
+                43,
+                "MOVE_AMNESIA"
+            ],
+            [
+                46,
+                "MOVE_FLAIL"
+            ],
+            [
+                49,
+                "MOVE_ERUPTION"
+            ]
         ],
         "by_tm": [
             "TM06",
@@ -109,7 +169,7 @@
             "MOVE_FISSURE"
         ]
     },
-    "evolutions": [  ],
+    "evolutions": [],
     "offspring": "SPECIES_TORKOAL",
     "footprint": {
         "has": true,
@@ -129,7 +189,7 @@
         "trainer_pos_m": 9,
         "pokemon_pos_m": 20,
         "en": {
-            "name": "TORKOAL",
+            "name": "Torkoal",
             "category": "Coal Pokémon",
             "entry_text": [
                 "It burns coal inside its shell for\n",

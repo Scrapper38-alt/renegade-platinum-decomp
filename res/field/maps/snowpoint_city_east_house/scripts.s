@@ -4,8 +4,12 @@
 
 
     ScriptEntry SnowpointCityEastHouse_ExpertM
+    ScriptEntry SnowpointCityEastHouse_Reserved2
     ScriptEntry SnowpointCityEastHouse_Hiker
     ScriptEntryEnd
+
+SnowpointCityEastHouse_Reserved2:
+    End
 
 SnowpointCityEastHouse_ExpertM:
     PlaySE SE_CONFIRM_sseq_3

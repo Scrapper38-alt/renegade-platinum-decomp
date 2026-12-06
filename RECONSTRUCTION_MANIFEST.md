@@ -389,3 +389,8 @@ Katherine and Nick now use target coordinates `(425,525)` and `(432,521)`; Harry
 ### Oreburgh City Battle Girl event
 
 The object now matches the target's Clown graphic, movement, shared flag `0x0A14`, and `(298,759,0)` position; event member 44 is byte-identical. Reporter/Cameraman flag interactions and runtime remain untested. Build SHA-1 `c2e01c6a5c85d65314970a5dbb524c323f3f533f`; scoped exact NARC payload coverage is 6,206/6,492 (**95.59%**), with 286 valid mismatches and 32 unavailable entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-oreburgh-city-battle-girl.json`.
+
+
+### Snowpoint East House events
+
+The Expert's `(6,6)` position and the Fisherman NPC's graphic, `(4,3)` position, and local script ID 3 now match target event member 170. An unreferenced local `End` entry reserves ID 2. Build SHA-1 `acdaa9cdc25dbe5a86f8fd436f573b14a9f92516`; scoped exact NARC payload coverage is 6,207/6,492 (**95.61%**), with 285 valid mismatches and 32 unavailable entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-east-house-events.json`.

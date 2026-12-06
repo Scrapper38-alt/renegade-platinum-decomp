@@ -468,3 +468,8 @@ Katherine `(425,525)`, Nick `(432,521)`, and Harry's sight range 3 now match tar
 ## Oreburgh City Battle Girl event
 
 The Battle Girl now uses the target Clown graphic, movement, flag `0x0A14`, and `(298,759,0)` position. Event member 44 matches exactly. Full US Rev 0 build succeeded (SHA-1 `c2e01c6a5c85d65314970a5dbb524c323f3f533f`). Fresh audit: 6,206/6,492 (**95.59%**) exact NARC payloads; 286 valid mismatches remain and 32 unavailable target entries are excluded. Flag sharing with the Reporter/Cameraman flow and runtime are untested. Audit: `.toolchain/tmp/narc-coverage-after-oreburgh-city-battle-girl.json`.
+
+
+## Snowpoint East House events
+
+The Expert's position, second NPC's Fisherman graphic and position, and handler ID now match the target; event member 170 is byte-identical. Full US Rev 0 build succeeded (SHA-1 `acdaa9cdc25dbe5a86f8fd436f573b14a9f92516`). Fresh audit: 6,207/6,492 (**95.61%**) exact NARC payloads; 285 valid mismatches remain and 32 unavailable target entries are excluded. The reserved local entry and runtime are untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-east-house-events.json`.

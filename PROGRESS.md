@@ -517,3 +517,8 @@ Matched Bird Keeper Katherine's target position `(425,525)`, Ninja Boy Nick's po
 ## Oreburgh City Battle Girl event
 
 Matched the target's clown graphic, look-south-west-and-east movement, flag `0x0A14`, and position `(298,759,0)`. Event member 44 now matches byte-for-byte. Full US Rev 0 build succeeded (SHA-1 `c2e01c6a5c85d65314970a5dbb524c323f3f533f`). Fresh scoped NARC coverage is 6,206/6,492 (**95.59%**); 286 valid target-changed members remain different and 32 unavailable target entries are excluded. Flag `0x0A14` is also used by the local Reporter/Cameraman flow; interactions have not been tested in an emulator. Audit: `.toolchain/tmp/narc-coverage-after-oreburgh-city-battle-girl.json`.
+
+
+## Snowpoint East House events
+
+Matched the Expert's target position `(6,6)` and the second NPC's Fisherman graphic, position `(4,3)`, and local handler ID 3. A reserved `End` entry fills unreferenced local ID 2. Zone-event member 170 now matches byte-for-byte. Full US Rev 0 build succeeded (SHA-1 `acdaa9cdc25dbe5a86f8fd436f573b14a9f92516`). Fresh scoped NARC coverage is 6,207/6,492 (**95.61%**); 285 valid target-changed members remain different and 32 unavailable target entries are excluded. Reserved-handler intent and runtime are unverified. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-east-house-events.json`.

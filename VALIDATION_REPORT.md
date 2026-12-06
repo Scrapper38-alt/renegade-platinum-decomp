@@ -44,7 +44,12 @@ Finish remaining item/NPC/event and availability changes; audit maps, gifts/trad
 
 ## Route 211 East roadblock
 
-The full US Rev 0 build succeeded with SHA-1 `bc03fe1342ca473300008762987c5c36444b6301`. Route 211 East event member 352 has the target object count and size. The newly added collector record (local object 22), Entei portal record (local object 23), and the coordinate event all match target bytes exactly. The full event member is not byte-identical because other event fields and global script references still differ. The newly added native roadblock scripts compile, but they have not been compared for semantic equivalence or run in an emulator. Route 210 North's story trigger that clears this progression block remains unimplemented. Existing hidden-item, honey-tree, and visible-item-assignment checks pass. Scoped NARC coverage remains 6,119/6,492 (94.25%); 373 valid target-changed members differ, and 32 invalid/unavailable target indices are excluded. This is a data-member comparison, not overall implementation completion.
+The full US Rev 0 build succeeded with SHA-1 `bc03fe1342ca473300008762987c5c36444b6301`. Route 211 East event member 352 has the target object count and size. The collector record (local object 22), Entei portal record (local object 23), and coordinate event match target bytes exactly. The full event member is not byte-identical because other event fields and global script references still differ. The native roadblock scripts compile but have not been run in an emulator.
+
+
+## Route 210 North rival trigger and roadblock release
+
+The latest full US Rev 0 build succeeded with SHA-1 `3bb76baae99a2ec62efe25a50aa5ea4ea61ecdca`. In `zone_event.narc` member 349, Route 210 North's new Nurse (object 26), counterpart placeholder (object 27), and coordinate trigger records match target bytes exactly. A native script now branches between Dawn and Lucas, selects target trainer IDs 963–968 by gender and starter, and sets the target release state (`VAR_UNUSED_0x40EC = 1`, `VAR_UNUSED_0x406D = 1`, `FLAG_UNK_0x09F6`) on victory. The complete event member and script member still differ from target; retry/control-flow equivalence and runtime behavior are unverified. Route 211's three new records remain exact. Honey-tree (20/20), hidden-item (257 records and 534 maps), and visible-item assignment (327) checks pass. Scoped NARC coverage is unchanged at 6,119/6,492 (94.25%), with 373 valid mismatches and 32 unavailable target indices excluded. This metric is not overall implementation completion.
 
 
 ## Solaceon Day Care

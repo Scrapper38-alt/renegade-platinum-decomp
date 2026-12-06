@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `bc03fe1342ca473300008762987c5c36444b6301`.
+- Current full US Rev 0 ROM build SHA-1: `3bb76baae99a2ec62efe25a50aa5ea4ea61ecdca`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -323,12 +323,19 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 ## Raikou, Entei and Suicune portals
 
 - Added level-60 portal events on Routes 208, 211 East and 213 with target messages, battle and capture/retry flow. New-game and post-Distortion World Rowan scenes set and clear target visibility flags 0x0A2C–0x0A2E.
-- Full build succeeded (SHA-1 `a4d87d2cce5bd2ff4c1f9856bad05bfba33508f0`). Route 208 and 213 portal objects match target bytes; Route 211 portal uses object ID 22/script 6 rather than target ID 23/script 8 because a separate target roadblock NPC and trigger are not yet reconstructed. Other route objects and scripts also remain incomplete. Hidden-item, 20-honey-tree and visible-item-assignment checks pass. No emulator or existing-save tests were performed.
+- Full build succeeded (SHA-1 `a4d87d2cce5bd2ff4c1f9856bad05bfba33508f0`). Route 208 and 213 portal objects match target bytes; Route 211's object ID 23 and script entry now align after adding the separate roadblock NPC and trigger. Other route objects and scripts remain incomplete. Hidden-item, 20-honey-tree and visible-item-assignment checks pass. No emulator or existing-save tests were performed.
 - Scoped NARC coverage stays 6,119/6,492 = 94.25%, with 373 valid mismatches and 32 unavailable target entries excluded. This is not overall completion.
 
 
 ## Route 211 East roadblock
 
 - Added the Slowpoke Tail collector at target object ID 22, before the Entei portal, plus the four-tile coordinate trigger at (445, 527) using `VAR_UNUSED_0x40EC`. The collector's target object record, the shifted Entei portal record, and the coordinate event record all match target bytes exactly.
-- Added the direct conversation and triggered approach/retreat movements using the target text IDs. The full Route 211 event member and script member still differ from the target because other route data and shared script numbering remain different. The Route 210 North story event that sets the release flag and variable has not yet been reconstructed; test progression before treating the block as complete.
+- Added the direct conversation and triggered approach/retreat movements using the target text IDs. The full Route 211 event member and script member still differ from the target because other route data and shared script numbering remain different.
 - Full build succeeded (SHA-1 `bc03fe1342ca473300008762987c5c36444b6301`). Honey-tree checks passed (20/20), hidden-item checks passed (257 records and 534 maps), and all 327 visible-item assignments passed. Scoped exact NARC coverage remains 6,119/6,492 = 94.25%; 373 valid members differ and 32 unavailable target indices are excluded. This is not an overall completion percentage.
+
+
+## Route 210 North rival trigger and roadblock release
+
+- Added the target healer at local object 26, the variable-graphics counterpart placeholder at 27, and the coordinate trigger at (480, 528), gated by `VAR_UNUSED_0x406D == 0`. Both object records and the coordinate event record match target bytes exactly.
+- Added Dawn/Lucas branches and the starter-specific target team IDs 963–968. On victory, the script sets `VAR_UNUSED_0x40EC`, `VAR_UNUSED_0x406D`, and `FLAG_UNK_0x09F6`, releasing the Route 211 collector. The route's complete target script is not yet byte- or semantically matched; target retry/control-flow details and runtime remain open.
+- Full build succeeded (SHA-1 `3bb76baae99a2ec62efe25a50aa5ea4ea61ecdca`). The Route 210 event archive member still differs overall. Honey-tree (20/20), hidden-item (257 records / 534 maps), and visible-item assignment (327) checks pass. Scoped NARC coverage remains 6,119/6,492 = 94.25%; 373 valid members differ and 32 unavailable target indices are excluded. This is not an overall completion percentage.

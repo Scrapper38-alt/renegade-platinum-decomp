@@ -441,6 +441,35 @@
             "x": 551,
             "z": 536,
             "y": 0
+        },
+        {
+            "id": "LOCALID_ROUTE_210_NORTH_NURSE",
+            "graphics_id": "OBJ_EVENT_GFX_POKECENTER_NURSE",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "0",
+            "script": "Route210North_Nurse",
+            "initial_dir": "DIR_SOUTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 545,
+            "z": 532,
+            "y": 0
+        },
+        {
+            "id": "LOCALID_ROUTE_210_NORTH_COUNTERPART",
+            "graphics_id": "OBJ_EVENT_GFX_VAR_0",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "0",
+            "initial_dir": "DIR_WEST",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 0,
+            "z": 0,
+            "y": 0
         }
     ],
     "warp_events": [
@@ -452,5 +481,16 @@
             "dest_warp_id": "WARP_ROUTE_210_NORTH"
         }
     ],
-    "coord_events": []
+    "coord_events": [
+        {
+            "script": "Route210North_CounterpartBattle",
+            "x": 480,
+            "z": 528,
+            "y": 0,
+            "width": 1,
+            "length": 5,
+            "var": "VAR_UNUSED_0x406D",
+            "value": 0
+        }
+    ]
 }

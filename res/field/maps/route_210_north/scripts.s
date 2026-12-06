@@ -1,10 +1,13 @@
 #include "macros/scrcmd.inc"
 #include "res/text/bank/route_210_north.h"
+#include "res/field/maps/locals/route_210_north.h"
 
 
     ScriptEntry Route210North_BlackBelt
     ScriptEntry Route210North_ArrowSignpostCelesticTown
     ScriptEntry Route210North_SignboardGrandmaWilmasHouse
+    ScriptEntry Route210North_Nurse
+    ScriptEntry Route210North_CounterpartBattle
     ScriptEntry RenegadeHoneyTree_route_210_north
     ScriptEntryEnd
 
@@ -72,6 +75,106 @@ RenegadeHoneyTree_route_210_north_Cancel:
     ReleaseAll
     End
 RenegadeHoneyTree_route_210_north_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+Route210North_Nurse:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message Route210North_Text_Imported_003
+    HealParty
+    WaitButton
+    CloseMessage
+    Message Route210North_Text_Imported_004
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route210North_CounterpartBattle:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    GetPlayerGender VAR_RESULT
+    GoToIfEq VAR_RESULT, GENDER_MALE, Route210North_DawnBattle
+    GoToIfEq VAR_RESULT, GENDER_FEMALE, Route210North_LucasBattle
+    ReleaseAll
+    End
+
+Route210North_DawnBattle:
+    SetVar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_PLAYER_F
+    SetObjectEventPos LOCALID_ROUTE_210_NORTH_COUNTERPART, 480, 527
+    SetObjectEventDir LOCALID_ROUTE_210_NORTH_COUNTERPART, DIR_SOUTH
+    SetObjectEventMovementType LOCALID_ROUTE_210_NORTH_COUNTERPART, MOVEMENT_TYPE_LOOK_SOUTH
+    AddObject LOCALID_ROUTE_210_NORTH_COUNTERPART
+    BufferPlayerName 0
+    Message Route210North_Text_Imported_005
+    WaitButton
+    CloseMessage
+    HealParty
+    Message Route210North_Text_Imported_006
+    GoTo Route210North_StartCounterpartBattle
+
+Route210North_LucasBattle:
+    SetVar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_PLAYER_M
+    SetObjectEventPos LOCALID_ROUTE_210_NORTH_COUNTERPART, 480, 527
+    SetObjectEventDir LOCALID_ROUTE_210_NORTH_COUNTERPART, DIR_SOUTH
+    SetObjectEventMovementType LOCALID_ROUTE_210_NORTH_COUNTERPART, MOVEMENT_TYPE_LOOK_SOUTH
+    AddObject LOCALID_ROUTE_210_NORTH_COUNTERPART
+    BufferPlayerName 0
+    Message Route210North_Text_Imported_008
+    WaitButton
+    CloseMessage
+    HealParty
+    Message Route210North_Text_Imported_009
+
+Route210North_StartCounterpartBattle:
+    WaitButton
+    CloseMessage
+    GetPlayerGender VAR_RESULT
+    GoToIfEq VAR_RESULT, GENDER_MALE, Route210North_SetDawnBattleTeam
+    GoToIfEq VAR_RESULT, GENDER_FEMALE, Route210North_SetLucasBattleTeam
+    End
+
+Route210North_SetDawnBattleTeam:
+    GetPlayerStarterSpecies VAR_RESULT
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0963_DAWN
+    GoToIfEq VAR_RESULT, SPECIES_CHIMCHAR, Route210North_Battle
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0964_DAWN
+    GoToIfEq VAR_RESULT, SPECIES_PIPLUP, Route210North_Battle
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0965_DAWN
+    GoTo Route210North_Battle
+
+Route210North_SetLucasBattleTeam:
+    GetPlayerStarterSpecies VAR_RESULT
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0966_LUCAS
+    GoToIfEq VAR_RESULT, SPECIES_CHIMCHAR, Route210North_Battle
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0967_LUCAS
+    GoToIfEq VAR_RESULT, SPECIES_PIPLUP, Route210North_Battle
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0968_LUCAS
+
+Route210North_Battle:
+    StartTrainerBattle VAR_0x8004, 0
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route210North_Blackout
+    GetPlayerGender VAR_RESULT
+    GoToIfEq VAR_RESULT, GENDER_MALE, Route210North_DawnWon
+    Message Route210North_Text_Imported_010
+    GoTo Route210North_FinishCounterpartEvent
+Route210North_DawnWon:
+    Message Route210North_Text_Imported_007
+Route210North_FinishCounterpartEvent:
+    WaitButton
+    CloseMessage
+    RemoveObject LOCALID_ROUTE_210_NORTH_COUNTERPART
+    SetVar VAR_UNUSED_0x40EC, 1
+    SetVar VAR_UNUSED_0x406D, 1
+    SetFlag FLAG_UNK_0x09F6
+    ReleaseAll
+    End
+
+Route210North_Blackout:
     BlackOutFromBattle
     ReleaseAll
     End

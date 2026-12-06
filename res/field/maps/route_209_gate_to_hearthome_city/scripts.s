@@ -64,6 +64,13 @@ Route209GateToHearthomeCity_PostRivalBattle:
     RemoveObject LOCALID_RIVAL
     WaitSE SEQ_SE_DP_KAIDAN2_sseq
     SetVar VAR_ROUTE_209_GATE_TO_HEARTHOME_CITY_STATE, 2
+    SetFlag FLAG_UNK_0x09F9
+    SetFlag FLAG_UNK_0x09FC
+    SetFlag FLAG_UNK_0x09FD
+    SetFlag FLAG_UNK_0x09FE
+    SetFlag FLAG_UNK_0x09FF
+    SetFlag FLAG_UNK_0x0A00
+    SetFlag FLAG_UNK_0x0A07
     ReleaseAll
     End
 

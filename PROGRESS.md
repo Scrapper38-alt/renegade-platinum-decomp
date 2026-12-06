@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `5a3adba86980c414dbb179d7a029f924b4c7e7d4`.
+- Current full US Rev 0 ROM build SHA-1: `a92bd24973a3433133a5b0605a21d2184e49649c`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -371,6 +371,6 @@ Removed twelve modern Fairy matchup rows from `src/battle/battle_lib.c`: the off
 Corrected the Solaceon Day-Care one-time Power-item package flag to raw target flag `0x08C3` in both the check and set commands. Target zone-event member 416 (144 bytes) and text member 578 (4,576 bytes) match exactly. Script member 1081 remains a semantic/source-level reconstruction at 1,160 bytes versus the 1,592-byte target. Full ROM build succeeded (SHA-1 `5d805af203baa872a4baa57c110ceea80a1b45d4`). Scoped NARC coverage is unchanged at 6,141/6,492 = **94.59%**; 351 valid target-changed members differ and 32 unavailable target entries are excluded. This remains a NARC metric, not overall completion.
 
 
-## Route 212 Reporter/Cameraman visibility flag
+## Route 209 story flags and Route 212 reporter visibility
 
-Target event member 110 identifies the Reporter and Cameraman hidden flag as `0x0A07`. The native source had used Platinum's `FLAG_HIDE_ROUTE_212_BLOCKADE` (`0x017E`) both in the gate event and in Pastoria City's transition setter. Both native uses now share `FLAG_UNK_0x0A07`; rebuilt event member 110 is byte-identical to the target (168 bytes). The larger Pastoria script member 123 remains different (3,200 versus 4,364 bytes). Full build SHA-1: `5a3adba86980c414dbb179d7a029f924b4c7e7d4`. Scoped NARC coverage is 6,142/6,492 = **94.61%**, with 350 valid mismatches and 32 unavailable target entries excluded.
+Cross-checking target map headers, zone-event members 109/110, and rival trainer IDs confirms script member 112 is the Route 209 gate and member 113 is the Route 212 gate. Target Route 209 script member 112 sets flags `0x09F9`, `0x09FC–0x0A00`, and `0x0A07` in the post-rival sequence. The native Route 209 win path now sets the same flags after removing the rival; Pastoria no longer sets `0x0A07`. Route 212 event member 110 stores `0x0A07` on both Reporter and Cameraman and matches target bytes exactly (168 bytes). The target script member is 804 bytes; the native member remains a partial semantic reconstruction and is not byte-exact. Full build SHA-1: `a92bd24973a3433133a5b0605a21d2184e49649c`. Fresh scoped NARC coverage is 6,142/6,492 = **94.61%**, with 350 valid mismatches and 32 unavailable target entries excluded. Runtime and save compatibility remain untested.

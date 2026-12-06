@@ -30,7 +30,6 @@
 
 PastoriaCity_OnTransition:
     SetVar VAR_PASTORIA_CITY_CROAGUNK_SCENE_STATE, 0
-    SetFlag FLAG_UNK_0x0A07
     CallIfEq VAR_PASTORIA_CITY_STATE, 5, PastoriaCity_SetRivalPositionAfterExplosion
     CallIfEq VAR_PASTORIA_CITY_STATE, 4, PastoriaCity_SetRivalPositionAfterGym
     CallIfEq VAR_PASTORIA_CITY_STATE, 4, PastoriaCity_SetCrasherWakePositionAfterGym

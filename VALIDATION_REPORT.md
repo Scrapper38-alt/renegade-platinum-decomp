@@ -575,3 +575,8 @@ Added the target Water Master at `(172,878)` using Local ID 3, which duplicates 
 ## Stark Mountain Room 3 off-map boulder record
 
 Added the target Strength Boulder at `(999,999)` without a script; event member 258 is byte-identical. Full US Rev 0 build succeeded; SHA-1 `6976268d612a9265eff6617d7c7a3413c664499a`. Scoped exact changed-NARC coverage is 6,245/6,492 (**96.20%**), with 247 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-stark-mountain-room3-placeholder.json`.
+
+
+## Hearthome save migration
+
+The full US Rev 0 build succeeds at SHA-1 `fe91351a6cf5842bb05beadc773a23391c08f3b9`. Hearthome PokéCenter event member 100 is now byte-identical to the target. Three-way coverage is 6,246/6,492 (96.21%) of shared, valid target-changed NARC member indices; 246 valid differences remain and 32 unavailable target entries are excluded. Save migration is source-implemented but has not been validated with a Renegade save or emulator. Audit: `.toolchain/tmp/narc-coverage-after-hearthome-save-migration.json`.

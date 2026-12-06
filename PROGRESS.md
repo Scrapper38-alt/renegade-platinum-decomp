@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `6976268d612a9265eff6617d7c7a3413c664499a`.
+- Current full US Rev 0 ROM build SHA-1: `fe91351a6cf5842bb05beadc773a23391c08f3b9`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -628,3 +628,8 @@ Added the target Beauty NPC at `(172,878)` with hide flag `0x0A27` and target Lo
 ## Stark Mountain Room 3 off-map boulder record
 
 Added the target Strength Boulder object at `(999,999)` with no script. Event member 258 is byte-identical. Full US Rev 0 ROM build SHA-1: `6976268d612a9265eff6617d7c7a3413c664499a`. Scoped exact changed-NARC coverage is 6,245/6,492 (**96.20%**), with 247 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-stark-mountain-room3-placeholder.json`.
+
+
+## Hearthome save migration
+
+Added the target Game Director in Hearthome City PokéCenter 1F and ported the native legacy-save migration checks previously implemented in Eterna, including the target migration flags, item checks, and variable updates. The target event member 100 now matches exactly. The migration dialogue and save behavior have not been tested with a real Renegade Platinum save or in an emulator. Full US Rev 0 build succeeded; SHA-1 `fe91351a6cf5842bb05beadc773a23391c08f3b9`. Byte-exact NARC coverage is 6,246/6,492 (**96.21%**); 246 valid changed members still differ and 32 unavailable target entries are excluded. This scoped metric is not overall implementation completion. Audit: `.toolchain/tmp/narc-coverage-after-hearthome-save-migration.json`.

@@ -478,3 +478,8 @@ The Expert's position, second NPC's Fisherman graphic and position, and handler 
 ## Mt. Coronet 1F North Room 1 grunt positions
 
 All three hidden Galactic Grunts use target coordinates `(0,0)`; event member 215 is byte-identical. Full US Rev 0 build succeeded (SHA-1 `1c2e30d45efdf539c0702f1cc26ed84237d72f47`). Fresh audit: 6,208/6,492 (**95.63%**) exact NARC payloads; 284 valid mismatches remain and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-coronet-north-room-grunt-coords.json`.
+
+
+## Route 210 North Dragon Tamer event
+
+Patrick's target coordinates `(501,541)`, stationary movement, north-facing direction, and sight range 1 now match event member 349 exactly. Full US Rev 0 build succeeded (SHA-1 `2236b659c01bd4a3dcbbf52c08b8da086055b654`). Fresh audit: 6,209/6,492 (**95.64%**) exact NARC payloads; 283 valid mismatches remain and 32 unavailable target entries are excluded. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-210-north-dragon-tamer.json`.

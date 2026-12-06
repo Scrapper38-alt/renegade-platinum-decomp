@@ -399,3 +399,8 @@ The Expert's `(6,6)` position and the Fisherman NPC's graphic, `(4,3)` position,
 ### Mt. Coronet 1F North Room 1 grunt positions
 
 The three hidden Grunt objects now use target coordinates `(0,0)`; member 215 is byte-identical. Hidden-state runtime remains untested. Build SHA-1 `1c2e30d45efdf539c0702f1cc26ed84237d72f47`; scoped exact NARC payload coverage is 6,208/6,492 (**95.63%**), with 284 valid mismatches and 32 unavailable entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-coronet-north-room-grunt-coords.json`.
+
+
+### Route 210 North Dragon Tamer
+
+Patrick now matches target movement, facing, sight range, and `(501,541)` position; event member 349 is byte-identical. Build SHA-1 `2236b659c01bd4a3dcbbf52c08b8da086055b654`; scoped exact NARC payload coverage is 6,209/6,492 (**95.64%**), with 283 valid mismatches and 32 unavailable entries excluded. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-210-north-dragon-tamer.json`.

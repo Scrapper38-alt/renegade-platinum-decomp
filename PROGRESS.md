@@ -527,3 +527,8 @@ Matched the Expert's target position `(6,6)` and the second NPC's Fisherman grap
 ## Mt. Coronet 1F North Room 1 grunt positions
 
 Set the three hidden Galactic Grunts' target positions to `(0,0)`. Event member 215 now matches exactly. Full US Rev 0 build succeeded (SHA-1 `1c2e30d45efdf539c0702f1cc26ed84237d72f47`). Fresh scoped NARC coverage is 6,208/6,492 (**95.63%**); 284 valid target-changed members remain different and 32 unavailable target entries are excluded. Hidden-state reachability and runtime remain untested. Audit: `.toolchain/tmp/narc-coverage-after-coronet-north-room-grunt-coords.json`.
+
+
+## Route 210 North Dragon Tamer event
+
+Matched Patrick's stationary, north-facing target state at `(501,541)` with sight range 1. Event member 349 now matches byte-for-byte. Full US Rev 0 build succeeded (SHA-1 `2236b659c01bd4a3dcbbf52c08b8da086055b654`). Fresh scoped NARC coverage is 6,209/6,492 (**95.64%**); 283 valid target-changed members remain different and 32 unavailable target entries are excluded. Trainer runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-210-north-dragon-tamer.json`.

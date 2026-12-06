@@ -22,6 +22,7 @@
     ScriptEntry Battleground_Trainer3
     ScriptEntry Battleground_Trainer4
     ScriptEntry Battleground_OddInvitationNurse
+    ScriptEntry Battleground_BattleMarathon
     ScriptEntryEnd
 
 Battleground_OnTransition:
@@ -131,7 +132,181 @@ Battleground_OddInvitationNurse:
     End
 
 Battleground_NurseAfterInvitation:
-    Message Battleground_Text_NurseAfterInvitation
+    GoTo Battleground_OfferNurseHealing
+
+Battleground_OfferNurseHealing:
+    Message Battleground_Text_NurseHealingOffer
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Battleground_NurseHealingReminder
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    PlayFanfare SEQ_ASA_sseq
+    WaitFanfare
+    HealParty
+    FadeScreenIn
+    WaitFadeScreen
+    Message Battleground_Text_NurseHealingReminder
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Battleground_NurseHealingReminder:
+    Message Battleground_Text_NurseHealingReminder
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Battleground_BattleMarathon:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message Battleground_Text_MarathonOffer
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Battleground_MarathonDeclined
+    Message Battleground_Text_MarathonStarted
+    CloseMessage
+    SetVar VAR_0x8000, 0
+    SetVar VAR_0x8004, TRAINER_LEADER_ROARK_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_CHERYL_BATTLEGROUND
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_LEADER_GARDENIA_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1060_MARS
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_LEADER_FANTINA_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_MIRA_BATTLEGROUND
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_LEADER_MAYLENE_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1061_JUPITER
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_LEADER_WAKE_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_RILEY_BATTLEGROUND
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_LEADER_BYRON_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1062_SATURN
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_LEADER_CANDICE_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_MARLEY_BATTLEGROUND
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_LEADER_VOLKNER_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_BUCK_BATTLEGROUND
+    Call Battleground_MarathonBattle
+    GetPlayerStarterSpecies VAR_0x8008
+    SetVar VAR_0x8004, TRAINER_RIVAL_SURVIVAL_AREA_2_CHIMCHAR
+    GoToIfEq VAR_0x8008, SPECIES_TURTWIG, Battleground_MarathonSetRivalTurtwig
+    GoToIfEq VAR_0x8008, SPECIES_PIPLUP, Battleground_MarathonSetRivalPiplup
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1063_CYRUS
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_AARON_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_BERTHA_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_FLINT_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_LUCIAN_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_CHAMPION_CYNTHIA_REMATCH
+    Call Battleground_MarathonBattle
+    HealParty
+    Message Battleground_Text_MarathonCompleted
+    SetVar VAR_0x8004, ITEM_MASTER_BALL
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    Message Battleground_Text_MarathonAfterCompleted
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Battleground_MarathonSetRivalTurtwig:
+    SetVar VAR_0x8004, TRAINER_RIVAL_SURVIVAL_AREA_2_PIPLUP
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1063_CYRUS
+    Call Battleground_MarathonBattle
+    GoTo Battleground_MarathonEliteFour
+
+Battleground_MarathonSetRivalPiplup:
+    SetVar VAR_0x8004, TRAINER_RIVAL_SURVIVAL_AREA_2_TURTWIG
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1063_CYRUS
+    Call Battleground_MarathonBattle
+    GoTo Battleground_MarathonEliteFour
+
+Battleground_MarathonEliteFour:
+    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_AARON_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_BERTHA_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_FLINT_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_LUCIAN_REMATCH
+    Call Battleground_MarathonBattle
+    SetVar VAR_0x8004, TRAINER_CHAMPION_CYNTHIA_REMATCH
+    Call Battleground_MarathonBattle
+    HealParty
+    Message Battleground_Text_MarathonCompleted
+    SetVar VAR_0x8004, ITEM_MASTER_BALL
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    Message Battleground_Text_MarathonAfterCompleted
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Battleground_MarathonBattle:
+    StartTrainerBattle VAR_0x8004, 0
+    CheckWonBattle VAR_0x8008
+    GoToIfEq VAR_0x8008, FALSE, Battleground_MarathonLost
+    AddVar VAR_0x8000, 1
+    CallIfEq VAR_0x8000, 3, Battleground_MarathonHeal
+    CallIfEq VAR_0x8000, 6, Battleground_MarathonHeal
+    CallIfEq VAR_0x8000, 9, Battleground_MarathonHeal
+    CallIfEq VAR_0x8000, 12, Battleground_MarathonHeal
+    CallIfEq VAR_0x8000, 15, Battleground_MarathonHeal
+    CallIfEq VAR_0x8000, 18, Battleground_MarathonHeal
+    CallIfEq VAR_0x8000, 21, Battleground_MarathonHeal
+    Message Battleground_Text_MarathonNextBattle
+    CloseMessage
+    Return
+
+Battleground_MarathonHeal:
+    Message Battleground_Text_MarathonHealing
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    PlayFanfare SEQ_ASA_sseq
+    WaitFanfare
+    HealParty
+    FadeScreenIn
+    WaitFadeScreen
+    Return
+
+Battleground_MarathonLost:
+    FadeScreenOut
+    WaitFadeScreen
+    HealParty
+    FadeScreenIn
+    WaitFadeScreen
+    Message Battleground_Text_MarathonLost
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Battleground_MarathonDeclined:
+    Message Battleground_Text_MarathonDeclined
     WaitButton
     CloseMessage
     ReleaseAll

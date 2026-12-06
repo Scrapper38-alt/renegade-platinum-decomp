@@ -380,7 +380,7 @@
       "archives_parsed": 24,
       "archives_unparsed": 0,
       "archives_with_member_changes": 19,
-      "changed_members_total": 1045
+      "changed_members_total": 1044
     },
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
@@ -409,7 +409,7 @@
     "build_header_revision": 0,
     "narc_archives_parsed": 24,
     "archives_with_member_changes": 19,
-    "raw_changed_members": 1045,
+    "raw_changed_members": 1044,
     "rom_sha1": "ddb2190761cf42e732ed954f781fc14bc212ad5e",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {

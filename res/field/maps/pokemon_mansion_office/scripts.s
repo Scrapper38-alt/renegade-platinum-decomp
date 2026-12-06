@@ -10,6 +10,7 @@
     ScriptEntry PokemonMansionOffice_CoordEvent_BlockStatue
     ScriptEntry PokemonMansionOffice_Statue
     ScriptEntry PokemonMansionOffice_Book
+    ScriptEntry PokemonMansionOffice_Maid
     ScriptEntryEnd
 
 PokemonMansionOffice_OnTransition:
@@ -20,12 +21,12 @@ PokemonMansionOffice_OnTransition:
     GoTo PokemonMansionOffice_SetBlockStatue
 
 PokemonMansionOffice_SetBlockStatue:
-    ClearFlag FLAG_HIDE_POKEMON_MANSION_OFFICE_POLICEMAN
+    ClearFlag FLAG_UNK_0x0A06
     SetVar VAR_POKEMON_MANSION_OFFICE_BLOCK_STATUE_STATE, 0
     End
 
 PokemonMansionOffice_SetDontBlockStatue:
-    SetFlag FLAG_HIDE_POKEMON_MANSION_OFFICE_POLICEMAN
+    SetFlag FLAG_UNK_0x0A06
     SetVar VAR_POKEMON_MANSION_OFFICE_BLOCK_STATUE_STATE, 1
     End
 
@@ -252,7 +253,7 @@ PokemonMansionOffice_Policeman:
     Message PokemonMansionOffice_Text_LookDontTouchStatue
     WaitButton
     CloseMessage
-    ApplyMovement LOCALID_POLICEMAN, PokemonMansionOffice_Movement_PolicemanFaceSouth
+    ApplyMovement LOCALID_MAID, PokemonMansionOffice_Movement_PolicemanFaceSouth
     WaitMovement
     ReleaseAll
     End
@@ -269,12 +270,12 @@ PokemonMansionOffice_Movement_PolicemanFaceWest:
 
 PokemonMansionOffice_CoordEvent_BlockStatue:
     LockAll
-    ApplyMovement LOCALID_POLICEMAN, PokemonMansionOffice_Movement_PolicemanFaceWest
+    ApplyMovement LOCALID_MAID, PokemonMansionOffice_Movement_PolicemanFaceWest
     WaitMovement
     Message PokemonMansionOffice_Text_SorryDontTouchStatue
     CloseMessage
     ApplyMovement LOCALID_PLAYER, PokemonMansionOffice_Movement_PlayerWalkBackFromStatue
-    ApplyMovement LOCALID_POLICEMAN, PokemonMansionOffice_Movement_PolicemanFaceSouth
+    ApplyMovement LOCALID_MAID, PokemonMansionOffice_Movement_PolicemanFaceSouth
     WaitMovement
     ReleaseAll
     End
@@ -323,6 +324,43 @@ PokemonMansionOffice_PutBookBack:
     End
 
 PokemonMansionOffice_BookEnd:
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PokemonMansionOffice_Maid:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckFlag FLAG_UNK_0x09F9
+    GoToIfEq VAR_RESULT, TRUE, PokemonMansionOffice_MaidThanks
+    Message PokemonMansionOffice_Text_Imported_023
+    GetPartyCount VAR_0x800C
+    GoToIfGe VAR_0x800C, 6, PokemonMansionOffice_MaidPartyFull
+    BufferPlayerName 0
+    PlayFanfare 0x0486
+    Message PokemonMansionOffice_Text_Imported_024
+    WaitFanfare
+    GiveEgg SPECIES_MANAPHY, 6
+    Message PokemonMansionOffice_Text_Imported_025
+    CloseMessage
+    SetFlag FLAG_UNK_0x0A06
+    PlaySE 0x0603
+    RemoveObject LOCALID_MAID
+    WaitSE 0x0603
+    ReleaseAll
+    End
+
+PokemonMansionOffice_MaidPartyFull:
+    Message PokemonMansionOffice_Text_Imported_026
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PokemonMansionOffice_MaidThanks:
+    Message PokemonMansionOffice_Text_Imported_027
     WaitButton
     CloseMessage
     ReleaseAll

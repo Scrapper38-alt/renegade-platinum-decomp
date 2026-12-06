@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `d5579f2a73cc50f97eeeb0a19ad4c6124514755b`.
+- Current full US Rev 0 ROM build SHA-1: `c87d1cffaf5caf141ab3c914a9ae01f14ec84eaa`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -579,3 +579,7 @@ Removed the 11–30 native object events from each of the 18 pillar rooms while 
 ## Snowpoint Temple 1F script entry
 
 Added the target's third script-table entry and reconstructed its `LockAll; ScrCmd_29F 1; ReleaseAll; End` body. The statue dialogue remains the target `EventMessage` sequence. Script NARC member 312 now matches all 47 target bytes; the map's event member was already exact. Full US Rev 0 ROM build SHA-1: `d5579f2a73cc50f97eeeb0a19ad4c6124514755b`. Scoped exact changed-NARC coverage is 6,236/6,492 (**96.06%**), with 256 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-temple-1f.json`.
+
+## Pokémon Mansion Office Maid and Manaphy Egg
+
+Matched the target Maid event: graphics `MAID`, hide flag `0x0A06`, position `(17,8)`, and script slot 8. Backlot and the Old Man use target flag `0x09F9`; the target-absent statue coordinate event was removed. Event member 356 now matches all 228 bytes. Added the Maid's Manaphy Egg flow, including story-flag response and full-party handling. The full script member 456 remains non-identical (1,168 built bytes vs. 660 target bytes), and the interaction has not been tested in an emulator. Full US Rev 0 ROM build SHA-1: `c87d1cffaf5caf141ab3c914a9ae01f14ec84eaa`. Scoped exact changed-NARC coverage is 6,237/6,492 (**96.07%**), with 255 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-pokemon-mansion-maid-egg.json`.

@@ -463,3 +463,8 @@ Hiker Alexander now matches the target's stationary, south-facing state at `(420
 ## Route 211 East trainer events
 
 Katherine `(425,525)`, Nick `(432,521)`, and Harry's sight range 3 now match target event member 352 byte-for-byte. Full US Rev 0 build succeeded (SHA-1 `ddd30dee55d2502758784e63908cae1e928f12be`). Fresh audit: 6,205/6,492 (**95.58%**) exact NARC payloads; 287 valid mismatches remain and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route-211-east-trainers.json`.
+
+
+## Oreburgh City Battle Girl event
+
+The Battle Girl now uses the target Clown graphic, movement, flag `0x0A14`, and `(298,759,0)` position. Event member 44 matches exactly. Full US Rev 0 build succeeded (SHA-1 `c2e01c6a5c85d65314970a5dbb524c323f3f533f`). Fresh audit: 6,206/6,492 (**95.59%**) exact NARC payloads; 286 valid mismatches remain and 32 unavailable target entries are excluded. Flag sharing with the Reporter/Cameraman flow and runtime are untested. Audit: `.toolchain/tmp/narc-coverage-after-oreburgh-city-battle-girl.json`.

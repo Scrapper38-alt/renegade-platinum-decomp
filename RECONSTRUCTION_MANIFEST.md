@@ -384,3 +384,8 @@ Hiker Alexander's event now matches the target's static south-facing movement an
 ### Route 211 East trainer events
 
 Katherine and Nick now use target coordinates `(425,525)` and `(432,521)`; Harry's sight range is 3. Event member 352 is byte-identical. Build SHA-1 `ddd30dee55d2502758784e63908cae1e928f12be`; scoped exact NARC payload coverage is 6,205/6,492 (**95.58%**), with 287 valid mismatches and 32 unavailable entries excluded. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-211-east-trainers.json`.
+
+
+### Oreburgh City Battle Girl event
+
+The object now matches the target's Clown graphic, movement, shared flag `0x0A14`, and `(298,759,0)` position; event member 44 is byte-identical. Reporter/Cameraman flag interactions and runtime remain untested. Build SHA-1 `c2e01c6a5c85d65314970a5dbb524c323f3f533f`; scoped exact NARC payload coverage is 6,206/6,492 (**95.59%**), with 286 valid mismatches and 32 unavailable entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-oreburgh-city-battle-girl.json`.

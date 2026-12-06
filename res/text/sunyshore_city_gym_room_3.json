@@ -1,5 +1,5 @@
 {
-  "key": 14693,
+  "key": 53262,
   "messages": [
     {
       "id": "SunyshoreGymRoom3_Text_VolknerIntro",
@@ -48,9 +48,6 @@
         "you’re not in a battle.\r",
         "Waterfall happens to be key if you’re\n",
         "going to the Pokémon League.\r",
-        "Also, because you’ve collected all\n",
-        "eight Badges, any Pokémon at any\f",
-        "level will now obey you without fail.\r",
         "I want you to take this, too.\r"
       ]
     },
@@ -59,8 +56,8 @@
       "en_US": [
         "What’s inside that {STRVAR_1 8, 0, 0}\n",
         "is the move {STRVAR_1 6, 1, 0}.\r",
-        "It may raise Special Attack if it\n",
-        "lands. It’s electrifying!"
+        "It’s an incredibly strong move that\n",
+        "also hurts the user. It’s electrifying!"
       ]
     },
     {

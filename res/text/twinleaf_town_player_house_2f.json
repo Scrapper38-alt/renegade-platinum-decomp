@@ -1,5 +1,5 @@
 {
-  "key": 9234,
+  "key": 53262,
   "messages": [
     {
       "id": "TwinleafTownPlayerHouse2F_Text_ConcludesSpecialProgram",
@@ -32,18 +32,19 @@
       "id": "TwinleafTownPlayerHouse2F_Text_ItsAWii",
       "en_US": [
         "It’s a Wii!\n",
-        "It’s controlled by a Wii Remote!"
+        "It has “Super Mario Galaxy” inside!"
       ]
     },
     {
       "id": "TwinleafTownPlayerHouse2F_Text_PCPokemonBasics",
       "en_US": [
         "{STRVAR_1 3, 0, 0} checked the PC.\r",
-        "Pokémon Basics...\r",
-        "People live alongside Pokémon in\n",
-        "this world.\r",
-        "The people that battle Pokémon are\n",
-        "called Pokémon Trainers."
+        "There’s some information about the\n",
+        "game you’re currently playing...\r",
+        "{COLOR 1}POKÉMON RENEGADE PLATINUM{COLOR 0}\r",
+        "For documentation, please go here:\r",
+        "https://pastebin.com/u/\n",
+        "RenegadePlatinum"
       ]
     },
     {

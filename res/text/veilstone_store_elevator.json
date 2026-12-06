@@ -1,5 +1,5 @@
 {
-  "key": 9223,
+  "key": 53262,
   "messages": [
     {
       "id": "VeilstoneStoreElevator_Text_Hello",
@@ -48,8 +48,8 @@
     {
       "id": "VeilstoneStoreElevator_Text_Floor3",
       "en_US": [
-        "Third floor: Technical Machines for\n",
-        "powering up Pokémon."
+        "Third floor: Valuable stones for\n",
+        "evolving certain Pokémon."
       ]
     },
     {

@@ -1,5 +1,5 @@
 {
-  "key": 9239,
+  "key": 53262,
   "messages": [
     {
       "id": "VeilstoneStore2F_Text_MayIHelpYou",
@@ -89,8 +89,8 @@
     {
       "id": "VeilstoneStore2F_Text_IHopeCounterAppIsUseful",
       "en_US": [
-        "I hope that Counter app I gave you\n",
-        "is useful."
+        "Hey, you have a Pokétch!\n",
+        "Isn’t the Counter app useful?"
       ]
     },
     {
@@ -103,11 +103,11 @@
     {
       "id": "VeilstoneStore2F_Text_Directory",
       "en_US": [
-        "B1F: Food & Produce\r",
+        "B1F: Food and Produce\r",
         "1F: Trainers’ Zone\r",
         "2F: Battle Collection\r",
-        "3F: TM Corner\r",
-        "4F: Poké Dolls & Goods\r",
+        "3F: Stone Corner\r",
+        "4F: Poké Dolls and Goods\r",
         "5F: Rooftop Plaza"
       ]
     }

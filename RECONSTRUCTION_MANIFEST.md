@@ -175,8 +175,12 @@ Imported 259 target-specific Pokédex location lists as inspectable map-ID array
 
 ## Eterna Pokémon Center Idol and save migration
 
-Added the Idol with the target TM85 check/consumption, Clefairy learning scene, and completion flag `0x08DA`. Added the Clefairy cry object and Game Director NPC with the target v1.1.0 save migration flag/item checks and variable updates. All 11 target text messages are imported. Event member 68 (372 bytes) and text member 89 (4,790 bytes) match byte-for-byte; script member 75 is 980 bytes in the build versus 1,152 target bytes, so bytecode and runtime equivalence remain open. ROM SHA-1: `32fa1ad45aa8bd761499643a57296f7b4691a7f1`.
+Added the Idol with the target TM85 check/consumption, Clefairy learning scene, and completion flag `0x08DA`. Added the Clefairy cry object and Game Director NPC with the target v1.1.0 save migration flag/item checks and variable updates. All 11 target text messages are imported. Event member 68 (372 bytes) and text member 89 (4,790 bytes) match byte-for-byte; script member 75 is 980 bytes in the build versus 1,152 target bytes, so bytecode and runtime equivalence remain open. ROM SHA-1: `be71eaf82f67ec8b4ac6e58d4e08d4986b45bf3f`.
 
 ## Latest scoped NARC audit
 
-The current build matches 5,826 of 6,492 valid shared NARC member indices changed in the target (89.74%). 32 of 6,524 target-changed indices were unavailable or invalid and excluded. This does not measure overall game completion and excludes binaries, overlays, non-NARC assets, semantic equivalence, and runtime behavior. ROM SHA-1: `32fa1ad45aa8bd761499643a57296f7b4691a7f1`.
+The current build matches 5,896 of 6,492 valid shared NARC member indices changed in the target (90.82%). 32 of 6,524 target-changed indices were unavailable or invalid and excluded. This does not measure overall game completion and excludes binaries, overlays, non-NARC assets, semantic equivalence, and runtime behavior. ROM SHA-1: `be71eaf82f67ec8b4ac6e58d4e08d4986b45bf3f`.
+
+## Target text bank import
+
+`tools/renegade/import_matching_target_text_banks.py` imports target wording for changed banks with the same message count as native source, preserving all existing message IDs. It imported 95 banks from the verified clean/target ROM pair; 70 native JSON files changed. The built message archive matches 103 of 224 target-changed members; 121 remain open because their message counts differ or no native source file exists. Runtime use of these text changes is not established by this import alone.

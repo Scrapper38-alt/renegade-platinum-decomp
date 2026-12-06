@@ -1,11 +1,13 @@
 {
-  "key": 9226,
+  "key": 53262,
   "messages": [
     {
       "id": "TwinleafTownRivalHouse2F_Text_TakeBagAndJournal",
       "en_US": [
         "{STRVAR_1 3, 0, 0}: ...I’d better take\n",
-        "my Bag and Journal, too...\r"
+        "my Bag and Journal, too...\r",
+        "And say bye to Daddy before he\n",
+        "leaves...\r"
       ]
     },
     {
@@ -20,7 +22,7 @@
       "id": "TwinleafTownRivalHouse2F_Text_ItsAWii",
       "en_US": [
         "It’s a Wii!\n",
-        "It’s controlled by a Wii Remote!"
+        "It has “Mario Kart Wii” inside!"
       ]
     },
     {

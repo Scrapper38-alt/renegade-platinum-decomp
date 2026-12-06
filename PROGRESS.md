@@ -183,4 +183,11 @@ Added 259 target-derived location-list overrides to `res/field/maps/zukan_encoun
 
 ## Current scoped NARC audit
 
-The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extracted and compared member-by-member with the target. Of 6,524 target-changed members, 6,492 have valid shared indices; 5,826 of those match the target byte-for-byte (89.74%). Thirty-two unavailable/invalid member indices are excluded. This measures NARC payload identity only, not overall Renegade Platinum completion; it excludes ARM9/ARM7 code, overlays, non-NARC resources, semantic matches, and runtime behavior.
+The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extracted and compared member-by-member with the target. Of 6,524 target-changed members, 6,492 have valid shared indices; 5,896 of those match the target byte-for-byte (90.82%). Thirty-two unavailable/invalid member indices are excluded. This measures NARC payload identity only, not overall Renegade Platinum completion; it excludes ARM9/ARM7 code, overlays, non-NARC resources, semantic matches, and runtime behavior.
+
+
+## Target text bank batch
+
+- Added `tools/renegade/import_matching_target_text_banks.py`, which imports target text while preserving native message IDs and skips banks whose message counts differ or lack a native JSON source.
+- Compared against the verified clean Platinum NARC, the importer updated 95 changed banks with stable message counts; 70 JSON source files changed. The built `pl_msg.narc` now matches 103 of 224 target-changed members byte-for-byte; 121 still differ and need message-index reconstruction or a special source mapping.
+- Build succeeded with ROM SHA-1 `be71eaf82f67ec8b4ac6e58d4e08d4986b45bf3f`. The scoped exact NARC measure rose from 5,826/6,492 (89.74%) to 5,896/6,492 (90.82%). Neither figure represents total game completion.

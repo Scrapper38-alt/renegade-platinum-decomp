@@ -1,5 +1,5 @@
 {
-  "key": 29794,
+  "key": 53262,
   "messages": [
     {
       "id": "DistortionWorld1F_Text_ThisPlace",
@@ -22,7 +22,9 @@
       "en_US": [
         "Let’s find GIRATINA.\r",
         "We need it to stop the spreading\n",
-        "distortion at the Spear Pillar...\r"
+        "distortion at the Spear Pillar...\r",
+        "And what of DIALGA and PALKIA?\n",
+        "Does Cyrus still have control of them?\r"
       ]
     },
     {
@@ -38,7 +40,9 @@
         "We have to hurry!\r",
         "If something’s not done, the distortion\n",
         "will swallow not only our world, it will\f",
-        "overwhelm the Distortion World...\r"
+        "overwhelm the Distortion World...\r",
+        "We need to confirm the safety of\n",
+        "DIALGA and PALKIA, too.\r"
       ]
     },
     {

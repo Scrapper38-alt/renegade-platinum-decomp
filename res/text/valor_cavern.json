@@ -1,11 +1,11 @@
 {
-  "key": 13387,
+  "key": 53262,
   "messages": [
     {
       "id": "ValorCavern_Text_SaturnMissionIsProceeding",
       "en_US": [
-        "The mission is proceeding without\n",
-        "a hitch. The boss should be pleased.\r",
+        "Saturn: The mission is proceeding with\n",
+        "no issues. The boss should be pleased.\r",
         "Everything is for everyone, and\n",
         "for the good of Team Galactic!\r"
       ]
@@ -13,23 +13,21 @@
     {
       "id": "ValorCavern_Text_SaturnBattleIntro",
       "en_US": [
-        "I recognize your face!\r",
+        "Saturn: You! I know you!\r",
         "You’re the child who raided the Team\n",
         "Galactic building in Eterna!\r",
-        "Humph! Jupiter should be ashamed of\n",
-        "herself, being beaten by a child.\r",
-        "But anything and anyone that opposes\n",
-        "Team Galactic must be crushed!\r",
-        "Even the very thought of opposition\n",
-        "will not be tolerated!\r"
+        "It was also you who interfered with\n",
+        "us at the Pokémon Mansion!\r",
+        "Humph! For your continued opposition of\n",
+        "Team Galactic, you will be crushed!\r"
       ]
     },
     {
       "id": "ValorCavern_Text_SaturnPostBattle",
       "en_US": [
-        "Gah! Even I, a Commander, only\n",
-        "managed to buy us time?\r",
-        "But that’s fine.\r",
+        "Gah! Your strength is unprecedented!\n",
+        "Where does it come from?\r",
+        "But never mind that.\r",
         "A child like you will never be able to\n",
         "stem the flow of time!\r",
         "Team Galactic will get the three\n",
@@ -42,7 +40,7 @@
     },
     {
       "id": "ValorCavern_Text_AzelfCry",
-      "en_US": "Kyuuun...\r"
+      "en_US": "Kyuuun!\r"
     },
     {
       "id": "ValorCavern_Text_AzelfDisappeared",

@@ -1,5 +1,5 @@
 {
-  "key": 1075,
+  "key": 53262,
   "messages": [
     {
       "id": "Route212GateToHearthomeCity_Text_ContestsAreInteresting",
@@ -12,7 +12,9 @@
       "id": "Route212GateToHearthomeCity_Text_GatesClosed",
       "en_US": [
         "Sorry, the gate’s closed for a while.\n",
-        "We’re on location for a TV shoot."
+        "We’re on location for a TV shoot.\r",
+        "We’ll be moving down south\n",
+        "quite shortly, though."
       ]
     },
     {

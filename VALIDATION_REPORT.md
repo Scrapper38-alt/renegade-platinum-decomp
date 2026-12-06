@@ -161,4 +161,9 @@ The rebuilt ROM contains all 10 map objects. Target event member 68 and message 
 
 ## Latest scoped ROM data audit
 
-The current ROM was re-extracted and compared against the reference. Across target-changed NARC payloads, 5,826 of 6,492 comparable members match byte-for-byte (89.74%); 32 of 6,524 target-changed member indices were unavailable or invalid and excluded. This is a NARC-only byte-identity metric, not an overall implementation percentage. It excludes engine binaries, overlays, non-NARC resources, semantic equivalence, and runtime behavior. Current ROM SHA-1: `32fa1ad45aa8bd761499643a57296f7b4691a7f1`.
+The current ROM was re-extracted and compared against the reference. Across target-changed NARC payloads, 5,896 of 6,492 comparable members match byte-for-byte (90.82%); 32 of 6,524 target-changed member indices were unavailable or invalid and excluded. This is a NARC-only byte-identity metric, not an overall implementation percentage. It excludes engine binaries, overlays, non-NARC resources, semantic equivalence, and runtime behavior. Current ROM SHA-1: `be71eaf82f67ec8b4ac6e58d4e08d4986b45bf3f`.
+
+
+## Target text bank batch
+
+The new importer compared the clean and target `pl_msg.narc` archives and updated 95 changed banks with stable message counts while preserving existing source IDs. Seventy native JSON files changed. The built archive matches 103/224 target-changed members byte-for-byte, with 121 mismatches remaining. Build succeeded; ROM SHA-1 `be71eaf82f67ec8b4ac6e58d4e08d4986b45bf3f`. The scoped exact NARC member measure is 5,896/6,492 (90.82%), not an overall completion percentage. Runtime behavior remains untested.

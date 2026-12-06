@@ -1,5 +1,5 @@
 {
-  "key": 18307,
+  "key": 53262,
   "messages": [
     {
       "id": "HearthomeCity_Text_ThankGoodnessYoureHere",
@@ -7,13 +7,13 @@
         "Oh, thank goodness that you happened\n",
         "to be there!\r",
         "If it weren’t for you, who knows how\n",
-        "far away my BUNEARY could have run...\r"
+        "far away my HAPPINY could have run...\r"
       ]
     },
     {
       "id": "HearthomeCity_Text_BackIntoThePokeBall",
       "en_US": [
-        "Baby BUNEARY, back into the Poké\n",
+        "Baby HAPPINY, back into the Poké\n",
         "Ball you go!\r"
       ]
     },
@@ -489,7 +489,7 @@
       "id": "HearthomeCity_Text_MapSign",
       "en_US": [
         "Hearthome City\n",
-        "Warm & Kind"
+        "Warm nd Kind"
       ]
     },
     {

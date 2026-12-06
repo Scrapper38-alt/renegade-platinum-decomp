@@ -3,13 +3,7 @@
   "messages": [
     {
       "id": "CommonStrings_Text_PokecenterGreeting_Day",
-      "en_US": [
-        "Hello, and welcome to\n",
-        "the Pokémon Center.\r",
-        "We restore your tired Pokémon\n",
-        "to full health.\r",
-        "Would you like to rest your Pokémon?"
-      ]
+      "en_US": "Would you like to rest your Pokémon?"
     },
     {
       "id": "CommonStrings_Text_PokecenterTakeYourPokemon",
@@ -32,13 +26,7 @@
     },
     {
       "id": "CommonStrings_Text_PokecenterGreeting_Interrupted",
-      "en_US": [
-        "Hello, and welcome to\n",
-        "the Pokémon Center.\r",
-        "We restore your tired Pokémon\n",
-        "to full health.\r",
-        "Would you like to...\r"
-      ]
+      "en_US": "Would you like to...\r"
     },
     {
       "id": "CommonStrings_Text_PokecenterThatTrainerCard",
@@ -787,23 +775,11 @@
     },
     {
       "id": "CommonStrings_Text_PokecenterGreeting_Morning",
-      "en_US": [
-        "Good morning!\n",
-        "Welcome to the Pokémon Center.\r",
-        "We restore your tired Pokémon\n",
-        "to full health.\r",
-        "Would you like to rest your Pokémon?"
-      ]
+      "en_US": "Would you like to rest your Pokémon?"
     },
     {
       "id": "CommonStrings_Text_PokecenterGreeting_Night",
-      "en_US": [
-        "Hello, and welcome to\n",
-        "the Pokémon Center.\r",
-        "We restore your tired Pokémon\n",
-        "to full health.\r",
-        "Would you like to rest your Pokémon?"
-      ]
+      "en_US": "Would you like to rest your Pokémon?"
     },
     {
       "id": "CommonStrings_Text_AskBlowIntoAzureFlute",

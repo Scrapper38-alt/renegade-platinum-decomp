@@ -1,5 +1,5 @@
 {
-  "key": 63855,
+  "key": 53262,
   "messages": [
     {
       "id": "PastoriaGym_Text_WakeIntro",
@@ -48,10 +48,10 @@
       "en_US": [
         "That {STRVAR_1 8, 0, 0} contains the\n",
         "move {STRVAR_1 6, 1, 0}.\r",
-        "It inflicts double the damage on\n",
-        "targets with less than half their\f",
-        "HP left.\r",
-        "Use it to end battles decisively!"
+        "It’s a strong Water-type move that\n",
+        "can flinch the opponent.\r",
+        "It has its use in the field too, but\n",
+        "my Badge won’t help with that! Ha!"
       ]
     },
     {
@@ -73,7 +73,9 @@
         "I’d say you’ve got guts if you try\n",
         "to face down Water types with Fire-\f",
         "or Ground-type Pokémon!\r",
-        "But that part I’ll leave up to you!\n",
+        "Look out for the sprinkler system\n",
+        "in the gym, too! It powers up any\f",
+        "Water-type moves!\r",
         "Go and have some good battles!"
       ]
     },

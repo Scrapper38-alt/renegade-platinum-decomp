@@ -1,17 +1,11 @@
 {
-  "key": 63854,
+  "key": 53262,
   "messages": [
     {
       "id": "CanalaveGym_Text_ByronIntro",
       "en_US": [
-        "Ah!\n",
-        "That’s Oreburgh’s Gym Badge!\r",
-        "I see, I see!\n",
-        "You’ve defeated my son.\r",
-        "But that’s no surprise.\n",
-        "He still has much to learn.\r",
-        "In place of my son Roark, I, Byron,\n",
-        "will take your challenge!\r"
+        "Byron: It’s good to see you!\n",
+        "Now, I will take your challenge!\r"
       ]
     },
     {
@@ -36,9 +30,6 @@
         "Having the Mine Badge enables you to\n",
         "use the hidden move Strength anytime\f",
         "outside of battle.\r",
-        "And you now have six Gym Badges.\r",
-        "That means all Pokémon up to Lv. 70\n",
-        "will obey you without question.\r",
         "Here!\n",
         "Take this, too!\r"
       ]

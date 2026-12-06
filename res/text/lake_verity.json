@@ -1,5 +1,5 @@
 {
-  "key": 50255,
+  "key": 53262,
   "messages": [
     {
       "id": "LakeVerity_Text_YouveGotToHelpDawn",
@@ -61,11 +61,12 @@
       "id": "LakeVerity_Text_DawnICouldntBeatThisPerson",
       "en_US": [
         "Dawn: {STRVAR_1 3, 0, 0}!\n",
-        "It’s T-Team Galactic!\r",
+        "It’s Team Galactic!\r",
         "They’re taking the Pokémon of the\n",
         "lake...\r",
         "I...\n",
-        "I couldn’t beat this person..."
+        "I still couldn’t beat this person...\r",
+        "I’m still not strong enough..."
       ]
     },
     {
@@ -74,7 +75,8 @@
         "Lucas: It’s Team Galactic!\n",
         "They took the Pokémon of the lake...\r",
         "This woman...\n",
-        "I lost to her, but just barely!"
+        "I lost to her, but just barely!\r",
+        "I still have a lot of training to do!"
       ]
     },
     {

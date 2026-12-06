@@ -1,5 +1,5 @@
 {
-  "key": 33839,
+  "key": 53262,
   "messages": [
     {
       "id": "FloaromaMeadowHouse_Text_FlowersInTheFieldsAreSpecial",
@@ -14,12 +14,8 @@
     {
       "id": "FloaromaMeadowHouse_Text_RustlingTreeOftenRarePokemon",
       "en_US": [
-        "If you put Honey on a tree, check\n",
-        "back later to see if it’s rustling.\r",
-        "If it is, it’s quite often a rare\n",
-        "Pokémon.\r",
-        "It gets my hopes up if I see that\n",
-        "happening."
+        "If you put Honey on a tree, a Pokémon\n",
+        "might respond to the scent."
       ]
     }
   ]

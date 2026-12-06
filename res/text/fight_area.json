@@ -1,5 +1,5 @@
 {
-  "key": 17299,
+  "key": 53262,
   "messages": [
     {
       "id": "FightArea_Text_ComeWithMe",
@@ -230,10 +230,18 @@
         "Beating an Elite Four like that.\r",
         "Oh, right, howdy.\n",
         "The name’s Buck.\r",
-        "I’m usually training at the Survival\n",
-        "Area or Stark Mountain.\r",
-        "You should come up there.\n",
-        "You’ll get toughened up for sure!\r"
+        "Say, why don’t you challenge our\n",
+        "island’s unofficial Gym challenge?\r",
+        "Six routes on the island.\n",
+        "One trainer on each route.\r",
+        "Each being an expert in a type that\n",
+        "nobody in Sinnoh specialises in.\r",
+        "Sounds fun, right? You should do it.\n",
+        "You’ll toughen up for sure!\r",
+        "And if you beat them all?\n",
+        "Well... I’ll battle you!\r",
+        "I’ll be training at Stark Mountain.\n",
+        "Be seeing you!\r"
       ]
     },
     {
@@ -302,9 +310,9 @@
       "id": "FightArea_Text_YouHavePokedexDoYou",
       "en_US": [
         "Howdy, Trainer!\n",
-        "You have a Pokédex, do you?\r",
-        "The person who gave you that must be\n",
-        "waiting for you to fill it completely."
+        "The Battle Frontier is awesome!\r",
+        "You’re a tough Trainer, right?\n",
+        "Then it’s the perfect place for you!"
       ]
     },
     {

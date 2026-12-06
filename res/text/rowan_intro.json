@@ -4,14 +4,25 @@
     {
       "id": "RowanIntro_Text_HelloThere",
       "en_US": [
-        "Hello there!\n",
-        "It’s so very nice to meet you!\r",
-        "Welcome to the world of Pokémon!\r"
+        "Welcome to Pokémon Renegade Platinum!\r",
+        "This is an enhancement hack of\n",
+        "Pokémon Platinum Version by Drayano.\r",
+        "You can expect to see many changes\n",
+        "to Wild Pokémon, Trainers and more.\r",
+        "There is documentation provided\n",
+        "with the hack for all changes.\r",
+        "If you happen to need a link to it,\n",
+        "check the PC in the player’s room.\r",
+        "But most importantly, have fun.\n",
+        "It’s almost a new adventure!\r"
       ]
     },
     {
       "id": "RowanIntro_Text_MyNameRowan",
       "en_US": [
+        "Hello there!\n",
+        "It’s so very nice to meet you!\r",
+        "Welcome to the world of Pokémon!\r",
         "My name is Rowan.\r",
         "However, everyone just calls me\n",
         "the Pokémon Professor.\r",

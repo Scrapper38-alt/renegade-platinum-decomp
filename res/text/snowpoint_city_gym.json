@@ -1,12 +1,14 @@
 {
-  "key": 39276,
+  "key": 53262,
   "messages": [
     {
       "id": "SnowpointGym_Text_CandiceIntro",
       "en_US": [
-        "You want to challenge Candice?\r",
+        "Candice: Thanks again for your help\n",
+        "inside the temple, {STRVAR_1 3, 0, 0}.\r",
+        "So, you’re ready to challenge Candice?\r",
         "Sure thing!\n",
-        "I was waiting for someone tough!\r",
+        "I’d been waiting for someone tough!\r",
         "But I should tell you, I’m tough\n",
         "because I know how to focus.\r",
         "Pokémon, fashion, romance...\n",
@@ -19,7 +21,7 @@
       "id": "SnowpointGym_Text_BeatCandice",
       "en_US": [
         "Wow! You’re great!\n",
-        "You’ve earned my respect!\r",
+        "Really, really great!\r",
         "I think your focus and will bowled\n",
         "us over totally.\r",
         "Oh, that’s right!\n",

@@ -1,5 +1,5 @@
 {
-  "key": 13315,
+  "key": 53262,
   "messages": [
     {
       "id": "PastoriaCityObservatoryGate1F_Text_AskPlaySafariGame",
@@ -130,8 +130,8 @@
         "real simple.\r",
         "All you have to do is capture five or\n",
         "more Pokémon in one Safari Game.\r",
-        "If you can do that, I’ll give you the\n",
-        "Pokétch app Matchup Checker."
+        "If you can do that, I’ll give you a\n",
+        "fancy Technical Machine."
       ]
     },
     {
@@ -149,17 +149,17 @@
         "your Safari Game? At least five?\r",
         "Ayup! You’ve done that all right!\n",
         "Isn’t that something!\r",
-        "Well, here you are, then.\n",
-        "The Pokétch app Matchup Checker.\r"
+        "Well, here you are, then. The\n",
+        "Technical Machine containing Protect.\r"
       ]
     },
     {
       "id": "PastoriaCityObservatoryGate1F_Text_ExplainMatchupChecker",
       "en_US": [
-        "The Matchup Checker app figures out\n",
-        "how Pokémon types match up.\r",
-        "It won’t help tell us how we match up\n",
-        "as friends, though."
+        "Protect is a move that will prevent\n",
+        "your Pokémon from being hurt.\r",
+        "It’s similar to how the Great Marsh\n",
+        "protects rare species of Pokémon!"
       ]
     },
     {

@@ -1,5 +1,5 @@
 {
-  "key": 50234,
+  "key": 53262,
   "messages": [
     {
       "id": "Route225GateToFightArea_Text_NorthSurvivalArea",
@@ -14,10 +14,8 @@
       "id": "Route225GateToFightArea_Text_InterestingPokemon",
       "en_US": [
         "Are you stocked up on Poké Balls?\r",
-        "In the tall grass past here, you’ll find\n",
-        "interesting Pokémon.\r",
-        "Like, Pokémon you never see anywhere\n",
-        "else in Sinnoh!"
+        "There’s lots of amazing Pokémon to\n",
+        "catch in the grass out there!"
       ]
     }
   ]

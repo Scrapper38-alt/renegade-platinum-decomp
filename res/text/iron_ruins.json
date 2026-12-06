@@ -1,5 +1,5 @@
 {
-  "key": 25710,
+  "key": 53262,
   "messages": [
     {
       "id": "IronRuins_Text_ItsAStatueOfAPokemon",
@@ -7,7 +7,7 @@
         "It’s a statue of a Pokémon.\n",
         "It seems to exude power...\r",
         "From somewhere, something spoke out.\r",
-        "“With our Master, upon every lighted\n",
+        "“Upon every lighted\n",
         "tile you must tread.”"
       ]
     },

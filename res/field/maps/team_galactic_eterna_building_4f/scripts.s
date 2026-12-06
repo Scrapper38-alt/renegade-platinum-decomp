@@ -9,6 +9,7 @@
     ScriptEntry TeamGalacticEternaBuilding4F_Buneary
     ScriptEntry TeamGalacticEternaBuilding4F_PokefanM
     ScriptEntry TeamGalacticEternaBuilding4F_BgSign
+    ScriptEntry TeamGalacticEternaBuilding4F_Porygon
     ScriptEntryEnd
 
 TeamGalacticEternaBuilding4F_OnLoad:
@@ -163,3 +164,58 @@ TeamGalacticEternaBuilding4F_ThankYouCruiseByCycleShop:
 TeamGalacticEternaBuilding4F_BgSign:
     EventMessage TeamGalacticEternaBuilding4F_Text_WorkingForWorldPeace
     End
+
+TeamGalacticEternaBuilding4F_Porygon:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    BufferPlayerName 0
+    PlayCry SPECIES_PORYGON
+    DrawPokemonPreview SPECIES_PORYGON, GENDER_MALE
+    Message TeamGalacticEternaBuilding4F_Text_PorygonOffer
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, TeamGalacticEternaBuilding4F_PorygonDeclined
+    GetPartyCount VAR_RESULT
+    GoToIfGe VAR_RESULT, 6, TeamGalacticEternaBuilding4F_PorygonPartyFull
+    RemovePokemonPreview
+    SetFlag FLAG_UNK_0x09F7
+    RemoveObject LOCALID_PORYGON_BALL
+    PlayFanfare SEQ_FANFA4_sseq
+    Message TeamGalacticEternaBuilding4F_Text_ReceivedPorygon
+    WaitFanfare
+    GivePokemon SPECIES_PORYGON, 22, ITEM_NONE, VAR_RESULT
+    Message TeamGalacticEternaBuilding4F_Text_NicknamePorygon
+    ShowYesNoMenu VAR_RESULT
+    CloseMessage
+    GoToIfEq VAR_RESULT, MENU_YES, TeamGalacticEternaBuilding4F_NamePorygon
+    ReleaseAll
+    End
+
+TeamGalacticEternaBuilding4F_PorygonDeclined:
+    Message TeamGalacticEternaBuilding4F_Text_PorygonDeclined
+    GoTo TeamGalacticEternaBuilding4F_PorygonClose
+
+TeamGalacticEternaBuilding4F_PorygonPartyFull:
+    Message TeamGalacticEternaBuilding4F_Text_PorygonPartyFull
+TeamGalacticEternaBuilding4F_PorygonClose:
+    WaitButton
+    RemovePokemonPreview
+    CloseMessage
+    ReleaseAll
+    End
+
+TeamGalacticEternaBuilding4F_NamePorygon:
+    GetPartyCount VAR_0x8001
+    SubVar VAR_0x8001, 1
+    FadeScreenOut
+    WaitFadeScreen
+    OpenPokemonNamingScreen VAR_0x8001, VAR_RESULT
+    CallIfNe VAR_RESULT, 1, TeamGalacticEternaBuilding4F_RecordPorygonNickname
+    FadeScreenIn
+    WaitFadeScreen
+    ReleaseAll
+    End
+
+TeamGalacticEternaBuilding4F_RecordPorygonNickname:
+    IncrementGameRecord RECORD_POKEMON_NICKNAMED
+    Return

@@ -13,6 +13,13 @@ from import_encounters import narc_members
 
 
 BANKS = [
+    (95, "res/text/team_galactic_eterna_building_4f.json", {
+        7: "TeamGalacticEternaBuilding4F_Text_PorygonOffer",
+        8: "TeamGalacticEternaBuilding4F_Text_PorygonDeclined",
+        9: "TeamGalacticEternaBuilding4F_Text_PorygonPartyFull",
+        10: "TeamGalacticEternaBuilding4F_Text_ReceivedPorygon",
+        11: "TeamGalacticEternaBuilding4F_Text_NicknamePorygon",
+    }),
     (557, "res/text/twinleaf_town_player_house_1f.json", {
         42: "TwinleafTownPlayerHouse1F_Text_RunningShoesChanged",
         43: "TwinleafTownPlayerHouse1F_Text_TakeBike",

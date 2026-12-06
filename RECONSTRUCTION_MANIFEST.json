@@ -325,7 +325,8 @@
     "Jubilife reporter quiz and Kanto starter gifts implemented; text bank 26 matches exactly, event member 5 is missing the legacy save migration NPC, and script member 5 differs (788 vs 1196 bytes). Runtime and save migration untested. ROM SHA-1: 5b8838fe1d9ce3c3c5f496162a4d05bff4deff42.",
     "Jubilife migration NPC and target flag/item checks with variable updates implemented. Event member 5 matches exactly; script member 5 is 1252 vs 1196 bytes. No save migration runtime test. ROM SHA-1: 5b2dd027ec0c324dd82acfb7dddfe615073d7a6e.",
     "Sandgem lab briefcase starter gifts implemented; event member 401 and text member 565 match target, script member 1064 is 2756 vs 2960 bytes. Movement and party-full behavior require runtime validation. ROM SHA-1: 135c2878e9eccf18dbb3a663e79da3d708bcfdd1.",
-    "Twinleaf Eevee gift implemented and target doorway coordinate trigger removed. Event member 393 and message bank 557 match exactly; script member 1055 is 2796 vs 2740 bytes. Early progression and gift behavior untested. ROM SHA-1: 0a2e21aa66ea646d32363e3cfe2c6a8f3e2b65b7."
+    "Twinleaf Eevee gift implemented and target doorway coordinate trigger removed. Event member 393 and message bank 557 match exactly; script member 1055 is 2796 vs 2740 bytes. Early progression and gift behavior untested. ROM SHA-1: 0a2e21aa66ea646d32363e3cfe2c6a8f3e2b65b7.",
+    "Eterna Galactic Building Porygon gift implemented; event member 74 and text member 95 match, script member 82 is 732 vs 678 bytes. Runtime and Jupiter progression untested. ROM SHA-1: cd1b2fba3aececb132a9099f0831ca531718b140."
   ],
   "differential_analysis": {
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
@@ -408,7 +409,7 @@
       "archives_parsed": 24,
       "archives_unparsed": 0,
       "archives_with_member_changes": 19,
-      "changed_members_total": 1032
+      "changed_members_total": 1030
     },
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
@@ -421,7 +422,7 @@
       ]
     },
     "changed_fat_entries": 306,
-    "rom_sha1": "0a2e21aa66ea646d32363e3cfe2c6a8f3e2b65b7"
+    "rom_sha1": "cd1b2fba3aececb132a9099f0831ca531718b140"
   },
   "latest_rom_comparison": {
     "report_outside_git": "../reference-material/rom-diff/target-vs-final.json",
@@ -437,8 +438,8 @@
     "build_header_revision": 0,
     "narc_archives_parsed": 24,
     "archives_with_member_changes": 19,
-    "raw_changed_members": 1032,
-    "rom_sha1": "0a2e21aa66ea646d32363e3cfe2c6a8f3e2b65b7",
+    "raw_changed_members": 1030,
+    "rom_sha1": "cd1b2fba3aececb132a9099f0831ca531718b140",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964

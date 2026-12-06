@@ -62,16 +62,15 @@ OreburghCitySouthHouse_PartyFull:
 OreburghCitySouthHouse_Menu:
     Message OreburghCitySouthHouse_Text_MenuPrompt
     InitLocalTextMenu 31, 9, 0, VAR_RESULT
+    SetMenuXOriginToRight
     AddMenuEntryImm OreburghCitySouthHouse_Text_MenuGeneral, 0
-    AddMenuEntryImm OreburghCitySouthHouse_Text_MenuLegends, 1
-    AddMenuEntryImm OreburghCitySouthHouse_Text_MenuQuests, 2
-    AddMenuEntryImm OreburghCitySouthHouse_Text_MenuBattle, 3
-    AddMenuEntryImm OreburghCitySouthHouse_Text_MenuExit, 4
+    AddMenuEntryImm OreburghCitySouthHouse_Text_MenuQuests, 1
+    AddMenuEntryImm OreburghCitySouthHouse_Text_MenuBattle, 2
+    AddMenuEntryImm OreburghCitySouthHouse_Text_MenuExit, 3
     ShowMenu
     GoToIfEq VAR_RESULT, 0, OreburghCitySouthHouse_General
-    GoToIfEq VAR_RESULT, 1, OreburghCitySouthHouse_Legends
-    GoToIfEq VAR_RESULT, 2, OreburghCitySouthHouse_Quests
-    GoToIfEq VAR_RESULT, 3, OreburghCitySouthHouse_Battle
+    GoToIfEq VAR_RESULT, 1, OreburghCitySouthHouse_Quests
+    GoToIfEq VAR_RESULT, 2, OreburghCitySouthHouse_Battle
     CloseMessage
     ReleaseAll
     End
@@ -97,8 +96,8 @@ OreburghCitySouthHouse_GeneralAlola:
     Message OreburghCitySouthHouse_Text_GeneralAlola
     GoTo OreburghCitySouthHouse_Close
 
-OreburghCitySouthHouse_Legends:
-    GoToIfSet 0x08D2, OreburghCitySouthHouse_Quests
+OreburghCitySouthHouse_Quests:
+    GoToIfSet 0x08D2, OreburghCitySouthHouse_CheckLatiasLatios
     Message OreburghCitySouthHouse_Text_MagmaIntro
     WaitButton
     CloseMessage
@@ -119,8 +118,7 @@ OreburghCitySouthHouse_Legends:
     ReleaseAll
     End
 
-OreburghCitySouthHouse_Quests:
-    GoToIfSet 0x08D5, OreburghCitySouthHouse_QuestFinished
+OreburghCitySouthHouse_CheckLatiasLatios:
     GoToIfSet 0x08D4, OreburghCitySouthHouse_Titans
     Message OreburghCitySouthHouse_Text_SoulDewExplanation
     WaitButton
@@ -132,6 +130,7 @@ OreburghCitySouthHouse_Quests:
     SetFlag 0x08D4
     Message OreburghCitySouthHouse_Text_SeenLatiasLatios
 OreburghCitySouthHouse_Titans:
+    GoToIfSet 0x08D5, OreburghCitySouthHouse_QuestFinished
     Message OreburghCitySouthHouse_Text_TitansIntro
     WaitButton
     CloseMessage

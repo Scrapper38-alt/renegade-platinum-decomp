@@ -34,7 +34,7 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "470136976ac9c4572c7579acebcdd2edf5c0b416",
+      "sha1": "78cdfde6858d69829bee0c38387fb99ec4243569",
       "build": "Current US Rev 0 ROM builds successfully with native target-derived data and assets, including the complete Battleground object roster, trainer interactions, nurse gift/healing, Barry and Dawn/Lucas challenges, and Battle Marathon.",
       "validation": "Fresh full build succeeds. Battleground pl_msg member 593 matches target byte-for-byte (33,748 bytes). zone_event member 433 is 604 bytes in both ROMs, with all 18 object positions, graphics, movement, flags, directions, data fields, and the warp matching; native script indices differ. scr_seq member 1101 is 6,536 bytes versus 2,432 target bytes. The Marathon selects a Dawn/Lucas trainer by player gender and starter, then Cyrus and the five League teams. The target dialogue says 24 fights but the decoded handler contains 23 trainer battles; this mismatch remains open. Runtime is untested. Fresh ROM diff: 25 changed named paths, 306 changed FAT entries, ARM7 equal, ARM9 and overlays differ. NARC diff parsed 24 archives; 18 have 764 differing members."
     }
@@ -237,7 +237,7 @@
             "res/text/canalave_city_east_house.json",
             "tools/renegade/import_event_text_banks.py"
           ],
-          "validation": "Route 212 event member 358 and text bank member 494 match target byte-for-byte; script member 458 is 804 built bytes versus 1,686 target bytes because the native implementation shares tutor flow. Canalave text bank 62 matches, but event member 41 differs by one graphics-ID byte. The Move Deleter is implemented in Middle House; target event member 57 and bank 78 are exact, while script member 64 is 250 built bytes versus 323 target bytes. Runtime is untested."
+          "validation": "Route 212 event member 358 and text bank member 494 match target byte-for-byte; script member 458 is 804 built bytes versus 1,686 target bytes because the native implementation shares tutor flow. Canalave text bank 62 matches, but event member 41 now matches byte-for-byte after setting the resident to OBJ_EVENT_GFX_POKEFAN_M. The Move Deleter is implemented in Middle House; target event member 57 and bank 78 are exact, while script member 64 is 250 built bytes versus 323 target bytes. Runtime is untested."
         },
         {
           "feature": "Oreburgh City Middle House Move Deleter relocation",
@@ -447,7 +447,7 @@
       "archives_parsed": 24,
       "archives_unparsed": 0,
       "archives_with_member_changes": 18,
-      "changed_members_total": 764
+      "changed_members_total": 763
     },
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
@@ -460,7 +460,7 @@
       ]
     },
     "changed_fat_entries": 306,
-    "rom_sha1": "470136976ac9c4572c7579acebcdd2edf5c0b416",
+    "rom_sha1": "78cdfde6858d69829bee0c38387fb99ec4243569",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -472,10 +472,10 @@
     }
   },
   "latest_rom_comparison": {
-    "report_outside_git": ".toolchain/tmp/target-vs-current-battleground-marathon-fixed.json (fresh local comparison; regenerated for this build)",
+    "report_outside_git": ".toolchain/tmp/target-vs-current-canalave-fix.json (fresh local comparison; regenerated for this build)",
     "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
-    "extracted_build_fs_outside_git": ".toolchain/tmp/current-after-battleground-marathon-fixed",
-    "narc_report_outside_git": ".toolchain/tmp/target-vs-current-battleground-marathon-fixed-narc.json (fresh local comparison; regenerated for this build)",
+    "extracted_build_fs_outside_git": ".toolchain/tmp/current-after-canalave-fix",
+    "narc_report_outside_git": ".toolchain/tmp/target-vs-current-canalave-fix-narc.json (fresh local comparison; regenerated for this build)",
     "changed_named_paths": 25,
     "changed_fat_entries": 306,
     "arm7_equal": true,
@@ -485,8 +485,8 @@
     "build_header_revision": 0,
     "narc_archives_parsed": 24,
     "archives_with_member_changes": 18,
-    "raw_changed_members": 764,
-    "rom_sha1": "470136976ac9c4572c7579acebcdd2edf5c0b416",
+    "raw_changed_members": 763,
+    "rom_sha1": "78cdfde6858d69829bee0c38387fb99ec4243569",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964
@@ -509,9 +509,9 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 5578,
+    "matched_members": 5579,
     "target_changed_members_compared": 6216,
-    "percent": 89.74,
+    "percent": 89.75,
     "scope": "Fresh comparisons of clean Platinum, the official Renegade Platinum target, and the current build. Counts member indices present and valid in both clean and target archives where payloads differ; compares rebuilt SHA-256 with target. This excludes 308 missing or invalid indices recorded in the raw NARC changed-member count.",
     "limitations": "This is not an overall Renegade Platinum implementation percentage. It excludes ARM9, overlays, non-NARC files, missing or invalid members, semantic equivalence, and runtime behavior. Previous coverage totals used a broader and inconsistent denominator and are not directly comparable."
   }

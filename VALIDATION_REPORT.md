@@ -253,3 +253,8 @@ Full ROM build succeeded (SHA-1 `db16e0540e107d199a3be6a9554ae8363a155a9f`). Rav
 ## Mt. Coronet 1F tunnel room
 
 Full ROM build succeeded (SHA-1 `3fee27878247f39a5965f50718bca97fa31e17d3`). Target and rebuilt event member 213 (800 bytes) and script member 232 (71 bytes) are byte-identical. Hidden-item, honey-tree and visible-item checks pass. The flag 0x0A10 lifecycle and runtime story behavior remain unverified. Scoped NARC audit: 6,118/6,492 = 94.24%; 374 mismatches and 32 unavailable target indices excluded.
+
+
+## Victory Road Moltres portal
+
+Full ROM build succeeded (SHA-1 `ef7eceaf94e119aa78c5a3501affeb5f33b2e377`). Target portal object fields match except for local script index 1 vs target shared script index 6. The target shared entry was decoded for dialogue, level, capture/retry branches and flag changes; new-game and Rowan flag transitions were located in reference scripts. Hidden item, honey tree and visible-item checks pass. Runtime, collision, non-capture/capture paths and compatibility with existing saves remain untested. Scoped NARC audit: 6,118/6,492 = 94.24%; 374 mismatches, 32 unavailable target indices excluded.

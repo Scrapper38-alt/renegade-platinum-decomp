@@ -268,3 +268,8 @@ Removed 27 rocks absent in target, reproduced the four item positions and IDs, a
 ## Mt. Coronet 1F tunnel room
 
 Reconstructed three target Grunt dialog scripts, two new Grunt objects, the target hide flag and the relocated TM02 item. Target event member 213 and script member 232 match byte-for-byte. Flag lifecycle and emulator behavior remain open. Scoped NARC coverage: 6,118/6,492 (94.24%), not total completion.
+
+
+## Victory Road Moltres portal
+
+The target portal object and level-60 Moltres encounter now replace the extra item on Victory Road 2F. A local native script reproduces the decoded prompt, battle, capture/retry and hide-flag flow, while the initial rival and Rowan scripts set and clear the portal flag. Script indices differ from the target shared bank; runtime and existing-save behavior remain unverified. Scoped NARC coverage: 6,118/6,492 (94.24%), not overall completion.

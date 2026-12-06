@@ -114,6 +114,7 @@ SandgemTownLab_ObtainSunyshoresBadge:
     ClearFlag FLAG_HIDE_VERITY_CAVERN_MESPRIT
     ClearFlag FLAG_HIDE_VALOR_CAVERN_AZELF
     ClearFlag FLAG_HIDE_ACUITY_CAVERN_UXIE
+    ClearFlag FLAG_UNK_0x0A2B
     SetVar VAR_SANDGEM_TOWN_LAB_STATE, 3
     ReleaseAll
     End

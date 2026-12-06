@@ -106,5 +106,6 @@
                 "to Trainers. That’s in my book, too."
             ]
         }
-    ]
+    ],
+    "party_padding_byte": 255
 }

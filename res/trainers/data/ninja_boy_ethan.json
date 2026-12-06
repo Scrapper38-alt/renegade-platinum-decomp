@@ -45,5 +45,14 @@
                 "Witness my snowy might!\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 37,
+            "species": "SPECIES_GOLBAT",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

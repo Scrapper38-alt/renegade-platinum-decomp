@@ -24,5 +24,14 @@
             "type": "TRMSG_DEFEAT",
             "en_US": "Tough, aren’t you...?\n"
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 100,
+            "level": 28,
+            "species": "SPECIES_BRONZOR",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

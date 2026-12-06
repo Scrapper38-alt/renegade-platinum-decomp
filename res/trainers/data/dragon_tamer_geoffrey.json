@@ -48,5 +48,14 @@
                 "you again!\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 50,
+            "level": 55,
+            "species": "SPECIES_ALTARIA",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

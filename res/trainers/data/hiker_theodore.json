@@ -45,5 +45,14 @@
                 "We may as well have a rematch!\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 20,
+            "species": "SPECIES_ONIX",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

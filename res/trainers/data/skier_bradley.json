@@ -54,5 +54,14 @@
                 "It’s on the “spur” of the moment!\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 36,
+            "species": "SPECIES_SNOVER",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

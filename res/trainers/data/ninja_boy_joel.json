@@ -69,5 +69,14 @@
                 "already be the winner!\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 29,
+            "species": "SPECIES_GOLBAT",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

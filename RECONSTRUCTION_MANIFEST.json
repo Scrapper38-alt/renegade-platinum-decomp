@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "9a45d4e497326c37c783d199c608352bac8520f7",
-      "build": "Fresh full US Rev 0 ROM build succeeded after the generated species, item, and trainer text changes.",
-      "validation": "Fresh NitroFS extraction and target-changed NARC comparison completed; 6,016/6,492 comparable NARC members are byte-identical. Runtime and save compatibility remain untested."
+      "sha1": "42cedc6833f1e1d7490fc235894d17c25e670ceb",
+      "build": "Fresh full US Rev 0 ROM build succeeded after importing inactive trainer party tail data.",
+      "validation": "Fresh extraction and NARC comparison completed; 6,091/6,492 comparable target-changed NARC members are byte-identical. All 1,066 trainer party members match the target byte-for-byte; runtime and save compatibility remain untested."
     }
   },
   "categories": [
@@ -522,10 +522,10 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6016,
+    "matched_members": 6091,
     "target_changed_members_compared": 6492,
-    "percent": 92.67,
-    "scope": "Fresh full ROM build 9a45d4e497326c37c783d199c608352bac8520f7; clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM were freshly extracted/compared. Excludes 32 invalid or unavailable indices.",
+    "percent": 93.82,
+    "scope": "Fresh full ROM build 42cedc6833f1e1d7490fc235894d17c25e670ceb; clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM freshly extracted and compared. Excludes 32 invalid or unavailable indices.",
     "limitations": "NARC payload byte identity only, not overall implementation completion. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
   },
   "latest_source_batch": {
@@ -579,6 +579,29 @@
       "remaining_member": 618,
       "remaining_decoded_messages": 1201,
       "remaining_decoded_text_equal": true
+    }
+  },
+  "latest_trainer_tail_batch": {
+    "name": "trainer_party_inactive_tail_reconstruction",
+    "importer": "tools/renegade/import_trainer_unused_party_data.py",
+    "trainers_with_inactive_tail_data": 75,
+    "unused_party_records": 73,
+    "padding_bytes_preserved": 84,
+    "trainers_with_ff_padding": 42,
+    "active_party_sizes_changed": false,
+    "trainer_party_archive": {
+      "matched_members": 1066,
+      "total_members": 1066,
+      "byte_identical": true
+    },
+    "full_rom_build": {
+      "completed": true,
+      "rom_sha1": "42cedc6833f1e1d7490fc235894d17c25e670ceb"
+    },
+    "narc_metric": {
+      "matched_members": 6091,
+      "compared_members": 6492,
+      "percent": 93.82
     }
   }
 }

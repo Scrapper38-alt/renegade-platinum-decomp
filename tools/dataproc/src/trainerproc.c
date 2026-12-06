@@ -119,13 +119,14 @@ static void EmitTrainerScripts(void)
 
 // Party members are packed as TrainerMonWithMovesAndItem, minus the fields that
 // the party's data type leaves out.
-static void PackParty(dp_node party, size_t size, bool hasItems, bool hasMoves)
+static void PackParty(dp_node party, size_t size, dp_node unusedParty, size_t unusedSize,
+                      bool hasItems, bool hasMoves, u8 paddingByte)
 {
     u8  data[MAX_PARTY_SIZE * sizeof(TrainerMonWithMovesAndItem)] = { 0 };
     u8 *p = data;
 
-    for (size_t i = 0; i < size; i++) {
-        const dp_node member = dp_arr_at(party, i);
+    for (size_t i = 0; i < size + unusedSize; i++) {
+        const dp_node member = i < size ? dp_arr_at(party, i) : dp_arr_at(unusedParty, i - size);
         const u16     form   = dp_u8_at(member, ".form");
 
         TrainerMonWithMovesAndItem mon = {
@@ -165,9 +166,12 @@ static void PackParty(dp_node party, size_t size, bool hasItems, bool hasMoves)
         p += sizeof(mon.cbSeal);
     }
 
-    // TRAINER_NONE has no party members, but a non-zero size in the archive.
-    size_t length = size > 0 ? (size_t)(p - data) : sizeof(TrainerMonBase);
-    Archive_Pack(A_TRAINER_PARTIES, data, length + (-length & 3));
+    // Keep retired party records available for byte-exact reconstruction without
+    // increasing TrainerHeader.partySize or changing the active battle team.
+    size_t length = size + unusedSize > 0 ? (size_t)(p - data) : sizeof(TrainerMonBase);
+    size_t padding = -length & 3;
+    memset(p, paddingByte, padding);
+    Archive_Pack(A_TRAINER_PARTIES, data, length + padding);
 }
 
 static TrainerHeader ProcTrainer(dp_node root, size_t index)
@@ -197,6 +201,16 @@ static TrainerHeader ProcTrainer(dp_node root, size_t index)
         }
     }
 
+    dp_node unusedParty = dp_try(root, ".unused_party");
+    size_t unusedSize = dp_missing(unusedParty) ? 0 : dp_arr_len(unusedParty);
+    if (unusedSize > MAX_PARTY_SIZE - size) {
+        dp_warn(unusedParty, "unused_party plus party exceeds %d total records; the rest will be ignored!", MAX_PARTY_SIZE);
+        unusedSize = MAX_PARTY_SIZE - size;
+    }
+
+    const dp_node paddingByteNode = dp_try(root, ".party_padding_byte");
+    u8 paddingByte = dp_missing(paddingByteNode) ? 0 : dp_u8(paddingByteNode);
+
     TrainerHeader header = {
         .monDataType = (hasMoves ? TRDATATYPE_WITH_MOVES : 0) | (hasItems ? TRDATATYPE_WITH_ITEM : 0),
         .trainerType = dp_u8(dp_lookup_at(root, ".class", L_TRAINER_CLASS)),
@@ -219,7 +233,7 @@ static TrainerHeader ProcTrainer(dp_node root, size_t index)
     }
 
     Archive_Pack(A_TRAINER_HEADERS, &header, sizeof(header));
-    PackParty(party, size, hasItems, hasMoves);
+    PackParty(party, size, unusedParty, unusedSize, hasItems, hasMoves, paddingByte);
     return header;
 }
 

@@ -60,5 +60,6 @@
             "type": "TRMSG_DEFEAT",
             "en_US": "...\n"
         }
-    ]
+    ],
+    "party_padding_byte": 255
 }

@@ -48,5 +48,21 @@
                 "you again! I will now investigate!\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 30,
+            "species": "SPECIES_BRONZOR",
+            "form": 0,
+            "ball_seal": 0
+        },
+        {
+            "iv_scale": 0,
+            "level": 32,
+            "species": "SPECIES_BRONZOR",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

@@ -45,5 +45,14 @@
                 "But I’ll challenge you again anyway!\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 38,
+            "species": "SPECIES_SNOVER",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

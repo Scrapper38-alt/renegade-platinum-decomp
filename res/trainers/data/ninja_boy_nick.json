@@ -45,5 +45,14 @@
                 "How can you hope to keep up?\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 30,
+            "species": "SPECIES_CROAGUNK",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

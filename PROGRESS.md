@@ -207,3 +207,11 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 - A fresh NitroFS extraction compared against clean Platinum and the Renegade target finds 6,016 of 6,492 comparable, target-changed NARC members byte-identical: **92.67%**. Thirty-two invalid or unavailable indices remain excluded. This is a NARC-only byte-identity metric, not total game completion.
 - In `pl_msg.narc`, 223 of 224 target-changed banks now match byte-for-byte; bank 618 has all 1,201 decoded strings equal while retaining a binary-size/layout mismatch.
 - The five remaining raw mismatches from the prior generated-bank audit are reduced to bank 618; bank 392 was also corrected by adding a source-level `nameWithArticle` override for Silver Powder while preserving its normal `SilverPowder` item name.
+
+
+## Trainerparty-Restdaten
+
+- Der Zielvergleich zeigte 75 `trpoke.narc`-Mitglieder mit Bytes hinter der aktiven Teamlänge. Bei allen 75 ist der von `TrainerHeader.partySize` beschriebene aktive Präfix bytegleich.
+- `tools/renegade/import_trainer_unused_party_data.py` importiert 73 nicht aktive Reserve-Pokémon als strukturierte `unused_party`-Einträge und erhält 84 Paddingbytes (42 Trainer mit `0xFF`-Padding). Die aktive Partygröße bleibt unverändert.
+- Der native Trainerprozessor erzeugt jetzt alle 1.066 `trpoke.narc`-Mitglieder bytegenau wie die Referenz.
+- Vollbuild erfolgreich; ROM SHA-1 `42cedc6833f1e1d7490fc235894d17c25e670ceb`. Frischer NARC-Vergleich: 6.091/6.492 = **93,82 %** bytegleiche, gültige und im Ziel geänderte Mitglieder. Das bleibt eine NARC-Messgröße, keine Gesamtfertigstellung.

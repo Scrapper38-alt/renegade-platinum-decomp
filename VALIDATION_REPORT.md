@@ -181,3 +181,10 @@ A complete ROM build could not be completed. Ninja's SDK subproject PCH step inv
 The full ROM target completed successfully. `build/pokeplatinum.us.nds` SHA-1 is `9a45d4e497326c37c783d199c608352bac8520f7`. The ROM was extracted afresh and all comparable NARC payloads were compared against the Renegade target. 6,016/6,492 target-changed, valid shared member indices match byte-for-byte (92.67%); 32 invalid or unavailable indices are excluded. This metric covers NARC payloads only and is not an overall reconstruction-completion percentage.
 
 The generated text archive matches 223/224 target-changed banks byte-for-byte. The remaining bank 618 has 1,201 decoded English strings identical to the target, but raw member size differs (22,868 built bytes versus 24,666 target bytes). Runtime/emulator validation and save compatibility remain untested.
+
+
+## Trainerparty-Restdaten
+
+Bei den 75 abweichenden `trpoke.narc`-Mitgliedern war der aktive Bereich (Partygröße mal Party-Datensatzgröße) in jedem Fall bereits identisch zur Referenz. Abweichend waren nur nicht aktive Reserveeinträge und/oder Archiv-Ausrichtung. `tools/renegade/import_trainer_unused_party_data.py` bildet 73 Reserveeinträge als strukturierte `unused_party`-Daten ab und bewahrt die Zielausrichtung, ohne `TrainerHeader.partySize` zu verändern. Nach dem Build sind alle 1.066 Mitglieder byteidentisch zur Referenz.
+
+Voll-ROM SHA-1: `42cedc6833f1e1d7490fc235894d17c25e670ceb`. Der frische bytegenaue NARC-Abgleich liegt bei 6.091/6.492 (93,82 %); 32 nicht verfügbare oder ungültige Einträge bleiben ausgeschlossen. Das deckt weder Engine-Code noch Laufzeitverhalten oder Save-Kompatibilität ab.

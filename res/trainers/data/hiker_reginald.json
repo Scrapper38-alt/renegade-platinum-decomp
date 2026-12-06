@@ -35,5 +35,14 @@
                 "I live here!\n"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 20,
+            "species": "SPECIES_GEODUDE",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

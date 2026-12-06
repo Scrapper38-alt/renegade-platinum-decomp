@@ -24,5 +24,15 @@
             "type": "TRMSG_DEFEAT",
             "en_US": "No one’s hurt?\n"
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 26,
+            "species": "SPECIES_PACHIRISU",
+            "form": 0,
+            "item": "ITEM_SITRUS_BERRY",
+            "ball_seal": 0
+        }
     ]
 }

@@ -24,5 +24,14 @@
             "type": "TRMSG_DEFEAT",
             "en_US": "I was with my daddy, too...\n"
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 25,
+            "species": "SPECIES_BUNEARY",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

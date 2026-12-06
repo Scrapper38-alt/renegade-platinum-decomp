@@ -47,5 +47,21 @@
                 "the monotony with another battle!\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 31,
+            "species": "SPECIES_PELIPPER",
+            "form": 0,
+            "ball_seal": 0
+        },
+        {
+            "iv_scale": 0,
+            "level": 34,
+            "species": "SPECIES_MACHOKE",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

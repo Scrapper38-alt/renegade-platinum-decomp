@@ -57,5 +57,14 @@
                 "Your Pokémon smells nice!\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 0,
+            "species": "SPECIES_NONE",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

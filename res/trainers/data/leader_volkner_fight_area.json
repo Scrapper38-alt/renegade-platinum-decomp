@@ -63,5 +63,6 @@
                 "We were completely overwhelmed!\n"
             ]
         }
-    ]
+    ],
+    "party_padding_byte": 255
 }

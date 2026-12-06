@@ -50,5 +50,14 @@
                 "gruntiest of the grunts... Humph!"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 30,
+            "level": 39,
+            "species": "SPECIES_CROAGUNK",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

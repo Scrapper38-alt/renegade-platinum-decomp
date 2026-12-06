@@ -54,5 +54,6 @@
             "ball_seal": 0
         }
     ],
-    "messages": []
+    "messages": [],
+    "party_padding_byte": 255
 }

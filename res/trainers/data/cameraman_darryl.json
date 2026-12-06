@@ -24,5 +24,14 @@
             "type": "TRMSG_DEFEAT",
             "en_US": "That’s quite the demonstration.\n"
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 26,
+            "species": "SPECIES_MR_MIME",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

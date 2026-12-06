@@ -24,5 +24,36 @@
             "iv_scale": 255,
             "ball_seal": 0
         }
-    ]
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 255,
+            "level": 44,
+            "species": "SPECIES_BEEDRILL",
+            "form": 0,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_HORN_DRILL",
+                "MOVE_OUTRAGE",
+                "MOVE_TWINEEDLE",
+                "MOVE_AGILITY"
+            ],
+            "ball_seal": 0
+        },
+        {
+            "iv_scale": 255,
+            "level": 45,
+            "species": "SPECIES_SCIZOR",
+            "form": 0,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_U_TURN",
+                "MOVE_BULLET_PUNCH",
+                "MOVE_NIGHT_SLASH",
+                "MOVE_X_SCISSOR"
+            ],
+            "ball_seal": 0
+        }
+    ],
+    "party_padding_byte": 255
 }

@@ -63,5 +63,6 @@
                 "within these walls?\n"
             ]
         }
-    ]
+    ],
+    "party_padding_byte": 255
 }

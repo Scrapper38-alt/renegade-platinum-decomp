@@ -76,5 +76,6 @@
                 "I lost?!\n"
             ]
         }
-    ]
+    ],
+    "party_padding_byte": 255
 }

@@ -88,5 +88,6 @@
                 "Again and again...\n"
             ]
         }
-    ]
+    ],
+    "party_padding_byte": 255
 }

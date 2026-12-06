@@ -88,5 +88,6 @@
                 "I can see why you defy us so...\n"
             ]
         }
-    ]
+    ],
+    "party_padding_byte": 255
 }

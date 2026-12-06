@@ -52,5 +52,6 @@
             "iv_scale": 255,
             "ball_seal": 20
         }
-    ]
+    ],
+    "party_padding_byte": 255
 }

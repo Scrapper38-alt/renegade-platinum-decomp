@@ -54,5 +54,14 @@
                 "win a Pokémon Contest!\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 42,
+            "species": "SPECIES_PELIPPER",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

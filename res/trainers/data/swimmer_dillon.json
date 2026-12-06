@@ -46,5 +46,14 @@
                 "swimming again, weren’t you?\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 33,
+            "species": "SPECIES_FLOATZEL",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

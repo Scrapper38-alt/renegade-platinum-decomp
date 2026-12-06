@@ -194,3 +194,8 @@ The English names for all 493 base species and 138 trainer messages are now sour
 ## Refreshed full ROM build and NARC audit
 
 The full ROM target succeeds with SHA-1 `9a45d4e497326c37c783d199c608352bac8520f7`. Fresh byte comparison finds 6,016/6,492 valid shared NARC indices that differ between clean Platinum and the Renegade target now match (92.67%). The generated text archive matches 223/224 target-changed banks; bank 618 is decoded-text-equivalent across 1,201 entries but not byte-identical. This NARC metric is not a completion percentage for the whole game.
+
+
+## Trainerparty-Restdaten
+
+Die 75 verbliebenen Party-Archivabweichungen hatten keinen Unterschied im aktiven Teampräfix. Der native Importer erhält 73 inaktive Reserveeinträge und die erforderlichen Paddingbytes als strukturierte Daten, ohne das sichtbare Team zu vergrößern. Alle 1.066 Trainerparty-Mitglieder stimmen nun bytegenau überein. Vollbuild SHA-1 `42cedc6833f1e1d7490fc235894d17c25e670ceb`; aktueller NARC-Wert 6.091/6.492 (93,82 %), ausdrücklich keine Gesamtfertigstellungsquote.

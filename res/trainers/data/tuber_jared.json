@@ -48,5 +48,21 @@
                 "you can’t have my inflatable tube!\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 25,
+            "species": "SPECIES_SHELLOS",
+            "form": 1,
+            "ball_seal": 0
+        },
+        {
+            "iv_scale": 0,
+            "level": 26,
+            "species": "SPECIES_SHELLOS",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

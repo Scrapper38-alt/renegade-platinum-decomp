@@ -48,5 +48,14 @@
                 "Being discovered means I must battle!\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 31,
+            "species": "SPECIES_CROAGUNK",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

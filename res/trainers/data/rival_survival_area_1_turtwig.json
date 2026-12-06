@@ -28,5 +28,91 @@
             ]
         }
     ],
-    "party_data_type": "TRDATATYPE_WITH_MOVES_AND_ITEM"
+    "party_data_type": "TRDATATYPE_WITH_MOVES_AND_ITEM",
+    "unused_party": [
+        {
+            "iv_scale": 250,
+            "level": 61,
+            "species": "SPECIES_STARAPTOR",
+            "form": 0,
+            "item": "ITEM_NONE",
+            "moves": [
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_AERIAL_ACE",
+                "MOVE_STEEL_WING",
+                "MOVE_U_TURN"
+            ],
+            "ball_seal": 0
+        },
+        {
+            "iv_scale": 250,
+            "level": 59,
+            "species": "SPECIES_FLOATZEL",
+            "form": 0,
+            "item": "ITEM_NONE",
+            "moves": [
+                "MOVE_AQUA_JET",
+                "MOVE_CRUNCH",
+                "MOVE_ICE_FANG",
+                "MOVE_BRICK_BREAK"
+            ],
+            "ball_seal": 0
+        },
+        {
+            "iv_scale": 250,
+            "level": 61,
+            "species": "SPECIES_HERACROSS",
+            "form": 0,
+            "item": "ITEM_NONE",
+            "moves": [
+                "MOVE_MEGAHORN",
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_NIGHT_SLASH",
+                "MOVE_ROCK_SLIDE"
+            ],
+            "ball_seal": 0
+        },
+        {
+            "iv_scale": 250,
+            "level": 59,
+            "species": "SPECIES_ROSERADE",
+            "form": 0,
+            "item": "ITEM_NONE",
+            "moves": [
+                "MOVE_POISON_JAB",
+                "MOVE_GIGA_DRAIN",
+                "MOVE_SHADOW_BALL",
+                "MOVE_GRASS_WHISTLE"
+            ],
+            "ball_seal": 0
+        },
+        {
+            "iv_scale": 250,
+            "level": 63,
+            "species": "SPECIES_SNORLAX",
+            "form": 0,
+            "item": "ITEM_NONE",
+            "moves": [
+                "MOVE_BODY_SLAM",
+                "MOVE_CRUNCH",
+                "MOVE_EARTHQUAKE",
+                "MOVE_REST"
+            ],
+            "ball_seal": 0
+        },
+        {
+            "iv_scale": 250,
+            "level": 65,
+            "species": "SPECIES_INFERNAPE",
+            "form": 0,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_FLAMETHROWER",
+                "MOVE_FOCUS_BLAST",
+                "MOVE_SHADOW_CLAW",
+                "MOVE_AERIAL_ACE"
+            ],
+            "ball_seal": 0
+        }
+    ]
 }

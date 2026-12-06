@@ -48,5 +48,14 @@
                 "Being discovered means I must battle!\r"
             ]
         }
+    ],
+    "unused_party": [
+        {
+            "iv_scale": 0,
+            "level": 32,
+            "species": "SPECIES_SKORUPI",
+            "form": 0,
+            "ball_seal": 0
+        }
     ]
 }

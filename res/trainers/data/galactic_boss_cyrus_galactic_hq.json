@@ -99,5 +99,6 @@
                 "And quite curious.\n"
             ]
         }
-    ]
+    ],
+    "party_padding_byte": 255
 }

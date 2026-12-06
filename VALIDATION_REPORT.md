@@ -526,3 +526,7 @@ Implemented slot 29's Forest Badge check, no-badge response, trainer 939 battle,
 ## Turnback Cave pillar-room and Ruin Maniac events
 
 All 18 Turnback Cave pillar-room event members (263–265, 494–508) now match the target after removing the source-only object events and retaining four target warps per map. Ruin Maniac Cave Short/Long return warp IDs are now 2/3; event members 275 and 488 match byte-for-byte. The US Rev 0 ROM builds successfully with SHA-1 `6858314f4250a80a31cb626b9693fd7a0039c9e2`. Scoped exact changed-NARC coverage is 6,235/6,492 (**96.04%**), with 257 valid mismatches and 32 unavailable target entries excluded. The two Ruin Maniac members are unchanged from clean Platinum and are outside the changed-member denominator. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-ruin-maniac-warps.json`.
+
+## Snowpoint Temple 1F script entry
+
+Reconstructed the third script entry and its `ScrCmd_29F 1` body. Script member 312 now matches all 47 target bytes; the corresponding map-event member was already exact. Full US Rev 0 ROM build succeeded (SHA-1 `d5579f2a73cc50f97eeeb0a19ad4c6124514755b`). Fresh scoped audit: 6,236/6,492 (**96.06%**) exact changed NARC payloads; 256 valid mismatches remain and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-temple-1f.json`.

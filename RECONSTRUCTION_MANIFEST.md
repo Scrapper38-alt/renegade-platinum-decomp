@@ -446,3 +446,7 @@ The source handler now checks for the Forest Badge, shows the no-badge response,
 ### Turnback Cave pillar-room and Ruin Maniac events
 
 Removed source-only object events from the 18 Turnback Cave pillar rooms while preserving the four warps in each; members 263–265 and 494–508 now match target byte-for-byte. Corrected the Ruin Maniac Cave Short and Long return warp IDs to 2 and 3; members 275 and 488 are exact as well. Full build SHA-1 `6858314f4250a80a31cb626b9693fd7a0039c9e2`. Scoped exact changed-NARC coverage is 6,235/6,492 (**96.04%**), with 257 valid mismatches and 32 unavailable target entries excluded. Members 275 and 488 are unchanged from clean Platinum and sit outside the metric denominator. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-ruin-maniac-warps.json`.
+
+### Snowpoint Temple 1F script entry
+
+Added the third target script entry, including `LockAll; ScrCmd_29F 1; ReleaseAll; End`; script member 312 now matches all 47 bytes. The event member was already exact. Build SHA-1 `d5579f2a73cc50f97eeeb0a19ad4c6124514755b`. Scoped exact changed-NARC coverage is 6,236/6,492 (**96.06%**), with 256 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-temple-1f.json`.

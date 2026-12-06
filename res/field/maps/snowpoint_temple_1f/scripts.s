@@ -4,6 +4,7 @@
 
     ScriptEntry SnowpointTemple1F_OnTransition
     ScriptEntry SnowpointTemple1F_Statue
+    ScriptEntry SnowpointTemple1F_Unused
     ScriptEntryEnd
 
 SnowpointTemple1F_OnTransition:
@@ -15,6 +16,7 @@ SnowpointTemple1F_Statue:
     End
 
 SnowpointTemple1F_Unused:
+    LockAll
+    ScrCmd_29F 1
+    ReleaseAll
     End
-    
-    .balign 4, 0

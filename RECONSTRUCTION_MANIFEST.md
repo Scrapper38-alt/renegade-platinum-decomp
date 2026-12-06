@@ -475,3 +475,8 @@ Added the target Slythe NPC at `(748,280)` with `ACE_TRAINER_SNOW_F` graphics, w
 ## Route 226 Wyver and Fire-type challenge
 
 Added Wyver and the hidden Fire Master with target graphics, flags, positions, and script slots. Event member 448 is byte-identical. The source scripts add Wyver's battle against trainer 1024 and validate a single Fire-type party member before Edmund's trainer-1044 battle. The Fire Stone reward is inferred from target dialogue; the full script member 1121 is not byte-identical, and runtime behavior is unverified. Full US Rev 0 ROM build succeeded; SHA-1 `c4b9057dc1608198600a01667b198b2b1cdf8625`. Scoped exact changed-NARC coverage is 6,242/6,492 (**96.15%**), with 250 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route226-wyver-firemaster.json`.
+
+
+## Route 225 Heather battle event
+
+Added Heather with target position `(617,400)`, `ACE_TRAINER_SNOW_F` graphics, wander movement, and script slot 3. Event member 386 matches byte-for-byte. The source handler implements trainer 938's Wind Badge challenge and post-battle dialogue; the promised reward item/award flow is unresolved. Script member 486 remains non-identical and runtime behavior is unverified. Full US Rev 0 build succeeded; SHA-1 `4affd6cd2d40f7d45b26411ffe922ee109435b92`. Scoped exact changed-NARC coverage is 6,243/6,492 (**96.16%**), with 249 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route225-heather.json`.

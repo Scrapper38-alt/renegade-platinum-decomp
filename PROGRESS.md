@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `c4b9057dc1608198600a01667b198b2b1cdf8625`.
+- Current full US Rev 0 ROM build SHA-1: `4affd6cd2d40f7d45b26411ffe922ee109435b92`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -608,3 +608,8 @@ Added Slythe at `(748,280)` with target Ace Trainer graphics, wander movement, a
 ## Route 226 Wyver and Fire-type challenge
 
 Added target NPCs Wyver `(716,345)` and the hidden Fire Master `(677,329)`; event member 448 now matches all 728 target bytes. Added Wyver's trainer-1024 challenge and the Fire Master's one-Pokémon Fire-type validation and trainer-1044 battle flow. The Fire Stone reward is inferred from the “precious item” dialogue and is not confirmed against the target script. Full script member 1121 remains non-identical, and runtime behavior is untested. Full US Rev 0 ROM build SHA-1: `c4b9057dc1608198600a01667b198b2b1cdf8625`. Scoped exact changed-NARC coverage is 6,242/6,492 (**96.15%**), with 250 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route226-wyver-firemaster.json`.
+
+
+## Route 225 Heather battle event
+
+Added Heather at `(617,400)` with target Ace Trainer graphics, wander movement, and script slot 3. Event member 386 now matches all 1,156 target bytes. Added trainer 938's Wind Badge challenge, win/loss handling, and post-battle response. The text promises a reward, but the reward item and award flow are unresolved; script member 486 is non-identical and runtime behavior is untested. Full US Rev 0 ROM build SHA-1: `4affd6cd2d40f7d45b26411ffe922ee109435b92`. Scoped exact changed-NARC coverage is 6,243/6,492 (**96.16%**), with 249 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route225-heather.json`.

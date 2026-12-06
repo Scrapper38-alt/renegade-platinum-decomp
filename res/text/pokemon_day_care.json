@@ -1,38 +1,244 @@
 {
-  "key": 29702,
-  "messages": [
-    {
-      "id": "PokemonDayCare_Text_SharePoketchApp",
-      "en_US": [
-        "Are you a fan of the Day-Care\n",
-        "Couple like me?\r",
-        "I got hold of something quite useful.\r",
-        "It’s the latest Pokétch app from\n",
-        "the Pokétch Company.\r",
-        "What’s more, they developed it in\n",
-        "collaboration with the Day Care.\r",
-        "Since you’re a fellow fan of the Day\n",
-        "Care, I’m compelled to share this!\r"
-      ]
-    },
-    {
-      "id": "PokemonDayCare_Text_CheckOnDayCarePokemon",
-      "en_US": [
-        "With that Day-Care Checker, you can\n",
-        "check on the Pokémon that you’ve\f",
-        "left with the Day-Care Couple.\r",
-        "But I haven’t been able to leave\n",
-        "my Pokémon... So here I stay..."
-      ]
-    },
-    {
-      "id": "PokemonDayCare_Text_PokemonGrowsWithYou",
-      "en_US": [
-        "As you travel, your Pokémon grows\n",
-        "with you...\r",
-        "Be always bonded in friendship.\n",
-        "Pokémon Day Care"
-      ]
-    }
-  ]
+    "key": 53262,
+    "messages": [
+        {
+            "id": "PokemonDayCare_Text_SharePoketchApp",
+            "en_US": [
+                "Are you a fan of the Day-Care\n",
+                "Couple like me?\r",
+                "I got hold of something quite useful.\r",
+                "It’s the latest Pokétch app from\n",
+                "the Pokétch Company.\r",
+                "What’s more, they developed it in\n",
+                "collaboration with the Day Care.\r",
+                "Since you’re a fellow fan of the Day\n",
+                "Care, I’m compelled to share this!\r"
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_CheckOnDayCarePokemon",
+            "en_US": [
+                "With that Day-Care Checker, you can\n",
+                "check on the Pokémon that you’ve\f",
+                "left with the Day-Care Couple.\r",
+                "But I haven’t been able to leave\n",
+                "my Pokémon... So here I stay..."
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_PokemonGrowsWithYou",
+            "en_US": [
+                "As you travel, your Pokémon grows\n",
+                "with you...\r",
+                "Be always bonded in friendship.\n",
+                "Pokémon Day Care"
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_TrainingIntro",
+            "en_US": [
+                "Howdy, Trainer!\n",
+                "What’s your name?\r",
+                "{STRVAR_1 3, 0, 0}, huh?\n",
+                "That’s a proper tootin’ name!\r",
+                "Are your Pokémon in need of training?\r",
+                "In that case, I’m your gal!\n",
+                "Traynee, that’s me!\r",
+                "Pokémon are able to improve a stat if\n",
+                "they battle Pokémon that specialize\f",
+                "in that stat.\r",
+                "I’ve got teams of Pokémon to help\n",
+                "you with all of that.\r",
+                "Oh, and experience, too.\n",
+                "If you just want to level up, that is.\r",
+                "You just talk to me if you need any\n",
+                "help! All free of charge!\r",
+                "Oh! I almost forgot.\n",
+                "This is a starter pack for you.\r",
+                "Bare with me...\r"
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_TrainingItemsGiven",
+            "en_US": [
+                "There! All done.\r",
+                "Equip those items to your Pokémon to\n",
+                "speed up training for a specific stat.\r",
+                "Now, if you want to train, just come\n",
+                "back here and chat to me!"
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_ChooseTraining",
+            "en_US": [
+                "Traynee: Howdy there, {STRVAR_1 3, 0, 0}!\n",
+                "What do you want to train today?"
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_ExperienceTraining",
+            "en_US": "Experience"
+        },
+        {
+            "id": "PokemonDayCare_Text_HPTraining",
+            "en_US": "HP"
+        },
+        {
+            "id": "PokemonDayCare_Text_AttackTraining",
+            "en_US": "Attack"
+        },
+        {
+            "id": "PokemonDayCare_Text_DefenseTraining",
+            "en_US": "Defense"
+        },
+        {
+            "id": "PokemonDayCare_Text_SpAtkTraining",
+            "en_US": "Special Attack"
+        },
+        {
+            "id": "PokemonDayCare_Text_SpDefTraining",
+            "en_US": "Special Defense"
+        },
+        {
+            "id": "PokemonDayCare_Text_SpeedTraining",
+            "en_US": "Speed"
+        },
+        {
+            "id": "PokemonDayCare_Text_CancelTraining",
+            "en_US": "Cancel"
+        },
+        {
+            "id": "PokemonDayCare_Text_TrainingDeclined",
+            "en_US": [
+                "You don’t want to train today?\n",
+                "Well, never mind then."
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_ChooseEffort",
+            "en_US": [
+                "Stat training? OK.\n",
+                "What level of training do you want?"
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_LowEffort",
+            "en_US": "Low"
+        },
+        {
+            "id": "PokemonDayCare_Text_MediumEffort",
+            "en_US": "Medium"
+        },
+        {
+            "id": "PokemonDayCare_Text_HighEffort",
+            "en_US": "High"
+        },
+        {
+            "id": "PokemonDayCare_Text_ExpertTraining",
+            "en_US": "Expert"
+        },
+        {
+            "id": "PokemonDayCare_Text_TrainingStarted",
+            "en_US": [
+                "Brilliant!\n",
+                "Let’s get this started.\r"
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_TrainingLost",
+            "en_US": [
+                "Traynee: Oh, I’m sorry!\n",
+                "Was I too rough?"
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_TrainingWon",
+            "en_US": [
+                "Traynee: That training was fantastic!\n",
+                "Come back if you need any more."
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_Level25Training",
+            "en_US": "Lv. 25"
+        },
+        {
+            "id": "PokemonDayCare_Text_Level35Training",
+            "en_US": "Lv. 35"
+        },
+        {
+            "id": "PokemonDayCare_Text_Level45Training",
+            "en_US": "Lv. 45"
+        },
+        {
+            "id": "PokemonDayCare_Text_Level55Training",
+            "en_US": "Lv. 55"
+        },
+        {
+            "id": "PokemonDayCare_Text_Level65Training",
+            "en_US": "Lv. 65"
+        },
+        {
+            "id": "PokemonDayCare_Text_Level75Training",
+            "en_US": "Lv. 75"
+        },
+        {
+            "id": "PokemonDayCare_Text_Level85Training",
+            "en_US": "Lv. 85"
+        },
+        {
+            "id": "PokemonDayCare_Text_ChooseTrainingLevel",
+            "en_US": [
+                "Experience training? OK.\n",
+                "What level should we train at?"
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_TrainingLocked",
+            "en_US": [
+                "Ah, fiddlesticks.\r",
+                "I don’t think you’re strong enough\n",
+                "for that level of training yet."
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_BerryFarmerIntro",
+            "en_US": [
+                "I’ve got me some sweet and juicy\n",
+                "berries from the local fields.\r",
+                "They’ll make ya Pokémon happy!\n",
+                "Oh yes, so very happy!\r",
+                "I’ll sell ya a whole batch for $5000."
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_BerriesCannotAfford",
+            "en_US": [
+                "Aye, sorry, partner.\n",
+                "You don’t have enough money."
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_PomegBerry",
+            "en_US": "Pomeg"
+        },
+        {
+            "id": "PokemonDayCare_Text_KelpsyBerry",
+            "en_US": "Kelpsy"
+        },
+        {
+            "id": "PokemonDayCare_Text_BerryPurchaseDeclined",
+            "en_US": [
+                "You don’t want these here sweet and\n",
+                "juicy berries?"
+            ]
+        },
+        {
+            "id": "PokemonDayCare_Text_BerriesGiven",
+            "en_US": [
+                "Good choice, partner! Here ya go!\r",
+                "Fifteen of each juicy berry!\r"
+            ]
+        }
+    ]
 }

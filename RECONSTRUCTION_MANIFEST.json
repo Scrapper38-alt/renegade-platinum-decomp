@@ -164,7 +164,7 @@
     },
     {
       "id": "items_and_economy",
-      "status": "all_446_item_data_records_exact; snowpoint_evolution_item_seller_floaroma_item_fanatic_and_route_208_rare_berry_seller_added; other_location_and_npc_event_work_open",
+      "status": "all_446_item_data_records_exact; snowpoint_evolution_item_seller_floaroma_item_fanatic_and_route_208_rare_berry_seller_added; solaceon_daycare_added; other_location_and_npc_event_work_open",
       "evidence": [
         "official Documentation/ItemChanges.txt",
         "rom-diff/clean-vs-renegade.json: itemtool/itemdata/* and fielddata/script/scr_seq.narc"
@@ -187,12 +187,22 @@
             "tools/renegade/import_event_text_banks.py"
           ],
           "validation": "The new Scientist event object (member 341) and the full text bank (member 479) match target byte-for-byte. The source offers all twelve documented berries at $10,000 each; script member 440 is 2,568 built bytes versus 1,490 target bytes, and runtime is untested."
+        },
+        {
+          "feature": "Solaceon Day Care training NPCs and EV-reducing berry bundle",
+          "source": [
+            "res/field/maps/pokemon_day_care/events.json",
+            "res/field/maps/pokemon_day_care/scripts.s",
+            "res/text/pokemon_day_care.json"
+          ],
+          "details": "Adds Rancher/Farmer sale of 15 each of six EV-reducing berries for $5,000; Cowgirl stat training (Low/Medium/High) and experience training from Lv25 to Lv85; one-time set of six Power items; progression gates for Maylene, Celestic, Candice, Marley/Victory Road, Champion, and Stark Mountain.",
+          "validation": "Target text bank 578 matches byte-for-byte. Target event member 416 is 144 bytes in both builds and differs at three bytes. Target script member 1081 is 1,592 bytes; native script is 1,160 bytes. Trainer parties already match the target data audit. No emulator test."
         }
       ]
     },
     {
       "id": "overworld_maps_scripts_and_events",
-      "status": "school_npcs_and_selected_shop_trade_and_move_reminder_scripts_added; full map_event_story_and_npc_reconstruction_open",
+      "status": "school_npcs_and_selected_shop_trade_and_move_reminder_scripts_added; Solaceon Day Care implemented; full map_event_story_and_npc_reconstruction_open",
       "evidence": [
         "official Documentation/NPCChanges.txt",
         "official Documentation/TradeChanges.txt",
@@ -286,7 +296,8 @@
     "Pastoria Move Relearner no longer asks for or consumes Heart Scales. Target message-bank member 140 matches byte-for-byte; build at that batch was 0a598b42ef97daef18ff8b329329d0027e81719d.",
     "Route 212 free tutors were source-reconstructed; target event member 358 and text bank member 494 match byte-for-byte. Move Deleter relocation remains under audit because target Oreburgh script member 66 is short and differs from the native flow. Latest build SHA-1: f4fe87af41ba2c7270eeec7e61e1facfd846dbf6.",
     "The Oreburgh Move Deleter relocation in official NPCChanges.txt conflicts with target ROM zone_event member 59 and scr_seq member 66, which remain effectively the same as clean Platinum. Do not treat the feature as reconstructed until this discrepancy is resolved.",
-    "Route 208 rare-berry shop added with target event member 341 and text bank member 479 byte-exact. Script member 440 differs in size (2,568 build vs 1,490 target); runtime behavior untested. Latest ROM SHA-1: f4fe87af41ba2c7270eeec7e61e1facfd846dbf6."
+    "Route 208 rare-berry shop added with target event member 341 and text bank member 479 byte-exact. Script member 440 differs in size (2,568 build vs 1,490 target); runtime behavior untested. Latest ROM SHA-1: f4fe87af41ba2c7270eeec7e61e1facfd846dbf6.",
+    "Solaceon Day Care training and berry seller are source-implemented. Text bank 578 matches exactly; event member 416 differs by three bytes; script member 1081 is shorter than target (1,160 vs 1,592 bytes). The six Power-item intro pack and training teams use the existing audited trainer IDs. Experience unlocks use defeated Maylene, first arrival Celestic, defeated Candice, defeated Marley on Victory Road, game completion, and Charon arrest. Emulator behavior remains untested. Latest ROM SHA-1: ddb2190761cf42e732ed954f781fc14bc212ad5e."
   ],
   "differential_analysis": {
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
@@ -382,7 +393,7 @@
       ]
     },
     "changed_fat_entries": 306,
-    "rom_sha1": "f4fe87af41ba2c7270eeec7e61e1facfd846dbf6"
+    "rom_sha1": "ddb2190761cf42e732ed954f781fc14bc212ad5e"
   },
   "latest_rom_comparison": {
     "report_outside_git": "../reference-material/rom-diff/target-vs-final.json",
@@ -399,7 +410,7 @@
     "narc_archives_parsed": 24,
     "archives_with_member_changes": 19,
     "raw_changed_members": 1045,
-    "rom_sha1": "f4fe87af41ba2c7270eeec7e61e1facfd846dbf6",
+    "rom_sha1": "ddb2190761cf42e732ed954f781fc14bc212ad5e",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964

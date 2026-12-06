@@ -1,6 +1,6 @@
 # Renegade Platinum Reconstruction Manifest
 
-Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work, full build refresh, and runtime/save validation are incomplete.
+Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
 ## Baseline and references
 
@@ -53,7 +53,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 - The raw NitroFS comparison finds 30 changed paths and 197 changed FAT entries. The latter includes at least one path removal and subsequent file-ID shifts; use named-path comparison for content conclusions.
 - The latest NARC member comparison parsed 24 archives; 19 have differences (1,045 raw members). Target `scr_seq.narc` declares a GMIF 154 bytes longer than its actual section; target `pl_batt_obj.narc` has one out-of-range FAT entry, target `mmodel.narc` has 14, and target `we.arc` exposes only 484 of the rebuilt 501 members. These anomalies need independent format inspection.
 - The modified ARM9 and overlays are not yet diffed semantically against source/assembly. No claim has been made that only the 30 paths are modified.
-- Current ROM SHA-1 is `f4fe87af41ba2c7270eeec7e61e1facfd846dbf6`; the ROM target builds successfully with the task-local Fedora toolchain. The fresh target diff is in `../reference-material/rom-diff/target-vs-final.json` and reports 25 named path changes, 306 changed FAT entries, ARM7 equal, ARM9 and overlays different, and header revision 0 vs target 1. The NARC comparison reports 19 archives with 1,045 changed raw members across the parsed set.
+- Current ROM SHA-1 is `ddb2190761cf42e732ed954f781fc14bc212ad5e`; the ROM target builds successfully with the task-local Fedora toolchain. The fresh target diff is in `../reference-material/rom-diff/target-vs-final.json` and reports 25 named path changes, 306 changed FAT entries, ARM7 equal, ARM9 and overlays different, and header revision 0 vs target 1. The NARC comparison reports 19 archives with 1,045 changed raw members across the parsed set.
 - The source now includes the random baby Egg and Hidden Power teller in the Trainers' School, Snowpoint's evolution-item seller, Floaroma's Item Fanatic, and the Cherubi-for-Skorupi trade moved to the middle house. These scripts build but have not been emulator-tested. The extra Flying Club messages in target Floaroma middle-house text remain unresolved.
 - Oreburgh, Eterna, and Route 226 trade request scripts now require Ponyta, Snorunt, and Magikarp. The compiled target text bank members 74, 97, and 643 match the reference byte-for-byte. Runtime trade interactions remain untested.
 - The Pastoria Move Relearner script no longer checks for or removes Heart Scales, matching the official NPC change. Compiled target message bank 140 is byte-exact; teaching behavior remains untested in an emulator.
@@ -84,3 +84,8 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | NPCs, maps, story events | League reset NPC/object added and matched; broad NPC, item-location, story, and event reconstruction remains open | `res/field/maps/*/{events.json,scripts.s}`, common scripts |
 | Presentation/resources | Fairy/Pokédex icons, title logo, all Pokémon icons, battle sprites, palettes, and sprite offsets matched; remaining presentation/audio changes open | `res/graphics/`, `res/text/`, `res/pokemon/*/{sprite_data.json,*.png,*.pal}` |
 | Save compatibility | Not tested | save serialization/runtime |
+
+
+## Solaceon Day Care
+
+The Day Care now has the Farmer berry bundle seller and Cowgirl training flows. The berry bundle contains fifteen each of six EV-reducing berries for $5,000. The Cowgirl grants six Power items once and offers stat training at three intensities and experience training through Lv85, gated by story progression. Text bank 578 matches target exactly; event member 416 differs by three bytes; native script member 1081 is 1,160 bytes compared with 1,592 target bytes. The flow has not been tested in an emulator. Current build SHA-1: `ddb2190761cf42e732ed954f781fc14bc212ad5e`.

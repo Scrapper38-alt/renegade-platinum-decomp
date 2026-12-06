@@ -13,7 +13,7 @@
 - The latest Fairy batch closes the previous personal-record type-byte gap: all 508 records now match the target exactly. It also adds native Fairy behavior and Pokédex/Battle Hall presentation.
 - The rebuilt `resource/eng/zukan/zukan.narc` contains all 130 target members; only members 88, 89, and 90 (Fairy icon, cell, and animation data) differ from the target archive. `git diff --check` passes.
 - The rebuilt wild encounter archive contains all 183 target members. All encounter values match; one route 217 entry has 44 trailing zero bytes omitted in the target archive, which the verifier normalizes as padding.
-- Current ROM target rebuilt successfully with the task-local Fedora toolchain and hashes to `f4fe87af41ba2c7270eeec7e61e1facfd846dbf6`.
+- Current ROM target rebuilt successfully with the task-local Fedora toolchain and hashes to `ddb2190761cf42e732ed954f781fc14bc212ad5e`.
 - Focused checks: all 508 personal records match target and have zero hatch cycles; 508 learnsets, 508 evolution records, 471 move data records, 501 move effect scripts, 468 move names, 468 descriptions, and 501 animations match exactly. All 183 wild encounter records match semantically (182 byte-exact; one differs only by 44 omitted trailing zero bytes).
 - All four NPC trade records (species, requested species, held item, IVs, personality) now match target byte-for-byte. The target nicknames Gaia, Macaw, Sting, and Foppa are in native trade text inputs; moved trade placement and obedience behavior remain unverified. All 1,066 trainer headers and active party payloads match target. The remaining 75 raw `trpoke` member differences are unused/trailing bytes and empty-party padding. Trainer nature is not represented in the native schema, and some target trainer message data remains empty.
 - All 446 `pl_item_data.narc` records match target. Ten replacement item icons have matching decompressed image pixels and palette colors, though generated headers/padding differ.
@@ -39,3 +39,11 @@
 ## Still required
 
 Finish remaining item/NPC/event and availability changes; audit Pokédex encounter data, maps, gifts/trades, graphics/audio, ARM9 and overlays; test representative runtime progression; and evaluate save compatibility.
+
+
+## Solaceon Day Care
+
+- The rebuilt text bank 578 is byte-identical to the target: 4,576 bytes.
+- Event member 416 is 144 bytes in both ROMs and differs at three bytes; the object layout and scripts have not yet been runtime-checked.
+- Script member 1081 is 1,160 bytes in the build versus 1,592 bytes in the target. Native logic now covers the berry purchase, item pack, training menus, battles, and progression gates, but no semantic script disassembly or emulator run has confirmed equivalence.
+- Current built ROM SHA-1: `ddb2190761cf42e732ed954f781fc14bc212ad5e`.

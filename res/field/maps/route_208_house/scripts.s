@@ -1,4 +1,5 @@
 #include "macros/scrcmd.inc"
+#include "constants/items.h"
 #include "res/text/bank/menu_entries.h"
 #include "res/text/bank/route_208_house.h"
 
@@ -8,6 +9,7 @@
     ScriptEntry Route208House_Twin
     ScriptEntry Route208House_PokemonBreederF
     ScriptEntry Route208House_Book
+    ScriptEntry Route208House_RareBerrySeller
     ScriptEntryEnd
 
 Route208House_OnTransition:
@@ -245,6 +247,115 @@ Route208House_ExplainGooeyMulch:
 
 Route208House_BookEnd:
     CloseMessage
+    ReleaseAll
+    End
+
+Route208House_RareBerrySeller:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    ShowMoney 20, 2
+    Message Route208House_Text_RareBerryPrompt
+    GoTo Route208House_RareBerryPage1
+
+Route208House_RareBerryPage1:
+    InitLocalTextMenu 31, 7, 0, VAR_RESULT
+    SetMenuXOriginToRight
+    AddMenuEntryImm Route208House_Text_LiechiBerry, 0
+    AddMenuEntryImm Route208House_Text_GanlonBerry, 1
+    AddMenuEntryImm Route208House_Text_SalacBerry, 2
+    AddMenuEntryImm Route208House_Text_PetayaBerry, 3
+    AddMenuEntryImm Route208House_Text_ApicotBerry, 4
+    AddMenuEntryImm Route208House_Text_LansatBerry, 5
+    AddMenuEntryImm Route208House_Text_MoreBerries, 6
+    AddMenuEntryImm MenuEntries_Text_Exit, 7
+    ShowMenu
+    SetVar VAR_0x8008, VAR_RESULT
+    GoToIfEq VAR_0x8008, 0, Route208House_BuyLiechiBerry
+    GoToIfEq VAR_0x8008, 1, Route208House_BuyGanlonBerry
+    GoToIfEq VAR_0x8008, 2, Route208House_BuySalacBerry
+    GoToIfEq VAR_0x8008, 3, Route208House_BuyPetayaBerry
+    GoToIfEq VAR_0x8008, 4, Route208House_BuyApicotBerry
+    GoToIfEq VAR_0x8008, 5, Route208House_BuyLansatBerry
+    GoToIfEq VAR_0x8008, 6, Route208House_RareBerryPage2
+    GoTo Route208House_RareBerryClose
+
+Route208House_RareBerryPage2:
+    InitLocalTextMenu 31, 7, 0, VAR_RESULT
+    SetMenuXOriginToRight
+    AddMenuEntryImm Route208House_Text_StarfBerry, 0
+    AddMenuEntryImm Route208House_Text_EnigmaBerry, 1
+    AddMenuEntryImm Route208House_Text_MicleBerry, 2
+    AddMenuEntryImm Route208House_Text_CustapBerry, 3
+    AddMenuEntryImm Route208House_Text_JabocaBerry, 4
+    AddMenuEntryImm Route208House_Text_RowapBerry, 5
+    AddMenuEntryImm Route208House_Text_MoreBerries, 6
+    AddMenuEntryImm MenuEntries_Text_Exit, 7
+    ShowMenu
+    SetVar VAR_0x8008, VAR_RESULT
+    GoToIfEq VAR_0x8008, 0, Route208House_BuyStarfBerry
+    GoToIfEq VAR_0x8008, 1, Route208House_BuyEnigmaBerry
+    GoToIfEq VAR_0x8008, 2, Route208House_BuyMicleBerry
+    GoToIfEq VAR_0x8008, 3, Route208House_BuyCustapBerry
+    GoToIfEq VAR_0x8008, 4, Route208House_BuyJabocaBerry
+    GoToIfEq VAR_0x8008, 5, Route208House_BuyRowapBerry
+    GoToIfEq VAR_0x8008, 6, Route208House_RareBerryPage1
+    GoTo Route208House_RareBerryClose
+
+.macro Route208House_BuyRareBerry item
+    SetVarFromValue VAR_0x8004, \item
+    GoToIfCannotFitItem VAR_0x8004, 1, VAR_RESULT, Route208House_RareBerryBagFull
+    BufferItemName 0, VAR_0x8004
+    Message Route208House_Text_ConfirmRareBerryPurchase
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route208House_RareBerryClose
+    GoToIfNotEnoughMoney 10000, Route208House_RareBerryCannotAfford
+    AddItem \item, 1, VAR_RESULT
+    PlaySE SEQ_SE_DP_REGI_sseq
+    AddToGameRecord RECORD_MONEY_SPENT, 10000
+    RemoveMoney 10000
+    UpdateMoneyDisplay
+    WaitSE SEQ_SE_DP_REGI_sseq
+    GoTo Route208House_RareBerryClose
+.endm
+
+Route208House_BuyLiechiBerry:
+    Route208House_BuyRareBerry ITEM_LIECHI_BERRY
+Route208House_BuyGanlonBerry:
+    Route208House_BuyRareBerry ITEM_GANLON_BERRY
+Route208House_BuySalacBerry:
+    Route208House_BuyRareBerry ITEM_SALAC_BERRY
+Route208House_BuyPetayaBerry:
+    Route208House_BuyRareBerry ITEM_PETAYA_BERRY
+Route208House_BuyApicotBerry:
+    Route208House_BuyRareBerry ITEM_APICOT_BERRY
+Route208House_BuyLansatBerry:
+    Route208House_BuyRareBerry ITEM_LANSAT_BERRY
+Route208House_BuyStarfBerry:
+    Route208House_BuyRareBerry ITEM_STARF_BERRY
+Route208House_BuyEnigmaBerry:
+    Route208House_BuyRareBerry ITEM_ENIGMA_BERRY
+Route208House_BuyMicleBerry:
+    Route208House_BuyRareBerry ITEM_MICLE_BERRY
+Route208House_BuyCustapBerry:
+    Route208House_BuyRareBerry ITEM_CUSTAP_BERRY
+Route208House_BuyJabocaBerry:
+    Route208House_BuyRareBerry ITEM_JABOCA_BERRY
+Route208House_BuyRowapBerry:
+    Route208House_BuyRareBerry ITEM_ROWAP_BERRY
+
+Route208House_RareBerryBagFull:
+    CallCommonScript CommonScript_BagIsFull
+    GoTo Route208House_RareBerryClose
+
+Route208House_RareBerryCannotAfford:
+    Message Route208House_Text_CannotAffordRareBerry
+
+Route208House_RareBerryClose:
+    Message Route208House_Text_RareBerrySellerComeAgain
+    WaitButton
+    CloseMessage
+    HideMoney
     ReleaseAll
     End
 

@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "8a7ba0cf53086aa973d80014352ceeddb92b251a",
-      "build": "Current US Rev 0 ROM builds successfully with the task-local Fedora toolchain after reconstructing Route 212 free tutors and selected NPC changes.",
-      "validation": "Fresh comparison reports ARM7 equal, ARM9 and overlays different, 25 changed named NitroFS paths, 306 changed FAT entries, 19 changed archives (1,047 raw member differences), and target/build header revision bytes 1/0. Route 212 event member 358 and message bank 494 are byte-exact; runtime is untested."
+      "sha1": "f4fe87af41ba2c7270eeec7e61e1facfd846dbf6",
+      "build": "Current US Rev 0 ROM builds successfully with the task-local Fedora toolchain after reconstructing Route 208 rare-berry seller and selected NPC changes.",
+      "validation": "Fresh comparison reports ARM7 equal, ARM9 and overlays different, 25 changed named NitroFS paths, 306 changed FAT entries, 19 changed archives (1,045 raw member differences), and target/build header revision bytes 1/0. Route 208 event member 341 and message bank 479 match byte-for-byte; runtime is untested."
     }
   },
   "categories": [
@@ -164,7 +164,7 @@
     },
     {
       "id": "items_and_economy",
-      "status": "all_446_item_data_records_exact; snowpoint_evolution_item_seller_and_floaroma_item_fanatic_added; other_location_and_npc_event_work_open",
+      "status": "all_446_item_data_records_exact; snowpoint_evolution_item_seller_floaroma_item_fanatic_and_route_208_rare_berry_seller_added; other_location_and_npc_event_work_open",
       "evidence": [
         "official Documentation/ItemChanges.txt",
         "rom-diff/clean-vs-renegade.json: itemtool/itemdata/* and fielddata/script/scr_seq.narc"
@@ -178,6 +178,15 @@
             "generated/vars_flags.txt"
           ],
           "validation": "The source builds. Shop and gift interactions have not been tested in an emulator."
+        },
+        {
+          "feature": "Add the Route 208 rare-berry shop",
+          "source": [
+            "res/field/maps/route_208_house/{events.json,scripts.s}",
+            "res/text/route_208_house.json",
+            "tools/renegade/import_event_text_banks.py"
+          ],
+          "validation": "The new Scientist event object (member 341) and the full text bank (member 479) match target byte-for-byte. The source offers all twelve documented berries at $10,000 each; script member 440 is 2,568 built bytes versus 1,490 target bytes, and runtime is untested."
         }
       ]
     },
@@ -275,8 +284,9 @@
     "The current NPC batch builds as a ROM (SHA-1 f807225d1befd7f64c1d490c867dfe226fab3a2a). New egg, seller, item-fanatic, Hidden Power, and trade flows are source-implemented but not emulator-tested. The Floaroma middle-house Flying Club dialogue remains unresolved.",
     "Trade dialogue batch corrected Oreburgh, Eterna, and Route 226 request species and exact target text. Built message bank members 74, 97, and 643 are byte-identical to the target; the resulting ROM SHA-1 is 15f1715fdbd6d99a1b6f70fb0ca7431a26125672.",
     "Pastoria Move Relearner no longer asks for or consumes Heart Scales. Target message-bank member 140 matches byte-for-byte; build at that batch was 0a598b42ef97daef18ff8b329329d0027e81719d.",
-    "Route 212 free tutors were source-reconstructed; target event member 358 and text bank member 494 match byte-for-byte. Move Deleter relocation remains under audit because target Oreburgh script member 66 is short and differs from the native flow. Latest build SHA-1: 8a7ba0cf53086aa973d80014352ceeddb92b251a.",
-    "The Oreburgh Move Deleter relocation in official NPCChanges.txt conflicts with target ROM zone_event member 59 and scr_seq member 66, which remain effectively the same as clean Platinum. Do not treat the feature as reconstructed until this discrepancy is resolved."
+    "Route 212 free tutors were source-reconstructed; target event member 358 and text bank member 494 match byte-for-byte. Move Deleter relocation remains under audit because target Oreburgh script member 66 is short and differs from the native flow. Latest build SHA-1: f4fe87af41ba2c7270eeec7e61e1facfd846dbf6.",
+    "The Oreburgh Move Deleter relocation in official NPCChanges.txt conflicts with target ROM zone_event member 59 and scr_seq member 66, which remain effectively the same as clean Platinum. Do not treat the feature as reconstructed until this discrepancy is resolved.",
+    "Route 208 rare-berry shop added with target event member 341 and text bank member 479 byte-exact. Script member 440 differs in size (2,568 build vs 1,490 target); runtime behavior untested. Latest ROM SHA-1: f4fe87af41ba2c7270eeec7e61e1facfd846dbf6."
   ],
   "differential_analysis": {
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
@@ -359,7 +369,7 @@
       "archives_parsed": 24,
       "archives_unparsed": 0,
       "archives_with_member_changes": 19,
-      "changed_members_total": 1047
+      "changed_members_total": 1045
     },
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
@@ -372,7 +382,7 @@
       ]
     },
     "changed_fat_entries": 306,
-    "rom_sha1": "8a7ba0cf53086aa973d80014352ceeddb92b251a"
+    "rom_sha1": "f4fe87af41ba2c7270eeec7e61e1facfd846dbf6"
   },
   "latest_rom_comparison": {
     "report_outside_git": "../reference-material/rom-diff/target-vs-final.json",
@@ -388,8 +398,8 @@
     "build_header_revision": 0,
     "narc_archives_parsed": 24,
     "archives_with_member_changes": 19,
-    "raw_changed_members": 1047,
-    "rom_sha1": "8a7ba0cf53086aa973d80014352ceeddb92b251a",
+    "raw_changed_members": 1045,
+    "rom_sha1": "f4fe87af41ba2c7270eeec7e61e1facfd846dbf6",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964

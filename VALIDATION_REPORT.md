@@ -13,7 +13,7 @@
 - The latest Fairy batch closes the previous personal-record type-byte gap: all 508 records now match the target exactly. It also adds native Fairy behavior and Pokédex/Battle Hall presentation.
 - The rebuilt `resource/eng/zukan/zukan.narc` contains all 130 target members; only members 88, 89, and 90 (Fairy icon, cell, and animation data) differ from the target archive. `git diff --check` passes.
 - The rebuilt wild encounter archive contains all 183 target members. All 183 encounter values and payloads now match byte-for-byte; the Route 217 payload is emitted at the target’s 380-byte size.
-- Current full US Rev 0 ROM build succeeds with the task-local Fedora toolchain and hashes to `5d805af203baa872a4baa57c110ceea80a1b45d4`.
+- Current full US Rev 0 ROM build succeeds with the task-local Fedora toolchain and hashes to `5a3adba86980c414dbb179d7a029f924b4c7e7d4`.
 - Focused checks: all 508 personal records match target and have zero hatch cycles; 508 learnsets, 508 evolution records, 471 move data records, 501 move effect scripts, 468 move names, 468 descriptions, and 501 animations match exactly. All 183 wild encounter records match byte-for-byte.
 - All four NPC trade records (species, requested species, held item, IVs, personality) now match target byte-for-byte. The target nicknames Gaia, Macaw, Sting, and Foppa are in native trade text inputs; moved trade placement and obedience behavior remain unverified. All 1,066 trainer headers and active party payloads match target. The remaining 75 raw `trpoke` member differences are unused/trailing bytes and empty-party padding. Trainer nature is not represented in the native schema, and some target trainer message data remains empty.
 - All 446 `pl_item_data.narc` records match target. All 20 changed members from ten replacement item icons (NCGR graphics and NCLR palettes) now match target byte-for-byte.
@@ -317,3 +317,8 @@ The target English title logo NCGR member now matches byte-for-byte; the `titled
 The official type-change notes add Fairy by replacing ??? but do not describe type-effectiveness changes. In target ARM9 battle overlay 16, the compact chart has 108 records and none uses type ID 9. Native source now has no Fairy matchup rows. This supports neutral effectiveness through the source lookup's default behavior, but the target's actual battle behavior was not runtime-tested and hard-coded exceptions were not exhaustively excluded.
 
 Day-Care target script member 1081 checks and sets flag `0x08C3` around the one-time Power-item gift. The native source now uses that raw flag value. Target event member 416 and text member 578 are byte-identical; script member 1081 is 1,160 bytes versus target 1,592 bytes, so full script parity remains unresolved. Current full ROM SHA-1 is `5d805af203baa872a4baa57c110ceea80a1b45d4`; scoped NARC coverage remains 6,141/6,492 = **94.59%**.
+
+
+## Route 212 Reporter/Cameraman visibility
+
+The target event member 110 stores hidden flag `0x0A07` on both Reporter and Cameraman. The corresponding source transition setter in Pastoria City now sets the same symbolic flag. Rebuilt event member 110 matches all 168 bytes. Pastoria City script member 123 remains different (3,200 bytes rebuilt versus 4,364 target). Fresh NARC coverage is 6,142/6,492 = **94.61%**, with 350 mismatches and 32 invalid/unavailable target indices excluded. Full ROM SHA-1: `5a3adba86980c414dbb179d7a029f924b4c7e7d4`.

@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `5d805af203baa872a4baa57c110ceea80a1b45d4`.
+- Current full US Rev 0 ROM build SHA-1: `5a3adba86980c414dbb179d7a029f924b4c7e7d4`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -369,3 +369,8 @@ The English title logo NCGR now matches its target archive member exactly. Added
 Removed twelve modern Fairy matchup rows from `src/battle/battle_lib.c`: the official Renegade type notes define Fairy as replacing ??? but give no matchup rules, and the target battle overlay's 108-entry effectiveness table contains no record with type ID 9. The source lookup defaults absent rows to neutral; target neutrality is strongly suggested by the data but has not been runtime-tested.
 
 Corrected the Solaceon Day-Care one-time Power-item package flag to raw target flag `0x08C3` in both the check and set commands. Target zone-event member 416 (144 bytes) and text member 578 (4,576 bytes) match exactly. Script member 1081 remains a semantic/source-level reconstruction at 1,160 bytes versus the 1,592-byte target. Full ROM build succeeded (SHA-1 `5d805af203baa872a4baa57c110ceea80a1b45d4`). Scoped NARC coverage is unchanged at 6,141/6,492 = **94.59%**; 351 valid target-changed members differ and 32 unavailable target entries are excluded. This remains a NARC metric, not overall completion.
+
+
+## Route 212 Reporter/Cameraman visibility flag
+
+Target event member 110 identifies the Reporter and Cameraman hidden flag as `0x0A07`. The native source had used Platinum's `FLAG_HIDE_ROUTE_212_BLOCKADE` (`0x017E`) both in the gate event and in Pastoria City's transition setter. Both native uses now share `FLAG_UNK_0x0A07`; rebuilt event member 110 is byte-identical to the target (168 bytes). The larger Pastoria script member 123 remains different (3,200 versus 4,364 bytes). Full build SHA-1: `5a3adba86980c414dbb179d7a029f924b4c7e7d4`. Scoped NARC coverage is 6,142/6,492 = **94.61%**, with 350 valid mismatches and 32 unavailable target entries excluded.

@@ -94,3 +94,10 @@ Gameplay implementation is partial. Trainer data does not represent every traine
 The official v1.3.0 `SpecialEvents.txt` contains one random baby-egg event, nine grouped gift-Pokémon events, four special encounters, and 35 legendary encounters. Native logic is present for the Jubilife random egg and Floaroma reporter gift; target equivalence for the other documented acquisition events has not yet been audited.
 
 The Floaroma reporter nickname flow now increments `RECORD_POKEMON_NICKNAMED` when the naming screen reports a nickname, matching the target command sequence. Runtime behavior remains untested.
+
+
+## Oreburgh Pokémon Center investigation
+
+- Official documentation places the Treecko, Torchic, and Mudkip gifts here at level 10 after a reporter quiz and battle, with a retry after freeing party space.
+- Target `zone_event.narc` member 47 contains 11 objects (built source: nine); local objects 9 and 10 are reporter and cameraman at (3, 4) and (2, 4), using shared hidden flag `0x0A14` and script entries 8 and 9. Target also relocates existing Ace Trainer object 1 to (999, 999).
+- Target message bank 68 decodes to 45 entries, key 53262. Entries 16–42 cover the interview and gifts, and entries 43–44 refer to a legacy save migration. The exact branch conditions, battle ID, held items, and save migration behavior must be decoded from script member 53 before implementation.

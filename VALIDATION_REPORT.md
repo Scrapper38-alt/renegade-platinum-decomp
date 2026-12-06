@@ -13,7 +13,7 @@
 - The latest Fairy batch closes the previous personal-record type-byte gap: all 508 records now match the target exactly. It also adds native Fairy behavior and Pokédex/Battle Hall presentation.
 - The rebuilt `resource/eng/zukan/zukan.narc` contains all 130 target members; only members 88, 89, and 90 (Fairy icon, cell, and animation data) differ from the target archive. `git diff --check` passes.
 - The rebuilt wild encounter archive contains all 183 target members. All encounter values match; one route 217 entry has 44 trailing zero bytes omitted in the target archive, which the verifier normalizes as padding.
-- Current ROM target rebuilt successfully with the task-local Fedora toolchain and hashes to `ddb2190761cf42e732ed954f781fc14bc212ad5e`.
+- Current ROM target rebuilt successfully with the task-local Fedora toolchain and hashes to `3b88d2fed57c89a579d1f6aa1000786ed73ee26b`.
 - Focused checks: all 508 personal records match target and have zero hatch cycles; 508 learnsets, 508 evolution records, 471 move data records, 501 move effect scripts, 468 move names, 468 descriptions, and 501 animations match exactly. All 183 wild encounter records match semantically (182 byte-exact; one differs only by 44 omitted trailing zero bytes).
 - All four NPC trade records (species, requested species, held item, IVs, personality) now match target byte-for-byte. The target nicknames Gaia, Macaw, Sting, and Foppa are in native trade text inputs; moved trade placement and obedience behavior remain unverified. All 1,066 trainer headers and active party payloads match target. The remaining 75 raw `trpoke` member differences are unused/trailing bytes and empty-party padding. Trainer nature is not represented in the native schema, and some target trainer message data remains empty.
 - All 446 `pl_item_data.narc` records match target. Ten replacement item icons have matching decompressed image pixels and palette colors, though generated headers/padding differ.
@@ -26,7 +26,7 @@
 - The Pastoria Move Relearner script no longer checks for or removes Heart Scales. Its rebuilt `pl_msg.narc` member 140 is byte-identical to the target; runtime teaching flow remains untested.
 - Route 212 now contains all three target tutor Hikers, with no shard-affordability check or payment. `zone_event.narc` member 358 and `pl_msg.narc` member 494 match the target byte-for-byte. Script member 458 is 804 built bytes versus 1,686 target bytes; runtime behavior remains untested.
 - Route 208 event member 341 and message bank 479 match target byte-for-byte; the source shop handles all twelve berries at $10,000 each, and script member 440 is 2,568 built bytes versus 1,490 target bytes. Runtime is untested.
-- Canalave East House dialogue bank member 62 matches target, and event member 41 differs by one graphics-ID byte. Oreburgh West House event member 59 matches; target script member 66 is 83 bytes versus 84 in clean Platinum and contains the existing short dialogue scripts. Official `NPCChanges.txt` nevertheless says the Move Deleter moved there; the function remains unimplemented pending resolution of the contradiction.
+- Canalave East House dialogue bank member 62 matches target, and event member 41 differs by one graphics-ID byte. Oreburgh City Middle House event member 57 and text bank 78 match target byte-for-byte after adding the Move Deleter. Native script member 64 is 250 bytes versus 323 in the target; runtime equivalence has not been validated. Oreburgh West House member 59 remains unchanged, so the prior map-name assumption was incorrect.
 
 - The aggregate comparison is path/byte-level and does not normalize all embedded compression, script semantics, NARC ordering, or ARM relocation. Several individual archives remain semantically unaudited.
 - NARC parsing reports malformed bounds for some patched archives, including the 154-byte declared-size tail anomaly in `fielddata/script/scr_seq.narc`. The parser reads its 1,124 members; the section discrepancy remains unresolved.
@@ -46,4 +46,12 @@ Finish remaining item/NPC/event and availability changes; audit Pokédex encount
 - The rebuilt text bank 578 is byte-identical to the target: 4,576 bytes.
 - Event member 416 is 144 bytes in both ROMs and differs at three bytes; the object layout and scripts have not yet been runtime-checked.
 - Script member 1081 is 1,160 bytes in the build versus 1,592 bytes in the target. Native logic now covers the berry purchase, item pack, training menus, battles, and progression gates, but no semantic script disassembly or emulator run has confirmed equivalence.
-- Current built ROM SHA-1: `ddb2190761cf42e732ed954f781fc14bc212ad5e`.
+- Current built ROM SHA-1: `3b88d2fed57c89a579d1f6aa1000786ed73ee26b`.
+
+
+## Oreburgh Move Deleter
+
+- Target `zone_event.narc` member 57 and `pl_msg.narc` member 78 match byte-for-byte (60-byte event, 1,144-byte text bank).
+- The target event contains one Old Man at (5, 5) in Oreburgh City Middle House.
+- Native script member 64 is 250 bytes versus 323 bytes in the reference. Source flow supports party selection, Egg/one-move checks, move selection, confirmation, and clearing the chosen move; the interaction has not been tested in an emulator.
+- Current built ROM SHA-1: `3b88d2fed57c89a579d1f6aa1000786ed73ee26b`.

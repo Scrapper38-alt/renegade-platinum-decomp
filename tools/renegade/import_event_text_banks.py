@@ -16,6 +16,17 @@ BANKS = [
     (74, "res/text/oreburgh_city_north_house_1f.json", {
         7: "OreburghCityNorthHouse1F_Text_CovenantOrbFormed",
     }),
+    (78, "res/text/oreburgh_city_middle_house.json", [
+        "OreburghCityMiddleHouse_Text_MoveDeleterIntro",
+        "OreburghCityMiddleHouse_Text_MoveDeleterOffer",
+        "OreburghCityMiddleHouse_Text_ChoosePokemon",
+        "OreburghCityMiddleHouse_Text_MoveDeleterFarewell",
+        "OreburghCityMiddleHouse_Text_OnlyOneMove",
+        "OreburghCityMiddleHouse_Text_SelectedEgg",
+        "OreburghCityMiddleHouse_Text_ChooseMove",
+        "OreburghCityMiddleHouse_Text_ConfirmMoveDeletion",
+        "OreburghCityMiddleHouse_Text_MoveForgotten",
+    ]),
     (62, "res/text/canalave_city_east_house.json", {
         9: "CanalaveCityEastHouse_Text_MoveDeleterMovedToOreburgh",
     }),

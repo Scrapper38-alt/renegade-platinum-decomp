@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `4affd6cd2d40f7d45b26411ffe922ee109435b92`.
+- Current full US Rev 0 ROM build SHA-1: `28f87dbac12a981cf3f961e7c15e6841ecbd9fd8`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -613,3 +613,8 @@ Added target NPCs Wyver `(716,345)` and the hidden Fire Master `(677,329)`; even
 ## Route 225 Heather battle event
 
 Added Heather at `(617,400)` with target Ace Trainer graphics, wander movement, and script slot 3. Event member 386 now matches all 1,156 target bytes. Added trainer 938's Wind Badge challenge, win/loss handling, and post-battle response. The text promises a reward, but the reward item and award flow are unresolved; script member 486 is non-identical and runtime behavior is untested. Full US Rev 0 ROM build SHA-1: `4affd6cd2d40f7d45b26411ffe922ee109435b92`. Scoped exact changed-NARC coverage is 6,243/6,492 (**96.16%**), with 249 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route225-heather.json`.
+
+
+## Buck's six-leader Battle Zone gate
+
+Buck's Route 227 event now checks the defeated-trainer flags for Heather and the five custom Battle Zone leaders before allowing his challenge. If any leader remains undefeated, he points the player back to the remaining challenges. After all six, he starts Renegade trainer 1023, heals the party after a win, and sends the player to patrol Stark Mountain. Build succeeds; the entire script member 489 still differs from target, and runtime behavior is untested. Coverage remains 6,243/6,492 (**96.16%**); 249 valid mismatches and 32 unavailable target entries are reported. Build SHA-1: `28f87dbac12a981cf3f961e7c15e6841ecbd9fd8`. Audit: `.toolchain/tmp/narc-coverage-after-route227-six-boss-gate.json`.

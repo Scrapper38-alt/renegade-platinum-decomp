@@ -226,7 +226,50 @@ Route227_CoordEvent_Buck:
     ApplyMovement LOCALID_BUCK, Route227_Movement_BuckNoticePlayer
     ApplyMovement LOCALID_PLAYER, Route227_Movement_PlayerFaceBuck
     WaitMovement
-    GoTo Route227_AskPatrolStarkMountain
+    CheckTrainerFlag TRAINER_RENEGADE_0938_HEATHER
+    GoToIfEq VAR_RESULT, FALSE, Route227_BuckNotAllLeaders
+    CheckTrainerFlag TRAINER_RENEGADE_1024_WYVER
+    GoToIfEq VAR_RESULT, FALSE, Route227_BuckNotAllLeaders
+    CheckTrainerFlag TRAINER_RENEGADE_1025_SLYTHE
+    GoToIfEq VAR_RESULT, FALSE, Route227_BuckNotAllLeaders
+    CheckTrainerFlag TRAINER_RENEGADE_1026_SHADE
+    GoToIfEq VAR_RESULT, FALSE, Route227_BuckNotAllLeaders
+    CheckTrainerFlag TRAINER_RENEGADE_1027_GENE
+    GoToIfEq VAR_RESULT, FALSE, Route227_BuckNotAllLeaders
+    CheckTrainerFlag TRAINER_RENEGADE_1028_LUNA
+    GoToIfEq VAR_RESULT, FALSE, Route227_BuckNotAllLeaders
+    BufferPlayerName 0
+    Message Route227_Text_Imported_015
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1023_BUCK
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route227_BuckLostBattle
+    SetTrainerFlag TRAINER_RENEGADE_1023_BUCK
+    Message Route227_Text_Imported_016
+    WaitButton
+    CloseMessage
+    HealParty
+    BufferPlayerName 0
+    Message Route227_Text_Imported_017
+    WaitButton
+    CloseMessage
+    SetVar VAR_ROUTE_227_BUCK_STATE, 1
+    ReleaseAll
+    End
+
+Route227_BuckNotAllLeaders:
+    BufferPlayerName 0
+    Message Route227_Text_Imported_013
+    WaitButton
+    Message Route227_Text_Imported_014
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route227_BuckLostBattle:
+    BlackOutFromBattle
+    ReleaseAll
     End
 
 Route227_AskPatrolStarkMountain:

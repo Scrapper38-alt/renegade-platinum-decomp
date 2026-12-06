@@ -560,3 +560,8 @@ Added Wyver and the hidden Fire Master with target graphics, flags, positions, a
 ## Route 225 Heather battle event
 
 Added Heather with target position `(617,400)`, `ACE_TRAINER_SNOW_F` graphics, wander movement, and script slot 3. Event member 386 matches byte-for-byte. The source handler implements trainer 938's Wind Badge challenge and post-battle dialogue; the promised reward item/award flow is unresolved. Script member 486 remains non-identical and runtime behavior is unverified. Full US Rev 0 build succeeded; SHA-1 `4affd6cd2d40f7d45b26411ffe922ee109435b92`. Scoped exact changed-NARC coverage is 6,243/6,492 (**96.16%**), with 249 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route225-heather.json`.
+
+
+## Buck's six-leader Battle Zone gate
+
+Route 227 now checks all six custom leader trainer flags before Buck's challenge, displays the target missing-leader dialogue when needed, battles Renegade trainer 1023 after completion, heals the party after a win, and begins the Stark Mountain patrol story. Full US Rev 0 build succeeded; SHA-1 `28f87dbac12a981cf3f961e7c15e6841ecbd9fd8`. The whole route script member 489 remains non-identical and runtime behavior is untested. Scoped exact changed-NARC coverage remains 6,243/6,492 (**96.16%**), with 249 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route227-six-boss-gate.json`.

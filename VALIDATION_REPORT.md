@@ -42,6 +42,11 @@
 Finish remaining item/NPC/event and availability changes; audit maps, gifts/trades, graphics/audio, ARM9 and overlays; test representative runtime progression; and evaluate save compatibility. Pokédex encounter data is now byte-exact.
 
 
+## Route 211 East roadblock
+
+The full US Rev 0 build succeeded with SHA-1 `bc03fe1342ca473300008762987c5c36444b6301`. Route 211 East event member 352 has the target object count and size. The newly added collector record (local object 22), Entei portal record (local object 23), and the coordinate event all match target bytes exactly. The full event member is not byte-identical because other event fields and global script references still differ. The newly added native roadblock scripts compile, but they have not been compared for semantic equivalence or run in an emulator. Route 210 North's story trigger that clears this progression block remains unimplemented. Existing hidden-item, honey-tree, and visible-item-assignment checks pass. Scoped NARC coverage remains 6,119/6,492 (94.25%); 373 valid target-changed members differ, and 32 invalid/unavailable target indices are excluded. This is a data-member comparison, not overall implementation completion.
+
+
 ## Solaceon Day Care
 
 - The rebuilt text bank 578 is byte-identical to the target: 4,576 bytes.

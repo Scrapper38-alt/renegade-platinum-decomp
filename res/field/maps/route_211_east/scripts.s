@@ -7,6 +7,8 @@
     ScriptEntry Route211East_ArrowSignpostMtCoronet
     ScriptEntry Route211East_TrainerTipsSignpost
     ScriptEntry Route211East_ArrowSignpostCelesticTown
+    ScriptEntry Route211East_RoadblockGate
+    ScriptEntry Route211East_RoadblockTalk
     ScriptEntry RenegadeHoneyTree_route_211_east
     ScriptEntry Route211East_EnteiPortal
     ScriptEntryEnd
@@ -58,6 +60,125 @@ Route211East_TrainerTipsSignpost:
 Route211East_ArrowSignpostCelesticTown:
     ShowArrowSign Route211East_Text_SignCelesticTown
     End
+
+Route211East_RoadblockGate:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_Exclamation
+    WaitMovement
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    GoToIfEq VAR_0x8005, 527, Route211East_Roadblock_Approach1
+    GoToIfEq VAR_0x8005, 528, Route211East_Roadblock_Approach2
+    GoToIfEq VAR_0x8005, 529, Route211East_Roadblock_Approach3
+    GoToIfEq VAR_0x8005, 530, Route211East_Roadblock_Approach4
+    ReleaseAll
+    End
+
+Route211East_RoadblockTalk:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message Route211East_Text_Imported_006
+    ShowYesNoMenu VAR_RESULT
+    Message Route211East_Text_Imported_009
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route211East_Roadblock_Approach1:
+    SetVar VAR_0x8006, 1
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_MoveSouth1
+    GoTo Route211East_Roadblock_Confront
+Route211East_Roadblock_Approach2:
+    SetVar VAR_0x8006, 2
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_MoveSouth2
+    GoTo Route211East_Roadblock_Confront
+Route211East_Roadblock_Approach3:
+    SetVar VAR_0x8006, 3
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_MoveSouth3
+    GoTo Route211East_Roadblock_Confront
+Route211East_Roadblock_Approach4:
+    SetVar VAR_0x8006, 4
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_MoveSouth4
+Route211East_Roadblock_Confront:
+    WaitMovement
+    Message Route211East_Text_Imported_006
+    ShowYesNoMenu VAR_RESULT
+    Message Route211East_Text_Imported_007
+    CloseMessage
+    ApplyMovement LOCALID_PLAYER, Route211East_Roadblock_PlayerBack
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_CollectorWest
+    WaitMovement
+    Message Route211East_Text_Imported_008
+    CloseMessage
+    GoToIfEq VAR_0x8006, 1, Route211East_Roadblock_Return1
+    GoToIfEq VAR_0x8006, 2, Route211East_Roadblock_Return2
+    GoToIfEq VAR_0x8006, 3, Route211East_Roadblock_Return3
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_Return4
+    GoTo Route211East_Roadblock_ReturnDone
+Route211East_Roadblock_Return1:
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_Return1Move
+    GoTo Route211East_Roadblock_ReturnDone
+Route211East_Roadblock_Return2:
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_Return2Move
+    GoTo Route211East_Roadblock_ReturnDone
+Route211East_Roadblock_Return3:
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_Return3Move
+Route211East_Roadblock_ReturnDone:
+    WaitMovement
+    ReleaseAll
+    End
+
+    .balign 4, 0
+Route211East_Roadblock_Exclamation:
+    EmoteExclamationMark
+    EndMovement
+Route211East_Roadblock_MoveSouth1:
+    WalkFastEast
+    WalkFastSouth 1
+    WalkOnSpotFastWest
+    EndMovement
+Route211East_Roadblock_MoveSouth2:
+    WalkFastEast
+    WalkFastSouth 2
+    WalkOnSpotFastWest
+    EndMovement
+Route211East_Roadblock_MoveSouth3:
+    WalkFastEast
+    WalkFastSouth 3
+    WalkOnSpotFastWest
+    EndMovement
+Route211East_Roadblock_MoveSouth4:
+    WalkFastEast
+    WalkFastSouth 4
+    WalkOnSpotFastWest
+    EndMovement
+Route211East_Roadblock_PlayerBack:
+    FaceEast
+    LockDir
+    WalkFastWest
+    UnlockDir
+    EndMovement
+Route211East_Roadblock_CollectorWest:
+    WalkFastWest
+    EndMovement
+Route211East_Roadblock_Return1Move:
+    WalkFastNorth 1
+    WalkOnSpotNormalSouth
+    EndMovement
+Route211East_Roadblock_Return2Move:
+    WalkFastNorth 2
+    WalkOnSpotNormalSouth
+    EndMovement
+Route211East_Roadblock_Return3Move:
+    WalkFastNorth 3
+    WalkOnSpotNormalSouth
+    EndMovement
+Route211East_Roadblock_Return4:
+    WalkFastNorth 4
+    WalkOnSpotNormalSouth
+    EndMovement
 
     .balign 4, 0
 

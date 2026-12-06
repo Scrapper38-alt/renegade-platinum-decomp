@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "8a7b62e361c22e160eda52e3f125ea998fb8b06e",
-      "build": "Fresh full US Rev 0 ROM build succeeded after matching the target Route 217 encounter payload length.",
-      "validation": "All 183 pl_enc_data members now match byte-for-byte. Fresh three-way clean/target/rebuilt NARC audit: 6,093/6,492 comparable target-changed members byte-identical (93.85%); 32 invalid/unavailable target indices are excluded. Runtime and save compatibility remain untested."
+      "sha1": "bc03fe1342ca473300008762987c5c36444b6301",
+      "build": "Fresh full US Rev 0 ROM build succeeded after reconstructing the Route 211 East collector and coordinate trigger.",
+      "validation": "All 183 pl_enc_data members match byte-for-byte. Route 211 East event member 352 has target-matching collector object 22, Entei portal object 23, and coordinate trigger records. Fresh three-way clean/target/rebuilt NARC audit: 6,119/6,492 target-changed valid members byte-identical (94.25%); 32 invalid/unavailable target indices are excluded. Runtime, Route 210 North roadblock release, and save compatibility remain untested."
     }
   },
   "categories": [
@@ -535,7 +535,7 @@
     "matched_members": 6119,
     "target_changed_members_compared": 6492,
     "percent": 94.25,
-    "scope": "Fresh full ROM build a4d87d2cce5bd2ff4c1f9856bad05bfba33508f0; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
+    "scope": "Fresh full ROM build bc03fe1342ca473300008762987c5c36444b6301; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
     "limitations": "NARC payload byte identity only, not overall implementation completion. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
   },
   "latest_source_batch": {
@@ -804,10 +804,14 @@
     "level": 60,
     "route_208_213_portal_records_equal": true,
     "route_211_target_object_id": 23,
-    "route_211_built_object_id": 22,
-    "route_211_roadblock_npc_and_trigger_complete": false,
+    "route_211_built_object_id": 23,
+    "route_211_collector_object_record_exact": true,
+    "route_211_portal_object_record_exact": true,
+    "route_211_coordinate_event_record_exact": true,
+    "route_211_roadblock_npc_and_trigger_complete": true,
+    "route_210_release_event_complete": false,
     "runtime_verified": false,
     "save_compatibility_verified": false,
-    "rom_sha1": "a4d87d2cce5bd2ff4c1f9856bad05bfba33508f0"
+    "rom_sha1": "bc03fe1342ca473300008762987c5c36444b6301"
   }
 }

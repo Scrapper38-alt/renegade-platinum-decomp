@@ -1,53 +1,195 @@
 {
-  "key": 33815,
-  "messages": [
-    {
-      "id": "FloaromaTownMiddleHouse_Text_FloaromaTownWasBarren",
-      "en_US": [
-        "Floaroma Town was a barren, desolate\n",
-        "hill long ago, avoided even by Pokémon.\r",
-        "People started planting flowers on it\n",
-        "because it was such a sad place.\r",
-        "But nothing would grow...\n",
-        "People didn’t know what to do...\r",
-        "And then one day, someone expressed\n",
-        "thanks for the blessings of nature.\r",
-        "Then, the whole hill burst into bloom."
-      ]
-    },
-    {
-      "id": "FloaromaTownMiddleHouse_Text_CuteHowPokemonPluckBerries",
-      "en_US": [
-        "Do you think it’s cute how\n",
-        "Pokémon pluck Berries?"
-      ]
-    },
-    {
-      "id": "FloaromaTownMiddleHouse_Text_HeresTMForPluck",
-      "en_US": [
-        "Yes! You agreed!\n",
-        "Here’s the TM for the move Pluck!\r"
-      ]
-    },
-    {
-      "id": "FloaromaTownMiddleHouse_Text_IJustLikeWeirdThings",
-      "en_US": [
-        "Oh...\n",
-        "I guess I just like weird things..."
-      ]
-    },
-    {
-      "id": "FloaromaTownMiddleHouse_Text_UsingPluckEatsBerry",
-      "en_US": [
-        "When a Pokémon uses Pluck, it eats\n",
-        "a Berry held by its foe in battle.\r",
-        "I like how it steals a Berry.\n",
-        "It’s so cute!"
-      ]
-    },
-    {
-      "id": "FloaromaTownMiddleHouse_Text_ClefairyCry",
-      "en_US": "CLEFAIRY: Rii?"
-    }
-  ]
+    "key": 53262,
+    "messages": [
+        {
+            "id": "FloaromaTownMiddleHouse_Text_FloaromaTownWasBarren",
+            "en_US": [
+                "Floaroma Town was a barren, desolate\n",
+                "hill long ago, avoided even by Pokémon.\r",
+                "People started planting flowers on it\n",
+                "because it was such a sad place.\r",
+                "But nothing would grow...\n",
+                "People didn’t know what to do...\r",
+                "And then one day, someone expressed\n",
+                "thanks for the blessings of nature.\r",
+                "Then, the whole hill burst into bloom."
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_CuteHowPokemonPluckBerries",
+            "en_US": [
+                "Do you think it’s cute how\n",
+                "Pokémon pluck Berries?"
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_HeresTMForPluck",
+            "en_US": [
+                "Yes! You agreed!\n",
+                "Here’s the TM for the move Pluck!\r"
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_IJustLikeWeirdThings",
+            "en_US": [
+                "Oh...\n",
+                "I guess I just like weird things..."
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_UsingPluckEatsBerry",
+            "en_US": [
+                "When a Pokémon uses Pluck, it eats\n",
+                "a Berry held by its foe in battle.\r",
+                "I like how it steals a Berry.\n",
+                "It’s so cute!"
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_ClefairyCry",
+            "en_US": "CLEFAIRY: Rii?"
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_ExpertMIntro",
+            "en_US": [
+                "Santoryu?\r",
+                "Nitoryu?\r",
+                "All you need is one sword to\n",
+                "perform the Turning Swallow Cut!\r",
+                "Your enemies will be cut down\n",
+                "before they can even blink!\r",
+                "But swordsmanship is difficult in\n",
+                "my old age...\r",
+                "Your Pokémon can perform a similar\n",
+                "technique too, you know.\r",
+                "Take this TM, youngster.\r"
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_Imported07",
+            "en_US": [
+                "That TM contains Aerial Ace.\r",
+                "With its swiftness and accuracy, the\n",
+                "move will never miss its target."
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_Imported08",
+            "en_US": [
+                "Ah, I do miss practicing the way\n",
+                "of the sword in my youth."
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_Imported09",
+            "en_US": [
+                "Oh! {STRVAR_1 3, 0, 0}!\n",
+                "You’ve beaten the Club Master!\r",
+                "You can teach your Pokémon to whip\n",
+                "up some serious Hurricane power!"
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_Imported10",
+            "en_US": [
+                "Can you deal with the serious\n",
+                "agility of my birds!?\r"
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_Imported11",
+            "en_US": [
+                "Haa... I guess you were just\n",
+                "about quick enough."
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_Imported12",
+            "en_US": [
+                "Flying-type Pokémon come in many\n",
+                "different forms and sizes!\r",
+                "They aren’t just birds!\r"
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_Imported13",
+            "en_US": [
+                "That said, their weaknesses are just\n",
+                "the same as their bird comrades..."
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_Imported14",
+            "en_US": [
+                "Are you prepared for the raging\n",
+                "storm that I’ll unleash upon you?\r"
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_Imported15",
+            "en_US": "You definitely weathered that!"
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_Imported16",
+            "en_US": [
+                "Heather: Splendid!\r",
+                "You’ve won against everyone in the\n",
+                "Flying Club, so here’s your reward!\r"
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_Imported17",
+            "en_US": [
+                "Heather: That Technical Machine\n",
+                "contains the move Hurricane.\r",
+                "It’s a very strong Flying-type move\n",
+                "that will always hit if it’s raining!"
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_Imported18",
+            "en_US": [
+                "Heather: Thanks for taking part!\n",
+                "I hope you find that TM useful!"
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_AskTradeCherubiForSkorupi",
+            "en_US": [
+                "By any chance, do you have a Pokémon\n",
+                "called CHERUBI?\r",
+                "If you do, would you like to trade\n",
+                "your CHERUBI for my SKORUPI?"
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_TradeSkorupi",
+            "en_US": [
+                "SKORUPI isn’t fitting for such a\n",
+                "beautiful lady like myself.\r",
+                "Just kidding!\r",
+                "Please treat my SKORUPI nicely.\n",
+                "I’ll be good to your CHERUBI, too!"
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_AskedForCherubi",
+            "en_US": "What I asked for was a CHERUBI...?"
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_DeclineTrade",
+            "en_US": [
+                "It’s OK if you don’t want to.\r",
+                "But if you change your mind, let’s\n",
+                "trade Pokémon."
+            ]
+        },
+        {
+            "id": "FloaromaTownMiddleHouse_Text_WeGotToBeFriends",
+            "en_US": [
+                "Thanks to Pokémon, we got to be\n",
+                "friends, didn’t we?"
+            ]
+        }
+    ]
 }

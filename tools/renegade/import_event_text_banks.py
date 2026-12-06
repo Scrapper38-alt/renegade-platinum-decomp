@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Import target text for four documented Renegade Platinum NPC changes."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+
+from import_encounters import narc_members
+
+
+BANKS = [
+    # bank index, source path, appended IDs; None means replace every message ID.
+    (49, "res/text/trainers_school.json", {
+        28: "TrainersSchool_Text_Imported28",
+        29: "TrainersSchool_Text_Imported29",
+        30: "TrainersSchool_Text_Imported30",
+        31: "TrainersSchool_Text_Imported31",
+        32: "TrainersSchool_Text_Imported32",
+        33: "TrainersSchool_Text_Imported33",
+        34: "TrainersSchool_Text_HiddenPowerExplanation",
+        35: "TrainersSchool_Text_HiddenPowerWouldBeType",
+        36: "TrainersSchool_Text_HiddenPowerIsType",
+        37: "TrainersSchool_Text_AskHiddenPowerType",
+        38: "TrainersSchool_Text_EggCannotLearnHiddenPower",
+        39: "TrainersSchool_Text_PokemonCannotLearnHiddenPower",
+    }),
+    (180, "res/text/snowpoint_city_west_house.json", [
+        "SnowpointCityWestHouse_Text_ShopPrompt",
+        "SnowpointCityWestHouse_Text_DragonScale",
+        "SnowpointCityWestHouse_Text_DubiousDisc",
+        "SnowpointCityWestHouse_Text_Electirizer",
+        "SnowpointCityWestHouse_Text_Magmarizer",
+        "SnowpointCityWestHouse_Text_PrismScale",
+        "SnowpointCityWestHouse_Text_Protector",
+        "SnowpointCityWestHouse_Text_RazorClaw",
+        "SnowpointCityWestHouse_Text_RazorFang",
+        "SnowpointCityWestHouse_Text_ReaperCloth",
+        "SnowpointCityWestHouse_Text_UpGrade",
+        "SnowpointCityWestHouse_Text_MoreItems",
+        "SnowpointCityWestHouse_Text_NoThanks",
+        "SnowpointCityWestHouse_Text_OtherEvolutionItems",
+        "SnowpointCityWestHouse_Text_ConfirmPurchase",
+        "SnowpointCityWestHouse_Text_NotEnoughMoney",
+        "SnowpointCityWestHouse_Text_CannotLowerPrice",
+    ]),
+    (573, "res/text/floaroma_town_southeast_house.json", {
+        2: "FloaromaTownSoutheastHouse_Text_ItemFanaticIntro",
+        3: "FloaromaTownSoutheastHouse_Text_ItemFanaticFoundItem",
+        4: "FloaromaTownSoutheastHouse_Text_ItemFanaticNoItem",
+        5: "FloaromaTownSoutheastHouse_Text_ItemFanaticAlreadyGiven",
+        6: "FloaromaTownSoutheastHouse_Text_ItemFanaticComeAgain",
+        7: "FloaromaTownSoutheastHouse_Text_ItemFanaticShowPokemon",
+        8: "FloaromaTownSoutheastHouse_Text_ItemFanaticNoEligiblePokemon",
+        9: "FloaromaTownSoutheastHouse_Text_ItemFanaticTwoItems",
+        10: "FloaromaTownSoutheastHouse_Text_ItemFanaticTwoItemsAlreadyGiven",
+        11: "FloaromaTownSoutheastHouse_Text_ItemFanaticMarowakRegionalForm",
+    }),
+    (574, "res/text/floaroma_town_middle_house.json", {
+        6: "FloaromaTownMiddleHouse_Text_Imported06",
+        7: "FloaromaTownMiddleHouse_Text_Imported07",
+        8: "FloaromaTownMiddleHouse_Text_Imported08",
+        9: "FloaromaTownMiddleHouse_Text_Imported09",
+        10: "FloaromaTownMiddleHouse_Text_Imported10",
+        11: "FloaromaTownMiddleHouse_Text_Imported11",
+        12: "FloaromaTownMiddleHouse_Text_Imported12",
+        13: "FloaromaTownMiddleHouse_Text_Imported13",
+        14: "FloaromaTownMiddleHouse_Text_Imported14",
+        15: "FloaromaTownMiddleHouse_Text_Imported15",
+        16: "FloaromaTownMiddleHouse_Text_Imported16",
+        17: "FloaromaTownMiddleHouse_Text_Imported17",
+        18: "FloaromaTownMiddleHouse_Text_Imported18",
+        19: "FloaromaTownMiddleHouse_Text_AskTradeCherubiForSkorupi",
+        20: "FloaromaTownMiddleHouse_Text_TradeSkorupi",
+        21: "FloaromaTownMiddleHouse_Text_AskedForCherubi",
+        22: "FloaromaTownMiddleHouse_Text_DeclineTrade",
+        23: "FloaromaTownMiddleHouse_Text_WeGotToBeFriends",
+    }),
+]
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("target", type=Path, help="target msgdata/pl_msg.narc")
+    parser.add_argument("--msgenc", type=Path, default=Path("build/tools/msgenc/msgenc"))
+    parser.add_argument("--charmap", type=Path, default=Path("tools/msgenc/charmap.txt"))
+    parser.add_argument("--root", type=Path, default=Path.cwd())
+    args = parser.parse_args()
+    root = args.root.resolve()
+    members = narc_members(args.target.read_bytes())
+    temp_root = root / ".toolchain/tmp"
+    temp_root.mkdir(parents=True, exist_ok=True)
+    updated = 0
+
+    with tempfile.TemporaryDirectory(prefix="renegade-event-text-", dir=temp_root) as tmp_name:
+        tmp = Path(tmp_name)
+        for index, relative, added_ids in BANKS:
+            binary = tmp / f"bank_{index}.bin"
+            decoded_path = tmp / f"bank_{index}.json"
+            binary.write_bytes(members[index])
+            subprocess.run([
+                str(args.msgenc.resolve()), "-d", "--json", "-c", str(args.charmap.resolve()),
+                str(decoded_path), str(binary),
+            ], check=True, stdout=subprocess.DEVNULL)
+            target_bank = json.loads(decoded_path.read_text())
+            source_path = root / relative
+            source_bank = json.loads(source_path.read_text())
+            target_messages = target_bank["messages"]
+            source_messages = source_bank["messages"]
+
+            if isinstance(added_ids, list):
+                if len(added_ids) != len(target_messages):
+                    raise SystemExit(f"bank {index}: expected {len(added_ids)} source IDs, target has {len(target_messages)} messages")
+                messages = [dict(message, id=message_id) for message, message_id in zip(target_messages, added_ids)]
+            else:
+                messages = []
+                for message_index, target_message in enumerate(target_messages):
+                    if message_index < len(source_messages):
+                        message_id = source_messages[message_index]["id"]
+                    else:
+                        message_id = added_ids.get(message_index)
+                        if message_id is None:
+                            raise SystemExit(f"bank {index}: missing native message ID for new message {message_index}")
+                    messages.append(dict(target_message, id=message_id))
+
+            source_bank["key"] = target_bank["key"]
+            source_bank["messages"] = messages
+            source_path.write_text(json.dumps(source_bank, indent=4, ensure_ascii=False) + "\n")
+            updated += 1
+
+    print(f"Imported target message content and keys for {updated} NPC text banks.")
+
+
+if __name__ == "__main__":
+    main()

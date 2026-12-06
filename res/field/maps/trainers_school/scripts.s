@@ -2,6 +2,7 @@
 #include "res/text/bank/trainers_school.h"
 #include "res/text/bank/menu_entries.h"
 #include "res/field/maps/locals/trainers_school.h"
+#include "res/text/bank/special_met_location_names.h"
 
 
     ScriptEntry TrainersSchool_Rival
@@ -16,6 +17,8 @@
     ScriptEntry TrainersSchool_SchoolKidChristine
     ScriptEntry TrainersSchool_Blackboard
     ScriptEntry TrainersSchool_Book
+    ScriptEntry TrainersSchool_Cowgirl
+    ScriptEntry TrainersSchool_HiddenPowerTeller
     ScriptEntryEnd
 
 TrainersSchool_Rival:
@@ -108,6 +111,159 @@ TrainersSchool_Movement_PlayerWatchRivalLeaveWestEast:
 
 TrainersSchool_AceTrainerF:
     NPCMessage TrainersSchool_Text_DevelopAtOwnPace
+    End
+
+TrainersSchool_Cowgirl:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet FLAG_RECEIVED_TRAINERS_SCHOOL_BABY_EGG, TrainersSchool_Cowgirl_AlreadyReceivedEgg
+    Message TrainersSchool_Text_CowgirlEggIntro
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, TrainersSchool_Cowgirl_DeclineEgg
+    GetPartyCount VAR_RESULT
+    GoToIfEq VAR_RESULT, 6, TrainersSchool_Cowgirl_PartyFull
+    Message TrainersSchool_Text_CowgirlEggAccepted
+    PlayFanfare SEQ_FANFA4_sseq
+    WaitFanfare
+    GetRandom VAR_0x8004, 18
+    GoToIfEq VAR_0x8004, 0, TrainersSchool_Cowgirl_EggPichu
+    GoToIfEq VAR_0x8004, 1, TrainersSchool_Cowgirl_EggCleffa
+    GoToIfEq VAR_0x8004, 2, TrainersSchool_Cowgirl_EggIgglybuff
+    GoToIfEq VAR_0x8004, 3, TrainersSchool_Cowgirl_EggTogepi
+    GoToIfEq VAR_0x8004, 4, TrainersSchool_Cowgirl_EggTyrogue
+    GoToIfEq VAR_0x8004, 5, TrainersSchool_Cowgirl_EggSmoochum
+    GoToIfEq VAR_0x8004, 6, TrainersSchool_Cowgirl_EggElekid
+    GoToIfEq VAR_0x8004, 7, TrainersSchool_Cowgirl_EggMagby
+    GoToIfEq VAR_0x8004, 8, TrainersSchool_Cowgirl_EggAzurill
+    GoToIfEq VAR_0x8004, 9, TrainersSchool_Cowgirl_EggWynaut
+    GoToIfEq VAR_0x8004, 10, TrainersSchool_Cowgirl_EggBudew
+    GoToIfEq VAR_0x8004, 11, TrainersSchool_Cowgirl_EggChingling
+    GoToIfEq VAR_0x8004, 12, TrainersSchool_Cowgirl_EggBonsly
+    GoToIfEq VAR_0x8004, 13, TrainersSchool_Cowgirl_EggMimeJr
+    GoToIfEq VAR_0x8004, 14, TrainersSchool_Cowgirl_EggHappiny
+    GoToIfEq VAR_0x8004, 15, TrainersSchool_Cowgirl_EggMunchlax
+    GoToIfEq VAR_0x8004, 16, TrainersSchool_Cowgirl_EggRiolu
+    GoTo TrainersSchool_Cowgirl_EggMantyke
+    End
+
+TrainersSchool_Cowgirl_EggPichu:
+    GiveEgg SPECIES_PICHU, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggCleffa:
+    GiveEgg SPECIES_CLEFFA, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggIgglybuff:
+    GiveEgg SPECIES_IGGLYBUFF, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggTogepi:
+    GiveEgg SPECIES_TOGEPI, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggTyrogue:
+    GiveEgg SPECIES_TYROGUE, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggSmoochum:
+    GiveEgg SPECIES_SMOOCHUM, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggElekid:
+    GiveEgg SPECIES_ELEKID, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggMagby:
+    GiveEgg SPECIES_MAGBY, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggAzurill:
+    GiveEgg SPECIES_AZURILL, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggWynaut:
+    GiveEgg SPECIES_WYNAUT, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggBudew:
+    GiveEgg SPECIES_BUDEW, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggChingling:
+    GiveEgg SPECIES_CHINGLING, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggBonsly:
+    GiveEgg SPECIES_BONSLY, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggMimeJr:
+    GiveEgg SPECIES_MIME_JR, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggHappiny:
+    GiveEgg SPECIES_HAPPINY, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggMunchlax:
+    GiveEgg SPECIES_MUNCHLAX, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggRiolu:
+    GiveEgg SPECIES_RIOLU, SPECIAL_METLOC_NAME_SINNOH
+    GoTo TrainersSchool_Cowgirl_EggReceived
+TrainersSchool_Cowgirl_EggMantyke:
+    GiveEgg SPECIES_MANTYKE, SPECIAL_METLOC_NAME_SINNOH
+TrainersSchool_Cowgirl_EggReceived:
+    SetFlag FLAG_RECEIVED_TRAINERS_SCHOOL_BABY_EGG
+    Message TrainersSchool_Text_CowgirlEggReceived
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+TrainersSchool_Cowgirl_AlreadyReceivedEgg:
+    Message TrainersSchool_Text_CowgirlEggAlreadyReceived
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+TrainersSchool_Cowgirl_DeclineEgg:
+    Message TrainersSchool_Text_CowgirlEggDeclined
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+TrainersSchool_Cowgirl_PartyFull:
+    Message TrainersSchool_Text_CowgirlEggPartyFull
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+TrainersSchool_HiddenPowerTeller:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message TrainersSchool_Text_HiddenPowerExplanation
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, TrainersSchool_HiddenPowerTeller_End
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    SelectMoveTutorPokemon
+    GetSelectedPartySlot VAR_0x8000
+    ReturnToField
+    FadeScreenIn
+    WaitFadeScreen
+    GoToIfEq VAR_0x8000, PARTY_SLOT_NONE, TrainersSchool_HiddenPowerTeller_End
+    GetPartyMonSpecies VAR_0x8000, VAR_0x8001
+    GoToIfEq VAR_0x8001, SPECIES_NONE, TrainersSchool_HiddenPowerTeller_Egg
+    CalcHiddenPowerType VAR_0x8000, VAR_0x8004
+    GoToIfEq VAR_0x8004, -1, TrainersSchool_HiddenPowerTeller_NoHiddenPower
+    CheckPartyMonHasMove VAR_RESULT, MOVE_HIDDEN_POWER, VAR_0x8000
+    BufferTypeName 0, VAR_0x8004
+    GoToIfEq VAR_RESULT, 0, TrainersSchool_HiddenPowerTeller_WouldBeType
+    Message TrainersSchool_Text_HiddenPowerIsType
+    GoTo TrainersSchool_HiddenPowerTeller_End
+TrainersSchool_HiddenPowerTeller_WouldBeType:
+    Message TrainersSchool_Text_HiddenPowerWouldBeType
+    GoTo TrainersSchool_HiddenPowerTeller_End
+TrainersSchool_HiddenPowerTeller_Egg:
+    Message TrainersSchool_Text_EggCannotLearnHiddenPower
+    GoTo TrainersSchool_HiddenPowerTeller_End
+TrainersSchool_HiddenPowerTeller_NoHiddenPower:
+    Message TrainersSchool_Text_PokemonCannotLearnHiddenPower
+TrainersSchool_HiddenPowerTeller_End:
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 TrainersSchool_Dummy3:

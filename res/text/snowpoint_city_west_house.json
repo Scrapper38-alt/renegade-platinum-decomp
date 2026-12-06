@@ -1,58 +1,92 @@
 {
-  "key": 50179,
-  "messages": [
-    {
-      "id": "SnowpointCityWestHouse_Text_SuchVivacityAndCharm",
-      "en_US": [
-        "I love how my girl has so much\n",
-        "vivacity and charm."
-      ]
-    },
-    {
-      "id": "SnowpointCityWestHouse_Text_MyGirlsHappy",
-      "en_US": [
-        "Thanks to you, my girl’s been in\n",
-        "a really happy mood."
-      ]
-    },
-    {
-      "id": "SnowpointCityWestHouse_Text_AskTradeMedichamForHaunter",
-      "en_US": [
-        "By any chance, do you have a Pokémon\n",
-        "called MEDICHAM?\r",
-        "If you do, would you like to trade\n",
-        "your MEDICHAM for my HAUNTER?"
-      ]
-    },
-    {
-      "id": "SnowpointCityWestHouse_Text_IMadeItPreventEvolving",
-      "en_US": [
-        "Haha! Did my HAUNTER turn into\n",
-        "something else? Just kidding!\r",
-        "I made it hold something that\n",
-        "prevents it from evolving.\r",
-        "Please treat my HAUNTER nicely!\n",
-        "I’ll be good to your MEDICHAM, too!"
-      ]
-    },
-    {
-      "id": "SnowpointCityWestHouse_Text_IAskedForMedicham",
-      "en_US": "What I asked for was a MEDICHAM...?"
-    },
-    {
-      "id": "SnowpointCityWestHouse_Text_OKIfYouDontWant",
-      "en_US": [
-        "It’s OK if you don’t want to.\r",
-        "But if you change your mind, let’s\n",
-        "trade Pokémon."
-      ]
-    },
-    {
-      "id": "SnowpointCityWestHouse_Text_WeGotToBeFriends",
-      "en_US": [
-        "Thanks to Pokémon, we got to be\n",
-        "friends, didn’t we?"
-      ]
-    }
-  ]
+    "key": 53262,
+    "messages": [
+        {
+            "id": "SnowpointCityWestHouse_Text_ShopPrompt",
+            "en_US": [
+                "Would you like to buy a rare item that\n",
+                "can evolve Pokémon? $10,000 per item."
+            ]
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_DragonScale",
+            "en_US": "DRAGON SCALE"
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_DubiousDisc",
+            "en_US": "DUBIOUS DISC"
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_Electirizer",
+            "en_US": "ELECTIRIZER"
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_Magmarizer",
+            "en_US": "MAGMARIZER"
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_PrismScale",
+            "en_US": "PRISM SCALE"
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_Protector",
+            "en_US": "PROTECTOR"
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_RazorClaw",
+            "en_US": "RAZOR CLAW"
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_RazorFang",
+            "en_US": "RAZOR FANG"
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_ReaperCloth",
+            "en_US": "REAPER CLOTH"
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_UpGrade",
+            "en_US": "UP-GRADE"
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_MoreItems",
+            "en_US": "MORE ITEMS"
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_NoThanks",
+            "en_US": "NO THANKS"
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_OtherEvolutionItems",
+            "en_US": [
+                "If you’re looking for an item to evolve\n",
+                "Pokémon that I do not sell...\r",
+                "Then you should go to Veilstone City.\n",
+                "The Department Store sells many items.\r",
+                "Some evolution items can be purchased\n",
+                "as prizes at the Game Corner, too."
+            ]
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_ConfirmPurchase",
+            "en_US": [
+                "You want to buy the {STRVAR_1 8, 0, 0}?\n",
+                "It will cost you $10,000."
+            ]
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_NotEnoughMoney",
+            "en_US": [
+                "Hm? You don’t have enough money.\n",
+                "Come back when you can pay the price."
+            ]
+        },
+        {
+            "id": "SnowpointCityWestHouse_Text_CannotLowerPrice",
+            "en_US": [
+                "Perhaps the price is not to your liking?\n",
+                "I’m afraid I cannot lower it."
+            ]
+        }
+    ]
 }

@@ -324,3 +324,8 @@ Removed the two Unown-count-dependent Ruin Maniac Cave entrances from Route 214,
 ## Route 214 NPC scripts
 
 Added native scripts for the one-time Choice Band gift, Artist dialogue, and Psyduck cry/dialogue; factored the Honey Tree's random species selector into a shared routine. The build aligns all eight Route 214 script entry offsets with the target. Event member 366 and Maniac Tunnel member 489 match exactly. Script member 466 matches the target byte-for-byte at all 536 bytes. Current full build SHA-1: `42c8de0a6e159d542b3d6417df06e7a6c2d49819`. Scoped NARC coverage is 6,193/6,492 (**95.39%**); runtime remains untested.
+
+
+## Sunyshore City East House Hyper Beam gift
+
+The NPC now uses the target Ace Trainer graphic and awards TM15 ×99 once with target dialogue and one-time flag. Event member 162 matches exactly; script member 170 remains different at the byte level (372 bytes each), so exact control-flow equivalence and runtime behavior remain unverified. Build SHA-1 `43f5c6dc7bf878ef738966d2952de0e42102750c`; scoped NARC payload coverage 6,194/6,492 (**95.41%**), with 298 valid differences remaining and 32 unavailable entries excluded. This is not overall completion.

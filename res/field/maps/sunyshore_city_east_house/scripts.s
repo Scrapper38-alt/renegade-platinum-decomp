@@ -4,6 +4,7 @@
 
 
     ScriptEntry SunyshoreCityEastHouse_Scientist
+    ScriptEntry SunyshoreCityEastHouse_HyperBeamGift
     ScriptEntryEnd
 
 SunyshoreCityEastHouse_Scientist:
@@ -15,6 +16,22 @@ SunyshoreCityEastHouse_Scientist:
     Message SunyshoreCityEastHouse_Text_MayISeeNatures
     WaitButton
     CloseMessage
+    ReleaseAll
+    End
+
+SunyshoreCityEastHouse_HyperBeamGift:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet FLAG_DEFEATED_TRAINER_RIVAL_SURVIVAL_AREA_2_TURTWIG, SunyshoreCityEastHouse_HyperBeamAlreadyReceived
+    Message SunyshoreCityEastHouse_Text_Imported_008
+    SetVar VAR_0x8004, ITEM_TM15
+    SetVar VAR_0x8005, 99
+    CallCommonScript CommonScript_AddItemQuantity
+    Message SunyshoreCityEastHouse_Text_Imported_009
+    WaitButton
+    CloseMessage
+    SetFlag FLAG_DEFEATED_TRAINER_RIVAL_SURVIVAL_AREA_2_TURTWIG
     ReleaseAll
     End
 
@@ -89,6 +106,13 @@ SunyshoreCityEastHouse_GiveRouletteApp:
 
 SunyshoreCityEastHouse_AppsMayOutnumberPokemon:
     Message SunyshoreCityEastHouse_Text_AppsMayOutnumberPokemon
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SunyshoreCityEastHouse_HyperBeamAlreadyReceived:
+    Message SunyshoreCityEastHouse_Text_Imported_010
     WaitButton
     CloseMessage
     ReleaseAll

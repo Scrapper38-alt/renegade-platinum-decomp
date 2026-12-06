@@ -403,3 +403,8 @@ Removed the two Unown-count-dependent Ruin Maniac Cave entrances from Route 214 
 ## Route 214 NPC scripts
 
 The full US Rev 0 ROM builds successfully (SHA-1 `42c8de0a6e159d542b3d6417df06e7a6c2d49819`). Fresh NARC audit: 6,193/6,492 valid changed members match (**95.39%**); 299 differ and 32 invalid/unavailable target indices are excluded. Route 214 event member 366 and Maniac Tunnel event member 489 match exactly. Script member 466 matches all 536 target bytes, including the native NPC handlers and shared Honey Tree selector. Emulator behavior remains unverified.
+
+
+## Sunyshore City East House gift
+
+The latest full US Rev 0 build succeeded (SHA-1 `43f5c6dc7bf878ef738966d2952de0e42102750c`). Target event member 162 now matches exactly. Target script member 170 remains a byte-level mismatch (372 bytes in reference and build); no emulator check has been performed. Audit file: `.toolchain/tmp/narc-coverage-after-sunyshore-hyperbeam.json`. The scoped NARC payload coverage is 6,194/6,492 (**95.41%**); 298 valid target-changed members differ, and 32 malformed/unavailable target entries are excluded. This is not an overall completion percentage.

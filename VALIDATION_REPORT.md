@@ -433,3 +433,8 @@ The Union Room entry now references target text ID 70, correcting the single scr
 ## Old Chateau TV script
 
 Script member 337 now matches the 109-byte target after aligning its handler order and removing terminal padding. Full build SHA-1 `1745fc0fcc79389ebfea60aa90c11361e3c8d245`. Fresh audit: 6,199/6,492 (**95.49%**) exact NARC payloads; 293 valid mismatches remain and 32 unavailable entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-old-chateau-tv-order.json`.
+
+
+## Victory Road 2F portal script index
+
+Five reserved local `End` entries place the Moltres portal at target local script ID 6. Zone-event member 239 now matches exactly. Full US Rev 0 build succeeded (SHA-1 `0adc59c9301300f7a09daaaef50126f3b1c82060`). Fresh audit: 6,200/6,492 (**95.50%**) exact NARC payloads; 292 valid mismatches remain and 32 unavailable target entries are excluded. The reserved entries are not referenced by current event data; the portal and reserved-entry runtime behavior remain untested. Audit: `.toolchain/tmp/narc-coverage-after-victory-road-2f-script-id.json`.

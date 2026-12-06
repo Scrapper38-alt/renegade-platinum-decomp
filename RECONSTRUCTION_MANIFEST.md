@@ -354,3 +354,8 @@ The shared script uses the target's blank text ID 70 for its initial Union Room 
 ### Old Chateau TV event script
 
 The handler order and final payload now match the target; script member 337 is byte-identical at 109 bytes. Build SHA-1 `1745fc0fcc79389ebfea60aa90c11361e3c8d245`; scoped NARC payload coverage is 6,199/6,492 (**95.49%**), with 293 valid mismatches and 32 unavailable entries excluded.
+
+
+### Victory Road 2F Moltres portal local ID
+
+Five reserved inert local entries align the portal with target local script ID 6; event member 239 is now byte-identical. Their semantics are unknown and they are not referenced by current event records. Full build SHA-1 `0adc59c9301300f7a09daaaef50126f3b1c82060`; scoped NARC payload coverage is 6,200/6,492 (**95.50%**), with 292 valid mismatches and 32 unavailable entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-victory-road-2f-script-id.json`.

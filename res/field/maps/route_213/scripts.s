@@ -12,6 +12,7 @@
     ScriptEntry Route213_SignboardHotelGrandLake
     ScriptEntry Route213_SignboardDrFootstepsHouse
     ScriptEntry RenegadeHoneyTree_route_213
+    ScriptEntry Route213_SuicunePortal
     ScriptEntryEnd
 
 Route213_OnTransition:
@@ -391,6 +392,50 @@ RenegadeHoneyTree_route_213_Cancel:
     ReleaseAll
     End
 RenegadeHoneyTree_route_213_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+Route213_SuicunePortal:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    BufferPlayerName 0
+    Message Route213_Text_Imported_017
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route213_SuicunePortalCancel
+    FadeOutBGM 0, 10
+    Message Route213_Text_Imported_018
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    PlayCry SPECIES_SUICUNE
+    Message Route213_Text_Imported_016
+    WaitCry
+    CloseMessage
+    StartLegendaryBattle SPECIES_SUICUNE, 60
+    ClearFlag 0x008E
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route213_SuicunePortalBlackout
+    CheckDidNotCapture VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, Route213_SuicunePortalEnd
+    FadeScreen 6, 3, 0, 32767
+    WaitFadeScreen
+    RemoveObject LOCALID_SUICUNE_PORTAL
+    SetFlag FLAG_UNK_0x0A2E
+    FadeScreen 6, 3, 1, 32767
+    WaitFadeScreen
+    Message Route213_Text_Imported_019
+    WaitButton
+    CloseMessage
+Route213_SuicunePortalEnd:
+    ReleaseAll
+    End
+
+Route213_SuicunePortalCancel:
+    CloseMessage
+    ReleaseAll
+    End
+
+Route213_SuicunePortalBlackout:
     BlackOutFromBattle
     ReleaseAll
     End

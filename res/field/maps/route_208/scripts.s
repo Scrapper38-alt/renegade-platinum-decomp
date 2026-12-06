@@ -1,5 +1,6 @@
 #include "macros/scrcmd.inc"
 #include "res/text/bank/route_208.h"
+#include "res/field/maps/locals/route_208.h"
 
 
     ScriptEntry Route208_ArrowSignpostMtCoronet
@@ -8,6 +9,7 @@
     ScriptEntry Route208_BlackBelt
     ScriptEntry Route208_TrainerTipsSignpost
     ScriptEntry RenegadeHoneyTree_route_208
+    ScriptEntry Route208_RaikouPortal
     ScriptEntryEnd
 
 Route208_ArrowSignpostMtCoronet:
@@ -106,6 +108,50 @@ RenegadeHoneyTree_route_208_Cancel:
     ReleaseAll
     End
 RenegadeHoneyTree_route_208_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+Route208_RaikouPortal:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    BufferPlayerName 0
+    Message Route208_Text_Imported_010
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route208_RaikouPortalCancel
+    FadeOutBGM 0, 10
+    Message Route208_Text_Imported_011
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    PlayCry SPECIES_RAIKOU
+    Message Route208_Text_Imported_009
+    WaitCry
+    CloseMessage
+    StartLegendaryBattle SPECIES_RAIKOU, 60
+    ClearFlag 0x008E
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route208_RaikouPortalBlackout
+    CheckDidNotCapture VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, Route208_RaikouPortalEnd
+    FadeScreen 6, 3, 0, 32767
+    WaitFadeScreen
+    RemoveObject LOCALID_RAIKOU_PORTAL
+    SetFlag FLAG_UNK_0x0A2C
+    FadeScreen 6, 3, 1, 32767
+    WaitFadeScreen
+    Message Route208_Text_Imported_012
+    WaitButton
+    CloseMessage
+Route208_RaikouPortalEnd:
+    ReleaseAll
+    End
+
+Route208_RaikouPortalCancel:
+    CloseMessage
+    ReleaseAll
+    End
+
+Route208_RaikouPortalBlackout:
     BlackOutFromBattle
     ReleaseAll
     End

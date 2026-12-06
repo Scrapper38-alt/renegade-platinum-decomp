@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `2339d387dd514cbafcd4f1fa11494bc8af520636`.
+- Current full US Rev 0 ROM build SHA-1: `a4d87d2cce5bd2ff4c1f9856bad05bfba33508f0`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -318,3 +318,10 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 - Reconstructed the target level-60 Articuno and Zapdos portal flows, including target dialogue, cry, battle, capture/retry, flag handling and new-game/Rowan unlock transitions. The target mountain healer was also implemented with target dialogue and party-heal sequence.
 - Full build succeeded (SHA-1 `2339d387dd514cbafcd4f1fa11494bc8af520636`). Valley Windworks event member 198 matches target byte-for-byte; Mt. Coronet north event member 207 differs in the healer and portal script IDs because the source uses local scripts rather than target shared script indices. Target bird script branches were decoded for implementation; runtime, graphics and existing-save behavior are untested. Hidden-item, honey-tree and item-assignment checks pass.
 - Scoped NARC coverage is 6,119/6,492 = 94.25%, with 373 valid mismatches and 32 unavailable target entries excluded. This is not overall completion.
+
+
+## Raikou, Entei and Suicune portals
+
+- Added level-60 portal events on Routes 208, 211 East and 213 with target messages, battle and capture/retry flow. New-game and post-Distortion World Rowan scenes set and clear target visibility flags 0x0A2C–0x0A2E.
+- Full build succeeded (SHA-1 `a4d87d2cce5bd2ff4c1f9856bad05bfba33508f0`). Route 208 and 213 portal objects match target bytes; Route 211 portal uses object ID 22/script 6 rather than target ID 23/script 8 because a separate target roadblock NPC and trigger are not yet reconstructed. Other route objects and scripts also remain incomplete. Hidden-item, 20-honey-tree and visible-item-assignment checks pass. No emulator or existing-save tests were performed.
+- Scoped NARC coverage stays 6,119/6,492 = 94.25%, with 373 valid mismatches and 32 unavailable target entries excluded. This is not overall completion.

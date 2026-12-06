@@ -401,6 +401,21 @@
             "x": 434,
             "z": 716,
             "y": 0
+        },
+        {
+            "id": "LOCALID_RAIKOU_PORTAL",
+            "graphics_id": "OBJ_EVENT_GFX_OVEN_UNUSED",
+            "movement_type": "MOVEMENT_TYPE_WANDER_WEST_AND_EAST",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_UNK_0x0A2C",
+            "script": "Route208_RaikouPortal",
+            "initial_dir": "DIR_NORTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 391,
+            "z": 717,
+            "y": 0
         }
     ],
     "warp_events": [

@@ -263,3 +263,8 @@ Full ROM build succeeded (SHA-1 `ef7eceaf94e119aa78c5a3501affeb5f33b2e377`). Tar
 ## Articuno and Zapdos portals
 
 The full ROM build succeeded (SHA-1 `2339d387dd514cbafcd4f1fa11494bc8af520636`). Valley Windworks event member 198 is byte-identical to target. In Mt. Coronet north event member 207, the healer and portal objects match target fields except the local script indices (1, 2 rather than target shared indices 3, 5). Target shared/local script paths were decoded to implement dialogue, healing, level-60 encounters, capture/retry and flags. No emulator or existing-save tests have been performed. Scoped NARC coverage: 6,119/6,492 = 94.25%; 373 mismatches, 32 unavailable target indices excluded.
+
+
+## Raikou, Entei and Suicune portals
+
+Full ROM build succeeded (SHA-1 `a4d87d2cce5bd2ff4c1f9856bad05bfba33508f0`). Route 208 and 213 portal records match the target; Route 211 portal differs in local object and script indices because the target roadblock NPC is still missing. Source battle and flag flows were reconstructed from decoded target script commands; full runtime, roadblock, graphics and existing-save behavior remain unverified. Hidden-item, honey-tree and item-assignment checks pass. Scoped NARC coverage: 6,119/6,492 = 94.25%; 373 mismatches, 32 unavailable target indices excluded.

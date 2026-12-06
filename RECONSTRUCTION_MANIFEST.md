@@ -278,3 +278,8 @@ The target portal object and level-60 Moltres encounter now replace the extra it
 ## Articuno and Zapdos portals
 
 Level-60 target portal flows and the mountain healer are represented in native source, with corresponding initial and post-Distortion World visibility flags. Valley Windworks event member 198 matches target bytes; the mountain uses equivalent local script references whose runtime equivalence remains unverified. Emulator and existing-save behavior remain open. Scoped NARC coverage: 6,119/6,492 (94.25%), not total completion.
+
+
+## Raikou, Entei and Suicune portals
+
+Level-60 target portal flows and initial/Rowan visibility flags are implemented on Routes 208, 211 East and 213. Target portal records match on Routes 208 and 213; Route 211 local indices differ while its separate roadblock NPC and trigger remain open. No emulator or save compatibility tests were performed. Scoped NARC coverage: 6,119/6,492 (94.25%), not overall completion.

@@ -1,5 +1,6 @@
 #include "macros/scrcmd.inc"
 #include "res/text/bank/route_211_east.h"
+#include "res/field/maps/locals/route_211_east.h"
 
 
     ScriptEntry Route211East_AceTrainerM
@@ -7,6 +8,7 @@
     ScriptEntry Route211East_TrainerTipsSignpost
     ScriptEntry Route211East_ArrowSignpostCelesticTown
     ScriptEntry RenegadeHoneyTree_route_211_east
+    ScriptEntry Route211East_EnteiPortal
     ScriptEntryEnd
 
 Route211East_AceTrainerM:
@@ -109,6 +111,50 @@ RenegadeHoneyTree_route_211_east_Cancel:
     ReleaseAll
     End
 RenegadeHoneyTree_route_211_east_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+Route211East_EnteiPortal:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    BufferPlayerName 0
+    Message Route211East_Text_Imported_014
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route211East_EnteiPortalCancel
+    FadeOutBGM 0, 10
+    Message Route211East_Text_Imported_015
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    PlayCry SPECIES_ENTEI
+    Message Route211East_Text_Imported_013
+    WaitCry
+    CloseMessage
+    StartLegendaryBattle SPECIES_ENTEI, 60
+    ClearFlag 0x008E
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route211East_EnteiPortalBlackout
+    CheckDidNotCapture VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, Route211East_EnteiPortalEnd
+    FadeScreen 6, 3, 0, 32767
+    WaitFadeScreen
+    RemoveObject LOCALID_ENTEI_PORTAL
+    SetFlag FLAG_UNK_0x0A2D
+    FadeScreen 6, 3, 1, 32767
+    WaitFadeScreen
+    Message Route211East_Text_Imported_016
+    WaitButton
+    CloseMessage
+Route211East_EnteiPortalEnd:
+    ReleaseAll
+    End
+
+Route211East_EnteiPortalCancel:
+    CloseMessage
+    ReleaseAll
+    End
+
+Route211East_EnteiPortalBlackout:
     BlackOutFromBattle
     ReleaseAll
     End

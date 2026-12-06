@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import target text for four documented Renegade Platinum NPC changes."""
+"""Import target text for audited Renegade Platinum NPC event banks."""
 
 from __future__ import annotations
 
@@ -13,6 +13,12 @@ from import_encounters import narc_members
 
 
 BANKS = [
+    (74, "res/text/oreburgh_city_north_house_1f.json", {
+        7: "OreburghCityNorthHouse1F_Text_CovenantOrbFormed",
+    }),
+    (97, "res/text/eterna_city_condominiums_1f.json", {
+        16: "EternaCityCondominiums1F_Text_CovenantOrbFormed",
+    }),
     # bank index, source path, appended IDs; None means replace every message ID.
     (49, "res/text/trainers_school.json", {
         28: "TrainersSchool_Text_Imported28",
@@ -79,6 +85,7 @@ BANKS = [
         22: "FloaromaTownMiddleHouse_Text_DeclineTrade",
         23: "FloaromaTownMiddleHouse_Text_WeGotToBeFriends",
     }),
+    (643, "res/text/route_226_house.json", {}),
 ]
 
 

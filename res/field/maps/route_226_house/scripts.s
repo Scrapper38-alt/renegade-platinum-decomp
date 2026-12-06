@@ -28,7 +28,7 @@ Route226House_Meister:
     End
 
 Route226House_AskTrade:
-    Message Route226House_Text_AskTradeFinneonForMagikarp
+    Message Route226House_Text_AskTradeMagikarpForMagikarp
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, Route226House_TryTrade
     GoTo Route226House_ThisIsATragedy
@@ -45,7 +45,7 @@ Route226House_TryTrade:
     SetVar VAR_0x8004, VAR_RESULT
     GetPartyMonSpecies VAR_0x8004, VAR_0x8005
     GetNPCTradeRequestedSpecies VAR_RESULT
-    GoToIfNe VAR_0x8005, VAR_RESULT, Route226House_ThatIsNoFinneon
+    GoToIfNe VAR_0x8005, VAR_RESULT, Route226House_ThatIsNoMagikarp
     StartNPCTrade VAR_0x8004
     FinishNPCTrade
     SetFlag FLAG_TRADED_FOR_FOPPA_MAGIKARP
@@ -55,9 +55,9 @@ Route226House_TryTrade:
     ReleaseAll
     End
 
-Route226House_ThatIsNoFinneon:
+Route226House_ThatIsNoMagikarp:
     FinishNPCTrade
-    Message Route226House_Text_ThatIsNoFinneon
+    Message Route226House_Text_ThatIsNoMagikarp
     WaitButton
     CloseMessage
     ReleaseAll

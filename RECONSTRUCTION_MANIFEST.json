@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "f807225d1befd7f64c1d490c867dfe226fab3a2a",
-      "build": "Current US Rev 0 ROM target built successfully with the task-local Fedora toolchain after the audited NPC batch.",
-      "validation": "Fresh comparison after the NPC batch reports ARM7 equal, ARM9 and overlays different, 25 changed named NitroFS paths, 306 changed FAT entries, 19 changed archives (1,054 member differences), and target/build header revision bytes 1/0. Runtime is untested."
+      "sha1": "15f1715fdbd6d99a1b6f70fb0ca7431a26125672",
+      "build": "Current US Rev 0 ROM target built successfully with the task-local Fedora toolchain after importing reference-matched trade dialogue.",
+      "validation": "Fresh comparison reports ARM7 equal, ARM9 and overlays different, 25 changed named NitroFS paths, 306 changed FAT entries, 19 changed archives (1,051 member differences), and target/build header revision bytes 1/0. Three newly corrected trade text banks match target byte-for-byte; runtime remains untested."
     }
   },
   "categories": [
@@ -113,7 +113,7 @@
     },
     {
       "id": "wild_encounters_and_availability",
-      "status": "wild_encounter_tables_exact_after_zero_padding_normalization; all_4_npc_trade_records_exact; baby_egg_and_floaroma_trade_events_added; other_static_gifts_and_trades_open",
+      "status": "wild_encounter_tables_exact_after_zero_padding_normalization; all_4_npc_trade_records_exact; trade request species and target dialogue aligned; other_static_gifts_and_trades_open",
       "evidence": [
         "official Documentation/WildPokemon.txt",
         "official Documentation/SpecialEvents.txt",
@@ -143,6 +143,19 @@
             "res/npc_trades/gaspar_haunter.json"
           ],
           "validation": "The source builds; the egg species pool follows official SpecialEvents.txt. The native script behavior has not been tested in an emulator."
+        },
+        {
+          "feature": "Correct three existing in-game trade requests and import their exact target dialogue banks",
+          "source": [
+            "res/field/maps/oreburgh_city_north_house_1f/scripts.s",
+            "res/field/maps/eterna_city_condominiums_1f/scripts.s",
+            "res/field/maps/route_226_house/scripts.s",
+            "res/text/oreburgh_city_north_house_1f.json",
+            "res/text/eterna_city_condominiums_1f.json",
+            "res/text/route_226_house.json",
+            "tools/renegade/import_event_text_banks.py"
+          ],
+          "validation": "Built message-bank members 74, 97, and 643 match the reference ROM byte-for-byte. The request species are Ponyta, Snorunt, and Magikarp, verified against official TradeChanges.txt and the reference trade records."
         }
       ],
       "notes": [
@@ -239,7 +252,8 @@
     "Both pristine upstream US Rev 0 and US Rev 1 builds matched their expected SHA-1 values before the implementation batch.",
     "Fairy-type batch added native type relationships, move types, Pokédex/battle icon presentation, and Battle Hall support; all 508 target personal records now match exactly.",
     "Wild encounter data was imported into 158 source map JSON files; all 183 archive entries match the target semantically, including placeholder records generated without separate JSON files.",
-    "The current NPC batch builds as a ROM (SHA-1 f807225d1befd7f64c1d490c867dfe226fab3a2a). New egg, seller, item-fanatic, Hidden Power, and trade flows are source-implemented but not emulator-tested. The Floaroma middle-house Flying Club dialogue remains unresolved."
+    "The current NPC batch builds as a ROM (SHA-1 f807225d1befd7f64c1d490c867dfe226fab3a2a). New egg, seller, item-fanatic, Hidden Power, and trade flows are source-implemented but not emulator-tested. The Floaroma middle-house Flying Club dialogue remains unresolved.",
+    "Trade dialogue batch corrected Oreburgh, Eterna, and Route 226 request species and exact target text. Built message bank members 74, 97, and 643 are byte-identical to the target; the resulting ROM SHA-1 is 15f1715fdbd6d99a1b6f70fb0ca7431a26125672."
   ],
   "differential_analysis": {
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
@@ -322,7 +336,7 @@
       "archives_parsed": 24,
       "archives_unparsed": 0,
       "archives_with_member_changes": 19,
-      "changed_members_total": 1054
+      "changed_members_total": 1051
     },
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
@@ -335,7 +349,7 @@
       ]
     },
     "changed_fat_entries": 306,
-    "rom_sha1": "f807225d1befd7f64c1d490c867dfe226fab3a2a"
+    "rom_sha1": "15f1715fdbd6d99a1b6f70fb0ca7431a26125672"
   },
   "latest_rom_comparison": {
     "report_outside_git": "../reference-material/rom-diff/target-vs-final.json",

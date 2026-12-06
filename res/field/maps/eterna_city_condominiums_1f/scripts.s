@@ -97,7 +97,7 @@ EternaCityCondominiums1F_NinjaBoy:
     LockAll
     FacePlayer
     GoToIfSet FLAG_TRADED_FOR_CHARAP_CHATOT, EternaCityCondominiums1F_DidChatotLearnChatter
-    Message EternaCityCondominiums1F_Text_AskTradeBuizelForChatot
+    Message EternaCityCondominiums1F_Text_AskTradeSnoruntForChatot
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, EternaCityCondominiums1F_TryTrade
     GoTo EternaCityCondominiums1F_OhOKTotallyGotIt
@@ -115,19 +115,19 @@ EternaCityCondominiums1F_TryTrade:
     SetVar VAR_0x8004, VAR_RESULT
     GetPartyMonSpecies VAR_0x8004, VAR_0x8005
     GetNPCTradeRequestedSpecies VAR_RESULT
-    GoToIfNe VAR_0x8005, VAR_RESULT, EternaCityCondominiums1F_IWantBuizel
+    GoToIfNe VAR_0x8005, VAR_RESULT, EternaCityCondominiums1F_IWantSnorunt
     StartNPCTrade VAR_0x8004
     FinishNPCTrade
     SetFlag FLAG_TRADED_FOR_CHARAP_CHATOT
-    Message EternaCityCondominiums1F_Text_YesSoAwesomeABuizel
+    Message EternaCityCondominiums1F_Text_YesSoAwesomeASnorunt
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-EternaCityCondominiums1F_IWantBuizel:
+EternaCityCondominiums1F_IWantSnorunt:
     FinishNPCTrade
-    Message EternaCityCondominiums1F_Text_IWantBuizel
+    Message EternaCityCondominiums1F_Text_IWantSnorunt
     WaitButton
     CloseMessage
     ReleaseAll

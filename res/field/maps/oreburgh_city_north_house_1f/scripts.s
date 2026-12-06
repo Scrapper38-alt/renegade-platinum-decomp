@@ -13,7 +13,7 @@ OreburghCityNorthHouse1F_SchoolKidF:
     LockAll
     FacePlayer
     GoToIfSet FLAG_TRADED_FOR_KAZZA_ABRA, OreburghCityNorthHouse1F_ThanksToPokemonWereFriends
-    Message OreburghCityNorthHouse1F_Text_AskTradeMachopForAbra
+    Message OreburghCityNorthHouse1F_Text_AskTradePonytaForSpheal
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, OreburghCityNorthHouse1F_TryTrade
     GoTo OreburghCityNorthHouse1F_IllBeWaiting
@@ -30,19 +30,19 @@ OreburghCityNorthHouse1F_TryTrade:
     SetVar VAR_0x8004, VAR_RESULT
     GetPartyMonSpecies VAR_0x8004, VAR_0x8005
     GetNPCTradeRequestedSpecies VAR_RESULT
-    GoToIfNe VAR_0x8005, VAR_RESULT, OreburghCityNorthHouse1F_AskedForMachop
+    GoToIfNe VAR_0x8005, VAR_RESULT, OreburghCityNorthHouse1F_AskedForPonyta
     StartNPCTrade VAR_0x8004
     FinishNPCTrade
     SetFlag FLAG_TRADED_FOR_KAZZA_ABRA
-    Message OreburghCityNorthHouse1F_Text_BeNiceToMyAbra
+    Message OreburghCityNorthHouse1F_Text_BeNiceToMySpheal
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-OreburghCityNorthHouse1F_AskedForMachop:
+OreburghCityNorthHouse1F_AskedForPonyta:
     FinishNPCTrade
-    Message OreburghCityNorthHouse1F_Text_AskedForMachop
+    Message OreburghCityNorthHouse1F_Text_AskedForPonyta
     WaitButton
     CloseMessage
     ReleaseAll

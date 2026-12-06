@@ -329,3 +329,8 @@ Added native scripts for the one-time Choice Band gift, Artist dialogue, and Psy
 ## Sunyshore City East House Hyper Beam gift
 
 The NPC now uses the target Ace Trainer graphic and awards TM15 ×99 once with target dialogue and one-time flag. Event member 162 matches exactly; script member 170 remains different at the byte level (372 bytes each), so exact control-flow equivalence and runtime behavior remain unverified. Build SHA-1 `43f5c6dc7bf878ef738966d2952de0e42102750c`; scoped NARC payload coverage 6,194/6,492 (**95.41%**), with 298 valid differences remaining and 32 unavailable entries excluded. This is not overall completion.
+
+
+### Sunyshore script-layout correction
+
+Reordering the native helper blocks aligned the target's relative branch destinations. Event member 162 and script member 170 now match exactly. Build SHA-1 `e394ba711edb1e727431b64bd5639caf5b457c6e`; scoped exact NARC payload coverage is 6,195/6,492 (**95.43%**), with 297 valid differences and 32 unavailable target indices excluded. Runtime and save compatibility remain untested.

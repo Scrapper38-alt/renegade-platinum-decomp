@@ -457,3 +457,8 @@ Added the Black Belt's one-time Choice Band gift, the Artist's dialogue, and the
 ## Sunyshore City East House: Hyper Beam gift
 
 The east-house NPC now uses the target Ace Trainer graphic and grants TM15 (Hyper Beam) ×99 once, with target dialogue and the target one-time flag. The rebuilt zone-event member 162 matches the reference exactly. Script member 170 is still different (372 bytes in both builds); its logic is implemented but remaining bytecode/branch-layout differences and runtime behavior are not resolved. Full US Rev 0 ROM build SHA-1: `43f5c6dc7bf878ef738966d2952de0e42102750c`. Scoped NARC coverage is 6,194/6,492 (**95.41%**); 298 valid changed members still differ and 32 unavailable target entries are excluded. This measures exact NARC payload identity, not overall completion.
+
+
+### Sunyshore script-layout correction
+
+Reordered the native Pokétch helper blocks to reproduce the target branch layout. Script member 170 now matches byte-for-byte; event member 162 remains exact. Full US Rev 0 ROM build SHA-1: `e394ba711edb1e727431b64bd5639caf5b457c6e`. Fresh scoped NARC coverage is 6,195/6,492 (**95.43%**); 297 valid changed members differ, with 32 unavailable target entries excluded. Runtime remains untested.

@@ -408,3 +408,8 @@ The full US Rev 0 ROM builds successfully (SHA-1 `42c8de0a6e159d542b3d6417df06e7
 ## Sunyshore City East House gift
 
 The latest full US Rev 0 build succeeded (SHA-1 `43f5c6dc7bf878ef738966d2952de0e42102750c`). Target event member 162 now matches exactly. Target script member 170 remains a byte-level mismatch (372 bytes in reference and build); no emulator check has been performed. Audit file: `.toolchain/tmp/narc-coverage-after-sunyshore-hyperbeam.json`. The scoped NARC payload coverage is 6,194/6,492 (**95.41%**); 298 valid target-changed members differ, and 32 malformed/unavailable target entries are excluded. This is not an overall completion percentage.
+
+
+## Sunyshore script-layout correction
+
+After ordering the helper labels and handlers as in the target, script member 170 and event member 162 both match byte-for-byte. The full US Rev 0 build succeeded (SHA-1 `e394ba711edb1e727431b64bd5639caf5b457c6e`). Fresh audit: 6,195/6,492 (**95.43%**) exact NARC payloads; 297 valid differences remain and 32 unavailable target indices are excluded. ROM execution and save compatibility were not tested. Audit: `.toolchain/tmp/narc-coverage-after-sunyshore-script-order.json`.

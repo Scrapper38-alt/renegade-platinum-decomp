@@ -499,25 +499,25 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6194,
+    "matched_members": 6195,
     "target_changed_members_compared": 6492,
-    "percent": 95.41,
-    "scope": "Fresh US Rev 0 build 43f5c6dc7bf878ef738966d2952de0e42102750c compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 298 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 95.43,
+    "scope": "Fresh US Rev 0 build e394ba711edb1e727431b64bd5639caf5b457c6e compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 297 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "sunyshore_city_east_house_hyper_beam_gift",
-    "rom_sha1": "43f5c6dc7bf878ef738966d2952de0e42102750c",
+    "name": "sunyshore_city_east_house_hyper_beam_gift_and_script_layout",
+    "rom_sha1": "e394ba711edb1e727431b64bd5639caf5b457c6e",
     "exact_event_members": [
       162
     ],
-    "mismatching_script_members": [
+    "exact_script_members": [
       170
     ],
     "script_member_bytes": 372,
     "runtime_verified": false,
     "save_compatibility_verified": false,
-    "notes": "NPC graphic and TM15 x99 one-time gift implemented. Event payload matches target; script payload remains different byte-for-byte."
+    "notes": "Ace Trainer NPC awards TM15 x99 once. Native script labels are ordered to match target branch offsets."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -829,12 +829,12 @@
     "save_compatibility_verified": false
   },
   "audit_report_outside_git": {
-    "path": ".toolchain/tmp/narc-coverage-after-sunyshore-hyperbeam.json",
-    "matched_members": 6194,
+    "path": ".toolchain/tmp/narc-coverage-after-sunyshore-script-order.json",
+    "matched_members": 6195,
     "compared_members": 6492,
-    "mismatched_members": 298,
+    "mismatched_members": 297,
     "excluded_unavailable_target_members": 32,
-    "percent": 95.41
+    "percent": 95.43
   },
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",

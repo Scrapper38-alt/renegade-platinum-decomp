@@ -44,19 +44,8 @@ SunyshoreCityEastHouse_TryCheckNatures:
     GoToIfEq VAR_RESULT, TRUE, SunyshoreCityEastHouse_CheckNaiveNature
     GoTo SunyshoreCityEastHouse_CheckSeriousNature
 
-SunyshoreCityEastHouse_CheckSeriousNature:
-    FindPartySlotWithNature VAR_0x8000, NATURE_SERIOUS
-    GoToIfNe VAR_0x8000, PARTY_SLOT_NONE, SunyshoreCityEastHouse_GiveCalendarApp
-    Message SunyshoreCityEastHouse_Text_LikeToSeeSeriousNature
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SunyshoreCityEastHouse_CheckNaiveNature:
-    FindPartySlotWithNature VAR_0x8000, NATURE_NAIVE
-    GoToIfNe VAR_0x8000, PARTY_SLOT_NONE, SunyshoreCityEastHouse_GiveDotArtistApp
-    Message SunyshoreCityEastHouse_Text_LikeToSeeNaiveNature
+SunyshoreCityEastHouse_AppsMayOutnumberPokemon:
+    Message SunyshoreCityEastHouse_Text_AppsMayOutnumberPokemon
     WaitButton
     CloseMessage
     ReleaseAll
@@ -71,11 +60,29 @@ SunyshoreCityEastHouse_CheckQuirkyNature:
     ReleaseAll
     End
 
-SunyshoreCityEastHouse_GiveCalendarApp:
+SunyshoreCityEastHouse_CheckNaiveNature:
+    FindPartySlotWithNature VAR_0x8000, NATURE_NAIVE
+    GoToIfNe VAR_0x8000, PARTY_SLOT_NONE, SunyshoreCityEastHouse_GiveDotArtistApp
+    Message SunyshoreCityEastHouse_Text_LikeToSeeNaiveNature
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SunyshoreCityEastHouse_CheckSeriousNature:
+    FindPartySlotWithNature VAR_0x8000, NATURE_SERIOUS
+    GoToIfNe VAR_0x8000, PARTY_SLOT_NONE, SunyshoreCityEastHouse_GiveCalendarApp
+    Message SunyshoreCityEastHouse_Text_LikeToSeeSeriousNature
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SunyshoreCityEastHouse_GiveRouletteApp:
     GetPartyMonSpecies VAR_0x8000, VAR_0x8001
     BufferPartyMonSpecies 0, VAR_0x8000
-    Message SunyshoreCityEastHouse_Text_IllGiveCalendarApp
-    SetVar VAR_0x8004, POKETCH_APPID_CALENDAR
+    Message SunyshoreCityEastHouse_Text_IllGiveRouletteApp
+    SetVar VAR_0x8004, POKETCH_APPID_ROULETTE
     CallCommonScript CommonScript_ObtainPoketchApp
     WaitButton
     CloseMessage
@@ -93,19 +100,12 @@ SunyshoreCityEastHouse_GiveDotArtistApp:
     ReleaseAll
     End
 
-SunyshoreCityEastHouse_GiveRouletteApp:
+SunyshoreCityEastHouse_GiveCalendarApp:
     GetPartyMonSpecies VAR_0x8000, VAR_0x8001
     BufferPartyMonSpecies 0, VAR_0x8000
-    Message SunyshoreCityEastHouse_Text_IllGiveRouletteApp
-    SetVar VAR_0x8004, POKETCH_APPID_ROULETTE
+    Message SunyshoreCityEastHouse_Text_IllGiveCalendarApp
+    SetVar VAR_0x8004, POKETCH_APPID_CALENDAR
     CallCommonScript CommonScript_ObtainPoketchApp
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SunyshoreCityEastHouse_AppsMayOutnumberPokemon:
-    Message SunyshoreCityEastHouse_Text_AppsMayOutnumberPokemon
     WaitButton
     CloseMessage
     ReleaseAll

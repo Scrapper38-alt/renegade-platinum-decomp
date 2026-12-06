@@ -175,9 +175,9 @@ BANKS = [
         11: "FloaromaTownSoutheastHouse_Text_ItemFanaticMarowakRegionalForm",
     }),
     (574, "res/text/floaroma_town_middle_house.json", {
-        6: "FloaromaTownMiddleHouse_Text_Imported06",
-        7: "FloaromaTownMiddleHouse_Text_Imported07",
-        8: "FloaromaTownMiddleHouse_Text_Imported08",
+        6: "FloaromaTownMiddleHouse_Text_AerialAceTM",
+        7: "FloaromaTownMiddleHouse_Text_AerialAceDescription",
+        8: "FloaromaTownMiddleHouse_Text_ExpertMRepeat",
         9: "FloaromaTownMiddleHouse_Text_Imported09",
         10: "FloaromaTownMiddleHouse_Text_Imported10",
         11: "FloaromaTownMiddleHouse_Text_Imported11",

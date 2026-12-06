@@ -8,7 +8,26 @@
     ScriptEntryEnd
 
 FloaromaTownMiddleHouse_ExpertM:
-    NPCMessage FloaromaTownMiddleHouse_Text_ExpertMIntro
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet 0x08B6, FloaromaTownMiddleHouse_ExpertMAlreadyGaveTM
+    Message FloaromaTownMiddleHouse_Text_AerialAceTM
+    SetVar VAR_0x8004, ITEM_TM40
+    SetVar VAR_0x8005, 99
+    CallCommonScript CommonScript_AddItemQuantityNoLineFeed
+    Message FloaromaTownMiddleHouse_Text_AerialAceDescription
+    WaitButton
+    CloseMessage
+    SetFlag 0x08B6
+    ReleaseAll
+    End
+
+FloaromaTownMiddleHouse_ExpertMAlreadyGaveTM:
+    Message FloaromaTownMiddleHouse_Text_ExpertMRepeat
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 FloaromaTownMiddleHouse_Trade:

@@ -13,15 +13,15 @@
 - The latest Fairy batch closes the previous personal-record type-byte gap: all 508 records now match the target exactly. It also adds native Fairy behavior and Pokédex/Battle Hall presentation.
 - The rebuilt `resource/eng/zukan/zukan.narc` contains all 130 target members; only members 88, 89, and 90 (Fairy icon, cell, and animation data) differ from the target archive. `git diff --check` passes.
 - The rebuilt wild encounter archive contains all 183 target members. All encounter values match; one route 217 entry has 44 trailing zero bytes omitted in the target archive, which the verifier normalizes as padding.
-- Current ROM target rebuilt successfully with the task-local Fedora toolchain and hashes to `3b88d2fed57c89a579d1f6aa1000786ed73ee26b`.
+- Current ROM target rebuilt successfully with the task-local Fedora toolchain and hashes to `b166f5e2b31d04d7a2069fd44ac6d3036d53f9bb`.
 - Focused checks: all 508 personal records match target and have zero hatch cycles; 508 learnsets, 508 evolution records, 471 move data records, 501 move effect scripts, 468 move names, 468 descriptions, and 501 animations match exactly. All 183 wild encounter records match semantically (182 byte-exact; one differs only by 44 omitted trailing zero bytes).
 - All four NPC trade records (species, requested species, held item, IVs, personality) now match target byte-for-byte. The target nicknames Gaia, Macaw, Sting, and Foppa are in native trade text inputs; moved trade placement and obedience behavior remain unverified. All 1,066 trainer headers and active party payloads match target. The remaining 75 raw `trpoke` member differences are unused/trailing bytes and empty-party padding. Trainer nature is not represented in the native schema, and some target trainer message data remains empty.
 - All 446 `pl_item_data.narc` records match target. Ten replacement item icons have matching decompressed image pixels and palette colors, though generated headers/padding differ.
 - All 547 members of the rebuilt `pl_poke_icon.narc` now match target byte-for-byte, following import of 539 native PNG assets. The importer verified exact NCGR round-trips for all 540 source entries. All 2,964 `pl_pokegra.narc` battle sprite/palette members and all 1,976 `height.narc` sprite offset members now match target byte-for-byte. The changed sprite imports comprised 1,250 native image/key/palette files; 369 offset values in 200 `sprite_data.json` files were updated.
 - Title logo palette and tile payload match target; NCGR metadata differs only at offsets 8 and 20. The Fairy battle type icon image matches after decompression, with NCGR metadata differences at offsets 8, 20, and 24–27. Target battle archive member 342 has an invalid FAT range (`165960..166332` beyond a 166316-byte FIMG).
 - Fresh full-ROM differential is stored outside Git at `../reference-material/rom-diff/target-vs-final.json`; fresh extracted NitroFS is at `../reference-material/rom-diff/current-final-filesystem/`. It reports 25 changed named paths, 306 changed FAT entries, ARM7 equal, ARM9 and overlays different, and header revision 0 in the build vs 1 in the target.
-- The fresh NARC report (`../reference-material/rom-diff/narc-final.json`) parsed 24 archives; 19 have raw member differences totaling 1,045. It flags one invalid battle archive member, 14 invalid model archive entries, and the known 154-byte declared GMIF tail discrepancy in target `scr_seq.narc`. Target `we.arc` exposes only 484 members while the rebuilt archive contains 501; 17 target members are absent/invalid.
-- The rebuilt source now includes the Trainers' School random baby Egg and Hidden Power teller, Snowpoint evolution-item seller, Floaroma Item Fanatic, and the Cherubi-for-Skorupi trade in Floaroma. The ROM build completed. The event scripts have not yet been exercised in an emulator; the new Floaroma Flying Club message flow remains unresolved.
+- The fresh NARC report (`../reference-material/rom-diff/narc-final.json`) parsed 24 archives; 19 have raw member differences totaling 1,042. It flags one invalid battle archive member, 14 invalid model archive entries, and the known 154-byte declared GMIF tail discrepancy in target `scr_seq.narc`. Target `we.arc` exposes only 484 members while the rebuilt archive contains 501; 17 target members are absent/invalid.
+- The rebuilt source now includes the Trainers' School random baby Egg and Hidden Power teller, Snowpoint evolution-item seller, Floaroma Item Fanatic, and the Cherubi-for-Skorupi trade in Floaroma. The Floaroma middle-house target event member 411 matches exactly; script member 1075 is 256 bytes versus 292 target bytes. The target script references the Aerial Ace gift and repeat dialog, not the Flying Club text IDs 9–18. Runtime behavior remains untested.
 - The three remaining trade request scripts now ask for Ponyta, Snorunt, and Magikarp at Oreburgh, Eterna, and Route 226 respectively. Rebuilt `pl_msg.narc` members 74, 97, and 643 are byte-identical to the target members. This verifies text payloads, not runtime trade flow.
 - The Pastoria Move Relearner script no longer checks for or removes Heart Scales. Its rebuilt `pl_msg.narc` member 140 is byte-identical to the target; runtime teaching flow remains untested.
 - Route 212 now contains all three target tutor Hikers, with no shard-affordability check or payment. `zone_event.narc` member 358 and `pl_msg.narc` member 494 match the target byte-for-byte. Script member 458 is 804 built bytes versus 1,686 target bytes; runtime behavior remains untested.
@@ -46,7 +46,7 @@ Finish remaining item/NPC/event and availability changes; audit Pokédex encount
 - The rebuilt text bank 578 is byte-identical to the target: 4,576 bytes.
 - Event member 416 is 144 bytes in both ROMs and differs at three bytes; the object layout and scripts have not yet been runtime-checked.
 - Script member 1081 is 1,160 bytes in the build versus 1,592 bytes in the target. Native logic now covers the berry purchase, item pack, training menus, battles, and progression gates, but no semantic script disassembly or emulator run has confirmed equivalence.
-- Current built ROM SHA-1: `3b88d2fed57c89a579d1f6aa1000786ed73ee26b`.
+- ROM SHA-1 at the Day Care batch: `3b88d2fed57c89a579d1f6aa1000786ed73ee26b`.
 
 
 ## Oreburgh Move Deleter
@@ -54,4 +54,12 @@ Finish remaining item/NPC/event and availability changes; audit Pokédex encount
 - Target `zone_event.narc` member 57 and `pl_msg.narc` member 78 match byte-for-byte (60-byte event, 1,144-byte text bank).
 - The target event contains one Old Man at (5, 5) in Oreburgh City Middle House.
 - Native script member 64 is 250 bytes versus 323 bytes in the reference. Source flow supports party selection, Egg/one-move checks, move selection, confirmation, and clearing the chosen move; the interaction has not been tested in an emulator.
-- Current built ROM SHA-1: `3b88d2fed57c89a579d1f6aa1000786ed73ee26b`.
+- ROM SHA-1 at the Move Deleter batch: `3b88d2fed57c89a579d1f6aa1000786ed73ee26b`.
+
+
+## Floaroma Middle House
+
+- Target event member 411 matches byte-for-byte (92 bytes). Script member 1075 is 256 bytes in the build versus 292 bytes in the reference.
+- The implemented Expert NPC flow checks target flag `0x08B6`, grants TM40 x99 on first interaction, and shows the imported Aerial Ace description; subsequent interactions show the old-age repeat line. The target's exact quantity and runtime flow have not been tested in an emulator.
+- Text IDs 9–18 include Flying Club dialogue, but no references to those IDs or trainer-battle commands were found in this target script member.
+- Current built ROM SHA-1: `b166f5e2b31d04d7a2069fd44ac6d3036d53f9bb`.

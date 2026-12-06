@@ -50,7 +50,7 @@
             "en_US": "CLEFAIRY: Rii?"
         },
         {
-            "id": "FloaromaTownMiddleHouse_Text_ExpertMIntro",
+            "id": "FloaromaTownMiddleHouse_Text_AerialAceTM",
             "en_US": [
                 "Santoryu?\r",
                 "Nitoryu?\r",
@@ -66,7 +66,7 @@
             ]
         },
         {
-            "id": "FloaromaTownMiddleHouse_Text_Imported07",
+            "id": "FloaromaTownMiddleHouse_Text_AerialAceDescription",
             "en_US": [
                 "That TM contains Aerial Ace.\r",
                 "With its swiftness and accuracy, the\n",
@@ -74,7 +74,7 @@
             ]
         },
         {
-            "id": "FloaromaTownMiddleHouse_Text_Imported08",
+            "id": "FloaromaTownMiddleHouse_Text_ExpertMRepeat",
             "en_US": [
                 "Ah, I do miss practicing the way\n",
                 "of the sword in my youth."

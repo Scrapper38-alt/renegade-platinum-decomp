@@ -202,7 +202,7 @@
     },
     {
       "id": "overworld_maps_scripts_and_events",
-      "status": "school_npcs_and_selected_shop_trade_and_move_reminder_scripts_added; Solaceon Day Care implemented; Oreburgh_Move_Deleter_added; full map_event_story_and_npc_reconstruction_open",
+      "status": "school_npcs_selected_shop_trade_and_move_reminder_scripts_added; Solaceon_Day_Care_and_Oreburgh_Move_Deleter_implemented; Floaroma_TM40_gift_flow_added; full map_event_story_and_npc_reconstruction_open",
       "evidence": [
         "official Documentation/NPCChanges.txt",
         "official Documentation/TradeChanges.txt",
@@ -217,7 +217,7 @@
             "res/text/trainers_school.json",
             "res/field/maps/{trainers_school,snowpoint_city_west_house,floaroma_town_southeast_house,floaroma_town_middle_house}/events.json"
           ],
-          "validation": "The project build completed. The Floaroma middle-house Flying Club dialogue bank is present but its event flow remains unimplemented; runtime behavior is untested."
+          "validation": "The project build completed. The Floaroma middle-house event member 411 matches target; script member 1075 is 256 bytes versus 292 target bytes. The target script references the Aerial Ace gift/repeat dialogue, not the Flying Club text IDs 9–18. Runtime behavior is untested."
         },
         {
           "feature": "Make the Pastoria Move Relearner free as in Renegade Platinum",
@@ -247,6 +247,15 @@
             "res/text/oreburgh_city_middle_house.json"
           ],
           "validation": "Target event member 57 and message bank 78 match byte-for-byte; native script member 64 is 250 bytes versus 323 target bytes. Emulator behavior remains untested."
+        },
+        {
+          "feature": "Reconstruct the Floaroma middle-house Expert NPC TM40 gift and repeat dialogue",
+          "source": [
+            "res/field/maps/floaroma_town_middle_house/scripts.s",
+            "res/text/floaroma_town_middle_house.json",
+            "tools/renegade/import_event_text_banks.py"
+          ],
+          "validation": "The rebuilt event member 411 matches the 92-byte target. Script member 1075 is 256 bytes versus 292 target bytes. The script grants TM40 x99 under target flag 0x08B6; runtime behavior is untested. Target text IDs 9–18 contain Flying Club lines but are not referenced by this script member."
         }
       ]
     },
@@ -300,12 +309,13 @@
     "Both pristine upstream US Rev 0 and US Rev 1 builds matched their expected SHA-1 values before the implementation batch.",
     "Fairy-type batch added native type relationships, move types, Pokédex/battle icon presentation, and Battle Hall support; all 508 target personal records now match exactly.",
     "Wild encounter data was imported into 158 source map JSON files; all 183 archive entries match the target semantically, including placeholder records generated without separate JSON files.",
-    "The current NPC batch builds as a ROM (SHA-1 f807225d1befd7f64c1d490c867dfe226fab3a2a). New egg, seller, item-fanatic, Hidden Power, and trade flows are source-implemented but not emulator-tested. The Floaroma middle-house Flying Club dialogue remains unresolved.",
+    "The current NPC batch builds as a ROM (SHA-1 f807225d1befd7f64c1d490c867dfe226fab3a2a). New egg, seller, item-fanatic, Hidden Power, and trade flows are source-implemented but not emulator-tested. The Floaroma middle-house TM40 gift/repeat flow is source-implemented; text IDs 9–18 with Flying Club dialogue are unreferenced by the target script.",
     "Trade dialogue batch corrected Oreburgh, Eterna, and Route 226 request species and exact target text. Built message bank members 74, 97, and 643 are byte-identical to the target; the resulting ROM SHA-1 is 15f1715fdbd6d99a1b6f70fb0ca7431a26125672.",
     "Pastoria Move Relearner no longer asks for or consumes Heart Scales. Target message-bank member 140 matches byte-for-byte; build at that batch was 0a598b42ef97daef18ff8b329329d0027e81719d.",
     "Route 208 rare-berry shop added with target event member 341 and text bank member 479 byte-exact. Script member 440 differs in size (2,568 build vs 1,490 target); runtime behavior untested. Batch ROM SHA-1: f4fe87af41ba2c7270eeec7e61e1facfd846dbf6.",
     "Solaceon Day Care training and berry seller are source-implemented. Text bank 578 matches exactly; event member 416 differs by three bytes; script member 1081 is shorter than target (1,160 vs 1,592 bytes). The six Power-item intro pack and training teams use the existing audited trainer IDs. Experience unlocks use defeated Maylene, first arrival Celestic, defeated Candice, defeated Marley on Victory Road, game completion, and Charon arrest. Emulator behavior remains untested. Batch ROM SHA-1: ddb2190761cf42e732ed954f781fc14bc212ad5e.",
-    "The Move Deleter relocation was located in Oreburgh City Middle House rather than the similarly named West House. Target event member 57 and message bank 78 match exactly; native script member 64 is 250 bytes versus 323 target bytes. The event implements party and move selection with Egg/one-move checks, confirmation, and move-slot clearing. Runtime equivalence remains untested. Latest ROM SHA-1: 3b88d2fed57c89a579d1f6aa1000786ed73ee26b."
+    "The Move Deleter relocation was located in Oreburgh City Middle House rather than the similarly named West House. Target event member 57 and message bank 78 match exactly; native script member 64 is 250 bytes versus 323 target bytes. The event implements party and move selection with Egg/one-move checks, confirmation, and move-slot clearing. Runtime equivalence remains untested. ROM SHA-1 at that batch: 3b88d2fed57c89a579d1f6aa1000786ed73ee26b.",
+    "Floaroma Middle House now gives TM40 x99 once using raw target flag 0x08B6 and shows the imported Aerial Ace description and repeat line. Target event member 411 matches; script member 1075 is 256 bytes vs 292 target bytes. The Flying Club dialogue at text IDs 9–18 is not referenced by the target script. Runtime behavior remains untested. Current ROM SHA-1: b166f5e2b31d04d7a2069fd44ac6d3036d53f9bb."
   ],
   "differential_analysis": {
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
@@ -367,7 +377,7 @@
     "known_limits": [
       "The reference patched header reports revision byte 1 although the input clean ROM is US Rev 0.",
       "Byte-level archive/member differences have not been semantically normalized.",
-      "Some NARC files have invalid declared section/FAT bounds; scr_seq.narc could not yet be parsed.",
+      "Some NARC files have invalid declared section/FAT bounds; scr_seq.narc declares a GMIF section 154 bytes longer than the actual section; its 1,124 FAT entries were still parsed.",
       "FAT ID differences include path/ID shifts caused by one missing path; do not treat all changed FAT entries as changed game content."
     ]
   },
@@ -401,7 +411,7 @@
       ]
     },
     "changed_fat_entries": 306,
-    "rom_sha1": "3b88d2fed57c89a579d1f6aa1000786ed73ee26b"
+    "rom_sha1": "b166f5e2b31d04d7a2069fd44ac6d3036d53f9bb"
   },
   "latest_rom_comparison": {
     "report_outside_git": "../reference-material/rom-diff/target-vs-final.json",
@@ -418,7 +428,7 @@
     "narc_archives_parsed": 24,
     "archives_with_member_changes": 19,
     "raw_changed_members": 1042,
-    "rom_sha1": "3b88d2fed57c89a579d1f6aa1000786ed73ee26b",
+    "rom_sha1": "b166f5e2b31d04d7a2069fd44ac6d3036d53f9bb",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964

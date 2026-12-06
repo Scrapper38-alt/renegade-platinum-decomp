@@ -19,6 +19,7 @@
     ScriptEntry SandgemTownLab_ResearchMaterials_Unused
     ScriptEntry SandgemTownLab_Refrigerator
     ScriptEntry SandgemTownLab_OnFrame_ReturnedFromDistortionWorld
+    ScriptEntry SandgemTownLab_StarterBriefcase
     ScriptEntryEnd
 
 SandgemTownLab_OnTransition:
@@ -704,5 +705,130 @@ SandgemTownLab_CheckArrivedInSunyshoreCity:
 SandgemTownLab_SetVarArrivedInSunyshoreCity:
     SetVar VAR_0x8006, TRUE
     Return
+
+SandgemTownLab_StarterBriefcase:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    BufferPlayerName 0
+    GoToIfSet 0x08C8, SandgemTownLab_BriefcaseEmpty
+    GoToIfSet 0x08C7, SandgemTownLab_TakeStarters
+    Message SandgemTownLab_Text_BriefcaseWithPokemon
+    CloseMessage
+    ApplyMovement LOCALID_PROF_ROWAN, SandgemTownLab_BriefcaseRowanFace
+    WaitMovement
+    Message SandgemTownLab_Text_RowanOffersStarters
+    CloseMessage
+    SetFlag 0x08C7
+    ReleaseAll
+    End
+
+SandgemTownLab_TakeStarters:
+    Message SandgemTownLab_Text_TakePokeballs
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, SandgemTownLab_BriefcaseEnd
+    GetPlayerStarterSpecies VAR_0x8002
+    GoToIfEq VAR_0x8002, SPECIES_TURTWIG, SandgemTownLab_GiveChimcharFirst
+    GoToIfEq VAR_0x8002, SPECIES_CHIMCHAR, SandgemTownLab_GiveTurtwigFirst
+    GoToIfEq VAR_0x8002, SPECIES_PIPLUP, SandgemTownLab_GiveTurtwigFirst
+    GoTo SandgemTownLab_BriefcaseEnd
+
+SandgemTownLab_GiveChimcharFirst:
+    CallIfUnset 0x0905, SandgemTownLab_FirstChimchar
+    GoTo SandgemTownLab_SecondPiplup
+
+SandgemTownLab_GiveTurtwigFirst:
+    CallIfUnset 0x0905, SandgemTownLab_FirstTurtwig
+    GoToIfEq VAR_0x8002, SPECIES_CHIMCHAR, SandgemTownLab_SecondPiplup
+    GoTo SandgemTownLab_SecondChimchar
+
+SandgemTownLab_FirstTurtwig:
+    Message SandgemTownLab_Text_TookFirstBall
+    Call SandgemTownLab_GiveTurtwig
+    SetFlag 0x0905
+    Return
+
+SandgemTownLab_FirstChimchar:
+    Message SandgemTownLab_Text_TookFirstBall
+    Call SandgemTownLab_GiveChimchar
+    SetFlag 0x0905
+    Return
+
+SandgemTownLab_SecondPiplup:
+    Message SandgemTownLab_Text_TookSecondBall
+    Call SandgemTownLab_GivePiplup
+    GoTo SandgemTownLab_FinishStarterGifts
+
+SandgemTownLab_SecondChimchar:
+    Message SandgemTownLab_Text_TookSecondBall
+    Call SandgemTownLab_GiveChimchar
+    GoTo SandgemTownLab_FinishStarterGifts
+
+SandgemTownLab_GiveTurtwig:
+    GetPartyCount VAR_RESULT
+    GoToIfGe VAR_RESULT, 6, SandgemTownLab_StarterPartyFull
+    PlayFanfare SEQ_FANFA4_sseq
+    Message SandgemTownLab_Text_ReceivedTurtwig
+    WaitFanfare
+    GivePokemon SPECIES_TURTWIG, 5, ITEM_NONE, VAR_RESULT
+    Message SandgemTownLab_Text_NicknameTurtwig
+    ShowYesNoMenu VAR_RESULT
+    CloseMessage
+    CallIfEq VAR_RESULT, MENU_YES, SandgemTownLab_NicknameGift
+    Return
+
+SandgemTownLab_GiveChimchar:
+    GetPartyCount VAR_RESULT
+    GoToIfGe VAR_RESULT, 6, SandgemTownLab_StarterPartyFull
+    PlayFanfare SEQ_FANFA4_sseq
+    Message SandgemTownLab_Text_ReceivedChimchar
+    WaitFanfare
+    GivePokemon SPECIES_CHIMCHAR, 5, ITEM_NONE, VAR_RESULT
+    Message SandgemTownLab_Text_NicknameChimchar
+    ShowYesNoMenu VAR_RESULT
+    CloseMessage
+    CallIfEq VAR_RESULT, MENU_YES, SandgemTownLab_NicknameGift
+    Return
+
+SandgemTownLab_GivePiplup:
+    GetPartyCount VAR_RESULT
+    GoToIfGe VAR_RESULT, 6, SandgemTownLab_StarterPartyFull
+    PlayFanfare SEQ_FANFA4_sseq
+    Message SandgemTownLab_Text_ReceivedPiplup
+    WaitFanfare
+    GivePokemon SPECIES_PIPLUP, 5, ITEM_NONE, VAR_RESULT
+    Message SandgemTownLab_Text_NicknamePiplup
+    ShowYesNoMenu VAR_RESULT
+    CloseMessage
+    CallIfEq VAR_RESULT, MENU_YES, SandgemTownLab_NicknameGift
+    Return
+
+SandgemTownLab_NicknameGift:
+    GetPartyCount VAR_0x8001
+    SubVar VAR_0x8001, 1
+    FadeScreenOut
+    WaitFadeScreen
+    OpenPokemonNamingScreen VAR_0x8001, VAR_RESULT
+    CallIfNe VAR_RESULT, 1, SandgemTownLab_IncrementRecordPokemonNicknamed
+    FadeScreenIn
+    WaitFadeScreen
+    Return
+
+SandgemTownLab_StarterPartyFull:
+    Message SandgemTownLab_Text_StarterPartyFull
+    GoTo SandgemTownLab_BriefcaseEnd
+
+SandgemTownLab_FinishStarterGifts:
+    SetFlag 0x08C8
+SandgemTownLab_BriefcaseEmpty:
+    Message SandgemTownLab_Text_EmptyBriefcase
+SandgemTownLab_BriefcaseEnd:
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SandgemTownLab_BriefcaseRowanFace:
+    WalkOnSpotNormalEast
+    EndMovement
 
     .balign 4, 0

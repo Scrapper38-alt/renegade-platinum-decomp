@@ -13,6 +13,22 @@ from import_encounters import narc_members
 
 
 BANKS = [
+    (565, "res/text/sandgem_town_pokemon_research_lab.json", {
+        61: "SandgemTownLab_Text_BriefcaseWithPokemon",
+        62: "SandgemTownLab_Text_RowanOffersStarters",
+        63: "SandgemTownLab_Text_TakePokeballs",
+        64: "SandgemTownLab_Text_StarterPartyFull",
+        65: "SandgemTownLab_Text_Imported65",
+        66: "SandgemTownLab_Text_EmptyBriefcase",
+        67: "SandgemTownLab_Text_ReceivedTurtwig",
+        68: "SandgemTownLab_Text_ReceivedChimchar",
+        69: "SandgemTownLab_Text_ReceivedPiplup",
+        70: "SandgemTownLab_Text_NicknameTurtwig",
+        71: "SandgemTownLab_Text_NicknameChimchar",
+        72: "SandgemTownLab_Text_NicknamePiplup",
+        73: "SandgemTownLab_Text_TookFirstBall",
+        74: "SandgemTownLab_Text_TookSecondBall",
+    }),
     (26, "res/text/jubilife_city_pokecenter_1f.json", {
         15: "JubilifeCityPokecenter1F_Text_CameramanIntro",
         16: "JubilifeCityPokecenter1F_Text_InterviewerOffer",

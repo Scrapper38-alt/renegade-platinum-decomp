@@ -9,7 +9,39 @@
     ScriptEntry PokemonMansion_MaidWest
     ScriptEntry PokemonMansion_MaidFarEast
     ScriptEntry PokemonMansion_MaidEast
+    ScriptEntry PokemonMansion_GruntAfterClefairyEscapes
+    ScriptEntry PokemonMansion_GruntBlocksTrophyGarden
+    ScriptEntry PokemonMansion_Clefairy
+    ScriptEntry PokemonMansion_BarryTurnTarget
+    ScriptEntry PokemonMansion_GruntBattleOne
+    ScriptEntry PokemonMansion_GruntBattleTwo
+    ScriptEntry PokemonMansion_GruntBattleThree
+    ScriptEntry PokemonMansion_GruntBattleFour
+    ScriptEntry PokemonMansion_RivalDoesNotUnderstand
+    ScriptEntry PokemonMansion_Happiny
+    ScriptEntry PokemonMansion_GalacticInvasion
     ScriptEntryEnd
+
+.macro PokemonMansion_GruntBattle trainer
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message PokemonMansion_Text_GruntBattleIntro
+    CloseMessage
+    StartTrainerBattle \trainer
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, PokemonMansion_GruntBattleLost\@
+    SetTrainerFlag \trainer
+    Message PokemonMansion_Text_GruntDefeatApology
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+PokemonMansion_GruntBattleLost\@:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+.endm
 
 PokemonMansion_OnTransition:
     SetFlag FLAG_FIRST_ARRIVAL_POKEMON_MANSION
@@ -356,5 +388,499 @@ PokemonMansion_Movement_MaidFarEastFaceWest:
 PokemonMansion_MaidEast:
     NPCMessage PokemonMansion_Text_BookTugsAttention
     End
+
+PokemonMansion_GruntAfterClefairyEscapes:
+    NPCMessage PokemonMansion_Text_GruntAfterClefairyEscapes
+    End
+
+PokemonMansion_GruntBlocksTrophyGarden:
+    NPCMessage PokemonMansion_Text_GruntBlocksTrophyGarden
+    End
+
+PokemonMansion_Clefairy:
+    PokemonCryAndMessage SPECIES_CLEFAIRY, PokemonMansion_Text_ClefairyCry
+    End
+
+PokemonMansion_BarryTurnTarget:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    BufferRivalName 0
+    Message PokemonMansion_Text_RivalBragsAboutTurnTarget
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PokemonMansion_GruntBattleOne:
+    PokemonMansion_GruntBattle TRAINER_RENEGADE_0955_GRUNT
+
+PokemonMansion_GruntBattleTwo:
+    PokemonMansion_GruntBattle TRAINER_RENEGADE_0956_GRUNT
+
+PokemonMansion_GruntBattleThree:
+    PokemonMansion_GruntBattle TRAINER_RENEGADE_0957_GRUNT
+
+PokemonMansion_GruntBattleFour:
+    PokemonMansion_GruntBattle TRAINER_RENEGADE_0958_GRUNT
+
+PokemonMansion_RivalDoesNotUnderstand:
+    NPCMessage PokemonMansion_Text_RivalDoesNotUnderstand
+    End
+
+PokemonMansion_Happiny:
+    LockAll
+    GoToIfSet FLAG_UNK_0x09FC, PokemonMansion_HappinyAlreadyFinished
+    GoToIfSet FLAG_UNK_0x09FD, PokemonMansion_HappinyAlreadyFinished
+    GoToIfSet FLAG_UNK_0x09FE, PokemonMansion_HappinyAlreadyFinished
+    GoToIfSet FLAG_UNK_0x09FF, PokemonMansion_HappinyAlreadyFinished
+    GoToIfSet FLAG_UNK_0x0A00, PokemonMansion_HappinyAlreadyFinished
+    PlayCry SPECIES_HAPPINY
+    Message PokemonMansion_Text_HappinyDirectsClefairy
+    WaitCry
+    CloseMessage
+    PlayCry SPECIES_CLEFAIRY
+    Message PokemonMansion_Text_ClefairyCryAtTeleport
+    WaitCry
+    CloseMessage
+    ApplyMovement LOCALID_CLEFAIRY_1, PokemonMansion_Movement_Clefairy1Approach
+    ApplyMovement LOCALID_CLEFAIRY_2, PokemonMansion_Movement_Clefairy2Approach
+    ApplyMovement LOCALID_CLEFAIRY_3, PokemonMansion_Movement_Clefairy3Approach
+    ApplyMovement LOCALID_CLEFAIRY_4, PokemonMansion_Movement_Clefairy4Approach
+    WaitMovement
+    PlayCry SPECIES_HAPPINY
+    Message PokemonMansion_Text_HappinyWagsFinger
+    WaitCry
+    CloseMessage
+    PlayCry SPECIES_CLEFAIRY
+    Message PokemonMansion_Text_ClefairyCryAtTeleport
+    WaitCry
+    CloseMessage
+    ApplyMovement LOCALID_CLEFAIRY_1, PokemonMansion_Movement_Clefairy1Teleport
+    ApplyMovement LOCALID_CLEFAIRY_2, PokemonMansion_Movement_Clefairy2Teleport
+    ApplyMovement LOCALID_CLEFAIRY_3, PokemonMansion_Movement_Clefairy3Teleport
+    ApplyMovement LOCALID_CLEFAIRY_4, PokemonMansion_Movement_Clefairy4Teleport
+    WaitMovement
+    Message PokemonMansion_Text_ClefairyMetronomeAndTeleport
+    CloseMessage
+    ApplyMovement LOCALID_GRUNT_TROPHY_GARDEN, PokemonMansion_Movement_GruntTurnAway
+    WaitMovement
+    PlaySE 0x064E
+    ApplyMovement LOCALID_GRUNT_TROPHY_GARDEN, PokemonMansion_Movement_GruntStepAside
+    WaitMovement
+    RemoveObject LOCALID_GRUNT_TROPHY_GARDEN
+    WaitTime 15, VAR_0x800C
+    PlayCry SPECIES_CLEFAIRY
+    Message PokemonMansion_Text_ClefairyCryAtTeleport
+    WaitCry
+    CloseMessage
+    ApplyMovement LOCALID_CLEFAIRY_1, PokemonMansion_Movement_Clefairy1Approach
+    ApplyMovement LOCALID_CLEFAIRY_2, PokemonMansion_Movement_Clefairy2Approach
+    ApplyMovement LOCALID_CLEFAIRY_3, PokemonMansion_Movement_Clefairy3Approach
+    ApplyMovement LOCALID_HAPPINY, PokemonMansion_Movement_HappinyRotate
+    ApplyMovement LOCALID_CLEFAIRY_4, PokemonMansion_Movement_Clefairy4Approach
+    WaitMovement
+    ApplyMovement LOCALID_CLEFAIRY_1, PokemonMansion_Movement_Clefairy1Leave
+    ApplyMovement LOCALID_CLEFAIRY_3, PokemonMansion_Movement_Clefairy3Leave
+    ApplyMovement LOCALID_CLEFAIRY_2, PokemonMansion_Movement_Clefairy2Leave
+    ApplyMovement LOCALID_CLEFAIRY_4, PokemonMansion_Movement_Clefairy4Leave
+    WaitMovement
+    ApplyMovement LOCALID_HAPPINY, PokemonMansion_Movement_HappinyTurnPlayer
+    ApplyMovement LOCALID_PLAYER, PokemonMansion_Movement_PlayerTurnHappiny
+    WaitMovement
+    Message PokemonMansion_Text_HappinyOffersGift
+    SetVar VAR_0x8004, ITEM_LUCKY_EGG
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    PlayCry SPECIES_HAPPINY
+    Message PokemonMansion_Text_HappinyCry
+    CloseMessage
+    WaitCry
+    ApplyMovement LOCALID_HAPPINY, PokemonMansion_Movement_HappinyExit
+    WaitMovement
+    RemoveObject LOCALID_CLEFAIRY_1
+    RemoveObject LOCALID_CLEFAIRY_2
+    RemoveObject LOCALID_CLEFAIRY_3
+    RemoveObject LOCALID_HAPPINY
+    RemoveObject LOCALID_CLEFAIRY_4
+    SetFlag FLAG_UNK_0x09FC
+    SetFlag FLAG_UNK_0x09FD
+    SetFlag FLAG_UNK_0x09FE
+    SetFlag FLAG_UNK_0x09FF
+    SetFlag FLAG_UNK_0x0A00
+    SetFlag FLAG_UNK_0x0A05
+    ReleaseAll
+    End
+
+PokemonMansion_HappinyAlreadyFinished:
+    ReleaseAll
+    End
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy1Approach:
+    FaceSouth 4
+    FaceWest 4
+    FaceNorth 4
+    FaceEast 4
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy2Approach:
+    FaceSouth 4
+    FaceEast 4
+    FaceNorth 4
+    FaceWest 4
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy3Approach:
+    FaceWest 4
+    FaceSouth 4
+    FaceEast 4
+    FaceNorth 4
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy4Approach:
+    FaceWest 4
+    FaceSouth 4
+    FaceEast 4
+    FaceNorth 4
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy1Teleport:
+    FaceSouth 4
+    FaceWest 4
+    FaceNorth 4
+    FaceEast 4
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy2Teleport:
+    FaceSouth 4
+    FaceEast 4
+    FaceNorth 4
+    FaceWest 4
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy3Teleport:
+    FaceWest 4
+    FaceSouth 4
+    FaceEast 4
+    FaceNorth 4
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy4Teleport:
+    FaceWest 4
+    FaceSouth 4
+    FaceEast 4
+    FaceNorth 4
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_HappinyRotate:
+    FaceWest 4
+    FaceSouth 4
+    FaceEast 4
+    FaceNorth 4
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_GruntTurnAway:
+    EmoteExclamationMark
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_GruntStepAside:
+    FaceWest
+    FaceNorth
+    FaceEast
+    FaceSouth
+    FaceWest
+    FaceNorth
+    FaceEast
+    FaceSouth
+    FaceWest
+    FaceNorth
+    FaceEast
+    FaceSouth
+    FaceWest
+    FaceNorth
+    FaceEast
+    FaceSouth
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy1Leave:
+    WalkFastSouth 4
+    WalkFastWest 10
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy2Leave:
+    WalkFastSouth 4
+    WalkFastEast 10
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy3Leave:
+    WalkFastSouth 3
+    WalkFastWest 10
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy4Leave:
+    WalkFastSouth 3
+    WalkFastEast 10
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy1Turn:
+    FaceNorth
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy2Turn:
+    FaceNorth
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy3Turn:
+    FaceNorth
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_Clefairy4Turn:
+    FaceNorth
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_HappinyTurnPlayer:
+    WalkFastWest 1
+    WalkFastSouth 1
+    WalkOnSpotNormalEast 1
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_PlayerTurnHappiny:
+    WalkOnSpotNormalWest 1
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_HappinyExit:
+    WalkFastSouth 2
+    WalkFastWest 10
+    EndMovement
+
+PokemonMansion_GalacticInvasion:
+    LockAll
+    RemoveObject LOCALID_BARRY_HIDDEN
+    SetObjectEventPos LOCALID_BARRY_HIDDEN, 42, 7
+    AddObject LOCALID_BARRY_HIDDEN
+    LockObject LOCALID_BARRY_HIDDEN
+    BufferRivalName 0
+    BufferPlayerName 1
+    Message PokemonMansion_Text_RivalBattleBark
+    CloseMessage
+    ApplyMovement LOCALID_BARRY_HIDDEN, PokemonMansion_Movement_BarryAppears
+    ApplyMovement LOCALID_PLAYER, PokemonMansion_Movement_PlayerTurnNorth
+    WaitMovement
+    Message PokemonMansion_Text_RivalChecksForMoreGrunts
+    CloseMessage
+
+    PlaySE SE_CONFIRM_sseq_3
+    RemoveObject LOCALID_SATURN
+    SetObjectEventPos LOCALID_SATURN, 33, 3
+    AddObject LOCALID_SATURN
+    LockObject LOCALID_SATURN
+    WaitSE SE_CONFIRM_sseq_3
+    ApplyMovement LOCALID_SATURN, PokemonMansion_Movement_SaturnExclamation
+    ApplyMovement LOCALID_BARRY_HIDDEN, PokemonMansion_Movement_BarryStepWest
+    ApplyMovement LOCALID_PLAYER, PokemonMansion_Movement_PlayerLookNorth
+    WaitMovement
+    Message PokemonMansion_Text_SaturnArrives
+    CloseMessage
+    ApplyMovement LOCALID_SATURN, PokemonMansion_Movement_SaturnStepSouth
+    WaitMovement
+    Message PokemonMansion_Text_SaturnOrdersBacklotAlong
+    CloseMessage
+
+    PlaySE SE_CONFIRM_sseq_3
+    RemoveObject LOCALID_GENTLEMAN
+    SetObjectEventPos LOCALID_GENTLEMAN, 33, 3
+    AddObject LOCALID_GENTLEMAN
+    LockObject LOCALID_GENTLEMAN
+    WaitSE SE_CONFIRM_sseq_3
+    Message PokemonMansion_Text_BacklotMournsMansion
+    CloseMessage
+    ApplyMovement LOCALID_SATURN, PokemonMansion_Movement_SaturnStepSouthAgain
+    ApplyMovement LOCALID_GENTLEMAN, PokemonMansion_Movement_BacklotStepSouth
+    WaitMovement
+    Message PokemonMansion_Text_SaturnRecognizesPlayer
+    CloseMessage
+    ApplyMovement LOCALID_SATURN, PokemonMansion_Movement_SaturnLookNorth
+    WaitMovement
+    Message PokemonMansion_Text_SaturnOrdersBacklotToFight
+    CloseMessage
+    Message PokemonMansion_Text_BacklotReluctantlyAgrees
+    CloseMessage
+    ApplyMovement LOCALID_SATURN, PokemonMansion_Movement_SaturnOnSpotSouth
+    ApplyMovement LOCALID_GENTLEMAN, PokemonMansion_Movement_BacklotExit
+    WaitMovement
+    ApplyMovement LOCALID_BARRY_HIDDEN, PokemonMansion_Movement_BarryLooksWest
+    WaitMovement
+    Message PokemonMansion_Text_RivalOffersToTeamUp
+    CloseMessage
+
+    GetPlayerStarterSpecies VAR_0x800C
+    SetVar VAR_0x8004, TRAINER_RIVAL_ROUTE_209_PIPLUP
+    GoToIfEq VAR_0x800C, SPECIES_PIPLUP, PokemonMansion_TagBattle
+    SetVar VAR_0x8004, TRAINER_RIVAL_ROUTE_209_TURTWIG
+    GoToIfEq VAR_0x800C, SPECIES_TURTWIG, PokemonMansion_TagBattle
+    SetVar VAR_0x8004, TRAINER_RIVAL_ROUTE_209_CHIMCHAR
+PokemonMansion_TagBattle:
+    StartTagBattle VAR_0x8004, TRAINER_RENEGADE_0959_SATURN, TRAINER_RENEGADE_0960_BACKLOT
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, PokemonMansion_GalacticInvasionLost
+
+    Message PokemonMansion_Text_SaturnRetreats
+    CloseMessage
+    RemoveObject LOCALID_SATURN
+    SetFlag FLAG_UNK_0x0A01
+    ClearFlag FLAG_UNK_0x09F9
+    SetVar VAR_UNUSED_0x40AF, 1
+    SetVar VAR_UNUSED_0x40A2, 1
+    SetVar VAR_UNUSED_0x408F, 1
+    SetVar VAR_UNK_0x4072, 1
+    RemoveObject LOCALID_BARRY
+    RemoveObject LOCALID_GRUNT_EAST
+    RemoveObject LOCALID_GRUNT_WEST
+    AddObject LOCALID_GRUNT_TROPHY_GARDEN
+    FadeScreenOut
+    WaitFadeScreen
+    ApplyMovement LOCALID_PLAYER, PokemonMansion_Movement_PlayerFaceNorth
+    ApplyMovement LOCALID_BARRY_HIDDEN, PokemonMansion_Movement_BarryLeave
+    WaitMovement
+    BufferRivalName 0
+    BufferPlayerName 1
+    Message PokemonMansion_Text_RivalRunsToSolaceon
+    CloseMessage
+    ApplyMovement LOCALID_BARRY_HIDDEN, PokemonMansion_Movement_BarryLeaveMap
+    WaitMovement
+    RemoveObject LOCALID_BARRY_HIDDEN
+    ApplyMovement LOCALID_GENTLEMAN, PokemonMansion_Movement_BacklotAfterBattle
+    WaitMovement
+    Message PokemonMansion_Text_BacklotRewardsPlayerWithEgg
+    CloseMessage
+    ApplyMovement LOCALID_GENTLEMAN, PokemonMansion_Movement_BacklotExit
+    WaitMovement
+    RemoveObject LOCALID_GENTLEMAN
+    ReleaseAll
+    End
+
+PokemonMansion_GalacticInvasionLost:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+    .balign 4, 0
+PokemonMansion_Movement_HappinyTurnNorth:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_PlayerTurnNorth:
+    WalkNormalSouth 4
+    WalkOnSpotNormalEast 1
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_SaturnStepSouth:
+    WalkNormalSouth 1
+    WalkOnSpotNormalNorth 1
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_BarryStepWest:
+    WalkOnSpotNormalNorth 1
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_SaturnExclamation:
+    EmoteExclamationMark
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_PlayerLookNorth:
+    WalkOnSpotNormalNorth 1
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_SaturnStepSouthAgain:
+    WalkNormalSouth 2
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_BacklotStepSouth:
+    WalkNormalSouth 2
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_SaturnLookNorth:
+    WalkOnSpotNormalNorth 1
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_SaturnOnSpotSouth:
+    WalkOnSpotNormalSouth 1
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_BacklotMoveEast:
+    WalkNormalEast 1
+    WalkNormalSouth 1
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_BarryLooksWest:
+    WalkOnSpotNormalWest 1
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_PlayerFaceNorth:
+    WalkOnSpotNormalEast 1
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_BarryLeave:
+    WalkOnSpotNormalWest 1
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_BarryLeaveMap:
+    WalkFastSouth 2
+    WalkFastWest 1
+    WalkFastSouth 7
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_BarryAppears:
+    WalkFastWest 8
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_BacklotAfterBattle:
+    WalkNormalSouth 1
+    WalkOnSpotNormalWest 1
+    EndMovement
+
+    .balign 4, 0
+PokemonMansion_Movement_BacklotExit:
+    WalkNormalEast 10
+    EndMovement
+
 
     .balign 4, 0

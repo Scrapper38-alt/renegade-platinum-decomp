@@ -13,7 +13,7 @@
 - The latest Fairy batch closes the previous personal-record type-byte gap: all 508 records now match the target exactly. It also adds native Fairy behavior and Pokédex/Battle Hall presentation.
 - The rebuilt `resource/eng/zukan/zukan.narc` contains all 130 target members; only members 88, 89, and 90 (Fairy icon, cell, and animation data) differ from the target archive. `git diff --check` passes.
 - The rebuilt wild encounter archive contains all 183 target members. All 183 encounter values and payloads now match byte-for-byte; the Route 217 payload is emitted at the target’s 380-byte size.
-- Current full US Rev 0 ROM build succeeds with the task-local Fedora toolchain and hashes to `cfd579756a745013dcece4b4532393760fb3f9b8`.
+- Current full US Rev 0 ROM build succeeds with the task-local Fedora toolchain and hashes to `8bd2955f5fa472ba959cfcbc1b3cfbcff268bcb8`.
 - Focused checks: all 508 personal records match target and have zero hatch cycles; 508 learnsets, 508 evolution records, 471 move data records, 501 move effect scripts, 468 move names, 468 descriptions, and 501 animations match exactly. All 183 wild encounter records match byte-for-byte.
 - All four NPC trade records (species, requested species, held item, IVs, personality) now match target byte-for-byte. The target nicknames Gaia, Macaw, Sting, and Foppa are in native trade text inputs; moved trade placement and obedience behavior remain unverified. All 1,066 trainer headers and active party payloads match target. The remaining 75 raw `trpoke` member differences are unused/trailing bytes and empty-party padding. Trainer nature is not represented in the native schema, and some target trainer message data remains empty.
 - All 446 `pl_item_data.narc` records match target. Ten replacement item icons have matching decompressed image pixels and palette colors, though generated headers/padding differ.
@@ -278,3 +278,25 @@ The full ROM build succeeded (SHA-1 `2339d387dd514cbafcd4f1fa11494bc8af520636`).
 ## Raikou, Entei and Suicune portals
 
 Full ROM build succeeded (SHA-1 `a4d87d2cce5bd2ff4c1f9856bad05bfba33508f0`). Route 208 and 213 portal records match the target; Route 211 portal differs in local object and script indices because the target roadblock NPC is still missing. Source battle and flag flows were reconstructed from decoded target script commands; full runtime, roadblock, graphics and existing-save behavior remain unverified. Hidden-item, honey-tree and item-assignment checks pass. Scoped NARC coverage: 6,119/6,492 = 94.25%; 373 mismatches, 32 unavailable target indices excluded.
+
+
+## Pokémon Mansion NPC and dialogue batch
+
+The full ROM build now includes 19 target object slots in the Mansion, with the target graphics, positions, flags, and direct object scripts for the Grunts, four Galactic battles (Renegade trainer records 955–958), Barry, Clefairy, and Happiny. The 72-entry Mansion text bank remains byte-identical to the target; imported entries 36–71 now have descriptive native IDs. Object and warp data match the target, but the target coordinate event at (33, 3) is not yet implemented: the built event member is 920 bytes versus 936 target bytes. Script member 454 is 1,652 bytes versus 4,084 target bytes; the Happiny teleport sequence and full Saturn/Backlot/Rival invasion scene remain incomplete.
+
+The full ROM build succeeded with SHA-1 `8bd2955f5fa472ba959cfcbc1b3cfbcff268bcb8`. Current scoped NARC coverage is 6,119/6,492 (94.25%); the 32 invalid/unavailable target indices are excluded. This remains a byte-level NARC metric, not overall implementation completion. No emulator or save migration validation has been performed.
+
+
+## Pokémon Mansion invasion event
+
+The full ROM build succeeded (SHA-1 `0df609b917b043e77f1feac3e899fc836640b0ba`). The new coordinate event and all object/warp data make `zone_event.narc` member 354 byte-identical to target (936 bytes). The native scene now includes starter-selected Barry tag-battle teams against Saturn and Backlot (Piplup/Turtwig/Chimchar team selected from the player starter), story flags, and post-battle dialogue. `scr_seq.narc` member 454 remains 2,092 bytes versus 4,084 target bytes; the built script now includes the Happiny/Clefairy teleport cutscene and Lucky Egg gift. Its movement choreography and full target control-flow equivalence remain unresolved. The 72-entry Mansion text member remains exact. No emulator or save compatibility test was performed. Fresh scoped NARC audit: 6,120/6,492 = 94.27%, with 32 unavailable target entries excluded; this is not total completion.
+
+
+## Pokémon Mansion Happiny and Clefairy scene
+
+Target script entry 16 was decoded and translated into native commands for the Clefairy gathering/Teleport sequence, the Grunt leaving the Trophy Garden entrance, the one-time Lucky Egg gift through the shared item script, and completion flags 0x09FC–0x0A00 and 0x0A05. The four Clefairy movement paths and some scene details are currently approximations; target script member 454 is 4,084 bytes and the built member is 3,048 bytes. The full ROM build succeeded (SHA-1 `d28ec389072998f6bc2d7d6d2aa008c296622474`); event member 354 remains byte-identical to target. The fresh scoped NARC audit remains 6,120/6,492 = 94.27%, excluding 32 unavailable target entries. Runtime and save compatibility were not tested.
+
+
+## Pokémon Mansion movement refinement
+
+The full ROM build succeeded (SHA-1 `d28ec389072998f6bc2d7d6d2aa008c296622474`). Target movement blocks for the Happiny/Clefairy cutscene and Barry/Saturn/Backlot arrival and departure were decoded and translated into native movement sequences. The scene script now builds to 3,048 bytes; target member 454 is 4,084 bytes. Event member 354 remains byte-identical (936 bytes). NARC coverage is unchanged at 6,120/6,492 = 94.27%; 32 unavailable target entries are excluded. Remaining control-flow/helper differences, emulator behavior, and save migration have not been verified.

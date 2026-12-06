@@ -300,25 +300,25 @@
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_036",
+      "id": "PokemonMansion_Text_ClefairyCry",
       "en_US": "CLEFAIRY: Pippi!\r"
     },
     {
-      "id": "PokemonMansion_Text_Imported_037",
+      "id": "PokemonMansion_Text_GruntAfterClefairyEscapes",
       "en_US": [
         "Shoot, the space Pokémon escaped!\n",
         "But you’re still not allowed through!\r"
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_038",
+      "id": "PokemonMansion_Text_GruntAfterClefairyEscaped",
       "en_US": [
         "You’re absolutely not allowed through!\n",
         "Not that it matters much now..."
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_039",
+      "id": "PokemonMansion_Text_GruntBlocksTrophyGarden",
       "en_US": [
         "The Trophy Garden in the back is\n",
         "chock full of rare Pokémon!\r",
@@ -331,11 +331,11 @@
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_040",
+      "id": "PokemonMansion_Text_ClefairyCryAgain",
       "en_US": "CLEFAIRY: Pippi!"
     },
     {
-      "id": "PokemonMansion_Text_Imported_041",
+      "id": "PokemonMansion_Text_RivalBragsAboutTurnTarget",
       "en_US": [
         "{STRVAR_1 3, 0, 0}: Win in exactly 6 turns?\r",
         "No way! Watch me! I’ll win in 1 turn!\n",
@@ -343,67 +343,67 @@
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_042",
+      "id": "PokemonMansion_Text_RivalDoesNotUnderstand",
       "en_US": [
         "Ugh...\n",
         "I don’t think this kid understands..."
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_043",
+      "id": "PokemonMansion_Text_RivalAsksAboutTurnCount",
       "en_US": [
         "So far, you’ve taken {STRVAR_1 52, 1, 0} turns.\n",
         "Do you think you’re in good time?\r"
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_044",
+      "id": "PokemonMansion_Text_RivalChecksTurnCount",
       "en_US": [
         "You’ve had {STRVAR_1 52, 1, 0} turns.\n",
         "Still think you can do it?\r"
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_045",
+      "id": "PokemonMansion_Text_GruntBattleIntro",
       "en_US": [
         "You want to play, little kid?\n",
         "I’ll show you not to mess with us!\r"
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_046",
+      "id": "PokemonMansion_Text_GruntDefeatApology",
       "en_US": [
         "Ah... you’re strong.\n",
         "I’m sorry, Commander Saturn!\r"
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_047",
+      "id": "PokemonMansion_Text_SaturnThreatensPlayer",
       "en_US": [
         "What’s that? You wanted a nap?\n",
         "I’ll give you one--permanently!\r"
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_048",
+      "id": "PokemonMansion_Text_SaturnDefeated",
       "en_US": [
         "Ah... Perhaps I’m the one who\n",
         "is going to sleep for a while...\r"
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_049",
+      "id": "PokemonMansion_Text_MaidBlocksOffice",
       "en_US": [
         "You wish to see the lady of the house?\n",
         "Too bad, she’s busy!\r"
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_050",
+      "id": "PokemonMansion_Text_MaidLetsPlayerPass",
       "en_US": "The lady will see you now...\r"
     },
     {
-      "id": "PokemonMansion_Text_Imported_051",
+      "id": "PokemonMansion_Text_GruntComplainsAboutEgg",
       "en_US": [
         "The maid in this room has a weird Egg.\n",
         "It’s blue! With some strange red core!\r",
@@ -412,18 +412,18 @@
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_052",
+      "id": "PokemonMansion_Text_GruntAfterLosingEgg",
       "en_US": [
         "Gah! At least I don’t need\n",
         "to look at that Egg anymore...\r"
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_053",
+      "id": "PokemonMansion_Text_HappinyCry",
       "en_US": "HAPPINY: Pinny haaa!\r"
     },
     {
-      "id": "PokemonMansion_Text_Imported_054",
+      "id": "PokemonMansion_Text_HappinyWaitsForClefairy",
       "en_US": [
         "HAPPINY: Pinny haaa!\r",
         "It seems to be waiting for more\n",
@@ -431,7 +431,7 @@
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_055",
+      "id": "PokemonMansion_Text_HappinyDirectsClefairy",
       "en_US": [
         "HAPPINY: Pinny haaa!\r",
         "The HAPPINY seems to be giving\n",
@@ -439,30 +439,30 @@
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_056",
+      "id": "PokemonMansion_Text_HappinyWagsFinger",
       "en_US": "HAPPINY wagged its finger...\r"
     },
     {
-      "id": "PokemonMansion_Text_Imported_057",
+      "id": "PokemonMansion_Text_ClefairyMetronomeAndTeleport",
       "en_US": [
         "The CLEFAIRY used Metronome!\r",
         "The CLEFAIRY used Teleport!\r"
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_058",
+      "id": "PokemonMansion_Text_ClefairyCryAtTeleport",
       "en_US": "CLEFAIRY: Pippi!\r"
     },
     {
-      "id": "PokemonMansion_Text_Imported_059",
+      "id": "PokemonMansion_Text_HappinyOffersGift",
       "en_US": "HAPPINY held out something to you...\r"
     },
     {
-      "id": "PokemonMansion_Text_Imported_060",
+      "id": "PokemonMansion_Text_RivalBattleBark",
       "en_US": "{STRVAR_1 3, 0, 0}: {STRVAR_1 3, 1, 0}!\r"
     },
     {
-      "id": "PokemonMansion_Text_Imported_061",
+      "id": "PokemonMansion_Text_RivalChecksForMoreGrunts",
       "en_US": [
         "{STRVAR_1 3, 0, 0}: Whew! I thought that wouldn’t\n",
         "ever end!\r",
@@ -472,25 +472,25 @@
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_062",
+      "id": "PokemonMansion_Text_SaturnArrives",
       "en_US": [
         "Hm? Who are you children?\n",
         "Where are the grunts I left?\r"
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_063",
+      "id": "PokemonMansion_Text_SaturnOrdersBacklotAlong",
       "en_US": "Come along, Mr. Backlot.\r"
     },
     {
-      "id": "PokemonMansion_Text_Imported_064",
+      "id": "PokemonMansion_Text_BacklotMournsMansion",
       "en_US": [
         "Backlot: Yes, yes, I suppose I must...\n",
         "Ah... My poor Pokémon Mansion...\r"
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_065",
+      "id": "PokemonMansion_Text_SaturnRecognizesPlayer",
       "en_US": [
         "You... I recognise your face!\r",
         "You’re the child who raided the\n",
@@ -500,14 +500,14 @@
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_066",
+      "id": "PokemonMansion_Text_SaturnOrdersBacklotToFight",
       "en_US": [
         "Come, Mr. Backlot. You’ll help me eject\n",
         "these children from your home, yes?\r"
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_067",
+      "id": "PokemonMansion_Text_BacklotReluctantlyAgrees",
       "en_US": [
         "Backlot: Ahh! I would prefer not...\n",
         "But I suppose I must...\r",
@@ -516,7 +516,7 @@
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_068",
+      "id": "PokemonMansion_Text_RivalOffersToTeamUp",
       "en_US": [
         "{STRVAR_1 3, 0, 0}: OK, {STRVAR_1 3, 1, 0}, no problem!\n",
         "Let’s team up and win this!\r",
@@ -525,7 +525,7 @@
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_069",
+      "id": "PokemonMansion_Text_SaturnRetreats",
       "en_US": [
         "Gah! What makes you so tough?\r",
         "Not to mention this old man is\n",
@@ -536,7 +536,7 @@
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_070",
+      "id": "PokemonMansion_Text_RivalRunsToSolaceon",
       "en_US": [
         "{STRVAR_1 3, 0, 0}: There, {STRVAR_1 3, 1, 0}, all sorted!\n",
         "Now it’s time to dash!\r",
@@ -547,7 +547,7 @@
       ]
     },
     {
-      "id": "PokemonMansion_Text_Imported_071",
+      "id": "PokemonMansion_Text_BacklotRewardsPlayerWithEgg",
       "en_US": [
         "Backlot: That friend of yours takes\n",
         "off very quickly, doesn’t he?\r",

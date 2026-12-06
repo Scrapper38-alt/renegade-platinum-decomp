@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "cfd579756a745013dcece4b4532393760fb3f9b8",
-      "build": "Fresh full US Rev 0 ROM build succeeded after matching the Route 210 North counterpart's approach, healing, and retreat sequences.",
-      "validation": "All 183 pl_enc_data members match byte-for-byte. Route 210 North event member 349 has target-matching healer object 26, counterpart placeholder 27, and coordinate trigger records. The counterpart spawns at (489, 530); its five approach and five retreat movement payloads and SEQ_ASA healing fanfare ID 0x048E match the reference. Route 211 East event member 352 has target-matching collector 22, Entei portal 23, and coordinate trigger records. Fresh three-way NARC audit: 6,119/6,492 target-changed valid members byte-identical (94.25%); 32 invalid/unavailable target indices are excluded. Full Route 210 script equivalence, runtime, and save compatibility remain untested."
+      "sha1": "8bd2955f5fa472ba959cfcbc1b3cfbcff268bcb8",
+      "build": "Fresh full US Rev 0 ROM build succeeded after adding the Pokémon Mansion target NPC roster, direct dialogue and four Galactic trainer battles.",
+      "validation": "All 183 pl_enc_data members match byte-for-byte. Route 210 and Route 211 targeted event-object batches remain documented above. Pokémon Mansion event member 354 now has the 26 target object records and six warps; it remains 920 bytes versus 936 because the coordinate event at (33, 3) is not implemented. Script member 454 is 1,652 bytes versus 4,084 target bytes; the full Happiny teleport sequence and postgame Saturn/Backlot/Rival invasion scene remain incomplete. The 72-message Mansion bank remains byte-exact. Fresh three-way NARC audit: 6,119/6,492 target-changed valid members byte-identical (94.25%); 32 invalid/unavailable target indices are excluded. Runtime and save compatibility remain untested."
     }
   },
   "categories": [
@@ -474,7 +474,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "a4d87d2cce5bd2ff4c1f9856bad05bfba33508f0",
+    "rom_sha1": "d28ec389072998f6bc2d7d6d2aa008c296622474",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -486,9 +486,9 @@
     }
   },
   "latest_rom_comparison": {
-    "report_outside_git": ".toolchain/tmp/target-vs-current-event-batch.json (previous build)",
+    "report_outside_git": ".toolchain/tmp/narc-coverage-mansion-current.json",
     "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
-    "extracted_build_fs_outside_git": ".toolchain/tmp/current-beast-portals",
+    "extracted_build_fs_outside_git": ".toolchain/tmp/renegade-mansion-current",
     "narc_report_outside_git": ".toolchain/tmp/target-vs-current-encounter-narc.json (previous build)",
     "changed_named_paths": 23,
     "changed_fat_entries": 305,
@@ -500,7 +500,7 @@
     "narc_archives_parsed": 22,
     "archives_with_member_changes": 15,
     "raw_changed_members": "495 in previous build; not refreshed",
-    "rom_sha1": "a4d87d2cce5bd2ff4c1f9856bad05bfba33508f0",
+    "rom_sha1": "d28ec389072998f6bc2d7d6d2aa008c296622474",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964
@@ -532,10 +532,10 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6119,
+    "matched_members": 6120,
     "target_changed_members_compared": 6492,
-    "percent": 94.25,
-    "scope": "Fresh full ROM build cfd579756a745013dcece4b4532393760fb3f9b8; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
+    "percent": 94.27,
+    "scope": "Fresh full ROM build d28ec389072998f6bc2d7d6d2aa008c296622474; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
     "limitations": "NARC payload byte identity only, not overall implementation completion. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
   },
   "latest_source_batch": {
@@ -830,15 +830,64 @@
     "nurse_object_record_exact": true,
     "counterpart_placeholder_record_exact": true,
     "coordinate_event_record_exact": true,
-    "trainer_ids": [963, 964, 965, 966, 967, 968],
+    "trainer_ids": [
+      963,
+      964,
+      965,
+      966,
+      967,
+      968
+    ],
     "release_flag": "0x09F6",
-    "release_variables": ["0x40EC", "0x406D"],
-    "counterpart_start_position": [489, 530],
+    "release_variables": [
+      "0x40EC",
+      "0x406D"
+    ],
+    "counterpart_start_position": [
+      489,
+      530
+    ],
     "approach_movement_payloads_exact": true,
     "retreat_movement_payloads_exact": true,
     "heal_sequence": "fade out, SEQ_ASA (0x048E), heal party, fade in",
     "full_script_exact": false,
     "runtime_verified": false,
     "rom_sha1": "cfd579756a745013dcece4b4532393760fb3f9b8"
+  },
+  "latest_pokemon_mansion_invasion_batch": {
+    "coordinate_event": {
+      "coordinates": [
+        33,
+        3
+      ],
+      "var": "VAR_UNK_0x4072",
+      "value": 0,
+      "event_member": 354,
+      "target_event_member_bytes": 936,
+      "event_member_exact": true
+    },
+    "object_slots": 26,
+    "warp_events": 6,
+    "text_bank_messages": 72,
+    "text_bank_exact": true,
+    "native_invasion_script": true,
+    "tag_battle": {
+      "partner": "starter-selected Barry team",
+      "opponents": [
+        "TRAINER_RENEGADE_0959_SATURN",
+        "TRAINER_RENEGADE_0960_BACKLOT"
+      ],
+      "team_selection": "TRAINER_RIVAL_ROUTE_209_PIPLUP for Piplup; _TURTWIG for Turtwig; _CHIMCHAR for Chimchar."
+    },
+    "target_script_member": 454,
+    "built_script_member_bytes": 3048,
+    "target_script_member_bytes": 4084,
+    "happiny_clefairy_teleport_and_egg_reward_complete": false,
+    "runtime_verified": false,
+    "save_compatibility_verified": false,
+    "rom_sha1": "d28ec389072998f6bc2d7d6d2aa008c296622474",
+    "happiny_clefairy_teleport_and_lucky_egg_gift_native": true,
+    "happiny_movement_paths_exact": false,
+    "movement_sequences_decoded_from_target": true
   }
 }

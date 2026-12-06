@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `cfd579756a745013dcece4b4532393760fb3f9b8`.
+- Current full US Rev 0 ROM build SHA-1: `d28ec389072998f6bc2d7d6d2aa008c296622474`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -345,3 +345,10 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 - Added the target healer at local object 26, the variable-graphics counterpart placeholder at 27, and the coordinate trigger at (480, 528), gated by `VAR_UNUSED_0x406D == 0`. Both object records and the coordinate event record match target bytes exactly.
 - Added Dawn/Lucas branches and the starter-specific target team IDs 963–968. The counterpart spawns at (489, 530), then uses five position-specific approach paths; all five movement payloads match the target bytes. Both branches use the target fade/heal/fanfare sequence (`SEQ_ASA`, ID 0x048E). After victory it follows one of five target-matching retreat paths, then sets `VAR_UNUSED_0x40EC`, `VAR_UNUSED_0x406D`, and `FLAG_UNK_0x09F6`, releasing the Route 211 collector.
 - Full build succeeded (SHA-1 `cfd579756a745013dcece4b4532393760fb3f9b8`). The full Route 210 event and script archive members still differ overall, so complete control-flow equivalence and runtime behavior remain unverified. Honey-tree (20/20), hidden-item (257 records / 534 maps), and visible-item assignment (327) checks passed in the previous source batch; the latest script build's three-way NARC coverage remains 6,119/6,492 = 94.25%, with 373 valid members differing and 32 unavailable indices excluded. This is not an overall completion percentage.
+
+
+## Pokémon Mansion NPC and dialogue batch
+
+The Mansion source now contains all 26 target object slots, six warps, direct dialogue and four Galactic trainer battles (Renegade trainer records 955–958). The 72-entry Mansion text bank is byte-identical to target. The target coordinate trigger at (33, 3), gated by `VAR_UNK_0x4072 == 0`, is now implemented; event archive member 354 matches the target byte-for-byte at 936 bytes. Native scripts now include the Happiny/Clefairy teleport cutscene and Lucky Egg gift, plus the Barry/Saturn/Backlot invasion dialogue and a starter-selected Barry tag battle against Saturn and Backlot with win/loss handling and story flags. The built script archive member 454 is 3,048 bytes versus 4,084 target bytes: the overall member remains 3,048 bytes versus 4,084 target bytes; remaining differences are script control flow and supporting handlers. No emulator or save migration validation has been performed.
+
+The full ROM build succeeded with SHA-1 `d28ec389072998f6bc2d7d6d2aa008c296622474`. The fresh NARC audit matches 6,120/6,492 valid target-changed members (**94.27%**); 32 unavailable/invalid target indices are excluded. This is a NARC payload identity metric, not overall implementation completion.

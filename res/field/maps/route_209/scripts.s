@@ -40,7 +40,6 @@ Route209_PokefanM:
 Route209_HallowedTower:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
-    GoToIfEq VAR_HALLOWED_TOWER_STATE, 1, Route209_CheckSpiritombCounter
     CheckItem ITEM_ODD_KEYSTONE, 1, VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, Route209_ThereIsABrokenTower
     Message Route209_Text_UseTheOddKeystone
@@ -53,12 +52,10 @@ Route209_HallowedTower:
 Route209_UseOddKeystone:
     BufferPlayerName 0
     Message Route209_Text_PlayerUsedTheOddKeystone
-    WaitButton
-    RemoveItem ITEM_ODD_KEYSTONE, 1, VAR_RESULT
-    SetVar VAR_HALLOWED_TOWER_STATE, 1
     CloseMessage
-    ReleaseAll
-    End
+    RemoveItem ITEM_ODD_KEYSTONE, 1, VAR_RESULT
+    WaitTime 30, VAR_RESULT
+    GoTo Route209_EncounterSpiritomb
 
 Route209_CheckSpiritombCounter:
     GetSpiritombCounter VAR_RESULT
@@ -75,11 +72,9 @@ Route209_EncounterSpiritomb:
     Message Route209_Text_SpiritombCry
     WaitCry
     CloseMessage
-    StartWildBattle SPECIES_SPIRITOMB, 25
+    StartWildBattle SPECIES_SPIRITOMB, 30
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, Route209_BlackOut
-    SetVar VAR_HALLOWED_TOWER_STATE, 0
-    ClearSpiritombCounter
     End
 
 Route209_BlackOut:

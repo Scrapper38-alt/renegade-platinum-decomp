@@ -13,7 +13,7 @@
 - The latest Fairy batch closes the previous personal-record type-byte gap: all 508 records now match the target exactly. It also adds native Fairy behavior and Pokédex/Battle Hall presentation.
 - The rebuilt `resource/eng/zukan/zukan.narc` contains all 130 target members; only members 88, 89, and 90 (Fairy icon, cell, and animation data) differ from the target archive. `git diff --check` passes.
 - The rebuilt wild encounter archive contains all 183 target members. All encounter values match; one route 217 entry has 44 trailing zero bytes omitted in the target archive, which the verifier normalizes as padding.
-- Current ROM target rebuilt successfully with the task-local Fedora toolchain and hashes to `907d42d726f2636c753ed6f3f7df8e997641096c`.
+- Current ROM target rebuilt successfully with the task-local Fedora toolchain and hashes to `da75db83e5de46f00a9172cde6675f2d43eb363c`.
 - Focused checks: all 508 personal records match target and have zero hatch cycles; 508 learnsets, 508 evolution records, 471 move data records, 501 move effect scripts, 468 move names, 468 descriptions, and 501 animations match exactly. All 183 wild encounter records match semantically (182 byte-exact; one differs only by 44 omitted trailing zero bytes).
 - All four NPC trade records (species, requested species, held item, IVs, personality) now match target byte-for-byte. The target nicknames Gaia, Macaw, Sting, and Foppa are in native trade text inputs; moved trade placement and obedience behavior remain unverified. All 1,066 trainer headers and active party payloads match target. The remaining 75 raw `trpoke` member differences are unused/trailing bytes and empty-party padding. Trainer nature is not represented in the native schema, and some target trainer message data remains empty.
 - All 446 `pl_item_data.narc` records match target. Ten replacement item icons have matching decompressed image pixels and palette colors, though generated headers/padding differ.
@@ -69,50 +69,55 @@ Finish remaining item/NPC/event and availability changes; audit Pokédex encount
 
 - Target event member 407 (308 bytes) and text bank member 571 (4,194 bytes) match byte-for-byte.
 - Script member 1070 is 776 bytes in the build and 706 bytes in the target. Target bytecode gives Miracle Seed, Charcoal, and Mystic Water with Chikorita, Cyndaquil, and Totodile, respectively; it also has extra confirmation sounds, a farewell message, and screen fades around NPC removal. These steps have now been added to the native script.
-- Current ROM SHA-1: `907d42d726f2636c753ed6f3f7df8e997641096c`. No emulator test has been done.
+- Current ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`. No emulator test has been done.
 
 The Floaroma reporter nickname flow now increments `RECORD_POKEMON_NICKNAMED` when the naming screen reports a nickname, matching the target command sequence. Runtime behavior remains untested.
 
 
 ## Oreburgh Pokémon Center Reporter
 
-The reporter quiz and Helen battle give Treecko, Torchic, and Mudkip at level 10 with Miracle Seed, Charcoal, and Mystic Water. Target event member 47 (404 bytes) and text bank 68 (8,176 bytes) match byte-for-byte; script member 53 is 1,076 bytes in the build versus 1,054 in the target. Runtime and script equivalence remain unverified. Target save migration text is imported, but its behavior has not been reconstructed. ROM SHA-1: `907d42d726f2636c753ed6f3f7df8e997641096c`.
+The reporter quiz and Helen battle give Treecko, Torchic, and Mudkip at level 10 with Miracle Seed, Charcoal, and Mystic Water. Target event member 47 (404 bytes) and text bank 68 (8,176 bytes) match byte-for-byte; script member 53 is 1,076 bytes in the build versus 1,054 in the target. Runtime and script equivalence remain unverified. Target save migration text is imported, but its behavior has not been reconstructed. ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`.
 
 
 ## Jubilife Pokémon Center Reporter
 
-The reporter quiz and Kayla battle award Bulbasaur, Charmander, and Squirtle at level 5 with Miracle Seed, Charcoal, and Mystic Water. Message bank 26 matches the target byte-for-byte (7,802 bytes). Event member 5 now matches the target at 372 bytes after adding the legacy save migration NPC; script member 5 is 1,252 versus 1,196 bytes. Runtime, save migration, and script equivalence remain unverified. ROM SHA-1: `907d42d726f2636c753ed6f3f7df8e997641096c`.
+The reporter quiz and Kayla battle award Bulbasaur, Charmander, and Squirtle at level 5 with Miracle Seed, Charcoal, and Mystic Water. Message bank 26 matches the target byte-for-byte (7,802 bytes). Event member 5 now matches the target at 372 bytes after adding the legacy save migration NPC; script member 5 is 1,252 versus 1,196 bytes. Runtime, save migration, and script equivalence remain unverified. ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`.
 
 The Jubilife legacy save migration NPC and target flag/item checks and variable updates are source-implemented. Event member 5 matches exactly; migration behavior and save compatibility still require actual save and emulator testing.
 
 
 ## Sandgem research lab starter gifts
 
-Rowan's briefcase now offers the two Sinnoh starters not originally selected, with party capacity checks and nickname prompts. Target event member 401 (340 bytes) and message bank 565 (21,448 bytes) match byte-for-byte; script member 1064 is 2,756 bytes versus 2,960 in the target. Rowan's full movement sequence and behavior on full parties need runtime and semantic verification. ROM SHA-1: `907d42d726f2636c753ed6f3f7df8e997641096c`.
+Rowan's briefcase now offers the two Sinnoh starters not originally selected, with party capacity checks and nickname prompts. Target event member 401 (340 bytes) and message bank 565 (21,448 bytes) match byte-for-byte; script member 1064 is 2,756 bytes versus 2,960 in the target. Rowan's full movement sequence and behavior on full parties need runtime and semantic verification. ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`.
 
 
 ## Twinleaf Eevee gift
 
-Mom's Poké Ball now offers a level-5 Eevee after the journal sequence, with party capacity and nickname handling. Target event member 393 (296 bytes) and message bank 557 (12,116 bytes) match byte-for-byte; script member 1055 is 2,796 versus 2,740 target bytes. The target also omits the original doorway coordinate event; the source event was removed to match. Early progression, gift behavior, and script equivalence remain untested in an emulator. ROM SHA-1: `907d42d726f2636c753ed6f3f7df8e997641096c`.
+Mom's Poké Ball now offers a level-5 Eevee after the journal sequence, with party capacity and nickname handling. Target event member 393 (296 bytes) and message bank 557 (12,116 bytes) match byte-for-byte; script member 1055 is 2,796 versus 2,740 target bytes. The target also omits the original doorway coordinate event; the source event was removed to match. Early progression, gift behavior, and script equivalence remain untested in an emulator. ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`.
 
 
 ## Eterna Galactic Building Porygon gift
 
-A target-placed Poké Ball now offers Porygon at level 22, including refusal, party-full and nickname paths. Target event member 74 (316 bytes) and message bank 95 (2,766 bytes) match byte-for-byte; script member 82 is 732 bytes versus 678 target bytes. Runtime, Jupiter progression, and script equivalence remain unverified. ROM SHA-1: `907d42d726f2636c753ed6f3f7df8e997641096c`.
+A target-placed Poké Ball now offers Porygon at level 22, including refusal, party-full and nickname paths. Target event member 74 (316 bytes) and message bank 95 (2,766 bytes) match byte-for-byte; script member 82 is 732 bytes versus 678 target bytes. Runtime, Jupiter progression, and script equivalence remain unverified. ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`.
 
 
 ## Pastoria Lapras gift
 
-The Socialite in Pastoria North House offers level-35 Lapras holding NeverMeltIce, with refusal, party-full, retry, and nickname handling. Target event member 129 (156 bytes) and message bank 141 (2,950 bytes) match byte-for-byte; script member 134 is 340 bytes versus 362 target bytes. Runtime and script equivalence remain unverified. ROM SHA-1: `907d42d726f2636c753ed6f3f7df8e997641096c`.
+The Socialite in Pastoria North House offers level-35 Lapras holding NeverMeltIce, with refusal, party-full, retry, and nickname handling. Target event member 129 (156 bytes) and message bank 141 (2,950 bytes) match byte-for-byte; script member 134 is 340 bytes versus 362 target bytes. Runtime and script equivalence remain unverified. ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`.
 
 
 ## Eterna fossil gifts
 
-The Underground Man's house now has the fossil scientist and Dig TM NPC. The scientist grants three each of six fossils and one Old Amber, then offers TM80 x99 after seeing Aerodactyl; the other NPC grants TM28 x99. Target event member 83 (260 bytes) and message bank 105 (24,764 bytes) match byte-for-byte; script member 92 is 2,220 versus 2,260 target bytes. The target's item-grant commands and quantities are preserved; full-bag behavior and runtime equivalence remain untested. ROM SHA-1: `907d42d726f2636c753ed6f3f7df8e997641096c`.
+The Underground Man's house now has the fossil scientist and Dig TM NPC. The scientist grants three each of six fossils and one Old Amber, then offers TM80 x99 after seeing Aerodactyl; the other NPC grants TM28 x99. Target event member 83 (260 bytes) and message bank 105 (24,764 bytes) match byte-for-byte; script member 92 is 2,220 versus 2,260 target bytes. The target's item-grant commands and quantities are preserved; full-bag behavior and runtime equivalence remain untested. ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`.
 
 
 ## Oreburgh Steven and Beldum
 
-Steven now offers level-10 Beldum and has source flows for his discussion menu, Magma Stone/Soul Dew exchange, legendary titan requests, orb rewards, and postgame battle. Target event member 63 (60 bytes) and message bank 84 (11,228 bytes) match byte-for-byte; script member 70 is 764 versus 936 target bytes. The quest menu, item substitutions, gates, interactions with legendary events, and runtime behavior require semantic and emulator validation. ROM SHA-1: `907d42d726f2636c753ed6f3f7df8e997641096c`.
+Steven now offers level-10 Beldum and has source flows for his discussion menu, Magma Stone/Soul Dew exchange, legendary titan requests, orb rewards, and postgame battle. Target event member 63 (60 bytes) and message bank 84 (11,228 bytes) match byte-for-byte; script member 70 is 764 versus 936 target bytes. The quest menu, item substitutions, gates, interactions with legendary events, and runtime behavior require semantic and emulator validation. ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`.
 
 Steven’s menu now follows the target’s four entries: General, Quests, Battle, and Nothing. The Magma Stone exchange precedes the Latias/Latios and titan quests under Quests. Runtime verification remains outstanding.
+
+
+## Route 209 Spiritomb
+
+Using an Odd Keystone at Hallowed Tower now starts a level-30 Spiritomb battle after a short pause, without the original Underground interaction counter, as in the target command sequence. Script member 441 remains 708 bytes versus 1,368 target bytes; other Route 209 changes remain incomplete. Runtime and repeat encounters have not been tested. ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`.

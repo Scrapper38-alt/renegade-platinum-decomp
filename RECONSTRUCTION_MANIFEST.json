@@ -34,9 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "d5579f2a73cc50f97eeeb0a19ad4c6124514755b",
-      "build": "Full US Rev 0 ROM build succeeded after the Snowpoint Temple 1F script-table correction.",
-      "validation": "Fresh scoped NARC audit: 6236/6492 valid target-changed members are byte-identical (96.06%); 256 differ and 32 unavailable target entries are excluded. Snowpoint Temple 1F script member 312 matches all 47 target bytes."
+      "sha1": "e8bce5390f2231517c5e5cb20d8fd1e39888e2b1",
+      "build": "Full US Rev 0 build succeeded after the Route 230 Luna event batch."
     }
   },
   "categories": [
@@ -488,34 +487,37 @@
     }
   },
   "latest_rom_comparison": {
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-snowpoint-temple-1f.json",
-    "rom_sha1": "d5579f2a73cc50f97eeeb0a19ad4c6124514755b",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route230-luna.json",
+    "rom_sha1": "e8bce5390f2231517c5e5cb20d8fd1e39888e2b1",
     "full_rom_build": true,
-    "matched_members": 6236,
+    "matched_members": 6238,
     "compared_members": 6492,
-    "percent": 96.06,
-    "mismatched_members": 256,
+    "percent": 96.09,
+    "mismatched_members": 254,
     "invalid_or_unavailable_target_indices_excluded": 32
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6236,
+    "matched_members": 6238,
     "target_changed_members_compared": 6492,
-    "percent": 96.06,
-    "scope": "Fresh US Rev 0 build d5579f2a73cc50f97eeeb0a19ad4c6124514755b compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 256 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.09,
+    "scope": "Fresh US Rev 0 build e8bce5390f2231517c5e5cb20d8fd1e39888e2b1 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 254 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "snowpoint_temple_1f_script_entry",
-    "rom_sha1": "d5579f2a73cc50f97eeeb0a19ad4c6124514755b",
-    "source": "res/field/maps/snowpoint_temple_1f/scripts.s",
-    "target_script_member": 312,
-    "built_bytes": 47,
-    "target_bytes": 47,
-    "script_member_exact": true,
+    "name": "route_230_luna_battle_event",
+    "rom_sha1": "e8bce5390f2231517c5e5cb20d8fd1e39888e2b1",
+    "source": [
+      "res/field/maps/route_230/events.json",
+      "res/field/maps/route_230/scripts.s"
+    ],
+    "target_event_member": 449,
+    "event_member_exact": true,
+    "target_script_member": 1123,
+    "script_member_exact": false,
     "runtime_verified": false,
     "save_compatibility_verified": false,
-    "notes": "Added the third ScriptEntry and ScrCmd_29F 1 body; the map event member was already exact."
+    "notes": "Added target Luna object and imported-text battle handler using trainer 1028. Moon Badge reward semantics and exact script payload remain unverified."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -827,12 +829,12 @@
     "save_compatibility_verified": false
   },
   "audit_report_outside_git": {
-    "path": ".toolchain/tmp/narc-coverage-after-snowpoint-temple-1f.json",
-    "matched_members": 6236,
+    "path": ".toolchain/tmp/narc-coverage-after-route230-luna.json",
+    "matched_members": 6238,
     "compared_members": 6492,
-    "mismatched_members": 256,
+    "mismatched_members": 254,
     "excluded_unavailable_target_members": 32,
-    "percent": 96.06
+    "percent": 96.09
   },
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",

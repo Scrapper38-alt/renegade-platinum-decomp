@@ -450,3 +450,8 @@ Removed source-only object events from the 18 Turnback Cave pillar rooms while p
 ### Snowpoint Temple 1F script entry
 
 Added the third target script entry, including `LockAll; ScrCmd_29F 1; ReleaseAll; End`; script member 312 now matches all 47 bytes. The event member was already exact. Build SHA-1 `d5579f2a73cc50f97eeeb0a19ad4c6124514755b`. Scoped exact changed-NARC coverage is 6,236/6,492 (**96.06%**), with 256 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-temple-1f.json`.
+
+
+## Route 230 Luna battle event
+
+Luna is present at `(729,432)` with the target east-facing direction, `ACE_TRAINER_SNOW_F` graphics, and script slot. Event member 449 matches byte-for-byte. The new source handler uses imported Route 230 dialogue and Renegade trainer 1028, with win/loss and post-battle branches. Script member 1123 is still non-identical; runtime behavior and Moon Badge reward semantics are not verified. Full US Rev 0 build succeeded; SHA-1 `e8bce5390f2231517c5e5cb20d8fd1e39888e2b1`. Scoped exact changed-NARC coverage is 6,238/6,492 (**96.09%**), with 254 valid mismatches remaining and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route230-luna.json`.

@@ -238,3 +238,8 @@ Two target-positioned triggers invoke an immediate level-12 encounter with the t
 ## Honey tree map batch
 
 Twenty additional immediate honey encounters are represented in native map sources, with target species rolls and levels and two target-positioned triggers per tree. A reusable verifier checks these values and trigger bindings against the reference; runtime and complete script equivalence remain unverified. With Route 205 South the implementation covers 21 trees. Scoped NARC coverage: 6,104/6,492 (94.02%), not overall completion.
+
+
+## Visible item assignment reconstruction
+
+The target visible-item script assignments are reproduced in native source: 110 assignments changed, including 57 quantity changes from 1 to 99. All 327 built assignments and full script member 404 match the target byte-for-byte. Placement, other reward scripts and runtime behavior remain to be verified. Scoped NARC coverage: 6,105/6,492 (94.04%), not total completion.

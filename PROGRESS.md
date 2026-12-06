@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `633692e12a025565c7cb77de92072be29a435eee`.
+- Current full US Rev 0 ROM build SHA-1: `ba898384511baab572345eaffed0515514341c31`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -263,3 +263,10 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 - Reconstructed immediate honey encounters for 20 additional maps using target script entries: each source script preserves its target species roll order, level, messages, consumption, cry, battle command, flag clear and two target-positioned triggers. Including Route 205 South, 21 trees are represented. Eterna Forest Outside has the fixed level-15 Beedrill encounter.
 - `tools/renegade/honey_tree_reference.json` records extracted source values and `verify_honey_trees.py` re-reads reference script bytes, source data and built event archive. The verifier passed for all 20 new trees and 40 triggers; eight maps have different local script indices because other target scripts remain incomplete. Exact full script equivalence and emulator behavior are unverified.
 - Full build succeeded (SHA-1 `633692e12a025565c7cb77de92072be29a435eee`). Three-way NARC coverage is 6,104/6,492 = 94.02%; 388 valid members differ and 32 unavailable target indices are excluded. This metric is not overall completion.
+
+
+## Visible item script assignments
+
+- Imported 110 changed item/quantity assignments from target `scr_seq.narc` member 404 into `res/field/scripts/visible_items.s`. Among them, 57 change a one-item quantity to 99 and 53 retain the quantity while changing the item. Existing script labels remain stable.
+- `tools/renegade/import_visible_items.py` reproduces and checks all 327 target assignments. After a successful full build, all 327 compiled assignments and the complete 8,396-byte visible-item script member match target bytes. Map item placement, hidden items, other item rewards and runtime remain separate unfinished work.
+- ROM SHA-1 `ba898384511baab572345eaffed0515514341c31`; fresh three-way NARC coverage 6,105/6,492 = 94.04%, 387 comparable mismatches and 32 unavailable target entries excluded. This is not a total completion percentage.

@@ -223,3 +223,8 @@ Target script entry 11 was decoded to verify Honey consumption, random distribut
 ## Honey tree map batch
 
 Full ROM build succeeded (SHA-1 `633692e12a025565c7cb77de92072be29a435eee`). `python3 tools/renegade/verify_honey_trees.py ../reference-material/rom-diff/target-filesystem` verified species roll order, levels, dialogue IDs, target coordinates, and compiled trigger indices for 20/20 additional trees. Eight source maps use different script indices from the target because other scripts are not yet reconstructed. This does not verify full script behavior, battle flow or emulator runtime. Scoped NARC audit: 6,104/6,492 = 94.02%; 388 mismatches and 32 unavailable target indices excluded.
+
+
+## Visible item assignments
+
+The full ROM build succeeded (SHA-1 `ba898384511baab572345eaffed0515514341c31`). All 327 target visible-item assignments match the built assignments; the complete `scr_seq.narc` member 404 is byte-identical (8,396 bytes). The importer check reports zero residual source mismatches. This does not verify map placements, hidden items, other gifts or gameplay runtime. NARC audit: 6,105/6,492 = 94.04%, 387 mismatches and 32 invalid/unavailable indices excluded.

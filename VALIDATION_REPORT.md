@@ -13,7 +13,7 @@
 - The latest Fairy batch closes the previous personal-record type-byte gap: all 508 records now match the target exactly. It also adds native Fairy behavior and Pokédex/Battle Hall presentation.
 - The rebuilt `resource/eng/zukan/zukan.narc` contains all 130 target members; only members 88, 89, and 90 (Fairy icon, cell, and animation data) differ from the target archive. `git diff --check` passes.
 - The rebuilt wild encounter archive contains all 183 target members. All encounter values match; one route 217 entry has 44 trailing zero bytes omitted in the target archive, which the verifier normalizes as padding.
-- Current ROM target rebuilt successfully with the task-local Fedora toolchain and hashes to `bc2c32599731a683ae1ec17d80c8486ade2b6c60`.
+- Current ROM target rebuilt successfully with the task-local Fedora toolchain and hashes to `cf9caf00199daae5c493670e2264fb93be23711e`.
 - Focused checks: all 508 personal records match target and have zero hatch cycles; 508 learnsets, 508 evolution records, 471 move data records, 501 move effect scripts, 468 move names, 468 descriptions, and 501 animations match exactly. All 183 wild encounter records match semantically (182 byte-exact; one differs only by 44 omitted trailing zero bytes).
 - All four NPC trade records (species, requested species, held item, IVs, personality) now match target byte-for-byte. The target nicknames Gaia, Macaw, Sting, and Foppa are in native trade text inputs; moved trade placement and obedience behavior remain unverified. All 1,066 trainer headers and active party payloads match target. The remaining 75 raw `trpoke` member differences are unused/trailing bytes and empty-party padding. Trainer nature is not represented in the native schema, and some target trainer message data remains empty.
 - All 446 `pl_item_data.narc` records match target. Ten replacement item icons have matching decompressed image pixels and palette colors, though generated headers/padding differ.
@@ -129,3 +129,11 @@ Using an Odd Keystone at Hallowed Tower now starts a level-30 Spiritomb battle a
 - `fielddata/script/scr_seq.narc` member 337 is 109 bytes in the target and 112 bytes in the build. Bytecode is not an exact match and behavior has not been run in an emulator.
 - The rebuilt ROM succeeded with SHA-1 `bc2c32599731a683ae1ec17d80c8486ade2b6c60. The fresh full-ROM diff reports 25 changed named paths, 306 FAT entries, ARM7 equal, ARM9/overlays unequal; 24 changed NARC archives parsed, 19 contain changes and 1,024 members differ.
 - A scoped byte-exact measure finds 5,622 of the 6,491 NARC members changed from clean Platinum to the target reproduced exactly (86.61%, across 26 parsable archives). This excludes non-NARC files, ARM9/overlays, malformed or unavailable members, semantic equivalence, and runtime checks. It is not an overall Renegade Platinum completion percentage.
+
+
+## Pokémon obedience rule
+
+- Source `BattleControllerPlayer_CheckObedience` now always returns `OBEY_CHECK_SUCCESS`; the vanilla badge/level-based obedience failure and move-interruption paths are disabled for player Pokémon.
+- The official v1.3.0 changelog states that traded Pokémon obey regardless of badges. This is implemented at the shared check, so the broader behavior also applies to every player Pokémon, as the release notes describe.
+- The build succeeded with SHA-1 `cf9caf00199daae5c493670e2264fb93be23711e. The ROM-level path/overlay summary is unchanged (25 named paths, 306 FAT entries; ARM7 equal, ARM9 and overlays differ); no emulator battle test has been run.
+- The NARC-only byte-exact measure remains 5,622/6,491 target-changed members (86.61%); the engine change is not represented in that metric.

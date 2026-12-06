@@ -2095,11 +2095,9 @@ enum ObedienceCheckResult {
 };
 
 /**
- * @brief Check if the attacking battler obeys its trainer.
+ * @brief Renegade Platinum allows every player Pokémon to obey its trainer.
  *
- * If the obedience check is failed, then nextSeq will be populated with an
- * interjecting subroutine sequence that should be invoked instead of the
- * move that its trainer chose.
+ * The retail obedience failure sequence is disabled in this reconstruction.
  *
  * @param battleSys
  * @param battleCtx
@@ -2108,120 +2106,11 @@ enum ObedienceCheckResult {
  */
 static int BattleControllerPlayer_CheckObedience(BattleSystem *battleSys, BattleContext *battleCtx, int *nextSeq)
 {
-    int rand1, rand2; // must be defined up here to match
-    u8 maxLevel = 0;
-    u32 battleType = BattleSystem_GetBattleType(battleSys);
-    TrainerInfo *trInfo = BattleSystem_GetTrainerInfo(battleSys, 0);
-
-    // These separate sentinels do not match if chained into a single sentinel
-    if (battleType & BATTLE_TYPE_FRONTIER_LINK) {
-        return OBEY_CHECK_SUCCESS;
-    }
-    if (BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker)) {
-        return OBEY_CHECK_SUCCESS;
-    }
-    if ((battleType & BATTLE_TYPE_AI)
-        && BattleSystem_GetBattlerType(battleSys, battleCtx->attacker) == BATTLER_TYPE_PLAYER_SIDE_SLOT_2) {
-        return OBEY_CHECK_SUCCESS;
-    }
-    if (BattleSystem_TrainerIsOT(battleSys, battleCtx) == TRUE) {
-        return OBEY_CHECK_SUCCESS;
-    }
-    if (Battler_CanPickCommand(battleCtx, battleCtx->attacker) == FALSE) {
-        return OBEY_CHECK_SUCCESS;
-    }
-    if (battleCtx->moveCur == MOVE_BIDE && (battleCtx->battleStatusMask & SYSCTL_LAST_OF_MULTI_TURN)) {
-        return OBEY_CHECK_SUCCESS;
-    }
-    if (TrainerInfo_BadgeCount(trInfo) >= 8) {
-        return OBEY_CHECK_SUCCESS;
-    }
-
-    maxLevel = 10;
-    if (TrainerInfo_BadgeCount(trInfo) >= 2) {
-        maxLevel = 30;
-    }
-    if (TrainerInfo_BadgeCount(trInfo) >= 4) {
-        maxLevel = 50;
-    }
-    if (TrainerInfo_BadgeCount(trInfo) >= 6) {
-        maxLevel = 70;
-    }
-
-    if (ATTACKING_MON.level <= maxLevel) {
-        return OBEY_CHECK_SUCCESS;
-    }
-
-    rand1 = ((BattleSystem_RandNext(battleSys) & 0xFF) * (ATTACKING_MON.level + maxLevel)) >> 8;
-    if (rand1 < maxLevel) {
-        return OBEY_CHECK_SUCCESS;
-    }
-
-    if (battleCtx->moveCur == MOVE_RAGE) {
-        ATTACKING_MON.statusVolatile &= ~VOLATILE_CONDITION_RAGE;
-    }
-
-    if ((ATTACKING_MON.status & MON_CONDITION_SLEEP)
-        && (battleCtx->moveCur == MOVE_SNORE || battleCtx->moveCur == MOVE_SLEEP_TALK)) {
-        *nextSeq = subscript_disobey_while_asleep;
-        return OBEY_CHECK_DO_NOTHING;
-    }
-
-    rand1 = ((BattleSystem_RandNext(battleSys) & 0xFF) * (ATTACKING_MON.level + maxLevel)) >> 8;
-    if (rand1 < maxLevel) {
-        rand1 = BattleSystem_CheckInvalidMoves(battleSys, battleCtx, battleCtx->attacker, FlagIndex(ATTACKER_MOVE_SLOT), CHECK_INVALID_ALL);
-
-        if (rand1 == STRUGGLING_ALL) {
-            *nextSeq = subscript_disobey_do_nothing;
-            return OBEY_CHECK_DO_NOTHING;
-        }
-
-        do {
-            rand2 = BattleSystem_RandNext(battleSys) & 3;
-        } while (rand1 & FlagIndex(rand2));
-
-        ATTACKER_MOVE_SLOT = rand2;
-        battleCtx->moveTemp = ATTACKING_MON.moves[ATTACKER_MOVE_SLOT];
-        battleCtx->moveCur = battleCtx->moveTemp;
-        battleCtx->defender = BattleSystem_Defender(battleSys, battleCtx, battleCtx->attacker, battleCtx->moveTemp, TRUE, 0);
-
-        if (battleCtx->defender == BATTLER_NONE) {
-            ATTACKER_ACTION[BATTLE_ACTION_CHOOSE_TARGET] = BattleSystem_RandomOpponent(battleSys, battleCtx, battleCtx->attacker);
-        } else {
-            ATTACKER_ACTION[BATTLE_ACTION_CHOOSE_TARGET] = battleCtx->defender;
-        }
-
-        *nextSeq = subscript_disobey_orders;
-        battleCtx->multiHitCheckFlags |= SYSCTL_SKIP_OBEDIENCE_CHECK;
-        return OBEY_CHECK_DIFFERENT_MOVE;
-    }
-
-    maxLevel = ATTACKING_MON.level - maxLevel;
-    rand1 = BattleSystem_RandNext(battleSys) & 0xFF;
-    if ((rand1 < maxLevel && (ATTACKING_MON.status & MON_CONDITION_ANY) == FALSE)
-        && Battler_Ability(battleCtx, battleCtx->attacker) != ABILITY_VITAL_SPIRIT
-        && Battler_Ability(battleCtx, battleCtx->attacker) != ABILITY_INSOMNIA
-        && (battleCtx->fieldConditionsMask & FIELD_CONDITION_UPROAR) == FALSE) {
-        *nextSeq = subscript_disobey_sleep;
-        return OBEY_CHECK_DO_NOTHING;
-    }
-
-    rand1 -= maxLevel;
-    if (rand1 < maxLevel) {
-        battleCtx->defender = battleCtx->attacker;
-        battleCtx->msgBattlerTemp = battleCtx->defender;
-
-        battleCtx->hpCalcTemp = CALC_SELF_HIT(MOVE_POUND, 40);
-        battleCtx->hpCalcTemp = BattleSystem_CalcDamageVariance(battleSys, battleCtx, battleCtx->hpCalcTemp);
-        battleCtx->hpCalcTemp *= -1;
-
-        *nextSeq = subscript_disobey_hit_self;
-        battleCtx->battleStatusMask |= SYSCTL_CHECK_LOOP_ONLY_ONCE;
-        return OBEY_CHECK_HIT_SELF;
-    }
-
-    *nextSeq = subscript_disobey_do_nothing;
-    return OBEY_CHECK_DO_NOTHING;
+    // Renegade Platinum disables obedience failures for all player Pokémon.
+    (void)battleSys;
+    (void)battleCtx;
+    (void)nextSeq;
+    return OBEY_CHECK_SUCCESS;
 }
 
 /**

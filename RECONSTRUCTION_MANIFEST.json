@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "bc2c32599731a683ae1ec17d80c8486ade2b6c60",
-      "build": "Current US Rev 0 ROM builds successfully with the task-local Fedora toolchain; latest batch removes the target-inconsistent Old Chateau Rotom encounter locks.",
-      "validation": "Fresh US Rev 0 build succeeded. Full target diff: 25 changed named NitroFS paths, 306 changed FAT entries, ARM7 equal, ARM9 and overlays differ, target/build header revision 1/0. NARC diff parsed 24 changed archives; 19 contain 1,024 differing members. Old Chateau Rotom script member 337 is 109 bytes in target and 112 bytes in build; the source removes caught/daily/time locks and daily/caught flag writes. Emulator validation remains outstanding."
+      "sha1": "cf9caf00199daae5c493670e2264fb93be23711e",
+      "build": "Current US Rev 0 ROM builds successfully with the task-local Fedora toolchain; latest batches reconstruct repeatable Old Chateau Rotom and disable the vanilla obedience failures for player Pokémon.",
+      "validation": "Fresh US Rev 0 build succeeded. Full target diff: 25 changed named NitroFS paths, 306 changed FAT entries, ARM7 equal, ARM9 and overlays differ, target/build header revision 1/0. NARC diff parsed 24 changed archives; 19 contain 1,024 differing members. Old Chateau Rotom member 337 remains 109 bytes target vs 112 build. The native obedience function always returns success. Emulator validation remains outstanding."
     }
   },
   "categories": [
@@ -332,7 +332,8 @@
     "Oreburgh Steven Beldum gift, menu, legendary quest and battle flows added. Event member 63 and text member 84 match target; script member 70 is 776 vs 936 bytes. Quest gates, item substitutions, and runtime unverified. ROM SHA-1: 2d6a73863dea339ddc9086cc03dcec586bd41cca.",
     "Steven menu corrected against target bytecode: General, Quests, Battle, Nothing; Quests starts with Magma Stone exchange. Script member 70 is 764 vs 936 bytes; runtime untested. ROM SHA-1: 907d42d726f2636c753ed6f3f7df8e997641096c.",
     "Route 209 Odd Keystone now directly starts level-30 Spiritomb without Underground counter. Script member 441 remains 708 vs 1368 bytes; other route events and runtime remain unverified. ROM SHA-1: da75db83e5de46f00a9172cde6675f2d43eb363c.",
-    "Old Chateau Rotom encounter updated: the TV can start the target level-20 battle without caught, daily-battle, or nighttime gating. Script archive member 337 is 109 bytes in the target and 112 bytes in the build; the source-level behavior is aligned, but exact script equivalence and runtime remain unverified. Batch ROM SHA-1: bc2c32599731a683ae1ec17d80c8486ade2b6c60."
+    "Old Chateau Rotom encounter updated: the TV can start the target level-20 battle without caught, daily-battle, or nighttime gating. Script archive member 337 is 109 bytes in the target and 112 bytes in the build; the source-level behavior is aligned, but exact script equivalence and runtime remain unverified. Batch ROM SHA-1: bc2c32599731a683ae1ec17d80c8486ade2b6c60.",
+    "The battle obedience check now always returns success for player Pokémon, matching the official release changelog statement that traded Pokémon obey regardless of badges. The whole player-party check is bypassed; runtime battles remain untested. Batch ROM SHA-1: cf9caf00199daae5c493670e2264fb93be23711e."
   ],
   "differential_analysis": {
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
@@ -428,7 +429,7 @@
       ]
     },
     "changed_fat_entries": 306,
-    "rom_sha1": "bc2c32599731a683ae1ec17d80c8486ade2b6c60"
+    "rom_sha1": "cf9caf00199daae5c493670e2264fb93be23711e"
   },
   "latest_rom_comparison": {
     "report_outside_git": "../reference-material/rom-diff/target-vs-final.json",
@@ -445,7 +446,7 @@
     "narc_archives_parsed": 24,
     "archives_with_member_changes": 19,
     "raw_changed_members": 1024,
-    "rom_sha1": "bc2c32599731a683ae1ec17d80c8486ade2b6c60",
+    "rom_sha1": "cf9caf00199daae5c493670e2264fb93be23711e",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964

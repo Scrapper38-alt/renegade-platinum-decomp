@@ -160,3 +160,8 @@ Using an Odd Keystone at Hallowed Tower now starts a level-30 Spiritomb battle a
 ## Old Chateau Rotom
 
 The TV encounter can be repeated without caught-Rotom, daily-battle, or nighttime gating; the source script no longer sets the target caught/daily flags. Target `scr_seq.narc` member 337 is 109 bytes and the build member is 112 bytes, so exact bytecode equivalence remains unresolved. Build SHA-1: `bc2c32599731a683ae1ec17d80c8486ade2b6c60. Runtime is untested. The measured byte-exact coverage of members changed between clean Platinum and the target is 5,622/6,491 (86.61%) across 26 parsable changed NARC archives. This is a scoped data metric and does not represent overall implementation completion.
+
+
+## Pokémon obedience rule
+
+The player Pokémon obedience check now always returns success, removing the vanilla badge/level-based disobedience branches and allowing all traded Pokémon to follow commands. This matches the official release changelog. ROM SHA-1: `cf9caf00199daae5c493670e2264fb93be23711e. Source compiles; battle runtime remains untested. The scoped NARC byte-exact metric is unchanged at 5,622/6,491 (86.61%) and does not cover engine code or total reconstruction status.

@@ -458,3 +458,8 @@ The hidden Fisherman object uses target coordinates `0,0`; event member 187 is b
 ## Route 208 Hiker Alexander event
 
 Hiker Alexander now matches the target's stationary, south-facing state at `(420,713)`; Route 208 event member 340 is byte-identical. Full US Rev 0 build succeeded (SHA-1 `3fecc903a1de1d0b63c136afa72837e8d7f12f01`). Fresh audit: 6,204/6,492 (**95.56%**) exact NARC payloads; 288 valid mismatches remain and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route-208-hiker-npc.json`.
+
+
+## Route 211 East trainer events
+
+Katherine `(425,525)`, Nick `(432,521)`, and Harry's sight range 3 now match target event member 352 byte-for-byte. Full US Rev 0 build succeeded (SHA-1 `ddd30dee55d2502758784e63908cae1e928f12be`). Fresh audit: 6,205/6,492 (**95.58%**) exact NARC payloads; 287 valid mismatches remain and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route-211-east-trainers.json`.

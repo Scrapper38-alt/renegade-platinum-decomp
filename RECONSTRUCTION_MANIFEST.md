@@ -374,3 +374,8 @@ Maylene's event coordinates now match the target's `655,655`; zone-event member 
 ### Fight Area fisherman position
 
 The hidden Fisherman object now matches the target's `0,0` coordinates; event member 187 is byte-identical. The off-map position is unverified in-game. Build SHA-1 `8da9af32c6918038fca2009d9ec55e56e114d3f5`; scoped exact NARC payload coverage is 6,203/6,492 (**95.55%**), with 289 valid mismatches and 32 unavailable entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-fight-area-fisherman-coords.json`.
+
+
+### Route 208 Hiker Alexander position
+
+Hiker Alexander's event now matches the target's static south-facing movement and `(420,713)` coordinates; member 340 is byte-identical. Build SHA-1 `3fecc903a1de1d0b63c136afa72837e8d7f12f01`; scoped exact NARC payload coverage is 6,204/6,492 (**95.56%**), with 288 valid mismatches and 32 unavailable entries excluded. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-208-hiker-npc.json`.

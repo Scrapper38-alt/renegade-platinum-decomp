@@ -502,3 +502,8 @@ Set Maylene's event coordinates to the target values `655,655`; event member 167
 ## Fight Area fisherman event position
 
 Set the hidden Fisherman event's target coordinates to `0,0`. Fight Area event member 187 now matches exactly. Full US Rev 0 build succeeded (SHA-1 `8da9af32c6918038fca2009d9ec55e56e114d3f5`). Fresh scoped NARC coverage is 6,203/6,492 (**95.55%**); 289 valid target-changed members remain different and 32 unavailable target entries are excluded. The off-map position is unverified at runtime. Audit: `.toolchain/tmp/narc-coverage-after-fight-area-fisherman-coords.json`.
+
+
+## Route 208 Hiker Alexander event
+
+Matched the target's stationary south-facing Hiker event at `(420,713)`. Route 208 event member 340 now matches byte-for-byte. Full US Rev 0 build succeeded (SHA-1 `3fecc903a1de1d0b63c136afa72837e8d7f12f01`). Fresh scoped NARC coverage is 6,204/6,492 (**95.56%**); 288 valid target-changed members remain different and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route-208-hiker-npc.json`.

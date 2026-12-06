@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "1029d83db77c4d07180633c35aa5932668984f9d",
-      "build": "Full US Rev 0 build succeeded after the Route 219 Water Master batch."
+      "sha1": "6976268d612a9265eff6617d7c7a3413c664499a",
+      "build": "Full US Rev 0 build succeeded after the Stark Mountain Room 3 event batch."
     }
   },
   "categories": [
@@ -487,38 +487,34 @@
     }
   },
   "latest_rom_comparison": {
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route219-water-master.json",
-    "rom_sha1": "1029d83db77c4d07180633c35aa5932668984f9d",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-stark-mountain-room3-placeholder.json",
+    "rom_sha1": "6976268d612a9265eff6617d7c7a3413c664499a",
     "full_rom_build": true,
-    "matched_members": 6244,
+    "matched_members": 6245,
     "compared_members": 6492,
-    "percent": 96.18,
-    "mismatched_members": 248,
+    "percent": 96.2,
+    "mismatched_members": 247,
     "invalid_or_unavailable_target_indices_excluded": 32
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6244,
+    "matched_members": 6245,
     "target_changed_members_compared": 6492,
-    "percent": 96.18,
-    "scope": "Fresh US Rev 0 build 1029d83db77c4d07180633c35aa5932668984f9d compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 248 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.2,
+    "scope": "Fresh US Rev 0 build 6976268d612a9265eff6617d7c7a3413c664499a compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 247 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "route_219_water_master_challenge",
-    "rom_sha1": "1029d83db77c4d07180633c35aa5932668984f9d",
+    "name": "stark_mountain_room_3_off_map_boulder",
+    "rom_sha1": "6976268d612a9265eff6617d7c7a3413c664499a",
     "source": [
-      "tools/dataproc/src/maps/mapproc.c",
-      "res/field/maps/route_219/events.json",
-      "res/field/maps/route_219/scripts.s"
+      "res/field/maps/stark_mountain_room_3/events.json"
     ],
-    "target_event_member": 377,
+    "target_event_member": 258,
     "event_member_exact": true,
-    "target_script_member": 477,
-    "script_member_exact": false,
     "runtime_verified": false,
     "save_compatibility_verified": false,
-    "notes": "Added optional local_id support for the target duplicate ID and the one-Pokémon Water-type challenge against trainer 1045. Water Stone reward is inferred from dialogue."
+    "notes": "Added the target Strength Boulder at (999,999) with no script."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -830,12 +826,12 @@
     "save_compatibility_verified": false
   },
   "audit_report_outside_git": {
-    "path": ".toolchain/tmp/narc-coverage-after-route219-water-master.json",
-    "matched_members": 6244,
+    "path": ".toolchain/tmp/narc-coverage-after-stark-mountain-room3-placeholder.json",
+    "matched_members": 6245,
     "compared_members": 6492,
-    "mismatched_members": 248,
+    "mismatched_members": 247,
     "excluded_unavailable_target_members": 32,
-    "percent": 96.18
+    "percent": 96.2
   },
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",

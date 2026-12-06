@@ -19,6 +19,7 @@ BANKS = [
     (97, "res/text/eterna_city_condominiums_1f.json", {
         16: "EternaCityCondominiums1F_Text_CovenantOrbFormed",
     }),
+    (140, "res/text/pastoria_city_east_house.json", {}),
     # bank index, source path, appended IDs; None means replace every message ID.
     (49, "res/text/trainers_school.json", {
         28: "TrainersSchool_Text_Imported28",

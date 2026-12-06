@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "15f1715fdbd6d99a1b6f70fb0ca7431a26125672",
-      "build": "Current US Rev 0 ROM target built successfully with the task-local Fedora toolchain after importing reference-matched trade dialogue.",
-      "validation": "Fresh comparison reports ARM7 equal, ARM9 and overlays different, 25 changed named NitroFS paths, 306 changed FAT entries, 19 changed archives (1,051 member differences), and target/build header revision bytes 1/0. Three newly corrected trade text banks match target byte-for-byte; runtime remains untested."
+      "sha1": "0a598b42ef97daef18ff8b329329d0027e81719d",
+      "build": "Current US Rev 0 ROM target built successfully with the task-local Fedora toolchain after making the Pastoria move reminder free.",
+      "validation": "Fresh comparison reports ARM7 equal, ARM9 and overlays different, 25 changed named NitroFS paths, 306 changed FAT entries, 19 changed archives (1,050 member differences), and target/build header revision bytes 1/0. Pastoria message bank 140 is byte-exact to target; runtime is untested."
     }
   },
   "categories": [
@@ -183,7 +183,7 @@
     },
     {
       "id": "overworld_maps_scripts_and_events",
-      "status": "school_hidden_power_teller_and_selected_npc_events_added; full map_event_story_and_npc_reconstruction_open",
+      "status": "school_npcs_and_selected_shop_trade_and_move_reminder_scripts_added; full map_event_story_and_npc_reconstruction_open",
       "evidence": [
         "official Documentation/NPCChanges.txt",
         "official Documentation/TradeChanges.txt",
@@ -199,6 +199,15 @@
             "res/field/maps/{trainers_school,snowpoint_city_west_house,floaroma_town_southeast_house,floaroma_town_middle_house}/events.json"
           ],
           "validation": "The project build completed. The Floaroma middle-house Flying Club dialogue bank is present but its event flow remains unimplemented; runtime behavior is untested."
+        },
+        {
+          "feature": "Make the Pastoria Move Relearner free as in Renegade Platinum",
+          "source": [
+            "res/field/maps/pastoria_city_east_house/scripts.s",
+            "res/text/pastoria_city_east_house.json",
+            "tools/renegade/import_event_text_banks.py"
+          ],
+          "validation": "The rebuilt message bank member 140 matches the target byte-for-byte, and the script no longer checks or removes Heart Scales. Emulator behavior remains untested."
         }
       ]
     },
@@ -253,7 +262,8 @@
     "Fairy-type batch added native type relationships, move types, Pokédex/battle icon presentation, and Battle Hall support; all 508 target personal records now match exactly.",
     "Wild encounter data was imported into 158 source map JSON files; all 183 archive entries match the target semantically, including placeholder records generated without separate JSON files.",
     "The current NPC batch builds as a ROM (SHA-1 f807225d1befd7f64c1d490c867dfe226fab3a2a). New egg, seller, item-fanatic, Hidden Power, and trade flows are source-implemented but not emulator-tested. The Floaroma middle-house Flying Club dialogue remains unresolved.",
-    "Trade dialogue batch corrected Oreburgh, Eterna, and Route 226 request species and exact target text. Built message bank members 74, 97, and 643 are byte-identical to the target; the resulting ROM SHA-1 is 15f1715fdbd6d99a1b6f70fb0ca7431a26125672."
+    "Trade dialogue batch corrected Oreburgh, Eterna, and Route 226 request species and exact target text. Built message bank members 74, 97, and 643 are byte-identical to the target; the resulting ROM SHA-1 is 15f1715fdbd6d99a1b6f70fb0ca7431a26125672.",
+    "Pastoria Move Relearner no longer asks for or consumes Heart Scales. Target message-bank member 140 matches byte-for-byte; current ROM SHA-1 is 0a598b42ef97daef18ff8b329329d0027e81719d."
   ],
   "differential_analysis": {
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
@@ -336,7 +346,7 @@
       "archives_parsed": 24,
       "archives_unparsed": 0,
       "archives_with_member_changes": 19,
-      "changed_members_total": 1051
+      "changed_members_total": 1050
     },
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
@@ -349,7 +359,7 @@
       ]
     },
     "changed_fat_entries": 306,
-    "rom_sha1": "15f1715fdbd6d99a1b6f70fb0ca7431a26125672"
+    "rom_sha1": "0a598b42ef97daef18ff8b329329d0027e81719d"
   },
   "latest_rom_comparison": {
     "report_outside_git": "../reference-material/rom-diff/target-vs-final.json",

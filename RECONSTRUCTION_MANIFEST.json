@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "fe91351a6cf5842bb05beadc773a23391c08f3b9",
-      "build": "Full US Rev 0 build succeeded after the Hearthome save-migration batch."
+      "sha1": "eaf5373059e9d0ce9b49f7455a8c1e72e23ebe37",
+      "build": "Full US Rev 0 build succeeded after the Hearthome Poffin House Collector batch."
     }
   },
   "categories": [
@@ -487,35 +487,35 @@
     }
   },
   "latest_rom_comparison": {
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-hearthome-save-migration.json",
-    "rom_sha1": "fe91351a6cf5842bb05beadc773a23391c08f3b9",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-poffin-collector.json",
+    "rom_sha1": "eaf5373059e9d0ce9b49f7455a8c1e72e23ebe37",
     "full_rom_build": true,
-    "matched_members": 6246,
+    "matched_members": 6247,
     "compared_members": 6492,
-    "percent": 96.21,
-    "mismatched_members": 246,
+    "percent": 96.23,
+    "mismatched_members": 245,
     "invalid_or_unavailable_target_indices_excluded": 32
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6246,
+    "matched_members": 6247,
     "target_changed_members_compared": 6492,
-    "percent": 96.21,
-    "scope": "Fresh US Rev 0 build fe91351a6cf5842bb05beadc773a23391c08f3b9 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 246 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.23,
+    "scope": "Fresh US Rev 0 build eaf5373059e9d0ce9b49f7455a8c1e72e23ebe37 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 245 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "hearthome_pokecenter_legacy_save_migration",
-    "rom_sha1": "fe91351a6cf5842bb05beadc773a23391c08f3b9",
+    "name": "hearthome_poffin_house_collector",
+    "rom_sha1": "eaf5373059e9d0ce9b49f7455a8c1e72e23ebe37",
     "source": [
-      "res/field/maps/hearthome_city_pokecenter_1f/events.json",
-      "res/field/maps/hearthome_city_pokecenter_1f/scripts.s"
+      "res/field/maps/poffin_house/events.json",
+      "res/field/maps/poffin_house/scripts.s"
     ],
-    "target_event_member": 100,
+    "target_event_member": 115,
     "event_member_exact": true,
+    "script_member_exact": false,
     "runtime_verified": false,
-    "save_compatibility_verified": false,
-    "notes": "Added the target Game Director and reused the Eterna legacy save migration checks and variable updates."
+    "notes": "Added the target Collector and a Burn Heal-to-TM55 flow from target dialogue; exact repeat/reward gating remains under investigation."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -827,12 +827,12 @@
     "save_compatibility_verified": false
   },
   "audit_report_outside_git": {
-    "path": ".toolchain/tmp/narc-coverage-after-hearthome-save-migration.json",
-    "matched_members": 6246,
+    "path": ".toolchain/tmp/narc-coverage-after-poffin-collector.json",
+    "matched_members": 6247,
     "compared_members": 6492,
-    "mismatched_members": 246,
+    "mismatched_members": 245,
     "excluded_unavailable_target_members": 32,
-    "percent": 96.21
+    "percent": 96.23
   },
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",

@@ -9,6 +9,7 @@
     ScriptEntry PoffinHouse_SchoolKidF
     ScriptEntry PoffinHouse_OnResume
     ScriptEntry PoffinHouse_OnTransition
+    ScriptEntry PoffinHouse_Collector
     ScriptEntryEnd
 
 PoffinHouse_OnTransition:
@@ -50,4 +51,43 @@ PoffinHouse_OldWoman:
 
 PoffinHouse_SchoolKidF:
     NPCMessage PoffinHouse_Text_ICanCookWithFriends
+    End
+
+PoffinHouse_Collector:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message PoffinHouse_Text_Imported_004
+    CheckItem ITEM_BURN_HEAL, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, PoffinHouse_CollectorNoBurnHeal
+    GoToIfCannotFitItem ITEM_TM55, 1, VAR_RESULT, PoffinHouse_CollectorBagFull
+    RemoveItem ITEM_BURN_HEAL, 1, VAR_RESULT
+    Message PoffinHouse_Text_Imported_008
+    WaitButton
+    CloseMessage
+    SetVar VAR_0x8004, ITEM_TM55
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    Message PoffinHouse_Text_Imported_006
+    WaitButton
+    CloseMessage
+    BufferItemName 0, ITEM_TM55
+    BufferTMHMMoveName 1, ITEM_TM55
+    Message PoffinHouse_Text_Imported_007
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PoffinHouse_CollectorNoBurnHeal:
+    Message PoffinHouse_Text_Imported_005
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PoffinHouse_CollectorBagFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
     End

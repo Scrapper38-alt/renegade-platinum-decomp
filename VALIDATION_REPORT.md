@@ -580,3 +580,8 @@ Added the target Strength Boulder at `(999,999)` without a script; event member 
 ## Hearthome save migration
 
 The full US Rev 0 build succeeds at SHA-1 `fe91351a6cf5842bb05beadc773a23391c08f3b9`. Hearthome PokéCenter event member 100 is now byte-identical to the target. Three-way coverage is 6,246/6,492 (96.21%) of shared, valid target-changed NARC member indices; 246 valid differences remain and 32 unavailable target entries are excluded. Save migration is source-implemented but has not been validated with a Renegade save or emulator. Audit: `.toolchain/tmp/narc-coverage-after-hearthome-save-migration.json`.
+
+
+## Hearthome Poffin House Collector
+
+Full US Rev 0 build SHA-1: `eaf5373059e9d0ce9b49f7455a8c1e72e23ebe37`. Event member 115 matches target exactly after adding the Collector object. The interaction checks and consumes a Burn Heal and awards TM55 using the imported target text. Script member 118 does not yet match target bytes; repeat/reward conditions and emulator behavior are unverified. Scoped coverage is 6,247/6,492 (96.23%) among shared, valid target-changed NARC member indices; 245 mismatches remain and 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-poffin-collector.json`.

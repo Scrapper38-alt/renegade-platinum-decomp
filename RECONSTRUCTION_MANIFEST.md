@@ -22,7 +22,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | `demo/title/titledemo.narc` | 219192 | 219180 | 2 / 29 | Logo palette and tile payload match; two NCGR metadata offsets differ |
 | `fielddata/areadata/area_build_model/area_build.narc` | 6468 | 6466 | 0 / 71 | Not implemented; semantic comparison pending |
 | `fielddata/encountdata/pl_enc_data.narc` | 79108 | 79064 | 118 / 183 | All 183 target records imported into native map JSON; exact data match after normalizing one omitted zero tail |
-| `fielddata/eventdata/zone_event.narc` | 157800 | 149692 | 163 / 534 | all 18 Battleground records and warp, including local script indices, match target byte-for-byte |
+| `fielddata/eventdata/zone_event.narc` | 157800 | 149692 | 101 / 163 target-changed records match; 62 remain | Battleground and Hearthome Poffin House records plus many map events are implemented |
 | `fielddata/land_data/land_data.narc` | 16125840 | 16125838 | 0 / 666 | Not implemented; semantic comparison pending |
 | `fielddata/mapmatrix/map_matrix.narc` | 13052 | 13049 | 0 / 289 | Not implemented; semantic comparison pending |
 | `fielddata/pokemon_trade/fld_trade.narc` | 404 | 404 | 0 / 4 | Four Renegade trade records imported into native JSON and byte-exact |
@@ -500,3 +500,8 @@ Added the target Strength Boulder at `(999,999)` without a script; event member 
 ## Hearthome save migration
 
 The target Game Director object and event record in Hearthome City PokéCenter 1F match target member 100 byte-for-byte. The script reuses the legacy-save flag/item migration checks, variable updates, one-time removal, and target migration dialogue. The compiled script is not yet verified against target bytecode or through actual save migration. Current ROM SHA-1: `fe91351a6cf5842bb05beadc773a23391c08f3b9`; scoped NARC payload coverage: 6,246/6,492 (96.21%), excluding 32 unavailable target entries.
+
+
+## Hearthome Poffin House Collector
+
+Added the target Collector NPC at `(6,8)` with graphics `OBJ_EVENT_GFX_COLLECTOR`. It offers an exchange using the target dialogue: consume a Burn Heal and award TM55 (Scald). Event member 115 is byte-identical. Script member 118 and its reward repeat conditions are not verified against the target; runtime is untested. Current ROM SHA-1: `eaf5373059e9d0ce9b49f7455a8c1e72e23ebe37`; scoped NARC payload coverage: 6,247/6,492 (96.23%), with 245 valid mismatches and 32 unavailable entries excluded.

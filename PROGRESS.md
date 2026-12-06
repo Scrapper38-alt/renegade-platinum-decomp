@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `fe91351a6cf5842bb05beadc773a23391c08f3b9`.
+- Current full US Rev 0 ROM build SHA-1: `eaf5373059e9d0ce9b49f7455a8c1e72e23ebe37`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -633,3 +633,8 @@ Added the target Strength Boulder object at `(999,999)` with no script. Event me
 ## Hearthome save migration
 
 Added the target Game Director in Hearthome City PokéCenter 1F and ported the native legacy-save migration checks previously implemented in Eterna, including the target migration flags, item checks, and variable updates. The target event member 100 now matches exactly. The migration dialogue and save behavior have not been tested with a real Renegade Platinum save or in an emulator. Full US Rev 0 build succeeded; SHA-1 `fe91351a6cf5842bb05beadc773a23391c08f3b9`. Byte-exact NARC coverage is 6,246/6,492 (**96.21%**); 246 valid changed members still differ and 32 unavailable target entries are excluded. This scoped metric is not overall implementation completion. Audit: `.toolchain/tmp/narc-coverage-after-hearthome-save-migration.json`.
+
+
+## Hearthome Poffin House Collector
+
+Added the target Collector object at `(6,8)` and a Burn Heal exchange flow awarding TM55 (Scald), using the target dialogue already present in the map text bank. Event member 115 now matches byte-for-byte. The source script compiles but target bytecode equivalence, the target's repeat/reward gating, and runtime behavior remain unresolved. Full US Rev 0 build succeeded; SHA-1 `eaf5373059e9d0ce9b49f7455a8c1e72e23ebe37`. Byte-exact NARC coverage is 6,247/6,492 (**96.23%**); 245 valid changed members differ and 32 unavailable target entries are excluded. This scoped metric is not overall implementation completion. Audit: `.toolchain/tmp/narc-coverage-after-poffin-collector.json`.

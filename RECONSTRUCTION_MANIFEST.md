@@ -339,3 +339,8 @@ Reordering the native helper blocks aligned the target's relative branch destina
 ### Floaroma reporter bytecode correction
 
 The target-native script flow is now reconstructed exactly: member 1070 matches all 706 bytes, while event 407 and text 571 remain exact. The three flags represent interview completed, Chikorita received, and Cyndaquil received, driving the sequential Chikorita → Cyndaquil → Totodile gifts. Build SHA-1 `c9f02fa2c3d9723d93a42a4ae8a9b1c13995ac47`; scoped exact NARC payload coverage is 6,196/6,492 (**95.44%**), with 296 valid differences and 32 unavailable target indices excluded. Runtime and save compatibility remain untested.
+
+
+### Hearthome Gym Fantina reward
+
+Corrected the reward item to TM30 (Shadow Ball), as shown by official documentation and target item ID 357. Script member 98 matches all target bytes. Build SHA-1 `86a147eef1777a442a5aa186336ebe50e62705f7`; scoped NARC payload coverage is 6,197/6,492 (**95.46%**), with 295 valid mismatches remaining and 32 unavailable indices excluded.

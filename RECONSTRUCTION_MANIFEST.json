@@ -499,33 +499,21 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6196,
+    "matched_members": 6197,
     "target_changed_members_compared": 6492,
-    "percent": 95.44,
-    "scope": "Fresh US Rev 0 build c9f02fa2c3d9723d93a42a4ae8a9b1c13995ac47 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 296 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 95.46,
+    "scope": "Fresh US Rev 0 build 86a147eef1777a442a5aa186336ebe50e62705f7 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 295 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "floaroma_reporter_script_bytecode_alignment",
-    "rom_sha1": "c9f02fa2c3d9723d93a42a4ae8a9b1c13995ac47",
-    "exact_event_members": [
-      407
-    ],
+    "name": "hearthome_gym_fantina_tm30_reward",
+    "rom_sha1": "86a147eef1777a442a5aa186336ebe50e62705f7",
     "exact_script_members": [
-      1070
-    ],
-    "script_member_bytes": 706,
-    "exact_text_members": [
-      571
+      98
     ],
     "runtime_verified": false,
     "save_compatibility_verified": false,
-    "progress_flags": {
-      "0x08C5": "interview completed; Chikorita unlocked",
-      "0x0901": "Chikorita received; Cyndaquil unlocked",
-      "0x0902": "Cyndaquil received; Totodile unlocked"
-    },
-    "notes": "Script flow and shared branch layout match the target byte-for-byte; three starter gifts are sequential."
+    "notes": "Fantina gives target item TM30/Shadow Ball (item ID 357), not TM65."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -837,12 +825,12 @@
     "save_compatibility_verified": false
   },
   "audit_report_outside_git": {
-    "path": ".toolchain/tmp/narc-coverage-after-reporter-final.json",
-    "matched_members": 6196,
+    "path": ".toolchain/tmp/narc-coverage-after-fantina-tm30.json",
+    "matched_members": 6197,
     "compared_members": 6492,
-    "mismatched_members": 296,
+    "mismatched_members": 295,
     "excluded_unavailable_target_members": 32,
-    "percent": 95.44
+    "percent": 95.46
   },
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",

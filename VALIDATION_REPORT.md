@@ -418,3 +418,8 @@ After ordering the helper labels and handlers as in the target, script member 17
 ## Floaroma reporter script exact match
 
 Script member 1070 now matches all 706 target bytes after aligning the shared Long Way dialogue, branch layout, starter gift order, and nickname routine. Event member 407 and text member 571 also match exactly. Flags `0x08C5`, `0x0901`, and `0x0902` record interview completion, Chikorita received, and Cyndaquil received; the ordered checks select the next gift and finally Totodile. Build SHA-1 `c9f02fa2c3d9723d93a42a4ae8a9b1c13995ac47`. Fresh NARC audit: 6,196/6,492 (**95.44%**) exact changed payloads, with 296 valid differences remaining and 32 invalid/unavailable entries excluded. Emulator runtime and save compatibility were not tested. Audit: `.toolchain/tmp/narc-coverage-after-reporter-final.json`.
+
+
+## Hearthome Gym Fantina item correction
+
+Fantina now gives TM30 (Shadow Ball), the target reward recorded by the official item list; target raw item ID 357 also confirms this. Script member 98 is exact. Full US Rev 0 build SHA-1 `86a147eef1777a442a5aa186336ebe50e62705f7`. Fresh NARC audit: 6,197/6,492 (**95.46%**), with 295 valid mismatches and 32 unavailable indices excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-fantina-tm30.json`.

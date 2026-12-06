@@ -206,3 +206,10 @@ Die 75 verbliebenen Party-Archivabweichungen hatten keinen Unterschied im aktive
 Der Importer `tools/renegade/import_pokemon_sprite_data.py` decodiert alle 494 festen Datensätze des Zielarchivs `poketool/poke_edit/pl_poke_data.narc` in die nativen Pokémon-`sprite_data.json`-Dateien. Für 244 Arten wurden Front-/Back-Animationen, zusätzlicher Front-Y-Offset und Schatten-X-Offset/-Größe aktualisiert. Geschlechtsspezifische Y-Offsets aus `height.narc` bleiben davon getrennt. Das gebaute Archiv entspricht dem Ziel bytegenau: ein Mitglied mit 43.966 Nutzdatenbytes.
 
 Der vollständige US-Rev-0-Build hat SHA-1 `f9c511b726b523f858eaea5d848a65ef665fc1c5`. Der neue Dreifach-Auditor `tools/renegade/audit_narc_coverage.py` vergleicht sauberes Platinum, Ziel-ROM und rekonstruierten Build auf genau den im Ziel geänderten NARC-Mitgliedern. 6.092 von 6.492 gültigen gemeinsamen Mitgliedern stimmen bytegenau überein (93,84 %); 32 nicht verfügbare oder ungültige Zielindizes sind ausgeschlossen. 400 gültige geänderte NARC-Mitglieder bleiben abweichend. Diese Zahl misst keine Gesamtfertigstellung und lässt Engine-Code, nicht-NARC-Dateien, semantische Gleichheit und Laufzeitverhalten außen vor.
+
+
+## Route-217-Begegnungsdatensatz
+
+Das Referenzmitglied 166 in `fielddata/encountdata/pl_enc_data.narc` umfasst 380 Bytes, während der native `WildEncounters`-Datensatz 424 Bytes umfasst. Der gemeinsame Präfix ist bytegenau gleich; die letzten 44 Nullbytes fehlen im Ziel. `tools/dataproc/src/maps/encounterproc.c` akzeptiert deshalb optional `archive_payload_size` aus dem Map-JSON. Die Kürzung wird abgelehnt, sobald sie Nicht-Null-Daten entfernen würde. Nur Route 217 deklariert hier 380 Bytes; Route 216 bleibt unverändert. Alle 183 Encounter-Archivmitglieder stimmen nun bytegenau mit dem Ziel überein.
+
+Der vollständige Build hat SHA-1 `8a7b62e361c22e160eda52e3f125ea998fb8b06e`. Der aktuelle Dreifach-NARC-Vergleich beträgt 6.093/6.492 gültige gemeinsame target-geänderte Mitglieder (93,85 %); 32 ungültige Zielindizes sind ausgeschlossen. Noch 399 gültige NARC-Mitglieder weichen byteweise ab. Diese NARC-Metrik ist keine Gesamtfertigstellungsquote.

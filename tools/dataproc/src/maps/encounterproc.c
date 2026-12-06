@@ -146,6 +146,28 @@ int main(int argc, char **argv)
     ProcHotswapEncounters(root, ".firered",   MAX_DUAL_SLOT_ENCOUNTERS, encounters.dualSlotFireredEncounters);
     ProcHotswapEncounters(root, ".leafgreen", MAX_DUAL_SLOT_ENCOUNTERS, encounters.dualSlotLeafgreenEncounters);
 
-    BinaryFile_Write(B_ENCOUNTERS, &encounters, sizeof(encounters));
+    size_t payloadSize = sizeof(encounters);
+    dp_node payloadSizeNode = dp_try(root, ".archive_payload_size");
+    if (!dp_missing(payloadSizeNode)) {
+        if (dp_type_of(payloadSizeNode) != DP_INT) {
+            dp_error(payloadSizeNode, "archive_payload_size must be an integer");
+        } else {
+            s32 requestedSize = dp_s32(payloadSizeNode);
+            if (requestedSize < 0 || (size_t)requestedSize > sizeof(encounters)) {
+                dp_error(payloadSizeNode, "archive_payload_size must be between 0 and %zu", sizeof(encounters));
+            } else {
+                const u8 *bytes = (const u8 *)&encounters;
+                for (size_t i = (size_t)requestedSize; i < sizeof(encounters); i++) {
+                    if (bytes[i] != 0) {
+                        dp_error(payloadSizeNode, "archive_payload_size would omit nonzero data at byte %zu", i);
+                        break;
+                    }
+                }
+                payloadSize = (size_t)requestedSize;
+            }
+        }
+    }
+
+    BinaryFile_Write(B_ENCOUNTERS, &encounters, payloadSize);
     return Driver_Finish(&driver);
 }

@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "f9c511b726b523f858eaea5d848a65ef665fc1c5",
-      "build": "Fresh full US Rev 0 ROM build succeeded after importing target Pokémon sprite animation and shadow data.",
-      "validation": "Fresh three-way clean/target/rebuilt NARC audit: 6,092/6,492 comparable target-changed members byte-identical (93.84%); all 494 pl_poke_data records reproduce the target payload exactly. Runtime and save compatibility remain untested."
+      "sha1": "8a7b62e361c22e160eda52e3f125ea998fb8b06e",
+      "build": "Fresh full US Rev 0 ROM build succeeded after matching the target Route 217 encounter payload length.",
+      "validation": "All 183 pl_enc_data members now match byte-for-byte. Fresh three-way clean/target/rebuilt NARC audit: 6,093/6,492 comparable target-changed members byte-identical (93.85%); 32 invalid/unavailable target indices are excluded. Runtime and save compatibility remain untested."
     }
   },
   "categories": [
@@ -113,7 +113,7 @@
     },
     {
       "id": "wild_encounters_and_availability",
-      "status": "wild_encounter_tables_exact_after_zero_padding_normalization; all_4_npc_trade_records_exact; trade request species and target dialogue aligned; other_static_gifts_and_trades_open",
+      "status": "wild_encounter_tables_exact; all_4_npc_trade_records_exact; trade request species and target dialogue aligned; other_static_gifts_and_trades_open",
       "evidence": [
         "official Documentation/WildPokemon.txt",
         "official Documentation/SpecialEvents.txt",
@@ -125,7 +125,7 @@
           "feature": "Import target wild encounter records into native per-map JSON",
           "source": "tools/renegade/import_encounters.py; res/field/maps/*/encounters.json",
           "records_updated": 158,
-          "validation": "tools/renegade/verify_encounters.py compared all 183 members: 182 byte-identical and one identical after removing 44 trailing zero padding bytes; no encounter data differs."
+          "validation": "All 183 members in the rebuilt pl_enc_data.narc now match target byte-for-byte. Route 217 declares archive_payload_size=380 to preserve the target payload length while verifying that omitted bytes are zero."
         },
         {
           "feature": "Import four Renegade in-game trade Pokémon records and documented nicknames",
@@ -448,7 +448,7 @@
     "rebuilt_rom": "build/pokeplatinum.us.nds",
     "target_named_paths": 461,
     "rebuilt_named_paths": 462,
-    "changed_named_paths": 24,
+    "changed_named_paths": 23,
     "arm7_equal": true,
     "arm9_equal": false,
     "overlays_equal": false,
@@ -457,10 +457,10 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "archives_parsed": 23,
+      "archives_parsed": 22,
       "archives_unparsed": 0,
-      "archives_with_member_changes": 16,
-      "changed_members_total": 496,
+      "archives_with_member_changes": 15,
+      "changed_members_total": 495,
       "note": "Raw target-to-build member diffs include 32 unavailable target entries; the scoped three-way metric excludes those entries."
     },
     "pokédex_archive": {
@@ -473,8 +473,8 @@
         90
       ]
     },
-    "changed_fat_entries": 306,
-    "rom_sha1": "f9c511b726b523f858eaea5d848a65ef665fc1c5",
+    "changed_fat_entries": 305,
+    "rom_sha1": "8a7b62e361c22e160eda52e3f125ea998fb8b06e",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -486,21 +486,21 @@
     }
   },
   "latest_rom_comparison": {
-    "report_outside_git": ".toolchain/tmp/target-vs-current-sprite-data.json (fresh local comparison; regenerated for this build)",
+    "report_outside_git": ".toolchain/tmp/target-vs-current-encounter.json (fresh local comparison; regenerated for this build)",
     "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
-    "extracted_build_fs_outside_git": ".toolchain/tmp/current-sprite-data-audit",
-    "narc_report_outside_git": ".toolchain/tmp/target-vs-current-sprite-data-narc.json (fresh raw target-to-build member comparison)",
-    "changed_named_paths": 24,
-    "changed_fat_entries": 306,
+    "extracted_build_fs_outside_git": ".toolchain/tmp/current-encounter-audit",
+    "narc_report_outside_git": ".toolchain/tmp/target-vs-current-encounter-narc.json (fresh raw target-to-build member comparison)",
+    "changed_named_paths": 23,
+    "changed_fat_entries": 305,
     "arm7_equal": true,
     "arm9_equal": false,
     "overlays_equal": false,
     "target_header_revision": 1,
     "build_header_revision": 0,
-    "narc_archives_parsed": 23,
-    "archives_with_member_changes": 16,
-    "raw_changed_members": 496,
-    "rom_sha1": "f9c511b726b523f858eaea5d848a65ef665fc1c5",
+    "narc_archives_parsed": 22,
+    "archives_with_member_changes": 15,
+    "raw_changed_members": 495,
+    "rom_sha1": "8a7b62e361c22e160eda52e3f125ea998fb8b06e",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964
@@ -523,15 +523,19 @@
         "members": 1,
         "payload_bytes": 43966,
         "member_payloads_equal": true
+      },
+      "fielddata/encountdata/pl_enc_data.narc": {
+        "members": 183,
+        "member_payloads_equal": true
       }
     }
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6092,
+    "matched_members": 6093,
     "target_changed_members_compared": 6492,
-    "percent": 93.84,
-    "scope": "Fresh full ROM build f9c511b726b523f858eaea5d848a65ef665fc1c5; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
+    "percent": 93.85,
+    "scope": "Fresh full ROM build 8a7b62e361c22e160eda52e3f125ea998fb8b06e; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
     "limitations": "NARC payload byte identity only, not overall implementation completion. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
   },
   "latest_source_batch": {
@@ -632,5 +636,28 @@
       "unavailable_target_indices_excluded": 32
     },
     "unresolved_narc_member_mismatches": 400
+  },
+  "latest_encounter_payload_batch": {
+    "name": "route_217_encounter_payload_length",
+    "source": "res/field/maps/route_217/encounters.json",
+    "processor": "tools/dataproc/src/maps/encounterproc.c",
+    "target_archive": "fielddata/encountdata/pl_enc_data.narc",
+    "target_member_index": 166,
+    "target_member_bytes": 380,
+    "omitted_zero_padding_bytes": 44,
+    "target_member_payloads_byte_identical": true,
+    "encounter_archive_members": 183,
+    "encounter_archive_exact": true,
+    "full_rom_build": {
+      "completed": true,
+      "rom_sha1": "8a7b62e361c22e160eda52e3f125ea998fb8b06e"
+    },
+    "three_way_narc_metric": {
+      "matched_members": 6093,
+      "compared_members": 6492,
+      "percent": 93.85,
+      "unavailable_target_indices_excluded": 32
+    },
+    "unresolved_narc_member_mismatches": 399
   }
 }

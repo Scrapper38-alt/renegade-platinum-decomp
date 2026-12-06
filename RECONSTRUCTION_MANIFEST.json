@@ -320,7 +320,8 @@
     "Target Floaroma reporter script bytecode was decoded: starter gifts carry Miracle Seed (Chikorita), Charcoal (Cyndaquil), and Mystic Water (Totodile), with additional confirmation sounds, a farewell message, and fade transitions around NPC removal. The current native script does not yet reproduce all of these behaviors.",
     "Official SpecialEvents.txt lists one random baby-egg event, nine grouped gift-Pokémon events, four special encounters, and 35 legendary encounters. The source inventory currently has native logic for the Jubilife random egg and Floaroma reporter gift; the remaining documented acquisition behaviors have not all been audited against target scripts/events.",
     "Reporter held items, confirmation sounds, farewell, and fade transitions added; rebuilt ROM SHA-1 24a0a02bea784c048d3cf86296be82e5cfba7c16. Script member 1070 is 760 bytes versus 706 target bytes; runtime equivalence remains unverified.",
-    "Floaroma reporter nickname flow now increments RECORD_POKEMON_NICKNAMED when naming succeeds. Build SHA-1 efae6aee77a5692369f9b7de65f5c3e7d21204a0; script member 1070 is 776 bytes versus 706 target bytes; runtime untested."
+    "Floaroma reporter nickname flow now increments RECORD_POKEMON_NICKNAMED when naming succeeds. Build SHA-1 efae6aee77a5692369f9b7de65f5c3e7d21204a0; script member 1070 is 776 bytes versus 706 target bytes; runtime untested.",
+    "Oreburgh reporter quiz, Helen battle, and three level-10 Hoenn starter gifts implemented. Event member 47 and text member 68 match target; script member 53 is 1076 versus 1054 bytes, runtime untested. Legacy save migration behavior remains open. ROM SHA-1: b49e64a8b6da3379825ede7572f4e3d4e4375798."
   ],
   "differential_analysis": {
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
@@ -403,7 +404,7 @@
       "archives_parsed": 24,
       "archives_unparsed": 0,
       "archives_with_member_changes": 19,
-      "changed_members_total": 1040
+      "changed_members_total": 1038
     },
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
@@ -416,7 +417,7 @@
       ]
     },
     "changed_fat_entries": 306,
-    "rom_sha1": "efae6aee77a5692369f9b7de65f5c3e7d21204a0"
+    "rom_sha1": "b49e64a8b6da3379825ede7572f4e3d4e4375798"
   },
   "latest_rom_comparison": {
     "report_outside_git": "../reference-material/rom-diff/target-vs-final.json",
@@ -432,8 +433,8 @@
     "build_header_revision": 0,
     "narc_archives_parsed": 24,
     "archives_with_member_changes": 19,
-    "raw_changed_members": 1040,
-    "rom_sha1": "efae6aee77a5692369f9b7de65f5c3e7d21204a0",
+    "raw_changed_members": 1038,
+    "rom_sha1": "b49e64a8b6da3379825ede7572f4e3d4e4375798",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964

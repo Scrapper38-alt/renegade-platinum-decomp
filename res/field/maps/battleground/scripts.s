@@ -23,6 +23,21 @@
     ScriptEntry Battleground_Trainer4
     ScriptEntry Battleground_OddInvitationNurse
     ScriptEntry Battleground_BattleMarathon
+    ScriptEntry Battleground_StaticMarley
+    ScriptEntry Battleground_StaticCheryl
+    ScriptEntry Battleground_StaticMira
+    ScriptEntry Battleground_StaticRiley
+    ScriptEntry Battleground_StaticBuck
+    ScriptEntry Battleground_StaticRoark
+    ScriptEntry Battleground_StaticByron
+    ScriptEntry Battleground_StaticMaylene
+    ScriptEntry Battleground_StaticCandice
+    ScriptEntry Battleground_StaticVolkner
+    ScriptEntry Battleground_StaticGardenia
+    ScriptEntry Battleground_StaticFantina
+    ScriptEntry Battleground_StaticWake
+    ScriptEntry Battleground_RivalChallenge
+    ScriptEntry Battleground_ChampionChallenge
     ScriptEntryEnd
 
 Battleground_OnTransition:
@@ -307,6 +322,216 @@ Battleground_MarathonLost:
 
 Battleground_MarathonDeclined:
     Message Battleground_Text_MarathonDeclined
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Battleground_StaticMarley:
+    SetVar VAR_MAP_LOCAL_0x01, OBJ_EVENT_GFX_MARLEY
+    GoTo Battleground_StaticTrainer
+
+Battleground_StaticCheryl:
+    SetVar VAR_MAP_LOCAL_0x01, OBJ_EVENT_GFX_CHERYL
+    GoTo Battleground_StaticTrainer
+
+Battleground_StaticMira:
+    SetVar VAR_MAP_LOCAL_0x01, OBJ_EVENT_GFX_MIRA
+    GoTo Battleground_StaticTrainer
+
+Battleground_StaticRiley:
+    SetVar VAR_MAP_LOCAL_0x01, OBJ_EVENT_GFX_RILEY
+    GoTo Battleground_StaticTrainer
+
+Battleground_StaticBuck:
+    SetVar VAR_MAP_LOCAL_0x01, OBJ_EVENT_GFX_BUCK
+    GoTo Battleground_StaticTrainer
+
+Battleground_StaticRoark:
+    SetVar VAR_MAP_LOCAL_0x01, OBJ_EVENT_GFX_ROARK
+    GoTo Battleground_StaticTrainer
+
+Battleground_StaticByron:
+    SetVar VAR_MAP_LOCAL_0x01, OBJ_EVENT_GFX_BYRON
+    GoTo Battleground_StaticTrainer
+
+Battleground_StaticMaylene:
+    SetVar VAR_MAP_LOCAL_0x01, OBJ_EVENT_GFX_MAYLENE
+    GoTo Battleground_StaticTrainer
+
+Battleground_StaticCandice:
+    SetVar VAR_MAP_LOCAL_0x01, OBJ_EVENT_GFX_CANDICE
+    GoTo Battleground_StaticTrainer
+
+Battleground_StaticVolkner:
+    SetVar VAR_MAP_LOCAL_0x01, OBJ_EVENT_GFX_VOLKNER
+    GoTo Battleground_StaticTrainer
+
+Battleground_StaticGardenia:
+    SetVar VAR_MAP_LOCAL_0x01, OBJ_EVENT_GFX_GARDENIA
+    GoTo Battleground_StaticTrainer
+
+Battleground_StaticFantina:
+    SetVar VAR_MAP_LOCAL_0x01, OBJ_EVENT_GFX_FANTINA
+    GoTo Battleground_StaticTrainer
+
+Battleground_StaticWake:
+    SetVar VAR_MAP_LOCAL_0x01, OBJ_EVENT_GFX_CRASHER_WAKE
+    GoTo Battleground_StaticTrainer
+
+Battleground_StaticTrainer:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    BufferPlayerName 0
+    Call Battleground_CheckDefeatedTrainer
+    GoToIfEq VAR_RESULT, TRUE, Battleground_StaticTrainerDefeated
+    Call Battleground_MessageAskBattle
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Battleground_StaticTrainerDeclined
+    Call Battleground_MessageIntro
+    CloseMessage
+    IncrementGameRecord RECORD_TIMES_BATTLED_AT_BATTLEGROUND
+    Call Battleground_SetTrainer
+    StartTrainerBattle VAR_MAP_LOCAL_0x05
+    CheckWonBattle VAR_0x8000
+    GoToIfEq VAR_0x8000, FALSE, Battleground_LostBattle
+    Call Battleground_SetFlagDefeatedTrainer
+    Call Battleground_MessageDefeat
+    GoTo Battleground_TrainerEnd
+    End
+
+Battleground_StaticTrainerDefeated:
+    Call Battleground_MessageDefeat
+    GoTo Battleground_TrainerEnd
+    End
+
+Battleground_StaticTrainerDeclined:
+    Call Battleground_MessageDeclinedBattle
+    GoTo Battleground_TrainerEnd
+    End
+
+Battleground_RivalChallenge:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    BufferRivalName 0
+    BufferPlayerName 1
+    Message Battleground_Text_RivalChallengeIntro
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Battleground_RivalChallengeDeclined
+    Message Battleground_Text_RivalChallengeReady
+    CloseMessage
+    GetPlayerStarterSpecies VAR_0x8008
+    SetVar VAR_0x8004, TRAINER_RIVAL_SURVIVAL_AREA_2_CHIMCHAR
+    GoToIfEq VAR_0x8008, SPECIES_TURTWIG, Battleground_RivalChallengeTurtwig
+    GoToIfEq VAR_0x8008, SPECIES_PIPLUP, Battleground_RivalChallengePiplup
+    GoTo Battleground_RivalChallengeBattle
+
+Battleground_RivalChallengeTurtwig:
+    SetVar VAR_0x8004, TRAINER_RIVAL_SURVIVAL_AREA_2_PIPLUP
+    GoTo Battleground_RivalChallengeBattle
+
+Battleground_RivalChallengePiplup:
+    SetVar VAR_0x8004, TRAINER_RIVAL_SURVIVAL_AREA_2_TURTWIG
+
+Battleground_RivalChallengeBattle:
+    IncrementGameRecord RECORD_TIMES_BATTLED_AT_BATTLEGROUND
+    StartTrainerBattle VAR_0x8004, 0
+    CheckWonBattle VAR_0x8008
+    GoToIfEq VAR_0x8008, FALSE, Battleground_LostBattle
+    Message Battleground_Text_RivalChallengeWon
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Battleground_RivalChallengeDeclined:
+    Message Battleground_Text_RivalChallengeDeclined
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Battleground_ChampionChallenge:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    BufferPlayerName 0
+    GetPlayerGender VAR_MAP_LOCAL_0x02
+    GoToIfEq VAR_MAP_LOCAL_0x02, 0, Battleground_DawnChallenge
+    GoTo Battleground_LucasChallenge
+
+Battleground_DawnChallenge:
+    Message Battleground_Text_DawnChallengeIntro
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Battleground_DawnChallengeDeclined
+    Message Battleground_Text_DawnChallengeAccepted
+    CloseMessage
+    GetPlayerStarterSpecies VAR_0x8008
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1056_DAWN
+    GoToIfEq VAR_0x8008, SPECIES_TURTWIG, Battleground_DawnChallengeTurtwig
+    GoToIfEq VAR_0x8008, SPECIES_PIPLUP, Battleground_DawnChallengePiplup
+    GoTo Battleground_ChampionChallengeBattle
+
+Battleground_DawnChallengeTurtwig:
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1054_DAWN
+    GoTo Battleground_ChampionChallengeBattle
+
+Battleground_DawnChallengePiplup:
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1055_DAWN
+    GoTo Battleground_ChampionChallengeBattle
+
+Battleground_LucasChallenge:
+    Message Battleground_Text_LucasChallengeIntro
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Battleground_LucasChallengeDeclined
+    Message Battleground_Text_LucasChallengeAccepted
+    CloseMessage
+    GetPlayerStarterSpecies VAR_0x8008
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1059_LUCAS
+    GoToIfEq VAR_0x8008, SPECIES_TURTWIG, Battleground_LucasChallengeTurtwig
+    GoToIfEq VAR_0x8008, SPECIES_PIPLUP, Battleground_LucasChallengePiplup
+    GoTo Battleground_ChampionChallengeBattle
+
+Battleground_LucasChallengeTurtwig:
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1057_LUCAS
+    GoTo Battleground_ChampionChallengeBattle
+
+Battleground_LucasChallengePiplup:
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1058_LUCAS
+
+Battleground_ChampionChallengeBattle:
+    IncrementGameRecord RECORD_TIMES_BATTLED_AT_BATTLEGROUND
+    StartTrainerBattle VAR_0x8004, 0
+    CheckWonBattle VAR_0x8008
+    GoToIfEq VAR_0x8008, FALSE, Battleground_LostBattle
+    GoToIfEq VAR_MAP_LOCAL_0x02, 0, Battleground_DawnChallengeWon
+    GoTo Battleground_LucasChallengeWon
+
+Battleground_DawnChallengeWon:
+    Message Battleground_Text_DawnChallengeWon
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Battleground_LucasChallengeWon:
+    Message Battleground_Text_LucasChallengeWon
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Battleground_DawnChallengeDeclined:
+    Message Battleground_Text_DawnChallengeDeclined
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Battleground_LucasChallengeDeclined:
+    Message Battleground_Text_LucasChallengeDeclined
     WaitButton
     CloseMessage
     ReleaseAll

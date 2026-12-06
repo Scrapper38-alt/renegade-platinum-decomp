@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "ab714614fd9f1167b805ee7770bafcae8ec91157",
-      "build": "Current US Rev 0 ROM builds successfully with native target-derived Pokédex encounter-location overrides, repeatable Old Chateau Rotom, disabled obedience failures, target Battleground text, the one-time Mysterious Invitation, nurse healing, and a native Battle Marathon trainer sequence.",
-      "validation": "Fresh full build succeeds. Battleground pl_msg member 593 matches target byte-for-byte (33,748 bytes); zone_event member 433 is 284 bytes versus 604 target bytes and has 8 objects versus 18 target objects; script member 1101 is 5,764 bytes versus 2,432 target bytes. Event binary confirms nurse at (5, 3), script ID 9, and Marathon host at (6, 3), script ID 10. The target dialogue says 24 fights, but the decoded target handler contains 23 trainer battles; this discrepancy remains open. Runtime is untested. Fresh ROM diff: 25 changed named paths, 306 changed FAT entries, ARM7 equal, ARM9 and overlays differ. NARC diff parsed 24 archives; 18 have 764 differing members."
+      "sha1": "6584c04d53758c6d3e333f711b364cba3d4d3de2",
+      "build": "Current US Rev 0 ROM builds successfully with native target-derived data and assets, including the complete Battleground object roster, trainer interactions, nurse gift/healing, Barry and Dawn/Lucas challenges, and Battle Marathon.",
+      "validation": "Fresh full build succeeds. Battleground pl_msg member 593 matches target byte-for-byte (33,748 bytes). zone_event member 433 is 604 bytes in both ROMs, with all 18 object positions, graphics, movement, flags, directions, data fields, and the warp matching; native script indices differ. scr_seq member 1101 is 6,568 bytes versus 2,432 target bytes. Target dialogue says 24 Marathon fights, but decoded handler contains 23 trainer battles; this mismatch remains open. Runtime is untested. Fresh ROM diff: 25 changed named paths, 306 changed FAT entries, ARM7 equal, ARM9 and overlays differ. NARC diff parsed 24 archives; 18 have 764 differing members."
     }
   },
   "categories": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "overworld_maps_scripts_and_events",
-      "status": "selected_shop_trade_move_reminder_gift_scripts_added; Battleground_invitation_healing_and_23_battle_marathon_added; full_map_event_story_and_npc_reconstruction_open",
+      "status": "selected_shop_trade_move_reminder_gift_scripts_added; Battleground_target_event_roster_and_trainer_flows_added; remaining_map_story_and_NPC_reconstruction_open",
       "evidence": [
         "official Documentation/NPCChanges.txt",
         "official Documentation/TradeChanges.txt",
@@ -265,7 +265,7 @@
             "res/text/battleground.json",
             "tools/renegade/import_event_text_banks.py"
           ],
-          "validation": "Built event member 433 contains the nurse at (5, 3), facing south, script ID 9, and the Marathon host at (6, 3), script ID 10. The map has 8 object records versus 18 in the target. Text bank member 593 matches byte-for-byte. Runtime behavior remains untested."
+          "validation": "Built event member 433 matches the 604-byte target size and contains the one-time invitation nurse at target position (5, 3) and Marathon host at (6, 3); text member 593 matches byte-for-byte. Runtime behavior remains untested."
         },
         {
           "feature": "Add Battleground nurse healing and the target-order Battle Marathon trainer sequence",
@@ -274,7 +274,16 @@
             "res/field/maps/battleground/scripts.s",
             "res/text/battleground.json"
           ],
-          "validation": "The nurse offers native party healing after the one-time invitation gift. The Marathon sequence uses the target trainer IDs in target order, selects the rival team from the player starter, heals after wins 3 through 21 and at completion, and awards one Master Ball. Target script member 1101 is 2,432 bytes; the rebuilt member is 5,764 bytes. The target says 24 battles but its decoded handler invokes 23 trainer battles. No runtime test; remaining Battleground event objects and scripts are open."
+          "validation": "The nurse offers native party healing after the one-time invitation gift. The Marathon sequence follows the decoded target trainer order, selects the rival team from the starter, heals after wins 3 through 21 and at completion, and awards one Master Ball. Target member 1101 is 2,432 bytes; the rebuilt member is 6,568 bytes. The target says 24 battles but decodes to 23 trainer battle calls."
+        },
+        {
+          "feature": "Restore the full Battleground target roster and rival challenge scripts",
+          "source": [
+            "res/field/maps/battleground/events.json",
+            "res/field/maps/battleground/scripts.s",
+            "res/text/battleground.json"
+          ],
+          "validation": "All 18 target object records and the warp now match across position, graphics, movement, flags, facing, data, and range fields; only script-table indices differ. Static trainer handlers cover all eight Gym Leaders and five partner Trainers; the map also includes Barry and gender/starter-selected Dawn or Lucas challenge teams. Event member 433 is byte-sized equal to target (604 bytes). Scr_seq member 1101 is 6,568 bytes versus 2,432 target bytes. No emulator test; static interactions are source-built but not runtime-validated."
         }
       ]
     },
@@ -451,7 +460,7 @@
       ]
     },
     "changed_fat_entries": 306,
-    "rom_sha1": "ab714614fd9f1167b805ee7770bafcae8ec91157",
+    "rom_sha1": "6584c04d53758c6d3e333f711b364cba3d4d3de2",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -463,10 +472,10 @@
     }
   },
   "latest_rom_comparison": {
-    "report_outside_git": ".toolchain/tmp/target-vs-current-marathon.json (fresh local comparison; regenerated for this build)",
+    "report_outside_git": ".toolchain/tmp/target-vs-current-battleground-events.json (fresh local comparison; regenerated for this build)",
     "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
-    "extracted_build_fs_outside_git": ".toolchain/tmp/current-after-marathon",
-    "narc_report_outside_git": ".toolchain/tmp/target-vs-current-marathon-narc.json (fresh local comparison; regenerated for this build)",
+    "extracted_build_fs_outside_git": ".toolchain/tmp/current-after-battleground-events",
+    "narc_report_outside_git": ".toolchain/tmp/target-vs-current-battleground-events-narc.json (fresh local comparison; regenerated for this build)",
     "changed_named_paths": 25,
     "changed_fat_entries": 306,
     "arm7_equal": true,
@@ -477,7 +486,7 @@
     "narc_archives_parsed": 24,
     "archives_with_member_changes": 18,
     "raw_changed_members": 764,
-    "rom_sha1": "ab714614fd9f1167b805ee7770bafcae8ec91157",
+    "rom_sha1": "6584c04d53758c6d3e333f711b364cba3d4d3de2",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964

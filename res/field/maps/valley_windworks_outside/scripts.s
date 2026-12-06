@@ -12,6 +12,7 @@
     ScriptEntry ValleyWindworksOutside_OnResume
     ScriptEntry ValleyWindworksOutside_OnFrame_Looker
     ScriptEntry RenegadeHoneyTree_valley_windworks_outside
+    ScriptEntry ValleyWindworksOutside_ZapdosPortal
     ScriptEntryEnd
 
 ValleyWindworksOutside_OnResume:
@@ -308,6 +309,50 @@ RenegadeHoneyTree_valley_windworks_outside_Cancel:
     ReleaseAll
     End
 RenegadeHoneyTree_valley_windworks_outside_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+ValleyWindworksOutside_ZapdosPortal:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    BufferPlayerName 0
+    Message ValleyWindworksOutside_Text_Imported_016
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, ValleyWindworksOutside_PortalCancel
+    FadeOutBGM 0, 10
+    Message ValleyWindworksOutside_Text_Imported_017
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    PlayCry SPECIES_ZAPDOS
+    Message ValleyWindworksOutside_Text_Imported_015
+    WaitCry
+    CloseMessage
+    StartLegendaryBattle SPECIES_ZAPDOS, 60
+    ClearFlag 0x008E
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ValleyWindworksOutside_PortalBlackout
+    CheckDidNotCapture VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, ValleyWindworksOutside_PortalEnd
+    FadeScreen 6, 3, 0, 32767
+    WaitFadeScreen
+    RemoveObject LOCALID_ZAPDOS_PORTAL
+    SetFlag FLAG_UNK_0x0A2A
+    FadeScreen 6, 3, 1, 32767
+    WaitFadeScreen
+    Message ValleyWindworksOutside_Text_Imported_019
+    WaitButton
+    CloseMessage
+ValleyWindworksOutside_PortalEnd:
+    ReleaseAll
+    End
+
+ValleyWindworksOutside_PortalCancel:
+    CloseMessage
+    ReleaseAll
+    End
+
+ValleyWindworksOutside_PortalBlackout:
     BlackOutFromBattle
     ReleaseAll
     End

@@ -157,6 +157,21 @@
             "x": 229,
             "z": 653,
             "y": 0
+        },
+        {
+            "id": "LOCALID_ZAPDOS_PORTAL",
+            "graphics_id": "OBJ_EVENT_GFX_OVEN_UNUSED",
+            "movement_type": "MOVEMENT_TYPE_WANDER_WEST_AND_EAST",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_UNK_0x0A2A",
+            "script": "ValleyWindworksOutside_ZapdosPortal",
+            "initial_dir": "DIR_NORTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 242,
+            "z": 644,
+            "y": 0
         }
     ],
     "warp_events": [

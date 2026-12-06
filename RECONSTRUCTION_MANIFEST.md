@@ -273,3 +273,8 @@ Reconstructed three target Grunt dialog scripts, two new Grunt objects, the targ
 ## Victory Road Moltres portal
 
 The target portal object and level-60 Moltres encounter now replace the extra item on Victory Road 2F. A local native script reproduces the decoded prompt, battle, capture/retry and hide-flag flow, while the initial rival and Rowan scripts set and clear the portal flag. Script indices differ from the target shared bank; runtime and existing-save behavior remain unverified. Scoped NARC coverage: 6,118/6,492 (94.24%), not overall completion.
+
+
+## Articuno and Zapdos portals
+
+Level-60 target portal flows and the mountain healer are represented in native source, with corresponding initial and post-Distortion World visibility flags. Valley Windworks event member 198 matches target bytes; the mountain uses equivalent local script references whose runtime equivalence remains unverified. Emulator and existing-save behavior remain open. Scoped NARC coverage: 6,119/6,492 (94.25%), not total completion.

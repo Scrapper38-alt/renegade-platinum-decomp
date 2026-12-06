@@ -258,3 +258,8 @@ Full ROM build succeeded (SHA-1 `3fee27878247f39a5965f50718bca97fa31e17d3`). Tar
 ## Victory Road Moltres portal
 
 Full ROM build succeeded (SHA-1 `ef7eceaf94e119aa78c5a3501affeb5f33b2e377`). Target portal object fields match except for local script index 1 vs target shared script index 6. The target shared entry was decoded for dialogue, level, capture/retry branches and flag changes; new-game and Rowan flag transitions were located in reference scripts. Hidden item, honey tree and visible-item checks pass. Runtime, collision, non-capture/capture paths and compatibility with existing saves remain untested. Scoped NARC audit: 6,118/6,492 = 94.24%; 374 mismatches, 32 unavailable target indices excluded.
+
+
+## Articuno and Zapdos portals
+
+The full ROM build succeeded (SHA-1 `2339d387dd514cbafcd4f1fa11494bc8af520636`). Valley Windworks event member 198 is byte-identical to target. In Mt. Coronet north event member 207, the healer and portal objects match target fields except the local script indices (1, 2 rather than target shared indices 3, 5). Target shared/local script paths were decoded to implement dialogue, healing, level-60 encounters, capture/retry and flags. No emulator or existing-save tests have been performed. Scoped NARC coverage: 6,119/6,492 = 94.25%; 373 mismatches, 32 unavailable target indices excluded.

@@ -80,6 +80,8 @@ TwinleafTownPlayerHouse2F_CoordEvent_RivalSouth:
 TwinleafTownPlayerHouse2F_Rival:
     LockAll
     ClearFlag FLAG_HIDE_TWINLEAF_TOWN_PLAYER_HOUSE_2F_RIVAL
+    SetFlag FLAG_UNK_0x0A29
+    SetFlag FLAG_UNK_0x0A2A
     SetFlag FLAG_UNK_0x0A2B
     AddObject LOCALID_RIVAL
     ApplyMovement LOCALID_RIVAL, TwinleafTownPlayerHouse2F_Movement_RivalEnterRoom

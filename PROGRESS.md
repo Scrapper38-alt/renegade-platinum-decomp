@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `ef7eceaf94e119aa78c5a3501affeb5f33b2e377`.
+- Current full US Rev 0 ROM build SHA-1: `2339d387dd514cbafcd4f1fa11494bc8af520636`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -311,3 +311,10 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 - Replaced the extra visible-item object on Victory Road 2F with the target portal object and switched its text bank to target bank 232. The native local script reconstructs target shared script entry 6: prompt, cry, level-60 Moltres battle, flag 0x008E clear, blackout, retry after non-capture, and portal removal and flag 0x0A2B on capture.
 - Target new-game script sets 0x0A2B during the first rival scene and Rowan clears it after the Distortion World scene; both transitions are now represented. Existing saves made before this initialization may not carry the target flag state and have not been tested. Full runtime and flag lifecycle equivalence remain unverified.
 - Full build succeeded (SHA-1 `ef7eceaf94e119aa78c5a3501affeb5f33b2e377`). Portal object matches target except script index 1 instead of target shared index 6; rebuilt map uses a local script. Hidden-item, honey-tree and visible-item-assignment checks pass. Scoped NARC coverage remains 6,118/6,492 = 94.24%, with 374 mismatches and 32 unavailable target entries excluded; not overall completion.
+
+
+## Articuno and Zapdos portals
+
+- Reconstructed the target level-60 Articuno and Zapdos portal flows, including target dialogue, cry, battle, capture/retry, flag handling and new-game/Rowan unlock transitions. The target mountain healer was also implemented with target dialogue and party-heal sequence.
+- Full build succeeded (SHA-1 `2339d387dd514cbafcd4f1fa11494bc8af520636`). Valley Windworks event member 198 matches target byte-for-byte; Mt. Coronet north event member 207 differs in the healer and portal script IDs because the source uses local scripts rather than target shared script indices. Target bird script branches were decoded for implementation; runtime, graphics and existing-save behavior are untested. Hidden-item, honey-tree and item-assignment checks pass.
+- Scoped NARC coverage is 6,119/6,492 = 94.25%, with 373 valid mismatches and 32 unavailable target entries excluded. This is not overall completion.

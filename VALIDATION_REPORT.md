@@ -158,3 +158,7 @@ Using an Odd Keystone at Hallowed Tower now starts a level-30 Spiritomb battle a
 ## Eterna Pokémon Center Idol and save migration
 
 The rebuilt ROM contains all 10 map objects. Target event member 68 and message member 89 match byte-for-byte (372 and 4,790 bytes). Script member 75 is 980 bytes compared with 1,152 bytes in the target. Native source covers the decoded Idol prompt, TM85 check and removal, Clefairy cutscene, completion flag, and v1.1.0 migration updates. The script archive is not byte-exact, and neither flow has been run in an emulator. ROM SHA-1: `32fa1ad45aa8bd761499643a57296f7b4691a7f1`.
+
+## Latest scoped ROM data audit
+
+The current ROM was re-extracted and compared against the reference. Across target-changed NARC payloads, 5,826 of 6,492 comparable members match byte-for-byte (89.74%); 32 of 6,524 target-changed member indices were unavailable or invalid and excluded. This is a NARC-only byte-identity metric, not an overall implementation percentage. It excludes engine binaries, overlays, non-NARC resources, semantic equivalence, and runtime behavior. Current ROM SHA-1: `32fa1ad45aa8bd761499643a57296f7b4691a7f1`.

@@ -180,3 +180,7 @@ Added 259 target-derived location-list overrides to `res/field/maps/zukan_encoun
 - Added the Idol's TM85 exchange and Clefairy scene, repeated-thanks path, Jirachi-related flag `0x08DA`, Clefairy cry object, and the Game Director's v1.1.0 save migration using the target flag/item checks and variable updates.
 - Target event member 68 (372 bytes) and message member 89 (4,790 bytes) match byte-for-byte. Script member 75 is 980 bytes versus 1,152 target bytes; script equivalence and runtime behavior remain open.
 - Build succeeded with ROM SHA-1 `32fa1ad45aa8bd761499643a57296f7b4691a7f1`. Runtime testing remains unavailable in this container.
+
+## Current scoped NARC audit
+
+The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extracted and compared member-by-member with the target. Of 6,524 target-changed members, 6,492 have valid shared indices; 5,826 of those match the target byte-for-byte (89.74%). Thirty-two unavailable/invalid member indices are excluded. This measures NARC payload identity only, not overall Renegade Platinum completion; it excludes ARM9/ARM7 code, overlays, non-NARC resources, semantic matches, and runtime behavior.

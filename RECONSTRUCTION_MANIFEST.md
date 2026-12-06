@@ -155,3 +155,8 @@ Steven’s menu now follows the target’s four entries: General, Quests, Battle
 ## Route 209 Spiritomb
 
 Using an Odd Keystone at Hallowed Tower now starts a level-30 Spiritomb battle after a short pause, without the original Underground interaction counter, as in the target command sequence. Script member 441 remains 708 bytes versus 1,368 target bytes; other Route 209 changes remain incomplete. Runtime and repeat encounters have not been tested. ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`.
+
+
+## Old Chateau Rotom
+
+The TV encounter can be repeated without caught-Rotom, daily-battle, or nighttime gating; the source script no longer sets the target caught/daily flags. Target `scr_seq.narc` member 337 is 109 bytes and the build member is 112 bytes, so exact bytecode equivalence remains unresolved. Build SHA-1: `bc2c32599731a683ae1ec17d80c8486ade2b6c60. Runtime is untested. The measured byte-exact coverage of members changed between clean Platinum and the target is 5,622/6,491 (86.61%) across 26 parsable changed NARC archives. This is a scoped data metric and does not represent overall implementation completion.

@@ -8,10 +8,6 @@
 OldChateauBackMiddleWestRoom_TV:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
-    GoToIfSet FLAG_CAUGHT_OLD_CHATEAU_ROTOM, OldChateauBackMiddleWestRoom_TVHasMalevolentFeel
-    GoToIfSet FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM, OldChateauBackMiddleWestRoom_TVHasMalevolentFeel
-    GetTimeOfDay VAR_RESULT
-    GoToIfLt VAR_RESULT, TIMEOFDAY_NIGHT, OldChateauBackMiddleWestRoom_TVHasMalevolentFeel
     Message OldChateauBackMiddleWestRoom_Text_WantToThumpTheTV
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, OldChateauBackMiddleWestRoom_End
@@ -20,13 +16,9 @@ OldChateauBackMiddleWestRoom_TV:
     CloseMessage
     PlayCry SPECIES_ROTOM
     WaitCry
-    SetFlag FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM
     StartWildBattle SPECIES_ROTOM, 20
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, OldChateauBackMiddleWestRoom_BlackOut
-    CheckDidNotCapture VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, OldChateauBackMiddleWestRoom_RotomDisappearedIntoTV
-    SetFlag FLAG_CAUGHT_OLD_CHATEAU_ROTOM
     ReleaseAll
     End
 

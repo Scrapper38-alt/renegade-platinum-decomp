@@ -540,3 +540,8 @@ Luna is present at `(729,432)` with the target east-facing direction, `ACE_TRAIN
 ## Route 229 Gene battle event
 
 Added the target Gene NPC at `(827,438)` with `ACE_TRAINER_SNOW_M` graphics, south-facing direction, and script slot 3. Event member 389 matches byte-for-byte. The source handler uses imported Route 229 dialogue and trainer 1024 for a one-time battle with victory, loss, and post-battle branches. Script member 495 remains non-identical; runtime and badge-reward behavior are not verified. Full US Rev 0 ROM build succeeded; SHA-1 `2bce09cd66d1b5243773517b8fb2862a8a9822fa`. Scoped exact changed-NARC coverage is 6,239/6,492 (**96.10%**), with 253 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route229-gene.json`.
+
+
+## Route 228 Shade battle event
+
+Added the target Shade NPC at `(790,404)` with `ACE_TRAINER_SNOW_M` graphics, south-facing direction, and script slot 5. Event member 388 matches byte-for-byte. The source handler uses imported Route 228 dialogue and trainer 1026 for a battle with victory, loss, and post-battle branches. Script member 491 remains non-identical; runtime and badge-reward behavior are not verified. Full US Rev 0 ROM build succeeded; SHA-1 `6328dc826375b02e4ba549e1500755f954a34e7d`. Scoped exact changed-NARC coverage is 6,240/6,492 (**96.12%**), with 252 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route228-shade.json`.

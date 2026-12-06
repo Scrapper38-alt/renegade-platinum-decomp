@@ -423,3 +423,8 @@ Script member 1070 now matches all 706 target bytes after aligning the shared Lo
 ## Hearthome Gym Fantina item correction
 
 Fantina now gives TM30 (Shadow Ball), the target reward recorded by the official item list; target raw item ID 357 also confirms this. Script member 98 is exact. Full US Rev 0 build SHA-1 `86a147eef1777a442a5aa186336ebe50e62705f7`. Fresh NARC audit: 6,197/6,492 (**95.46%**), with 295 valid mismatches and 32 unavailable indices excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-fantina-tm30.json`.
+
+
+## Pokémon Center 2F common script
+
+The Union Room entry now references target text ID 70, correcting the single script-byte mismatch. Script member 213 is byte-identical. Full build SHA-1 `cd9dfff1a225592016205116daf2076aa4cfaafe`. Fresh audit: 6,198/6,492 (**95.47%**) exact NARC payloads; 294 valid mismatches remain and 32 unavailable entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-union-room-message.json`.

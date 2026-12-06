@@ -472,3 +472,8 @@ Reordered the native reporter flow to match target branch destinations, shared t
 ## Hearthome Gym Fantina TM reward
 
 Changed the gym reward from TM65 to TM30 (Shadow Ball), matching the official ItemChanges list and target script item ID 357. Script member 98 now matches byte-for-byte. Full build SHA-1 `86a147eef1777a442a5aa186336ebe50e62705f7`. Scoped NARC coverage is 6,197/6,492 (**95.46%**); 295 valid changed members differ and 32 unavailable target entries are excluded.
+
+
+## Pokémon Center 2F Union Room prompt
+
+Changed the shared Union Room menu's initial text reference to target text ID 70 (the target's blank `Dummy70` entry), correcting the single differing byte. Script member 213 now matches exactly. Full build SHA-1 `cd9dfff1a225592016205116daf2076aa4cfaafe`. Scoped NARC coverage is 6,198/6,492 (**95.47%**); 294 valid changed members differ and 32 unavailable target entries are excluded.

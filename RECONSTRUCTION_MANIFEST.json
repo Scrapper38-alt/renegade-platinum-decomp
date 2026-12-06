@@ -499,21 +499,21 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6197,
+    "matched_members": 6198,
     "target_changed_members_compared": 6492,
-    "percent": 95.46,
-    "scope": "Fresh US Rev 0 build 86a147eef1777a442a5aa186336ebe50e62705f7 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 295 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 95.47,
+    "scope": "Fresh US Rev 0 build cd9dfff1a225592016205116daf2076aa4cfaafe compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 294 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "hearthome_gym_fantina_tm30_reward",
-    "rom_sha1": "86a147eef1777a442a5aa186336ebe50e62705f7",
+    "name": "pokemon_center_2f_union_room_text_reference",
+    "rom_sha1": "cd9dfff1a225592016205116daf2076aa4cfaafe",
     "exact_script_members": [
-      98
+      213
     ],
     "runtime_verified": false,
     "save_compatibility_verified": false,
-    "notes": "Fantina gives target item TM30/Shadow Ball (item ID 357), not TM65."
+    "notes": "Union Room entry uses target text ID 70 (blank Dummy70); corrected a one-byte mismatch."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -825,12 +825,12 @@
     "save_compatibility_verified": false
   },
   "audit_report_outside_git": {
-    "path": ".toolchain/tmp/narc-coverage-after-fantina-tm30.json",
-    "matched_members": 6197,
+    "path": ".toolchain/tmp/narc-coverage-after-union-room-message.json",
+    "matched_members": 6198,
     "compared_members": 6492,
-    "mismatched_members": 295,
+    "mismatched_members": 294,
     "excluded_unavailable_target_members": 32,
-    "percent": 95.46
+    "percent": 95.47
   },
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",

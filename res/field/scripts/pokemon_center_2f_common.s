@@ -382,7 +382,7 @@ PokemonCenter2FCommon_AttendantUnionRoom:
     End
 
 PokemonCenter2FCommon_UnionRoomMenu:
-    Message PokemonCenter2FCommon_Text_WelcomeEnterUnionRoom
+    Message PokemonCenter2FCommon_Text_Dummy70
     InitGlobalTextMenu 1, 1, 0, VAR_RESULT
     AddMenuEntryImm MenuEntries_Text_Yes, 0
     AddMenuEntryImm MenuEntries_Text_No, 1

@@ -344,3 +344,8 @@ The target-native script flow is now reconstructed exactly: member 1070 matches 
 ### Hearthome Gym Fantina reward
 
 Corrected the reward item to TM30 (Shadow Ball), as shown by official documentation and target item ID 357. Script member 98 matches all target bytes. Build SHA-1 `86a147eef1777a442a5aa186336ebe50e62705f7`; scoped NARC payload coverage is 6,197/6,492 (**95.46%**), with 295 valid mismatches remaining and 32 unavailable indices excluded.
+
+
+### Pokémon Center 2F Union Room text reference
+
+The shared script uses the target's blank text ID 70 for its initial Union Room prompt. Script member 213 now matches exactly. Build SHA-1 `cd9dfff1a225592016205116daf2076aa4cfaafe`; scoped NARC payload coverage is 6,198/6,492 (**95.47%**), with 294 valid mismatches remaining and 32 unavailable indices excluded.

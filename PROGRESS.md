@@ -492,3 +492,8 @@ Reserved local script IDs 1–5 with inert `End` entries so the Moltres portal o
 ## Iron Island House Byron event
 
 Changed Byron's hide flag to target flag `0x0A0D` in the map event, transition script, and new-game setup; inserted an inert local entry so Byron uses target local script ID 3. Event member 490 now matches byte-for-byte. Full US Rev 0 build succeeded (SHA-1 `177d20c8d8ba58f6595ce034b2ed1ce656227a84`). Fresh scoped NARC coverage is 6,201/6,492 (**95.52%**); 291 valid target-changed members remain different and 32 unavailable target entries are excluded. The reserved entry is not referenced by event data; Byron behavior has not been tested in an emulator. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-house-event.json`.
+
+
+## Snowpoint Pokémon Center Maylene position
+
+Set Maylene's event coordinates to the target values `655,655`; event member 167 now matches exactly. Full US Rev 0 build succeeded (SHA-1 `35c4cbd401421f770e7473529ac81da1ba6cc37c`). Fresh scoped NARC coverage is 6,202/6,492 (**95.53%**); 290 valid target-changed members remain different and 32 unavailable target entries are excluded. The coordinates are outside the walkable map area; runtime behavior is unverified. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-center-maylene-coords.json`.

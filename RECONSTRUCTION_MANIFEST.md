@@ -364,3 +364,8 @@ Five reserved inert local entries align the portal with target local script ID 6
 ### Iron Island House Byron event
 
 Byron's event now uses target hide flag `0x0A0D` and local handler ID 3; initial and transition scripts set and clear the same flag. Event member 490 is byte-identical. One reserved local `End` entry fills ID 2 and is not referenced by current event data. Build SHA-1 `177d20c8d8ba58f6595ce034b2ed1ce656227a84`; scoped exact NARC payload coverage is 6,201/6,492 (**95.52%**), with 291 valid mismatches and 32 unavailable entries excluded. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-house-event.json`.
+
+
+### Snowpoint Pokémon Center Maylene position
+
+Maylene's event coordinates now match the target's `655,655`; zone-event member 167 is byte-identical. The coordinates are outside the walkable map and emulator behavior is unverified. Build SHA-1 `35c4cbd401421f770e7473529ac81da1ba6cc37c`; scoped exact NARC payload coverage is 6,202/6,492 (**95.53%**), with 290 valid mismatches and 32 unavailable entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-center-maylene-coords.json`.

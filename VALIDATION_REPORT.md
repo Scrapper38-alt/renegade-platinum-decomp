@@ -443,3 +443,8 @@ Five reserved local `End` entries place the Moltres portal at target local scrip
 ## Iron Island House Byron event
 
 Byron now uses target flag `0x0A0D` for the hidden-object field and corresponding initial/transition state. One reserved `End` entry places his object handler at target local script ID 3. Event member 490 matches exactly. Full US Rev 0 build succeeded (SHA-1 `177d20c8d8ba58f6595ce034b2ed1ce656227a84`). Fresh audit: 6,201/6,492 (**95.52%**) exact NARC payloads; 291 valid mismatches remain and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-house-event.json`.
+
+
+## Snowpoint Pokémon Center Maylene position
+
+Maylene's coordinates now use target values `655,655`; event member 167 matches byte-for-byte. Full US Rev 0 build succeeded (SHA-1 `35c4cbd401421f770e7473529ac81da1ba6cc37c`). Fresh audit: 6,202/6,492 (**95.53%**) exact NARC payloads; 290 valid mismatches remain and 32 unavailable target entries are excluded. The coordinates are outside the walkable map area, so runtime remains unverified. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-center-maylene-coords.json`.

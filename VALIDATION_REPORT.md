@@ -352,3 +352,10 @@ The native encoder now emits the target `{TRNAME}` bitstream terminator and zero
 - `zone_event.narc` member 217 matches the target byte-for-byte (268 bytes). The local script offers the Azure Flute, handles the No path and caught-Arceus response, plays the target cue/delay, fades white, warps to Hall of Origin, and shows the stairway message.
 - `scr_seq.narc` member 236 remains 1,812 bytes in the build vs. 2,068 target bytes. It contains multiple local scripts, so this aggregate mismatch does not isolate the Azure Flute entry. Emulator behavior remains untested.
 - Fresh scoped NARC coverage is 6,150/6,492 (**94.73%**); 342 valid target-changed members differ and 32 invalid/unavailable target indices are excluded. This is payload byte identity, not overall completion.
+
+
+## Male player trainer graphics
+
+- Added `tools/renegade/import_player_male_trainer_graphics.py`; it imports only target members 475–477 and validates their expected native sizes (3,248-byte NCGR, 552-byte NCLR, 151-byte NCER).
+- The build uses these native resources directly, preserving target metadata that the generic PNG conversion changes. `trfgra.narc` members 475–477 now match exactly.
+- Full US Rev 0 build succeeded; SHA-1 `6da8a8e3aae0f708889f0bdb2c964465a9b266b9`. Fresh scoped NARC coverage is 6,153/6,492 (**94.78%**); 339 valid target-changed members differ and 32 invalid/unavailable indices are excluded.

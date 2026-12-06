@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `9dea35ce9e3106e56599de0c4223f5ae460e2136`.
+- Current full US Rev 0 ROM build SHA-1: `6da8a8e3aae0f708889f0bdb2c964465a9b266b9`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -401,3 +401,10 @@ Updated `tools/msgenc/MessagesEncoder.cpp` to pack the complete 9-bit `{TRNAME}`
 Added the local Azure Flute coordinate-event script at Spear Pillar. It offers the target dialogue, handles declining, blocks use after Arceus has been caught, plays the Azure Flute sequence, and warps to the Hall of Origin with the target fade and stairway message. The event is now locally indexed and `zone_event.narc` member 217 matches the target byte-for-byte (268 bytes). Script member 236 remains different (1,812 bytes built vs. 2,068 target) because other Spear Pillar script entries also differ; runtime behavior is untested.
 
 The full US Rev 0 ROM build succeeded (SHA-1 `9dea35ce9e3106e56599de0c4223f5ae460e2136`). The fresh NARC audit matches 6,150/6,492 valid target-changed members (**94.73%**); 342 differ and 32 unavailable/invalid target entries are excluded. This is NARC payload identity, not overall implementation completion.
+
+
+## Male player trainer graphics
+
+Imported the target's native front NCGR, NCLR, and cell NCER for `dp_player_male` and added a reproducible member-based importer. Meson now copies these three Nintendo DS resources directly instead of rebuilding their metadata through the generic PNG encoder. `trfgra.narc` members 475–477 now match the target byte-for-byte; the rest of the trainer front animation and scan assets stay on the existing native pipeline.
+
+The full US Rev 0 ROM build succeeded (SHA-1 `6da8a8e3aae0f708889f0bdb2c964465a9b266b9`). The fresh NARC audit matches 6,153/6,492 valid target-changed members (**94.78%**), with 339 mismatches and 32 unavailable/invalid target entries excluded. This is NARC payload identity, not overall implementation completion.

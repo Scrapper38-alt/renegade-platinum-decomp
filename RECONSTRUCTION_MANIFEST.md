@@ -40,7 +40,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | `poketool/pokegra/pl_pokegra.narc` | 11778676 | 11778676 | 0 / 2964 | All target sprites and palettes imported into native PNG, key, and palette assets; archive members exact |
 | `poketool/trainer/trdata.narc` | 26036 | 29900 | 759 / 1066 | All 1,066 trainer headers match target byte-for-byte |
 | `poketool/trainer/trpoke.narc` | 28600 | 44808 | 75 raw member padding/unused-byte differences; active party payloads match |
-| `poketool/trgra/trfgra.narc` | 1529600 | 1529308 | 3 / 525 | Not implemented; semantic comparison pending |
+| `poketool/trgra/trfgra.narc` | 1529600 | 1529308 | 0 / 3 changed members remain | Target members 475–477 (male player front NCGR/NCLR/NCER) now match exactly via native Nitro resource imports |
 | `poketool/trmsg/trtbl.narc` | 10048 | 10048 | 1 / 1 | Not implemented; semantic comparison pending |
 | `poketool/waza/pl_waza_tbl.narc` | 11356 | 11356 | 0 / 471 | All 471 move data records match target byte-for-byte |
 | `resource/eng/zukan/zukan.narc` | 73968 | 73788 | 3 / 130 | Fairy icon, cell, and animation data added; only members 88–90 differ from target |
@@ -283,3 +283,8 @@ Level-60 target portal flows and the mountain healer are represented in native s
 ## Raikou, Entei and Suicune portals
 
 Level-60 target portal flows and initial/Rowan visibility flags are implemented on Routes 208, 211 East and 213. Target portal records match on Routes 208 and 213; Route 211 local indices differ while its separate roadblock NPC and trigger remain open. No emulator or save compatibility tests were performed. Scoped NARC coverage: 6,119/6,492 (94.25%), not overall completion.
+
+
+## Male player trainer graphics
+
+Native target resources for the male player front sprite are maintained at `res/trainers/classes/dp_player_male/front.NCGR`, `front.NCLR`, and `front_cell.NCER`. `tools/renegade/import_player_male_trainer_graphics.py` reproduces them from target `trfgra.narc` members 475–477, checking their sizes. The Meson pipeline copies these native format assets into the trainer archive.

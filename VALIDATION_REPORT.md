@@ -13,7 +13,7 @@
 - The latest Fairy batch closes the previous personal-record type-byte gap: all 508 records now match the target exactly. It also adds native Fairy behavior and Pokédex/Battle Hall presentation.
 - The rebuilt `resource/eng/zukan/zukan.narc` contains all 130 target members; only members 88, 89, and 90 (Fairy icon, cell, and animation data) differ from the target archive. `git diff --check` passes.
 - The rebuilt wild encounter archive contains all 183 target members. All encounter values match; one route 217 entry has 44 trailing zero bytes omitted in the target archive, which the verifier normalizes as padding.
-- Current ROM target rebuilt successfully with the task-local Fedora toolchain and hashes to `24a0a02bea784c048d3cf86296be82e5cfba7c16`.
+- Current ROM target rebuilt successfully with the task-local Fedora toolchain and hashes to `efae6aee77a5692369f9b7de65f5c3e7d21204a0`.
 - Focused checks: all 508 personal records match target and have zero hatch cycles; 508 learnsets, 508 evolution records, 471 move data records, 501 move effect scripts, 468 move names, 468 descriptions, and 501 animations match exactly. All 183 wild encounter records match semantically (182 byte-exact; one differs only by 44 omitted trailing zero bytes).
 - All four NPC trade records (species, requested species, held item, IVs, personality) now match target byte-for-byte. The target nicknames Gaia, Macaw, Sting, and Foppa are in native trade text inputs; moved trade placement and obedience behavior remain unverified. All 1,066 trainer headers and active party payloads match target. The remaining 75 raw `trpoke` member differences are unused/trailing bytes and empty-party padding. Trainer nature is not represented in the native schema, and some target trainer message data remains empty.
 - All 446 `pl_item_data.narc` records match target. Ten replacement item icons have matching decompressed image pixels and palette colors, though generated headers/padding differ.
@@ -68,5 +68,7 @@ Finish remaining item/NPC/event and availability changes; audit Pokédex encount
 ## Floaroma Pokémon Center Reporter
 
 - Target event member 407 (308 bytes) and text bank member 571 (4,194 bytes) match byte-for-byte.
-- Script member 1070 is 760 bytes in the build and 706 bytes in the target. Target bytecode gives Miracle Seed, Charcoal, and Mystic Water with Chikorita, Cyndaquil, and Totodile, respectively; it also has extra confirmation sounds, a farewell message, and screen fades around NPC removal. These steps have now been added to the native script.
-- Current ROM SHA-1: `24a0a02bea784c048d3cf86296be82e5cfba7c16`. No emulator test has been done.
+- Script member 1070 is 776 bytes in the build and 706 bytes in the target. Target bytecode gives Miracle Seed, Charcoal, and Mystic Water with Chikorita, Cyndaquil, and Totodile, respectively; it also has extra confirmation sounds, a farewell message, and screen fades around NPC removal. These steps have now been added to the native script.
+- Current ROM SHA-1: `efae6aee77a5692369f9b7de65f5c3e7d21204a0`. No emulator test has been done.
+
+The Floaroma reporter nickname flow now increments `RECORD_POKEMON_NICKNAMED` when the naming screen reports a nickname, matching the target command sequence. Runtime behavior remains untested.

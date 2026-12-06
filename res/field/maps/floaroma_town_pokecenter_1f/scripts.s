@@ -185,8 +185,13 @@ FloaromaTownPokecenter1F_NicknamePokemon:
     FadeScreenOut
     WaitFadeScreen
     OpenPokemonNamingScreen VAR_0x8001, VAR_RESULT
+    CallIfNe VAR_RESULT, 1, FloaromaTownPokecenter1F_RecordNickname
     FadeScreenIn
     WaitFadeScreen
+    Return
+
+FloaromaTownPokecenter1F_RecordNickname:
+    IncrementGameRecord RECORD_POKEMON_NICKNAMED
     Return
 
 FloaromaTownPokecenter1F_FinishStarterGifts:

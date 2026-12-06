@@ -487,3 +487,8 @@ Reordered the existing malevolent-TV, end, blackout, and Rotom-disappearance han
 ## Victory Road 2F portal script index
 
 Reserved local script IDs 1–5 with inert `End` entries so the Moltres portal occupies target local ID 6. Zone-event member 239 now matches byte-for-byte; the five reserved entries have no event references in the current map data. Full US Rev 0 build succeeded (SHA-1 `0adc59c9301300f7a09daaaef50126f3b1c82060`). Fresh scoped NARC coverage is 6,200/6,492 (**95.50%**); 292 valid target-changed members remain different and 32 unavailable target entries are excluded. Portal runtime and the intent of the unused target entries have not been verified. Audit: `.toolchain/tmp/narc-coverage-after-victory-road-2f-script-id.json`.
+
+
+## Iron Island House Byron event
+
+Changed Byron's hide flag to target flag `0x0A0D` in the map event, transition script, and new-game setup; inserted an inert local entry so Byron uses target local script ID 3. Event member 490 now matches byte-for-byte. Full US Rev 0 build succeeded (SHA-1 `177d20c8d8ba58f6595ce034b2ed1ce656227a84`). Fresh scoped NARC coverage is 6,201/6,492 (**95.52%**); 291 valid target-changed members remain different and 32 unavailable target entries are excluded. The reserved entry is not referenced by event data; Byron behavior has not been tested in an emulator. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-house-event.json`.

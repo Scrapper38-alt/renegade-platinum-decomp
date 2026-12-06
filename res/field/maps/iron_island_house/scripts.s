@@ -4,8 +4,12 @@
 
 
     ScriptEntry IronIslandHouse_OnTransition
+    ScriptEntry IronIslandHouse_Reserved2
     ScriptEntry IronIslandHouse_Byron
     ScriptEntryEnd
+
+IronIslandHouse_Reserved2:
+    End
 
 IronIslandHouse_OnTransition:
     GoToIfSet FLAG_RECEIVED_IRON_ISLAND_HOUSE_METAL_COAT, IronIslandHouse_HideByron
@@ -14,11 +18,11 @@ IronIslandHouse_OnTransition:
     End
 
 IronIslandHouse_HideByron:
-    SetFlag FLAG_HIDE_IRON_ISLAND_HOUSE_BYRON
+    SetFlag FLAG_UNK_0x0A0D
     End
 
 IronIslandHouse_ShowByron:
-    ClearFlag FLAG_HIDE_IRON_ISLAND_HOUSE_BYRON
+    ClearFlag FLAG_UNK_0x0A0D
     Return
 
 IronIslandHouse_Byron:

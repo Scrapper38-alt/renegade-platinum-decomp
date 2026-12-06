@@ -359,3 +359,8 @@ The handler order and final payload now match the target; script member 337 is b
 ### Victory Road 2F Moltres portal local ID
 
 Five reserved inert local entries align the portal with target local script ID 6; event member 239 is now byte-identical. Their semantics are unknown and they are not referenced by current event records. Full build SHA-1 `0adc59c9301300f7a09daaaef50126f3b1c82060`; scoped NARC payload coverage is 6,200/6,492 (**95.50%**), with 292 valid mismatches and 32 unavailable entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-victory-road-2f-script-id.json`.
+
+
+### Iron Island House Byron event
+
+Byron's event now uses target hide flag `0x0A0D` and local handler ID 3; initial and transition scripts set and clear the same flag. Event member 490 is byte-identical. One reserved local `End` entry fills ID 2 and is not referenced by current event data. Build SHA-1 `177d20c8d8ba58f6595ce034b2ed1ce656227a84`; scoped exact NARC payload coverage is 6,201/6,492 (**95.52%**), with 291 valid mismatches and 32 unavailable entries excluded. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-house-event.json`.

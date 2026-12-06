@@ -366,3 +366,16 @@ The native encoder now emits the target `{TRNAME}` bitstream terminator and zero
 - Added `tools/renegade/import_field_sprite_textures.py` to extract valid target members 86–88, 118, 130–132, 146, and 406–410 from `data/mmodel/mmodel.narc`. It validates each index and payload size while ignoring unrelated invalid FAT entries.
 - Meson now copies the 13 target-native NSBTX resources into the archive instead of repacking the corresponding images. All 13 changed valid mmodel members match the target byte-for-byte; 14 invalid target indices in this archive remain uncomparable.
 - Full US Rev 0 build succeeded; SHA-1 `1a692ef963841d4878ea3f410f4e470b7e47d707`. Fresh scoped coverage is 6,166/6,492 (**94.98%**); 326 valid members differ and 32 invalid/unavailable indices are excluded.
+
+
+## Pokédex-Typ-Icons und Shadow Force
+
+Importer und Build sind erfolgreich. `zukan.narc` Mitglieder 88–90 und `waza_particle.narc` Mitglied 484 sind byteidentisch zur Ziel-ROM. ROM-SHA-1: `f04cb00384026b06c6b24b9829dc556dce134c0a`. Frische NARC-Abdeckung: 6,170/6,492 (**95.04%**); 322 gültige Zielmitglieder unterscheiden sich, 32 ungültige oder nicht verfügbare Zielindizes sind ausgeschlossen. Dies ist NARC-Byte-Identität, kein Gesamtabschlussgrad.
+
+## Fairy-Typicon im Kampf
+
+`pl_batt_obj.narc` Mitglied 236 entspricht jetzt bytegenau dem Ziel; ROM-SHA-1 `78c1caddcb8533c1a246adb1e0fc3d116f449872`. Frische NARC-Abdeckung: 6,171/6,492 (**95.06%**); 321 gültige Zielmitglieder unterscheiden sich, 32 ungültige oder nicht verfügbare Zielindizes sind ausgeschlossen. Dies ist NARC-Byte-Identität, kein Gesamtabschlussgrad.
+
+## Sechs Map-Skripte ohne Endpadding
+
+Alle sechs gebauten Skriptmitglieder sind nach Entfernen der überflüssigen Endausrichtung zielidentisch. ROM-SHA-1 `180f8a3ae3a4c0f836bd6da73f149cd177ccfb91`. Frische NARC-Abdeckung: 6,177/6,492 (**95.15%**); 315 gültige Zielmitglieder unterscheiden sich, 32 ungültige oder nicht verfügbare Zielindizes sind ausgeschlossen. Dies ist NARC-Byte-Identität, kein Gesamtabschlussgrad.

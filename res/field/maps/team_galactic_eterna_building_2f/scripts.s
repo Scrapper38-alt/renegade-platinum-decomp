@@ -19,4 +19,3 @@ TeamGalacticEternaBuilding2F_BgSign:
     EventMessage TeamGalacticEternaBuilding2F_Text_MakeProgressTogether
     End
 
-    .balign 4, 0

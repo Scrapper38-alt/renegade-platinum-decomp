@@ -81,4 +81,3 @@ VeilstoneStore1F_Socialite_Piplup:
     SetVar LOCAL_VAR_ACCESSORY_ID, ACCESSORY_CHIMCHAR_MASK
     Return
 
-    .balign 4, 0

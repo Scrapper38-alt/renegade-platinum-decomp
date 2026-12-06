@@ -485,7 +485,7 @@ battle_particle_files = files(
     'dark_void.spa',
     'seed_flare.spa',
     'ominous_wind.spa',
-    'shadow_force.spa',
+    'target_native/shadow_force.spa',
 )
 
 battle_particles_narc = custom_target('battle_particles.narc',

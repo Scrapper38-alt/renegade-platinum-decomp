@@ -9,4 +9,3 @@ CanalaveCityEastHouse_AceTrainerF:
     NPCMessage CanalaveCityEastHouse_Text_MoveDeleterMovedToOreburgh
     End
 
-    .balign 4, 0

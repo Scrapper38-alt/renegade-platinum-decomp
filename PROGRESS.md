@@ -415,3 +415,16 @@ The full US Rev 0 ROM build succeeded (SHA-1 `6da8a8e3aae0f708889f0bdb2c964465a9
 Replaced generic PNG packing for 13 valid changed field-sprite NSBTX members with their target-native Nitro resources: the unused woman/man sprites, Uxie/Mesprit/Azelf, Jasmine, and the five unused Rotom appliance forms. The importer tolerates the target archive's malformed tail while validating each selected member's index and expected size. All 13 changed valid `data/mmodel/mmodel.narc` members now match the target byte-for-byte; 14 other target members in that archive have invalid FAT ranges and remain excluded.
 
 Full US Rev 0 build succeeded (SHA-1 `1a692ef963841d4878ea3f410f4e470b7e47d707`). Fresh scoped NARC coverage is 6,166/6,492 (**94.98%**); 326 valid target-changed members differ and 32 invalid/unavailable indices are excluded. This remains an archive payload metric, not overall implementation completion.
+
+
+## Native Pokédex- und Schattenkraft-Ressourcen
+
+Die drei Fairy-Typ-Icon-Ressourcen des Pokédex (NCER, NANR, NCGR) werden jetzt direkt aus den Ziel-NARC-Mitgliedern 88–90 übernommen. Der Partikeleffekt `shadow_force.spa` kommt aus Mitglied 484 des Zielarchivs; sein Import ist reproduzierbar und größenvalidiert. Beide Änderungen bauen erfolgreich. Die frische NARC-Prüfung ergibt 6,170/6,492 (**95.04%**); 322 gültige Zielmitglieder unterscheiden sich, 32 ungültige oder nicht verfügbare Zielindizes sind ausgeschlossen. Dies ist NARC-Byte-Identität, kein Gesamtabschlussgrad.
+
+## Fairy-Typicon im Kampf
+
+Der komprimierte NCGR-Eintrag für das Fairy-Typicon wird direkt aus Zielmitglied 236 der `pl_batt_obj.narc` übernommen. Der frische ROM-Build ist erfolgreich; das Archivmitglied stimmt bytegenau. Aktuelle Abdeckung: 6,171/6,492 (**95.06%**); 321 gültige Zielmitglieder unterscheiden sich, 32 ungültige oder nicht verfügbare Zielindizes sind ausgeschlossen. Dies ist NARC-Byte-Identität, kein Gesamtabschlussgrad.
+
+## Endpadding in sechs Map-Skripten
+
+Überflüssige abschließende Nullausrichtung in Canalave City East House, Eterna Galactic Building 2F/3F, Route 212 Gate, Veilstone Store 1F und Sandgem Counterpart House 2F entfernt. Alle sechs Zielmitglieder sind jetzt byteidentisch. Frischer ROM-Build: `180f8a3ae3a4c0f836bd6da73f149cd177ccfb91`. NARC-Abdeckung: 6,177/6,492 (**95.15%**); 315 gültige Zielmitglieder unterscheiden sich, 32 ungültige oder nicht verfügbare Zielindizes sind ausgeschlossen. Dies ist NARC-Byte-Identität, kein Gesamtabschlussgrad.

@@ -112,7 +112,6 @@ sprites_png_mappingtype128_cell = files(
     'name_tag.png',
     'search_body_shapes.png',
     'banner.png',
-    'type_icons.png',
     'unseen_icon.png',
 )
 
@@ -176,7 +175,6 @@ sprites_cell_json = files(
     'search_body_shapes_cell.json',
     'scroll_buttons_cell.json',
     'banner_cell.json',
-    'type_icons_cell.json',
     'size_check_icons_cell.json',
     'page_buttons_cell.json',
     'info_language_buttons_cell.json',
@@ -205,7 +203,6 @@ sprites_anim_json = files(
     'search_body_shapes_anim.json',
     'scroll_buttons_anim.json',
     'banner_anim.json',
-    'type_icons_anim.json',
     'size_check_icons_anim.json',
     'page_buttons_anim.json',
     'info_language_buttons_anim.json',
@@ -226,6 +223,15 @@ sprites_nanr = nanr_lz_gen.process(
     extra_args: [
         '-nopad',
     ],
+)
+
+target_native_type_icon_files = copy_gen.process(
+    files(
+        'target_native/type_icons_cell.NCER.lz',
+        'target_native/type_icons_anim.NANR.lz',
+        'target_native/type_icons.NCGR.lz',
+    ),
+    preserve_path_from: meson.current_source_dir() / 'target_native',
 )
 
 # Palettes
@@ -282,6 +288,7 @@ pokedex_graphics_narc = custom_target('zukan.narc',
         sprites_ncer,
         sprites_nanr,
         palettes_nclr,
+        target_native_type_icon_files,
     ],
     command: [
         nitroarc_exe,

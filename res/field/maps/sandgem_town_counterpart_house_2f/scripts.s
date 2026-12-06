@@ -15,4 +15,3 @@ SandgemTownCounterpartHouse2F_PC:
     ReleaseAll
     End
 
-    .balign 4, 0

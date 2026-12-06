@@ -14,4 +14,3 @@ TeamGalacticEternaBuilding3F_BgSign:
     EventMessage TeamGalacticEternaBuilding3F_Text_FollowThisPath
     End
 
-    .balign 4, 0

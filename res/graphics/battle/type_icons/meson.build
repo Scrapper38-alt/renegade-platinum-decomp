@@ -24,7 +24,6 @@ battle_sprites += [
       'grass.png',
       'normal.png',
       'poison.png',
-      'mystery.png',
       'rock.png',
       'steel.png',
       'tough.png',
@@ -32,6 +31,11 @@ battle_sprites += [
       'water.png',
     ),
     extra_args: [ '-bitdepth', '4', '-version101', '-clobbersize' ],
+    preserve_path_from: base_directory,
+  ),
+
+  copy_gen.process(
+    files('mystery.NCGR.lz'),
     preserve_path_from: base_directory,
   ),
 

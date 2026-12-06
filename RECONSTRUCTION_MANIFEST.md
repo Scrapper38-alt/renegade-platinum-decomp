@@ -293,3 +293,12 @@ Native target resources for the male player front sprite are maintained at `res/
 ## Field sprite textures
 
 Thirteen target-native NSBTX members for unused NPCs, the lake guardians, Jasmine, and Rotom appliances are stored under `res/graphics/field_sprites/target_native/`. `tools/renegade/import_field_sprite_textures.py` extracts members 86–88, 118, 130–132, 146, and 406–410 with size checks; the Meson build copies them directly into the field-sprite archive. Fourteen invalid target FAT entries in `mmodel.narc` are not included in byte-identity coverage.
+
+
+## Native Pokédex- und Partikelressourcen
+
+`tools/renegade/import_pokedex_type_icons.py` reproduziert zukan.narc Mitglieder 88–90 als native NCER/NANR/NCGR Dateien. `tools/renegade/import_battle_particle.py` extrahiert `shadow_force.spa` aus Zielmitglied 484 und prüft die erwarteten 6.204 Bytes. Meson bindet beide nativen Quelldatensätze ein.
+
+## Fairy-Typicon im Kampf
+
+`tools/renegade/import_battle_type_icon.py` extrahiert das 187-Byte-NCGR-LZ-Mitglied 236 aus dem Zielarchiv. Meson kopiert die native Datei in die bestehende NARC-Position.

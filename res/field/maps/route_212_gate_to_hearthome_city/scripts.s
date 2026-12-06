@@ -24,4 +24,3 @@ Route212GateToHearthomeCity_Cowgirl:
     NPCMessage Route212GateToHearthomeCity_Text_GivenPokemonPoffins
     End
 
-    .balign 4, 0

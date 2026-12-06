@@ -488,61 +488,22 @@
     }
   },
   "latest_rom_comparison": {
-    "report_outside_git": ".toolchain/tmp/narc-coverage-after-field-textures.json",
-    "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
-    "extracted_build_fs_outside_git": ".toolchain/tmp/renegade-after-field-textures",
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-field-textures.json",
-    "rom_diff_outside_git": ".toolchain/tmp/clean-vs-build-after-field-textures.json",
-    "changed_named_paths": 26,
-    "changed_fat_entries": 142,
-    "arm7_equal": true,
-    "arm9_equal": false,
-    "overlays_equal": false,
-    "target_header_revision": 1,
-    "build_header_revision": 0,
-    "narc_archives_parsed": 29,
-    "archives_with_member_changes": 7,
-    "rom_sha1": "1a692ef963841d4878ea3f410f4e470b7e47d707",
-    "exact_archive_members": {
-      "fielddata/eventdata/zone_event.narc": {
-        "member_217": 268
-      },
-      "msgdata/pl_msg.narc": {
-        "target_changed_members": 224,
-        "member_payloads_equal": true
-      }
-    },
-    "remaining_comparable_mismatches": 326,
-    "invalid_or_unavailable_target_indices_excluded": 32,
-    "trainer_graphics_exact_members": [
-      475,
-      476,
-      477
-    ],
-    "field_model_exact_members": [
-      86,
-      87,
-      88,
-      118,
-      130,
-      131,
-      132,
-      146,
-      406,
-      407,
-      408,
-      409,
-      410
-    ],
-    "field_model_invalid_target_indices": 14
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-script-padding.json",
+    "rom_sha1": "180f8a3ae3a4c0f836bd6da73f149cd177ccfb91",
+    "full_rom_build": true,
+    "matched_members": 6177,
+    "compared_members": 6492,
+    "percent": 95.15,
+    "mismatched_members": 315,
+    "invalid_or_unavailable_target_indices_excluded": 32
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6166,
+    "matched_members": 6177,
     "target_changed_members_compared": 6492,
-    "percent": 94.98,
-    "scope": "Fresh full US Rev 0 build 1a692ef963841d4878ea3f410f4e470b7e47d707; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 326 valid target-changed members still differ. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
+    "percent": 95.15,
+    "scope": "Fresh US Rev 0 build 180f8a3ae3a4c0f836bd6da73f149cd177ccfb91 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 315 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "field_sprite_native_nsbtx_import",
@@ -993,5 +954,49 @@
     "member_exact": true,
     "runtime_verified": false,
     "rom_sha1": "91a9f15eef816b0228266234e1334ea64f839501"
+  },
+  "latest_native_resource_batch": {
+    "resources": [
+      "Pokédex Fairy type icons: zukan.narc members 88–90",
+      "Shadow Force particle: waza_particle.narc member 484"
+    ],
+    "target_members_byte_identical": true,
+    "rom_sha1": "f04cb00384026b06c6b24b9829dc556dce134c0a",
+    "matched_members": 6170,
+    "compared_members": 6492,
+    "percent": 95.04
+  },
+  "latest_battle_type_icon_batch": {
+    "archive": "battle/graphic/pl_batt_obj.narc",
+    "member": 236,
+    "native_resource": "res/graphics/battle/type_icons/mystery.NCGR.lz",
+    "member_bytes": 187,
+    "member_exact": true,
+    "rom_sha1": "78c1caddcb8533c1a246adb1e0fc3d116f449872",
+    "matched_members": 6171,
+    "compared_members": 6492,
+    "percent": 95.06
+  },
+  "latest_script_padding_batch": {
+    "script_members_exact": [
+      46,
+      80,
+      81,
+      113,
+      142,
+      1066
+    ],
+    "maps": [
+      "canalave_city_east_house",
+      "team_galactic_eterna_building_2f",
+      "team_galactic_eterna_building_3f",
+      "route_212_gate_to_hearthome_city",
+      "veilstone_store_1f",
+      "sandgem_town_counterpart_house_2f"
+    ],
+    "rom_sha1": "180f8a3ae3a4c0f836bd6da73f149cd177ccfb91",
+    "matched_members": 6177,
+    "compared_members": 6492,
+    "percent": 95.15
   }
 }

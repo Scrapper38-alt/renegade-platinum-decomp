@@ -430,3 +430,7 @@ Added the target male Scientist object at `(8,3)`, flag `0x0A27`, and local scri
 ### Route 209 Gate event placeholders
 
 Event member 109 now matches target after adding the zeroed BG event and the off-map Maid object at `(99,99)`, both with script ID 0. Build SHA-1: `30b59091e3ad74b1c5c0efb055b3a6846cd1af60`. NARC coverage: 6,215/6,492 (**95.73%**); 277 mismatches, 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route209-maid-placeholders.json`.
+
+### Canalave City Gym Guide
+
+Added target event member 32's hidden Gym Guide at `(39,732)`, flag `0x0A0D`, and script ID 26; the event member is byte-identical. Target script member 36 includes a Sailor Eldritch cutscene. The current local handler is only an `End` placeholder; this behavior remains outstanding. Build SHA-1: `c29dd013f8c59ccc2272e6a9a5cda0591c454ee2`. NARC coverage: 6,216/6,492 (**95.75%**); 276 mismatches, 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-canalave-gym-guide.json`.

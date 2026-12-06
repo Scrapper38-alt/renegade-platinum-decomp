@@ -510,3 +510,7 @@ Pastoria Observatory Gate 2F event member 125 is byte-identical to the target, i
 ## Route 209 Gate event placeholders
 
 The Route 209 Gate event now includes the target's zeroed BG record and off-map Maid object at `(99,99)` using script ID 0; event member 109 is byte-identical. Full US Rev 0 ROM build succeeded; SHA-1 `30b59091e3ad74b1c5c0efb055b3a6846cd1af60`. Exact changed-NARC payload coverage is 6,215/6,492 (**95.73%**), with 277 valid mismatches remaining and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route209-maid-placeholders.json`.
+
+## Canalave City Gym Guide
+
+Canalave City event member 32 now matches the target, including the hidden Gym Guide at `(39,732)`, flag `0x0A0D`, and local handler slot 26. Script member 36 still differs; its target handler begins a Sailor Eldritch cutscene, while the local slot is currently an `End` placeholder and is not behaviorally equivalent. Full US Rev 0 ROM build succeeded; SHA-1 `c29dd013f8c59ccc2272e6a9a5cda0591c454ee2`. Exact changed-NARC payload coverage is 6,216/6,492 (**95.75%**), with 276 valid mismatches remaining and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-canalave-gym-guide.json`.

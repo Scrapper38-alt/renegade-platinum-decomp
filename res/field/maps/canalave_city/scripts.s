@@ -30,6 +30,7 @@
     ScriptEntry CanalaveCity_OnFrame_AfterDarkrai
     ScriptEntry CanalaveCity_OnLoad
     ScriptEntry CanalaveCity_RivalLibrary
+    ScriptEntry CanalaveCity_GymGuide
     ScriptEntryEnd
 
 CanalaveCity_OnTransition:
@@ -691,6 +692,9 @@ CanalaveCity_RivalLibrary:
     WaitButton
     CloseMessage
     ReleaseAll
+    End
+
+CanalaveCity_GymGuide:
     End
 
 CanalaveCity_EnterLibrary:

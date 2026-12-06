@@ -238,3 +238,8 @@ Full ROM build succeeded (SHA-1 `96f163f43c4ea73971d819e4e8000cee97b60301`). The
 ## Visible item object positions
 
 After a successful full ROM build (SHA-1 `62447fee953fc9f03041591cbda89a0cee213294`), comparison by map and visible-item script ID found eight differing objects, one missing and one extra target object across five maps. The comparison covers serialized objects, not event usability or map collision. Runtime was not tested. Scoped NARC coverage: 6,107/6,492 = 94.07%; 385 mismatches and 32 unavailable target indices excluded.
+
+
+## Field obstacle positions
+
+Full ROM build succeeded (SHA-1 `8f8dba1f3526b2640207a0c82847546b16f57a82`). The importer check finds no remaining position-only differences among same-index Cut, Rock Smash and Strength objects whose other fields already match the target. 202 positions across 31 maps were imported. Objects with other field or ID differences are excluded. Existing hidden-item and 20-tree data checks pass; movement, collisions, HMs and progression remain untested in emulator. Scoped NARC coverage: 6,115/6,492 = 94.19%, 377 mismatches, 32 unavailable target indices excluded.

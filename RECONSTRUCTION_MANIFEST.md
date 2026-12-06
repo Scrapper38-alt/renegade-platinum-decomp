@@ -253,3 +253,8 @@ Eight hidden-item positions and two removals were reconciled with target map eve
 ## Visible item positions
 
 Eighteen object positions, a Fullmoon Island item state, and an item relocated to the Mansion Office were matched to target event records. Eight changed, one missing and one extra visible-item object remain across five maps; runtime and accessibility are untested. Scoped NARC coverage: 6,107/6,492 (94.07%), not overall completion.
+
+
+## Field obstacle positions
+
+202 Cut, Rock Smash and Strength object positions on 31 maps were imported when the target and built objects matched in every other field. Target sentinel coordinates were preserved. Other object mismatches, collision, progression and emulator behavior remain open. Scoped NARC coverage: 6,115/6,492 (94.19%), not overall completion.

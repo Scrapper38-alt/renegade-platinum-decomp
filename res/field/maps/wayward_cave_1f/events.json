@@ -300,8 +300,8 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 38,
-            "z": 42,
+            "x": 0,
+            "z": 0,
             "y": 0
         },
         {
@@ -315,8 +315,8 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 35,
-            "z": 29,
+            "x": 0,
+            "z": 0,
             "y": 0
         },
         {
@@ -330,8 +330,8 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 16,
-            "z": 29,
+            "x": 0,
+            "z": 0,
             "y": 0
         },
         {
@@ -345,8 +345,8 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 4,
-            "z": 44,
+            "x": 0,
+            "z": 0,
             "y": 0
         },
         {
@@ -360,8 +360,8 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 26,
-            "z": 16,
+            "x": 0,
+            "z": 0,
             "y": 0
         },
         {
@@ -375,8 +375,8 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 9,
-            "z": 3,
+            "x": 0,
+            "z": 0,
             "y": 0
         },
         {
@@ -390,8 +390,8 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 31,
-            "z": 3,
+            "x": 0,
+            "z": 0,
             "y": 0
         },
         {
@@ -405,8 +405,8 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 54,
-            "z": 29,
+            "x": 0,
+            "z": 0,
             "y": 0
         },
         {
@@ -420,8 +420,8 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 57,
-            "z": 40,
+            "x": 0,
+            "z": 0,
             "y": 0
         },
         {
@@ -435,8 +435,8 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 66,
-            "z": 52,
+            "x": 0,
+            "z": 0,
             "y": 0
         },
         {
@@ -450,8 +450,8 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 88,
-            "z": 27,
+            "x": 0,
+            "z": 0,
             "y": 0
         }
     ],

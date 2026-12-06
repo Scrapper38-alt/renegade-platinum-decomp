@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `62447fee953fc9f03041591cbda89a0cee213294`.
+- Current full US Rev 0 ROM build SHA-1: `8f8dba1f3526b2640207a0c82847546b16f57a82`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -284,3 +284,9 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 - Updated 18 reference-matched item positions without changing object IDs; aligned the Fullmoon Island item flag/coordinates and added the reference-positioned Mansion Office item that shares the original item flag. Includes target-disabled coordinates 0,0 and 999,999.
 - A target/build comparison keyed by visible-item script ID finds eight changed objects, one missing object and one extra object across five maps: Mt. Coronet 1F tunnel room, Mt. Coronet B1F, Victory Road 2F, Ravaged Path and Route 209. These depend on remaining map-object and ID changes; full reachability and runtime behavior are untested.
 - Full build succeeded (SHA-1 `62447fee953fc9f03041591cbda89a0cee213294`); scoped NARC coverage is 6,107/6,492 = 94.07%, with 385 valid mismatches and 32 unavailable target entries excluded. This is not an overall completion percentage.
+
+
+## Field obstacle positions
+
+- Imported 202 target positions for Cut trees, Rock Smash rocks and Strength boulders across 31 maps where target and build match in object ID and every field except position. Target coordinates include 0, 600, 999 and 65535; these are preserved exactly. Reusable `tools/renegade/import_field_obstacle_positions.py --check` reports zero remaining position-only mismatches in that eligible class. Objects with differing IDs or other fields were not covered by this import.
+- Full build succeeded (SHA-1 `8f8dba1f3526b2640207a0c82847546b16f57a82`); hidden-item and 20-tree verifiers still pass. No emulator tests or full progression validation. NARC coverage is 6,115/6,492 = 94.19%; 377 comparable members differ and 32 unavailable target indices are excluded. This is not overall completion.

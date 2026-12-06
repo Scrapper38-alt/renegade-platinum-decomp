@@ -174,3 +174,9 @@ The native battle engine now returns success from the obedience check for player
 ## Pokédex encounter locations
 
 Added 259 target-derived location-list overrides to `res/field/maps/zukan_encounter_overrides.json` and wired them into the existing native Pokédex encounter generator. `tools/renegade/import_pokedex_encounter_overrides.py` regenerates the structured input from the target NARC and the current generated archive. All 4,954 member payloads in `zukan_enc_platinum.narc` now match the target byte-for-byte; the outer NARC container hash differs. The full ROM build succeeded (SHA-1 `9bff3ca98e260ef9c63f61733a29e5e4c0ab2868`). The scoped byte-exact NARC measure increased from 86.61% to 89.69% (5,822/6,491 target-changed members); this is not a total implementation percentage.
+
+## Eterna Pokémon Center batch
+
+- Added the Idol's TM85 exchange and Clefairy scene, repeated-thanks path, Jirachi-related flag `0x08DA`, Clefairy cry object, and the Game Director's v1.1.0 save migration using the target flag/item checks and variable updates.
+- Target event member 68 (372 bytes) and message member 89 (4,790 bytes) match byte-for-byte. Script member 75 is 980 bytes versus 1,152 target bytes; script equivalence and runtime behavior remain open.
+- Build succeeded with ROM SHA-1 `32fa1ad45aa8bd761499643a57296f7b4691a7f1`. Runtime testing remains unavailable in this container.

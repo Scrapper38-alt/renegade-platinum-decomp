@@ -154,3 +154,7 @@ Using an Odd Keystone at Hallowed Tower now starts a level-30 Spiritomb battle a
 - All 4,954 member payloads in `application/zukanlist/zkn_data/zukan_enc_platinum.narc` match the target byte-for-byte, and both containers are 71,592 bytes. The outer NARC container SHA-256 differs (`0929b579…` target, `25e550e1…` build).
 - The complete ROM build succeeded with SHA-1 `9bff3ca98e260ef9c63f61733a29e5e4c0ab2868`. The fresh target diff still has 25 changed named paths and 306 changed FAT entries; 18 parsed NARC archives contain 765 differing members in total.
 - Byte-exact coverage among target-changed NARC members is now 5,822/6,491 (89.69%), up from 5,622/6,491 (86.61%) before this batch. This metric excludes non-NARC and engine changes and is not an overall completion percentage.
+
+## Eterna Pokémon Center Idol and save migration
+
+The rebuilt ROM contains all 10 map objects. Target event member 68 and message member 89 match byte-for-byte (372 and 4,790 bytes). Script member 75 is 980 bytes compared with 1,152 bytes in the target. Native source covers the decoded Idol prompt, TM85 check and removal, Clefairy cutscene, completion flag, and v1.1.0 migration updates. The script archive is not byte-exact, and neither flow has been run in an emulator. ROM SHA-1: `32fa1ad45aa8bd761499643a57296f7b4691a7f1`.

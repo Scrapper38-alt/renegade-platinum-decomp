@@ -172,3 +172,7 @@ The player Pokémon obedience check now always returns success, removing the van
 ## Pokédex encounter locations
 
 Imported 259 target-specific Pokédex location lists as inspectable map-ID arrays in `res/field/maps/zukan_encounter_overrides.json`. The native `make_pokedex_enc_platinum.py` generator applies these overrides, and `tools/renegade/import_pokedex_encounter_overrides.py` can regenerate them from the target and a generated baseline archive. Rebuilt `zukan_enc_platinum.narc` has 4,954 member payloads that match byte-for-byte (71,592 bytes); its outer container hash differs from the target. ROM SHA-1: `9bff3ca98e260ef9c63f61733a29e5e4c0ab2868`. The scoped target-changed NARC member measure is 5,822/6,491 (89.69%), up 3.08 percentage points from the prior build; this is not an overall implementation percentage.
+
+## Eterna Pokémon Center Idol and save migration
+
+Added the Idol with the target TM85 check/consumption, Clefairy learning scene, and completion flag `0x08DA`. Added the Clefairy cry object and Game Director NPC with the target v1.1.0 save migration flag/item checks and variable updates. All 11 target text messages are imported. Event member 68 (372 bytes) and text member 89 (4,790 bytes) match byte-for-byte; script member 75 is 980 bytes in the build versus 1,152 target bytes, so bytecode and runtime equivalence remain open. ROM SHA-1: `32fa1ad45aa8bd761499643a57296f7b4691a7f1`.

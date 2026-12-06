@@ -13,6 +13,19 @@ from import_encounters import narc_members
 
 
 BANKS = [
+    (89, "res/text/eterna_city_pokecenter_1f.json", {
+        20: "EternaCityPokecenter1F_Text_IdolIntro",
+        21: "EternaCityPokecenter1F_Text_IdolUsedTM",
+        22: "EternaCityPokecenter1F_Text_ClefairyLearnedDazzlingGleam",
+        23: "EternaCityPokecenter1F_Text_IdolDreamRealized",
+        24: "EternaCityPokecenter1F_Text_WishCameTrue",
+        25: "EternaCityPokecenter1F_Text_IdolDeclined",
+        26: "EternaCityPokecenter1F_Text_ClefairyCry",
+        27: "EternaCityPokecenter1F_Text_ClefairyCryAfterLearning",
+        28: "EternaCityPokecenter1F_Text_IdolRepeatThanks",
+        29: "EternaCityPokecenter1F_Text_MigrationIntro",
+        30: "EternaCityPokecenter1F_Text_MigrationDone",
+    }),
     (84, "res/text/oreburgh_city_south_house.json", [
         "OreburghCitySouthHouse_Text_StevenIntro",
         "OreburghCitySouthHouse_Text_BeldumOffer",

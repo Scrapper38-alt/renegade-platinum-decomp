@@ -104,29 +104,69 @@ Route210North_CounterpartBattle:
 
 Route210North_DawnBattle:
     SetVar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_PLAYER_F
-    SetObjectEventPos LOCALID_ROUTE_210_NORTH_COUNTERPART, 480, 527
-    SetObjectEventDir LOCALID_ROUTE_210_NORTH_COUNTERPART, DIR_SOUTH
-    SetObjectEventMovementType LOCALID_ROUTE_210_NORTH_COUNTERPART, MOVEMENT_TYPE_LOOK_SOUTH
+    GoTo Route210North_RevealCounterpart
+
+Route210North_LucasBattle:
+    SetVar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_PLAYER_M
+
+Route210North_RevealCounterpart:
+    SetObjectEventPos LOCALID_ROUTE_210_NORTH_COUNTERPART, 489, 530
     AddObject LOCALID_ROUTE_210_NORTH_COUNTERPART
+    WaitMovement
+    CallCommonScript 0x07F8
+    BufferPlayerName 0
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    GoToIfEq VAR_0x8005, 528, Route210North_Approach528
+    GoToIfEq VAR_0x8005, 529, Route210North_Approach529
+    GoToIfEq VAR_0x8005, 530, Route210North_Approach530
+    GoToIfEq VAR_0x8005, 531, Route210North_Approach531
+    ApplyMovement LOCALID_ROUTE_210_NORTH_COUNTERPART, Route210North_Movement_Approach532
+    GoTo Route210North_ApproachDone
+Route210North_Approach528:
+    ApplyMovement LOCALID_ROUTE_210_NORTH_COUNTERPART, Route210North_Movement_Approach528
+    GoTo Route210North_ApproachDone
+Route210North_Approach529:
+    ApplyMovement LOCALID_ROUTE_210_NORTH_COUNTERPART, Route210North_Movement_Approach529
+    GoTo Route210North_ApproachDone
+Route210North_Approach530:
+    ApplyMovement LOCALID_ROUTE_210_NORTH_COUNTERPART, Route210North_Movement_Approach530
+    GoTo Route210North_ApproachDone
+Route210North_Approach531:
+    ApplyMovement LOCALID_ROUTE_210_NORTH_COUNTERPART, Route210North_Movement_Approach531
+Route210North_ApproachDone:
+    WaitMovement
+    BufferPlayerName 0
+    GetPlayerGender VAR_RESULT
+    GoToIfEq VAR_RESULT, GENDER_MALE, Route210North_DawnGreeting
+    GoTo Route210North_LucasGreeting
+
+Route210North_DawnGreeting:
     BufferPlayerName 0
     Message Route210North_Text_Imported_005
     WaitButton
     CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    PlayFanfare SEQ_ASA_sseq
+    WaitFanfare
     HealParty
+    FadeScreenIn
+    WaitFadeScreen
     Message Route210North_Text_Imported_006
     GoTo Route210North_StartCounterpartBattle
 
-Route210North_LucasBattle:
-    SetVar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_PLAYER_M
-    SetObjectEventPos LOCALID_ROUTE_210_NORTH_COUNTERPART, 480, 527
-    SetObjectEventDir LOCALID_ROUTE_210_NORTH_COUNTERPART, DIR_SOUTH
-    SetObjectEventMovementType LOCALID_ROUTE_210_NORTH_COUNTERPART, MOVEMENT_TYPE_LOOK_SOUTH
-    AddObject LOCALID_ROUTE_210_NORTH_COUNTERPART
+Route210North_LucasGreeting:
     BufferPlayerName 0
     Message Route210North_Text_Imported_008
     WaitButton
     CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    PlayFanfare SEQ_ASA_sseq
+    WaitFanfare
     HealParty
+    FadeScreenIn
+    WaitFadeScreen
     Message Route210North_Text_Imported_009
 
 Route210North_StartCounterpartBattle:
@@ -178,3 +218,33 @@ Route210North_Blackout:
     BlackOutFromBattle
     ReleaseAll
     End
+
+    .balign 4, 0
+
+Route210North_Movement_Approach528:
+    WalkNormalWest 3
+    WalkNormalNorth 2
+    WalkNormalWest 2
+    EndMovement
+
+Route210North_Movement_Approach529:
+    WalkNormalWest 3
+    WalkNormalNorth 1
+    WalkNormalWest 2
+    EndMovement
+
+Route210North_Movement_Approach530:
+    WalkNormalWest 5
+    EndMovement
+
+Route210North_Movement_Approach531:
+    WalkNormalWest 3
+    WalkNormalSouth 1
+    WalkNormalWest 2
+    EndMovement
+
+Route210North_Movement_Approach532:
+    WalkNormalWest 3
+    WalkNormalSouth 2
+    WalkNormalWest 2
+    EndMovement

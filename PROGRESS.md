@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `3bb76baae99a2ec62efe25a50aa5ea4ea61ecdca`.
+- Current full US Rev 0 ROM build SHA-1: `b1fa7a64c498f4a7f8177f109e0bfe9206764317`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -337,5 +337,5 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 ## Route 210 North rival trigger and roadblock release
 
 - Added the target healer at local object 26, the variable-graphics counterpart placeholder at 27, and the coordinate trigger at (480, 528), gated by `VAR_UNUSED_0x406D == 0`. Both object records and the coordinate event record match target bytes exactly.
-- Added Dawn/Lucas branches and the starter-specific target team IDs 963–968. On victory, the script sets `VAR_UNUSED_0x40EC`, `VAR_UNUSED_0x406D`, and `FLAG_UNK_0x09F6`, releasing the Route 211 collector. The route's complete target script is not yet byte- or semantically matched; target retry/control-flow details and runtime remain open.
-- Full build succeeded (SHA-1 `3bb76baae99a2ec62efe25a50aa5ea4ea61ecdca`). The Route 210 event archive member still differs overall. Honey-tree (20/20), hidden-item (257 records / 534 maps), and visible-item assignment (327) checks pass. Scoped NARC coverage remains 6,119/6,492 = 94.25%; 373 valid members differ and 32 unavailable target indices are excluded. This is not an overall completion percentage.
+- Added Dawn/Lucas branches and the starter-specific target team IDs 963–968. The counterpart spawns at (489, 530), then uses five position-specific approach paths; all five movement payloads match the target bytes. Both branches use the target fade/heal/fanfare sequence (`SEQ_ASA`, ID 0x048E). On victory, the script sets `VAR_UNUSED_0x40EC`, `VAR_UNUSED_0x406D`, and `FLAG_UNK_0x09F6`, releasing the Route 211 collector.
+- Full build succeeded (SHA-1 `b1fa7a64c498f4a7f8177f109e0bfe9206764317`). The full Route 210 event and script archive members still differ overall, so complete control-flow/retry equivalence and runtime behavior remain unverified. Honey-tree (20/20), hidden-item (257 records / 534 maps), and visible-item assignment (327) checks pass. Scoped NARC coverage remains 6,119/6,492 = 94.25%; 373 valid members differ and 32 unavailable indices are excluded. This is not an overall completion percentage.

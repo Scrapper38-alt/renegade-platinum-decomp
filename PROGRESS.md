@@ -65,9 +65,15 @@ Gameplay implementation is partial. Trainer data does not represent every traine
 
 - Recreated all 18 Battleground target object records and the warp. The built 604-byte event member matches target for every position, graphic, movement mode, flag, direction, data field, movement range, and warp; native script-table indices differ.
 - Added static rematch handlers for all eight Gym Leaders and five partner Trainers, the Barry challenge, and gender/starter-selected Dawn or Lucas challenge teams. The nurse still gives the one-time Mysterious Invitation and offers healing on later visits.
-- The Gym Guide hosts the target-order Battle Marathon. After Buck, it selects Dawn or Lucas by player gender and starter, then Cyrus and the five League teams. The script lists 23 trainer battles, heals every three wins and at completion, then awards a Master Ball. Its dialogue advertises 24; that discrepancy remains open. Barry has a separate starter-dependent challenge.
+- The Gym Guide hosts the target-order Battle Marathon. After Buck, it selects Dawn or Lucas by player gender and starter, then Cyrus and the five League teams. Target bytecode confirms 23 actual battles: 16 fixed trainers, one selected rival team, Cyrus, and five League opponents. The target dialogue says 24, so the script/text mismatch is in the reference itself; the source preserves the 23-battle behavior. It heals every three wins and at completion, then awards a Master Ball. Barry has a separate starter-dependent challenge.
 - Target text member 593 is exact at 33,748 bytes; built script member 1101 is 6,536 bytes versus 2,432 target bytes. Runtime remains untested.
 - Full ROM build succeeds; SHA-1 `78cdfde6858d69829bee0c38387fb99ec4243569`. Scoped exact NARC coverage is 5,579/6,216 (89.75%); it is not overall implementation completion.
+
+## Battleground Marathon target-count audit
+
+- The 604-byte target event member 433 binds the Gym Guide to local script ID 19. In target `scr_seq.narc` member 1101, the relative pointer for entry 19 resolves to offset `0x4D1`, where the Marathon offer begins.
+- The target trainer-ID sequence contains 16 fixed opponents, six gender/starter alternatives with exactly one selected (Dawn or Lucas), Cyrus, and the five Elite Four/Champion opponents: 23 reachable trainer battles. The target's Marathon offer/completion text advertises 24, so this is a reference text/code inconsistency, not a missing source battle. Do not add a 24th battle.
+- No ROM source changed in this audit. Current full-build SHA-1 remains `cfd579756a745013dcece4b4532393760fb3f9b8`; scoped NARC coverage remains 6,119/6,492 = 94.25%. Runtime behavior remains untested.
 
 
 ## Solaceon Day Care batch

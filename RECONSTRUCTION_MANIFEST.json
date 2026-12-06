@@ -274,7 +274,7 @@
             "res/field/maps/battleground/scripts.s",
             "res/text/battleground.json"
           ],
-          "validation": "The nurse offers native party healing after the one-time invitation gift. The Marathon sequence follows the decoded target trainer order, selects Dawn or Lucas from player gender and starter; Barry is handled by a separate challenge NPC, heals after wins 3 through 21 and at completion, and awards one Master Ball. Target member 1101 is 2,432 bytes; the rebuilt member is 6,536 bytes. The target says 24 battles but decodes to 23 trainer battle calls."
+          "validation": "The nurse offers native party healing after the one-time invitation gift. Target scr_seq.narc member 1101 entry 19 resolves to offset 0x4D1. Its trainer IDs encode 16 fixed opponents, exactly one gender/starter-selected Dawn or Lucas team, Cyrus, and five League opponents: 23 reachable battles. The target dialogue says 24, so the discrepancy is in the reference text/code; source preserves its 23-battle behavior. Barry is handled by a separate challenge NPC; the Marathon heals after wins 3 through 21 and at completion, and awards one Master Ball. Target member 1101 is 2,432 bytes; the rebuilt member is 6,536 bytes."
         },
         {
           "feature": "Restore the full Battleground target roster and rival challenge scripts",
@@ -283,7 +283,7 @@
             "res/field/maps/battleground/scripts.s",
             "res/text/battleground.json"
           ],
-          "validation": "All 18 target object records and the warp now match across position, graphics, movement, flags, facing, data, and range fields; only script-table indices differ. Static trainer handlers cover all eight Gym Leaders and five partner Trainers; the map also includes Barry and gender/starter-selected Dawn or Lucas challenge teams. Event member 433 is byte-sized equal to target (604 bytes). Scr_seq member 1101 is 6,536 bytes versus 2,432 target bytes. No emulator test; static interactions are source-built but not runtime-validated."
+          "validation": "All 18 target object records and the warp now match across position, graphics, movement, flags, facing, data, and range fields; only script-table indices differ. Static trainer handlers cover all eight Gym Leaders and five partner Trainers; the map also includes Barry and gender/starter-selected Dawn or Lucas challenge teams. Event member 433 is byte-sized equal to target (604 bytes). Scr_seq member 1101 is 6,536 bytes versus 2,432 target bytes. The target script's 23 battles versus dialogue's claim of 24 is a verified target-side text/code inconsistency. No emulator test; static interactions are source-built but not runtime-validated."
         },
         {
           "feature": "Add the Eterna Pokémon Center Idol TM85/Clefairy event and v1.1.0 save migration NPC",

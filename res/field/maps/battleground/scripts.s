@@ -10,6 +10,8 @@
 #define FLAG_DEFEATED_BATTLEGROUND_TRAINER_2 FLAG_MAP_LOCAL_0x06
 #define FLAG_DEFEATED_BATTLEGROUND_TRAINER_3 FLAG_MAP_LOCAL_0x07
 #define FLAG_DEFEATED_BATTLEGROUND_TRAINER_4 FLAG_MAP_LOCAL_0x08
+// Renegade Platinum reuses this unused trainer flag for the invitation gift.
+#define FLAG_BATTLEGROUND_INVITATION_GIVEN 0x08D8
 
     ScriptEntry Battleground_ExpertM
     ScriptEntry Battleground_Buck
@@ -19,6 +21,7 @@
     ScriptEntry Battleground_Trainer2
     ScriptEntry Battleground_Trainer3
     ScriptEntry Battleground_Trainer4
+    ScriptEntry Battleground_OddInvitationNurse
     ScriptEntryEnd
 
 Battleground_OnTransition:
@@ -99,6 +102,36 @@ Battleground_ExpertM:
     FacePlayer
     GoToIfSet FLAG_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN, Battleground_MakeYourselfAtHome
     Message Battleground_Text_TalkAboutStarkMountain
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Battleground_OddInvitationNurse:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet FLAG_BATTLEGROUND_INVITATION_GIVEN, Battleground_NurseAfterInvitation
+    SetFlag FLAG_BATTLEGROUND_INVITATION_GIVEN
+    Message Battleground_Text_OddInvitationIntro
+    SetVar VAR_0x8004, ITEM_STORAGE_KEY
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    Message Battleground_Text_OddInvitationFarewell
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    FadeScreenIn
+    WaitFadeScreen
+    WaitTime 15, VAR_RESULT
+    Message Battleground_Text_NurseAfterInvitation
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Battleground_NurseAfterInvitation:
+    Message Battleground_Text_NurseAfterInvitation
     WaitButton
     CloseMessage
     ReleaseAll

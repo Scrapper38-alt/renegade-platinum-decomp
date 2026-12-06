@@ -34,9 +34,9 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "9bff3ca98e260ef9c63f61733a29e5e4c0ab2868",
-      "build": "Current US Rev 0 ROM builds successfully with native target-derived Pokédex encounter-location overrides, repeatable Old Chateau Rotom, and disabled obedience failures.",
-      "validation": "Fresh full build succeeds. All 4,954 Pokédex encounter NARC member payloads now match the target byte-for-byte; the outer container hash differs. Full target diff: 25 changed named NitroFS paths, 306 changed FAT entries; ARM7 equal, ARM9 and overlays differ. NARC diff parsed 24 changed archives; 18 contain 765 differing members. Old Chateau Rotom member 337 remains 109 bytes target vs 112 bytes build; runtime remains untested."
+      "sha1": "5bff1d27b39df7f0d2c312bf88c045755db07bb1",
+      "build": "Current US Rev 0 ROM builds successfully with native target-derived Pokédex encounter-location overrides, repeatable Old Chateau Rotom, disabled obedience failures, imported Battleground target text, and the one-time Mysterious Invitation nurse event.",
+      "validation": "Fresh full build succeeds. Battleground pl_msg member 593 matches the target byte-for-byte (33,748 bytes); zone_event member 433 is 252 bytes versus 604 target bytes; script member 1101 is 4,944 versus 2,432 target bytes. Event binary check confirms the nurse at (5, 3), direction south, event script ID 9. Target runtime is untested. Latest target diff: 25 changed named paths, 306 changed FAT entries, ARM7 equal, ARM9 and overlays differ. NARC diff parsed 24 archives; 18 have 764 differing members."
     }
   },
   "categories": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "overworld_maps_scripts_and_events",
-      "status": "school_npcs_selected_shop_trade_and_move_reminder_scripts_added; Solaceon_Day_Care_and_Oreburgh_Move_Deleter_implemented; Floaroma_TM40_gift_flow_added; full map_event_story_and_npc_reconstruction_open",
+      "status": "selected_shop_trade_move_reminder_and_gift_scripts_added; Battleground_invitation_nurse_added; full_map_event_story_and_npc_reconstruction_open",
       "evidence": [
         "official Documentation/NPCChanges.txt",
         "official Documentation/TradeChanges.txt",
@@ -256,6 +256,16 @@
             "tools/renegade/import_event_text_banks.py"
           ],
           "validation": "The rebuilt event member 411 matches the 92-byte target. Script member 1075 is 256 bytes versus 292 target bytes. The script grants TM40 x99 under target flag 0x08B6; runtime behavior is untested. Target text IDs 9–18 contain Flying Club lines but are not referenced by this script member."
+        },
+        {
+          "feature": "Add the one-time Battleground Mysterious Invitation nurse gift and import target Battleground text",
+          "source": [
+            "res/field/maps/battleground/events.json",
+            "res/field/maps/battleground/scripts.s",
+            "res/text/battleground.json",
+            "tools/renegade/import_event_text_banks.py"
+          ],
+          "validation": "Built event member 433 contains the nurse at (5, 3), facing south, with script ID 9. Text member 593 matches the target byte-for-byte. The event and script members are still not byte-identical to target; other Battleground interactions and runtime validation remain open."
         }
       ]
     },
@@ -335,7 +345,8 @@
     "Old Chateau Rotom encounter updated: the TV can start the target level-20 battle without caught, daily-battle, or nighttime gating. Script archive member 337 is 109 bytes in the target and 112 bytes in the build; the source-level behavior is aligned, but exact script equivalence and runtime remain unverified. Batch ROM SHA-1: bc2c32599731a683ae1ec17d80c8486ade2b6c60.",
     "The battle obedience check now always returns success for player Pokémon, matching the official release changelog statement that traded Pokémon obey regardless of badges. The whole player-party check is bypassed; runtime battles remain untested. Batch ROM SHA-1: cf9caf00199daae5c493670e2264fb93be23711e.",
     "Imported 259 target-derived Pokédex encounter-location member lists into structured JSON and native generator overrides. Rebuilt zukan_enc_platinum.narc has all 4,954 member payloads byte-identical to target (71,592 bytes); its outer container hash differs. Full ROM SHA-1: 9bff3ca98e260ef9c63f61733a29e5e4c0ab2868.",
-    "The rebuilt zukan_enc_platinum.narc has all 4,954 member payloads byte-identical to target; the 71,592-byte NARC containers have different SHA-256 values, so container-level byte identity is not claimed."
+    "The rebuilt zukan_enc_platinum.narc has all 4,954 member payloads byte-identical to target; the 71,592-byte NARC containers have different SHA-256 values, so container-level byte identity is not claimed.",
+    "Battleground invitation nurse batch built as ROM SHA-1 5bff1d27b39df7f0d2c312bf88c045755db07bb1. Exact target-changed NARC coverage freshly recalculated as 5,578/6,216 (89.74%) for shared valid member indices; not a total implementation percentage. Text bank 593 matches exactly; Battleground event/script and runtime work remain incomplete."
   ],
   "differential_analysis": {
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
@@ -418,7 +429,7 @@
       "archives_parsed": 24,
       "archives_unparsed": 0,
       "archives_with_member_changes": 18,
-      "changed_members_total": 765
+      "changed_members_total": 764
     },
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
@@ -431,7 +442,7 @@
       ]
     },
     "changed_fat_entries": 306,
-    "rom_sha1": "9bff3ca98e260ef9c63f61733a29e5e4c0ab2868",
+    "rom_sha1": "5bff1d27b39df7f0d2c312bf88c045755db07bb1",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -443,10 +454,10 @@
     }
   },
   "latest_rom_comparison": {
-    "report_outside_git": "../reference-material/rom-diff/target-vs-final.json",
+    "report_outside_git": ".toolchain/tmp/target-vs-current-nurse-final.json (fresh local comparison; regenerated for this build)",
     "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
     "extracted_build_fs_outside_git": "../reference-material/rom-diff/current-final-filesystem",
-    "narc_report_outside_git": "../reference-material/rom-diff/narc-final.json",
+    "narc_report_outside_git": ".toolchain/tmp/target-vs-current-nurse-final-narc.json (fresh local comparison; regenerated for this build)",
     "changed_named_paths": 25,
     "changed_fat_entries": 306,
     "arm7_equal": true,
@@ -456,8 +467,8 @@
     "build_header_revision": 0,
     "narc_archives_parsed": 24,
     "archives_with_member_changes": 18,
-    "raw_changed_members": 765,
-    "rom_sha1": "9bff3ca98e260ef9c63f61733a29e5e4c0ab2868",
+    "raw_changed_members": 764,
+    "rom_sha1": "5bff1d27b39df7f0d2c312bf88c045755db07bb1",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964
@@ -479,11 +490,11 @@
     }
   },
   "measured_coverage_metric": {
-    "label": "Byte-identical coverage of target-changed NARC members",
-    "matched_members": 5822,
-    "target_changed_members_compared": 6491,
-    "percent": 89.69,
-    "scope": "NARC member indices that differ between the clean ROM and target, within 26 parsable changed target archives; counted as matched only when the rebuilt member SHA-256 equals the target member SHA-256. This batch added 200 exact matches among the target-changed members; all 259 overridden target members now match, including 59 that were unchanged from clean Platinum.",
-    "limitations": "This is not an overall Renegade Platinum implementation percentage. It excludes ARM9, overlays, non-NARC files, malformed or unavailable members, semantic equivalence, and runtime behavior."
+    "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
+    "matched_members": 5578,
+    "target_changed_members_compared": 6216,
+    "percent": 89.74,
+    "scope": "Fresh comparisons of clean Platinum, the official Renegade Platinum target, and the current build. Counts member indices present and valid in both clean and target archives where payloads differ; compares rebuilt SHA-256 with target. This excludes 308 missing or invalid indices recorded in the raw NARC changed-member count.",
+    "limitations": "This is not an overall Renegade Platinum implementation percentage. It excludes ARM9, overlays, non-NARC files, missing or invalid members, semantic equivalence, and runtime behavior. Previous coverage totals used a broader and inconsistent denominator and are not directly comparable."
   }
 }

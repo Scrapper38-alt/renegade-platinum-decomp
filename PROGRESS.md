@@ -33,8 +33,8 @@
 - Imported all 183 wild encounter records from the target NARC into the 158 native map encounter JSON files. The archive comparison found 182 members byte-identical and the remaining route 217 member identical after ignoring 44 trailing zero bytes; no encounter data differs.
 - Updated the shiny XOR threshold to 128, giving 128 accepted values out of 65,536 (1/512), as required by the target specification.
 - Imported the target Pokémon icons into 539 native PNG files (540 target icon entries, because one Unown source is reused). All 547 members of the rebuilt `pl_poke_icon.narc` now match the target byte-for-byte; `tools/renegade/import_pokemon_icons.py` verifies every NCGR round-trip before writing source assets.
-- The current US Rev 0 ROM target builds successfully with the task-local Fedora toolchain. Current ROM SHA-1: `9bff3ca98e260ef9c63f61733a29e5e4c0ab2868`.
-- Fresh target comparison reports 25 changed named NitroFS paths, 306 changed FAT entries, ARM7 byte-identical, ARM9 and overlays different, and header revision 0 vs target revision 1. Of 24 archives parsed, 18 have member changes (765 raw members); archive anomalies remain recorded in the comparison report. Byte-exact coverage is 5,822/6,491 (89.69%) among target-changed NARC members across 26 parsable changed archives; this is a narrow data metric, not an overall implementation percentage.
+- The current US Rev 0 ROM target builds successfully with the task-local Fedora toolchain. Current ROM SHA-1: `5bff1d27b39df7f0d2c312bf88c045755db07bb1`.
+- Fresh target comparison reports 25 changed named NitroFS paths, 306 changed FAT entries, ARM7 byte-identical, ARM9 and overlays different, and header revision 0 vs target revision 1. Of 24 compared archives, 18 have member changes (764 raw members); archive anomalies remain recorded in the comparison report. Exact coverage is 5,578/6,216 (89.74%) across shared, valid NARC member indices changed between clean Platinum and the target. It excludes 308 missing/invalid member indices, non-NARC content, engine changes, and runtime behavior; it is not overall completion.
 - Current focused checks confirm: 508 species personal records exactly match the target; all 508 hatch cycles are zero; 508 learnsets, 508 evolutions, 471 move records, 501 move effect scripts, 468 move names/descriptions, and 501 move animations match; all 183 encounter records match semantically (182 byte-exact, one target omits 44 zero padding bytes); all 446 item data records match; all 1066 trainer header records and active party payloads were independently verified against target.
 - The rebuilt `pl_pokegra.narc` battle sprite/palette archive now matches all 2,964 target members byte-for-byte, and `height.narc` matches all 1,976 offset members. The 749 changed sprite archive members were imported into 1,250 native PNG/key/palette assets with exact NCGR/NCLR round-trips; 369 y-offset values in 200 `sprite_data.json` files were imported. `tools/renegade/import_pokemon_sprites.py` and `tools/renegade/import_pokemon_sprite_offsets.py` reproduce those changes. The rebuilt title logo has exact target palette and tile pixels (two normalized NCGR metadata offsets differ). The battle type icon image at archive member 236 has matching decompressed image data; only NCGR metadata offsets 8, 20, and 24–27 differ. Target member 342 has an out-of-range FAT entry and cannot be compared as a valid member.
 - Added category inventories: `INVENTORY_POKEMON_MOVES.md`, `INVENTORY_TRAINERS.md`, and `INVENTORY_WORLD_ITEMS.md`.
@@ -50,7 +50,7 @@
 
 1. Resolve the Canalave Ace Trainer graphics-ID mismatch; emulator-test Route 212, Oreburgh Move Deleter, and the new NPC flows.
 
-2. Reconstruct remaining item locations/rewards, NPC interactions, static/gift/trade availability, and map event changes from the target.
+2. Finish the Battleground's remaining NPCs, trainer handlers, marathon and healing interactions, then reconstruct remaining item locations/rewards, static/gift/trade availability, and map event changes from the target.
 3. Continue the map/event, static availability, graphics/audio, ARM9/overlay, battle, and trainer-message/nature audits; all Pokédex encounter member payloads now match the target byte-for-byte.
 4. Keep the ROM target and full differential current as each source batch lands.
 5. Test runtime milestones and save migration; report all remaining differences without claiming unsupported equivalence.
@@ -58,6 +58,14 @@
 ## Current implementation status
 
 Gameplay implementation is partial. Trainer data does not represent every trainer feature (nature is not in the native schema; some message data is empty), item events and NPC scripts are incomplete, and static/gift availability, maps/events, battle engine behavior, graphics/audio, and ARM9/overlay changes remain under audit. The Floaroma middle-house reference script implements the one-time TM40 dialogue/gift and repeat line; its separate Flying Club messages at text IDs 9–18 are not referenced by that target script. No emulator boot, progression playthrough, save migration, or hardware test has been done. No completion or full playability claim is made.
+
+
+## Battleground invitation nurse batch
+
+- Added the Battleground nurse at target position (5, 3) and implemented the one-time invitation gift using target flag `0x08D8`, `ITEM_STORAGE_KEY` (shown as Mysterious Invitation in the release), and the native item-award common script.
+- Imported the target Battleground text bank through `tools/renegade/import_event_text_banks.py`; member 593 now matches the target byte-for-byte (33,748 bytes). The invitation uses target text entries 151–153.
+- The current map event member 433 is 252 bytes versus 604 target bytes; the map still lacks the other target NPCs and interactions. Script member 1101 is 4,944 bytes versus 2,432 target bytes. ROM SHA-1: `5bff1d27b39df7f0d2c312bf88c045755db07bb1`.
+- The full ROM builds, and a binary check confirms the nurse event at (5, 3), facing south, with script ID 9. Runtime behavior is untested. Scoped exact NARC coverage is 5,578/6,216 (89.74%), not an overall completion percentage.
 
 
 ## Solaceon Day Care batch

@@ -1,5 +1,5 @@
 {
-  "key": 21510,
+  "key": 53262,
   "messages": [
     {
       "id": "Battleground_Text_WelcomeToBattleground",
@@ -15,7 +15,13 @@
         "those selfsame Gym Leaders.\r",
         "It’s a place where the best seek to\n",
         "better themselves.\r",
-        "Welcome to the Battleground!"
+        "Welcome to the Battleground!\r",
+        "Oh, yes. Let me thank you for helping\n",
+        "Buck with his Stark Mountain patrol.\r",
+        "I hear the Magma Stone was moved,\n",
+        "if only for a short while.\r",
+        "I hope the volcano’s Pokémon hasn’t\n",
+        "somehow appeared!"
       ]
     },
     {
@@ -440,9 +446,8 @@
     {
       "id": "Battleground_Text_MayleneDefeat2",
       "en_US": [
-        "Maylene: Hello, {STRVAR_1 3, 0, 0}!\r",
-        "I’ve heard that it’s more healthy to\n",
-        "go barefoot.\r",
+        "Maylene: I’ve heard that it’s more\n",
+        "healthy to go barefoot.\r",
         "Come to think of it, the Pokémon are\n",
         "all barefooted."
       ]
@@ -469,7 +474,7 @@
       "en_US": [
         "Wake: Then, you get my song instead!\n",
         "Er-hem!\r",
-        "The ring is my roiling sea. ♫\n",
+        "The ring is my roiling sea. ♪\n",
         "The towering waves shaped me.\r",
         "Crash! Crash! Crasher Wake!\n",
         "Crash! Crash! Crasher Wake!\r",
@@ -478,7 +483,7 @@
         "Put out the fire, Crasher Wake!\n",
         "Run from electricity, Crasher Wake!\r",
         "Ah, ah, aaaah!\n",
-        "The ring is my sea. ♫"
+        "The ring is my sea. ♪"
       ]
     },
     {
@@ -1183,6 +1188,207 @@
         "Buck: Fweh! Too much!\r",
         "I guess I’ll better my team on\n",
         "Stark Mountain!"
+      ]
+    },
+    {
+      "id": "Battleground_Text_RivalChallengeIntro",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0}: Hey, {STRVAR_1 3, 1, 0}! You aren’t the\n",
+        "only one getting tougher!\r",
+        "I’ll prove it to you!\n",
+        "Let’s go!"
+      ]
+    },
+    {
+      "id": "Battleground_Text_RivalChallengeReady",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0}: I’ll test you and your Pokémon\n",
+        "out, {STRVAR_1 3, 1, 0}!\r",
+        "Let’s see how buff and tough you are!\r"
+      ]
+    },
+    {
+      "id": "Battleground_Text_RivalChallengeDeclined",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0}: Aww, no way!\r",
+        "I thought you’d always be up for\n",
+        "a battle, {STRVAR_1 3, 1, 0}!"
+      ]
+    },
+    {
+      "id": "Battleground_Text_RivalChallengeWon",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0}: ...!\r",
+        "It’s all right, though.\n",
+        "Keep getting tougher, {STRVAR_1 3, 1, 0}.\r",
+        "Thanks to Master, I got myself\n",
+        "into the Battleground.\r",
+        "Between here and the Battle Tower,\n",
+        "there’s no end to tough battles to\f",
+        "train us up.\r",
+        "We’ll keep up with you, {STRVAR_1 3, 1, 0}!"
+      ]
+    },
+    {
+      "id": "Battleground_Text_NurseHealingOffer",
+      "en_US": [
+        "Let me restore your Pokémon’s health.\n",
+        "So they can fight in tip-top condition!\r"
+      ]
+    },
+    {
+      "id": "Battleground_Text_NurseHealingReminder",
+      "en_US": [
+        "The battles here are intense.\n",
+        "I’m happy to help if needed!"
+      ]
+    },
+    {
+      "id": "Battleground_Text_MarathonOffer",
+      "en_US": [
+        "Howdy!\n",
+        "How’s it going, Champ?\r",
+        "The Battleground has a fun activity\n",
+        "called the Battle Marathon.\r",
+        "Can you take on 24 battles in a row\n",
+        "against Sinnoh’s strongest Trainers?\r",
+        "Your Pokémon will be healed after\n",
+        "every 3 battles you complete.\r",
+        "Every time you win all 24 battles,\n",
+        "you’ll also win a Master Ball!\r",
+        "So, Champ.\n",
+        "Are you up to the challenge?"
+      ]
+    },
+    {
+      "id": "Battleground_Text_OddInvitationIntro",
+      "en_US": [
+        "Greetings, Pokémon Trainer.\n",
+        "I bare an invitation.\r",
+        "You have been invited to a battle by\n",
+        "the world’s greatest Pokémon.\r",
+        "Please accept this invitation and\n",
+        "attend me at the Gate.\r"
+      ]
+    },
+    {
+      "id": "Battleground_Text_OddInvitationFarewell",
+      "en_US": "I shall await your arrival.\r"
+    },
+    {
+      "id": "Battleground_Text_NurseAfterInvitation",
+      "en_US": [
+        "Hm? Where am I..?\r",
+        "This is the Battleground?\r",
+        "I don’t understand what happened...\n",
+        "But your Pokémon need healing, right?\r",
+        "A true Pokémon nurse never rests!\n",
+        "Speak to me if your team needs help."
+      ]
+    },
+    {
+      "id": "Battleground_Text_DawnChallengeIntro",
+      "en_US": [
+        "Dawn: Hi, {STRVAR_1 3, 0, 0}!\n",
+        "It’s great to see you out and about.\r",
+        "So, {STRVAR_1 3, 0, 0}, how about a battle?\n",
+        "It’ll be just like old times!"
+      ]
+    },
+    {
+      "id": "Battleground_Text_DawnChallengeDeclined",
+      "en_US": [
+        "Dawn: Aw, no!\n",
+        "I really thought you’d say yes..."
+      ]
+    },
+    {
+      "id": "Battleground_Text_DawnChallengeAccepted",
+      "en_US": "Dawn: Good answer!\r"
+    },
+    {
+      "id": "Battleground_Text_DawnChallengeWon",
+      "en_US": [
+        "Dawn: Wow, {STRVAR_1 3, 0, 0}. You’re incredible.\n",
+        "You just keep getting stronger!"
+      ]
+    },
+    {
+      "id": "Battleground_Text_LucasChallengeIntro",
+      "en_US": [
+        "Lucas: Hi, {STRVAR_1 3, 0, 0}.\n",
+        "It’s great to see you out and about.\r",
+        "So, {STRVAR_1 3, 0, 0}, how about a battle?\n",
+        "It’ll be just like old times."
+      ]
+    },
+    {
+      "id": "Battleground_Text_LucasChallengeDeclined",
+      "en_US": [
+        "Lucas: Ah, really?\n",
+        "I was sure you’d say yes..."
+      ]
+    },
+    {
+      "id": "Battleground_Text_LucasChallengeAccepted",
+      "en_US": "Lucas: Good answer!\r"
+    },
+    {
+      "id": "Battleground_Text_LucasChallengeWon",
+      "en_US": [
+        "Lucas: Wow, {STRVAR_1 3, 0, 0}. You’re incredible.\n",
+        "You just keep getting stronger."
+      ]
+    },
+    {
+      "id": "Battleground_Text_MarathonDeclined",
+      "en_US": [
+        "No worries, Champ!\n",
+        "The Battle Marathon is always here!"
+      ]
+    },
+    {
+      "id": "Battleground_Text_MarathonStarted",
+      "en_US": [
+        "Alright, Champ!\n",
+        "Let’s see how long you last!\r"
+      ]
+    },
+    {
+      "id": "Battleground_Text_MarathonNextBattle",
+      "en_US": [
+        "Well done, Champ.\n",
+        "On to the next battle!\r"
+      ]
+    },
+    {
+      "id": "Battleground_Text_MarathonHealing",
+      "en_US": [
+        "You’ve completed three battles.\n",
+        "It’s time for some healing!\r"
+      ]
+    },
+    {
+      "id": "Battleground_Text_MarathonLost",
+      "en_US": [
+        "Too bad, Champ!\n",
+        "Better luck next time!"
+      ]
+    },
+    {
+      "id": "Battleground_Text_MarathonCompleted",
+      "en_US": [
+        "Incredible! Absolutely incredible!\n",
+        "You truly are the Sinnoh Champion!\r",
+        "Here is your much deserved reward.\n",
+        "Courtesy of Silph Co.!\r"
+      ]
+    },
+    {
+      "id": "Battleground_Text_MarathonAfterCompleted",
+      "en_US": [
+        "We’re always open for more challenges\n",
+        "if you want to win another Master Ball!"
       ]
     }
   ]

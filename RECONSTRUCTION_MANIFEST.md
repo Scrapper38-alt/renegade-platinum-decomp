@@ -22,11 +22,11 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | `demo/title/titledemo.narc` | 219192 | 219180 | 2 / 29 | Logo palette and tile payload match; two NCGR metadata offsets differ |
 | `fielddata/areadata/area_build_model/area_build.narc` | 6468 | 6466 | 0 / 71 | Not implemented; semantic comparison pending |
 | `fielddata/encountdata/pl_enc_data.narc` | 79108 | 79064 | 118 / 183 | All 183 target records imported into native map JSON; exact data match after normalizing one omitted zero tail |
-| `fielddata/eventdata/zone_event.narc` | 157800 | 149692 | 163 / 534 | Not implemented; semantic comparison pending |
+| `fielddata/eventdata/zone_event.narc` | 157800 | 149692 | 163 / 534 | Battleground invitation nurse added; remaining NPC/object and event differences open |
 | `fielddata/land_data/land_data.narc` | 16125840 | 16125838 | 0 / 666 | Not implemented; semantic comparison pending |
 | `fielddata/mapmatrix/map_matrix.narc` | 13052 | 13049 | 0 / 289 | Not implemented; semantic comparison pending |
 | `fielddata/pokemon_trade/fld_trade.narc` | 404 | 404 | 0 / 4 | Four Renegade trade records imported into native JSON and byte-exact |
-| `fielddata/script/scr_seq.narc` | 304476 | 363165 | unparsed: invalid NARC section size | Not implemented; semantic comparison pending |
+| `fielddata/script/scr_seq.narc` | 304476 | 363165 | unparsed: invalid NARC section size | Battleground nurse invitation handler added; broad script differences remain |
 | `itemtool/itemdata/item_icon.narc` | 399952 | 399752 | 20 / 711 | Ten replaced icon pixels and palettes match; NARC headers/padding differ |
 | `itemtool/itemdata/pl_item_data.narc` | 19676 | 19676 | 0 / 446 | All item records match target byte-for-byte |
 | `msgdata/pl_msg.narc` | 4351320 | 4616426 | 224 / 724 | Not implemented; semantic comparison pending |
@@ -51,9 +51,9 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 
 - The reference ROM header reports revision byte 1 even though the clean input matches US Rev 0. Confirm whether the official patch intentionally normalizes that byte before treating revision metadata as a game-data change.
 - The raw NitroFS comparison finds 30 changed paths and 197 changed FAT entries. The latter includes at least one path removal and subsequent file-ID shifts; use named-path comparison for content conclusions.
-- The latest NARC member comparison parsed 24 archives; 18 have differences (765 raw members). Target `scr_seq.narc` declares a GMIF 154 bytes longer than its actual section; target `pl_batt_obj.narc` has one out-of-range FAT entry, target `mmodel.narc` has 14, and target `we.arc` exposes only 484 of the rebuilt 501 members. These anomalies need independent format inspection.
+- The latest NARC member comparison parsed 24 archives; 18 have differences (764 raw members). Target `scr_seq.narc` declares a GMIF 154 bytes longer than its actual section; target `pl_batt_obj.narc` has one out-of-range FAT entry, target `mmodel.narc` has 14, and target `we.arc` exposes only 484 of the rebuilt 501 members. These anomalies need independent format inspection.
 - The modified ARM9 and overlays are not yet diffed semantically against source/assembly. No claim has been made that only the 30 paths are modified.
-- Current ROM SHA-1 is `9bff3ca98e260ef9c63f61733a29e5e4c0ab2868`; the ROM target builds successfully with the task-local Fedora toolchain. The fresh target diff is in `../reference-material/rom-diff/target-vs-final.json` and reports 25 named path changes, 306 changed FAT entries, ARM7 equal, ARM9 and overlays different, and header revision 0 vs target 1. The NARC comparison reports 18 archives with 765 changed raw members across the parsed set.
+- Current ROM SHA-1 is `5bff1d27b39df7f0d2c312bf88c045755db07bb1`; the ROM target builds successfully with the task-local Fedora toolchain. The fresh target diff reports 25 named path changes, 306 changed FAT entries, ARM7 equal, ARM9 and overlays different, and header revision 0 vs target 1. The NARC comparison reports 18 archives with 764 changed members across the parsed set.
 - The source now includes the random baby Egg and Hidden Power teller in the Trainers' School, Snowpoint's evolution-item seller, Floaroma's Item Fanatic, and the Cherubi-for-Skorupi trade moved to the middle house. These scripts build but have not been emulator-tested. The Floaroma middle-house script implements the TM40 gift/repeat dialogue; target text IDs 9–18 contain Flying Club dialogue but are not referenced by the target script.
 - Oreburgh, Eterna, and Route 226 trade request scripts now require Ponyta, Snorunt, and Magikarp. The compiled target text bank members 74, 97, and 643 match the reference byte-for-byte. Runtime trade interactions remain untested.
 - The Pastoria Move Relearner script no longer checks for or removes Heart Scales, matching the official NPC change. Compiled target message bank 140 is byte-exact; teaching behavior remains untested in an emulator.
@@ -61,6 +61,8 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 - Route 208 event member 341 and message bank member 479 match target byte-for-byte; the shop offers all twelve documented berries at $10,000 per purchase. Script member 440 is 2,568 built bytes versus 1,490 target bytes; runtime is untested.
 - Canalave message bank member 62 matches target; event member 41 differs by one graphics-ID byte. Oreburgh West member 59 remains unchanged. The Move Deleter appears instead in Oreburgh City Middle House: event member 57 and text bank 78 match exactly, with script member 64 shorter than target (250 vs 323 bytes).
 - Gameplay implementation remains partial. Item event scripts, map/object placements, gifts and static availability, some trainer messages/nature, broad graphics/audio changes, ARM9/overlay analysis, runtime boot/progression, and save migration remain open.
+
+- Battleground now has a native Nurse event that grants the target Mysterious Invitation once, using target flag `0x08D8` and `ITEM_STORAGE_KEY`. Target text member 593 matches byte-for-byte. Event member 433 remains 252 bytes in the build versus 604 target bytes, and script member 1101 is 4,944 versus 2,432 target bytes; the remaining Battleground NPCs, trainer interactions, healing and Battle Marathon are still incomplete.
 
 ## Implemented batch
 

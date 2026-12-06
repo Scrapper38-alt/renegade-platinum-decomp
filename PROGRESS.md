@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `19909ad313fffe63513e2b9593fefc2c85da093e`.
+- Current full US Rev 0 ROM build SHA-1: `91a9f15eef816b0228266234e1334ea64f839501`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -389,3 +389,8 @@ Removed the terminal alignment directive that added one unused zero byte to the 
 ## Remaining one-byte script padding
 
 Removed terminal padding from the Oreburgh City West House and Route 204 South scripts. Members 66 (83 bytes), 322 (35 bytes), and 430 (79 bytes) now match their target payloads exactly. The full build succeeded (SHA-1 `19909ad313fffe63513e2b9593fefc2c85da093e`). Scoped NARC coverage is 6,148/6,492 = **94.70%**, with 344 valid mismatches and 32 invalid/unavailable target entries excluded. Runtime remains untested.
+
+
+## Trainer-name text encoding
+
+Updated `tools/msgenc/MessagesEncoder.cpp` to pack the complete 9-bit `{TRNAME}` terminator (`0x1FF`), zero-fill a partial 15-bit word, and then append the separate `0xFFFF` message terminator. All 1,201 strings in trainer-name bank 618 now compile to the exact 24,666-byte target member. Full build SHA-1: `91a9f15eef816b0228266234e1334ea64f839501`. Scoped NARC coverage is 6,149/6,492 = **94.72%**, with 343 valid mismatches and 32 invalid/unavailable target entries excluded. Runtime behavior remains untested.

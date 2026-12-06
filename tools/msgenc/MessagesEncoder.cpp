@@ -139,10 +139,19 @@ u16string MessagesEncoder::EncodeMessage(const string & message, int & i) {
             j += k;
         }
     }
-    if (is_trname && bit > 1) {
-        trnamebuf |= 0xFFFF << bit;
-        encoded += (char16_t)(trnamebuf & 0x7FFF);
-        debug_printf("%04X ", trnamebuf & 0x7FFF);
+    if (is_trname) {
+        trnamebuf |= 0x1FF << bit;
+        bit += 9;
+        if (bit >= 15) {
+            bit -= 15;
+            encoded += (char16_t)(trnamebuf & 0x7FFF);
+            debug_printf("%04X ", trnamebuf & 0x7FFF);
+            trnamebuf >>= 15;
+        }
+        if (bit > 0) {
+            encoded += (char16_t)(trnamebuf & 0x7FFF);
+            debug_printf("%04X ", trnamebuf & 0x7FFF);
+        }
     }
     encoded += (char16_t)(0xFFFF);
     debug_printf("%04X ", 0xFFFF);

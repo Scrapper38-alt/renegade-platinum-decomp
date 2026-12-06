@@ -339,3 +339,8 @@ The rebuilt script member 322 is now byte-identical to the 35-byte target after 
 ## Remaining one-byte script padding
 
 Removed terminal padding from script members 66 and 430. Target/build payloads are byte-identical at 83, 35, and 79 bytes for members 66, 322, and 430. Full ROM SHA-1: `19909ad313fffe63513e2b9593fefc2c85da093e`. NARC audit matches 6,148/6,492 comparable target-changed members (**94.70%**); 344 valid members still differ and 32 invalid/unavailable target indices are excluded. Runtime and save compatibility were not tested.
+
+
+## Trainer-name text encoding
+
+The native encoder now emits the target `{TRNAME}` bitstream terminator and zero padding. Trainer-name text bank 618 matches the target byte-for-byte at 24,666 bytes across all 1,201 strings. Full ROM SHA-1: `91a9f15eef816b0228266234e1334ea64f839501`. NARC audit matches 6,149/6,492 comparable target-changed members (**94.72%**); 343 valid members remain different and 32 invalid/unavailable target indices are excluded. No emulator or save test was performed.

@@ -428,3 +428,8 @@ Fantina now gives TM30 (Shadow Ball), the target reward recorded by the official
 ## Pokémon Center 2F common script
 
 The Union Room entry now references target text ID 70, correcting the single script-byte mismatch. Script member 213 is byte-identical. Full build SHA-1 `cd9dfff1a225592016205116daf2076aa4cfaafe`. Fresh audit: 6,198/6,492 (**95.47%**) exact NARC payloads; 294 valid mismatches remain and 32 unavailable entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-union-room-message.json`.
+
+
+## Old Chateau TV script
+
+Script member 337 now matches the 109-byte target after aligning its handler order and removing terminal padding. Full build SHA-1 `1745fc0fcc79389ebfea60aa90c11361e3c8d245`. Fresh audit: 6,199/6,492 (**95.49%**) exact NARC payloads; 293 valid mismatches remain and 32 unavailable entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-old-chateau-tv-order.json`.

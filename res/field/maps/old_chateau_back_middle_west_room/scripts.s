@@ -22,8 +22,8 @@ OldChateauBackMiddleWestRoom_TV:
     ReleaseAll
     End
 
-OldChateauBackMiddleWestRoom_RotomDisappearedIntoTV:
-    Message OldChateauBackMiddleWestRoom_Text_RotomDisappearedIntoTV
+OldChateauBackMiddleWestRoom_TVHasMalevolentFeel:
+    Message OldChateauBackMiddleWestRoom_Text_TVHasMalevolentFeel
     WaitButton
     CloseMessage
     ReleaseAll
@@ -34,16 +34,14 @@ OldChateauBackMiddleWestRoom_End:
     ReleaseAll
     End
 
-OldChateauBackMiddleWestRoom_TVHasMalevolentFeel:
-    Message OldChateauBackMiddleWestRoom_Text_TVHasMalevolentFeel
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 OldChateauBackMiddleWestRoom_BlackOut:
     BlackOutFromBattle
     ReleaseAll
     End
 
-    .balign 4, 0
+OldChateauBackMiddleWestRoom_RotomDisappearedIntoTV:
+    Message OldChateauBackMiddleWestRoom_Text_RotomDisappearedIntoTV
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End

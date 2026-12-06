@@ -477,3 +477,8 @@ Changed the gym reward from TM65 to TM30 (Shadow Ball), matching the official It
 ## Pokémon Center 2F Union Room prompt
 
 Changed the shared Union Room menu's initial text reference to target text ID 70 (the target's blank `Dummy70` entry), correcting the single differing byte. Script member 213 now matches exactly. Full build SHA-1 `cd9dfff1a225592016205116daf2076aa4cfaafe`. Scoped NARC coverage is 6,198/6,492 (**95.47%**); 294 valid changed members differ and 32 unavailable target entries are excluded.
+
+
+## Old Chateau TV script layout
+
+Reordered the existing malevolent-TV, end, blackout, and Rotom-disappearance handlers to match the target branch layout and removed three final alignment bytes. Script member 337 now matches all 109 target bytes. Full build SHA-1 `1745fc0fcc79389ebfea60aa90c11361e3c8d245`. Scoped NARC coverage is 6,199/6,492 (**95.49%**); 293 valid changed members differ and 32 unavailable target entries are excluded.

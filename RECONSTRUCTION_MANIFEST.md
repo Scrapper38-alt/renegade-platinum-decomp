@@ -349,3 +349,8 @@ Corrected the reward item to TM30 (Shadow Ball), as shown by official documentat
 ### Pokémon Center 2F Union Room text reference
 
 The shared script uses the target's blank text ID 70 for its initial Union Room prompt. Script member 213 now matches exactly. Build SHA-1 `cd9dfff1a225592016205116daf2076aa4cfaafe`; scoped NARC payload coverage is 6,198/6,492 (**95.47%**), with 294 valid mismatches remaining and 32 unavailable indices excluded.
+
+
+### Old Chateau TV event script
+
+The handler order and final payload now match the target; script member 337 is byte-identical at 109 bytes. Build SHA-1 `1745fc0fcc79389ebfea60aa90c11361e3c8d245`; scoped NARC payload coverage is 6,199/6,492 (**95.49%**), with 293 valid mismatches and 32 unavailable entries excluded.

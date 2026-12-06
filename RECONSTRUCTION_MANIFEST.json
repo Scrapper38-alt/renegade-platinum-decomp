@@ -499,21 +499,22 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6198,
+    "matched_members": 6199,
     "target_changed_members_compared": 6492,
-    "percent": 95.47,
-    "scope": "Fresh US Rev 0 build cd9dfff1a225592016205116daf2076aa4cfaafe compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 294 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 95.49,
+    "scope": "Fresh US Rev 0 build 1745fc0fcc79389ebfea60aa90c11361e3c8d245 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 293 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "pokemon_center_2f_union_room_text_reference",
-    "rom_sha1": "cd9dfff1a225592016205116daf2076aa4cfaafe",
+    "name": "old_chateau_tv_script_layout",
+    "rom_sha1": "1745fc0fcc79389ebfea60aa90c11361e3c8d245",
     "exact_script_members": [
-      213
+      337
     ],
+    "script_member_bytes": 109,
     "runtime_verified": false,
     "save_compatibility_verified": false,
-    "notes": "Union Room entry uses target text ID 70 (blank Dummy70); corrected a one-byte mismatch."
+    "notes": "Reordered target message/blackout handlers and removed three bytes of terminal alignment."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -825,12 +826,12 @@
     "save_compatibility_verified": false
   },
   "audit_report_outside_git": {
-    "path": ".toolchain/tmp/narc-coverage-after-union-room-message.json",
-    "matched_members": 6198,
+    "path": ".toolchain/tmp/narc-coverage-after-old-chateau-tv-order.json",
+    "matched_members": 6199,
     "compared_members": 6492,
-    "mismatched_members": 294,
+    "mismatched_members": 293,
     "excluded_unavailable_target_members": 32,
-    "percent": 95.47
+    "percent": 95.49
   },
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",

@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `8a7b62e361c22e160eda52e3f125ea998fb8b06e`.
+- Current full US Rev 0 ROM build SHA-1: `d046ad0b06a1d421d3614008f5739ec6f2daefd8`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -231,3 +231,9 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 - Referenzmitglied 166 in `pl_enc_data.narc` enthält 380 Bytes; der native Encounter-Datensatz ist 424 Bytes groß, und die letzten 44 Bytes waren Null-Padding. `res/field/maps/route_217/encounters.json` deklariert jetzt `archive_payload_size: 380`; `encounterproc.c` akzeptiert das optionale Feld nur, wenn der ausgelassene Bereich vollständig aus Nullbytes besteht.
 - Route 216 bleibt unverändert. Alle 183 Mitglieder von `pl_enc_data.narc` stimmen jetzt bytegenau mit dem Ziel überein.
 - Vollbuild erfolgreich; ROM SHA-1 `8a7b62e361c22e160eda52e3f125ea998fb8b06e`. Der Dreifachvergleich erreicht 6.093/6.492 = **93,85 %** gültige target-geänderte NARC-Mitglieder; 32 ungültige Zielindizes sind ausgeschlossen. 399 gültige NARC-Mitglieder bleiben abweichend. Das ist keine Gesamtfertigstellungsquote.
+
+
+## Eterna Galactic Building and Snowpoint Temple event positions
+
+- Updated Galactic Building floors 1–3 NPC positions and trainer sight ranges and the Snowpoint Temple B4F Strength boulder position from the target event records. Target and build event members 71, 72, 73, and 271 now match byte-for-byte. Runtime behavior and puzzle completion have not been tested.
+- Full build succeeded; ROM SHA-1 `d046ad0b06a1d421d3614008f5739ec6f2daefd8`. The scoped three-way NARC audit matches 6,097/6,492 valid target-changed members (93.92%); 395 differ and 32 unavailable target indices are excluded. This is not a total completion percentage.

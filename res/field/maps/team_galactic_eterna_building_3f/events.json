@@ -21,7 +21,7 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 12,
+            "x": 18,
             "z": 5,
             "y": 0
         },
@@ -33,7 +33,7 @@
             "hidden_flag": "FLAG_HIDE_ETERNA_CITY_GALACTIC_GRUNTS",
             "trainer": {
                 "id": "TRAINER_GALACTIC_GRUNT_TEAM_GALACTIC_ETERNA_BUILDING_3F",
-                "sight_range": 3
+                "sight_range": 4
             },
             "initial_dir": "DIR_NORTH",
             "movement_range_x": 0,
@@ -55,7 +55,7 @@
             "initial_dir": "DIR_EAST",
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 18,
+            "x": 12,
             "z": 5,
             "y": 0
         },

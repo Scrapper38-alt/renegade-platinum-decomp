@@ -198,3 +198,8 @@ Voll-ROM SHA-1: `42cedc6833f1e1d7490fc235894d17c25e670ceb`. Der frische bytegena
 ## Route 217 encounter payload length
 
 The 380-byte target member 166 in `pl_enc_data.narc` matches the native 424-byte `WildEncounters` prefix exactly; the remaining 44 bytes were all zero padding. Added optional `archive_payload_size` support to `tools/dataproc/src/maps/encounterproc.c` and set Route 217's source value to 380. The processor rejects a requested truncation if it would omit nonzero data. Route 216 remains unchanged. All 183 members in `pl_enc_data.narc` now match the target byte-for-byte. Full US Rev 0 build succeeded (SHA-1 `8a7b62e361c22e160eda52e3f125ea998fb8b06e`). Three-way scoped NARC coverage is 6,093/6,492 (93.85%); 32 invalid target indices are excluded. Runtime remains untested.
+
+
+## Eterna Galactic Building and Snowpoint Temple event positions
+
+Full ROM build succeeded (SHA-1 `d046ad0b06a1d421d3614008f5739ec6f2daefd8`). Event members 71, 72, 73 and 271 match the reference byte-for-byte. NARC audit: 6,097/6,492 = 93.92% of valid target-changed members match, with 395 mismatches and 32 invalid/unavailable target indices excluded. No emulator verification was performed.

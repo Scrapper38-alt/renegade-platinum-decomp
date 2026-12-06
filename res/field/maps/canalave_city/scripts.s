@@ -695,6 +695,7 @@ CanalaveCity_RivalLibrary:
     End
 
 CanalaveCity_GymGuide:
+    NPCMessage CanalaveCity_Text_Imported_044
     End
 
 CanalaveCity_EnterLibrary:

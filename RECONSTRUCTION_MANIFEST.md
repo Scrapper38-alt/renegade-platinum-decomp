@@ -433,4 +433,4 @@ Event member 109 now matches target after adding the zeroed BG event and the off
 
 ### Canalave City Gym Guide
 
-Added target event member 32's hidden Gym Guide at `(39,732)`, flag `0x0A0D`, and script ID 26; the event member is byte-identical. Target script member 36 includes a Sailor Eldritch cutscene. The current local handler is only an `End` placeholder; this behavior remains outstanding. Build SHA-1: `c29dd013f8c59ccc2272e6a9a5cda0591c454ee2`. NARC coverage: 6,216/6,492 (**95.75%**); 276 mismatches, 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-canalave-gym-guide.json`.
+Added target event member 32's hidden Gym Guide at `(39,732)`, flag `0x0A0D`, and script ID 26; the event member is byte-identical. The Gym Guide handler uses target text 44 through `NPCMessage` and matches all 19 target bytes. Script member 36 still differs in other routines. Build SHA-1: `3aa0776dc49c85daab12c43b78899133d73bd519`. NARC coverage: 6,216/6,492 (**95.75%**); 276 mismatches, 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-canalave-gym-guide.json`.

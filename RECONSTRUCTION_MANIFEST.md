@@ -112,7 +112,7 @@ The Floaroma reporter nickname flow now increments `RECORD_POKEMON_NICKNAMED` wh
 
 ## Oreburgh Pokémon Center Reporter
 
-The reporter quiz and Helen battle give Treecko, Torchic, and Mudkip at level 10 with Miracle Seed, Charcoal, and Mystic Water. Target event member 47 (404 bytes) and text bank 68 (8,176 bytes) match byte-for-byte; script member 53 is 1,076 bytes in the build versus 1,054 in the target. Runtime and script equivalence remain unverified. Target save migration text is imported, but its behavior has not been reconstructed. ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`.
+The reporter quiz and Helen battle give Treecko, Torchic, and Mudkip at level 10 with Miracle Seed, Charcoal, and Mystic Water. Target event member 47 (404 bytes) and text bank 68 (8,176 bytes) match byte-for-byte; script member 53 is 1,076 bytes in the build versus 1,054 in the target. Target event member 47 (404 bytes) and message bank 68 (8,176 bytes) match byte-for-byte. Script member 53 is 1,076 bytes in the build versus 1,054 target bytes; runtime and script equivalence remain unverified. Target message IDs 43–44 contain save-migration wording but are not referenced in the target script, and no migration NPC exists in the 11-object event roster. These are unused text entries, not missing event behavior. ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`.
 
 
 ## Jubilife Pokémon Center Reporter

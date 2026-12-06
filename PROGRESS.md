@@ -108,8 +108,8 @@ The Floaroma reporter nickname flow now increments `RECORD_POKEMON_NICKNAMED` wh
 ## Oreburgh Pokémon Center investigation
 
 - Official documentation places the Treecko, Torchic, and Mudkip gifts here at level 10 after a reporter quiz and battle, with a retry after freeing party space.
-- Target `zone_event.narc` member 47 contains 11 objects (built source: nine); local objects 9 and 10 are reporter and cameraman at (3, 4) and (2, 4), using shared hidden flag `0x0A14` and script entries 8 and 9. Target also relocates existing Ace Trainer object 1 to (999, 999).
-- Target message bank 68 decodes to 45 entries, key 53262. Entries 16–42 cover the interview and gifts, and entries 43–44 refer to a legacy save migration. The exact branch conditions, battle ID, held items, and save migration behavior must be decoded from script member 53 before implementation.
+- Target `zone_event.narc` member 47 and the built source both contain 11 objects and match byte-for-byte (404 bytes). Local objects 9 and 10 are reporter and cameraman at (3, 4) and (2, 4), using shared hidden flag `0x0A14`; object 1 is relocated to (999, 999).
+- Target message bank 68 has 45 entries and matches byte-for-byte (8,176 bytes). Script member 53 is 1,054 bytes in the target versus 1,076 in the build. The target script does not reference message IDs 43 or 44, and the 11-object event list contains no migration NPC; those two imported messages are unused text, not an omitted migration feature. The reporter/gift script difference still needs command-level comparison and runtime validation.
 
 
 ## Oreburgh Pokémon Center Reporter

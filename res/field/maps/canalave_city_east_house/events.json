@@ -2,18 +2,18 @@
     "bg_events": [],
     "object_events": [
         {
-            "id": "LOCALID_MOVE_DELETER",
-            "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+            "id": "LOCALID_ACE_TRAINER_F",
+            "graphics_id": "OBJ_EVENT_GFX_ACE_TRAINER_F",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "0",
-            "script": "CanalaveCityEastHouse_MoveDeleter",
-            "initial_dir": "DIR_EAST",
+            "script": "CanalaveCityEastHouse_AceTrainerF",
+            "initial_dir": "DIR_SOUTH",
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 2,
-            "z": 6,
+            "x": 5,
+            "z": 5,
             "y": 0
         }
     ],

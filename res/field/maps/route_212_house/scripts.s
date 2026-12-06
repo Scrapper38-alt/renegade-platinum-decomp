@@ -4,33 +4,65 @@
 
 
     ScriptEntry Route212House_OnTransition
-    ScriptEntry Route212House_Twin
-    ScriptEntry Route212House_Beauty
+    ScriptEntry Route212House_LegacyTwin
+    ScriptEntry Route212House_LegacyBeauty
     ScriptEntry Route212House_Diary
-    ScriptEntry Route212House_Hiker
+    ScriptEntry Route212House_TutorRoute212
+    ScriptEntry Route212House_TutorSnowpoint
+    ScriptEntry Route212House_TutorSurvival
+    ScriptEntry Route212House_Beauty
     ScriptEntryEnd
 
 Route212House_OnTransition:
     SetFlag FLAG_FIRST_ARRIVAL_ROUTE_212_MOVE_TUTOR
     End
 
-Route212House_Twin:
-    NPCMessage Route212House_Text_DaddyCollectsShards
+Route212House_LegacyTwin:
+    End
+
+Route212House_LegacyBeauty:
     End
 
 Route212House_Beauty:
-    NPCMessage Route212House_Text_DaddyLikesBlueShards
+    Message Route212House_Text_ThreeTutorsMovedHere
+    WaitButton
+    CloseMessage
+    NPCMessage Route212House_Text_HurricaneUnavailable
     End
 
 Route212House_Diary:
     EventMessage Route212House_Text_BlueShardsForMe
     End
 
-Route212House_Hiker:
+Route212House_TutorRoute212:
+    SetVar VAR_0x8004, 0
+    GoTo Route212House_Tutor
+
+Route212House_TutorSurvival:
+    SetVar VAR_0x8004, 1
+    GoTo Route212House_Tutor
+
+Route212House_TutorSnowpoint:
+    SetVar VAR_0x8004, 2
+    GoTo Route212House_Tutor
+
+Route212House_Tutor:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
+    GoToIfEq VAR_0x8004, 0, Route212House_IntroSpecial
+    GoToIfEq VAR_0x8004, 1, Route212House_IntroPower
+    Message Route212House_Text_SupportTutorIntro
+    GoTo Route212House_AskToTeach
+
+Route212House_IntroSpecial:
     Message Route212House_Text_WantToTeachMove
+    GoTo Route212House_AskToTeach
+
+Route212House_IntroPower:
+    Message Route212House_Text_PowerTutorIntro
+
+Route212House_AskToTeach:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, Route212House_TryTeachMove
     GoToIfEq VAR_RESULT, MENU_NO, Route212House_SeeYouThen
@@ -49,15 +81,37 @@ Route212House_TryTeachMove:
     GoToIfEq VAR_0x8000, PARTY_SLOT_NONE, Route212House_SeeYouThen
     GetPartyMonSpecies VAR_0x8000, VAR_0x8001
     GoToIfEq VAR_0x8001, SPECIES_NONE, Route212House_CantTeachEgg
+    GoToIfEq VAR_0x8004, 0, Route212House_CheckRoute212Moves
+    GoToIfEq VAR_0x8004, 1, Route212House_CheckSurvivalMoves
+    CheckHasLearnableTutorMoves VAR_0x8000, TUTOR_LOCATION_SNOWPOINT_CITY, VAR_RESULT
+    GoTo Route212House_CheckMovesResult
+
+Route212House_CheckRoute212Moves:
     CheckHasLearnableTutorMoves VAR_0x8000, TUTOR_LOCATION_ROUTE_212, VAR_RESULT
+    GoTo Route212House_CheckMovesResult
+
+Route212House_CheckSurvivalMoves:
+    CheckHasLearnableTutorMoves VAR_0x8000, TUTOR_LOCATION_SURVIVAL_AREA, VAR_RESULT
+
+Route212House_CheckMovesResult:
     GoToIfEq VAR_RESULT, FALSE, Route212House_NoMovesToTeach
     BufferPartyMonNickname 0, VAR_0x8000
     Message Route212House_Text_TeachWhichMove
+    GoToIfEq VAR_0x8004, 0, Route212House_SelectRoute212Move
+    GoToIfEq VAR_0x8004, 1, Route212House_SelectSurvivalMove
+    ShowMoveTutorMoveSelectionMenu VAR_0x8000, TUTOR_LOCATION_SNOWPOINT_CITY, VAR_RESULT
+    GoTo Route212House_StoreSelectedMove
+
+Route212House_SelectRoute212Move:
     ShowMoveTutorMoveSelectionMenu VAR_0x8000, TUTOR_LOCATION_ROUTE_212, VAR_RESULT
+    GoTo Route212House_StoreSelectedMove
+
+Route212House_SelectSurvivalMove:
+    ShowMoveTutorMoveSelectionMenu VAR_0x8000, TUTOR_LOCATION_SURVIVAL_AREA, VAR_RESULT
+
+Route212House_StoreSelectedMove:
     SetVar VAR_0x8003, VAR_RESULT
     GoToIfEq VAR_0x8003, MENU_CANCEL, Route212House_SeeYouThen
-    CheckCanAffordMove VAR_0x8003, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Route212House_NotEnoughShards
     GetPartyMonMoveCount VAR_RESULT, VAR_0x8000
     SetVar VAR_0x8002, VAR_RESULT
     GoToIfEq VAR_RESULT, LEARNED_MOVES_MAX, Route212House_TryReplaceMove
@@ -98,7 +152,7 @@ Route212House_TryReplaceMove:
     Message Route212House_Text_PokemonLearnedMove2
     WaitFanfare
     WaitTime 16, VAR_RESULT
-    GoTo Route212House_PayShards
+    GoTo Route212House_FinalizeMove
     End
 
 Route212House_StopTryingToTeachMove:
@@ -124,11 +178,10 @@ Route212House_TeachMove:
     PlayFanfare SEQ_FANFA1_sseq
     WaitFanfare
     WaitTime 16, VAR_RESULT
-    GoTo Route212House_PayShards
+    GoTo Route212House_FinalizeMove
     End
 
-Route212House_PayShards:
-    PayShardCost VAR_0x8003
+Route212House_FinalizeMove:
     ResetMoveSlot VAR_0x8000, VAR_0x8002, VAR_0x8003
     GoTo Route212House_SeeYouThen
     End
@@ -149,13 +202,6 @@ Route212House_SeeYouThen:
 
 Route212House_NoMovesToTeach:
     Message Route212House_Text_NoMovesToTeach
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route212House_NotEnoughShards:
-    Message Route212House_Text_NotEnoughShards
     WaitButton
     CloseMessage
     ReleaseAll

@@ -33,22 +33,26 @@
 - Imported all 183 wild encounter records from the target NARC into the 158 native map encounter JSON files. The archive comparison found 182 members byte-identical and the remaining route 217 member identical after ignoring 44 trailing zero bytes; no encounter data differs.
 - Updated the shiny XOR threshold to 128, giving 128 accepted values out of 65,536 (1/512), as required by the target specification.
 - Imported the target Pokémon icons into 539 native PNG files (540 target icon entries, because one Unown source is reused). All 547 members of the rebuilt `pl_poke_icon.narc` now match the target byte-for-byte; `tools/renegade/import_pokemon_icons.py` verifies every NCGR round-trip before writing source assets.
-- The current US Rev 0 ROM target builds successfully with the task-local Fedora toolchain. Current ROM SHA-1: `0a598b42ef97daef18ff8b329329d0027e81719d`.
-- Fresh target comparison reports 25 changed named NitroFS paths, 306 changed FAT entries, ARM7 byte-identical, ARM9 and overlays different, and header revision 0 vs target revision 1. Of 24 archives parsed, 19 have member changes (1,050 raw members); archive anomalies remain recorded in the comparison report.
+- The current US Rev 0 ROM target builds successfully with the task-local Fedora toolchain. Current ROM SHA-1: `3ce1342db57b0c030162fa5586652ca902e96f9c`.
+- Fresh target comparison reports 25 changed named NitroFS paths, 306 changed FAT entries, ARM7 byte-identical, ARM9 and overlays different, and header revision 0 vs target revision 1. Of 24 archives parsed, 19 have member changes (1,047 raw members); archive anomalies remain recorded in the comparison report.
 - Current focused checks confirm: 508 species personal records exactly match the target; all 508 hatch cycles are zero; 508 learnsets, 508 evolutions, 471 move records, 501 move effect scripts, 468 move names/descriptions, and 501 move animations match; all 183 encounter records match semantically (182 byte-exact, one target omits 44 zero padding bytes); all 446 item data records match; all 1066 trainer header records and active party payloads were independently verified against target.
 - The rebuilt `pl_pokegra.narc` battle sprite/palette archive now matches all 2,964 target members byte-for-byte, and `height.narc` matches all 1,976 offset members. The 749 changed sprite archive members were imported into 1,250 native PNG/key/palette assets with exact NCGR/NCLR round-trips; 369 y-offset values in 200 `sprite_data.json` files were imported. `tools/renegade/import_pokemon_sprites.py` and `tools/renegade/import_pokemon_sprite_offsets.py` reproduce those changes. The rebuilt title logo has exact target palette and tile pixels (two normalized NCGR metadata offsets differ). The battle type icon image at archive member 236 has matching decompressed image data; only NCGR metadata offsets 8, 20, and 24–27 differ. Target member 342 has an out-of-range FAT entry and cannot be compared as a valid member.
 - Added category inventories: `INVENTORY_POKEMON_MOVES.md`, `INVENTORY_TRAINERS.md`, and `INVENTORY_WORLD_ITEMS.md`.
 - Added source scripts for the Jubilife random baby Egg, Trainers' School Hidden Power teller, Snowpoint evolution-item shop, Floaroma Item Fanatic, and the Floaroma Cherubi-for-Skorupi trade. Target text and event objects were imported for those maps. The eggs use the 18-species pool in official `SpecialEvents.txt`; item seller prices and item list follow official `NPCChanges.txt` and the target text. The new interactions have not been tested in an emulator.
-- Corrected the other three existing trade prompts to request Ponyta for Spheal in Oreburgh, Snorunt for Chatot in Eterna, and Magikarp for Magikarp on Route 226. Their compiled message-bank members 74, 97, and 643 match the target ROM byte-for-byte; the exact text bank importer now covers eight NPC banks.
+- Corrected the other three existing trade prompts to request Ponyta for Spheal in Oreburgh, Snorunt for Chatot in Eterna, and Magikarp for Magikarp on Route 226. Their compiled message-bank members 74, 97, and 643 match the target ROM byte-for-byte; the exact text bank importer now covers ten NPC banks.
 - Removed Heart Scale checks and payment from the Pastoria Move Relearner. Target text-bank member 140 matches byte-for-byte; the interaction still needs emulator validation.
+- Added the Route 212 house's three tutor Hikers and free Route 212, Survival Area, and Snowpoint move lists. The event archive member 358 and message bank member 494 match the target byte-for-byte. Script member 458 is 804 bytes in the build versus 1,686 target bytes; the shared native tutor flow is semantically plausible but emulator behavior is untested.
+- Added the target Canalave East House Ace Trainer dialogue and source Move Deleter flow in Oreburgh West House. Canalave message bank 62 matches; its event member differs by one graphics-ID byte. Oreburgh West event member 59 matches, but script member 66 differs substantially from target and its exact mapping is unresolved.
 - Wrote `RECONSTRUCTION_MANIFEST.md`, `VALIDATION_REPORT.md`, and `ARCHITECTURE.md`; update them as implementation and semantic/runtime validation continue.
 
 ## Next steps
 
-1. Reconstruct remaining item locations/rewards, NPC interactions, static/gift/trade availability, and map event changes from the target.
-2. Audit Pokédex encounter data, remaining Pokémon/trainer graphics, ARM9 and overlays, battle behavior, remaining audio, and trainer message/nature fidelity.
-3. Keep the ROM target and full differential current as each source batch lands.
-4. Test runtime milestones and save migration; report all remaining differences without claiming unsupported equivalence.
+1. Resolve the Oreburgh Move Deleter target-script mapping and the Canalave Ace Trainer graphics-ID mismatch; emulator-test Route 212 and the new NPC flows.
+
+2. Reconstruct remaining item locations/rewards, NPC interactions, static/gift/trade availability, and map event changes from the target.
+3. Audit Pokédex encounter data, remaining Pokémon/trainer graphics, ARM9 and overlays, battle behavior, remaining audio, and trainer message/nature fidelity.
+4. Keep the ROM target and full differential current as each source batch lands.
+5. Test runtime milestones and save migration; report all remaining differences without claiming unsupported equivalence.
 
 ## Current implementation status
 

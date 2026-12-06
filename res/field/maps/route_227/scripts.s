@@ -5,9 +5,14 @@
 
     ScriptEntry Route227_CoordEvent_WakeRival
     ScriptEntry Route227_ArrowSignpostStarkMountain
-    ScriptEntry Route227_CoordEvent_Buck
+    ScriptEntry Route227_Reserved
     ScriptEntry Route227_Buck
+    ScriptEntry Route227_CoordEvent_Buck
+    ScriptEntry Route227_Slythe
     ScriptEntryEnd
+
+Route227_Reserved:
+    End
 
 Route227_CoordEvent_WakeRival:
     LockAll
@@ -172,6 +177,44 @@ Route227_Movement_Unused6:
 
 Route227_ArrowSignpostStarkMountain:
     ShowArrowSign Route227_Text_SignStarkMountain
+    End
+
+Route227_Slythe:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckTrainerFlag TRAINER_RENEGADE_1025_SLYTHE
+    GoToIfDefeated TRAINER_RENEGADE_1025_SLYTHE, Route227_SlythePostBattle
+    Message Route227_Text_Imported_018
+    WaitButton
+    CloseMessage
+    Message Route227_Text_Imported_019
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1025_SLYTHE
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route227_SlytheLostBattle
+    SetTrainerFlag TRAINER_RENEGADE_1025_SLYTHE
+    Message Route227_Text_Imported_020
+    WaitButton
+    BufferPlayerName 0
+    Message Route227_Text_Imported_021
+    WaitButton
+    Message Route227_Text_Imported_022
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route227_SlythePostBattle:
+    Message Route227_Text_Imported_023
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route227_SlytheLostBattle:
+    BlackOutFromBattle
+    ReleaseAll
     End
 
 Route227_Buck:

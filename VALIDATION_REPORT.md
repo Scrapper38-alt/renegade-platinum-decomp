@@ -545,3 +545,8 @@ Added the target Gene NPC at `(827,438)` with `ACE_TRAINER_SNOW_M` graphics, sou
 ## Route 228 Shade battle event
 
 Added the target Shade NPC at `(790,404)` with `ACE_TRAINER_SNOW_M` graphics, south-facing direction, and script slot 5. Event member 388 matches byte-for-byte. The source handler uses imported Route 228 dialogue and trainer 1026 for a battle with victory, loss, and post-battle branches. Script member 491 remains non-identical; runtime and badge-reward behavior are not verified. Full US Rev 0 ROM build succeeded; SHA-1 `6328dc826375b02e4ba549e1500755f954a34e7d`. Scoped exact changed-NARC coverage is 6,240/6,492 (**96.12%**), with 252 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route228-shade.json`.
+
+
+## Route 227 Slythe battle event and Buck trigger
+
+Added the target Slythe NPC at `(748,280)` with `ACE_TRAINER_SNOW_F` graphics, wander movement, and script slot 6. Matched Buck and Black Belt Griffin event fields, and moved Buck's trigger to `(758,258)` with width 1 and length 3. Event member 387 is byte-identical. The source handler uses imported Route 227 text and trainer 1025 for a battle with victory, loss, and post-battle branches. Script member 489 remains non-identical; runtime and badge-reward behavior are not verified. Full US Rev 0 ROM build succeeded; SHA-1 `4551186b2783d5521969ae2bd1ef570341cc32db`. Scoped exact changed-NARC coverage is 6,241/6,492 (**96.13%**), with 251 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route227-slythe.json`.

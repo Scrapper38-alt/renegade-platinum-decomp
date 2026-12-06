@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `6328dc826375b02e4ba549e1500755f954a34e7d`.
+- Current full US Rev 0 ROM build SHA-1: `4551186b2783d5521969ae2bd1ef570341cc32db`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -598,3 +598,8 @@ Added Gene as the target male Ace Trainer at `(827,438)`, facing south, with scr
 ## Route 228 Shade battle event
 
 Added Shade as the target male Ace Trainer at `(790,404)`, facing south, with script slot 5. Event member 388 now matches all 1,104 target bytes. Added an intro, battle against Renegade trainer 1026, victory dialogue, loss handling, and post-battle response using imported target text. Script member 491 remains non-identical; exact badge-reward and runtime behavior are not verified. Full US Rev 0 ROM build SHA-1: `6328dc826375b02e4ba549e1500755f954a34e7d`. Scoped exact changed-NARC coverage is 6,240/6,492 (**96.12%**), with 252 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route228-shade.json`.
+
+
+## Route 227 Slythe battle event and Buck trigger
+
+Added Slythe at `(748,280)` with target Ace Trainer graphics, wander movement, and script slot 6. Matched the target positions and states for Buck and Black Belt Griffin, including Buck's trigger at `(758,258)` with width 1 and length 3. Event member 387 now matches all 568 target bytes. Added Slythe's Acid Badge dialogue and battle against Renegade trainer 1025. Script member 489 remains non-identical; exact badge-reward and runtime behavior are not verified. Full US Rev 0 ROM build SHA-1: `4551186b2783d5521969ae2bd1ef570341cc32db`. Scoped exact changed-NARC coverage is 6,241/6,492 (**96.13%**), with 251 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route227-slythe.json`.

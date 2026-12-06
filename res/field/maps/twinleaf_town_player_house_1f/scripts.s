@@ -14,6 +14,7 @@
     ScriptEntry TwinleafTownPlayerHouse1F_KitchenSink
     ScriptEntry TwinleafTownPlayerHouse1F_KitchenCounter
     ScriptEntry TwinleafTownPlayerHouse1F_OnFrame_Postgame
+    ScriptEntry TwinleafTownPlayerHouse1F_Eevee
     ScriptEntryEnd
 
 TwinleafTownPlayerHouse1F_OnTransition:
@@ -288,6 +289,7 @@ TwinleafTownPlayerHouse1F_RivalsMomEnters:
     CloseMessage
     PlaySE SEQ_SE_DP_DOOR_OPEN_sseq
     ClearFlag FLAG_HIDE_TWINLEAF_TOWN_PLAYER_HOUSE_1F_RIVAL_MOM
+    SetFlag 0x08AE
     AddObject LOCALID_RIVAL_MOM
     WaitSE SEQ_SE_DP_DOOR_OPEN_sseq
     ApplyMovement LOCALID_PLAYER_HOUSE_MOM, TwinleafTownPlayerHouse1F_Movement_MomNoticeRivalsMom
@@ -813,5 +815,65 @@ TwinleafTownPlayerHouse1F_KitchenSink:
 TwinleafTownPlayerHouse1F_KitchenCounter:
     EventMessage TwinleafTownPlayerHouse1F_Text_WhereMomDoesDeliciousCooking
     End
+
+TwinleafTownPlayerHouse1F_Eevee:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    BufferPlayerName 0
+    PlayCry SPECIES_EEVEE
+    DrawPokemonPreview SPECIES_EEVEE, GENDER_MALE
+    GoToIfUnset 0x08AE, TwinleafTownPlayerHouse1F_EeveeMomCare
+    Message TwinleafTownPlayerHouse1F_Text_EeveeOffer
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, TwinleafTownPlayerHouse1F_EeveeDeclined
+    GetPartyCount VAR_RESULT
+    GoToIfGe VAR_RESULT, 6, TwinleafTownPlayerHouse1F_EeveePartyFull
+    RemovePokemonPreview
+    SetFlag FLAG_UNK_0x0A09
+    RemoveObject LOCALID_MOM_EEVEE
+    PlayFanfare SEQ_FANFA4_sseq
+    Message TwinleafTownPlayerHouse1F_Text_ReceivedEevee
+    WaitFanfare
+    GivePokemon SPECIES_EEVEE, 5, ITEM_NONE, VAR_RESULT
+    Message TwinleafTownPlayerHouse1F_Text_NicknameEevee
+    ShowYesNoMenu VAR_RESULT
+    CloseMessage
+    GoToIfEq VAR_RESULT, MENU_YES, TwinleafTownPlayerHouse1F_NicknameEevee
+    ReleaseAll
+    End
+
+TwinleafTownPlayerHouse1F_EeveeMomCare:
+    Message TwinleafTownPlayerHouse1F_Text_EeveeMomCare
+    WaitButton
+TwinleafTownPlayerHouse1F_EeveeDeclined:
+    CloseMessage
+    RemovePokemonPreview
+    ReleaseAll
+    End
+
+TwinleafTownPlayerHouse1F_EeveePartyFull:
+    RemovePokemonPreview
+    Message TwinleafTownPlayerHouse1F_Text_EeveePartyFull
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+TwinleafTownPlayerHouse1F_NicknameEevee:
+    GetPartyCount VAR_0x8001
+    SubVar VAR_0x8001, 1
+    FadeScreenOut
+    WaitFadeScreen
+    OpenPokemonNamingScreen VAR_0x8001, VAR_RESULT
+    CallIfNe VAR_RESULT, 1, TwinleafTownPlayerHouse1F_RecordEeveeNickname
+    FadeScreenIn
+    WaitFadeScreen
+    ReleaseAll
+    End
+
+TwinleafTownPlayerHouse1F_RecordEeveeNickname:
+    IncrementGameRecord RECORD_POKEMON_NICKNAMED
+    Return
 
     .balign 4, 0

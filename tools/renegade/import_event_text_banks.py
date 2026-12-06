@@ -13,6 +13,16 @@ from import_encounters import narc_members
 
 
 BANKS = [
+    (557, "res/text/twinleaf_town_player_house_1f.json", {
+        42: "TwinleafTownPlayerHouse1F_Text_RunningShoesChanged",
+        43: "TwinleafTownPlayerHouse1F_Text_TakeBike",
+        44: "TwinleafTownPlayerHouse1F_Text_MomFarewell",
+        45: "TwinleafTownPlayerHouse1F_Text_EeveeMomCare",
+        46: "TwinleafTownPlayerHouse1F_Text_EeveeOffer",
+        47: "TwinleafTownPlayerHouse1F_Text_EeveePartyFull",
+        48: "TwinleafTownPlayerHouse1F_Text_ReceivedEevee",
+        49: "TwinleafTownPlayerHouse1F_Text_NicknameEevee",
+    }),
     (565, "res/text/sandgem_town_pokemon_research_lab.json", {
         61: "SandgemTownLab_Text_BriefcaseWithPokemon",
         62: "SandgemTownLab_Text_RowanOffersStarters",

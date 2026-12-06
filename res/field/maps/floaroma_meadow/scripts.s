@@ -10,6 +10,7 @@
     ScriptEntry FloaromaMeadow_PokefanM
     ScriptEntry FloaromaMeadow_Dummy6
     ScriptEntry FloaromaMeadow_ItemWorksKey
+    ScriptEntry RenegadeHoneyTree_floaroma_meadow
     ScriptEntryEnd
 
 FloaromaMeadow_OnTransition:
@@ -243,5 +244,59 @@ FloaromaMeadow_ItemWorksKey:
     CloseMessage
     SetFlag FLAG_OBTAINED_FLOAROMA_MEADOW_WORKS_KEY
     RemoveObject LOCALID_ITEM_WORKS_KEY
+    ReleaseAll
+    End
+
+RenegadeHoneyTree_floaroma_meadow:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckItem ITEM_HONEY, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_floaroma_meadow_NoHoney
+    Message FloaromaMeadow_Text_Imported_019
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, RenegadeHoneyTree_floaroma_meadow_Cancel
+    RemoveItem ITEM_HONEY, 1, VAR_RESULT
+    Message FloaromaMeadow_Text_Imported_020
+    WaitButton
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_CHERUBI
+    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_floaroma_meadow_Battle
+    SetVar VAR_0x8004, SPECIES_CHERUBI
+    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_floaroma_meadow_Battle
+    SetVar VAR_0x8004, SPECIES_CHERUBI
+    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_floaroma_meadow_Battle
+    SetVar VAR_0x8004, SPECIES_SHROOMISH
+    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_floaroma_meadow_Battle
+    SetVar VAR_0x8004, SPECIES_SHROOMISH
+    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_floaroma_meadow_Battle
+    SetVar VAR_0x8004, SPECIES_EXEGGCUTE
+    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_floaroma_meadow_Battle
+    SetVar VAR_0x8004, SPECIES_EXEGGCUTE
+    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_floaroma_meadow_Battle
+    SetVar VAR_0x8004, SPECIES_SEEDOT
+    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_floaroma_meadow_Battle
+    SetVar VAR_0x8004, SPECIES_SEEDOT
+    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_floaroma_meadow_Battle
+    SetVar VAR_0x8004, SPECIES_TANGELA
+RenegadeHoneyTree_floaroma_meadow_Battle:
+    PlayCry VAR_0x8004
+    WaitCry
+    StartLegendaryBattle VAR_0x8004, 12
+    ClearFlag 0x008E
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_floaroma_meadow_Blackout
+    ReleaseAll
+    End
+RenegadeHoneyTree_floaroma_meadow_NoHoney:
+    Message FloaromaMeadow_Text_Imported_022
+    WaitButton
+RenegadeHoneyTree_floaroma_meadow_Cancel:
+    CloseMessage
+    ReleaseAll
+    End
+RenegadeHoneyTree_floaroma_meadow_Blackout:
+    BlackOutFromBattle
     ReleaseAll
     End

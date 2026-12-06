@@ -10,6 +10,7 @@
     ScriptEntry Route222_SignboardPokemonSizeContest
     ScriptEntry Route222_PolicemanThomas
     ScriptEntry Route222_OnTransition
+    ScriptEntry RenegadeHoneyTree_route_222
     ScriptEntryEnd
 
 Route222_OnTransition:
@@ -79,3 +80,57 @@ Route222_PolicemanThomas:
     End
 
     .balign 4, 0
+
+RenegadeHoneyTree_route_222:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckItem ITEM_HONEY, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_222_NoHoney
+    Message Route222_Text_Imported_008
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, RenegadeHoneyTree_route_222_Cancel
+    RemoveItem ITEM_HONEY, 1, VAR_RESULT
+    Message Route222_Text_Imported_009
+    WaitButton
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_TANGELA
+    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_222_Battle
+    SetVar VAR_0x8004, SPECIES_TANGELA
+    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_222_Battle
+    SetVar VAR_0x8004, SPECIES_TANGELA
+    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_222_Battle
+    SetVar VAR_0x8004, SPECIES_HERACROSS
+    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_222_Battle
+    SetVar VAR_0x8004, SPECIES_HERACROSS
+    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_222_Battle
+    SetVar VAR_0x8004, SPECIES_HERACROSS
+    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_222_Battle
+    SetVar VAR_0x8004, SPECIES_FARFETCHD
+    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_222_Battle
+    SetVar VAR_0x8004, SPECIES_FARFETCHD
+    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_222_Battle
+    SetVar VAR_0x8004, SPECIES_FARFETCHD
+    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_222_Battle
+    SetVar VAR_0x8004, SPECIES_SNORLAX
+RenegadeHoneyTree_route_222_Battle:
+    PlayCry VAR_0x8004
+    WaitCry
+    StartLegendaryBattle VAR_0x8004, 54
+    ClearFlag 0x008E
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_222_Blackout
+    ReleaseAll
+    End
+RenegadeHoneyTree_route_222_NoHoney:
+    Message Route222_Text_Imported_010
+    WaitButton
+RenegadeHoneyTree_route_222_Cancel:
+    CloseMessage
+    ReleaseAll
+    End
+RenegadeHoneyTree_route_222_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End

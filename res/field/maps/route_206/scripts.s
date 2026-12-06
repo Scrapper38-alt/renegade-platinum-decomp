@@ -7,6 +7,7 @@
     ScriptEntry Route206_Hiker
     ScriptEntry Route206_ArrowSignpostEternaCity
     ScriptEntry Route206_ArrowSignpostOreburghCity
+    ScriptEntry RenegadeHoneyTree_route_206
     ScriptEntryEnd
 
 Route206_OnTransition:
@@ -56,3 +57,57 @@ Route206_ArrowSignpostOreburghCity:
     End
 
     .balign 4, 0
+
+RenegadeHoneyTree_route_206:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckItem ITEM_HONEY, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_206_NoHoney
+    Message Route206_Text_Imported_003
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, RenegadeHoneyTree_route_206_Cancel
+    RemoveItem ITEM_HONEY, 1, VAR_RESULT
+    Message Route206_Text_Imported_004
+    WaitButton
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_206_Battle
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_206_Battle
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_206_Battle
+    SetVar VAR_0x8004, SPECIES_SILCOON
+    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_206_Battle
+    SetVar VAR_0x8004, SPECIES_CASCOON
+    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_206_Battle
+    SetVar VAR_0x8004, SPECIES_BURMY
+    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_206_Battle
+    SetVar VAR_0x8004, SPECIES_BURMY
+    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_206_Battle
+    SetVar VAR_0x8004, SPECIES_PINECO
+    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_206_Battle
+    SetVar VAR_0x8004, SPECIES_PINECO
+    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_206_Battle
+    SetVar VAR_0x8004, SPECIES_HERACROSS
+RenegadeHoneyTree_route_206_Battle:
+    PlayCry VAR_0x8004
+    WaitCry
+    StartLegendaryBattle VAR_0x8004, 21
+    ClearFlag 0x008E
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_206_Blackout
+    ReleaseAll
+    End
+RenegadeHoneyTree_route_206_NoHoney:
+    Message Route206_Text_Imported_005
+    WaitButton
+RenegadeHoneyTree_route_206_Cancel:
+    CloseMessage
+    ReleaseAll
+    End
+RenegadeHoneyTree_route_206_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End

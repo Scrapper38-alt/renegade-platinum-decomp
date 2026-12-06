@@ -218,3 +218,8 @@ The full ROM build succeeded (SHA-1 `5cfb2e7c29868ca1e203f1d670989122c01a3ab5`).
 ## Route 205 South honey tree
 
 Target script entry 11 was decoded to verify Honey consumption, random distribution, species and level, battle command and flag clear. Both built trigger records match target fields. Full build succeeded (SHA-1 `f5126f16c931c8a5429f49798aea4bc7062bd86b`); no emulator test has been performed. Other honey trees remain incomplete. Scoped NARC audit: 6,100/6,492 = 93.96%.
+
+
+## Honey tree map batch
+
+Full ROM build succeeded (SHA-1 `633692e12a025565c7cb77de92072be29a435eee`). `python3 tools/renegade/verify_honey_trees.py ../reference-material/rom-diff/target-filesystem` verified species roll order, levels, dialogue IDs, target coordinates, and compiled trigger indices for 20/20 additional trees. Eight source maps use different script indices from the target because other scripts are not yet reconstructed. This does not verify full script behavior, battle flow or emulator runtime. Scoped NARC audit: 6,104/6,492 = 94.02%; 388 mismatches and 32 unavailable target indices excluded.

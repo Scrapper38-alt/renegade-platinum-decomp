@@ -6,6 +6,7 @@
     ScriptEntry EternaForestOutside_Dummy2
     ScriptEntry EternaForestOutside_Dummy3
     ScriptEntry EternaForestOutside_PokemonBreederF
+    ScriptEntry RenegadeHoneyTree_eterna_forest_outside
     ScriptEntryEnd
 
 EternaForestOutside_OnTransition:
@@ -40,4 +41,39 @@ EternaForestOutside_Dummy2:
 
 EternaForestOutside_Dummy3:
     ShowScrollingSign EternaForestOutside_Text_Dummy3
+    End
+
+RenegadeHoneyTree_eterna_forest_outside:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckItem ITEM_HONEY, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_eterna_forest_outside_NoHoney
+    Message EternaForestOutside_Text_Imported_006
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, RenegadeHoneyTree_eterna_forest_outside_Cancel
+    RemoveItem ITEM_HONEY, 1, VAR_RESULT
+    Message EternaForestOutside_Text_Imported_007
+    WaitButton
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    SetVar VAR_0x8004, SPECIES_BEEDRILL
+RenegadeHoneyTree_eterna_forest_outside_Battle:
+    PlayCry VAR_0x8004
+    WaitCry
+    StartLegendaryBattle VAR_0x8004, 15
+    ClearFlag 0x008E
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_eterna_forest_outside_Blackout
+    ReleaseAll
+    End
+RenegadeHoneyTree_eterna_forest_outside_NoHoney:
+    Message EternaForestOutside_Text_Imported_009
+    WaitButton
+RenegadeHoneyTree_eterna_forest_outside_Cancel:
+    CloseMessage
+    ReleaseAll
+    End
+RenegadeHoneyTree_eterna_forest_outside_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
     End

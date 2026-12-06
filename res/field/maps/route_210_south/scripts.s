@@ -10,6 +10,7 @@
     ScriptEntry Route210South_ArrowSignpostSolaceonTown
     ScriptEntry Route210South_JoggerWyatt
     ScriptEntry Route210South_OnTransition
+    ScriptEntry RenegadeHoneyTree_route_210_south
     ScriptEntryEnd
 
 Route210South_OnTransition:
@@ -259,3 +260,57 @@ Route210South_JoggerWyatt:
     End
 
     .balign 4, 0
+
+RenegadeHoneyTree_route_210_south:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckItem ITEM_HONEY, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_210_south_NoHoney
+    Message Route210South_Text_Imported_012
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, RenegadeHoneyTree_route_210_south_Cancel
+    RemoveItem ITEM_HONEY, 1, VAR_RESULT
+    Message Route210South_Text_Imported_013
+    WaitButton
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_210_south_Battle
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_210_south_Battle
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_210_south_Battle
+    SetVar VAR_0x8004, SPECIES_SILCOON
+    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_210_south_Battle
+    SetVar VAR_0x8004, SPECIES_CASCOON
+    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_210_south_Battle
+    SetVar VAR_0x8004, SPECIES_WORMADAM
+    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_210_south_Battle
+    SetVar VAR_0x8004, SPECIES_MOTHIM
+    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_210_south_Battle
+    SetVar VAR_0x8004, SPECIES_PINECO
+    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_210_south_Battle
+    SetVar VAR_0x8004, SPECIES_PINECO
+    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_210_south_Battle
+    SetVar VAR_0x8004, SPECIES_HERACROSS
+RenegadeHoneyTree_route_210_south_Battle:
+    PlayCry VAR_0x8004
+    WaitCry
+    StartLegendaryBattle VAR_0x8004, 29
+    ClearFlag 0x008E
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_210_south_Blackout
+    ReleaseAll
+    End
+RenegadeHoneyTree_route_210_south_NoHoney:
+    Message Route210South_Text_Imported_014
+    WaitButton
+RenegadeHoneyTree_route_210_south_Cancel:
+    CloseMessage
+    ReleaseAll
+    End
+RenegadeHoneyTree_route_210_south_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End

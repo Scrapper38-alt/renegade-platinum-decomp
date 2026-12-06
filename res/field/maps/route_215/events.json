@@ -20,6 +20,22 @@
             "z": 591,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_ALL"
+        },
+        {
+            "script": "RenegadeHoneyTree_route_215",
+            "type": "BG_EVENT_TYPE_FACING",
+            "x": 590,
+            "z": 580,
+            "y": 0,
+            "player_facing_dir": "BG_EVENT_DIR_NORTH"
+        },
+        {
+            "script": "RenegadeHoneyTree_route_215",
+            "type": "BG_EVENT_TYPE_FACING",
+            "x": 591,
+            "z": 580,
+            "y": 0,
+            "player_facing_dir": "BG_EVENT_DIR_NORTH"
         }
     ],
     "object_events": [

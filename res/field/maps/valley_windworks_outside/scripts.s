@@ -11,6 +11,7 @@
     ScriptEntry ValleyWindworksOutside_Drifloon
     ScriptEntry ValleyWindworksOutside_OnResume
     ScriptEntry ValleyWindworksOutside_OnFrame_Looker
+    ScriptEntry RenegadeHoneyTree_valley_windworks_outside
     ScriptEntryEnd
 
 ValleyWindworksOutside_OnResume:
@@ -256,3 +257,57 @@ ValleyWindworksOutside_Movement_LookerLeave:
     WalkFastSouth 6
     WalkFastWest 9
     EndMovement
+
+RenegadeHoneyTree_valley_windworks_outside:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckItem ITEM_HONEY, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_valley_windworks_outside_NoHoney
+    Message ValleyWindworksOutside_Text_Imported_011
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, RenegadeHoneyTree_valley_windworks_outside_Cancel
+    RemoveItem ITEM_HONEY, 1, VAR_RESULT
+    Message ValleyWindworksOutside_Text_Imported_012
+    WaitButton
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_AIPOM
+    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_valley_windworks_outside_Battle
+    SetVar VAR_0x8004, SPECIES_AIPOM
+    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_valley_windworks_outside_Battle
+    SetVar VAR_0x8004, SPECIES_AIPOM
+    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_valley_windworks_outside_Battle
+    SetVar VAR_0x8004, SPECIES_SLAKOTH
+    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_valley_windworks_outside_Battle
+    SetVar VAR_0x8004, SPECIES_SLAKOTH
+    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_valley_windworks_outside_Battle
+    SetVar VAR_0x8004, SPECIES_CATERPIE
+    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_valley_windworks_outside_Battle
+    SetVar VAR_0x8004, SPECIES_CATERPIE
+    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_valley_windworks_outside_Battle
+    SetVar VAR_0x8004, SPECIES_WEEDLE
+    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_valley_windworks_outside_Battle
+    SetVar VAR_0x8004, SPECIES_WEEDLE
+    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_valley_windworks_outside_Battle
+    SetVar VAR_0x8004, SPECIES_MUNCHLAX
+RenegadeHoneyTree_valley_windworks_outside_Battle:
+    PlayCry VAR_0x8004
+    WaitCry
+    StartLegendaryBattle VAR_0x8004, 12
+    ClearFlag 0x008E
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_valley_windworks_outside_Blackout
+    ReleaseAll
+    End
+RenegadeHoneyTree_valley_windworks_outside_NoHoney:
+    Message ValleyWindworksOutside_Text_Imported_014
+    WaitButton
+RenegadeHoneyTree_valley_windworks_outside_Cancel:
+    CloseMessage
+    ReleaseAll
+    End
+RenegadeHoneyTree_valley_windworks_outside_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End

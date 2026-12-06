@@ -11,6 +11,7 @@
     ScriptEntry Route207_ArrowSignpostMtCoronet
     ScriptEntry Route207_ArrowSignpostOreburghCity
     ScriptEntry Route207_TrainerTipsSignpost
+    ScriptEntry RenegadeHoneyTree_route_207
     ScriptEntryEnd
 
 Route207_OnTransition:
@@ -172,3 +173,57 @@ Route207_TrainerTipsSignpost:
     End
 
     .balign 4, 0
+
+RenegadeHoneyTree_route_207:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckItem ITEM_HONEY, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_207_NoHoney
+    Message Route207_Text_Imported_020
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, RenegadeHoneyTree_route_207_Cancel
+    RemoveItem ITEM_HONEY, 1, VAR_RESULT
+    Message Route207_Text_Imported_021
+    WaitButton
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_AIPOM
+    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_207_Battle
+    SetVar VAR_0x8004, SPECIES_AIPOM
+    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_207_Battle
+    SetVar VAR_0x8004, SPECIES_AIPOM
+    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_207_Battle
+    SetVar VAR_0x8004, SPECIES_SLAKOTH
+    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_207_Battle
+    SetVar VAR_0x8004, SPECIES_SLAKOTH
+    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_207_Battle
+    SetVar VAR_0x8004, SPECIES_METAPOD
+    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_207_Battle
+    SetVar VAR_0x8004, SPECIES_METAPOD
+    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_207_Battle
+    SetVar VAR_0x8004, SPECIES_KAKUNA
+    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_207_Battle
+    SetVar VAR_0x8004, SPECIES_KAKUNA
+    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_207_Battle
+    SetVar VAR_0x8004, SPECIES_MUNCHLAX
+RenegadeHoneyTree_route_207_Battle:
+    PlayCry VAR_0x8004
+    WaitCry
+    StartLegendaryBattle VAR_0x8004, 21
+    ClearFlag 0x008E
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_207_Blackout
+    ReleaseAll
+    End
+RenegadeHoneyTree_route_207_NoHoney:
+    Message Route207_Text_Imported_022
+    WaitButton
+RenegadeHoneyTree_route_207_Cancel:
+    CloseMessage
+    ReleaseAll
+    End
+RenegadeHoneyTree_route_207_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End

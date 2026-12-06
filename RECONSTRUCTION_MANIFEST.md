@@ -233,3 +233,8 @@ NPC movement and facing now match the target event records; members 373 and 416 
 ## Route 205 South honey tree
 
 Two target-positioned triggers invoke an immediate level-12 encounter with the target 30/20/20/20/10 species distribution after Honey consumption. Reference script flags and battle command were preserved. Built successfully; semantic and runtime verification remain incomplete, as do the other trees. Scoped NARC coverage is 6,100/6,492 (93.96%), not total completion.
+
+
+## Honey tree map batch
+
+Twenty additional immediate honey encounters are represented in native map sources, with target species rolls and levels and two target-positioned triggers per tree. A reusable verifier checks these values and trigger bindings against the reference; runtime and complete script equivalence remain unverified. With Route 205 South the implementation covers 21 trees. Scoped NARC coverage: 6,104/6,492 (94.02%), not overall completion.

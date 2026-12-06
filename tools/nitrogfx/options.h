@@ -40,6 +40,7 @@ struct PngToNtrOptions {
     bool wrongSize;
     bool oneDimensionalMapping;
     int sizeAdjustment;
+    int blockSizeAdjustment;
     bool handleEmpty;
     bool vramTransfer;
     int mappingType;

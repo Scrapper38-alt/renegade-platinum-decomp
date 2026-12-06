@@ -305,3 +305,8 @@ The full ROM build succeeded (SHA-1 `d28ec389072998f6bc2d7d6d2aa008c296622474`).
 ## Item icon asset generation
 
 The full build succeeds with the modified native nitrogfx generator. All 20 target-changed members in `item_icon.narc` now match byte-for-byte (10 NCGR and 10 NCLR members). The rebuilt ROM SHA-1 is `237b8e58b4ff9bff7d0e225a155e41a083fff0fc`. A fresh three-way NARC audit reports 6,140/6,492 = **94.58%**, with 352 valid member mismatches and 32 invalid/unavailable target indices excluded. No emulator or save migration validation was performed.
+
+
+## Title logo NCGR metadata
+
+The target English title logo NCGR member now matches byte-for-byte; the `titledemo.narc` archive has no remaining target-changed member mismatches. Rebuilt ROM SHA-1: `013609848ed12eaecf57d5176e08daf209ad2248`. Fresh scoped NARC coverage is 6,141/6,492 = **94.59%**, with 351 mismatches and 32 unavailable target indices excluded. No emulator or save migration validation was performed.

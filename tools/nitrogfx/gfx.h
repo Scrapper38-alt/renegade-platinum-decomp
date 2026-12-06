@@ -59,7 +59,7 @@ void WriteImage(char *path, int numTiles, int bitDepth, int colsPerChunk, int ro
 void WriteNtrImage(char *path, int numTiles, int bitDepth, int colsPerChunk, int rowsPerChunk, struct Image *image,
                    bool invertColors, bool clobberSize, bool byteOrder, bool version101, bool sopc, bool vram, bool scan,
                    uint32_t encodeMode, uint32_t mappingType, uint32_t key, bool wrongSize, bool oneDimensionalMapping,
-                   int sizeAdjustment, bool convertTo4Bpp, int rotate, int tilesWide);
+                   int sizeAdjustment, int blockSizeAdjustment, bool convertTo4Bpp, int rotate, int tilesWide);
 void FreeImage(struct Image *image);
 void ReadGbaPalette(char *path, struct Palette *palette);
 void ReadNtrPalette(char *path, struct Palette *palette, int bitdepth, int palIndex, bool convertTo8Bpp, bool verbose);

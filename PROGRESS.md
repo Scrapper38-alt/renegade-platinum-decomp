@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `237b8e58b4ff9bff7d0e225a155e41a083fff0fc`.
+- Current full US Rev 0 ROM build SHA-1: `013609848ed12eaecf57d5176e08daf209ad2248`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -357,3 +357,8 @@ The full ROM build succeeded with SHA-1 `d28ec389072998f6bc2d7d6d2aa008c29662247
 ## Item icon palette and NCGR metadata batch
 
 All 20 changed item-icon NARC members now match the target byte-for-byte. Ten NCLR palettes use the native nitrogfx `-nopad` option; ten NCGR images use new explicit `-mapping1d` and `-sizeadjust 4` metadata options while preserving their measured 4×4 tile dimensions. Other item icons keep their existing generation rules. The full ROM build succeeded (SHA-1 `237b8e58b4ff9bff7d0e225a155e41a083fff0fc`). The fresh scoped NARC audit matches 6,140/6,492 = **94.58%**, with 352 valid target-changed members still differing and 32 unavailable target entries excluded. This is a NARC payload identity metric, not overall implementation completion. Runtime and save compatibility remain untested.
+
+
+## Title logo NCGR metadata
+
+The English title logo NCGR now matches its target archive member exactly. Added an independent NCGR block-size adjustment because its target metadata declares the outer file 12 bytes shorter and its inner graphics block 4 bytes longer than the generated payload. The separate fields are reproduced by explicit nitrogfx options; title NARC is now exact for all target-changed members. Full build succeeded (SHA-1 `013609848ed12eaecf57d5176e08daf209ad2248`). Scoped NARC coverage is 6,141/6,492 = **94.59%**; 351 valid target-changed members differ and 32 unavailable target entries are excluded. This is a NARC payload metric, not overall implementation completion.

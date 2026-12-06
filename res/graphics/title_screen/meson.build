@@ -23,8 +23,16 @@ ncgrs_4bpp = ncgr_gen.process(pngs_4bpp,
     extra_args: [ '-sopc', '-version101', ],
 )
 
-ncgrs_8bpp = ncgr_gen.process(pngs_8bpp,
+ncgrs_8bpp = ncgr_gen.process(files('logo_jp.png'),
     extra_args: [ '-sopc', '-version101', '-bitdepth', '8', ],
+)
+
+logo_ncgr = ncgr_gen.process(files('logo.png'),
+    extra_args: [
+        '-sopc', '-version101', '-bitdepth', '8',
+        '-sizeadjust', '-12',
+        '-blocksizeadjust', '16',
+    ],
 )
 
 ncgrs_explicit = ncgr_gen.process(pngs_explicit,
@@ -88,6 +96,7 @@ titledemo_narc = custom_target('titledemo.narc',
     input: [
         ncgrs_4bpp,
         ncgrs_8bpp,
+        logo_ncgr,
         nclrs_4bpp,
         nclrs_8bpp,
         logo_nclr,

@@ -190,7 +190,7 @@ void ConvertPngToNtr(char *inputPath, char *outputPath, struct PngToNtrOptions *
                   &image, !image.hasPalette, options->clobberSize, options->byteOrder, options->version101,
                   options->sopc, options->vramTransfer, options->scan, options->encodeMode, options->mappingType,
                   key, options->wrongSize, options->oneDimensionalMapping, options->sizeAdjustment,
-                  options->convertTo4Bpp, options->rotate, options->tilesWide);
+                  options->blockSizeAdjustment, options->convertTo4Bpp, options->rotate, options->tilesWide);
 
     FreeImage(&image);
 }
@@ -535,6 +535,7 @@ void HandlePngToNtrCommand(char *inputPath, char *outputPath, int argc, char **a
     options.wrongSize = false;
     options.oneDimensionalMapping = false;
     options.sizeAdjustment = 0;
+    options.blockSizeAdjustment = 0;
     options.clobberSize = false;
     options.byteOrder = true;
     options.version101 = false;
@@ -716,6 +717,11 @@ void HandlePngToNtrCommand(char *inputPath, char *outputPath, int argc, char **a
         {
             if (i + 1 >= argc || !ParseNumber(argv[++i], NULL, 10, &options.sizeAdjustment))
                 FATAL_ERROR("Failed to parse NCGR size adjustment.\n");
+        }
+        else if (strcmp(option, "-blocksizeadjust") == 0)
+        {
+            if (i + 1 >= argc || !ParseNumber(argv[++i], NULL, 10, &options.blockSizeAdjustment))
+                FATAL_ERROR("Failed to parse NCGR block size adjustment.\n");
         }
         else if (strcmp(option, "-handleempty") == 0)
         {

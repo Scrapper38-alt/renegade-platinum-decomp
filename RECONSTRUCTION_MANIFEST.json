@@ -486,10 +486,10 @@
     }
   },
   "latest_rom_comparison": {
-    "report_outside_git": ".toolchain/tmp/narc-coverage-title-current.json",
+    "report_outside_git": ".toolchain/tmp/narc-coverage-full-daycare.json",
     "extracted_target_fs_outside_git": "../reference-material/rom-diff/target-filesystem",
     "extracted_build_fs_outside_git": ".toolchain/tmp/renegade-mansion-current",
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-title-current.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-full-daycare.json",
     "changed_named_paths": 23,
     "changed_fat_entries": 305,
     "arm7_equal": true,
@@ -500,7 +500,7 @@
     "narc_archives_parsed": 22,
     "archives_with_member_changes": 15,
     "raw_changed_members": "495 in previous build; not refreshed",
-    "rom_sha1": "013609848ed12eaecf57d5176e08daf209ad2248",
+    "rom_sha1": "5d805af203baa872a4baa57c110ceea80a1b45d4",
     "exact_archives": {
       "poketool/pokegra/pl_pokegra.narc": {
         "members": 2964
@@ -535,14 +535,12 @@
     "matched_members": 6141,
     "target_changed_members_compared": 6492,
     "percent": 94.59,
-    "scope": "Fresh full ROM build 013609848ed12eaecf57d5176e08daf209ad2248; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
+    "scope": "Fresh full ROM build 5d805af203baa872a4baa57c110ceea80a1b45d4; three-way clean Platinum, target Renegade Platinum v1.3.0, and reconstructed ROM comparison. Excludes 32 target-changed indices with invalid/unavailable target payloads.",
     "limitations": "NARC payload byte identity only, not overall implementation completion. 351 valid target-changed members still differ. Excludes ARM9, ARM7/overlays, non-NARC resources, semantic equivalence, runtime behavior, and save compatibility."
   },
   "latest_source_batch": {
-    "name": "title_logo_ncgr_metadata_reconstruction",
-    "archive": "demo/title/titledemo.narc",
-    "target_changed_members_exact": true,
-    "rom_sha1": "013609848ed12eaecf57d5176e08daf209ad2248",
+    "name": "target_faithful_fairy_chart_and_daycare_flag_correction",
+    "rom_sha1": "5d805af203baa872a4baa57c110ceea80a1b45d4",
     "narc_metric": {
       "matched": 6141,
       "compared": 6492,
@@ -862,7 +860,7 @@
     "runtime_verified": false,
     "save_compatibility_verified": false
   },
-  "audit_report_outside_git": ".toolchain/tmp/narc-coverage-title-current.json",
+  "audit_report_outside_git": ".toolchain/tmp/narc-coverage-full-daycare.json",
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",
     "target_changed_members_exact": true,
@@ -873,6 +871,27 @@
       "-blocksizeadjust 16"
     ],
     "rom_sha1": "013609848ed12eaecf57d5176e08daf209ad2248",
+    "runtime_verified": false
+  },
+  "latest_fairy_effectiveness_audit": {
+    "target_overlay_id": 16,
+    "target_chart_offset": "0x33B94",
+    "target_chart_entries": 108,
+    "entries_with_type_id_9": 0,
+    "native_fairy_matchup_rows": 0,
+    "neutrality": "Inferred from target chart absence and native default lookup; runtime behavior not verified."
+  },
+  "latest_daycare_flag_correction": {
+    "script_archive_member": 1081,
+    "gift_flag": "0x08C3",
+    "target_check_and_set_verified": true,
+    "built_script_bytes": 1160,
+    "target_script_bytes": 1592,
+    "event_member": 416,
+    "event_member_exact": true,
+    "text_bank_member": 578,
+    "text_bank_member_exact": true,
+    "rom_sha1": "5d805af203baa872a4baa57c110ceea80a1b45d4",
     "runtime_verified": false
   }
 }

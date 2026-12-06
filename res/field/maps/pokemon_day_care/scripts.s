@@ -61,7 +61,7 @@ PokemonDayCare_Cowgirl:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfSet FLAG_UNK_0x0A12, PokemonDayCare_TrainingMenu
+    GoToIfSet 0x08C3, PokemonDayCare_TrainingMenu
     Message PokemonDayCare_Text_TrainingIntro
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, PokemonDayCare_TrainingDeclined
@@ -71,7 +71,7 @@ PokemonDayCare_Cowgirl:
     GoToIfCannotFitItem ITEM_POWER_LENS, 1, VAR_RESULT, PokemonDayCare_BagFull
     GoToIfCannotFitItem ITEM_POWER_BAND, 1, VAR_RESULT, PokemonDayCare_BagFull
     GoToIfCannotFitItem ITEM_POWER_ANKLET, 1, VAR_RESULT, PokemonDayCare_BagFull
-    SetFlag FLAG_UNK_0x0A12
+    SetFlag 0x08C3
     AddItem ITEM_POWER_WEIGHT, 1, VAR_RESULT
     AddItem ITEM_POWER_BRACER, 1, VAR_RESULT
     AddItem ITEM_POWER_BELT, 1, VAR_RESULT

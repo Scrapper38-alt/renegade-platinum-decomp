@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `013609848ed12eaecf57d5176e08daf209ad2248`.
+- Current full US Rev 0 ROM build SHA-1: `5d805af203baa872a4baa57c110ceea80a1b45d4`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -30,7 +30,7 @@
 - Applied the official patch to the user-provided clean Rev 0 ROM; the reference ROM is outside Git.
 - Added `tools/renegade/nds_diff.py` and `tools/renegade/narc_diff.py`. Initial raw comparison found 30 named NitroFS paths changed; ARM9 differs, ARM7 matches. NARC member analysis is partial and flags malformed bounds for some archives.
 - Implemented zero egg cycles and imported target stats, catch/experience values, EV yields, held items, friendship, abilities, TM/HM compatibility, and type IDs into native species JSON. Rebuilt personal data matches all 508 target records byte-for-byte.
-- Added Fairy type behavior, names, move types, battle effectiveness, Pokédex and battle icons, and Battle Hall selection support. The rebuilt Pokédex archive has the same 130 members as the target; its only changed members are the three Fairy type resources at indices 88–90.
+- Added Fairy type names, move types, Pokédex and battle icons, and Battle Hall selection support. The reference battle effectiveness table has no type-ID 9 rows; the native chart now leaves those combinations neutral by default (target behavior inferred from the missing entries, not emulator-tested). The rebuilt Pokédex archive has the same 130 members as the target; its only changed members are the three Fairy type resources at indices 88–90.
 - Imported all 183 wild encounter records from the target NARC into the 158 native map encounter JSON files. The archive now matches all 183 target members byte-for-byte; Route 217 preserves the target 380-byte payload size.
 - Updated the shiny XOR threshold to 128, giving 128 accepted values out of 65,536 (1/512), as required by the target specification.
 - Imported the target Pokémon icons into 539 native PNG files (540 target icon entries, because one Unown source is reused). All 547 members of the rebuilt `pl_poke_icon.narc` now match the target byte-for-byte; `tools/renegade/import_pokemon_icons.py` verifies every NCGR round-trip before writing source assets.
@@ -362,3 +362,10 @@ All 20 changed item-icon NARC members now match the target byte-for-byte. Ten NC
 ## Title logo NCGR metadata
 
 The English title logo NCGR now matches its target archive member exactly. Added an independent NCGR block-size adjustment because its target metadata declares the outer file 12 bytes shorter and its inner graphics block 4 bytes longer than the generated payload. The separate fields are reproduced by explicit nitrogfx options; title NARC is now exact for all target-changed members. Full build succeeded (SHA-1 `013609848ed12eaecf57d5176e08daf209ad2248`). Scoped NARC coverage is 6,141/6,492 = **94.59%**; 351 valid target-changed members differ and 32 unavailable target entries are excluded. This is a NARC payload metric, not overall implementation completion.
+
+
+## Target-faithful Fairy chart and Day-Care event flags
+
+Removed twelve modern Fairy matchup rows from `src/battle/battle_lib.c`: the official Renegade type notes define Fairy as replacing ??? but give no matchup rules, and the target battle overlay's 108-entry effectiveness table contains no record with type ID 9. The source lookup defaults absent rows to neutral; target neutrality is strongly suggested by the data but has not been runtime-tested.
+
+Corrected the Solaceon Day-Care one-time Power-item package flag to raw target flag `0x08C3` in both the check and set commands. Target zone-event member 416 (144 bytes) and text member 578 (4,576 bytes) match exactly. Script member 1081 remains a semantic/source-level reconstruction at 1,160 bytes versus the 1,592-byte target. Full ROM build succeeded (SHA-1 `5d805af203baa872a4baa57c110ceea80a1b45d4`). Scoped NARC coverage is unchanged at 6,141/6,492 = **94.59%**; 351 valid target-changed members differ and 32 unavailable target entries are excluded. This remains a NARC metric, not overall completion.

@@ -13,6 +13,8 @@
     ScriptEntry EternaCityUndergroundManHouse_BgSign
     ScriptEntry EternaCityUndergroundManHouse_PC
     ScriptEntry EternaCityUndergroundManHouse_BugCatcher
+    ScriptEntry EternaCityUndergroundManHouse_FossilScientist
+    ScriptEntry EternaCityUndergroundManHouse_DigBoy
     ScriptEntryEnd
 
 EternaCityUndergroundManHouse_UndergroundMan:
@@ -528,3 +530,94 @@ EternaCityUndergroundManHouse_BugCatcher:
     End
 
     .balign 4, 0
+
+EternaCityUndergroundManHouse_FossilScientist:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet 0x08A6, EternaCityUndergroundManHouse_AerodactylRepeat
+    GoToIfSet 0x08A5, EternaCityUndergroundManHouse_CheckAerodactyl
+    Message EternaCityUndergroundManHouse_Text_FossilOffer
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, EternaCityUndergroundManHouse_FossilsDeclined
+    Message EternaCityUndergroundManHouse_Text_FossilGiving
+    SetVar VAR_0x8004, ITEM_HELIX_FOSSIL
+    SetVar VAR_0x8005, 3
+    CallCommonScript CommonScript_AddItemQuantity
+    SetVar VAR_0x8004, ITEM_DOME_FOSSIL
+    SetVar VAR_0x8005, 3
+    CallCommonScript CommonScript_AddItemQuantity
+    SetVar VAR_0x8004, ITEM_ROOT_FOSSIL
+    SetVar VAR_0x8005, 3
+    CallCommonScript CommonScript_AddItemQuantity
+    SetVar VAR_0x8004, ITEM_CLAW_FOSSIL
+    SetVar VAR_0x8005, 3
+    CallCommonScript CommonScript_AddItemQuantity
+    SetVar VAR_0x8004, ITEM_SKULL_FOSSIL
+    SetVar VAR_0x8005, 3
+    CallCommonScript CommonScript_AddItemQuantity
+    SetVar VAR_0x8004, ITEM_ARMOR_FOSSIL
+    SetVar VAR_0x8005, 3
+    CallCommonScript CommonScript_AddItemQuantity
+    SetVar VAR_0x8004, ITEM_OLD_AMBER
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    Message EternaCityUndergroundManHouse_Text_ShowAerodactyl
+    WaitButton
+    CloseMessage
+    SetFlag 0x08A5
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_CheckAerodactyl:
+    Message EternaCityUndergroundManHouse_Text_ShowAerodactyl
+    WaitButton
+    CloseMessage
+    CheckPartyHasSpecies VAR_RESULT, SPECIES_AERODACTYL
+    GoToIfEq VAR_RESULT, TRUE, EternaCityUndergroundManHouse_GiveRockSlide
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_GiveRockSlide:
+    Message EternaCityUndergroundManHouse_Text_AerodactylShown
+    SetVar VAR_0x8004, ITEM_TM80
+    SetVar VAR_0x8005, 99
+    CallCommonScript CommonScript_AddItemQuantity
+    Message EternaCityUndergroundManHouse_Text_AerodactylThanks
+    WaitButton
+    CloseMessage
+    SetFlag 0x08A6
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_FossilsDeclined:
+    Message EternaCityUndergroundManHouse_Text_FossilDeclined
+    GoTo EternaCityUndergroundManHouse_FossilClose
+
+EternaCityUndergroundManHouse_AerodactylRepeat:
+    Message EternaCityUndergroundManHouse_Text_AerodactylThanks
+EternaCityUndergroundManHouse_FossilClose:
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_DigBoy:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet 0x08B7, EternaCityUndergroundManHouse_DigRepeat
+    Message EternaCityUndergroundManHouse_Text_DigGift
+    SetVar VAR_0x8004, ITEM_TM28
+    SetVar VAR_0x8005, 99
+    CallCommonScript CommonScript_AddItemQuantity
+    Message EternaCityUndergroundManHouse_Text_DigExplanation
+    WaitButton
+    CloseMessage
+    SetFlag 0x08B7
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_DigRepeat:
+    Message EternaCityUndergroundManHouse_Text_DigRepeat
+    GoTo EternaCityUndergroundManHouse_FossilClose

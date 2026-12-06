@@ -13,6 +13,17 @@ from import_encounters import narc_members
 
 
 BANKS = [
+    (105, "res/text/eterna_city_underground_man_house.json", {
+        48: "EternaCityUndergroundManHouse_Text_FossilOffer",
+        49: "EternaCityUndergroundManHouse_Text_FossilGiving",
+        50: "EternaCityUndergroundManHouse_Text_ShowAerodactyl",
+        51: "EternaCityUndergroundManHouse_Text_FossilDeclined",
+        52: "EternaCityUndergroundManHouse_Text_AerodactylShown",
+        53: "EternaCityUndergroundManHouse_Text_AerodactylThanks",
+        54: "EternaCityUndergroundManHouse_Text_DigGift",
+        55: "EternaCityUndergroundManHouse_Text_DigExplanation",
+        56: "EternaCityUndergroundManHouse_Text_DigRepeat",
+    }),
     (141, "res/text/pastoria_city_north_house.json", {
         3: "PastoriaCityNorthHouse_Text_TaleOffer",
         4: "PastoriaCityNorthHouse_Text_TaleDeclined",

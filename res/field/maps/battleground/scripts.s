@@ -216,43 +216,40 @@ Battleground_BattleMarathon:
     Call Battleground_MarathonBattle
     SetVar VAR_0x8004, TRAINER_BUCK_BATTLEGROUND
     Call Battleground_MarathonBattle
+    GetPlayerGender VAR_MAP_LOCAL_0x02
+    GoToIfEq VAR_MAP_LOCAL_0x02, 0, Battleground_MarathonSetDawn
+    GoTo Battleground_MarathonSetLucas
+
+Battleground_MarathonSetDawn:
     GetPlayerStarterSpecies VAR_0x8008
-    SetVar VAR_0x8004, TRAINER_RIVAL_SURVIVAL_AREA_2_CHIMCHAR
-    GoToIfEq VAR_0x8008, SPECIES_TURTWIG, Battleground_MarathonSetRivalTurtwig
-    GoToIfEq VAR_0x8008, SPECIES_PIPLUP, Battleground_MarathonSetRivalPiplup
-    Call Battleground_MarathonBattle
-    SetVar VAR_0x8004, TRAINER_RENEGADE_1063_CYRUS
-    Call Battleground_MarathonBattle
-    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_AARON_REMATCH
-    Call Battleground_MarathonBattle
-    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_BERTHA_REMATCH
-    Call Battleground_MarathonBattle
-    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_FLINT_REMATCH
-    Call Battleground_MarathonBattle
-    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_LUCIAN_REMATCH
-    Call Battleground_MarathonBattle
-    SetVar VAR_0x8004, TRAINER_CHAMPION_CYNTHIA_REMATCH
-    Call Battleground_MarathonBattle
-    HealParty
-    Message Battleground_Text_MarathonCompleted
-    SetVar VAR_0x8004, ITEM_MASTER_BALL
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_AddItemQuantity
-    Message Battleground_Text_MarathonAfterCompleted
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1056_DAWN
+    GoToIfEq VAR_0x8008, SPECIES_TURTWIG, Battleground_MarathonSetDawnTurtwig
+    GoToIfEq VAR_0x8008, SPECIES_PIPLUP, Battleground_MarathonSetDawnPiplup
+    GoTo Battleground_MarathonChallengeBattle
 
-Battleground_MarathonSetRivalTurtwig:
-    SetVar VAR_0x8004, TRAINER_RIVAL_SURVIVAL_AREA_2_PIPLUP
-    Call Battleground_MarathonBattle
-    SetVar VAR_0x8004, TRAINER_RENEGADE_1063_CYRUS
-    Call Battleground_MarathonBattle
-    GoTo Battleground_MarathonEliteFour
+Battleground_MarathonSetDawnTurtwig:
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1054_DAWN
+    GoTo Battleground_MarathonChallengeBattle
 
-Battleground_MarathonSetRivalPiplup:
-    SetVar VAR_0x8004, TRAINER_RIVAL_SURVIVAL_AREA_2_TURTWIG
+Battleground_MarathonSetDawnPiplup:
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1055_DAWN
+    GoTo Battleground_MarathonChallengeBattle
+
+Battleground_MarathonSetLucas:
+    GetPlayerStarterSpecies VAR_0x8008
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1059_LUCAS
+    GoToIfEq VAR_0x8008, SPECIES_TURTWIG, Battleground_MarathonSetLucasTurtwig
+    GoToIfEq VAR_0x8008, SPECIES_PIPLUP, Battleground_MarathonSetLucasPiplup
+    GoTo Battleground_MarathonChallengeBattle
+
+Battleground_MarathonSetLucasTurtwig:
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1057_LUCAS
+    GoTo Battleground_MarathonChallengeBattle
+
+Battleground_MarathonSetLucasPiplup:
+    SetVar VAR_0x8004, TRAINER_RENEGADE_1058_LUCAS
+
+Battleground_MarathonChallengeBattle:
     Call Battleground_MarathonBattle
     SetVar VAR_0x8004, TRAINER_RENEGADE_1063_CYRUS
     Call Battleground_MarathonBattle

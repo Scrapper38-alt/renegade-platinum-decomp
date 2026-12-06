@@ -23,21 +23,27 @@
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Ice-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1049_HAZEL",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Dragon-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1050_GRAYSON",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Dark-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1051_KIMBERLY",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

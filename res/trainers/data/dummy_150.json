@@ -20,15 +20,21 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "en_US": "...\n"
+            "en_US": "...\n",
+            "table_trainer": "TRAINER_RENEGADE_1032_MORTY",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
-            "en_US": "...\n"
+            "en_US": "...\n",
+            "table_trainer": "TRAINER_RENEGADE_1033_CHUCK",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "en_US": "...\n"
+            "en_US": "...\n",
+            "table_trainer": "TRAINER_RENEGADE_1034_JASMINE",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

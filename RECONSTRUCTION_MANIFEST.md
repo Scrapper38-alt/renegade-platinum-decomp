@@ -223,3 +223,8 @@ Target object positions and trainer sight ranges were imported into the three Ga
 ## Day Care and Route 217 house NPCs
 
 NPC movement and facing now match the target event records; members 373 and 416 are byte-identical after a successful full build. Runtime interactions remain unverified. Scoped NARC coverage is 6,099/6,492 (93.95%), not an overall completion percentage.
+
+
+## Trainer dialogue mapping
+
+137 rows now reference the target trainer and message type; `trtbl.narc` and text bank 617 match the reference. The generated offset table covers 1,066 trainer IDs; the target offset member covers 928, so behavior beyond the reference member boundary remains unverified. The full build succeeded; battle runtime remains untested. Scoped NARC coverage: 6,100/6,492 (93.96%), not total completion.

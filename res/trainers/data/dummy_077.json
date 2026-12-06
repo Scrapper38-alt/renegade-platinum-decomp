@@ -23,18 +23,24 @@
             "en_US": [
                 "What?\n",
                 "Do my eyes deceive me?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0972_CYRUS",
+            "table_type": "TRMSG_DOUBLE_BATTLE_DEFEAT_1"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "This child was able to best the\n",
                 "mythical Pokémon of time and space?"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0972_CYRUS",
+            "table_type": "TRMSG_DOUBLE_BATTLE_DEFEAT_2"
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "en_US": "...Awww.\n"
+            "en_US": "...Awww.\n",
+            "table_trainer": "TRAINER_RENEGADE_0974_MARLEY",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

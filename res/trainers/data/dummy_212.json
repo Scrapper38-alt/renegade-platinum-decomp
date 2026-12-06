@@ -23,21 +23,27 @@
             "en_US": [
                 "Yee-haw!\n",
                 "That was some fantastic training!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1016_TRAYNEE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "Yee-haw!\n",
                 "That was some fantastic training!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1017_TRAYNEE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "Yee-haw!\n",
                 "That was some fantastic training!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1018_TRAYNEE",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

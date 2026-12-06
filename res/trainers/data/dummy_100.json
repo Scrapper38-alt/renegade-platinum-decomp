@@ -27,7 +27,9 @@
                 "their best to earn you the win.\r",
                 "Even though I’ve lost, I find myself\n",
                 "with this silly grin!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0986_BERTHA",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
@@ -39,7 +41,9 @@
                 "I’d never even considered it!\r",
                 "I’m blown away by this!\n",
                 "You and your Pokémon are hot stuff!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0987_FLINT",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
@@ -51,7 +55,9 @@
                 "I’d never even considered it!\r",
                 "I’m blown away by this!\n",
                 "You and your Pokémon are hot stuff!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0988_FLINT",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

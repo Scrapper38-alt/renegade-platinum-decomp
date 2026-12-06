@@ -24,7 +24,9 @@
                 "I see...\r",
                 "You getting past the three before\n",
                 "me was no fluke. Your power is real.\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0992_LUCIAN",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
@@ -34,7 +36,9 @@
                 "And just now, you became the most\n",
                 "powerful of all the Trainers.\r",
                 "You are now our newest Champion!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0993_CYNTHIA",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
@@ -44,7 +48,9 @@
                 "And just now, you became the most\n",
                 "powerful of all the Trainers.\r",
                 "You are now our newest Champion!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0994_CYNTHIA",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_REMATCH",
@@ -54,7 +60,9 @@
                 "And just now, you became the most\n",
                 "powerful of all the Trainers.\r",
                 "You are now our newest Champion!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0995_CYNTHIA",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

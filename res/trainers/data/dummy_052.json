@@ -20,18 +20,24 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "en_US": "We have a winner!\n"
+            "en_US": "We have a winner!\n",
+            "table_trainer": "TRAINER_RENEGADE_0934_HELEN",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "No! My draconic force!\n",
                 "It wasn’t enough...\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0935_NILS",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "en_US": "Aran: Very impressive.\n"
+            "en_US": "Aran: Very impressive.\n",
+            "table_trainer": "TRAINER_RENEGADE_0936_ARAN",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

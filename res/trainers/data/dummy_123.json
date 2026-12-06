@@ -23,21 +23,27 @@
             "en_US": [
                 "Your Pokémon just keep getting\n",
                 "stronger, don’t they?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1055_DAWN",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "Your Pokémon just keep getting\n",
                 "stronger, don’t they?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1056_DAWN",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "Your Pokémon just keep getting\n",
                 "stronger, don’t they?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1057_LUCAS",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

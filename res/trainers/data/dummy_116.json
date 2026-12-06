@@ -23,21 +23,27 @@
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Steel-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1043_JULIAN",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Fire-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1044_EDMUND",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Water-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1045_TESSA",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

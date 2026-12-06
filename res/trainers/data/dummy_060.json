@@ -20,18 +20,24 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "en_US": "Ugh!"
+            "en_US": "Ugh!",
+            "table_trainer": "TRAINER_RENEGADE_0955_GRUNT",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
-            "en_US": "Zzz..."
+            "en_US": "Zzz...",
+            "table_trainer": "TRAINER_RENEGADE_0956_GRUNT",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "Gah!\n",
                 "The lady must be ready..."
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0957_GRUNT",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

@@ -23,7 +23,9 @@
             "en_US": [
                 "Your skills are superlative!\n",
                 "My admiration knows no bounds."
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0969_DARACH",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
@@ -31,14 +33,18 @@
                 "At times we battle, and sometimes we\n",
                 "team up...\r",
                 "It’s great how Trainers can interact.\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0970_RILEY",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "Battling a wonderful Trainer is always\n",
                 "a happy occasion!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0973_DAHLIA",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

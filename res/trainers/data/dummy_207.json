@@ -32,56 +32,72 @@
             "en_US": [
                 "Yee-haw!\n",
                 "That was some fantastic training!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0996_TRAYNEE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DOUBLE_BATTLE_DEFEAT_1",
             "en_US": [
                 "Yee-haw!\n",
                 "That was some fantastic training!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0997_TRAYNEE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_DOUBLE_BATTLE_1",
             "en_US": [
                 "Yee-haw!\n",
                 "That was some fantastic training!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0998_TRAYNEE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DOUBLE_BATTLE_NOT_ENOUGH_POKEMON_1",
             "en_US": [
                 "Yee-haw!\n",
                 "That was some fantastic training!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0999_TRAYNEE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_PRE_DOUBLE_BATTLE_2",
             "en_US": [
                 "Yee-haw!\n",
                 "That was some fantastic training!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1000_TRAYNEE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DOUBLE_BATTLE_DEFEAT_2",
             "en_US": [
                 "Yee-haw!\n",
                 "That was some fantastic training!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1001_TRAYNEE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_DOUBLE_BATTLE_2",
             "en_US": [
                 "Yee-haw!\n",
                 "That was some fantastic training!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1002_TRAYNEE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DOUBLE_BATTLE_NOT_ENOUGH_POKEMON_2",
             "en_US": [
                 "Yee-haw!\n",
                 "That was some fantastic training!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1003_TRAYNEE",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

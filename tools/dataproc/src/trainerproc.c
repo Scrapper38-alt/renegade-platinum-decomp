@@ -35,6 +35,7 @@ enum { T_TRAINER_MESSAGES, T_TRAINER_NAMES };
 #define L_SPECIES       "enum Species"
 #define L_TRAINER_CLASS "enum TrainerClass"
 #define L_MESSAGE_TYPE  "enum TrainerMessageType"
+#define L_TRAINER_ID    "enum TrainerID"
 #define L_TRAINER_DATA_TYPE "enum TrainerDataType"
 
 static Driver driver = {
@@ -53,6 +54,7 @@ static Driver driver = {
         LOOKUP_ENUM("generated/species.h",               L_SPECIES),
         LOOKUP_ENUM("generated/trainer_classes.h",       L_TRAINER_CLASS),
         LOOKUP_ENUM("generated/trainer_message_types.h", L_MESSAGE_TYPE),
+        LOOKUP_ENUM("generated/trainers.h",              L_TRAINER_ID),
         LOOKUP_ENUM("struct_defs/trainer_data.h",         L_TRAINER_DATA_TYPE),
         { 0 },
     },
@@ -83,6 +85,9 @@ static Driver driver = {
 // trainer order).
 typedef struct Message {
     u16    type;
+    u16    tableTrainer;
+    u16    tableType;
+    bool   tableOverride;
     u64    garbage;
     size_t numLines;
     char **lines;
@@ -295,6 +300,15 @@ static void ProcMessages(dp_node root, size_t index, const char *stem)
         Message      *message = &trainer->messages[i];
         const dp_node type    = dp_lookup_at(entry, ".type", L_MESSAGE_TYPE);
         message->type         = dp_u16(type);
+        dp_node tableTrainer = dp_try(entry, ".table_trainer");
+        dp_node tableType = dp_try(entry, ".table_type");
+        if (!dp_missing(tableTrainer) && !dp_missing(tableType)) {
+            message->tableOverride = true;
+            message->tableTrainer = dp_u16(dp_lookup(tableTrainer, L_TRAINER_ID));
+            message->tableType = dp_u16(dp_lookup(tableType, L_MESSAGE_TYPE));
+        } else if (!dp_missing(tableTrainer) || !dp_missing(tableType)) {
+            dp_error(entry, "table_trainer and table_type must be provided together");
+        }
 
         for (size_t j = 0; j < i && dp_type_of(type) == DP_SYMBOL; j++) {
             if (trainer->messages[j].type == message->type) {
@@ -336,7 +350,10 @@ static void EmitMessages(void)
 
         for (size_t j = 0; j < trainer->count; j++) {
             Message *message = &trainer->messages[j];
-            table[next++]    = (TrainerMessage){ .trainerID = trainer->trainer, .messageType = message->type };
+            table[next++] = (TrainerMessage){
+                .trainerID = message->tableOverride ? message->tableTrainer : trainer->trainer,
+                .messageType = message->tableOverride ? message->tableType : message->type,
+            };
 
             if (message->garbage != 0) {
                 TextBank_PushGarbage(T_TRAINER_MESSAGES, message->garbage,
@@ -354,6 +371,15 @@ static void EmitMessages(void)
         }
 
         free(trainer->messages);
+    }
+
+    // The target assigns some existing text rows to newly added trainers. Their
+    // offset entries must point at those rows even though the text source order
+    // still belongs to the original trainer records.
+    for (size_t i = 0; i < numMessages; i++) {
+        if (i == 0 || table[i - 1].trainerID != table[i].trainerID) {
+            offsets[table[i].trainerID] = (u16)(i * sizeof(*table));
+        }
     }
 
     Archive_Pack(A_MESSAGE_TABLE, table, numMessages * sizeof(*table));

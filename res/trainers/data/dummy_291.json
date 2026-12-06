@@ -23,28 +23,36 @@
             "en_US": [
                 "Wow!\n",
                 "You just keep getting stronger!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0940_DAWN",
+            "table_type": "TRMSG_PRE_BATTLE"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "Wow!\n",
                 "You just keep getting stronger!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0941_DAWN",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "Wow!\n",
                 "You just keep getting stronger!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0942_DAWN",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_REMATCH",
             "en_US": [
                 "Wow.\n",
                 "You just keep getting stronger.\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0943_LUCAS",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

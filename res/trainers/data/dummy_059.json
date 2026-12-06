@@ -20,22 +20,30 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "en_US": "Team Galactic’s moon is waning...\n"
+            "en_US": "Team Galactic’s moon is waning...\n",
+            "table_trainer": "TRAINER_RENEGADE_0951_GRUNT",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
-            "en_US": "The clock is ticking!"
+            "en_US": "The clock is ticking!",
+            "table_trainer": "TRAINER_RENEGADE_0952_GRUNT",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "en_US": "The clock keeps ticking!"
+            "en_US": "The clock keeps ticking!",
+            "table_trainer": "TRAINER_RENEGADE_0953_GRUNT",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_NOT_MORNING_UNUSED",
             "en_US": [
                 "Let’s see if you beat all of us\n",
                 "within 6 turns!"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0954_GRUNT",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

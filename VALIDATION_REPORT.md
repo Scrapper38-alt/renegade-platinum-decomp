@@ -208,3 +208,8 @@ Full ROM build succeeded (SHA-1 `d046ad0b06a1d421d3614008f5739ec6f2daefd8`). Eve
 ## Day Care and Route 217 house events
 
 Event members 373 and 416 match target bytes after the full ROM build (SHA-1 `8f384cea77975373a7b69e0c1c0d80f5d4991445`). Three-way NARC comparison: 6,099/6,492 = 93.95%, 393 mismatches, 32 invalid or unavailable target indices excluded. No emulator verification.
+
+
+## Trainer dialogue mapping
+
+The full ROM build succeeded (SHA-1 `5cfb2e7c29868ca1e203f1d670989122c01a3ab5`). All 2,497 `trtbl.narc` rows and text bank 617 match target bytes. Generated trainer offsets resolve every contiguous target trainer block; the 1,066-entry offset member is longer than the target member (928 entries), and reference behavior beyond that boundary remains unverified. No emulator test was performed. Scoped NARC audit: 6,100/6,492 = 93.96%; 392 mismatches and 32 unavailable target indices excluded.

@@ -147,6 +147,11 @@ a single string or an array of strings as a convenience for multi-line messages.
 Entries with the `garbage` key in place of `en_US` represent padding present in
 the retail ROM.
 
+For target rows that reuse an existing text position for another trainer,
+`table_trainer` and `table_type` may be specified together. They select the
+actual trainer and message type in the lookup table while preserving the text
+bank order. Both fields use symbolic enum names.
+
 ## Outputs
 
 The tool produces the following outputs:

@@ -23,21 +23,27 @@
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Grass-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1046_SAL",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Electric-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1047_ELTON",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Psychic-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1048_FRASIER",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

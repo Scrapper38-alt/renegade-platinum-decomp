@@ -23,18 +23,24 @@
             "en_US": [
                 "Your Pokémon just keep getting\n",
                 "stronger, don’t they?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1058_LUCAS",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "Your Pokémon just keep getting\n",
                 "stronger, don’t they?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1059_LUCAS",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "en_US": "...\n"
+            "en_US": "...\n",
+            "table_trainer": "TRAINER_RENEGADE_1060_MARS",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

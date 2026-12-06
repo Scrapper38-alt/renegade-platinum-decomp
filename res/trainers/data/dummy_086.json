@@ -23,21 +23,27 @@
             "en_US": [
                 "You’ve really trained hard for the\n",
                 "Pokémon League, haven’t you?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0975_DAWN",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "You’ve really trained hard for the\n",
                 "Pokémon League, haven’t you?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0976_DAWN",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "You’ve really trained hard for the\n",
                 "Pokémon League, haven’t you?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0977_DAWN",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

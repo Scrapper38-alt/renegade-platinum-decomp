@@ -23,21 +23,27 @@
             "en_US": [
                 "Wow.\n",
                 "You’re that strong already?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0931_LUCAS",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "Wow.\n",
                 "You’re that strong already?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0932_LUCAS",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "Wow.\n",
                 "You’re that strong already?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0933_LUCAS",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

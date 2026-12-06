@@ -28,7 +28,9 @@
                 "I’d never even considered it!\r",
                 "I’m blown away by this!\n",
                 "You and your Pokémon are hot stuff!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0989_FLINT",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
@@ -36,7 +38,9 @@
                 "I see...\r",
                 "You getting past the three before\n",
                 "me was no fluke. Your power is real.\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0990_LUCIAN",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
@@ -44,7 +48,9 @@
                 "I see...\r",
                 "You getting past the three before\n",
                 "me was no fluke. Your power is real.\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0991_LUCIAN",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

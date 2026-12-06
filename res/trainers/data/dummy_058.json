@@ -23,18 +23,24 @@
             "en_US": [
                 "Here’s your money, kid!\n",
                 "We’ll get plenty more!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0948_GRUNT",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "Your Pokémon are kind of cute,\n",
                 "aren’t they?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0949_GRUNT",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "en_US": "Team Galactic’s sun is setting...\n"
+            "en_US": "Team Galactic’s sun is setting...\n",
+            "table_trainer": "TRAINER_RENEGADE_0950_GRUNT",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

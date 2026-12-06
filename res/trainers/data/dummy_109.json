@@ -20,18 +20,24 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "en_US": "We have a winner...\n"
+            "en_US": "We have a winner...\n",
+            "table_trainer": "TRAINER_RENEGADE_1021_JENNY",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
-            "en_US": "We have a winner!\n"
+            "en_US": "We have a winner!\n",
+            "table_trainer": "TRAINER_RENEGADE_1022_KAYLA",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "Heeheehee!\n",
                 "So hot, you!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1023_BUCK",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

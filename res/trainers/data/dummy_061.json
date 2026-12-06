@@ -23,18 +23,24 @@
             "en_US": [
                 "I’d rather lose than have to look\n",
                 "at that weird Egg!"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0958_GRUNT",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
-            "en_US": "You kids are tough!\n"
+            "en_US": "You kids are tough!\n",
+            "table_trainer": "TRAINER_RENEGADE_0959_SATURN",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "Ah...\n",
                 "My poor, poor Pokémon...\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0960_BACKLOT",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

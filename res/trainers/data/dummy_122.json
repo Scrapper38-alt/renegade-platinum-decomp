@@ -23,21 +23,27 @@
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Flying-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1052_THEA",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "Awesome!\n",
                 "Well done.\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1053_DRAY",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "Your Pokémon just keep getting\n",
                 "stronger, don’t they?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1054_DAWN",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

@@ -23,21 +23,27 @@
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Poison-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1040_DONNIE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Ground-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1041_DEXTER",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Rock-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1042_HISATO",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

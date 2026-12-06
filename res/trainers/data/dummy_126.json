@@ -23,14 +23,18 @@
             "en_US": [
                 "Striking the right balance of offense\n",
                 "and defense... It’s not easy to do.\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1064_CHERYL",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
                 "Ah!\n",
                 "Did Mira make a mistake?\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1065_MIRA",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",

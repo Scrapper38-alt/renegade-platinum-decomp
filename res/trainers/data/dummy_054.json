@@ -23,7 +23,9 @@
             "en_US": [
                 "Nephenee: That was an excellent\n",
                 "display of strength.\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0937_NEPHENEE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
@@ -32,14 +34,18 @@
                 "graceful in battle.\r",
                 "You are absolutely worthy of\n",
                 "the Wind Badge!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0938_HEATHER",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
                 "Curses! How am I meant to steal\n",
                 "Pokémon that are this strong?!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_0939_GRUNT",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

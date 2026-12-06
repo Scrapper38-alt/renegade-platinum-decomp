@@ -33,7 +33,9 @@
                 "Congratulations.\n",
                 "You have earned the Fang Badge.\n",
                 "     "
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1024_WYVER",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DOUBLE_BATTLE_DEFEAT_1",
@@ -42,7 +44,9 @@
                 "aren’t you?\r",
                 "I will gladly give you the\n",
                 "Acid Badge.\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1025_SLYTHE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_DOUBLE_BATTLE_1",
@@ -50,7 +54,9 @@
                 "I am blinded by your light.\n",
                 "This Shadow Badge is well earned.\n",
                 "                   "
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1026_SHADE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DOUBLE_BATTLE_NOT_ENOUGH_POKEMON_1",
@@ -58,7 +64,9 @@
                 "Your Pokémon are most certainly\n",
                 "not ordinary. Very impressive!\r",
                 "The General Badge is all yours.\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1027_GENE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_PRE_DOUBLE_BATTLE_2",
@@ -67,28 +75,36 @@
                 "brightly as the moon!\r",
                 "Well done.\n",
                 "You’ve earned the Moon Badge!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1028_LUNA",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DOUBLE_BATTLE_DEFEAT_2",
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Ghost-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1037_ROSS",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_DOUBLE_BATTLE_2",
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Bug-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1038_LOUIE",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DOUBLE_BATTLE_NOT_ENOUGH_POKEMON_2",
             "en_US": [
                 "Amazing!\n",
                 "You have the ultimate Fighting-type!\n"
-            ]
+            ],
+            "table_trainer": "TRAINER_RENEGADE_1039_RANDY",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

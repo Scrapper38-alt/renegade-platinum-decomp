@@ -20,15 +20,21 @@
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "en_US": "...\n"
+            "en_US": "...\n",
+            "table_trainer": "TRAINER_RENEGADE_1061_JUPITER",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_DEFEAT",
-            "en_US": "...\n"
+            "en_US": "...\n",
+            "table_trainer": "TRAINER_RENEGADE_1062_SATURN",
+            "table_type": "TRMSG_DEFEAT"
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "en_US": "...\n"
+            "en_US": "...\n",
+            "table_trainer": "TRAINER_RENEGADE_1063_CYRUS",
+            "table_type": "TRMSG_DEFEAT"
         }
     ]
 }

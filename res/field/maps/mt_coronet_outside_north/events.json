@@ -105,5 +105,16 @@
             "dest_warp_id": "WARP_MT_CORONET_OUTSIDE_NORTH"
         }
     ],
-    "coord_events": []
+    "coord_events": [
+        {
+            "script": "MtCoronetOutsideNorth_InitializeAtPortal",
+            "x": 49,
+            "z": 36,
+            "width": 1,
+            "length": 1,
+            "y": 0,
+            "value": 0,
+            "var": "VAR_UNDERGROUND_TALK_COUNTER"
+        }
+    ]
 }

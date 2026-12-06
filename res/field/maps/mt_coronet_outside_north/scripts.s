@@ -2,10 +2,18 @@
 #include "res/text/bank/mt_coronet_1f_tunnel_room.h"
 #include "res/field/maps/locals/mt_coronet_outside_north.h"
 
-
+    ScriptEntry MtCoronetOutsideNorth_Reserved1
+    ScriptEntry MtCoronetOutsideNorth_Reserved2
     ScriptEntry MtCoronetOutsideNorth_Healer
+    ScriptEntry MtCoronetOutsideNorth_InitializeAtPortal
     ScriptEntry MtCoronetOutsideNorth_ArticunoPortal
     ScriptEntryEnd
+
+MtCoronetOutsideNorth_Reserved1:
+    End
+
+MtCoronetOutsideNorth_Reserved2:
+    End
 
 MtCoronetOutsideNorth_Healer:
     PlaySE SE_CONFIRM_sseq_3
@@ -24,6 +32,10 @@ MtCoronetOutsideNorth_Healer:
     WaitButton
     CloseMessage
     ReleaseAll
+    End
+
+MtCoronetOutsideNorth_InitializeAtPortal:
+    SetVar VAR_UNDERGROUND_TALK_COUNTER, 1
     End
 
 MtCoronetOutsideNorth_ArticunoPortal:

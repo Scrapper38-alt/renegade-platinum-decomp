@@ -498,3 +498,7 @@ Patrick's target coordinates `(501,541)`, stationary movement, north-facing dire
 ## Route 205 South event positions and trigger
 
 The Hiker, two Grunts, and Youngster event fields now match target; the Grunt coordinate trigger is at `(207,637)` with width 3. Event member 333 is byte-identical. Full US Rev 0 build succeeded (SHA-1 `a1faf97e60d2064c45d77c349278e95c395ed509`). Fresh audit: 6,210/6,492 (**95.66%**) exact NARC payloads; 282 valid mismatches remain and 32 unavailable target entries are excluded. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-205-south-coord-trigger.json`.
+
+## Pal Park Lobby and Mt. Coronet Outside North events
+
+The Pal Park Lobby event record and the Mt. Coronet Outside North event record match target NARC members 379 and 207 byte-for-byte. The latter coordinate event uses target variable `0x4049` (`VAR_UNDERGROUND_TALK_COUNTER`) at `(49,36)`. The target `scr_seq.narc` member for the new coordinate handler is not available in the valid target payload, so only the event record—not handler semantics—is confirmed. Full US Rev 0 ROM build succeeded; SHA-1 `d43df98ee4b572ed01c1a1b75789c41f501b4508`. Exact changed-NARC payload coverage is 6,213/6,492 (**95.70%**), with 279 valid mismatches remaining and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-coronet-outside-north-fixed.json`.

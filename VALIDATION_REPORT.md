@@ -248,3 +248,8 @@ Full ROM build succeeded (SHA-1 `8f8dba1f3526b2640207a0c82847546b16f57a82`). The
 ## Ravaged Path and visible item objects
 
 Full ROM build succeeded (SHA-1 `db16e0540e107d199a3be6a9554ae8363a155a9f`). Ravaged Path event member 247 is byte-identical to target. Serialized visible-item comparison finds one missing and one extra object; these are coupled to remaining NPC/script work. Hidden item, honey tree and item assignment data checks pass. No emulator tests. Scoped NARC audit: 6,116/6,492 = 94.21%; 376 mismatches, 32 unavailable target indices excluded.
+
+
+## Mt. Coronet 1F tunnel room
+
+Full ROM build succeeded (SHA-1 `3fee27878247f39a5965f50718bca97fa31e17d3`). Target and rebuilt event member 213 (800 bytes) and script member 232 (71 bytes) are byte-identical. Hidden-item, honey-tree and visible-item checks pass. The flag 0x0A10 lifecycle and runtime story behavior remain unverified. Scoped NARC audit: 6,118/6,492 = 94.24%; 374 mismatches and 32 unavailable target indices excluded.

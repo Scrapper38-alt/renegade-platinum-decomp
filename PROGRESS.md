@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `db16e0540e107d199a3be6a9554ae8363a155a9f`.
+- Current full US Rev 0 ROM build SHA-1: `3fee27878247f39a5965f50718bca97fa31e17d3`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -297,3 +297,10 @@ The latest built ROM (`32fa1ad45aa8bd761499643a57296f7b4691a7f1`) was re-extract
 - Removed 27 Rock Smash objects absent from the target Ravaged Path, preserving its four item objects in target order and positions. Target `zone_event.narc` member 247 matches byte-for-byte. Corrected two pairs of item script/flag assignments in Mt. Coronet B1F and Route 209 against target objects.
 - The full visible-item object comparison now reports no changed objects, one target object missing in Mt. Coronet 1F tunnel room and one extra object in Victory Road 2F. Those depend on unreconstructed NPC objects and scripts. Hidden item, honey tree and visible item assignment checks still pass. No emulator or progression testing performed.
 - Full build succeeded (SHA-1 `db16e0540e107d199a3be6a9554ae8363a155a9f`); scoped NARC coverage is 6,116/6,492 = 94.21%, with 376 mismatches and 32 unavailable target entries excluded. This is not overall completion.
+
+
+## Mt. Coronet 1F tunnel room
+
+- Reconstructed all three target NPC messages, removed the unused original NPC movement, moved that object to target coordinates, added two Galactic Grunts controlled by target flag 0x0A10, and added the relocated TM02 item with its target flag and coordinates.
+- Full build succeeded (SHA-1 `3fee27878247f39a5965f50718bca97fa31e17d3`); `zone_event.narc` member 213 and `scr_seq.narc` member 232 match target byte-for-byte. The NPC hide-flag lifecycle and runtime story progression are not fully reconstructed or emulator tested. Hidden-item, 20-honey-tree and visible-item-assignment checks pass.
+- Scoped NARC coverage is 6,118/6,492 = 94.24%, with 374 valid mismatches and 32 unavailable target entries excluded. This is not overall completion.

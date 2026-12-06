@@ -263,3 +263,8 @@ Eighteen object positions, a Fullmoon Island item state, and an item relocated t
 ## Ravaged Path and item assignments
 
 Removed 27 rocks absent in target, reproduced the four item positions and IDs, and corrected the Mt. Coronet B1F and Route 209 item assignments. Ravaged Path event member 247 matches byte-for-byte. One missing and one extra visible item object remain in maps requiring NPC/script reconstruction. Runtime is untested. Scoped NARC coverage: 6,116/6,492 (94.21%), not overall completion.
+
+
+## Mt. Coronet 1F tunnel room
+
+Reconstructed three target Grunt dialog scripts, two new Grunt objects, the target hide flag and the relocated TM02 item. Target event member 213 and script member 232 match byte-for-byte. Flag lifecycle and emulator behavior remain open. Scoped NARC coverage: 6,118/6,492 (94.24%), not total completion.

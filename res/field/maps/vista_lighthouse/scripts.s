@@ -74,6 +74,10 @@ VistaLighthouse_VolknerLeave:
     ReleaseAll
     End
 
+VistaLighthouse_Guitarist:
+    Noop
+    End
+
     .balign 4, 0
 VistaLighthouse_Movement_VolknerWalkToDoorNorth:
     WalkNormalEast 3
@@ -110,7 +114,3 @@ VistaLighthouse_Movement_PlayerWatchVolknerWalkToDoorWest:
     Delay8
     WalkOnSpotNormalEast
     EndMovement
-
-VistaLighthouse_Guitarist:
-    ReleaseAll
-    End

@@ -504,19 +504,24 @@ The target Game Director object and event record in Hearthome City PokéCenter 1
 
 ## Hearthome Poffin House Collector
 
-Added the target Collector NPC at `(6,8)` with graphics `OBJ_EVENT_GFX_COLLECTOR`. Event member 115 is byte-identical, and its local handler is `ReleaseAll; End`, matching target. The full script archive member 118 remains different due other script entries/layout; five Burn Heal/TM55 strings in the map text bank are unreferenced by target script. Runtime is untested. Current ROM SHA-1: `a693e12f6494b5808d9607e703d3456d1f74911c`; scoped NARC payload coverage: 6,247/6,492 (96.23%), with 245 valid mismatches and 32 unavailable entries excluded.
+Added the target Collector NPC at `(6,8)` with graphics `OBJ_EVENT_GFX_COLLECTOR`. The source now reconstructs the target Burn Heal-for-99-TM55 interaction, including one-time flag `0x08AD`; event member 115 is byte-identical. Whole script member 118 remains non-identical, so byte-exact script equivalence and runtime behavior are unverified.
 
 
 ## Veilstone City Southwest House Black Belt
 
-Added the target stationary Black Belt event at `(8,4)`, hidden by flag `0x0A27`; its local handler matches the target's `ReleaseAll; End`. Event member 147 is byte-identical. Whole script member equivalence and runtime are unverified. Current ROM SHA-1: `9ebc86787a767a4fd434620bcded0b9c1398c27b`; scoped NARC payload coverage: 6,248/6,492 (96.24%), excluding 32 unavailable target entries.
+Added the target stationary Black Belt event at `(8,4)`, hidden by flag `0x0A27`; event member 147 is byte-identical. The source now implements the Fighting-type Master interaction and trainer 1039 challenge with Fist Plate reward, but script member 154 remains non-identical and runtime behavior is unverified.
 
 
 ## Route 217 West House additional NPC
 
-Added the target PokéCenter Nurse object at `(7,5)`, facing west. Its local handler matches the target's `ReleaseAll; End`; event member 372 is byte-identical. Whole script member equivalence and runtime remain unverified. Current ROM SHA-1: `ee1c573d7de4dc4cfd085d29280b62284d082522`; scoped NARC payload coverage: 6,249/6,492 (96.26%), excluding 32 unavailable target entries.
+Added the target PokéCenter Nurse object at `(7,5)`, facing west; event member 372 is byte-identical. Her source handler reconstructs the target heal flow. The Hiker handler ends with `End` and no `ReleaseAll`, matching the reference; script member 472 now matches byte-for-byte. Runtime behavior remains untested.
 
 
 ## Vista Lighthouse hidden Guitarist
 
-Added the target Guitarist object at `(4,3)`, hidden by flag `0x0A27`, with local handler `ReleaseAll; End`. Event member 163 is byte-identical. Whole script member equivalence and runtime remain unverified. Current ROM SHA-1: `f5350db75b23a73bc27001a32a2cb28273165774`; scoped NARC payload coverage: 6,250/6,492 (96.27%), excluding 32 unavailable target entries.
+Added the target Guitarist object at `(4,3)`, hidden by flag `0x0A27`; event member 163 is byte-identical. The target handler has not yet been reliably mapped to the source entry, so the current `Noop; End` body is not claimed equivalent; script member and runtime remain open.
+
+
+## Route 217 West House script reconciliation
+
+Full US Rev 0 build SHA-1 `7928e7c9f319791a15345330b52cfc90f1cc3377`. Event member 372 and script member 472 match the target byte-for-byte. The Hiker's terminal command is `End` with no `ReleaseAll`; the additional Nurse handler implements the target party-healing flow. Fresh scoped NARC coverage is 6,251/6,492 (96.29%), with 241 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route217-fix2.json`.

@@ -52,7 +52,7 @@
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_UNK_0x0A27",
-            "script": "VeilstoneCitySouthwestHouse_BlackBelt",
+            "script": "VeilstoneCitySouthwestHouse_FightingMaster",
             "initial_dir": "DIR_SOUTH",
             "data": [],
             "movement_range_x": 0,

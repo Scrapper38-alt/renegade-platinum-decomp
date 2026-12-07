@@ -600,3 +600,8 @@ Full US Rev 0 build SHA-1: `ee1c573d7de4dc4cfd085d29280b62284d082522`. Event mem
 ## Vista Lighthouse hidden Guitarist event
 
 Full US Rev 0 build SHA-1: `f5350db75b23a73bc27001a32a2cb28273165774`. Event member 163 exactly matches the target after adding the hidden Guitarist at `(4,3)` with flag `0x0A27`; the local handler is `ReleaseAll; End`. The overall script member remains non-identical. Scoped NARC coverage is 6,250/6,492 (96.27%); 242 valid mismatches remain and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-vista-lighthouse-guitarist.json`.
+
+
+## Latest full ROM build and NARC audit
+
+The full US Rev 0 build succeeds with SHA-1 `7928e7c9f319791a15345330b52cfc90f1cc3377`. The fresh three-way comparison against clean Platinum and Renegade Platinum reports 6,251 of 6,492 shared, valid target-changed NARC members byte-identical (**96.29%**); 241 valid members differ and 32 unavailable target entries are excluded. Route 217 West House event member 372 and script member 472 match exactly. The Nurse healing flow is source-reconstructed but has not been exercised in an emulator. This NARC-only byte-identity metric does not measure overall feature completion, non-NARC resources, engine changes, save compatibility, or runtime equivalence. Audit report: `.toolchain/tmp/narc-coverage-after-route217-fix2.json`.

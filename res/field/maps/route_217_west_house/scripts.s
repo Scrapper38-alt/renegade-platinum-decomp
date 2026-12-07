@@ -3,44 +3,28 @@
 
 
     ScriptEntry Route217WestHouse_Hiker
-    ScriptEntry Route217WestHouse_Hiker2
+    ScriptEntry Route217WestHouse_Nurse
     ScriptEntryEnd
 
 Route217WestHouse_Hiker:
+    NPCMessage Route217WestHouse_Text_Imported_005
+    End
+
+Route217WestHouse_Nurse:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfSet FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE, Route217WestHouse_IFoundIciclePlate
-    CheckItem ITEM_HM08, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, Route217WestHouse_TryGiveIciclePlate
-    Message Route217WestHouse_Text_IDroppedHM
+    Message Route217WestHouse_Text_Imported_003
+    CloseMessage
+    FadeScreenOut FADE_SCREEN_SPEED_FAST, COLOR_BLACK
+    WaitFadeScreen
+    PlayFanfare SEQ_ASA_sseq
+    WaitFanfare
+    HealParty
+    FadeScreenIn FADE_SCREEN_SPEED_FAST, COLOR_BLACK
+    WaitFadeScreen
+    Message Route217WestHouse_Text_Imported_004
     WaitButton
     CloseMessage
-    ReleaseAll
-    End
-
-Route217WestHouse_IFoundIciclePlate:
-    Message Route217WestHouse_Text_IFoundIciclePlate
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route217WestHouse_TryGiveIciclePlate:
-    Message Route217WestHouse_Text_YouFoundHM
-    SetVar VAR_0x8004, ITEM_ICICLE_PLATE
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Route217WestHouse_BagIsFull
-    CallCommonScript CommonScript_AddItemQuantity
-    SetFlag FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE
-    GoTo Route217WestHouse_IFoundIciclePlate
-
-Route217WestHouse_BagIsFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
-    End
-
-Route217WestHouse_Hiker2:
     ReleaseAll
     End

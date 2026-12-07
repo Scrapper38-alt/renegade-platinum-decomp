@@ -37,6 +37,7 @@ PoffinHouse_AddReporter:
     AddObject LOCALID_REPORTER
     End
 
+
 PoffinHouse_Idol:
     NPCMessage PoffinHouse_Text_AdviceOnCookingPoffins
     End
@@ -54,5 +55,49 @@ PoffinHouse_SchoolKidF:
     End
 
 PoffinHouse_Collector:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet 0x08AD, PoffinHouse_ExplainScald
+    Message PoffinHouse_Text_Imported_004
+    ShowYesNoMenu VAR_0x800C
+    CompareVarToValue VAR_0x800C, MENU_YES
+    CallIf 1, PoffinHouse_CollectorCheckBurnHeal
+    CompareVarToValue VAR_0x800C, MENU_NO
+    CallIf 1, PoffinHouse_CollectorDecline
+    End
+
+PoffinHouse_ExplainScald:
+    Message PoffinHouse_Text_Imported_007
+    GoTo PoffinHouse_CollectorFinish
+
+PoffinHouse_CollectorCheckBurnHeal:
+    CheckItem ITEM_BURN_HEAL, 1, VAR_RESULT
+    CompareVarToValue VAR_RESULT, FALSE
+    GoToIf 1, PoffinHouse_CollectorNoBurnHeal
+    RemoveItem ITEM_BURN_HEAL, 1, VAR_RESULT
+    Message PoffinHouse_Text_Imported_008
+    CloseMessage
+    FadeScreenOut FADE_SCREEN_SPEED_FAST, COLOR_WHITE
+    WaitFadeScreen
+    PlayFanfare SEQ_ASA_sseq
+    WaitFanfare
+    FadeScreenIn FADE_SCREEN_SPEED_FAST, COLOR_WHITE
+    WaitFadeScreen
+    Message PoffinHouse_Text_Imported_006
+    SetVar VAR_0x8004, ITEM_TM55
+    SetVar VAR_0x8005, 99
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag 0x08AD
+    GoTo PoffinHouse_ExplainScald
+
+PoffinHouse_CollectorNoBurnHeal:
+PoffinHouse_CollectorDecline:
+    Message PoffinHouse_Text_Imported_005
+    GoTo PoffinHouse_CollectorFinish
+
+PoffinHouse_CollectorFinish:
+    WaitButton
+    CloseMessage
     ReleaseAll
     End

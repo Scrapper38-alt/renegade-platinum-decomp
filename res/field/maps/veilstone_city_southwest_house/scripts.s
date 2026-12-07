@@ -5,7 +5,7 @@
     ScriptEntry VeilstoneCitySouthwestHouse_Beauty
     ScriptEntry VeilstoneCitySouthwestHouse_Youngster
     ScriptEntry VeilstoneCitySouthwestHouse_Pachirisu
-    ScriptEntry VeilstoneCitySouthwestHouse_BlackBelt
+    ScriptEntry VeilstoneCitySouthwestHouse_FightingMaster
     ScriptEntryEnd
 
 VeilstoneCitySouthwestHouse_Beauty:
@@ -85,6 +85,63 @@ VeilstoneCitySouthwestHouse_Pachirisu:
 
     .balign 4, 0
 
-VeilstoneCitySouthwestHouse_BlackBelt:
+VeilstoneCitySouthwestHouse_FightingMaster:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet 0x08E1, VeilstoneCitySouthwestHouse_FightingMasterPostBattle
+    Message VeilstoneCitySouthwestHouse_Text_Imported_011
+    GetPartyCount VAR_RESULT
+    GoToIfNe VAR_RESULT, 1, VeilstoneCitySouthwestHouse_FightingMasterInvalidTeam
+    GetPartyMonType VAR_0x8004, VAR_0x8005, 0
+    GoToIfEq VAR_0x8004, TYPE_FIGHTING, VeilstoneCitySouthwestHouse_FightingMasterReady
+    GoToIfEq VAR_0x8005, TYPE_FIGHTING, VeilstoneCitySouthwestHouse_FightingMasterReady
+
+VeilstoneCitySouthwestHouse_FightingMasterInvalidTeam:
+    Message VeilstoneCitySouthwestHouse_Text_Imported_012
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneCitySouthwestHouse_FightingMasterReady:
+    Message VeilstoneCitySouthwestHouse_Text_Imported_013
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, VeilstoneCitySouthwestHouse_FightingMasterDecline
+    CloseMessage
+    Message VeilstoneCitySouthwestHouse_Text_Imported_014
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1039_RANDY
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, VeilstoneCitySouthwestHouse_FightingMasterLostBattle
+    Message VeilstoneCitySouthwestHouse_Text_Imported_015
+    SetVar VAR_0x8004, ITEM_FIST_PLATE
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag 0x08E1
+    GoTo VeilstoneCitySouthwestHouse_FightingMasterPostBattle
+
+VeilstoneCitySouthwestHouse_FightingMasterDecline:
+    Message VeilstoneCitySouthwestHouse_Text_Imported_018
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneCitySouthwestHouse_FightingMasterPostBattle:
+    Message VeilstoneCitySouthwestHouse_Text_Imported_017
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneCitySouthwestHouse_FightingMasterLostBattle:
+    ReturnToField
+    FadeScreenIn FADE_SCREEN_SPEED_SLOW, COLOR_BLACK
+    WaitFadeScreen
+    HealParty
+    Message VeilstoneCitySouthwestHouse_Text_Imported_016
+    WaitButton
+    CloseMessage
     ReleaseAll
     End

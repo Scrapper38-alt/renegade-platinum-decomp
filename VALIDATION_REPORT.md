@@ -648,3 +648,8 @@ The US Rev 0 ROM builds successfully with SHA-1 `64f76e64fac5203046d0d19f07edd92
 ## Route 207 and Solaceon Ruins Type Masters
 
 Full US Rev 0 build succeeds with SHA-1 `1b43acc99808943f58c89f97bf9c96283dfad1cf`. The Route 207 source now implements the documented Rock-type challenge and Stone Plate reward; event member 339 remains non-identical due other target NPC, coordinate, counterpart, and cyclist changes. The Solaceon Ruins Room 1 event member 221 is now byte-identical after adding the Psychic-type challenge and Mind Plate reward. The relevant target dialogue banks are byte-identical. The Solaceon full map script member and Route 207 script member remain different. Fresh scoped NARC coverage is 6,261/6,492 (**96.44%**), with 231 valid mismatches and 32 unavailable target entries excluded. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-psychic-master.json`.
+
+
+## Celestic Town Dragon-type Master
+
+Full US Rev 0 build succeeds with SHA-1 `8f1be882451a74c9e81f40fcb8f08d63f6b65225`. Zone-event member 428 matches the target byte-for-byte after adding the hidden Ace Trainer at `(9,11)`, the single-Dragon-type challenge against trainer 1052 Thea, and Draco Plate reward. The target dialogue bank is byte-identical. Full script member 429 remains different; runtime is untested. Fresh scoped NARC coverage is 6,262/6,492 (**96.46%**), with 230 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-celestic-dragon-master.json`.

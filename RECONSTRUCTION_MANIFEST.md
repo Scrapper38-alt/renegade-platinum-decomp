@@ -22,7 +22,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | `demo/title/titledemo.narc` | 219192 | 219180 | 2 / 29 | Logo palette and tile payload match; two NCGR metadata offsets differ |
 | `fielddata/areadata/area_build_model/area_build.narc` | 6468 | 6466 | 0 / 71 | Not implemented; semantic comparison pending |
 | `fielddata/encountdata/pl_enc_data.narc` | 79108 | 79064 | 118 / 183 | All 183 target records imported into native map JSON; exact data match after normalizing one omitted zero tail |
-| `fielddata/eventdata/zone_event.narc` | 157800 | 149692 | 113 / 163 target-changed records match; 50 remain | Battleground, Hearthome Poffin House, and selected map events are implemented |
+| `fielddata/eventdata/zone_event.narc` | 157800 | 149692 | 114 / 163 target-changed records match; 49 remain | Battleground, Hearthome Poffin House, and selected map events are implemented |
 | `fielddata/land_data/land_data.narc` | 16125840 | 16125838 | 0 / 666 | Not implemented; semantic comparison pending |
 | `fielddata/mapmatrix/map_matrix.narc` | 13052 | 13049 | 0 / 289 | Not implemented; semantic comparison pending |
 | `fielddata/pokemon_trade/fld_trade.narc` | 404 | 404 | 0 / 4 | Four Renegade trade records imported into native JSON and byte-exact |
@@ -570,3 +570,7 @@ Added the hidden Hiker at `(314,723)` under flag `0x0A27`, enforcing a single Ro
 ## Solaceon Ruins Psychic-type Master
 
 Added the hidden Psychic at `(4,7)` under flag `0x0A27`, enforcing a single Psychic-type Pokémon, battling trainer 1048 Frasier, and awarding the Mind Plate. Zone-event member 221 is byte-identical; the full map script member remains different. Runtime is untested. Current scoped byte identity: 6,261/6,492 (**96.44%**); this is NARC-only coverage, not overall completion. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-psychic-master.json`.
+
+## Celestic Town Dragon-type Master
+
+Added the hidden Ace Trainer at `(9,11)` under flag `0x0A27`, enforcing one Dragon-type Pokémon, battling trainer 1052 Thea, and awarding the Draco Plate. Zone-event member 428 is byte-identical; full script member 429 remains non-identical. Runtime is untested. Current scoped byte identity: 6,262/6,492 (**96.46%**), an NARC-only metric. Audit: `.toolchain/tmp/narc-coverage-after-celestic-dragon-master.json`.

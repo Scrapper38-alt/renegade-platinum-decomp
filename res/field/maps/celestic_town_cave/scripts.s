@@ -6,6 +6,7 @@
     ScriptEntry CelesticTownCave_Painting
     ScriptEntry CelesticTownCave_Cyrus
     ScriptEntry CelesticTownCave_Elder
+    ScriptEntry CelesticTownCave_DragonMaster
     ScriptEntryEnd
 
 CelesticTownCave_Painting:
@@ -21,6 +22,77 @@ CelesticTownCave_ExaminePainting:
     Message CelesticTownCave_Text_PlayerExaminedPainting
     WaitButton
     CloseMessage
+    ReleaseAll
+    End
+
+CelesticTownCave_DragonMaster:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckTrainerFlag TRAINER_RENEGADE_1052_THEA
+    GoToIfDefeated TRAINER_RENEGADE_1052_THEA, CelesticTownCave_DragonMasterRepeat
+    Message CelesticTownCave_Text_Imported_024
+    WaitButton
+    Message CelesticTownCave_Text_Imported_025
+    CloseMessage
+    GetPartyCount VAR_RESULT
+    GoToIfNe VAR_RESULT, 1, CelesticTownCave_DragonMasterInvalidParty
+    GetPartyMonType VAR_0x8004, VAR_0x8005, 0
+    GoToIfEq VAR_0x8004, TYPE_DRAGON, CelesticTownCave_DragonMasterReady
+    GoToIfEq VAR_0x8005, TYPE_DRAGON, CelesticTownCave_DragonMasterReady
+
+CelesticTownCave_DragonMasterInvalidParty:
+    Message CelesticTownCave_Text_Imported_031
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CelesticTownCave_DragonMasterReady:
+    Message CelesticTownCave_Text_Imported_026
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, CelesticTownCave_DragonMasterDeclined
+    CloseMessage
+    Message CelesticTownCave_Text_Imported_027
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1052_THEA
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, CelesticTownCave_DragonMasterLost
+    Message CelesticTownCave_Text_Imported_028
+    WaitButton
+    SetVar VAR_0x8004, ITEM_DRACO_PLATE
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, CelesticTownCave_DragonMasterBagFull
+    CallCommonScript CommonScript_AddItemQuantity
+    SetTrainerFlag TRAINER_RENEGADE_1052_THEA
+    Message CelesticTownCave_Text_Imported_030
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CelesticTownCave_DragonMasterBagFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+CelesticTownCave_DragonMasterDeclined:
+    Message CelesticTownCave_Text_Imported_031
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CelesticTownCave_DragonMasterRepeat:
+    Message CelesticTownCave_Text_Imported_029
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CelesticTownCave_DragonMasterLost:
+    BlackOutFromBattle
     ReleaseAll
     End
 

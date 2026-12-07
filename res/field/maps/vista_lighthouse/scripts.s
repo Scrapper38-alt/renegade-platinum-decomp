@@ -7,6 +7,7 @@
     ScriptEntry VistaLighthouse_Youngster
     ScriptEntry VistaLighthouse_Binoculars
     ScriptEntry VistaLighthouse_Volkner
+    ScriptEntry VistaLighthouse_Guitarist
     ScriptEntryEnd
 
 VistaLighthouse_Sailor:
@@ -109,3 +110,7 @@ VistaLighthouse_Movement_PlayerWatchVolknerWalkToDoorWest:
     Delay8
     WalkOnSpotNormalEast
     EndMovement
+
+VistaLighthouse_Guitarist:
+    ReleaseAll
+    End

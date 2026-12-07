@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `ee1c573d7de4dc4cfd085d29280b62284d082522`.
+- Current full US Rev 0 ROM build SHA-1: `f5350db75b23a73bc27001a32a2cb28273165774`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -648,3 +648,8 @@ Added the target hidden Black Belt at `(8,4)` using `OBJ_EVENT_GFX_BLACK_BELT`, 
 ## Route 217 West House additional target NPC
 
 Added the target Pokémon Center Nurse sprite at `(7,5)`, local ID 1, facing west, with local handler `ReleaseAll; End`. Event member 372 now matches byte-for-byte. The full script archive member remains different due other script layout/content. Full US Rev 0 build succeeded; SHA-1 `ee1c573d7de4dc4cfd085d29280b62284d082522`. Byte-exact NARC coverage is 6,249/6,492 (**96.26%**); 243 valid changed members differ and 32 unavailable target entries are excluded. This scoped metric is not overall implementation completion. Audit: `.toolchain/tmp/narc-coverage-after-route217-west-house-nurse.json`.
+
+
+## Vista Lighthouse hidden Guitarist event
+
+Added the target hidden Guitarist at `(4,3)`, using graphics `OBJ_EVENT_GFX_GUITARIST`, flag `0x0A27`, and local handler `ReleaseAll; End`. Event member 163 now matches byte-for-byte; the full script archive member remains different due other handler/layout differences. Full US Rev 0 build succeeded; SHA-1 `f5350db75b23a73bc27001a32a2cb28273165774`. Byte-exact NARC coverage is 6,250/6,492 (**96.27%**); 242 valid changed members differ and 32 unavailable target entries are excluded. This scoped metric is not overall implementation completion. Audit: `.toolchain/tmp/narc-coverage-after-vista-lighthouse-guitarist.json`.

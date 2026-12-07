@@ -595,3 +595,8 @@ Full US Rev 0 build SHA-1: `9ebc86787a767a4fd434620bcded0b9c1398c27b`. Zone-even
 ## Route 217 West House additional target NPC
 
 Full US Rev 0 build SHA-1: `ee1c573d7de4dc4cfd085d29280b62284d082522`. Event member 372 now matches the target byte-for-byte, including the added PokéCenter Nurse graphic at `(7,5)` and the target no-op local handler. Scoped NARC coverage is 6,249/6,492 (96.26%); 243 valid mismatches remain and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route217-west-house-nurse.json`.
+
+
+## Vista Lighthouse hidden Guitarist event
+
+Full US Rev 0 build SHA-1: `f5350db75b23a73bc27001a32a2cb28273165774`. Event member 163 exactly matches the target after adding the hidden Guitarist at `(4,3)` with flag `0x0A27`; the local handler is `ReleaseAll; End`. The overall script member remains non-identical. Scoped NARC coverage is 6,250/6,492 (96.27%); 242 valid mismatches remain and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-vista-lighthouse-guitarist.json`.

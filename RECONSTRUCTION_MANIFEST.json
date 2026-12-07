@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "ee1c573d7de4dc4cfd085d29280b62284d082522",
-      "build": "Full US Rev 0 build succeeded after the Route 217 West House event batch."
+      "sha1": "f5350db75b23a73bc27001a32a2cb28273165774",
+      "build": "Full US Rev 0 build succeeded after the Vista Lighthouse event batch."
     }
   },
   "categories": [
@@ -487,36 +487,36 @@
     }
   },
   "latest_rom_comparison": {
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route217-west-house-nurse.json",
-    "rom_sha1": "ee1c573d7de4dc4cfd085d29280b62284d082522",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-vista-lighthouse-guitarist.json",
+    "rom_sha1": "f5350db75b23a73bc27001a32a2cb28273165774",
     "full_rom_build": true,
-    "matched_members": 6249,
+    "matched_members": 6250,
     "compared_members": 6492,
-    "percent": 96.26,
-    "mismatched_members": 243,
+    "percent": 96.27,
+    "mismatched_members": 242,
     "invalid_or_unavailable_target_indices_excluded": 32
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6249,
+    "matched_members": 6250,
     "target_changed_members_compared": 6492,
-    "percent": 96.26,
-    "scope": "Fresh US Rev 0 build ee1c573d7de4dc4cfd085d29280b62284d082522 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 243 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.27,
+    "scope": "Fresh US Rev 0 build f5350db75b23a73bc27001a32a2cb28273165774 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 242 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "route217_west_house_extra_npc",
-    "rom_sha1": "ee1c573d7de4dc4cfd085d29280b62284d082522",
+    "name": "vista_lighthouse_hidden_guitarist_event",
+    "rom_sha1": "f5350db75b23a73bc27001a32a2cb28273165774",
     "source": [
-      "res/field/maps/route_217_west_house/events.json",
-      "res/field/maps/route_217_west_house/scripts.s"
+      "res/field/maps/vista_lighthouse/events.json",
+      "res/field/maps/vista_lighthouse/scripts.s"
     ],
-    "target_event_member": 372,
+    "target_event_member": 163,
     "event_member_exact": true,
     "handler_body_matches_target": true,
     "whole_script_member_exact": false,
     "runtime_verified": false,
-    "notes": "Added target Pok\u00e9Center Nurse graphic at (7,5), facing west, with ReleaseAll; End."
+    "notes": "Added the hidden Guitarist at (4,3) with target flag 0x0A27 and ReleaseAll; End handler."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -828,12 +828,12 @@
     "save_compatibility_verified": false
   },
   "audit_report_outside_git": {
-    "path": ".toolchain/tmp/narc-coverage-after-route217-west-house-nurse.json",
-    "matched_members": 6249,
+    "path": ".toolchain/tmp/narc-coverage-after-vista-lighthouse-guitarist.json",
+    "matched_members": 6250,
     "compared_members": 6492,
-    "mismatched_members": 243,
+    "mismatched_members": 242,
     "excluded_unavailable_target_members": 32,
-    "percent": 96.26
+    "percent": 96.27
   },
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",

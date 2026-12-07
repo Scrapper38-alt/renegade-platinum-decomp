@@ -515,3 +515,8 @@ Added the target stationary Black Belt event at `(8,4)`, hidden by flag `0x0A27`
 ## Route 217 West House additional NPC
 
 Added the target PokéCenter Nurse object at `(7,5)`, facing west. Its local handler matches the target's `ReleaseAll; End`; event member 372 is byte-identical. Whole script member equivalence and runtime remain unverified. Current ROM SHA-1: `ee1c573d7de4dc4cfd085d29280b62284d082522`; scoped NARC payload coverage: 6,249/6,492 (96.26%), excluding 32 unavailable target entries.
+
+
+## Vista Lighthouse hidden Guitarist
+
+Added the target Guitarist object at `(4,3)`, hidden by flag `0x0A27`, with local handler `ReleaseAll; End`. Event member 163 is byte-identical. Whole script member equivalence and runtime remain unverified. Current ROM SHA-1: `f5350db75b23a73bc27001a32a2cb28273165774`; scoped NARC payload coverage: 6,250/6,492 (96.27%), excluding 32 unavailable target entries.

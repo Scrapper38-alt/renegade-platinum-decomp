@@ -643,3 +643,8 @@ Full US Rev 0 build succeeded with SHA-1 `2dafe3d98257e26af67d533ad4c54178bfc955
 ## Sendoff Spring Dark-type Master
 
 The US Rev 0 ROM builds successfully with SHA-1 `64f76e64fac5203046d0d19f07edd92458013086`. Target event member 259 (116 bytes) and text bank member 265 match byte-for-byte after adding the hidden Ace Trainer at `(17,48)`, using flag `0x0A27`, and adding the target Dark-type Master dialogue. The source challenge enforces one Dark-type party member, battles trainer 1051 Kimberly, and grants the Dread Plate after victory. Script member 288 remains different. Fresh scoped NARC coverage is 6,260/6,492 (**96.43%**), with 232 valid mismatches and 32 unavailable target entries excluded; this is byte identity for changed valid NARC payloads only, not overall implementation completion. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-sendoff-dark-master.json`.
+
+
+## Route 207 and Solaceon Ruins Type Masters
+
+Full US Rev 0 build succeeds with SHA-1 `1b43acc99808943f58c89f97bf9c96283dfad1cf`. The Route 207 source now implements the documented Rock-type challenge and Stone Plate reward; event member 339 remains non-identical due other target NPC, coordinate, counterpart, and cyclist changes. The Solaceon Ruins Room 1 event member 221 is now byte-identical after adding the Psychic-type challenge and Mind Plate reward. The relevant target dialogue banks are byte-identical. The Solaceon full map script member and Route 207 script member remain different. Fresh scoped NARC coverage is 6,261/6,492 (**96.44%**), with 231 valid mismatches and 32 unavailable target entries excluded. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-psychic-master.json`.

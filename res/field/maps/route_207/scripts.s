@@ -12,6 +12,9 @@
     ScriptEntry Route207_ArrowSignpostOreburghCity
     ScriptEntry Route207_TrainerTipsSignpost
     ScriptEntry RenegadeHoneyTree_route_207
+    ScriptEntry Route207_Unused9
+    ScriptEntry Route207_Unused10
+    ScriptEntry Route207_RockMaster
     ScriptEntryEnd
 
 Route207_OnTransition:
@@ -170,6 +173,83 @@ Route207_ArrowSignpostOreburghCity:
 
 Route207_TrainerTipsSignpost:
     ShowScrollingSign Route207_Text_TrainerTipsImmobilizedIfAsleepOrParalyzed
+    End
+
+Route207_Unused9:
+    End
+
+Route207_Unused10:
+    End
+
+Route207_RockMaster:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckTrainerFlag TRAINER_RENEGADE_1042_HISATO
+    GoToIfDefeated TRAINER_RENEGADE_1042_HISATO, Route207_RockMasterRepeat
+    Message Route207_Text_Imported_023
+    WaitButton
+    Message Route207_Text_Imported_024
+    CloseMessage
+    GetPartyCount VAR_RESULT
+    GoToIfNe VAR_RESULT, 1, Route207_RockMasterInvalidParty
+    GetPartyMonType VAR_0x8004, VAR_0x8005, 0
+    GoToIfEq VAR_0x8004, TYPE_ROCK, Route207_RockMasterReady
+    GoToIfEq VAR_0x8005, TYPE_ROCK, Route207_RockMasterReady
+
+Route207_RockMasterInvalidParty:
+    Message Route207_Text_Imported_030
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route207_RockMasterReady:
+    Message Route207_Text_Imported_025
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route207_RockMasterDeclined
+    CloseMessage
+    Message Route207_Text_Imported_026
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1042_HISATO
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route207_RockMasterLost
+    Message Route207_Text_Imported_027
+    WaitButton
+    SetVar VAR_0x8004, ITEM_STONE_PLATE
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Route207_RockMasterBagFull
+    CallCommonScript CommonScript_AddItemQuantity
+    SetTrainerFlag TRAINER_RENEGADE_1042_HISATO
+    Message Route207_Text_Imported_029
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route207_RockMasterBagFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+Route207_RockMasterDeclined:
+    Message Route207_Text_Imported_030
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route207_RockMasterRepeat:
+    Message Route207_Text_Imported_028
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route207_RockMasterLost:
+    BlackOutFromBattle
+    ReleaseAll
     End
 
     .balign 4, 0

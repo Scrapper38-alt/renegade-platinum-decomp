@@ -530,3 +530,7 @@ Full US Rev 0 build SHA-1 `7928e7c9f319791a15345330b52cfc90f1cc3377`. Event memb
 ## Vista Lighthouse Electric-type Master script
 
 The hidden Guitarist now runs the Electric-type Master challenge. Source uses the imported target dialogue (texts 14–21), validates a single Electric-type party member, battles Renegade trainer 1047 (Elton), and awards one Zap Plate after victory. Event member 163 is exact; script member 171 is not byte-identical. US Rev 0 build SHA-1 `3d7d5e2afdc319f339210bd6135dde57c4f3d0ef`. Scoped NARC byte identity is 6,251/6,492 (96.29%), with 241 valid mismatches and 32 unavailable target members excluded. Runtime is untested.
+
+## Foreign Building postgame/type-master hub
+
+Seven NPC event records now match target zone-event member 118 byte-for-byte. The Old Woman source handler gates the Type Master reveal on game completion, checks all sixteen Plates, checks National Dex completion, and awards the Azure Flute. The 12-slot local script table preserves target event script references; overall script archive member 122 remains non-identical and runtime behavior is untested. See the latest entry in `PROGRESS.md` and the audit in `.toolchain/tmp/narc-coverage-after-foreign-building-script.json`.

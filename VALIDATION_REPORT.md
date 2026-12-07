@@ -610,3 +610,7 @@ The full US Rev 0 build succeeds with SHA-1 `7928e7c9f319791a15345330b52cfc90f1c
 ## Vista Lighthouse Electric-type Master
 
 The full US Rev 0 build succeeds at SHA-1 `3d7d5e2afdc319f339210bd6135dde57c4f3d0ef`. The previously empty Guitarist handler now implements the target Electric-type challenge for trainer 1047 and the Zap Plate reward. The target changed event member 163 matches; full script member 171 is still non-identical. Fresh three-way NARC audit: 6251/6492 (96.29%), 241 mismatches, 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-vista-electric-master-final.json`.
+
+## Foreign Building postgame/type-master hub
+
+The seven-object event member 118 matches the target byte-for-byte (252/252 bytes), including event order, graphic IDs, script slots, coordinates, directions, and Hearthome warp. The source Old Woman flow now reveals the Type Masters after game completion and checks all 16 Plates plus National Dex completion before awarding the Azure Flute. Script NARC member 122 is still non-identical; full script equivalence and emulator behavior have not been verified. Full US Rev 0 build succeeded; SHA-1 `8ae0fddc433d23a82ee0c26cc0d56058a4319445`. Scoped NARC byte identity: 6,252/6,492 (**96.30%**), 240 mismatches, 32 unavailable target indices excluded. Audit: `.toolchain/tmp/narc-coverage-after-foreign-building-script.json`.

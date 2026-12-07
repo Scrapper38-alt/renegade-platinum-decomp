@@ -487,39 +487,33 @@
     }
   },
   "latest_rom_comparison": {
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-vista-electric-master-final.json",
-    "rom_sha1": "3d7d5e2afdc319f339210bd6135dde57c4f3d0ef",
-    "full_rom_build": true,
-    "matched_members": 6251,
     "compared_members": 6492,
-    "percent": 96.29,
-    "mismatched_members": 241,
-    "invalid_or_unavailable_target_indices_excluded": 32
+    "full_rom_build": true,
+    "invalid_or_unavailable_target_indices_excluded": 32,
+    "matched_members": 6252,
+    "mismatched_members": 240,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-foreign-building-script.json",
+    "percent": 96.3,
+    "rom_sha1": "8ae0fddc433d23a82ee0c26cc0d56058a4319445"
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6251,
-    "target_changed_members_compared": 6492,
-    "percent": 96.29,
-    "scope": "Fresh US Rev 0 build 3d7d5e2afdc319f339210bd6135dde57c4f3d0ef compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 241 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 240 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility.",
+    "matched_members": 6252,
+    "percent": 96.3,
+    "scope": "Fresh US Rev 0 build 8ae0fddc433d23a82ee0c26cc0d56058a4319445 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "target_changed_members_compared": 6492
   },
   "latest_source_batch": {
-    "name": "vista_lighthouse_electric_type_master",
-    "rom_sha1": "3d7d5e2afdc319f339210bd6135dde57c4f3d0ef",
-    "source": [
-      "res/field/maps/vista_lighthouse/events.json",
-      "res/field/maps/vista_lighthouse/scripts.s",
-      "res/text/vista_lighthouse.json"
+    "name": "Foreign Building postgame/type-master hub",
+    "source_files": [
+      "res/field/maps/foreign_building/events.json",
+      "res/field/maps/foreign_building/scripts.s"
     ],
-    "target_event_member": 163,
-    "event_member_exact": true,
-    "target_script_member": 171,
-    "script_member_exact": false,
-    "trainer_id": "TRAINER_RENEGADE_1047_ELTON",
-    "reward": "ITEM_ZAP_PLATE",
+    "event_member_118_exact": true,
+    "script_member_122_exact": false,
     "runtime_verified": false,
-    "notes": "Hidden Electric-type Master challenge; single Electric-type party condition and target flag 0x08EA. Official SpecialEvents.txt confirms the location and Zap Plate reward."
+    "summary": "Target event records match exactly. Old Woman source flow reveals the Type Masters after game completion, requires all sixteen Plates and a complete National Dex, and awards the Azure Flute. Script archive member remains non-identical."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",

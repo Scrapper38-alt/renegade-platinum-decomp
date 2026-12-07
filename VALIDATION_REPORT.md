@@ -658,3 +658,7 @@ Full US Rev 0 build succeeds with SHA-1 `8f1be882451a74c9e81f40fcb8f08d63f6b6522
 ## Floaroma Meadow Grass-type Master
 
 Full US Rev 0 build succeeds with SHA-1 `0653d09d002c55ad1558a34e11446add39d1623c`. Zone-event member 249 and the target dialogue bank match byte-for-byte after adding the hidden Lass at `(47,41)`, the single-Grass-type challenge against trainer 1046 Sal, and Meadow Plate reward. The whole map script member remains non-identical; runtime is untested. Fresh scoped NARC coverage is 6,263/6,492 (**96.47%**), with 229 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-floaroma-grass-master.json`.
+
+## Iron Island Steel-type Master
+
+Added the hidden male Scientist at `(116,505)`, facing south under flag `0x0A27`. The encounter validates one Steel-type Pokémon, uses Renegade trainer 1043 Julian, and grants the Iron Plate after victory. Zone-event member 277 is byte-identical; the full script archive member remains different, and runtime is untested. Full US Rev 0 build SHA-1: `77f8d8d0125d0a431130b7a7747eee06b4bb6f81`. Scoped changed-NARC byte identity: 6,264/6,492 (**96.49%**), not an overall completion percentage; 228 valid mismatches and 32 unavailable target entries remain. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-steel-master.json`.

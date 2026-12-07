@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `0653d09d002c55ad1558a34e11446add39d1623c`.
+- Current full US Rev 0 ROM build SHA-1: `77f8d8d0125d0a431130b7a7747eee06b4bb6f81`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -718,3 +718,7 @@ Added the hidden Ace Trainer at `(9,11)` under flag `0x0A27`. The source validat
 ## Floaroma Meadow Grass-type Master
 
 Added the hidden Lass at `(47,41)` using the shared Type Master hide flag `0x0A27`. The source validates one Grass-type party member, battles Renegade trainer 1046 Sal (Tropius), and awards the Meadow Plate. Zone-event member 249 now matches byte-for-byte; the full map script member remains different. Full US Rev 0 build SHA-1: `0653d09d002c55ad1558a34e11446add39d1623c`. Scoped NARC byte identity is 6,263/6,492 (**96.47%**), with 229 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-floaroma-grass-master.json`.
+
+## Iron Island Steel-type Master
+
+Added the hidden male Scientist at `(116,505)`, facing south under flag `0x0A27`. The source validates one Steel-type party member, battles Renegade trainer 1043 Julian (Lucario), and awards the Iron Plate. Zone-event member 277 is byte-identical; the full map script member remains non-identical and runtime behavior is untested. Full US Rev 0 build SHA-1: `77f8d8d0125d0a431130b7a7747eee06b4bb6f81`. Scoped changed-NARC identity is 6,264/6,492 (**96.49%**), with 228 valid mismatches and 32 unavailable target entries excluded. This is not an overall completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-steel-master.json`.

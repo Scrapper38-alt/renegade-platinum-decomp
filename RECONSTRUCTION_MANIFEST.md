@@ -578,3 +578,7 @@ Added the hidden Ace Trainer at `(9,11)` under flag `0x0A27`, enforcing one Drag
 ## Floaroma Meadow Grass-type Master
 
 Added the hidden Lass at `(47,41)` under flag `0x0A27`, enforcing one Grass-type Pokémon, battling trainer 1046 Sal, and awarding the Meadow Plate. Zone-event member 249 is byte-identical; the full map script member remains non-identical. Runtime is untested. Current scoped byte identity: 6,263/6,492 (**96.47%**), an NARC-only metric. Audit: `.toolchain/tmp/narc-coverage-after-floaroma-grass-master.json`.
+
+## Iron Island Steel-type Master
+
+Added the hidden male Scientist at `(116,505)`, facing south under flag `0x0A27`. The encounter enforces one Steel-type Pokémon, uses Renegade trainer 1043 Julian, and awards the Iron Plate. Zone-event member 277 matches byte-for-byte; the whole map script member remains non-identical. Runtime behavior is untested. Scoped changed-NARC byte identity is 6,264/6,492 (**96.49%**), not overall completion. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-steel-master.json`.

@@ -6,6 +6,7 @@
     ScriptEntry IronIsland_OnTransition
     ScriptEntry IronIsland_Sailor
     ScriptEntry IronIsland_Riley
+    ScriptEntry IronIsland_SteelMaster
     ScriptEntryEnd
 
 IronIsland_OnTransition:
@@ -120,6 +121,77 @@ IronIsland_RileyEnterIronIsland:
     PlaySE SEQ_SE_DP_KAIDAN2_sseq
     RemoveObject LOCALID_RILEY
     WaitSE SEQ_SE_DP_KAIDAN2_sseq
+    ReleaseAll
+    End
+
+IronIsland_SteelMaster:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckTrainerFlag TRAINER_RENEGADE_1043_JULIAN
+    GoToIfDefeated TRAINER_RENEGADE_1043_JULIAN, IronIsland_SteelMasterRepeat
+    Message IronIsland_Text_Imported_009
+    WaitButton
+    Message IronIsland_Text_Imported_010
+    CloseMessage
+    GetPartyCount VAR_RESULT
+    GoToIfNe VAR_RESULT, 1, IronIsland_SteelMasterInvalidParty
+    GetPartyMonType VAR_0x8004, VAR_0x8005, 0
+    GoToIfEq VAR_0x8004, TYPE_STEEL, IronIsland_SteelMasterReady
+    GoToIfEq VAR_0x8005, TYPE_STEEL, IronIsland_SteelMasterReady
+
+IronIsland_SteelMasterInvalidParty:
+    Message IronIsland_Text_Imported_016
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+IronIsland_SteelMasterReady:
+    Message IronIsland_Text_Imported_011
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, IronIsland_SteelMasterDeclined
+    CloseMessage
+    Message IronIsland_Text_Imported_012
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1043_JULIAN
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, IronIsland_SteelMasterLost
+    Message IronIsland_Text_Imported_013
+    WaitButton
+    SetVar VAR_0x8004, ITEM_IRON_PLATE
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, IronIsland_SteelMasterBagFull
+    CallCommonScript CommonScript_AddItemQuantity
+    SetTrainerFlag TRAINER_RENEGADE_1043_JULIAN
+    Message IronIsland_Text_Imported_015
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+IronIsland_SteelMasterBagFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+IronIsland_SteelMasterDeclined:
+    Message IronIsland_Text_Imported_016
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+IronIsland_SteelMasterRepeat:
+    Message IronIsland_Text_Imported_014
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+IronIsland_SteelMasterLost:
+    BlackOutFromBattle
     ReleaseAll
     End
 

@@ -614,3 +614,7 @@ The full US Rev 0 build succeeds at SHA-1 `3d7d5e2afdc319f339210bd6135dde57c4f3d
 ## Foreign Building postgame/type-master hub
 
 The seven-object event member 118 matches the target byte-for-byte (252/252 bytes), including event order, graphic IDs, script slots, coordinates, directions, and Hearthome warp. The source Old Woman flow now reveals the Type Masters after game completion and checks all 16 Plates plus National Dex completion before awarding the Azure Flute. Script NARC member 122 is still non-identical; full script equivalence and emulator behavior have not been verified. Full US Rev 0 build succeeded; SHA-1 `8ae0fddc433d23a82ee0c26cc0d56058a4319445`. Scoped NARC byte identity: 6,252/6,492 (**96.30%**), 240 mismatches, 32 unavailable target indices excluded. Audit: `.toolchain/tmp/narc-coverage-after-foreign-building-script.json`.
+
+## Grand Lake Valor Lakefront Dray battle
+
+Dray's second object record at `(8,5)` and the complete local battle script now match target zone-event member 325 and script member 325 byte-for-byte. His Renegade trainer 1053 record is already present and independently matched in the trainer audit. Full US Rev 0 build succeeded; SHA-1 `28479c8380710541b90e499abe3fe3f54fc2db0c`. Scoped NARC byte identity: 6,253/6,492 (**96.32%**), 239 mismatches, and 32 unavailable target indices excluded. Emulator behavior remains untested. Audit: `.toolchain/tmp/narc-coverage-after-dray-house-fix.json`.

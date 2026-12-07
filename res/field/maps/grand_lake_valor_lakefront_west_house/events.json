@@ -15,6 +15,21 @@
             "x": 5,
             "z": 3,
             "y": 0
+        },
+        {
+            "id": "LOCALID_DRAY",
+            "graphics_id": "OBJ_EVENT_GFX_ACE_TRAINER_M",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "0",
+            "script": "GrandLakeValorLakefrontWestHouse_Dray",
+            "initial_dir": "DIR_EAST",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 8,
+            "z": 5,
+            "y": 0
         }
     ],
     "warp_events": [

@@ -534,3 +534,7 @@ The hidden Guitarist now runs the Electric-type Master challenge. Source uses th
 ## Foreign Building postgame/type-master hub
 
 Seven NPC event records now match target zone-event member 118 byte-for-byte. The Old Woman source handler gates the Type Master reveal on game completion, checks all sixteen Plates, checks National Dex completion, and awards the Azure Flute. The 12-slot local script table preserves target event script references; overall script archive member 122 remains non-identical and runtime behavior is untested. See the latest entry in `PROGRESS.md` and the audit in `.toolchain/tmp/narc-coverage-after-foreign-building-script.json`.
+
+## Grand Lake Valor Lakefront Dray battle
+
+Added target Dray NPC and battle in the Valor Lakefront west house. Zone-event member 325 and script member 325 both match the target byte-for-byte; the handler uses trainer 1053. Runtime remains untested. See `.toolchain/tmp/narc-coverage-after-dray-house-fix.json` for the latest scoped NARC audit.

@@ -490,30 +490,31 @@
     "compared_members": 6492,
     "full_rom_build": true,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "matched_members": 6252,
-    "mismatched_members": 240,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-foreign-building-script.json",
-    "percent": 96.3,
-    "rom_sha1": "8ae0fddc433d23a82ee0c26cc0d56058a4319445"
+    "matched_members": 6253,
+    "mismatched_members": 239,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-dray-house-fix.json",
+    "percent": 96.32,
+    "rom_sha1": "28479c8380710541b90e499abe3fe3f54fc2db0c"
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 240 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility.",
-    "matched_members": 6252,
-    "percent": 96.3,
-    "scope": "Fresh US Rev 0 build 8ae0fddc433d23a82ee0c26cc0d56058a4319445 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 239 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility.",
+    "matched_members": 6253,
+    "percent": 96.32,
+    "scope": "Fresh US Rev 0 build 28479c8380710541b90e499abe3fe3f54fc2db0c compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
     "target_changed_members_compared": 6492
   },
   "latest_source_batch": {
-    "name": "Foreign Building postgame/type-master hub",
+    "name": "Grand Lake Valor Lakefront Dray battle",
     "source_files": [
-      "res/field/maps/foreign_building/events.json",
-      "res/field/maps/foreign_building/scripts.s"
+      "res/field/maps/grand_lake_valor_lakefront_west_house/events.json",
+      "res/field/maps/grand_lake_valor_lakefront_west_house/scripts.s"
     ],
-    "event_member_118_exact": true,
-    "script_member_122_exact": false,
+    "event_member_325_exact": true,
+    "script_member_325_exact": true,
+    "trainer_id": "TRAINER_RENEGADE_1053_DRAY",
     "runtime_verified": false,
-    "summary": "Target event records match exactly. Old Woman source flow reveals the Type Masters after game completion, requires all sixteen Plates and a complete National Dex, and awards the Azure Flute. Script archive member remains non-identical."
+    "summary": "Added target Dray object and Champion-gated rematch dialogue/battle. Event and script archive members both match byte-for-byte; runtime remains untested."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",

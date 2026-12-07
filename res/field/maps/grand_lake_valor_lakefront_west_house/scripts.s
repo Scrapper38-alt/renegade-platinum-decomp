@@ -3,6 +3,7 @@
 
 
     ScriptEntry GrandLakeValorLakefrontWestHouse_GameDirector
+    ScriptEntry GrandLakeValorLakefrontWestHouse_Dray
     ScriptEntryEnd
 
 GrandLakeValorLakefrontWestHouse_GameDirector:
@@ -74,3 +75,47 @@ GrandLakeValorLakefrontWestHouse_IncrementScoreNationalDexDiplomaReceived:
     Return
 
     .balign 4, 0
+
+GrandLakeValorLakefrontWestHouse_Dray:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfUnset FLAG_GAME_COMPLETED, GrandLakeValorLakefrontWestHouse_DrayBeforeChampion
+    GoToIfSet FLAG_MAP_LOCAL_0x02, GrandLakeValorLakefrontWestHouse_DrayRepeat
+    Message GrandLakeValorLakefrontWestHouse_Text_Imported_005
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, GrandLakeValorLakefrontWestHouse_DrayDeclined
+    CloseMessage
+    Message GrandLakeValorLakefrontWestHouse_Text_Imported_007
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1053_DRAY
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, GrandLakeValorLakefrontWestHouse_DrayLost
+    SetFlag FLAG_MAP_LOCAL_0x02
+    Message GrandLakeValorLakefrontWestHouse_Text_Imported_008
+    WaitButton
+    GoTo GrandLakeValorLakefrontWestHouse_DrayRelease
+
+GrandLakeValorLakefrontWestHouse_DrayBeforeChampion:
+    Message GrandLakeValorLakefrontWestHouse_Text_Imported_004
+    WaitButton
+    GoTo GrandLakeValorLakefrontWestHouse_DrayRelease
+
+GrandLakeValorLakefrontWestHouse_DrayDeclined:
+    Message GrandLakeValorLakefrontWestHouse_Text_Imported_006
+    WaitButton
+    GoTo GrandLakeValorLakefrontWestHouse_DrayRelease
+
+GrandLakeValorLakefrontWestHouse_DrayRepeat:
+    Message GrandLakeValorLakefrontWestHouse_Text_Imported_009
+    WaitButton
+    GoTo GrandLakeValorLakefrontWestHouse_DrayRelease
+
+GrandLakeValorLakefrontWestHouse_DrayLost:
+    BlackOutFromBattle
+    GoTo GrandLakeValorLakefrontWestHouse_DrayRelease
+
+GrandLakeValorLakefrontWestHouse_DrayRelease:
+    CloseMessage
+    ReleaseAll
+    End

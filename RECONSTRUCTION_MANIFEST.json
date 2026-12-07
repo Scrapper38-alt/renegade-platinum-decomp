@@ -1062,9 +1062,11 @@
     "gift": "ITEM_TM26 x99",
     "hidden_flag": "FLAG_UNK_0x0A0A",
     "rom_sha1": "2dafe3d98257e26af67d533ad4c54178bfc95501",
-    "summary": "Added Bertha on Veilstone Department Store 5F. Her event grants 99 TM26 Earthquake items and then hides her; event member 140 matches exactly, while overall script member 146 remains different.",
+    "summary": "Added Bertha on Veilstone Department Store 5F. Her 76-byte handler and event member 140 match target exactly; the handler grants 99 TM26 Earthquake items and then hides her. Whole script member 146 remains different because other map handlers differ.",
     "matched_members": 6259,
     "compared_members": 6492,
-    "percent": 96.41
+    "percent": 96.41,
+    "bertha_handler_exact": true,
+    "bertha_handler_bytes": 76
   }
 }

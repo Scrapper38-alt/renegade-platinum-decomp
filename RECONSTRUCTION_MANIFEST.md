@@ -557,4 +557,4 @@ Added Dragon Tamer Nils (Renegade trainer 935; four Dragon-types, levels 35–36
 
 ## Veilstone Department Store Bertha TM26 gift
 
-Added the hidden Bertha NPC on 5F. Her target dialogue introduces the Ground-type Elite Four member, awards 99 TM26 Earthquake items, and removes her under flag `0x0A0A`. Event member 140 is byte-identical; whole script member 146 remains different. Runtime is untested. Build SHA-1: `2dafe3d98257e26af67d533ad4c54178bfc95501`. Scoped NARC byte identity: 6,259/6,492 (**96.41%**), not an overall completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-bertha.json`.
+Added the hidden Bertha NPC on 5F. Her 76-byte handler matches target and awards 99 TM26 Earthquake items before removing her under flag `0x0A0A`. Event member 140 is byte-identical; whole script member 146 differs elsewhere in the map. Runtime is untested. Build SHA-1: `2dafe3d98257e26af67d533ad4c54178bfc95501`. Scoped NARC byte identity: 6,259/6,492 (**96.41%**), not an overall completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-bertha.json`.

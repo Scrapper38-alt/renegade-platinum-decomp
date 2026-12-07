@@ -35,6 +35,7 @@
     ScriptEntry VeilstoneCity_Looker
     ScriptEntry VeilstoneCity_Guitarist3
     ScriptEntry VeilstoneCity_BattleGirl3
+    ScriptEntry VeilstoneCity_DeoxysEncounter
     ScriptEntryEnd
 
 VeilstoneCity_OnTransition:
@@ -1339,8 +1340,95 @@ VeilstoneCity_MeteoriteFromTheStars:
     Message VeilstoneCity_Text_MeteoriteFromTheStars
     WaitButton
     CloseMessage
+    GoToIfSet FLAG_UNK_0x0A3D, VeilstoneCity_MeteoriteFromTheStarsEnd
+    GoToIfUnset FLAG_GAME_COMPLETED, VeilstoneCity_MeteoriteFromTheStarsEnd
+    FadeScreenOut 1, COLOR_BLACK
+    WaitFadeScreen
+    PlayCry SPECIES_DEOXYS
+    WaitCry
+    FadeScreenIn 1, COLOR_BLACK
+    WaitFadeScreen
+    WaitTime 10, VAR_0x800C
+    Message VeilstoneCity_Text_Imported_072
+    WaitButton
+    CloseMessage
+    SetVar 0x4036, 5
+VeilstoneCity_MeteoriteFromTheStarsEnd:
     ReleaseAll
     End
+
+VeilstoneCity_DeoxysEncounter:
+    GetPlayerDir VAR_0x800C
+    GoToIfEq VAR_0x800C, DIR_NORTH, VeilstoneCity_DeoxysEncounterEnd
+    GoToIfEq VAR_0x800C, DIR_WEST, VeilstoneCity_DeoxysEncounterEnd
+    GoToIfEq VAR_0x800C, DIR_EAST, VeilstoneCity_DeoxysEncounterEnd
+    LockAll
+    FadeScreenOut 3, COLOR_WHITE
+    WaitFadeScreen
+    RemoveObject LOCALID_UNUSED_OVEN
+    RemoveObject LOCALID_UNUSED_OBJECT_31
+    SetObjectEventPos LOCALID_UNUSED_OVEN, 731, 628
+    SetObjectEventPos LOCALID_UNUSED_OBJECT_31, 731, 629
+    AddObject LOCALID_UNUSED_OVEN
+    AddObject LOCALID_UNUSED_OBJECT_31
+    PlayCry SPECIES_DEOXYS
+    WaitCry
+    FadeScreenIn 3, COLOR_WHITE
+    WaitFadeScreen
+    WaitTime 10, VAR_0x800C
+    ApplyMovement LOCALID_PLAYER, VeilstoneCity_DeoxysPlayerMovement
+    WaitMovement
+    ApplyMovement LOCALID_UNUSED_OBJECT_31, VeilstoneCity_DeoxysObjectMovement
+    WaitMovement
+    PlayCry SPECIES_DEOXYS
+    Message VeilstoneCity_Text_Imported_073
+    CloseMessage
+    WaitCry
+    StartLegendaryBattle SPECIES_DEOXYS, 70
+    ClearFlag 0x008E
+    CheckWonBattle VAR_0x800C
+    GoToIfEq VAR_0x800C, FALSE, VeilstoneCity_DeoxysEncounterBlackout
+    CheckDidNotCapture VAR_0x800C
+    GoToIfEq VAR_0x800C, TRUE, VeilstoneCity_DeoxysEncounterNotCaught
+    RemoveObject LOCALID_UNUSED_OVEN
+    RemoveObject LOCALID_UNUSED_OBJECT_31
+    SetFlag FLAG_UNK_0x0A3D
+    SetVar 0x4036, 6
+    ReleaseAll
+    End
+
+VeilstoneCity_DeoxysEncounterEnd:
+    End
+
+VeilstoneCity_DeoxysEncounterBlackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+VeilstoneCity_DeoxysEncounterNotCaught:
+    FadeScreenOut 3, COLOR_WHITE
+    WaitFadeScreen
+    RemoveObject LOCALID_UNUSED_OVEN
+    RemoveObject LOCALID_UNUSED_OBJECT_31
+    FadeScreenIn 3, COLOR_WHITE
+    WaitFadeScreen
+    WaitTime 10, VAR_0x800C
+    Message VeilstoneCity_Text_Imported_074
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+    .balign 4, 0
+VeilstoneCity_DeoxysPlayerMovement:
+    FaceNorth
+    ResumeAnimation
+    EndMovement
+
+    .balign 4, 0
+VeilstoneCity_DeoxysObjectMovement:
+    WalkFastSouth 4
+    EndMovement
 
 VeilstoneCity_OnFrame_CounterpartNeedsHelp:
     LockAll

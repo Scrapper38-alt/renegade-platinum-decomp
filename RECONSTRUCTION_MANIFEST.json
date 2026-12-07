@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "3d7d5e2afdc319f339210bd6135dde57c4f3d0ef",
-      "build": "Full US Rev 0 build succeeded after the Vista Lighthouse Electric-type Master script reconstruction."
+      "sha1": "0bc24221e744ee6045b086eafae072374c21ac17",
+      "build": "Full US Rev 0 build succeeded after the Veilstone City Deoxys postgame encounter reconstruction."
     }
   },
   "categories": [
@@ -998,5 +998,32 @@
     "trainer_id": null,
     "runtime_verified": false,
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
+  },
+  "latest_narc_audit": {
+    "audit_path": ".toolchain/tmp/narc-coverage-after-veilstone-final.json",
+    "target_changed_members": 6524,
+    "comparable_valid_members": 6492,
+    "matched_members": 6256,
+    "mismatched_members": 236,
+    "excluded_unavailable_target_members": 32,
+    "percent": 96.36,
+    "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion."
+  },
+  "latest_veilstone_deoxys_batch": {
+    "name": "Veilstone City Deoxys postgame encounter",
+    "source_files": [
+      "generated/vars_flags.txt",
+      "res/field/maps/veilstone_city/events.json",
+      "res/field/maps/veilstone_city/scripts.s"
+    ],
+    "zone_event_member_131_exact": true,
+    "script_member_136_exact": false,
+    "runtime_verified": false,
+    "state_var_raw": "0x4036",
+    "summary": "Added off-map target objects, the postgame meteorite reveal, and repeatable level-70 Deoxys encounter. Zone-event member 131 matches target byte-for-byte; script member 136 and runtime behavior remain unresolved.",
+    "rom_sha1": "0bc24221e744ee6045b086eafae072374c21ac17",
+    "matched_members": 6256,
+    "compared_members": 6492,
+    "percent": 96.36
   }
 }

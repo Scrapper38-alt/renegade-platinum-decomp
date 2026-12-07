@@ -546,3 +546,7 @@ Added the target Scientist and hidden Ghost-type Master event objects. Zone-even
 ## Lost Tower 5F Ho-Oh portal
 
 Event member 347 matches byte-for-byte, including both existing NPCs and the new portal record. The source portal handler checks postgame completion, the Rainbow Wing and Raikou/Entei/Suicune, asks to open the rift, consumes the Red Chain, and starts the level-70 Ho-Oh battle; a successful capture removes the portal. Script member 446 remains non-identical and runtime behavior is untested. Full US Rev 0 build SHA-1: `7ddc9d1d0b9deaeb87d21bf4be8bbe526c2337c9`. Scoped NARC byte identity: 6,255/6,492 (**96.35%**), with 237 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-hooh-bytefix.json`.
+
+## Veilstone City Deoxys postgame encounter
+
+Added the meteorite postgame reveal and repeatable level-70 Deoxys portal flow with target object and coordinate-event records. Zone-event member 131 matches target exactly; script member 136 and runtime behavior remain unresolved. Build SHA-1: `0bc24221e744ee6045b086eafae072374c21ac17`. Scoped NARC byte identity: 6,256/6,492 (**96.36%**), not a total implementation percentage. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-final.json`.

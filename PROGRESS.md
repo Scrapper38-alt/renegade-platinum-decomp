@@ -679,3 +679,8 @@ Added the target Scientist NPC at `(11,3)` and the hidden Psychic-graphic Ghost-
 ## Lost Tower 5F Ho-Oh portal
 
 Added the target third object (hidden Ho-Oh portal), aligned the two existing NPC/portal event bytes, and implemented a postgame flow requiring the Rainbow Wing and Raikou, Entei, and Suicune, then consumes the Red Chain and starts the level-70 Ho-Oh encounter. On capture it hides the portal. Event member 347 is byte-identical; script member 446 remains non-identical. Full US Rev 0 build succeeded; SHA-1 `7ddc9d1d0b9deaeb87d21bf4be8bbe526c2337c9`. Scoped exact changed-NARC coverage is 6,255/6,492 (**96.35%**); 237 valid mismatches remain and 32 unavailable target entries are excluded. This is not an overall implementation percentage. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-hooh-bytefix.json`.
+
+
+## Veilstone City Deoxys postgame encounter
+
+Added the target off-map placeholder objects, meteorite postgame trigger, and repeatable level-70 Deoxys portal encounter flow. Zone-event member 131 now matches target byte-for-byte; the coord event uses an explicit enum alias for raw state variable `0x4036`. The script archive member 136 remains different, and runtime behavior is untested. Full US Rev 0 build succeeded; SHA-1 `0bc24221e744ee6045b086eafae072374c21ac17`. Fresh scoped NARC coverage is 6,256/6,492 (**96.36%**), with 236 valid mismatches and 32 unavailable target indices excluded. This archive metric is not overall implementation completion. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-final.json`.

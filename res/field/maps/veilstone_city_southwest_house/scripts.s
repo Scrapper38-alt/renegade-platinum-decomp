@@ -5,6 +5,7 @@
     ScriptEntry VeilstoneCitySouthwestHouse_Beauty
     ScriptEntry VeilstoneCitySouthwestHouse_Youngster
     ScriptEntry VeilstoneCitySouthwestHouse_Pachirisu
+    ScriptEntry VeilstoneCitySouthwestHouse_BlackBelt
     ScriptEntryEnd
 
 VeilstoneCitySouthwestHouse_Beauty:
@@ -83,3 +84,7 @@ VeilstoneCitySouthwestHouse_Pachirisu:
     End
 
     .balign 4, 0
+
+VeilstoneCitySouthwestHouse_BlackBelt:
+    ReleaseAll
+    End

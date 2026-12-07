@@ -585,3 +585,8 @@ The full US Rev 0 build succeeds at SHA-1 `fe91351a6cf5842bb05beadc773a23391c08f
 ## Hearthome Poffin House Collector
 
 Full US Rev 0 build SHA-1: `a693e12f6494b5808d9607e703d3456d1f74911c`. Event member 115 matches target exactly after adding the Collector. Its local handler is `ReleaseAll; End`, matching target; the full script archive member 118 still differs due other entries/layout. The Burn Heal/TM55 text strings are unused by the target script. Scoped coverage is 6,247/6,492 (96.23%) among shared, valid target-changed NARC member indices; 245 mismatches remain and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-poffin-collector-reference.json`.
+
+
+## Veilstone City Southwest House Black Belt event
+
+Full US Rev 0 build SHA-1: `9ebc86787a767a4fd434620bcded0b9c1398c27b`. Zone-event member 147 exactly matches the target after adding the stationary south-facing Black Belt at `(8,4)`, hidden by flag `0x0A27`; the local handler is the target's no-op `ReleaseAll; End`. Script archive member remains non-identical. Scoped NARC coverage is 6,248/6,492 (96.24%); 244 valid mismatches remain and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-southwest-black-belt.json`.

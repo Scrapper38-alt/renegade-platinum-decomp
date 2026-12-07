@@ -505,3 +505,8 @@ The target Game Director object and event record in Hearthome City PokéCenter 1
 ## Hearthome Poffin House Collector
 
 Added the target Collector NPC at `(6,8)` with graphics `OBJ_EVENT_GFX_COLLECTOR`. Event member 115 is byte-identical, and its local handler is `ReleaseAll; End`, matching target. The full script archive member 118 remains different due other script entries/layout; five Burn Heal/TM55 strings in the map text bank are unreferenced by target script. Runtime is untested. Current ROM SHA-1: `a693e12f6494b5808d9607e703d3456d1f74911c`; scoped NARC payload coverage: 6,247/6,492 (96.23%), with 245 valid mismatches and 32 unavailable entries excluded.
+
+
+## Veilstone City Southwest House Black Belt
+
+Added the target stationary Black Belt event at `(8,4)`, hidden by flag `0x0A27`; its local handler matches the target's `ReleaseAll; End`. Event member 147 is byte-identical. Whole script member equivalence and runtime are unverified. Current ROM SHA-1: `9ebc86787a767a4fd434620bcded0b9c1398c27b`; scoped NARC payload coverage: 6,248/6,492 (96.24%), excluding 32 unavailable target entries.

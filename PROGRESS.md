@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `7928e7c9f319791a15345330b52cfc90f1cc3377`.
+- Current full US Rev 0 ROM build SHA-1: `3d7d5e2afdc319f339210bd6135dde57c4f3d0ef`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -658,3 +658,8 @@ Added the target hidden Guitarist at `(4,3)`, using graphics `OBJ_EVENT_GFX_GUIT
 ## Route 217 West House script reconciliation
 
 The added Nurse event remains byte-identical to target (event member 372). Reconstructed her healing interaction with the target message, fade, `SEQ_ASA`, party heal, and return dialogue. The existing Hiker now ends with `End` and no `ReleaseAll`, matching the target; script member 472 is byte-identical. Full US Rev 0 build succeeded; SHA-1 `7928e7c9f319791a15345330b52cfc90f1cc3377`. Fresh scoped NARC coverage is 6,251/6,492 (**96.29%**), with 241 valid mismatches and 32 unavailable target entries excluded. This is byte identity among changed valid NARC members, not overall implementation completion. Audit: `.toolchain/tmp/narc-coverage-after-route217-fix2.json`. Runtime remains untested.
+
+
+## Vista Lighthouse Electric-type Master
+
+Replaced the hidden Guitarist's `Noop` stub with the Electric-type Master challenge, using the target's imported dialogue, one-Electric-Pokémon party check, trainer 1047 (Elton), Zap Plate reward, and target flag `0x08EA`. Official `SpecialEvents.txt` identifies the lighthouse NPC as the Zap Plate master. The map event member 163 is exact; script member 171 remains different because the full map script archive includes other non-identical entries. Full US Rev 0 build succeeded; SHA-1 `3d7d5e2afdc319f339210bd6135dde57c4f3d0ef`. Scoped NARC byte identity remains 6,251/6,492 (**96.29%**), with 241 mismatches and 32 unavailable target entries excluded. The handler has not been run in an emulator. Audit: `.toolchain/tmp/narc-coverage-after-vista-electric-master-final.json`.

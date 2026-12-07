@@ -525,3 +525,8 @@ Added the target Guitarist object at `(4,3)`, hidden by flag `0x0A27`; event mem
 ## Route 217 West House script reconciliation
 
 Full US Rev 0 build SHA-1 `7928e7c9f319791a15345330b52cfc90f1cc3377`. Event member 372 and script member 472 match the target byte-for-byte. The Hiker's terminal command is `End` with no `ReleaseAll`; the additional Nurse handler implements the target party-healing flow. Fresh scoped NARC coverage is 6,251/6,492 (96.29%), with 241 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route217-fix2.json`.
+
+
+## Vista Lighthouse Electric-type Master script
+
+The hidden Guitarist now runs the Electric-type Master challenge. Source uses the imported target dialogue (texts 14–21), validates a single Electric-type party member, battles Renegade trainer 1047 (Elton), and awards one Zap Plate after victory. Event member 163 is exact; script member 171 is not byte-identical. US Rev 0 build SHA-1 `3d7d5e2afdc319f339210bd6135dde57c4f3d0ef`. Scoped NARC byte identity is 6,251/6,492 (96.29%), with 241 valid mismatches and 32 unavailable target members excluded. Runtime is untested.

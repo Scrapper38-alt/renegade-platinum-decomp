@@ -605,3 +605,8 @@ Full US Rev 0 build SHA-1: `f5350db75b23a73bc27001a32a2cb28273165774`. Event mem
 ## Latest full ROM build and NARC audit
 
 The full US Rev 0 build succeeds with SHA-1 `7928e7c9f319791a15345330b52cfc90f1cc3377`. The fresh three-way comparison against clean Platinum and Renegade Platinum reports 6,251 of 6,492 shared, valid target-changed NARC members byte-identical (**96.29%**); 241 valid members differ and 32 unavailable target entries are excluded. Route 217 West House event member 372 and script member 472 match exactly. The Nurse healing flow is source-reconstructed but has not been exercised in an emulator. This NARC-only byte-identity metric does not measure overall feature completion, non-NARC resources, engine changes, save compatibility, or runtime equivalence. Audit report: `.toolchain/tmp/narc-coverage-after-route217-fix2.json`.
+
+
+## Vista Lighthouse Electric-type Master
+
+The full US Rev 0 build succeeds at SHA-1 `3d7d5e2afdc319f339210bd6135dde57c4f3d0ef`. The previously empty Guitarist handler now implements the target Electric-type challenge for trainer 1047 and the Zap Plate reward. The target changed event member 163 matches; full script member 171 is still non-identical. Fresh three-way NARC audit: 6251/6492 (96.29%), 241 mismatches, 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-vista-electric-master-final.json`.

@@ -75,7 +75,76 @@ VistaLighthouse_VolknerLeave:
     End
 
 VistaLighthouse_Guitarist:
-    Noop
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet 0x08EA, VistaLighthouse_ElectricMasterRepeat
+    Message VistaLighthouse_Text_Imported_014
+    WaitButton
+    Message VistaLighthouse_Text_Imported_015
+    CloseMessage
+    GetPartyCount VAR_RESULT
+    GoToIfNe VAR_RESULT, 1, VistaLighthouse_ElectricMasterInvalidTeam
+    GetPartyMonType VAR_0x8004, VAR_0x8005, 0
+    GoToIfEq VAR_0x8004, TYPE_ELECTRIC, VistaLighthouse_ElectricMasterReady
+    GoToIfEq VAR_0x8005, TYPE_ELECTRIC, VistaLighthouse_ElectricMasterReady
+
+VistaLighthouse_ElectricMasterInvalidTeam:
+    Message VistaLighthouse_Text_Imported_015
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VistaLighthouse_ElectricMasterReady:
+    Message VistaLighthouse_Text_Imported_016
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, VistaLighthouse_ElectricMasterDecline
+    CloseMessage
+    Message VistaLighthouse_Text_Imported_017
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1047_ELTON
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, VistaLighthouse_ElectricMasterLostBattle
+    Message VistaLighthouse_Text_Imported_018
+    WaitButton
+    SetVar VAR_0x8004, ITEM_ZAP_PLATE
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, VistaLighthouse_ElectricMasterBagFull
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag 0x08EA
+    Message VistaLighthouse_Text_Imported_020
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VistaLighthouse_ElectricMasterDecline:
+    Message VistaLighthouse_Text_Imported_021
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VistaLighthouse_ElectricMasterBagFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+VistaLighthouse_ElectricMasterRepeat:
+    Message VistaLighthouse_Text_Imported_020
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VistaLighthouse_ElectricMasterLostBattle:
+    Message VistaLighthouse_Text_Imported_021
+    WaitButton
+    CloseMessage
+    BlackOutFromBattle
+    ReleaseAll
     End
 
     .balign 4, 0

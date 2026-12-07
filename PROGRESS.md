@@ -689,3 +689,8 @@ Added the target off-map placeholder objects, meteorite postgame trigger, and re
 ## Veilstone Pokémon Center Nils and save migration
 
 Added the target Dragon Tamer Nils (Renegade trainer 935; four Dragon-types at levels 35–36) and the hidden Game Director. Nils challenges the player once, awards a Dragon Scale via the target common item script, and then uses flag `0x08C2` for the repeat dialogue. The Game Director runs the legacy-save variable migration. Zone-event member 133 and script member 138 now both match byte-for-byte (276 and 667 bytes). Runtime and real-save migration compatibility remain untested. Full US Rev 0 build SHA-1: `b3d02b0f94039bd947c5c1090beb48c038a0ce0f`. Scoped NARC byte identity is 6,258/6,492 (**96.40%**), with 234 valid mismatches and 32 unavailable target indices excluded. This is not an overall implementation percentage. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-center-targeted.json`.
+
+
+## Veilstone Department Store Bertha TM26 gift
+
+Added the hidden Bertha NPC on 5F, using target flag `0x0A0A` and dialogue IDs 11–12. Her handler grants 99 copies of TM26 (Earthquake) through the target item-quantity common script, then removes her object and sets the flag. Zone-event member 140 matches all 260 target bytes. Whole script member 146 remains different (744 built bytes versus 835 target bytes); runtime is untested. Full US Rev 0 build SHA-1: `2dafe3d98257e26af67d533ad4c54178bfc95501`. Scoped NARC byte identity is 6,259/6,492 (**96.41%**), with 233 valid mismatches and 32 unavailable target indices excluded. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-bertha.json`.

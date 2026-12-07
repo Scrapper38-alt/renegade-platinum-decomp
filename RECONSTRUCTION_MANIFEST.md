@@ -554,3 +554,7 @@ Added the meteorite postgame reveal and repeatable level-70 Deoxys portal flow w
 ## Veilstone Pokémon Center Nils and Game Director
 
 Added Dragon Tamer Nils (Renegade trainer 935; four Dragon-types, levels 35–36) and the hidden v1.1.0 save-migration Game Director. Nils uses target flag `0x08C2`, awards a Dragon Scale with the target common item script, and has the target post-battle dialogue. Event member 133 and script member 138 match byte-for-byte. Runtime and legacy-save compatibility are untested. Build SHA-1: `b3d02b0f94039bd947c5c1090beb48c038a0ce0f`. Scoped NARC byte identity: 6,258/6,492 (**96.40%**), not an overall completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-center-targeted.json`.
+
+## Veilstone Department Store Bertha TM26 gift
+
+Added the hidden Bertha NPC on 5F. Her target dialogue introduces the Ground-type Elite Four member, awards 99 TM26 Earthquake items, and removes her under flag `0x0A0A`. Event member 140 is byte-identical; whole script member 146 remains different. Runtime is untested. Build SHA-1: `2dafe3d98257e26af67d533ad4c54178bfc95501`. Scoped NARC byte identity: 6,259/6,492 (**96.41%**), not an overall completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-bertha.json`.

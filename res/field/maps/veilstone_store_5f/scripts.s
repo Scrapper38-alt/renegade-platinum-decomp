@@ -1,6 +1,7 @@
 #include "macros/scrcmd.inc"
 #include "res/text/bank/veilstone_store_5f.h"
 #include "res/text/bank/menu_entries.h"
+#include "res/field/maps/locals/veilstone_store_5f.h"
 
 
 #define LOCAL_VAR_DRINK_CHOICE      VAR_0x8000
@@ -15,6 +16,7 @@
     ScriptEntry VeilstoneStore5F_Collector2
     ScriptEntry VeilstoneStore5F_Directory
     ScriptEntry VeilstoneStore5F_VendingMachine
+    ScriptEntry VeilstoneStore5F_Bertha
     ScriptEntryEnd
 
 VeilstoneStore5F_BugCatcher:
@@ -168,6 +170,27 @@ VeilstoneStore5F_VendingMachineClose:
     WaitButton
     CloseMessage
     HideMoney
+    ReleaseAll
+    End
+
+VeilstoneStore5F_Bertha:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message VeilstoneStore5F_Text_Imported_011
+    SetVar VAR_0x8004, ITEM_TM26
+    SetVar VAR_0x8005, 99
+    CallCommonScript CommonScript_AddItemQuantity
+    Message VeilstoneStore5F_Text_Imported_012
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    PlaySE SEQ_SE_DP_KAIDAN2_sseq
+    RemoveObject LOCALID_BERTHA
+    SetFlag FLAG_UNK_0x0A0A
+    WaitSE SEQ_SE_DP_KAIDAN2_sseq
+    FadeScreenIn
+    WaitFadeScreen
     ReleaseAll
     End
 

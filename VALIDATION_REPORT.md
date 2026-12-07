@@ -622,3 +622,7 @@ Dray's second object record at `(8,5)` and the complete local battle script now 
 ## Lost Tower 1F Ghost-type Master
 
 Zone-event member 343 now matches all 168 target bytes, including both new NPC records, positions, graphics, hidden flag, and script IDs. The source adds a one-Ghost-Pokémon challenge against Renegade trainer 1037 Ross and awards the Spooky Plate after victory and sets the trainer flag only after successful delivery. Script member 442 remains non-identical; runtime behavior is untested. Full US Rev 0 build succeeded; SHA-1 `ebd5d524d6de1bcbf8a88471091a116f2107eb4b`. Scoped NARC byte identity: 6,254/6,492 (**96.33%**), 238 mismatches, and 32 unavailable target indices excluded. Audit: `.toolchain/tmp/narc-coverage-after-ghost-master-rewardfix.json`.
+
+## Latest full ROM build: Lost Tower Ho-Oh portal
+
+The full US Rev 0 build succeeds with SHA-1 `7ddc9d1d0b9deaeb87d21bf4be8bbe526c2337c9`. Fresh three-way NARC coverage is 6,255/6,492 (**96.35%**) byte-identical shared valid target-changed members; 237 valid mismatches remain and 32 unavailable target entries are excluded. Lost Tower 5F zone-event member 347 is byte-identical. Script member 446 remains different; its source flow gates on Hall of Fame, Rainbow Wing, and all three Legendary Beasts, consumes the Red Chain, and starts Ho-Oh at level 70. This reconstruction has not been exercised in an emulator. This scoped metric is not overall feature completion. Audit: `.toolchain/tmp/narc-coverage-after-hooh-bytefix.json`.

@@ -542,3 +542,7 @@ Added target Dray NPC and battle in the Valor Lakefront west house. Zone-event m
 ## Lost Tower 1F Ghost-type Master
 
 Added the target Scientist and hidden Ghost-type Master event objects. Zone-event member 343 matches exactly. The source challenge enforces one Ghost-type party Pokémon, uses Renegade trainer 1037 Ross, and awards the Spooky Plate. Script member 442 and runtime equivalence remain unresolved. See `.toolchain/tmp/narc-coverage-after-ghost-master-rewardfix.json` for the latest NARC audit.
+
+## Lost Tower 5F Ho-Oh portal
+
+Event member 347 matches byte-for-byte, including both existing NPCs and the new portal record. The source portal handler checks postgame completion, the Rainbow Wing and Raikou/Entei/Suicune, asks to open the rift, consumes the Red Chain, and starts the level-70 Ho-Oh battle; a successful capture removes the portal. Script member 446 remains non-identical and runtime behavior is untested. Full US Rev 0 build SHA-1: `7ddc9d1d0b9deaeb87d21bf4be8bbe526c2337c9`. Scoped NARC byte identity: 6,255/6,492 (**96.35%**), with 237 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-hooh-bytefix.json`.

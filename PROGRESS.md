@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `3d7d5e2afdc319f339210bd6135dde57c4f3d0ef`.
+- Current full US Rev 0 ROM build SHA-1: `7ddc9d1d0b9deaeb87d21bf4be8bbe526c2337c9`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -675,3 +675,7 @@ Added Dray as the second target NPC in the west house at `(8,5)`, facing east. H
 ## Lost Tower 1F Ghost-type Master
 
 Added the target Scientist NPC at `(11,3)` and the hidden Psychic-graphic Ghost-type Master at `(2,10)`, using target hide flag `0x0A27` and script slots. Zone-event member 343 matches byte-for-byte. The new challenge requires exactly one Ghost-type Pokémon, battles Renegade trainer 1037 Ross (the single-Gengar team), and awards the Spooky Plate after victory, and marks Ross defeated only after the Plate fits in the Bag. Script member 442 remains non-identical; source semantics and runtime behavior have not been tested in an emulator. Full US Rev 0 ROM build SHA-1: `ebd5d524d6de1bcbf8a88471091a116f2107eb4b`. Fresh scoped NARC coverage is 6,254/6,492 (**96.33%**), with 238 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-ghost-master-rewardfix.json`.
+
+## Lost Tower 5F Ho-Oh portal
+
+Added the target third object (hidden Ho-Oh portal), aligned the two existing NPC/portal event bytes, and implemented a postgame flow requiring the Rainbow Wing and Raikou, Entei, and Suicune, then consumes the Red Chain and starts the level-70 Ho-Oh encounter. On capture it hides the portal. Event member 347 is byte-identical; script member 446 remains non-identical. Full US Rev 0 build succeeded; SHA-1 `7ddc9d1d0b9deaeb87d21bf4be8bbe526c2337c9`. Scoped exact changed-NARC coverage is 6,255/6,492 (**96.35%**); 237 valid mismatches remain and 32 unavailable target entries are excluded. This is not an overall implementation percentage. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-hooh-bytefix.json`.

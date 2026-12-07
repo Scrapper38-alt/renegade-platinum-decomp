@@ -684,3 +684,8 @@ Added the target third object (hidden Ho-Oh portal), aligned the two existing NP
 ## Veilstone City Deoxys postgame encounter
 
 Added the target off-map placeholder objects, meteorite postgame trigger, and repeatable level-70 Deoxys portal encounter flow. Zone-event member 131 now matches target byte-for-byte; the coord event uses an explicit enum alias for raw state variable `0x4036`. The script archive member 136 remains different, and runtime behavior is untested. Full US Rev 0 build succeeded; SHA-1 `0bc24221e744ee6045b086eafae072374c21ac17`. Fresh scoped NARC coverage is 6,256/6,492 (**96.36%**), with 236 valid mismatches and 32 unavailable target indices excluded. This archive metric is not overall implementation completion. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-final.json`.
+
+
+## Veilstone Pokémon Center Dragon Scale and save migration
+
+Added the target Ace Trainer Wyver (trainer 1024) and the hidden Game Director. Wyver’s Dragon-type battle now awards a Dragon Scale; the Game Director performs the same legacy-save variable migration as the other target centers. Event member 133 matches all 276 target bytes. Script member 138 is 668 bytes in the build versus 667 in the target; runtime and migration-save compatibility are untested. Full US Rev 0 build SHA-1: `3f173e030c11f3c4645b741748f63717d7502567`. Scoped NARC byte identity is 6,257/6,492 (**96.38%**), with 235 valid mismatches and 32 unavailable target indices excluded. This is not an overall implementation percentage. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-center.json`.

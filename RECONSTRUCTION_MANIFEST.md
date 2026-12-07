@@ -550,3 +550,7 @@ Event member 347 matches byte-for-byte, including both existing NPCs and the new
 ## Veilstone City Deoxys postgame encounter
 
 Added the meteorite postgame reveal and repeatable level-70 Deoxys portal flow with target object and coordinate-event records. Zone-event member 131 matches target exactly; script member 136 and runtime behavior remain unresolved. Build SHA-1: `0bc24221e744ee6045b086eafae072374c21ac17`. Scoped NARC byte identity: 6,256/6,492 (**96.36%**), not a total implementation percentage. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-final.json`.
+
+## Veilstone Pokémon Center Wyver and Game Director
+
+Added Ace Trainer Wyver, using Renegade trainer 1024 and awarding a Dragon Scale after victory, plus the hidden v1.1.0 save-migration Game Director. Event member 133 is byte-identical; script member 138 remains 668 bytes versus 667 target bytes. Runtime and legacy-save compatibility are untested. Build SHA-1: `3f173e030c11f3c4645b741748f63717d7502567`. Scoped NARC byte identity: 6,257/6,492 (**96.38%**), not an overall completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-center.json`.

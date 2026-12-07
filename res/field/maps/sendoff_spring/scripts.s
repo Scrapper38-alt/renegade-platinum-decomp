@@ -6,6 +6,7 @@
     ScriptEntry SendoffSpring_OnFrame_Cynthia
     ScriptEntry SendoffSpring_Cynthia
     ScriptEntry SendoffSpring_OnTransition
+    ScriptEntry SendoffSpring_DarkMaster
     ScriptEntryEnd
 
 SendoffSpring_OnTransition:
@@ -84,6 +85,77 @@ SendoffSpring_IWishIBattledGiratina:
 SendoffSpring_CynthiaEnd:
     WaitButton
     CloseMessage
+    ReleaseAll
+    End
+
+SendoffSpring_DarkMaster:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckTrainerFlag TRAINER_RENEGADE_1051_KIMBERLY
+    GoToIfDefeated TRAINER_RENEGADE_1051_KIMBERLY, SendoffSpring_DarkMasterRepeat
+    Message SendoffSpring_Text_Imported_005
+    WaitButton
+    Message SendoffSpring_Text_Imported_006
+    CloseMessage
+    GetPartyCount VAR_RESULT
+    GoToIfNe VAR_RESULT, 1, SendoffSpring_DarkMasterInvalidParty
+    GetPartyMonType VAR_0x8004, VAR_0x8005, 0
+    GoToIfEq VAR_0x8004, TYPE_DARK, SendoffSpring_DarkMasterReady
+    GoToIfEq VAR_0x8005, TYPE_DARK, SendoffSpring_DarkMasterReady
+
+SendoffSpring_DarkMasterInvalidParty:
+    Message SendoffSpring_Text_Imported_012
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SendoffSpring_DarkMasterReady:
+    Message SendoffSpring_Text_Imported_007
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, SendoffSpring_DarkMasterDeclined
+    CloseMessage
+    Message SendoffSpring_Text_Imported_008
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1051_KIMBERLY
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SendoffSpring_DarkMasterLost
+    Message SendoffSpring_Text_Imported_009
+    WaitButton
+    SetVar VAR_0x8004, ITEM_DREAD_PLATE
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SendoffSpring_DarkMasterBagFull
+    CallCommonScript CommonScript_AddItemQuantity
+    SetTrainerFlag TRAINER_RENEGADE_1051_KIMBERLY
+    Message SendoffSpring_Text_Imported_011
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SendoffSpring_DarkMasterBagFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+SendoffSpring_DarkMasterDeclined:
+    Message SendoffSpring_Text_Imported_012
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SendoffSpring_DarkMasterRepeat:
+    Message SendoffSpring_Text_Imported_010
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SendoffSpring_DarkMasterLost:
+    BlackOutFromBattle
     ReleaseAll
     End
 

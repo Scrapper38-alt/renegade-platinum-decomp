@@ -638,3 +638,8 @@ Full US Rev 0 build succeeded with SHA-1 `b3d02b0f94039bd947c5c1090beb48c038a0ce
 ## Latest full ROM build: Veilstone Department Store Bertha gift
 
 Full US Rev 0 build succeeded with SHA-1 `2dafe3d98257e26af67d533ad4c54178bfc95501`. Event member 140 (260 bytes) matches the target byte-for-byte. Bertha's own 76-byte handler also matches exactly, granting 99 TM26 Earthquake items via `CommonScript_AddItemQuantity` and removing her under flag `0x0A0A`. Whole script member 146 remains 744 bytes in the build versus 835 target bytes because other handlers differ; runtime is untested. Fresh scoped NARC coverage is 6,259/6,492 (**96.41%**), with 233 valid mismatches and 32 unavailable target indices excluded. This measures NARC payload identity only, not total completion. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-bertha.json`.
+
+
+## Sendoff Spring Dark-type Master
+
+The US Rev 0 ROM builds successfully with SHA-1 `64f76e64fac5203046d0d19f07edd92458013086`. Target event member 259 (116 bytes) and text bank member 265 match byte-for-byte after adding the hidden Ace Trainer at `(17,48)`, using flag `0x0A27`, and adding the target Dark-type Master dialogue. The source challenge enforces one Dark-type party member, battles trainer 1051 Kimberly, and grants the Dread Plate after victory. Script member 288 remains different. Fresh scoped NARC coverage is 6,260/6,492 (**96.43%**), with 232 valid mismatches and 32 unavailable target entries excluded; this is byte identity for changed valid NARC payloads only, not overall implementation completion. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-sendoff-dark-master.json`.

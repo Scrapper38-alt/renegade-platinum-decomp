@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `7ddc9d1d0b9deaeb87d21bf4be8bbe526c2337c9`.
+- Current full US Rev 0 ROM build SHA-1: `64f76e64fac5203046d0d19f07edd92458013086`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -694,3 +694,8 @@ Added the target Dragon Tamer Nils (Renegade trainer 935; four Dragon-types at l
 ## Veilstone Department Store Bertha TM26 gift
 
 Added the hidden Bertha NPC on 5F, using target flag `0x0A0A` and dialogue IDs 11–12. Her 76-byte handler matches the target byte-for-byte; it grants 99 copies of TM26 (Earthquake) through the target item-quantity common script, then removes her object and sets the flag. Zone-event member 140 matches all 260 target bytes. Whole script member 146 still differs because of other map handlers (744 built bytes versus 835 target bytes); runtime is untested. Full US Rev 0 build SHA-1: `2dafe3d98257e26af67d533ad4c54178bfc95501`. Scoped NARC byte identity is 6,259/6,492 (**96.41%**), with 233 valid mismatches and 32 unavailable target indices excluded. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-bertha.json`.
+
+
+## Sendoff Spring Dark-type Master
+
+Added the hidden Ace Trainer at `(17,48)` using the shared Type Master hide flag `0x0A27`. The source handler checks for exactly one Dark-type party member, battles Renegade trainer 1051 Kimberly (Tyranitar), and awards the Dread Plate after victory. Event member 259 and Sendoff Spring text bank 265 now match target byte-for-byte; script member 288 remains non-identical. Full US Rev 0 build SHA-1: `64f76e64fac5203046d0d19f07edd92458013086`. Scoped NARC byte identity is 6,260/6,492 (**96.43%**), with 232 valid mismatches and 32 unavailable target entries excluded. This is not an overall completion percentage. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-sendoff-dark-master.json`.

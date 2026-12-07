@@ -590,3 +590,8 @@ Full US Rev 0 build SHA-1: `a693e12f6494b5808d9607e703d3456d1f74911c`. Event mem
 ## Veilstone City Southwest House Black Belt event
 
 Full US Rev 0 build SHA-1: `9ebc86787a767a4fd434620bcded0b9c1398c27b`. Zone-event member 147 exactly matches the target after adding the stationary south-facing Black Belt at `(8,4)`, hidden by flag `0x0A27`; the local handler is the target's no-op `ReleaseAll; End`. Script archive member remains non-identical. Scoped NARC coverage is 6,248/6,492 (96.24%); 244 valid mismatches remain and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-southwest-black-belt.json`.
+
+
+## Route 217 West House additional target NPC
+
+Full US Rev 0 build SHA-1: `ee1c573d7de4dc4cfd085d29280b62284d082522`. Event member 372 now matches the target byte-for-byte, including the added PokéCenter Nurse graphic at `(7,5)` and the target no-op local handler. Scoped NARC coverage is 6,249/6,492 (96.26%); 243 valid mismatches remain and 32 unavailable target entries are excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route217-west-house-nurse.json`.

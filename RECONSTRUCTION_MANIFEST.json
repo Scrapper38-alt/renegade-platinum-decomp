@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "9ebc86787a767a4fd434620bcded0b9c1398c27b",
-      "build": "Full US Rev 0 build succeeded after the Veilstone Southwest House event batch."
+      "sha1": "ee1c573d7de4dc4cfd085d29280b62284d082522",
+      "build": "Full US Rev 0 build succeeded after the Route 217 West House event batch."
     }
   },
   "categories": [
@@ -487,36 +487,36 @@
     }
   },
   "latest_rom_comparison": {
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-veilstone-southwest-black-belt.json",
-    "rom_sha1": "9ebc86787a767a4fd434620bcded0b9c1398c27b",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route217-west-house-nurse.json",
+    "rom_sha1": "ee1c573d7de4dc4cfd085d29280b62284d082522",
     "full_rom_build": true,
-    "matched_members": 6248,
+    "matched_members": 6249,
     "compared_members": 6492,
-    "percent": 96.24,
-    "mismatched_members": 244,
+    "percent": 96.26,
+    "mismatched_members": 243,
     "invalid_or_unavailable_target_indices_excluded": 32
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "matched_members": 6248,
+    "matched_members": 6249,
     "target_changed_members_compared": 6492,
-    "percent": 96.24,
-    "scope": "Fresh US Rev 0 build 9ebc86787a767a4fd434620bcded0b9c1398c27b compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 244 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.26,
+    "scope": "Fresh US Rev 0 build ee1c573d7de4dc4cfd085d29280b62284d082522 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 243 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "veilstone_southwest_house_black_belt_event",
-    "rom_sha1": "9ebc86787a767a4fd434620bcded0b9c1398c27b",
+    "name": "route217_west_house_extra_npc",
+    "rom_sha1": "ee1c573d7de4dc4cfd085d29280b62284d082522",
     "source": [
-      "res/field/maps/veilstone_city_southwest_house/events.json",
-      "res/field/maps/veilstone_city_southwest_house/scripts.s"
+      "res/field/maps/route_217_west_house/events.json",
+      "res/field/maps/route_217_west_house/scripts.s"
     ],
-    "target_event_member": 147,
+    "target_event_member": 372,
     "event_member_exact": true,
     "handler_body_matches_target": true,
     "whole_script_member_exact": false,
     "runtime_verified": false,
-    "notes": "Added the hidden Black Belt at (8,4) with target flag 0x0A27 and ReleaseAll; End handler."
+    "notes": "Added target Pok\u00e9Center Nurse graphic at (7,5), facing west, with ReleaseAll; End."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -828,12 +828,12 @@
     "save_compatibility_verified": false
   },
   "audit_report_outside_git": {
-    "path": ".toolchain/tmp/narc-coverage-after-veilstone-southwest-black-belt.json",
-    "matched_members": 6248,
+    "path": ".toolchain/tmp/narc-coverage-after-route217-west-house-nurse.json",
+    "matched_members": 6249,
     "compared_members": 6492,
-    "mismatched_members": 244,
+    "mismatched_members": 243,
     "excluded_unavailable_target_members": 32,
-    "percent": 96.24
+    "percent": 96.26
   },
   "latest_title_logo_metadata_batch": {
     "archive": "demo/title/titledemo.narc",

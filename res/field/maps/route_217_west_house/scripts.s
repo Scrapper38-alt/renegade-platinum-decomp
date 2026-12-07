@@ -3,6 +3,7 @@
 
 
     ScriptEntry Route217WestHouse_Hiker
+    ScriptEntry Route217WestHouse_Hiker2
     ScriptEntryEnd
 
 Route217WestHouse_Hiker:
@@ -37,5 +38,9 @@ Route217WestHouse_TryGiveIciclePlate:
 Route217WestHouse_BagIsFull:
     CallCommonScript CommonScript_BagIsFull
     CloseMessage
+    ReleaseAll
+    End
+
+Route217WestHouse_Hiker2:
     ReleaseAll
     End

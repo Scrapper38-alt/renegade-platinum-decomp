@@ -618,3 +618,7 @@ The seven-object event member 118 matches the target byte-for-byte (252/252 byte
 ## Grand Lake Valor Lakefront Dray battle
 
 Dray's second object record at `(8,5)` and the complete local battle script now match target zone-event member 325 and script member 325 byte-for-byte. His Renegade trainer 1053 record is already present and independently matched in the trainer audit. Full US Rev 0 build succeeded; SHA-1 `28479c8380710541b90e499abe3fe3f54fc2db0c`. Scoped NARC byte identity: 6,253/6,492 (**96.32%**), 239 mismatches, and 32 unavailable target indices excluded. Emulator behavior remains untested. Audit: `.toolchain/tmp/narc-coverage-after-dray-house-fix.json`.
+
+## Lost Tower 1F Ghost-type Master
+
+Zone-event member 343 now matches all 168 target bytes, including both new NPC records, positions, graphics, hidden flag, and script IDs. The source adds a one-Ghost-Pokémon challenge against Renegade trainer 1037 Ross and awards the Spooky Plate after victory and sets the trainer flag only after successful delivery. Script member 442 remains non-identical; runtime behavior is untested. Full US Rev 0 build succeeded; SHA-1 `ebd5d524d6de1bcbf8a88471091a116f2107eb4b`. Scoped NARC byte identity: 6,254/6,492 (**96.33%**), 238 mismatches, and 32 unavailable target indices excluded. Audit: `.toolchain/tmp/narc-coverage-after-ghost-master-rewardfix.json`.

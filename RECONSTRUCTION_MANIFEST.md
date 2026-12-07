@@ -538,3 +538,7 @@ Seven NPC event records now match target zone-event member 118 byte-for-byte. Th
 ## Grand Lake Valor Lakefront Dray battle
 
 Added target Dray NPC and battle in the Valor Lakefront west house. Zone-event member 325 and script member 325 both match the target byte-for-byte; the handler uses trainer 1053. Runtime remains untested. See `.toolchain/tmp/narc-coverage-after-dray-house-fix.json` for the latest scoped NARC audit.
+
+## Lost Tower 1F Ghost-type Master
+
+Added the target Scientist and hidden Ghost-type Master event objects. Zone-event member 343 matches exactly. The source challenge enforces one Ghost-type party Pokémon, uses Renegade trainer 1037 Ross, and awards the Spooky Plate. Script member 442 and runtime equivalence remain unresolved. See `.toolchain/tmp/narc-coverage-after-ghost-master-rewardfix.json` for the latest NARC audit.

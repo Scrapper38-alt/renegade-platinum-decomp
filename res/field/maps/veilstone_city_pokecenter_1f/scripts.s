@@ -6,7 +6,7 @@
     ScriptEntry VeilstoneCityPokecenter1F_Nurse
     ScriptEntry VeilstoneCityPokecenter1F_Socialite
     ScriptEntry VeilstoneCityPokecenter1F_SchoolKidM
-    ScriptEntry VeilstoneCityPokecenter1F_Wyver
+    ScriptEntry VeilstoneCityPokecenter1F_Nils
     ScriptEntry VeilstoneCityPokecenter1F_GameDirector
     ScriptEntryEnd
 
@@ -30,47 +30,27 @@ VeilstoneCityPokecenter1F_SchoolKidM:
     NPCMessage VeilstoneCityPokecenter1F_Text_MayleneIsCute
     End
 
-VeilstoneCityPokecenter1F_Wyver:
+VeilstoneCityPokecenter1F_Nils:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckTrainerFlag TRAINER_RENEGADE_1024_WYVER
-    GoToIfDefeated TRAINER_RENEGADE_1024_WYVER, VeilstoneCityPokecenter1F_WyverPostBattle
+    GoToIfSet 0x08C2, VeilstoneCityPokecenter1F_NilsPostBattle
     Message VeilstoneCityPokecenter1F_Text_Imported_012
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, VeilstoneCityPokecenter1F_WyverDeclined
+    GoToIfEq VAR_RESULT, MENU_NO, VeilstoneCityPokecenter1F_NilsDeclined
     Message VeilstoneCityPokecenter1F_Text_Imported_013
     CloseMessage
-    StartTrainerBattle TRAINER_RENEGADE_1024_WYVER
+    StartTrainerBattle TRAINER_RENEGADE_0935_NILS
     CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, VeilstoneCityPokecenter1F_WyverBlackout
+    GoToIfEq VAR_RESULT, FALSE, VeilstoneCityPokecenter1F_NilsBlackout
     Message VeilstoneCityPokecenter1F_Text_Imported_014
-    WaitButton
-    CloseMessage
-    AddItem ITEM_DRAGON_SCALE, 1, VAR_RESULT
-    SetTrainerFlag TRAINER_RENEGADE_1024_WYVER
+    SetVar VAR_0x8004, ITEM_DRAGON_SCALE
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
     Message VeilstoneCityPokecenter1F_Text_Imported_015
     WaitButton
     CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneCityPokecenter1F_WyverPostBattle:
-    Message VeilstoneCityPokecenter1F_Text_Imported_016
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneCityPokecenter1F_WyverDeclined:
-    Message VeilstoneCityPokecenter1F_Text_Imported_017
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneCityPokecenter1F_WyverBlackout:
-    BlackOutFromBattle
+    SetFlag 0x08C2
     ReleaseAll
     End
 
@@ -96,6 +76,25 @@ VeilstoneCityPokecenter1F_GameDirector:
     WaitSE SEQ_SE_DP_KAIDAN2_sseq
     FadeScreenIn
     WaitFadeScreen
+    ReleaseAll
+    End
+
+VeilstoneCityPokecenter1F_NilsPostBattle:
+    Message VeilstoneCityPokecenter1F_Text_Imported_016
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneCityPokecenter1F_NilsDeclined:
+    Message VeilstoneCityPokecenter1F_Text_Imported_017
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneCityPokecenter1F_NilsBlackout:
+    BlackOutFromBattle
     ReleaseAll
     End
 
@@ -205,5 +204,3 @@ VeilstoneCityPokecenter1F_Migration_049C:
 
 VeilstoneCityPokecenter1F_Migration_End:
     Return
-
-    .balign 4, 0

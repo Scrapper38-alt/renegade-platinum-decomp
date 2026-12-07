@@ -551,6 +551,6 @@ Event member 347 matches byte-for-byte, including both existing NPCs and the new
 
 Added the meteorite postgame reveal and repeatable level-70 Deoxys portal flow with target object and coordinate-event records. Zone-event member 131 matches target exactly; script member 136 and runtime behavior remain unresolved. Build SHA-1: `0bc24221e744ee6045b086eafae072374c21ac17`. Scoped NARC byte identity: 6,256/6,492 (**96.36%**), not a total implementation percentage. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-final.json`.
 
-## Veilstone Pokémon Center Wyver and Game Director
+## Veilstone Pokémon Center Nils and Game Director
 
-Added Ace Trainer Wyver, using Renegade trainer 1024 and awarding a Dragon Scale after victory, plus the hidden v1.1.0 save-migration Game Director. Event member 133 is byte-identical; script member 138 remains 668 bytes versus 667 target bytes. Runtime and legacy-save compatibility are untested. Build SHA-1: `3f173e030c11f3c4645b741748f63717d7502567`. Scoped NARC byte identity: 6,257/6,492 (**96.38%**), not an overall completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-center.json`.
+Added Dragon Tamer Nils (Renegade trainer 935; four Dragon-types, levels 35–36) and the hidden v1.1.0 save-migration Game Director. Nils uses target flag `0x08C2`, awards a Dragon Scale with the target common item script, and has the target post-battle dialogue. Event member 133 and script member 138 match byte-for-byte. Runtime and legacy-save compatibility are untested. Build SHA-1: `b3d02b0f94039bd947c5c1090beb48c038a0ce0f`. Scoped NARC byte identity: 6,258/6,492 (**96.40%**), not an overall completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-center-targeted.json`.

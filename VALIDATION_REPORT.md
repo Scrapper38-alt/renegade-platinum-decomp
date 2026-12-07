@@ -653,3 +653,8 @@ Full US Rev 0 build succeeds with SHA-1 `1b43acc99808943f58c89f97bf9c96283dfad1c
 ## Celestic Town Dragon-type Master
 
 Full US Rev 0 build succeeds with SHA-1 `8f1be882451a74c9e81f40fcb8f08d63f6b65225`. Zone-event member 428 matches the target byte-for-byte after adding the hidden Ace Trainer at `(9,11)`, the single-Dragon-type challenge against trainer 1052 Thea, and Draco Plate reward. The target dialogue bank is byte-identical. Full script member 429 remains different; runtime is untested. Fresh scoped NARC coverage is 6,262/6,492 (**96.46%**), with 230 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-celestic-dragon-master.json`.
+
+
+## Floaroma Meadow Grass-type Master
+
+Full US Rev 0 build succeeds with SHA-1 `0653d09d002c55ad1558a34e11446add39d1623c`. Zone-event member 249 and the target dialogue bank match byte-for-byte after adding the hidden Lass at `(47,41)`, the single-Grass-type challenge against trainer 1046 Sal, and Meadow Plate reward. The whole map script member remains non-identical; runtime is untested. Fresh scoped NARC coverage is 6,263/6,492 (**96.47%**), with 229 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-floaroma-grass-master.json`.

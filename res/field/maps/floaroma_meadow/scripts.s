@@ -11,6 +11,7 @@
     ScriptEntry FloaromaMeadow_Dummy6
     ScriptEntry FloaromaMeadow_ItemWorksKey
     ScriptEntry RenegadeHoneyTree_floaroma_meadow
+    ScriptEntry FloaromaMeadow_GrassMaster
     ScriptEntryEnd
 
 FloaromaMeadow_OnTransition:
@@ -297,6 +298,77 @@ RenegadeHoneyTree_floaroma_meadow_Cancel:
     ReleaseAll
     End
 RenegadeHoneyTree_floaroma_meadow_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+FloaromaMeadow_GrassMaster:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckTrainerFlag TRAINER_RENEGADE_1046_SAL
+    GoToIfDefeated TRAINER_RENEGADE_1046_SAL, FloaromaMeadow_GrassMasterRepeat
+    Message FloaromaMeadow_Text_Imported_023
+    WaitButton
+    Message FloaromaMeadow_Text_Imported_024
+    CloseMessage
+    GetPartyCount VAR_RESULT
+    GoToIfNe VAR_RESULT, 1, FloaromaMeadow_GrassMasterInvalidParty
+    GetPartyMonType VAR_0x8004, VAR_0x8005, 0
+    GoToIfEq VAR_0x8004, TYPE_GRASS, FloaromaMeadow_GrassMasterReady
+    GoToIfEq VAR_0x8005, TYPE_GRASS, FloaromaMeadow_GrassMasterReady
+
+FloaromaMeadow_GrassMasterInvalidParty:
+    Message FloaromaMeadow_Text_Imported_030
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+FloaromaMeadow_GrassMasterReady:
+    Message FloaromaMeadow_Text_Imported_025
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, FloaromaMeadow_GrassMasterDeclined
+    CloseMessage
+    Message FloaromaMeadow_Text_Imported_026
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1046_SAL
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, FloaromaMeadow_GrassMasterLost
+    Message FloaromaMeadow_Text_Imported_027
+    WaitButton
+    SetVar VAR_0x8004, ITEM_MEADOW_PLATE
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, FloaromaMeadow_GrassMasterBagFull
+    CallCommonScript CommonScript_AddItemQuantity
+    SetTrainerFlag TRAINER_RENEGADE_1046_SAL
+    Message FloaromaMeadow_Text_Imported_029
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+FloaromaMeadow_GrassMasterBagFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+FloaromaMeadow_GrassMasterDeclined:
+    Message FloaromaMeadow_Text_Imported_030
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+FloaromaMeadow_GrassMasterRepeat:
+    Message FloaromaMeadow_Text_Imported_028
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+FloaromaMeadow_GrassMasterLost:
     BlackOutFromBattle
     ReleaseAll
     End

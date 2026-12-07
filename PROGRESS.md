@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `8f1be882451a74c9e81f40fcb8f08d63f6b65225`.
+- Current full US Rev 0 ROM build SHA-1: `0653d09d002c55ad1558a34e11446add39d1623c`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -713,3 +713,8 @@ Added the hidden Psychic at `(4,7)` under flag `0x0A27`, with a one-Psychic chal
 ## Celestic Town Dragon-type Master
 
 Added the hidden Ace Trainer at `(9,11)` under flag `0x0A27`. The source validates a single Dragon-type Pokémon, battles Renegade trainer 1052 Thea (Dragonite), and awards the Draco Plate. Zone-event member 428 now matches byte-for-byte; the full local map script member remains different. Full US Rev 0 build SHA-1: `8f1be882451a74c9e81f40fcb8f08d63f6b65225`. Scoped NARC byte identity is 6,262/6,492 (**96.46%**), with 230 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-celestic-dragon-master.json`.
+
+
+## Floaroma Meadow Grass-type Master
+
+Added the hidden Lass at `(47,41)` using the shared Type Master hide flag `0x0A27`. The source validates one Grass-type party member, battles Renegade trainer 1046 Sal (Tropius), and awards the Meadow Plate. Zone-event member 249 now matches byte-for-byte; the full map script member remains different. Full US Rev 0 build SHA-1: `0653d09d002c55ad1558a34e11446add39d1623c`. Scoped NARC byte identity is 6,263/6,492 (**96.47%**), with 229 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-floaroma-grass-master.json`.

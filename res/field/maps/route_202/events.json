@@ -10,13 +10,13 @@
     ],
     "object_events": [
         {
-            "id": "LOCALID_LASS_NATALIE",
-            "graphics_id": "OBJ_EVENT_GFX_LASS",
+            "id": "LOCALID_YOUNGSTER_TRISTAN",
+            "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
             "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH",
             "trainer_type": "TRAINER_TYPE_NORMAL",
             "hidden_flag": "0",
             "trainer": {
-                "id": "TRAINER_LASS_NATALIE",
+                "id": "TRAINER_YOUNGSTER_TRISTAN",
                 "sight_range": 4
             },
             "initial_dir": "DIR_SOUTH",
@@ -27,13 +27,13 @@
             "y": 1
         },
         {
-            "id": "LOCALID_YOUNGSTER_TRISTAN",
-            "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+            "id": "LOCALID_LASS_NATALIE",
+            "graphics_id": "OBJ_EVENT_GFX_LASS",
             "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH",
             "trainer_type": "TRAINER_TYPE_NORMAL",
             "hidden_flag": "0",
             "trainer": {
-                "id": "TRAINER_YOUNGSTER_TRISTAN",
+                "id": "TRAINER_LASS_NATALIE",
                 "sight_range": 5
             },
             "initial_dir": "DIR_SOUTH",

@@ -759,3 +759,8 @@ Added the hidden Bug Catcher at `(170,824)`, using flag `0x0A27`. The script req
 ## Route 202 event ordering alignment
 
 Reordered Route 202's first two trainer object records to match the target ordering. The Route 202 event member is now four differing bytes from the target (down from six before alignment), but remains non-identical; its script member also remains non-identical. Full US Rev 0 build succeeded, SHA-1 `012e5ecd312f2470d02f88374967ed7063461a2f`. Scoped changed-NARC byte identity remains 6,265/6,492 (**96.50%**); runtime behavior and the remaining event-byte differences are unresolved. Audit: `.toolchain/tmp/narc-coverage-after-route202-event-alignment-final.json`.
+
+
+## Route 202 trainer position correction
+
+Restored the target object order and swapped Tristan and Natalie to the target coordinates `(181,818)` and `(166,813)`, respectively, preserving their symbolic trainer identities and target sight ranges. Zone-event member 329 now matches byte-for-byte; Route 202 script member 318 remains different. Full US Rev 0 build succeeded, SHA-1 `743f298023134bd45f23daac89075afb9e4949b3`. Scoped changed-NARC byte identity is now 6,266/6,492 (**96.52%**), with 226 valid mismatches and 32 unavailable target entries excluded; this is not total implementation completion. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-route202-position-fix.json`.

@@ -550,11 +550,11 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh map-script archive rebuild and three-way member audit after exact Route 219 Water Master script reconstruction.",
-    "matched_members": 6332,
+    "scope": "Fresh map-script archive rebuild and three-way member audit after exact Route 204 North script reconstruction.",
+    "matched_members": 6333,
     "target_changed_members_compared": 6492,
-    "percent": 97.54,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 160 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.55,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 159 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "Route 216 weather roadblock workers",
@@ -1064,13 +1064,13 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-route219-exact.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-route204-north-exact.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
-    "matched_members": 6332,
-    "mismatched_members": 160,
+    "matched_members": 6333,
+    "mismatched_members": 159,
     "excluded_unavailable_target_members": 32,
-    "percent": 97.54,
+    "percent": 97.55,
     "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion.",
     "build_sha1": null,
     "compared_members": 6492
@@ -2539,5 +2539,33 @@
     "runtime_verified": false,
     "audit": ".toolchain/tmp/narc-coverage-after-route219-exact.json",
     "summary": "Target challenge flow, Splash Plate reward, flag 0x08E8, loss recovery, and script layout match the reference bytes exactly."
+  },
+  "latest_route204_north_script_batch": {
+    "name": "Route 204 North script exact reconstruction",
+    "source_files": [
+      "res/field/maps/route_204_north/scripts.s"
+    ],
+    "script_member": 431,
+    "target_script_bytes": 238,
+    "rebuilt_script_bytes": 238,
+    "script_member_exact": true,
+    "target_components": [
+      "TM78 gift logic",
+      "Ace Trainer repeat dialogue",
+      "Arrow signpost",
+      "three Galactic Grunt handlers",
+      "target source ordering including unreferenced signpost block"
+    ],
+    "narc_comparison": {
+      "matched_members": 6333,
+      "compared_members": 6492,
+      "percent": 97.55,
+      "mismatched_members": 159,
+      "excluded_unavailable_target_members": 32
+    },
+    "full_rom_rebuilt": false,
+    "runtime_verified": false,
+    "audit": ".toolchain/tmp/narc-coverage-after-route204-north-exact.json",
+    "summary": "Reordered native script handlers and restored the reference signpost block; script member 431 is byte-identical."
   }
 }

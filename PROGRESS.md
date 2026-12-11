@@ -1,3 +1,7 @@
+## Route 204 North script exact reconstruction
+
+Reordered the Ace Trainer gift, signpost and three Galactic Grunt handlers to target offsets, retained the target TM78 reward, and restored the unreferenced signpost byte block found in the reference. Script member 431 now matches all **238/238 bytes**. Changed-NARC identity is **6,333/6,492 (97,55 %)**; 159 valid mismatches and 32 unavailable/invalid target members remain. Full-ROM and runtime validation remain open. Audit: `.toolchain/tmp/narc-coverage-after-route204-north-exact.json`.
+
 ## Route 219 Water Master challenge: target script exact
 
 Corrected the reward to `ITEM_SPLASH_PLATE`, restored the target loss recovery (heal and dialogue), used target flag `0x08E8`, matched the target challenge/decline branches, and removed the final two alignment bytes. Script member 477 now matches all **266/266 bytes**. The map-script NARC audit is **6,332/6,492 (97,54 %)** with 160 mismatches and 32 unavailable/invalid target members excluded. Full-ROM rebuild and runtime validation remain open. Audit: `.toolchain/tmp/narc-coverage-after-route219-exact.json`.

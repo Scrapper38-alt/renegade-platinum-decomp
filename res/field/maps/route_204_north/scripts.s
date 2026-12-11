@@ -27,17 +27,8 @@ Route204North_AceTrainerF:
     SetFlag FLAG_RECEIVED_ROUTE_204_NORTH_TM78
     GoTo Route204North_CaptivateOppositeGender
 
-Route204North_CaptivateOppositeGender:
-    Message Route204North_Text_CaptivateOppositeGender
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route204North_BagIsFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
+Route204North_UnreferencedArrowSignpost:
+    ShowArrowSign Route204North_Text_SignFloaromaTown
     End
 
 Route204North_ArrowSignpostFloaromaTown:
@@ -56,4 +47,15 @@ Route204North_GalacticGrunt3:
     NPCMessage Route204North_Text_Imported_006
     End
 
-    .balign 4, 0
+Route204North_CaptivateOppositeGender:
+    Message Route204North_Text_CaptivateOppositeGender
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route204North_BagIsFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End

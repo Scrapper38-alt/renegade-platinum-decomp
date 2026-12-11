@@ -829,3 +829,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Reconstructed the postgame sequence in native scripts: the GS Ball flag activates the event from the Eterna City entrance, eight portals challenge the player with Renegade trainers Falkner, Bugsy, Whitney, Morty, Chuck, Jasmine, Pryce, and Clair (trainer IDs 1029–1036), and each portal disappears after victory. After all eight wins, the central portal starts a level-40 Celebi battle that can be repeated until capture.
 - The native Eterna Forest script member 219 remains different from the malformed target script archive; the two extra target coordinate slots are present but still use placeholder handlers. Emulator behavior has not been tested.
 - Full US Rev 0 build succeeded; SHA-1 `ac584e2da40fda32e1bf3ffbfd8121d4da82e71e`. Scoped changed-NARC payload identity is 6,278/6,492 (**96.70%**), with 214 valid mismatches and 32 unavailable target entries excluded. This is not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-celebi.json`.
+
+
+## Latest batch: Cheryl coordinate events and Celebi portal progression
+
+- Replaced the two Eterna Forest coordinate-event no-ops with Cheryl's Chateau fear interaction and her trainer battle/farewell flow (Renegade trainer 1064). These handlers follow the decoded target command sequence but still omit some target movement/dialogue details; runtime behavior has not been tested.
+- Corrected the central Celebi portal condition: it stays hidden until all eight memory-portals have been cleared, then appears unless Celebi has already been caught.
+- Full US Rev 0 build succeeded; SHA-1 `959c1bf679f1b7b683977ac256308c1eab6c524e`. Scoped changed-NARC payload identity remains 6,278/6,492 (**96.70%**): 214 valid mismatches and 32 unavailable target entries excluded. This archive-byte metric is not an overall reconstruction percentage. Audit: `.toolchain/tmp/narc-coverage-after-eterna-cheryl-portals.json`.

@@ -15,8 +15,8 @@
     ScriptEntry EternaForest_OnTransition
     ScriptEntry EternaForest_OnFrame_CherylOldChateauCutscene
     ScriptEntry EternaForest_DummyPortal12
-    ScriptEntry EternaForest_DummyPortal13
-    ScriptEntry EternaForest_DummyPortal14
+    ScriptEntry EternaForest_CherylFearAtChateau
+    ScriptEntry EternaForest_CherylChallengeAndLeave
     ScriptEntry EternaForest_PortalFalkner
     ScriptEntry EternaForest_CelebiPortal
     ScriptEntry EternaForest_PortalBugsy
@@ -89,14 +89,14 @@ EternaForest_CelebiIntro:
 
 EternaForest_UpdateCelebiPortals:
     GoToIfSet FLAG_UNK_0x0A43, EternaForest_HideCentralCelebiPortal
-    GoToIfSet FLAG_UNK_0x0A1E, EternaForest_HideCentralCelebiPortal
-    GoToIfSet FLAG_UNK_0x0A20, EternaForest_HideCentralCelebiPortal
-    GoToIfSet FLAG_UNK_0x0A21, EternaForest_HideCentralCelebiPortal
-    GoToIfSet FLAG_UNK_0x0A22, EternaForest_HideCentralCelebiPortal
-    GoToIfSet FLAG_UNK_0x0A23, EternaForest_HideCentralCelebiPortal
-    GoToIfSet FLAG_UNK_0x0A24, EternaForest_HideCentralCelebiPortal
-    GoToIfSet FLAG_UNK_0x0A25, EternaForest_HideCentralCelebiPortal
-    GoToIfSet FLAG_UNK_0x0A3B, EternaForest_HideCentralCelebiPortal
+    GoToIfUnset FLAG_UNK_0x0A1E, EternaForest_HideCentralCelebiPortal
+    GoToIfUnset FLAG_UNK_0x0A20, EternaForest_HideCentralCelebiPortal
+    GoToIfUnset FLAG_UNK_0x0A21, EternaForest_HideCentralCelebiPortal
+    GoToIfUnset FLAG_UNK_0x0A22, EternaForest_HideCentralCelebiPortal
+    GoToIfUnset FLAG_UNK_0x0A23, EternaForest_HideCentralCelebiPortal
+    GoToIfUnset FLAG_UNK_0x0A24, EternaForest_HideCentralCelebiPortal
+    GoToIfUnset FLAG_UNK_0x0A25, EternaForest_HideCentralCelebiPortal
+    GoToIfUnset FLAG_UNK_0x0A3B, EternaForest_HideCentralCelebiPortal
     ClearFlag FLAG_UNK_0x0A1F
     Return
 
@@ -107,10 +107,48 @@ EternaForest_HideCentralCelebiPortal:
 EternaForest_DummyPortal12:
     End
 
-EternaForest_DummyPortal13:
+EternaForest_CherylFearAtChateau:
+    LockAll
+    PlaySE SE_CONFIRM_sseq_3
+    BufferPlayerName 0
+    Message EternaForest_Text_Imported_018
+    WaitButton
+    CloseMessage
+    ClearHasPartner
+    SetMovementType LOCALID_CHERYL, MOVEMENT_TYPE_LOOK_SOUTH
+    SetObjectFlagIsPersistent LOCALID_CHERYL, FALSE
+    ReleaseAll
     End
 
-EternaForest_DummyPortal14:
+EternaForest_CherylChallengeAndLeave:
+    LockAll
+    PlaySE SE_CONFIRM_sseq_3
+    BufferPlayerName 0
+    Message EternaForest_Text_Imported_016
+    WaitButton
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1064_CHERYL
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, EternaForest_CherylChallengeBlackOut
+    HealParty
+    SetTrainerFlag TRAINER_RENEGADE_1064_CHERYL
+    CallIfUnset FLAG_TALKED_TO_ETERNA_FOREST_CHERYL, EternaForest_MayIGoWithYou
+    CallIfSet FLAG_TALKED_TO_ETERNA_FOREST_CHERYL, EternaForest_LetsGetThroughForestTogether
+    ApplyMovement LOCALID_CHERYL, EternaForest_Movement_CherylWalkOnSpotSouth
+    WaitMovement
+    Message EternaForest_Text_ImSureWellMeetAgain
+    WaitButton
+    CloseMessage
+    ClearHasPartner
+    RemoveObject LOCALID_CHERYL
+    SetFlag FLAG_TRAVELED_WITH_CHERYL
+    SetVar VAR_ETERNA_FOREST_FOLLOWER_CHERYL_STATE, 2
+    ReleaseAll
+    End
+
+EternaForest_CherylChallengeBlackOut:
+    BlackOutFromBattle
+    ReleaseAll
     End
 
 EternaForest_PortalFalkner:

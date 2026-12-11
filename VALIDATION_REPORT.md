@@ -727,6 +727,14 @@ Removed the two Rock Smash objects from Snowpoint Temple B2F; the target contain
 
 Matched the target's object records: Clowns 1 and 2 are retained as zeroed placeholders, while Clown 3 uses the target Idol graphics and stationary movement with its hide flag and script retained. Zone-event member 2 now matches byte-for-byte; the full Jubilife map script remains non-identical. Full US Rev 0 build succeeded, SHA-1 `642a2a2e1bc5bc32b6446c0f346e7bf0c5497576`. Scoped changed-NARC byte identity is 6,268/6,492 (**96.55%**), with 224 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-jubilife-events-final.json`.
 
+
+## Eterna Forest Cheryl and Celebi progression update
+
+- The source build succeeds after replacing coordinate-event placeholders with Cheryl's Chateau and trainer-battle/farewell handlers and correcting the central Celebi portal gate. ROM SHA-1: `959c1bf679f1b7b683977ac256308c1eab6c524e`.
+- Latest NARC audit: 6,278/6,492 changed members byte-identical (**96.70%**); 214 valid changed members differ and 32 unavailable target entries are excluded. This measures changed-NARC payload identity only, not overall feature completion.
+- Eterna Forest event member 201 remains byte-identical. Script member 219 remains non-identical; exact semantic equivalence is not established. The two Cheryl coordinate handlers omit some target dialogue/movement details, and neither those handlers nor the Celebi progression has been emulator-tested.
+- Audit: `.toolchain/tmp/narc-coverage-after-eterna-cheryl-portals.json`.
+
 - The Route 203, Pastoria City, and Route 201 Mew event records now match target; Route 209 differs only on Skier F graphics ID. All four Mew-related script archive members still differ, and no emulator test has been run.
 
 

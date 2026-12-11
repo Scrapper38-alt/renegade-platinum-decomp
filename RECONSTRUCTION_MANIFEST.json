@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "4cc4412a3becf67f6a2cfe96430d40bae35f738e",
-      "build": "Full US Rev 0 build succeeded after reconstructing the Route 203, Route 209, Pastoria City, and Route 201 Mew event chain."
+      "sha1": "f6b6607a83184ada0bfcda65207fd3b5149ce7bd",
+      "build": "Full US Rev 0 build succeeded after adding Professor Oak’s postgame legendary quest menu and the Route 220 Lugia portal."
     }
   },
   "categories": [
@@ -490,18 +490,18 @@
     "compared_members": 6492,
     "full_rom_build": true,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "matched_members": 6276,
-    "mismatched_members": 216,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-mew-events-v2.json",
-    "percent": 96.67,
-    "rom_sha1": "4cc4412a3becf67f6a2cfe96430d40bae35f738e"
+    "matched_members": 6277,
+    "mismatched_members": 215,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-oak-quests.json",
+    "percent": 96.69,
+    "rom_sha1": "f6b6607a83184ada0bfcda65207fd3b5149ce7bd"
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 216 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility.",
-    "matched_members": 6276,
-    "percent": 96.67,
-    "scope": "Fresh US Rev 0 build 4cc4412a3becf67f6a2cfe96430d40bae35f738e compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 215 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility.",
+    "matched_members": 6277,
+    "percent": 96.69,
+    "scope": "Fresh US Rev 0 build f6b6607a83184ada0bfcda65207fd3b5149ce7bd compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
     "target_changed_members_compared": 6492
   },
   "latest_source_batch": {
@@ -1211,5 +1211,37 @@
     "save_compatibility_verified": false,
     "rom_sha1": "4cc4412a3becf67f6a2cfe96430d40bae35f738e",
     "narc_audit": ".toolchain/tmp/narc-coverage-after-mew-events-v2.json"
+  },
+  "latest_route220_lugia_batch": {
+    "source_map": "ROUTE_220",
+    "behavior": "Adds the postgame sea portal; requires Silver Wing (ITEM_POINT_CARD) and Articuno, Zapdos, and Moltres in the party; starts a level-70 Lugia encounter and hides the portal after capture.",
+    "event_member": {
+      "member": 446,
+      "matches_target": true
+    },
+    "script_member": {
+      "member": 1125,
+      "matches_target": null,
+      "note": "The rebuilt script archive has more members than the valid target archive; this new member has no directly comparable target index."
+    },
+    "runtime_tested": false,
+    "rom_sha1": "f6b6607a83184ada0bfcda65207fd3b5149ce7bd",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-oak-quests.json"
+  },
+  "latest_oak_legendary_quest_batch": {
+    "source_map": "ETERNA_CITY_SOUTH_HOUSE",
+    "behavior": "Postgame Oak menu now exposes Pokédex and legendary information. Quests award Silver Wing for the Kanto birds and Rainbow Wing for the Johto beasts when all three corresponding Pokémon are in the party; each reward is one-time.",
+    "event_member": {
+      "member": 81,
+      "matches_target": null,
+      "note": "Event data unchanged in this batch."
+    },
+    "script_member": {
+      "member": 90,
+      "matches_target": false
+    },
+    "runtime_tested": false,
+    "rom_sha1": "f6b6607a83184ada0bfcda65207fd3b5149ce7bd",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-oak-quests.json"
   }
 }

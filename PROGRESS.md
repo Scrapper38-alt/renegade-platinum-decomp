@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `45243ef919c8095ee46e8a854a82440ad78fc2b1`.
+- Current full US Rev 0 ROM build SHA-1: `f6b6607a83184ada0bfcda65207fd3b5149ce7bd`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -808,3 +808,10 @@ Replaced the Fresh Water handout with the target's free party-healing sequence a
 ## Mew event chain and Pastoria Jirachi wish
 
 Added all four official Mew event stages: Shroomish consumes an Oran Berry on Route 203, Buneary consumes a Sitrus Berry on Route 209, Torchic consumes an Old Gateau in Pastoria, and Pachirisu reveals a repeatable level-40 Mew encounter on Route 201. Added the Pastoria Gym Guide object and Ninja Boy's Carvanha/Sharpedo/Gyarados wish dialogue with the Jirachi cry. The event archives for Route 203 (member 330), Pastoria (119), and Route 201 (328) now match target byte-for-byte; Route 209 member 342 differs only at the Skier F graphics ID (native 33 vs. target 34). All four complete script members remain non-identical and the event chain has not been emulator-tested. Full US Rev 0 build SHA-1: `4cc4412a3becf67f6a2cfe96430d40bae35f738e`. Scoped changed-NARC byte identity is 6,276/6,492 (**96.67%**), with 216 valid mismatches and 32 unavailable target entries excluded; this is not total Renegade Platinum implementation completion. Audit: `.toolchain/tmp/narc-coverage-after-mew-events-v2.json`.
+
+
+## Latest batch: Professor Oak quests and Lugia portal
+
+- Added a postgame Oak menu for Pokédex and legendary information. His quest branch awards the Silver Wing after the Kanto birds are in the party and the Rainbow Wing after the Johto beasts are in the party, with one-time reward flags.
+- Added the Route 220 Lugia portal. It requires the Silver Wing and all three Kanto birds, starts a level-70 Lugia battle, and removes the portal after capture. The Route 220 event member 446 matches the target byte-for-byte. The script archive has differing member counts, so the new script at build member 1125 has no valid direct target index.
+- Full US Rev 0 build succeeded. ROM SHA-1: `f6b6607a83184ada0bfcda65207fd3b5149ce7bd`. The latest NARC audit reports 6,277/6,492 comparable changed members byte-identical (**96.69%**), with 215 valid mismatches and 32 unavailable target entries excluded. This is a byte-identity measure for changed NARC data, not the percentage of the game reconstructed. Oak's script and runtime behavior remain unverified in an emulator. Audit: `.toolchain/tmp/narc-coverage-after-oak-quests.json`.

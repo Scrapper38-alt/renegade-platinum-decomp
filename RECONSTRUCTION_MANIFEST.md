@@ -640,3 +640,12 @@ Matched the target's object records: Clowns 1 and 2 are retained as zeroed place
 ## Mew and Pastoria wish events
 
 Implemented the four-stage official Mew sequence and Pastoria's Jirachi wish interaction. Zone-event members 330, 119, and 328 match target; Route 209 member 342 differs only on Skier F's target graphics ID. Script members 429, 441, 123, and 427 remain non-identical. Full US Rev 0 ROM build SHA-1: `4cc4412a3becf67f6a2cfe96430d40bae35f738e`. Scoped changed-NARC identity: 6,276/6,492 (**96.67%**), with 216 valid mismatches and 32 unavailable target entries excluded. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-mew-events-v2.json`.
+
+
+## Professor Oak legendary quest rewards
+
+Added the postgame Oak dialogue menu for Pokédex, legendary information, and quests. Presenting Articuno, Zapdos, and Moltres awards `ITEM_POINT_CARD` (Silver Wing); presenting Raikou, Entei, and Suicune awards `ITEM_RULE_BOOK` (Rainbow Wing). Each reward is guarded by a one-time event flag. The Oak script member remains different from target, and behavior is not emulator-tested.
+
+## Route 220 Lugia portal
+
+Added the postgame portal requiring Silver Wing plus Articuno, Zapdos, and Moltres in the party, followed by a level-70 Lugia battle. The portal hides after capture. Route 220 event member 446 is byte-identical to target. The rebuilt script archive's extra entries prevent a direct valid target-index comparison for its new member. Full US Rev 0 build SHA-1: `f6b6607a83184ada0bfcda65207fd3b5149ce7bd`. Latest scoped changed-NARC byte identity: 6,277/6,492 (**96.69%**), with 215 valid mismatches and 32 unavailable target entries excluded. This is not overall game completion. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-oak-quests.json`.

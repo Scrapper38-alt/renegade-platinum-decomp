@@ -727,3 +727,8 @@ Removed the two Rock Smash objects from Snowpoint Temple B2F; the target contain
 Matched the target's object records: Clowns 1 and 2 are retained as zeroed placeholders, while Clown 3 uses the target Idol graphics and stationary movement with its hide flag and script retained. Zone-event member 2 now matches byte-for-byte; the full Jubilife map script remains non-identical. Full US Rev 0 build succeeded, SHA-1 `642a2a2e1bc5bc32b6446c0f346e7bf0c5497576`. Scoped changed-NARC byte identity is 6,268/6,492 (**96.55%**), with 224 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-jubilife-events-final.json`.
 
 - The Route 203, Pastoria City, and Route 201 Mew event records now match target; Route 209 differs only on Skier F graphics ID. All four Mew-related script archive members still differ, and no emulator test has been run.
+
+
+## Latest native build and NARC audit
+
+Professor Oak's postgame legendary quest menu and the Route 220 Lugia portal compile in a full US Rev 0 build. ROM SHA-1: `f6b6607a83184ada0bfcda65207fd3b5149ce7bd`. The latest audit found 6,277 byte-identical members out of 6,492 comparable changed NARC members (96.69%); 215 valid changed members differ and 32 invalid or unavailable target indices were excluded. The Route 220 event member 446 matches exactly. Oak's script and Lugia script behavior have not been tested in an emulator; the new Lugia script member has no direct target index because the archive member counts differ. Audit: `.toolchain/tmp/narc-coverage-after-oak-quests.json`.

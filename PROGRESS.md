@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `103ce0861c03d65f6d2b9dea5bef3e4c9d2b0691`.
+- Current full US Rev 0 ROM build SHA-1: `6fa4fa1f55b15fc83d4d0a43e84cc8f2a3defba9`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -730,3 +730,7 @@ Added the hidden Ace Trainer at `(378,220)`, local ID 17 and script slot 17 unde
 ## Iron Island Riley exterior battle
 
 Replaced the vanilla exterior HM04 gift with the reference script's battle against trainer 970 Riley, followed by party healing and his departure into the cave. The imported dialogue and reference trainer team are used. Target script entry 3 contains the battle and heal sequence and does not award HM04; the target's actual HM04 acquisition remains unresolved and must be reconstructed. The whole script member is still non-identical and runtime is untested. Full US Rev 0 build succeeded, SHA-1 `103ce0861c03d65f6d2b9dea5bef3e4c9d2b0691`. Scoped changed-NARC identity remains 6,264/6,492 (**96.49%**), with 228 mismatches and 32 unavailable target entries excluded; this is not overall completion. Audit: `.toolchain/tmp/narc-coverage-after-iron-riley.json`.
+
+## Riley HM04 gift after Galactic battle
+
+Replaced the original Riolu Egg gift flow with the target script's HM04 gift after the Galactic battle in Iron Island B2F. It uses imported text 23–24 and preserves the target's four flag operations and follower state update, including raw target flag `0x08B3` (symbolically `FLAG_DEFEATED_TRAINER_ELITE_FOUR_BERTHA_REMATCH`). The target script's apparent flag reuse needs further behavior analysis. The old egg helper code remains unreachable from the gift entry. Full script member remains different and runtime is untested. US Rev 0 build succeeded, SHA-1 `6fa4fa1f55b15fc83d4d0a43e84cc8f2a3defba9`. Changed-NARC byte identity remains 6,264/6,492 (**96.49%**); 228 mismatches and 32 unavailable target entries excluded. This metric is not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-riley-hm.json`.

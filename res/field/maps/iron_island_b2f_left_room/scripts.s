@@ -230,11 +230,19 @@ IronIslandB2FLeftRoom_PlayerRileyFaceEachOtherZ41:
     Return
 
 IronIslandB2FLeftRoom_WouldYouTakeEgg:
-    Message IronIslandB2FLeftRoom_Text_WouldYouTakeEgg
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, IronIslandB2FLeftRoom_AcceptedEgg
-    GoToIfEq VAR_RESULT, MENU_NO, IronIslandB2FLeftRoom_RefusedEgg
-    End
+    Message IronIslandB2FLeftRoom_Text_Imported_023
+    SetVar VAR_0x8004, ITEM_HM04
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag FLAG_HIDE_IRON_ISLAND_B2F_LEFT_ROOM_RILEY
+    SetFlag FLAG_RECEIVED_RIOLU_EGG_FROM_RILEY
+    SetFlag FLAG_DEFEATED_TRAINER_ELITE_FOUR_BERTHA_REMATCH
+    ClearFlag FLAG_COULD_NOT_RECEIVE_RIOLU_EGG
+    SetVar VAR_IRON_ISLAND_B2F_LEFT_ROOM_FOLLOWER_RILEY_STATE, 2
+    Message IronIslandB2FLeftRoom_Text_Imported_024
+    WaitButton
+    CloseMessage
+    Return
 
 IronIslandB2FLeftRoom_AcceptedEgg:
     GetPartyCount VAR_RESULT

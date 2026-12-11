@@ -1949,5 +1949,30 @@
     },
     "runtime_verified": false,
     "summary": "Removed the extra Barry event object; Survival Area event member 429 now matches byte-for-byte."
+  },
+  "latest_oreburgh_gate_type_master_batch": {
+    "name": "Oreburgh Gate 1F Ground-Type Master",
+    "source_files": [
+      "res/field/maps/oreburgh_gate_1f/events.json",
+      "res/field/maps/oreburgh_gate_1f/scripts.s"
+    ],
+    "event_member": 251,
+    "target_event_bytes": 196,
+    "rebuilt_event_bytes": 196,
+    "event_member_exact": true,
+    "script_member": 279,
+    "target_script_bytes": 488,
+    "rebuilt_script_bytes": 424,
+    "script_member_exact": false,
+    "full_rom_build_sha1": "45f3ccc3f3a979cf7e2c6d17d7019641bb01ef22",
+    "narc_comparison": {
+      "matched_members": 6312,
+      "compared_members": 6492,
+      "percent": 97.23,
+      "mismatched_members": 180,
+      "excluded_unavailable_target_members": 32
+    },
+    "runtime_verified": false,
+    "summary": "Aligned Oreburgh Gate 1F event data and implemented the Ground-Type Master challenge and Earth Plate reward; script remains non-identical."
   }
 }

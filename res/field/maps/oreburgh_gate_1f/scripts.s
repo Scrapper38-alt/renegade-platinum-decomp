@@ -6,6 +6,7 @@
     ScriptEntry OreburghGate1F_OnTransition
     ScriptEntry OreburghGate1F_Hiker
     ScriptEntry OreburghGate1F_CoordEvent_Hiker
+    ScriptEntry OreburghGate1F_GroundTypeMaster
     ScriptEntryEnd
 
 OreburghGate1F_OnTransition:
@@ -56,6 +57,68 @@ OreburghGate1F_CoordEvent_Hiker:
     CallCommonScript CommonScript_AddItemQuantity
     Call OreburghGate1F_SetFlagReceivedHM06
     Message OreburghGate1F_Text_ThatHMContainsRockSmash
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+OreburghGate1F_GroundTypeMaster:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet 0x08E4, OreburghGate1F_GroundTypeMasterRepeat
+    Message OreburghGate1F_Text_Imported_003
+    GetPartyCount VAR_0x8004
+    GoToIfNe VAR_0x8004, 1, OreburghGate1F_GroundTypeMasterInvalidTeam
+    GetPartyMonType VAR_0x8004, VAR_0x8005, 0
+    GoToIfEq VAR_0x8004, TYPE_GROUND, OreburghGate1F_GroundTypeMasterReady
+    GoToIfEq VAR_0x8005, TYPE_GROUND, OreburghGate1F_GroundTypeMasterReady
+
+OreburghGate1F_GroundTypeMasterInvalidTeam:
+    Message OreburghGate1F_Text_Imported_004
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+OreburghGate1F_GroundTypeMasterReady:
+    Message OreburghGate1F_Text_Imported_005
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, OreburghGate1F_GroundTypeMasterDeclined
+    CloseMessage
+    Message OreburghGate1F_Text_Imported_006
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1041_DEXTER
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, OreburghGate1F_GroundTypeMasterLost
+    Message OreburghGate1F_Text_Imported_007
+    SetVar VAR_0x8004, ITEM_EARTH_PLATE
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag 0x08E4
+    GoTo OreburghGate1F_GroundTypeMasterThankYou
+
+OreburghGate1F_GroundTypeMasterDeclined:
+    Message OreburghGate1F_Text_Imported_010
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+OreburghGate1F_GroundTypeMasterRepeat:
+OreburghGate1F_GroundTypeMasterThankYou:
+    Message OreburghGate1F_Text_Imported_009
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+OreburghGate1F_GroundTypeMasterLost:
+    ReturnToField
+    FadeScreen FADE_SCREEN_CMD_STEPS, FADE_SCREEN_SPEED_MEDIUM, 1, COLOR_BLACK
+    WaitFadeScreen
+    HealParty
+    Message OreburghGate1F_Text_Imported_008
     WaitButton
     CloseMessage
     ReleaseAll

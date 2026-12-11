@@ -1,5 +1,11 @@
 # Reconstruction Progress
 
+## Oreburgh Gate 1F: Ground-Type Master
+
+- Oreburgh Gate 1F now matches the target event layout: the eight extra Rock Smash objects were removed, Picnicker Diana and Camper Curtis were aligned, and the hidden Ground-Type Master was added. Event member 251 matches all 196 target bytes.
+- Added the one-Ground-type party challenge against Renegade trainer 1041 Dexter, the Earth Plate reward, and the repeat/decline/loss dialogue paths. Script member 279 remains different (424 built bytes vs. 488 target bytes); emulator behavior is untested.
+- Full US Rev 0 build succeeded, SHA-1 `45f3ccc3f3a979cf7e2c6d17d7019641bb01ef22`. Scoped changed-NARC identity is 6,312/6,492 (**97.23%**); 180 members differ and 32 unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion or full-ROM identity. Audit: `.toolchain/tmp/narc-coverage-after-oreburgh-gate-type-master.json`.
+
 ## Survival Area: zusätzliches Rivalenobjekt entfernt
 
 - Das Referenzarchiv enthält kein Barry-Objekt in Survival Area. Das überschüssige lokale Objekt wurde entfernt; Eventmitglied 429 stimmt nun bytegenau mit 468/468 Bytes überein.

@@ -433,7 +433,7 @@
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
     "raw_inventory": "../reference-material/rom-diff/clean-vs-renegade.json",
     "narc_member_inventory": "../reference-material/rom-diff/narc-members.json",
-    "summary": "Exact Veilstone City Gym script reconstruction; member 137 matches all 451 target bytes.",
+    "summary": "Exact Pastoria City Gym script reconstruction; member 125 matches all 481 target bytes, including the HM07 x1 reward.",
     "changed_paths": [
       "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "battle/graphic/pl_batt_obj.narc",
@@ -472,7 +472,7 @@
       "Some NARC files have invalid declared section/FAT bounds; scr_seq.narc declares a GMIF section 154 bytes longer than the actual section; its 1,124 FAT entries were still parsed.",
       "FAT ID differences include path/ID shifts caused by one missing path; do not treat all changed FAT entries as changed game content."
     ],
-    "audit": ".toolchain/tmp/narc-coverage-after-veilstone-gym-script.json"
+    "audit": ".toolchain/tmp/narc-coverage-after-pastoria-gym-script.json"
   },
   "current_comparison": {
     "target_rom": "../reference-material/reference-roms/Renegade Platinum v1.3.0 Complete US Rev 0.nds",
@@ -522,20 +522,20 @@
     "full_rom_build": false,
     "rom_sha1": null,
     "compared_members": 6492,
-    "matched_members": 6338,
-    "mismatched_members": 154,
+    "matched_members": 6339,
+    "mismatched_members": 153,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.63,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-veilstone-gym-script.json",
+    "percent": 97.64,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-pastoria-gym-script.json",
     "note": "Current artifact is a changed-NARC member comparison, not a complete ROM comparison. The existing .nds output predates the latest sources; the current full build fails in the SDK precompiled-header target."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh scr_seq.narc rebuild and three-way member audit after exact Veilstone City Gym script reconstruction.",
-    "matched_members": 6338,
+    "scope": "Fresh scr_seq.narc rebuild and three-way member audit after exact Pastoria City Gym script reconstruction.",
+    "matched_members": 6339,
     "target_changed_members_compared": 6492,
-    "percent": 97.63,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 154 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.64,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 153 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "Route 216 weather roadblock workers",
@@ -2683,5 +2683,33 @@
     "runtime_verified": false,
     "audit": ".toolchain/tmp/narc-coverage-after-veilstone-gym-script.json",
     "summary": "Veilstone City Gym script member 137 now matches the complete 451-byte target payload."
+  },
+  "latest_pastoria_city_gym_script_batch": {
+    "name": "Pastoria City Gym native script exact reconstruction",
+    "source_files": [
+      "res/field/maps/pastoria_city_gym/scripts.s"
+    ],
+    "script_member": 125,
+    "target_script_bytes": 481,
+    "rebuilt_script_bytes": 481,
+    "script_member_exact": true,
+    "reward": "ITEM_HM07 x1 (Waterfall)",
+    "changes": [
+      "Moved reward, bag-full, repeat and loss handlers after Gym Guide and Gym Statue entry scripts.",
+      "Removed the unreachable End after the successful reward jump.",
+      "Renamed reward helpers to HM07 and changed reward from TM55 x99 to HM07 x1, matching target bytes."
+    ],
+    "persistent_flag": "FLAG_RECEIVED_WAKE_TM55",
+    "narc_comparison": {
+      "matched_members": 6339,
+      "compared_members": 6492,
+      "percent": 97.64,
+      "mismatched_members": 153,
+      "excluded_unavailable_target_members": 32
+    },
+    "full_rom_build": false,
+    "runtime_verified": false,
+    "audit": ".toolchain/tmp/narc-coverage-after-pastoria-gym-script.json",
+    "summary": "Pastoria City Gym script member 125 matches all 481 target bytes and reproduces the HM07 x1 reward."
   }
 }

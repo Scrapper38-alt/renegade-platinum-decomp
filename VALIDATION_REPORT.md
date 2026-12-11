@@ -2,8 +2,8 @@
 
 ## Current status
 
-- The latest `scr_seq.narc` rebuild and audit report 6,338/6,492 comparable changed members byte-identical (**97.63%**); 154 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion or whole-ROM identity. Oreburgh City Middle House script member 64 matches all 323 target bytes; Oreburgh City Gym script member 52 matches all 401 target bytes; Veilstone City Gym script member 137 matches all 451 target bytes.
-- A full ROM build was attempted after the archive rebuild but failed while compiling the NitroSDK precompiled header: the target invokes host `gcc` with CodeWarrior-only flags. The existing `.nds` output predates this source change. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-gym-script.json`.
+- The latest `scr_seq.narc` rebuild and audit report 6,339/6,492 comparable changed members byte-identical (**97.64%**); 153 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion or whole-ROM identity. Oreburgh City Middle House script member 64 matches all 323 target bytes; Oreburgh City Gym script member 52 matches all 401 target bytes; Veilstone City Gym script member 137 matches all 451 target bytes; Pastoria City Gym script member 125 matches all 481 target bytes and now gives the target HM07 reward.
+- A full ROM build was attempted after the archive rebuild but failed while compiling the NitroSDK precompiled header: the target invokes host `gcc` with CodeWarrior-only flags. The existing `.nds` output predates this source change. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-pastoria-gym-script.json`.
 
 ## Completed
 
@@ -29,7 +29,7 @@
 
 - Solaceon Ruins Room 1 Psychic Master script member 250 now matches byte-for-byte (271/271 bytes), including the Mind Plate, repeat flag `0x08EB`, and party healing after a loss.
 
-- At earlier checkpoints the audit was 6,335/6,492 (97.58%), 6,336/6,492 (97.60%), and 6,337/6,492 (97.61%); the current audit is documented above.
+- At earlier checkpoints the audit was 6,335/6,492 (97.58%), 6,336/6,492 (97.60%), 6,337/6,492 (97.61%), and 6,338/6,492 (97.63%); the current audit is documented above.
 
 - Mt. Coronet 1F North Room 2 script member 233 now matches byte-for-byte (116/116 bytes). The dynamic Iceberg Ruins warp follows the target checks for Relicanth, Wailord, and `FLAG_GALACTIC_LEFT_LAKE_VALOR`; the Regi-ruins state reset remains. The fresh changed-NARC audit is 6,328/6,492 (**97.47%**), with 164 mismatches and 32 unavailable target entries excluded. This remains a NARC payload identity metric only. Map script archive rebuilt; full-ROM build and emulator validation remain outstanding. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-north-ruins-exact.json`.
 

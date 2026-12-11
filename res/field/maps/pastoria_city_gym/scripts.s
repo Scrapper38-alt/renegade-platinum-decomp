@@ -68,41 +68,7 @@ PastoriaGym_Wake:
     SetFlag FLAG_BLOCK_PASTORIA_CITY_CROAGUNK_EVENT
     CreateJournalEvent LOCATION_EVENT_BEAT_GYM_LEADER, MAP_HEADER_PASTORIA_CITY_GYM, TRAINER_LEADER_WAKE
     Message PastoriaGym_Text_WakeExplainFenBadge
-    GoTo PastoriaGym_WakeTryGiveTM55
-    End
-
-PastoriaGym_WakeTryGiveTM55:
-    SetVar VAR_0x8004, ITEM_TM55
-    SetVar VAR_0x8005, 99
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, PastoriaGym_WakeCannotGiveTM55
-    CallCommonScript CommonScript_AddItemQuantity
-    SetFlag FLAG_RECEIVED_WAKE_TM55
-    BufferItemName 0, VAR_0x8004
-    BufferTMHMMoveName 1, VAR_0x8004
-    Message PastoriaGym_Text_WakeExplainTM55
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-PastoriaGym_WakeCannotGiveTM55:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
-    End
-
-PastoriaGym_WakeAlreadyHaveFenBadge:
-    GoToIfUnset FLAG_RECEIVED_WAKE_TM55, PastoriaGym_WakeTryGiveTM55
-    Message PastoriaGym_Text_WakeAfterbadge
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-PastoriaGym_LostBattle:
-    BlackOutFromBattle
-    ReleaseAll
-    End
+    GoTo PastoriaGym_WakeTryGiveHM07
 
 PastoriaGym_GymGuide:
     PlaySE SE_CONFIRM_sseq_3
@@ -110,14 +76,6 @@ PastoriaGym_GymGuide:
     FacePlayer
     GoToIfBadgeAcquired BADGE_ID_FEN, PastoriaGym_GymGuideAfterBadge
     Message PastoriaGym_Text_GymGuideBeforebadge
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-PastoriaGym_GymGuideAfterBadge:
-    BufferPlayerName 0
-    Message PastoriaGym_Text_GymGuideAfterbadge
     WaitButton
     CloseMessage
     ReleaseAll
@@ -135,6 +93,41 @@ PastoriaGym_GymStatue:
     ReleaseAll
     End
 
+PastoriaGym_WakeAlreadyHaveFenBadge:
+    GoToIfUnset FLAG_RECEIVED_WAKE_TM55, PastoriaGym_WakeTryGiveHM07
+    Message PastoriaGym_Text_WakeAfterbadge
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PastoriaGym_LostBattle:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+PastoriaGym_WakeTryGiveHM07:
+    SetVar VAR_0x8004, ITEM_HM07
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, PastoriaGym_WakeCannotGiveHM07
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag FLAG_RECEIVED_WAKE_TM55
+    BufferItemName 0, VAR_0x8004
+    BufferTMHMMoveName 1, VAR_0x8004
+    Message PastoriaGym_Text_WakeExplainTM55
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PastoriaGym_GymGuideAfterBadge:
+    BufferPlayerName 0
+    Message PastoriaGym_Text_GymGuideAfterbadge
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 PastoriaGym_GymStatueAfterBadge:
     BufferRivalName 0
     BufferPlayerName 1
@@ -145,4 +138,8 @@ PastoriaGym_GymStatueAfterBadge:
     ReleaseAll
     End
 
-    .balign 4, 0
+PastoriaGym_WakeCannotGiveHM07:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End

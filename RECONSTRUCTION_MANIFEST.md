@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full ROM: US Rev 0 SHA-1 `fcbdec85ff801abf296076902ad413a5c2b56c32`. Fresh scoped changed-NARC byte identity is 6,295/6,492 (96.97%); this measures NARC payload identity only, not overall implementation completion. 197 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Route 212 South event member 357 matches all 1,684 target bytes with Crasher Wake and the coordinate trigger; script member 457 remains 615 bytes vs. 828 target bytes. Route 206 Cycling Road South Gate event member 337 and Route 204 North event member 332 also match exactly. Runtime behavior is unverified.
+Latest full ROM: US Rev 0 SHA-1 `62634902d9e787a100329affc71352b0c2f93806`. Fresh scoped changed-NARC byte identity is 6,296/6,492 (96.98%); this measures NARC payload identity only, not overall implementation completion. 196 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Route 207 event member 339 now matches all 1,140 target bytes; its script member 438 remains different. Route 212 South event member 357 matches all 1,684 target bytes, while script member 457 remains shorter than target. Route 206 Cycling Road South Gate event member 337 and Route 204 North event member 332 also match exactly. Runtime behavior is unverified.
 
 ## Baseline and references
 

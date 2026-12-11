@@ -11,9 +11,9 @@
     ScriptEntry Route207_ArrowSignpostMtCoronet
     ScriptEntry Route207_ArrowSignpostOreburghCity
     ScriptEntry Route207_TrainerTipsSignpost
+    ScriptEntry Route207_Psychic
+    ScriptEntry Route207_PsychicDistress
     ScriptEntry RenegadeHoneyTree_route_207
-    ScriptEntry Route207_Unused9
-    ScriptEntry Route207_Unused10
     ScriptEntry Route207_RockMaster
     ScriptEntryEnd
 
@@ -146,21 +146,7 @@ Route207_Dummy3:
     End
 
 Route207_CyclistM:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfSet FLAG_RECEIVED_BICYCLE, Route207_ChangeGearTakeARun
-    Message Route207_Text_ThatSlopesTooSlippery
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route207_ChangeGearTakeARun:
-    Message Route207_Text_ChangeGearTakeARun
-    WaitButton
-    CloseMessage
-    ReleaseAll
+    NPCMessage Route207_Text_Imported_014
     End
 
 Route207_ArrowSignpostMtCoronet:
@@ -175,10 +161,18 @@ Route207_TrainerTipsSignpost:
     ShowScrollingSign Route207_Text_TrainerTipsImmobilizedIfAsleepOrParalyzed
     End
 
-Route207_Unused9:
+Route207_Psychic:
+    NPCMessage Route207_Text_Imported_015
     End
 
-Route207_Unused10:
+Route207_PsychicDistress:
+    LockAll
+    FacePlayer
+    Message Route207_Text_Imported_017
+    WaitButton
+    CloseMessage
+    SetVar VAR_UNUSED_0x40C9, 1
+    ReleaseAll
     End
 
 Route207_RockMaster:

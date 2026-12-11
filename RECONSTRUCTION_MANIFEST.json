@@ -539,46 +539,46 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "fcbdec85ff801abf296076902ad413a5c2b56c32",
+    "rom_sha1": "62634902d9e787a100329affc71352b0c2f93806",
     "compared_members": 6492,
-    "matched_members": 6295,
-    "mismatched_members": 197,
+    "matched_members": 6296,
+    "mismatched_members": 196,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 96.97,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route212-wake.json",
+    "percent": 96.98,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route207-psychic.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build fcbdec85ff801abf296076902ad413a5c2b56c32 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6295,
+    "scope": "Fresh US Rev 0 build 62634902d9e787a100329affc71352b0c2f93806 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6296,
     "target_changed_members_compared": 6492,
-    "percent": 96.97,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 197 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.98,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 196 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Route 212 South Crasher Wake scene",
+    "name": "Route 207 Psychic and Cycling Road event",
     "source_files": [
-      "res/field/maps/route_212_south/events.json",
-      "res/field/maps/route_212_south/scripts.s"
+      "res/field/maps/route_207/events.json",
+      "res/field/maps/route_207/scripts.s"
     ],
-    "zone_event_archive_member": 357,
-    "zone_event_target_bytes": 1684,
-    "zone_event_rebuilt_bytes": 1684,
+    "zone_event_archive_member": 339,
+    "zone_event_target_bytes": 1140,
+    "zone_event_rebuilt_bytes": 1140,
     "zone_event_member_exact": true,
-    "script_archive_member": 457,
-    "script_target_bytes": 828,
-    "script_rebuilt_bytes": 615,
+    "script_archive_member": 438,
+    "script_target_bytes": 1316,
+    "script_rebuilt_bytes": 1144,
     "script_member_exact": false,
-    "full_rom_build_sha1": "fcbdec85ff801abf296076902ad413a5c2b56c32",
+    "full_rom_build_sha1": "62634902d9e787a100329affc71352b0c2f93806",
     "narc_comparison": {
-      "matched_members": 6295,
+      "matched_members": 6296,
       "compared_members": 6492,
-      "percent": 96.97,
-      "mismatched_members": 197
+      "percent": 96.98,
+      "mismatched_members": 196
     },
     "runtime_verified": false,
-    "summary": "Added Crasher Wake at Route 212 South and a one-time coordinate-triggered scene using the target event coordinates, variable, dialogue, and hide flag. Event member 357 is byte-identical. Script member 457 still differs and its 615-byte implementation is shorter than the 828-byte target."
+    "summary": "Recreated Route 207 counterpart/cyclist records, added the Psychic object and coordinate callback, and aligned local script IDs for the Honey Tree and Rock Master. Event member 339 is byte-identical. The full Psychic/Kadabra story and script member 438 remain unverified and non-identical."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",

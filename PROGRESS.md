@@ -1,3 +1,7 @@
+## Route 218 Tor nach Jubelstadt: zehn Dive Balls zum Old Rod
+
+Der Fischer vergibt jetzt zusätzlich zehn Dive Balls mit dem Old Rod und verwendet den vorhandenen Zieltext dazu. Die Routinen wurden in Zielreihenfolge angeordnet; Skriptmitglied 475 stimmt mit 214/214 Bytes bytegenau überein. NARC-Byteidentität: **6.327/6.492 (97,46 %)**; 165 Abweichungen und 32 ungültige oder nicht verfügbare Zielmitglieder bleiben. Karten-Skriptarchiv erfolgreich gebaut; vollständiger ROM-Build und Emulatorprüfung sind offen. Audit: `.toolchain/tmp/narc-coverage-after-route218-diving-balls-exact.json`.
+
 ## Solaceon Ruins, Raum 2: Choice-Scarf-Geschenk und Skriptmitglied bytegenau
 
 Der Hiker gibt jetzt den in der offiziellen Dokumentation angegebenen Choice Scarf statt eines Green Shard. Die Handler stehen in der Referenzreihenfolge; außerdem entfiel ein unerreichbarer `End` nach einem unbedingten Sprung. Skriptmitglied 253 stimmt mit 216/216 Bytes bytegenau überein. NARC-Byteidentität: **6.326/6.492 (97,44 %)**; 166 Abweichungen und 32 ungültige oder nicht verfügbare Zielmitglieder bleiben. Karten-Skriptarchiv erfolgreich gebaut; vollständiger ROM-Build und Emulatorprüfung sind offen. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-ruins-script-correction.json`.

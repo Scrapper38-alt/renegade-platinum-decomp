@@ -31,6 +31,25 @@ Route218GateToJubilifeCity_DidYouNeedTips:
     GoToIfEq VAR_RESULT, MENU_NO, Route218GateToJubilifeCity_FishingTwiceTheFun
     End
 
+Route218GateToJubilifeCity_AcceptOldRod:
+    BufferItemName 0, VAR_0x8004
+    Message Route218GateToJubilifeCity_Text_HereYouGo
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    Message Route218GateToJubilifeCity_Text_Imported_007
+    SetVar VAR_0x8004, ITEM_DIVE_BALL
+    SetVar VAR_0x8005, 10
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag FLAG_RECEIVED_OLD_ROD
+    GoTo Route218GateToJubilifeCity_DidYouNeedTips
+
+Route218GateToJubilifeCity_RefuseOldRod:
+    Message Route218GateToJubilifeCity_Text_YouDontLikeToFish
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 Route218GateToJubilifeCity_ExplainFishing:
     Message Route218GateToJubilifeCity_Text_ExplainFishing
     WaitButton
@@ -44,20 +63,3 @@ Route218GateToJubilifeCity_FishingTwiceTheFun:
     CloseMessage
     ReleaseAll
     End
-
-Route218GateToJubilifeCity_RefuseOldRod:
-    Message Route218GateToJubilifeCity_Text_YouDontLikeToFish
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route218GateToJubilifeCity_AcceptOldRod:
-    BufferItemName 0, VAR_0x8004
-    Message Route218GateToJubilifeCity_Text_HereYouGo
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_AddItemQuantity
-    SetFlag FLAG_RECEIVED_OLD_ROD
-    GoTo Route218GateToJubilifeCity_DidYouNeedTips
-
-    .balign 4, 0

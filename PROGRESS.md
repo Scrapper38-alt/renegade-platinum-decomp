@@ -1,3 +1,7 @@
+## Solaceon Ruins, Raum 2: Choice-Scarf-Geschenk und Skriptmitglied bytegenau
+
+Der Hiker gibt jetzt den in der offiziellen Dokumentation angegebenen Choice Scarf statt eines Green Shard. Die Handler stehen in der Referenzreihenfolge; außerdem entfiel ein unerreichbarer `End` nach einem unbedingten Sprung. Skriptmitglied 253 stimmt mit 216/216 Bytes bytegenau überein. NARC-Byteidentität: **6.326/6.492 (97,44 %)**; 166 Abweichungen und 32 ungültige oder nicht verfügbare Zielmitglieder bleiben. Karten-Skriptarchiv erfolgreich gebaut; vollständiger ROM-Build und Emulatorprüfung sind offen. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-ruins-script-correction.json`.
+
 ## Canalave City Southeast House: Skriptmitglied bytegenau
 
 Die Lass-Handler-Routine steht jetzt vor den Hilfsroutinen des Ass-Trainers, wie in der Referenz. Die abschließenden drei Füllbytes wurden entfernt; Skriptmitglied 45 stimmt mit 121/121 Bytes bytegenau überein. NARC-Byteidentität: **6.324/6.492 (97,41 %)**, 168 Abweichungen und 32 ungültige oder nicht verfügbare Zielmitglieder ausgeschlossen. Das ist weiterhin ausschließlich ein Vergleich geänderter NARC-Mitglieder. Karten-Skriptarchiv erfolgreich gebaut; vollständiger ROM-Build und Emulatorprüfung sind offen. Audit: `.toolchain/tmp/narc-coverage-after-canalave-southeast-script-exact.json`.

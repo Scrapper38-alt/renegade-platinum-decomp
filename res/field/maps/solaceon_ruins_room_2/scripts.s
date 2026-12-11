@@ -20,9 +20,11 @@ SolaceonRuinsRoom2_Hiker:
     ReleaseAll
     End
 
-SolaceonRuinsRoom2_PlayerHasHMDefog:
-    Message SolaceonRuinsRoom2_Text_HMDefogInRuins2
-    GoTo SolaceonRuinsRoom2_AskLoanHMDefog
+SolaceonRuinsRoom2_IveFinallyGotDefog:
+    Message SolaceonRuinsRoom2_Text_IveFinallyGotDefog
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 SolaceonRuinsRoom2_AskLoanHMDefog:
@@ -34,19 +36,17 @@ SolaceonRuinsRoom2_AskLoanHMDefog:
     GoToIfEq VAR_RESULT, MENU_NO, SolaceonRuinsRoom2_DontLoanHMDefog
     End
 
+SolaceonRuinsRoom2_PlayerHasHMDefog:
+    Message SolaceonRuinsRoom2_Text_HMDefogInRuins2
+    GoTo SolaceonRuinsRoom2_AskLoanHMDefog
+
 SolaceonRuinsRoom2_LoanHMDefog:
     Message SolaceonRuinsRoom2_Text_ThanksYoureMyRescuer
-    SetVar VAR_0x8004, ITEM_GREEN_SHARD
+    SetVar VAR_0x8004, ITEM_CHOICE_SCARF
     SetVar VAR_0x8005, 1
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SolaceonRuinsRoom2_BagIsFull
     SetFlag FLAG_RECEIVED_SOLACEON_RUINS_ROOM_2_GREEN_SHARD
     CallCommonScript CommonScript_AddItemQuantityNoLineFeed
-    CloseMessage
-    ReleaseAll
-    End
-
-SolaceonRuinsRoom2_BagIsFull:
-    CallCommonScript CommonScript_BagIsFull
     CloseMessage
     ReleaseAll
     End
@@ -59,9 +59,8 @@ SolaceonRuinsRoom2_DontLoanHMDefog:
     ReleaseAll
     End
 
-SolaceonRuinsRoom2_IveFinallyGotDefog:
-    Message SolaceonRuinsRoom2_Text_IveFinallyGotDefog
-    WaitButton
+SolaceonRuinsRoom2_BagIsFull:
+    CallCommonScript CommonScript_BagIsFull
     CloseMessage
     ReleaseAll
     End

@@ -629,3 +629,8 @@ Restored the target object order and swapped Tristan and Natalie to the target c
 ## Snowpoint Temple B2F event cleanup
 
 Removed the two Rock Smash objects from Snowpoint Temple B2F; the target contains no objects and retains both warp records. Zone-event member 269 now matches byte-for-byte. Full US Rev 0 build succeeded, SHA-1 `4c3b7bbb946163afce94be0261eacdbd0e2d9cc4`. Scoped changed-NARC byte identity is 6,267/6,492 (**96.53%**), with 225 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-temple-b2f-events.json`.
+
+
+## Jubilife City clown event reconstruction
+
+Matched the target's object records: Clowns 1 and 2 are retained as zeroed placeholders, while Clown 3 uses the target Idol graphics and stationary movement with its hide flag and script retained. Zone-event member 2 now matches byte-for-byte; the full Jubilife map script remains non-identical. Full US Rev 0 build succeeded, SHA-1 `642a2a2e1bc5bc32b6446c0f346e7bf0c5497576`. Scoped changed-NARC byte identity is 6,268/6,492 (**96.55%**), with 224 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-jubilife-events-final.json`.

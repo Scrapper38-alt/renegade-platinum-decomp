@@ -368,32 +368,32 @@
         {
             "id": "LOCALID_CLOWN_1",
             "graphics_id": "OBJ_EVENT_GFX_CLOWN",
-            "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+            "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_HIDE_JUBILIFE_CITY_CLOWNS_1_AND_2",
-            "script": "JubilifeCity_Clown1",
-            "initial_dir": "DIR_SOUTH",
+            "hidden_flag": "0",
+            "script": 0,
+            "initial_dir": "DIR_NORTH",
             "data": [],
-            "movement_range_x": 1,
+            "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 183,
-            "z": 769,
-            "y": 1
+            "x": 0,
+            "z": 0,
+            "y": 0
         },
         {
             "id": "LOCALID_CLOWN_2",
             "graphics_id": "OBJ_EVENT_GFX_CLOWN",
-            "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+            "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_HIDE_JUBILIFE_CITY_CLOWNS_1_AND_2",
-            "script": "JubilifeCity_Clown2",
-            "initial_dir": "DIR_SOUTH",
+            "hidden_flag": "0",
+            "script": 0,
+            "initial_dir": "DIR_NORTH",
             "data": [],
-            "movement_range_x": 1,
+            "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 143,
-            "z": 754,
-            "y": 1
+            "x": 0,
+            "z": 0,
+            "y": 0
         },
         {
             "id": "LOCALID_ACE_TRAINER_M_3",
@@ -412,8 +412,8 @@
         },
         {
             "id": "LOCALID_CLOWN_3",
-            "graphics_id": "OBJ_EVENT_GFX_CLOWN",
-            "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH_AND_EAST",
+            "graphics_id": "OBJ_EVENT_GFX_IDOL",
+            "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_HIDE_JUBILIFE_CITY_CLOWN_3",
             "script": "JubilifeCity_Clown3",
@@ -663,4 +663,3 @@
         }
     ]
 }
-

@@ -509,9 +509,9 @@
     "narc_comparison": {
       "archives_parsed": 29,
       "archives_with_member_changes": 26,
-      "matched_members": 6286,
+      "matched_members": 6287,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 206,
+      "mismatched_members": 205,
       "excluded_invalid_target_indices": 32,
       "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison; NARC payload identity only."
     },
@@ -526,7 +526,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "f84a9a15ea54c75e68de13d425bdba12a8206c5f",
+    "rom_sha1": "484a1c006ff4bdb656d6e70c5bd0bcd776b70a29",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -539,31 +539,32 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "f84a9a15ea54c75e68de13d425bdba12a8206c5f",
+    "rom_sha1": "484a1c006ff4bdb656d6e70c5bd0bcd776b70a29",
     "compared_members": 6492,
-    "matched_members": 6286,
-    "mismatched_members": 206,
+    "matched_members": 6287,
+    "mismatched_members": 205,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 96.83,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-mt-coronet-b1f.json",
+    "percent": 96.84,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-iron-island-nurse.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build f84a9a15ea54c75e68de13d425bdba12a8206c5f compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6286,
+    "scope": "Fresh US Rev 0 build 484a1c006ff4bdb656d6e70c5bd0bcd776b70a29 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6287,
     "target_changed_members_compared": 6492,
-    "percent": 96.83,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 206 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.84,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 205 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Mt. Coronet B1F target object restoration",
+    "name": "Iron Island B2F Left target nurse object",
     "source_files": [
-      "res/field/maps/mt_coronet_b1f/events.json"
+      "res/field/maps/iron_island_b2f_left_room/events.json"
     ],
-    "event_member_216_exact": true,
+    "event_member_282_exact": true,
+    "script_id": 10,
     "runtime_verified": false,
-    "summary": "Restored target object local ID 24 with the unused oven graphic, hidden flag 0x0A35, script slot 9, and target coordinates. The complete 920-byte event member matches."
+    "summary": "Restored the Pokecenter Nurse object at (31,2). Event member 282 matches all target bytes; the numeric script ID’s runtime binding is unverified."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -1450,5 +1451,36 @@
       "note": "NARC payload identity only, not total game completion."
     },
     "narc_audit": ".toolchain/tmp/narc-coverage-after-mt-coronet-b1f.json"
+  },
+  "latest_iron_island_nurse_batch": {
+    "source_files": [
+      "res/field/maps/iron_island_b2f_left_room/events.json"
+    ],
+    "event_member": {
+      "archive": "zone_event.narc",
+      "member": 282,
+      "target_bytes": 740,
+      "matches_target": true
+    },
+    "restored_object": {
+      "local_id": 17,
+      "graphics_id": "OBJ_EVENT_GFX_POKECENTER_NURSE",
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "hidden_flag": "0",
+      "script_id": 10,
+      "x": 31,
+      "z": 2
+    },
+    "runtime_tested": false,
+    "script_binding_verified": false,
+    "full_rom_rebuilt": true,
+    "rom_sha1": "484a1c006ff4bdb656d6e70c5bd0bcd776b70a29",
+    "narc_identity": {
+      "matched": 6287,
+      "comparable": 6492,
+      "percent": 96.84,
+      "note": "NARC payload identity only, not total game completion."
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-iron-island-nurse.json"
   }
 }

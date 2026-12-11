@@ -806,3 +806,9 @@ The full US Rev 0 build succeeds with the postgame GS Ball pickup at Celestic To
 - Restored target object local ID 24 with unused oven graphic, west/east wandering movement, flag `0x0A35`, script slot 9, and target coordinates `(22,36)`. Zone-event member 216 matches the complete 920-byte target member.
 - Full US Rev 0 build succeeded; SHA-1 `f84a9a15ea54c75e68de13d425bdba12a8206c5f`. Fresh changed-NARC identity is 6,286/6,492 (96.83%), with 206 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-b1f.json`.
 - Runtime behavior was not tested in an emulator.
+
+## Iron Island B2F Left nurse object
+
+- Restored the target Pokecenter Nurse record at local ID 17, coordinates `(31,2)`, and script ID 10. Zone-event member 282 matches the complete 740-byte target member.
+- Full US Rev 0 build succeeded; SHA-1 `484a1c006ff4bdb656d6e70c5bd0bcd776b70a29`. Fresh changed-NARC identity is 6,287/6,492 (96.84%), with 205 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-nurse.json`.
+- The script ID binding and emulator behavior have not been verified.

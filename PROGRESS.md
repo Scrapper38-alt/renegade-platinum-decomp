@@ -883,3 +883,8 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Restored object local ID 24 at `(22,36)` with target graphics, movement, hide flag, and script slot. Zone-event member 216 matches all 920 target bytes.
 - Full US Rev 0 build succeeded; SHA-1 `f84a9a15ea54c75e68de13d425bdba12a8206c5f`. Fresh changed-NARC byte identity is 6,286/6,492 (**96.83%**); 206 valid mismatches remain and 32 unavailable target entries are excluded. This is not a whole-game completion percentage. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-b1f.json`.
+
+## Latest batch: Iron Island B2F Left nurse object
+
+- Restored the target Nurse object at local ID 17 and `(31,2)`; the 740-byte zone-event member 282 matches exactly. The numeric event script ID is 10; its runtime binding remains unverified.
+- Full US Rev 0 build succeeded; SHA-1 `484a1c006ff4bdb656d6e70c5bd0bcd776b70a29`. Fresh changed-NARC byte identity is 6,287/6,492 (**96.84%**); 205 valid mismatches remain and 32 unavailable target entries are excluded. This is not a whole-game completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-nurse.json`.

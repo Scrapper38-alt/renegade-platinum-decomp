@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full ROM: US Rev 0 SHA-1 `f84a9a15ea54c75e68de13d425bdba12a8206c5f`. Fresh scoped changed-NARC byte identity is 6,286/6,492 (96.83%); this measures NARC payload identity only, not overall implementation completion. The Eterna Forest Outside events and scripts are included in this build. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified.
+Latest full ROM: US Rev 0 SHA-1 `484a1c006ff4bdb656d6e70c5bd0bcd776b70a29`. Fresh scoped changed-NARC byte identity is 6,287/6,492 (96.84%); this measures NARC payload identity only, not overall implementation completion. The Eterna Forest Outside events and scripts are included in this build. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified.
 
 ## Baseline and references
 
@@ -694,3 +694,8 @@ Removed the extra Strength Boulder object, which is absent from the reference ma
 ## Mt. Coronet B1F event restoration
 
 Restored target object local ID 24 with graphics `OBJ_EVENT_GFX_OVEN_UNUSED`, movement `MOVEMENT_TYPE_WANDER_WEST_AND_EAST`, hidden flag `FLAG_UNK_0x0A35`, script slot 9, and coordinates `(22,36)`. Zone-event member 216 now matches all 920 target bytes. Full US Rev 0 build SHA-1: `f84a9a15ea54c75e68de13d425bdba12a8206c5f`. Fresh changed-NARC payload identity is 6,286/6,492 (**96.83%**), with 206 valid mismatches and 32 unavailable target entries excluded. This is NARC byte identity, not overall completion. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-b1f.json`.
+
+
+## Iron Island B2F Left nurse object
+
+Restored the target Pokecenter Nurse object at local ID 17 and coordinates `(31,2)`, with target event script ID 10. Zone-event member 282 matches all 740 target bytes. Full US Rev 0 build SHA-1: `484a1c006ff4bdb656d6e70c5bd0bcd776b70a29`. Fresh changed-NARC payload identity is 6,287/6,492 (**96.84%**), with 205 valid mismatches and 32 unavailable target entries excluded. This is NARC byte identity, not overall completion. The script ID binding and runtime interaction are unverified. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-nurse.json`.

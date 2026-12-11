@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "dce186a94e0ccd4ec4e1d86c119b8f9f10397449",
-      "build": "Full US Rev 0 build succeeded after adding the Old Chateau back middle east room ghost interaction."
+      "sha1": "83d647b88aed36e3a8bb0a58476b39a2fa96ce6c",
+      "build": "Full US Rev 0 build succeeded after implementing the Old Chateau back middle east room one-time Gengar encounter."
     }
   },
   "categories": [
@@ -1064,15 +1064,15 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-oldchateau-ghost-bgevent-final3.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-oldchateau-gengar-exact-event.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
-    "matched_members": 6305,
-    "mismatched_members": 187,
+    "matched_members": 6306,
+    "mismatched_members": 186,
     "excluded_unavailable_target_members": 32,
-    "percent": 97.12,
+    "percent": 97.13,
     "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion.",
-    "build_sha1": "dce186a94e0ccd4ec4e1d86c119b8f9f10397449",
+    "build_sha1": "83d647b88aed36e3a8bb0a58476b39a2fa96ce6c",
     "compared_members": 6492
   },
   "latest_veilstone_deoxys_batch": {
@@ -1855,5 +1855,31 @@
     },
     "runtime_verified": false,
     "summary": "Added the target-facing background interaction at (12,2), its ghost dialogue (Jubilife message 110), and New Moon Island state handling. The 20-byte BG event record matches target exactly; the handler differs only in the conditional branch displacement because the target jumps into a later shared path. The target coordinate event at (13,7), fourth script handler, and remaining script layout are still unresolved."
+  },
+  "latest_old_chateau_gengar_batch": {
+    "name": "Old Chateau one-time Gengar encounter",
+    "source_files": [
+      "res/field/maps/old_chateau_back_middle_east_room/events.json",
+      "res/field/maps/old_chateau_back_middle_east_room/scripts.s"
+    ],
+    "event_member": 291,
+    "target_event_bytes": 128,
+    "rebuilt_event_bytes": 128,
+    "event_member_exact": true,
+    "script_member": 339,
+    "target_script_bytes": 240,
+    "rebuilt_script_bytes": 220,
+    "script_member_exact": false,
+    "target_mechanics": "Interact with glowing-red-eyes painting; leave the room to encounter level-20 Gengar once.",
+    "implemented_mechanics": "Painting interaction state/message, north-facing BG event, exit coord trigger, level-20 Gengar battle, and one-time state update on win or blackout.",
+    "full_rom_build_sha1": "83d647b88aed36e3a8bb0a58476b39a2fa96ce6c",
+    "narc_comparison": {
+      "matched_members": 6306,
+      "compared_members": 6492,
+      "percent": 97.13,
+      "mismatched_members": 186
+    },
+    "runtime_verified": false,
+    "summary": "Restored the painting BG event and the exit coordinate event; zone-event member 291 matches all 128 target bytes. Native handlers implement the documented one-time Gengar encounter. Script member 339 remains 220 bytes vs. 240 target bytes; its conditional branch layout and additional target flow remain under investigation."
   }
 }

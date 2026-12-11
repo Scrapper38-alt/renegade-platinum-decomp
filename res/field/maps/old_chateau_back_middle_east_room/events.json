@@ -6,7 +6,7 @@
             "x": 12,
             "z": 2,
             "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
+            "player_facing_dir": "BG_EVENT_DIR_NORTH"
         }
     ],
     "object_events": [
@@ -49,5 +49,16 @@
             "dest_warp_id": "WARP_OLD_CHATEAU_BACK_MIDDLE_EAST_ROOM"
         }
     ],
-    "coord_events": []
+    "coord_events": [
+        {
+            "script": "OldChateauBackMiddleEastRoom_Gengar",
+            "x": 13,
+            "z": 7,
+            "width": 1,
+            "length": 1,
+            "y": 0,
+            "value": 1,
+            "var": "VAR_HIDDEN_LOCATION_NEW_MOON_ISLAND"
+        }
+    ]
 }

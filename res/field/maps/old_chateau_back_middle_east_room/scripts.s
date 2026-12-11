@@ -5,6 +5,7 @@
     ScriptEntry OldChateauBackMiddleEastRoom_OnTransition
     ScriptEntry OldChateauBackMiddleEastRoom_OnFrame_TwinLeave
     ScriptEntry OldChateauBackMiddleEastRoom_Ghost
+    ScriptEntry OldChateauBackMiddleEastRoom_Gengar
     ScriptEntryEnd
 
 OldChateauBackMiddleEastRoom_OnTransition:
@@ -38,6 +39,25 @@ OldChateauBackMiddleEastRoom_Ghost:
     CloseMessage
     SetVar VAR_HIDDEN_LOCATION_NEW_MOON_ISLAND, 1
 OldChateauBackMiddleEastRoom_GhostEnd:
+    ReleaseAll
+    End
+
+OldChateauBackMiddleEastRoom_Gengar:
+    LockAll
+    FadeScreenOut
+    WaitFadeScreen
+    PlayCry SPECIES_GENGAR
+    WaitCry
+    StartWildBattle SPECIES_GENGAR, 20
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, OldChateauBackMiddleEastRoom_GengarBlackOut
+    SetVar VAR_HIDDEN_LOCATION_NEW_MOON_ISLAND, 2
+    ReleaseAll
+    End
+
+OldChateauBackMiddleEastRoom_GengarBlackOut:
+    SetVar VAR_HIDDEN_LOCATION_NEW_MOON_ISLAND, 2
+    BlackOutFromBattle
     ReleaseAll
     End
 

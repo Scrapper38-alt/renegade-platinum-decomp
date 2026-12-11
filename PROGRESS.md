@@ -40,7 +40,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `dce186a94e0ccd4ec4e1d86c119b8f9f10397449`; latest changed-NARC identity is 6,305/6,492 (97.12%), a scoped byte-identity metric, not total completion. There are 187 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-oldchateau-ghost-bgevent-final3.json`.
+- Current full US Rev 0 ROM build SHA-1: `83d647b88aed36e3a8bb0a58476b39a2fa96ce6c`; latest changed-NARC identity is 6,306/6,492 (97.13%), a scoped byte-identity metric, not total completion. There are 187 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-oldchateau-gengar-exact-event.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -1012,4 +1012,18 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Added the target-facing BG interaction at `(12,2)` and a native handler that displays Jubilife message 110 and uses `VAR_HIDDEN_LOCATION_NEW_MOON_ISLAND` as the state value. The 20-byte BG event record matches the reference exactly.
 - Handler body is 36 bytes in both target and build; its conditional branch displacement differs because the target branches into a later shared path. The target coordinate event at `(13,7)` and fourth handler remain unresolved. Event member 291 is 112 built bytes vs. 128 target bytes; script member 339 is 148 built bytes vs. 240 target bytes. Runtime is untested.
-- Full US Rev 0 build succeeded; SHA-1 `dce186a94e0ccd4ec4e1d86c119b8f9f10397449`. Scoped changed-NARC identity remains 6,305/6,492 (**97.12%**), with 187 mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-oldchateau-ghost-bgevent-final3.json`.
+- Full US Rev 0 build succeeded; SHA-1 `dce186a94e0ccd4ec4e1d86c119b8f9f10397449`. Scoped changed-NARC identity remains 6,305/6,492 (**97.12%**), with 187 mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-oldchateau-gengar-exact-event.json`.
+
+
+## Old Chateau one-time Gengar encounter
+
+- Restored the target painting interaction at `(12,2)` and exit coordinate event at `(13,7)`. Zone-event member 291 now matches all 128 target bytes. Native scripts show the glowing-red-eyes message, gate the event with `VAR_HIDDEN_LOCATION_NEW_MOON_ISLAND`, and start the documented level-20 Gengar battle once when leaving the room.
+- Script member 339 is 220 bytes vs. 240 target bytes. The local script is not byte-identical; its conditional branch layout and additional target flow remain open. Runtime is untested.
+- Full US Rev 0 build succeeded; SHA-1 `83d647b88aed36e3a8bb0a58476b39a2fa96ce6c`. Scoped changed-NARC identity is 6,306/6,492 (**97.13%**), with 186 mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-oldchateau-gengar-exact-event.json`.
+
+
+## Old Chateau one-time Gengar encounter
+
+- Restored the target painting interaction at `(12,2)` and exit coordinate event at `(13,7)`. Zone-event member 291 now matches all 128 target bytes. Native scripts show the glowing-red-eyes message, gate the event with `VAR_HIDDEN_LOCATION_NEW_MOON_ISLAND`, and start the documented level-20 Gengar battle once when leaving the room.
+- Script member 339 is 220 bytes vs. 240 target bytes. The local script is not byte-identical; its conditional branch layout and additional target flow remain open. Runtime is untested.
+- Full US Rev 0 build succeeded; SHA-1 `83d647b88aed36e3a8bb0a58476b39a2fa96ce6c`. Scoped changed-NARC identity is 6,306/6,492 (**97.13%**), with 186 mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-oldchateau-gengar-exact-event.json`.

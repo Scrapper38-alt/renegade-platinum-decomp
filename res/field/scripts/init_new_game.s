@@ -104,7 +104,7 @@ InitNewGame:
     InitSizeContestRecord
     RandomizeJubilifeLottery
     InitDailyRandomLevel
-    SetFlag FLAG_UNK_0x0A0D
+    SetFlag FLAG_HIDE_RESTAURANT_KENDRICK_GABRIELLA
     SetFlag FLAG_HIDE_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_SAILOR_ELDRITCH
     SetFlag FLAG_HIDE_ROUTE_224_PROF_OAK
     SetFlag FLAG_HIDE_ROUTE_224_MARLEY

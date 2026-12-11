@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `d9a84ad170e4072c314ab1bdf08c7bfe4e932b8a`.
+- Current full US Rev 0 ROM build SHA-1: `94dcf4cd46bd7b1b98d06ebb6a4330f1ef581712`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -788,3 +788,7 @@ Added the target Maylene and Candice records and the coordinate trigger around R
 ## Eterna City Condominiums 4F TM04 quantity
 
 Corrected the unused fourth-floor gift from TM04 ×99 to the reference quantity of one. Script member 87 now matches the target byte-for-byte. The scoped changed-NARC score remains 6,270/6,492 (**96.58%**) because this member is unchanged between the clean and target ROMs and therefore is outside that metric's denominator. Full US Rev 0 build succeeded; SHA-1 `d9a84ad170e4072c314ab1bdf08c7bfe4e932b8a`. Audit: `.toolchain/tmp/narc-coverage-after-eterna-condominiums-tm04.json`.
+
+## New-game restaurant flag correction
+
+Restored the target's `FLAG_HIDE_RESTAURANT_KENDRICK_GABRIELLA` initializer in place of `FLAG_UNK_0x0A0D`. The `scripts_init_new_game` payload now matches the target byte-for-byte. This member is unchanged between clean Platinum and the target, so the scoped changed-NARC score remains 6,270/6,492 (**96.58%**) with 181 changed script members mismatching. Full US Rev 0 build succeeded; SHA-1 `94dcf4cd46bd7b1b98d06ebb6a4330f1ef581712`. Audit: `.toolchain/tmp/narc-coverage-after-new-game-flag-correction.json`.

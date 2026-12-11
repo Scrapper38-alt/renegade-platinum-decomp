@@ -10,10 +10,11 @@
 
 ## Latest implementation audit
 
-- Latest full US Rev 0 build succeeds with SHA-1 `d9a84ad170e4072c314ab1bdf08c7bfe4e932b8a`. The scoped NARC audit matches 6,270/6,492 (**96.58%**) valid target-changed members; 222 mismatches and 32 unavailable target members remain. This is a byte-identity metric for changed NARC payloads, not an overall reconstruction or gameplay completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-eterna-condominiums-tm04.json`.
+- Latest full US Rev 0 build succeeds with SHA-1 `94dcf4cd46bd7b1b98d06ebb6a4330f1ef581712`. The scoped NARC audit matches 6,270/6,492 (**96.58%**) valid target-changed members; 222 mismatches and 32 unavailable target members remain. This is a byte-identity metric for changed NARC payloads, not an overall reconstruction or gameplay completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-new-game-flag-correction.json`.
 - Snowpoint Temple B5F event member 272 now matches the target byte-for-byte. Script member 317 remains non-identical. Native source now includes conditional NPC dialogue, a help prompt, the Regigigas encounter, post-battle text, the target post-battle text when Regigigas escapes uncaught, HM08 gift flow with a full-bag retry, and the documented hide-and-respawn sequence after the next Hall of Fame victory; runtime behavior has not been emulator-tested.
 - Solaceon Northeast House event member 417 matches the target byte-for-byte. Script member 1082 remains non-identical; its party-dependent Socialite interaction has not been emulator-tested.
 - Eterna City Condominiums 4F script member 87 now matches the target byte-for-byte after correcting the TM04 quantity to one. This member is not included in the changed-NARC score because clean Platinum already contains the target payload.
+- `scripts_init_new_game` now matches the target byte-for-byte after restoring the restaurant trainer hide flag. It is likewise outside the target-changed member denominator.
 
 ## Important limitations
 

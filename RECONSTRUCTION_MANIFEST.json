@@ -1119,5 +1119,15 @@
     "runtime_tested": false,
     "rom_sha1": "d9a84ad170e4072c314ab1bdf08c7bfe4e932b8a",
     "narc_audit": ".toolchain/tmp/narc-coverage-after-eterna-condominiums-tm04.json"
+  },
+  "latest_new_game_flag_correction_batch": {
+    "target_script_member": 412,
+    "script_name": "scripts_init_new_game",
+    "script_member_matches_target": true,
+    "behavior": "Restores FLAG_HIDE_RESTAURANT_KENDRICK_GABRIELLA in the new-game initializer.",
+    "included_in_changed_narc_coverage": false,
+    "runtime_tested": false,
+    "rom_sha1": "94dcf4cd46bd7b1b98d06ebb6a4330f1ef581712",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-new-game-flag-correction.json"
   }
 }

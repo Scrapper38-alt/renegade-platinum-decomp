@@ -95,7 +95,7 @@
 - The Pastoria Move Relearner script no longer checks for or removes Heart Scales. Its rebuilt `pl_msg.narc` member 140 is byte-identical to the target; runtime teaching flow remains untested.
 - Route 212 now contains all three target tutor Hikers, with no shard-affordability check or payment. `zone_event.narc` member 358 and `pl_msg.narc` member 494 match the target byte-for-byte. Script member 458 is 804 built bytes versus 1,686 target bytes; runtime behavior remains untested.
 - Route 208 event member 341 and message bank 479 match target byte-for-byte; the source shop handles all twelve berries at $10,000 each, and script member 440 is 2,568 built bytes versus 1,490 target bytes. Runtime is untested.
-- Canalave East House dialogue bank member 62 and event member 41 (60 bytes) now match target byte-for-byte; the resident uses target graphics ID 15 (OBJ_EVENT_GFX_POKEFAN_M). Oreburgh City Middle House event member 57 and text bank 78 match target byte-for-byte after adding the Move Deleter. Native script member 64 is 250 bytes versus 323 in the target; runtime equivalence has not been validated. Oreburgh West House member 59 remains unchanged, so the prior map-name assumption was incorrect.
+- Canalave East House dialogue bank member 62 and event member 41 (60 bytes) now match target byte-for-byte; the resident uses target graphics ID 15 (OBJ_EVENT_GFX_POKEFAN_M). Oreburgh City Middle House event member 57, text bank 78, and script member 64 now match target byte-for-byte (323 script bytes); runtime equivalence has not been validated. Oreburgh West House member 59 remains unchanged, so the prior map-name assumption was incorrect.
 
 - The aggregate comparison is path/byte-level and does not normalize all embedded compression, script semantics, NARC ordering, or ARM relocation. Several individual archives remain semantically unaudited.
 - NARC parsing reports malformed bounds for some patched archives, including the 154-byte declared-size tail anomaly in `fielddata/script/scr_seq.narc`. The parser reads its 1,124 members; the section discrepancy remains unresolved.
@@ -132,7 +132,7 @@ The latest full US Rev 0 build succeeded with SHA-1 `cfd579756a745013dcece4b4532
 
 - Target `zone_event.narc` member 57 and `pl_msg.narc` member 78 match byte-for-byte (60-byte event, 1,144-byte text bank).
 - The target event contains one Old Man at (5, 5) in Oreburgh City Middle House.
-- Native script member 64 is 250 bytes versus 323 bytes in the reference. Source flow supports party selection, Egg/one-move checks, move selection, confirmation, and clearing the chosen move; the interaction has not been tested in an emulator.
+- Native script member 64 now matches all 323 reference bytes, including target flags, party/move selection, cancellation, confirmation, and fanfare. The interaction has not been tested in an emulator.
 - ROM SHA-1 at the Move Deleter batch: `3b88d2fed57c89a579d1f6aa1000786ed73ee26b`.
 
 

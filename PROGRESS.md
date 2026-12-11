@@ -842,3 +842,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Changed the Route 209 Mew event's `LOCALID_HONEY_TREE_SKIER` graphics enum to the target graphics index (34). This removes its only remaining event-archive byte difference; zone-event member 342 now matches byte-for-byte. The unusual reference choice is retained as recorded in the target data.
 - Full US Rev 0 build succeeded; SHA-1 `4ba628fed393b7a95b95d096bae5858956934bf1`. Scoped changed-NARC payload identity rose to 6,279/6,492 (**96.72%**), with 213 valid mismatches and 32 unavailable target entries excluded. This is archive byte identity, not overall reconstruction completion. Audit: `.toolchain/tmp/narc-coverage-after-route209-skier.json`.
+
+
+## Latest batch: Oreburgh Gate Mewtwo portal
+
+- Added the target portal object to Oreburgh Gate B1F. Event member 252 now matches the complete 604-byte target member.
+- Implemented the portal interaction using the imported target dialogue and official event documentation: require the Odd Invitation from the existing Battleground nurse and the Red Chain, then start a level-70 Mewtwo encounter; leave it available until Mewtwo is caught, then set the target hide flag.
+- Full US Rev 0 build succeeded; SHA-1 `284ad5a835973cd53000e5102a04d4ca80568e2a`. Changed-NARC byte identity is 6,280/6,492 (**96.73%**), with 212 mismatches and 32 unavailable target entries excluded. The script member builds to 192 bytes versus 282 target bytes, so it remains a partial semantic reconstruction. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-oreburgh-final.json`.

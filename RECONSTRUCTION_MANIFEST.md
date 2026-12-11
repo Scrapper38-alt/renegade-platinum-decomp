@@ -664,3 +664,8 @@ The native map data now includes the ten target portal/placeholder object record
 ## Route 209 Mew event record alignment
 
 Changed the target Mew event's `LOCALID_HONEY_TREE_SKIER` graphics enum to index 34. Route 209 event member 342 now matches all bytes; the reference graphics choice is preserved as encoded. Full US Rev 0 build SHA-1: `4ba628fed393b7a95b95d096bae5858956934bf1`. Scoped changed-NARC payload identity is 6,279/6,492 (**96.72%**), with 213 mismatches and 32 unavailable target entries excluded. The four Mew event scripts still differ and the event chain has not been emulator-tested. Audit: `.toolchain/tmp/narc-coverage-after-route209-skier.json`.
+
+
+## Oreburgh Gate Mewtwo portal
+
+Restored the target portal object and implemented its documented requirements and battle flow: the player needs the Odd Invitation (awarded by the existing Battleground nurse) and Red Chain to encounter level-70 Mewtwo. The Red Chain is consumed; the portal stays available until capture, then sets the target hide flag. Oreburgh Gate B1F event member 252 matches all 604 bytes. Native script member 280 is 192 bytes versus 282 target bytes and remains semantically incomplete/unverified. Full US Rev 0 build SHA-1: `284ad5a835973cd53000e5102a04d4ca80568e2a`. Scoped changed-NARC byte identity is 6,280/6,492 (**96.73%**), with 212 mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-oreburgh-final.json`.

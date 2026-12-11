@@ -257,6 +257,22 @@
             "x": 41,
             "z": 11,
             "y": 0
+        },
+        {
+            "id": "LOCALID_MEWTWO_PORTAL",
+            "local_id": 17,
+            "graphics_id": "OBJ_EVENT_GFX_OVEN_UNUSED",
+            "movement_type": "MOVEMENT_TYPE_WANDER_WEST_AND_EAST",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_UNK_0x0A34",
+            "script": "OreburghGateB1F_MewtwoPortal",
+            "initial_dir": "DIR_NORTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 8,
+            "z": 9,
+            "y": 0
         }
     ],
     "warp_events": [

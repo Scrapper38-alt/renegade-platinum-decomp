@@ -742,6 +742,13 @@ Matched the target's object records: Clowns 1 and 2 are retained as zeroed place
 - Full US Rev 0 build SHA-1: `4ba628fed393b7a95b95d096bae5858956934bf1`. Changed-NARC audit: 6,279/6,492 members byte-identical (**96.72%**), with 213 valid mismatches and 32 unavailable entries excluded.
 - The four associated Route 203, Route 209, Pastoria, and Route 201 script members remain non-identical. The Mew chain has not been emulator-tested. Audit: `.toolchain/tmp/narc-coverage-after-route209-skier.json`.
 
+
+## Oreburgh Gate Mewtwo portal
+
+- The US Rev 0 build succeeds with the added portal and Mewtwo handler. ROM SHA-1: `284ad5a835973cd53000e5102a04d4ca80568e2a`.
+- Oreburgh Gate B1F event member 252 matches target byte-for-byte (604 bytes). The script member builds to 192 bytes versus 282 target bytes; script equivalence and behavior are not established.
+- The NARC audit reports 6,280/6,492 changed members byte-identical (**96.73%**), with 212 valid mismatches and 32 unavailable target entries excluded. This is not a whole-game completion percentage. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-oreburgh-final.json`.
+
 - The Route 203, Pastoria City, and Route 201 Mew event records now match target; Route 209 differs only on Skier F graphics ID. All four Mew-related script archive members still differ, and no emulator test has been run.
 
 

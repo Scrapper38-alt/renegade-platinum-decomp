@@ -2,7 +2,7 @@
 
 - Reordered Wake's badge/reward/loss helpers after the seven target entry scripts and removed the unreachable `End` after the reward jump. Corrected the reward to one HM07 (Waterfall), as encoded by the target, instead of TM55 ×99. Script member 125 now matches all **481/481 bytes**.
 - Fresh changed-NARC identity is **6,339/6,492 (97.64%)**, with 153 valid mismatches and 32 unavailable/invalid target entries excluded. This remains a NARC payload identity metric only. Audit after the latest full archive rebuild attempt: `.toolchain/tmp/narc-coverage-after-current-rebuild.json`.
-- Re-running the full ROM build regenerated the map archives, then stopped at the NitroSDK precompiled-header target: host `gcc` receives CodeWarrior-only flags (`-wrap:sdk`, `-proc`, `-sym`, and `-fp`). The existing `.nds` output still predates these sources; emulator behavior remains untested.
+- The full ROM build now succeeds when `SKREW_LIBDIR` points to `tools/metroskrew/lib/metroskrew` (the SDK headers), alongside `SKREW_DATADIR=tools/metroskrew/share/metroskrew`. The new US Rev 0 ROM is `build/pokeplatinum.us.nds`, SHA-1 `6c8d698cc2c3b8d40252f3f27c42bde0396f4345`. Against the reference ROM (SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`), the whole-ROM audit reports 20 changed named paths and 304 changed FAT entries; it is not byte-identical. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/target-vs-current-fullrom-after-build.json`.
 
 ## Veilstone City Gym script exact reconstruction
 

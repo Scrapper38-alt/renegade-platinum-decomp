@@ -519,19 +519,24 @@
     }
   },
   "latest_rom_comparison": {
-    "full_rom_build": false,
-    "rom_sha1": null,
+    "full_rom_build": true,
+    "rom_sha1": "6c8d698cc2c3b8d40252f3f27c42bde0396f4345",
+    "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+    "rom_byte_identical_to_target": false,
+    "changed_named_paths": 20,
+    "changed_fat_entries": 304,
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-build.json",
     "compared_members": 6492,
     "matched_members": 6339,
     "mismatched_members": 153,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 97.64,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-current-rebuild.json",
-    "note": "Current artifact is a changed-NARC member comparison, not a complete ROM comparison. A fresh build regenerated map archives but stopped at the SDK precompiled-header target because host gcc receives CodeWarrior-only flags. The existing .nds output predates the latest sources."
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-current-rom-build.json",
+    "note": "The ROM build succeeded with SKREW_LIBDIR set to tools/metroskrew/lib/metroskrew. Whole-ROM comparison is separate from the changed-NARC member metric: the built ROM is not byte-identical to the target, with 20 named path differences and 304 changed FAT entries."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh scr_seq.narc rebuild during the latest full-build attempt and three-way member audit.",
+    "scope": "Fresh scr_seq.narc extracted from the latest successful full-ROM build and three-way member audit.",
     "matched_members": 6339,
     "target_changed_members_compared": 6492,
     "percent": 97.64,

@@ -669,3 +669,8 @@ Changed the target Mew event's `LOCALID_HONEY_TREE_SKIER` graphics enum to index
 ## Oreburgh Gate Mewtwo portal
 
 Restored the target portal object and implemented its documented requirements and battle flow: the player needs the Odd Invitation (awarded by the existing Battleground nurse) and Red Chain to encounter level-70 Mewtwo. The Red Chain is consumed; the portal stays available until capture, then sets the target hide flag. Oreburgh Gate B1F event member 252 matches all 604 bytes. Native script member 280 is 192 bytes versus 282 target bytes and remains semantically incomplete/unverified. Full US Rev 0 build SHA-1: `284ad5a835973cd53000e5102a04d4ca80568e2a`. Scoped changed-NARC byte identity is 6,280/6,492 (**96.73%**), with 212 mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-oreburgh-final.json`.
+
+
+## Survival Area North House event alignment
+
+Aligned the Hiker and Psychic event records to target and restored the target Psyduck object at `(4,3)` with the imported Psyduck cry dialogue. Zone-event member 435 now matches all 164 target bytes. Script member 1103 has the same 635-byte size as target but 460 byte differences; runtime semantics remain unverified. Full US Rev 0 build SHA-1: `b75c726dd525215aadf833849831d96ddc0cb597`. Scoped changed-NARC payload identity is 6,281/6,492 (**96.75%**), with 211 mismatches and 32 unavailable target entries excluded. This is not a total implementation percentage. Audit: `.toolchain/tmp/narc-coverage-after-survival-npcs.json`.

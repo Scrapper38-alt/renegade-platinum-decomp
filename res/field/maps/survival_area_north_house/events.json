@@ -29,8 +29,8 @@
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 3,
-            "z": 4,
+            "x": 999,
+            "z": 999,
             "y": 0
         },
         {
@@ -40,12 +40,27 @@
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "0",
             "script": "SurvivalAreaNorthHouse_Psychic",
-            "initial_dir": "DIR_NORTH",
+            "initial_dir": "DIR_WEST",
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 8,
-            "z": 5,
+            "x": 2,
+            "z": 4,
+            "y": 0
+        },
+        {
+            "id": "LOCALID_PSYDUCK",
+            "graphics_id": "OBJ_EVENT_GFX_PSYDUCK",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "0",
+            "script": "SurvivalAreaNorthHouse_Psyduck",
+            "initial_dir": "DIR_SOUTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 4,
+            "z": 3,
             "y": 0
         }
     ],

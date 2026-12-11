@@ -303,6 +303,15 @@
             "res/text/oreburgh_gate_b1f.json"
           ],
           "validation": "Oreburgh Gate B1F event member 252 matches all 604 target bytes. Native script member 280 builds to 192 bytes vs. 282 target bytes. The flow checks ITEM_STORAGE_KEY (Odd Invitation) and ITEM_RED_CHAIN, consumes the Red Chain, starts level-70 Mewtwo, and hides the portal after capture. Full US Rev 0 ROM SHA-1 284ad5a835973cd53000e5102a04d4ca80568e2a. Scoped changed-NARC identity 6,280/6,492 (96.73%), excluding 32 unavailable entries. Runtime is untested; script semantic equivalence is not established."
+        },
+        {
+          "feature": "Survival Area North House target NPC layout and Psyduck dialogue",
+          "source": [
+            "res/field/maps/survival_area_north_house/events.json",
+            "res/field/maps/survival_area_north_house/scripts.s",
+            "res/text/survival_area_north_house.json"
+          ],
+          "validation": "Zone-event member 435 matches the 164-byte target. Hiker and Psychic coordinates/facing are aligned, and Psyduck at (4,3) uses the imported target cry text. Script member 1103 is 635 bytes in both builds but differs in 460 bytes. Full US Rev 0 ROM SHA-1 b75c726dd525215aadf833849831d96ddc0cb597. Scoped changed-NARC identity 6,281/6,492 (96.75%); 32 unavailable entries excluded. Runtime remains untested."
         }
       ]
     },
@@ -389,7 +398,8 @@
     "Imported 95 target text banks whose message counts match native source, preserving existing IDs. Seventy JSON files changed; built pl_msg.narc matches 103/224 target-changed members, leaving 121 unresolved. Importer: tools/renegade/import_matching_target_text_banks.py. Runtime behavior is untested.",
     "Latest build: Cheryl coordinate handlers and Celebi portal gate are source-implemented; the US Rev 0 ROM builds successfully (SHA-1 959c1bf679f1b7b683977ac256308c1eab6c524e). Scoped changed-NARC identity is 6,278/6,492 (96.70%), not an overall completion percentage. Eterna Forest event member 201 matches; script member 219 differs and runtime remains untested. Audit: .toolchain/tmp/narc-coverage-after-eterna-cheryl-portals.json.",
     "Latest build: Route 209 Mew event member 342 now matches target after aligning its object graphics enum; US Rev 0 ROM SHA-1 4ba628fed393b7a95b95d096bae5858956934bf1. Scoped changed-NARC identity is 6,279/6,492 (96.72%), not an overall completion percentage. Four Mew script members remain non-identical and runtime is untested. Audit: .toolchain/tmp/narc-coverage-after-route209-skier.json.",
-    "Latest build: Oreburgh Gate B1F Mewtwo portal is source-implemented; event member 252 matches target. ROM SHA-1 284ad5a835973cd53000e5102a04d4ca80568e2a. Scoped changed-NARC identity is 6,280/6,492 (96.73%), not overall completion. Script member 280 is 192 bytes vs. 282 target bytes; runtime is untested. Audit: .toolchain/tmp/narc-coverage-after-mewtwo-oreburgh-final.json."
+    "Latest build: Oreburgh Gate B1F Mewtwo portal is source-implemented; event member 252 matches target. ROM SHA-1 284ad5a835973cd53000e5102a04d4ca80568e2a. Scoped changed-NARC identity is 6,280/6,492 (96.73%), not overall completion. Script member 280 is 192 bytes vs. 282 target bytes; runtime is untested. Audit: .toolchain/tmp/narc-coverage-after-mewtwo-oreburgh-final.json.",
+    "Latest build: Survival Area North House event member 435 is byte-identical to target. ROM SHA-1 b75c726dd525215aadf833849831d96ddc0cb597. Scoped changed-NARC identity is 6,281/6,492 (96.75%), not total implementation progress. Script member 1103 differs in 460 bytes; runtime untested. Audit: .toolchain/tmp/narc-coverage-after-survival-npcs.json."
   ],
   "differential_analysis": {
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",

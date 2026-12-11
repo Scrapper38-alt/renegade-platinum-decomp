@@ -749,6 +749,13 @@ Matched the target's object records: Clowns 1 and 2 are retained as zeroed place
 - Oreburgh Gate B1F event member 252 matches target byte-for-byte (604 bytes). The script member builds to 192 bytes versus 282 target bytes; script equivalence and behavior are not established.
 - The NARC audit reports 6,280/6,492 changed members byte-identical (**96.73%**), with 212 valid mismatches and 32 unavailable target entries excluded. This is not a whole-game completion percentage. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-oreburgh-final.json`.
 
+
+## Survival Area North House event alignment
+
+- Full US Rev 0 ROM build succeeded; SHA-1: `b75c726dd525215aadf833849831d96ddc0cb597`.
+- Zone-event member 435 matches target byte-for-byte (164 bytes), including Hiker/Psychic placement and the Psyduck event object.
+- Script member 1103 is 635 bytes in both ROMs but differs in 460 bytes. NARC payload identity is 6,281/6,492 (**96.75%**), with 211 valid mismatches and 32 unavailable target entries excluded. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-survival-npcs.json`.
+
 - The Route 203, Pastoria City, and Route 201 Mew event records now match target; Route 209 differs only on Skier F graphics ID. All four Mew-related script archive members still differ, and no emulator test has been run.
 
 

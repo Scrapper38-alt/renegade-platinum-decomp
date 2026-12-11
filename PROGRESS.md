@@ -849,3 +849,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Added the target portal object to Oreburgh Gate B1F. Event member 252 now matches the complete 604-byte target member.
 - Implemented the portal interaction using the imported target dialogue and official event documentation: require the Odd Invitation from the existing Battleground nurse and the Red Chain, then start a level-70 Mewtwo encounter; leave it available until Mewtwo is caught, then set the target hide flag.
 - Full US Rev 0 build succeeded; SHA-1 `284ad5a835973cd53000e5102a04d4ca80568e2a`. Changed-NARC byte identity is 6,280/6,492 (**96.73%**), with 212 mismatches and 32 unavailable target entries excluded. The script member builds to 192 bytes versus 282 target bytes, so it remains a partial semantic reconstruction. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-oreburgh-final.json`.
+
+
+## Latest batch: Survival Area North House event alignment
+
+- Matched the Hiker's off-map position and the Psychic's position/facing to target; restored the target Psyduck at `(4,3)` with its imported cry text. Event member 435 now matches all 164 target bytes.
+- Full US Rev 0 build succeeded; SHA-1 `b75c726dd525215aadf833849831d96ddc0cb597`. Scoped changed-NARC identity rose to 6,281/6,492 (**96.75%**), with 211 valid mismatches and 32 unavailable target entries excluded. This remains an archive-byte metric, not total game completion.
+- Script member 1103 is 635 bytes like the target but has 460 differing bytes; dialogue/runtime equivalence is unverified. Audit: `.toolchain/tmp/narc-coverage-after-survival-npcs.json`.

@@ -6,10 +6,15 @@
     ScriptEntry SurvivalAreaNorthHouse_Psychic
     ScriptEntry SurvivalAreaNorthHouse_Hiker
     ScriptEntry SurvivalAreaNorthHouse_Book
+    ScriptEntry SurvivalAreaNorthHouse_Psyduck
     ScriptEntryEnd
 
 SurvivalAreaNorthHouse_Psychic:
     NPCMessage SurvivalAreaNorthHouse_Text_LookingForwardToVisitors
+    End
+
+SurvivalAreaNorthHouse_Psyduck:
+    NPCMessage SurvivalAreaNorthHouse_Text_Imported_019
     End
 
 SurvivalAreaNorthHouse_Hiker:

@@ -539,46 +539,46 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "60cc3c412b6b2ec58dcf701de945b1148fdcd593",
+    "rom_sha1": "fcbdec85ff801abf296076902ad413a5c2b56c32",
     "compared_members": 6492,
-    "matched_members": 6294,
-    "mismatched_members": 198,
+    "matched_members": 6295,
+    "mismatched_members": 197,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 96.95,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-cycling-road-dancers-final.json",
+    "percent": 96.97,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route212-wake.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build 60cc3c412b6b2ec58dcf701de945b1148fdcd593 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6294,
+    "scope": "Fresh US Rev 0 build fcbdec85ff801abf296076902ad413a5c2b56c32 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6295,
     "target_changed_members_compared": 6492,
-    "percent": 96.95,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 198 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.97,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 197 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Route 206 Cycling Road South Gate NPCs",
+    "name": "Route 212 South Crasher Wake scene",
     "source_files": [
-      "res/field/maps/route_206_cycling_road_south_gate/events.json",
-      "res/field/maps/route_206_cycling_road_south_gate/scripts.s"
+      "res/field/maps/route_212_south/events.json",
+      "res/field/maps/route_212_south/scripts.s"
     ],
-    "zone_event_archive_member": 337,
-    "zone_event_target_bytes": 376,
-    "zone_event_rebuilt_bytes": 376,
+    "zone_event_archive_member": 357,
+    "zone_event_target_bytes": 1684,
+    "zone_event_rebuilt_bytes": 1684,
     "zone_event_member_exact": true,
-    "script_archive_member": 436,
-    "script_target_bytes": 264,
-    "script_rebuilt_bytes": 264,
+    "script_archive_member": 457,
+    "script_target_bytes": 828,
+    "script_rebuilt_bytes": 615,
     "script_member_exact": false,
-    "full_rom_build_sha1": "60cc3c412b6b2ec58dcf701de945b1148fdcd593",
+    "full_rom_build_sha1": "fcbdec85ff801abf296076902ad413a5c2b56c32",
     "narc_comparison": {
-      "matched_members": 6294,
+      "matched_members": 6295,
       "compared_members": 6492,
-      "percent": 96.95,
-      "mismatched_members": 198
+      "percent": 96.97,
+      "mismatched_members": 197
     },
     "runtime_verified": false,
-    "summary": "Added five Route 206 Cycling Road South Gate NPCs using target graphics, coordinates, bicycle flag, movement, and dialogue; repositioned the Battle Girl. Event member 337 is byte-identical. Script member 436 has the same size as target but remains byte-different."
+    "summary": "Added Crasher Wake at Route 212 South and a one-time coordinate-triggered scene using the target event coordinates, variable, dialogue, and hide flag. Event member 357 is byte-identical. Script member 457 still differs and its 615-byte implementation is shorter than the 828-byte target."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",

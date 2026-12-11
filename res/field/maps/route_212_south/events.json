@@ -755,6 +755,20 @@
             "x": 452,
             "z": 840,
             "y": 0
+        },
+        {
+            "id": "LOCALID_CRASHER_WAKE_ROUTE_212",
+            "graphics_id": "OBJ_EVENT_GFX_CRASHER_WAKE",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_UNK_0x0A08",
+            "initial_dir": "DIR_NORTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 459,
+            "z": 834,
+            "y": 0
         }
     ],
     "warp_events": [
@@ -766,5 +780,16 @@
             "dest_warp_id": "WARP_ROUTE_212_SOUTH"
         }
     ],
-    "coord_events": []
+    "coord_events": [
+        {
+            "script": "Route212South_CrasherWake",
+            "x": 458,
+            "z": 837,
+            "y": 0,
+            "width": 4,
+            "length": 1,
+            "var": "VAR_UNUSED_0x406E",
+            "value": 0
+        }
+    ]
 }

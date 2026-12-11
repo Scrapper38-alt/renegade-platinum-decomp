@@ -1,5 +1,10 @@
 # Reconstruction Progress
 
+## Route 212 Süd: Crasher Wake
+
+- Crasher Wakes Zielobjekt, verborgenes Flag, Position und einmaliges Koordinaten-Event ergänzt; die einmaligen Textpassagen und das Story-Flag sind nativ eingebunden. Eventmitglied 357 ist exakt: 1.684/1.684 Bytes. Das Script ist noch nicht semantisch oder im Emulator geprüft.
+- Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `fcbdec85ff801abf296076902ad413a5c2b56c32`. Scoped NARC-Byte-Identität: 6.295/6.492 (**96,97 %**), 197 gültige Zielmitglieder unterscheiden sich, 32 ungültige oder nicht verfügbare Zielindizes ausgeschlossen. Scriptmitglied 457 bleibt abweichend: 615 statt 828 Bytes. Audit: `.toolchain/tmp/narc-coverage-after-route212-wake.json`.
+
 ## Route 206 Cycling Road Südtor
 
 - Fünf männliche NPCs mit Zielgrafik, Wanderbewegung, Flag „Fahrrad erhalten“, Zielkoordinaten und gemeinsamem Text „Today, we’re dancing for no reason“ ergänzt. Der vorhandene Battle Girl NPC steht nun auf der Zielposition. Eventmitglied 337 ist exakt: 376/376 Bytes.
@@ -20,7 +25,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `60cc3c412b6b2ec58dcf701de945b1148fdcd593`; latest changed-NARC identity is 6,294/6,492 (96.95%), a scoped byte-identity metric, not total completion. There are 198 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-cycling-road-dancers-final.json`.
+- Current full US Rev 0 ROM build SHA-1: `fcbdec85ff801abf296076902ad413a5c2b56c32`; latest changed-NARC identity is 6,295/6,492 (96.97%), a scoped byte-identity metric, not total completion. There are 197 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-route212-wake.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 

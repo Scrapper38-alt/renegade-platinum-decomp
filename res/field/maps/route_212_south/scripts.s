@@ -10,6 +10,7 @@
     ScriptEntry Route212South_PolicemanDanny
     ScriptEntry Route212South_OnTransition
     ScriptEntry Route212South_TrainerTipsSignpost
+    ScriptEntry Route212South_CrasherWake
     ScriptEntry RenegadeHoneyTree_route_212_south
     ScriptEntryEnd
 
@@ -55,6 +56,20 @@ Route212South_TrainerTipsSignpost:
 
 Route212South_PolicemanDanny:
     NPCMessage Route212South_Text_ConstantPatrol
+    End
+
+Route212South_CrasherWake:
+    LockAll
+    FacePlayer
+    Message Route212South_Text_Imported_007
+    WaitButton
+    CloseMessage
+    Message Route212South_Text_Imported_008
+    WaitButton
+    CloseMessage
+    SetVar VAR_UNUSED_0x406E, 1
+    SetFlag FLAG_UNK_0x0A08
+    ReleaseAll
     End
 
 RenegadeHoneyTree_route_212_south:

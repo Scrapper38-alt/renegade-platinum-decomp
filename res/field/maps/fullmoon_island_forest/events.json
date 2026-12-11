@@ -30,6 +30,51 @@
             "x": 999,
             "z": 999,
             "y": 1
+        },
+        {
+            "id": "LOCALID_MYSTERIOUS_ROCK",
+            "graphics_id": "OBJ_EVENT_GFX_MOSS_ROCK",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_OBTAINED_FULLMOON_ISLAND_FOREST_LUNAR_WING",
+            "script": "FullmoonIslandForest_MysteriousRock",
+            "initial_dir": "DIR_NORTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 16,
+            "z": 15,
+            "y": 1
+        },
+        {
+            "id": "LOCALID_LATIAS_PLACEHOLDER",
+            "graphics_id": "OBJ_EVENT_GFX_FAN_UNUSED",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_UNK_0x0A38",
+            "script": 0,
+            "initial_dir": "DIR_NORTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 666,
+            "z": 666,
+            "y": 0
+        },
+        {
+            "id": "LOCALID_LATIOS_PLACEHOLDER",
+            "graphics_id": "OBJ_EVENT_GFX_FRIDGE_UNUSED",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_UNK_0x0A39",
+            "script": 0,
+            "initial_dir": "DIR_NORTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 666,
+            "z": 666,
+            "y": 0
         }
     ],
     "warp_events": [

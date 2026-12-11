@@ -1,5 +1,11 @@
 # Reconstruction Progress
 
+## Fullmoon Island Forest: Latias und Latios
+
+- Ergänzt den nach Cresselia sichtbaren Felsen und die beiden ausgeblendeten Zielobjekte. Eventmitglied 254 stimmt vollständig mit 200/200 Zielbytes überein.
+- Der Felsen prüft Soul Dew und die Blickrichtung; die rote/blaue Auswahl startet Latias/Latios auf Level 68 und erlaubt neue Kämpfe nach Flucht bis zum Fang. Scriptmitglied 282 bleibt unvollständig (480 statt 712 Zielbytes); Laufzeit ungeprüft.
+- Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `5f613fd2547dea9653285eece5951bb0b4c8758b`. Scoped changed-NARC-Identität: 6.316/6.492 (**97,29 %**), 176 Abweichungen und 32 nicht verfügbare Zielmitglieder ausgeschlossen. Dies ist NARC-Byte-Identität, kein Gesamtfortschritt oder ROM-Identität. Audit: `.toolchain/tmp/narc-coverage-after-fullmoon-latias-latios.json`.
+
 ## Victory Road 1F: Heil-NPCs und Route-224-Sammler
 
 - Collector-Objekt an die Zielposition verschoben, den zusätzlichen Route-224-Sammler, beide Heil-NPCs sowie den Ziel-Koordinatentrigger ergänzt. Eventmitglied 238 stimmt mit 728/728 Bytes bytegenau überein.

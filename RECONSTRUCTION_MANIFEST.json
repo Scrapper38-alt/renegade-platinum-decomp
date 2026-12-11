@@ -2047,5 +2047,30 @@
     },
     "runtime_verified": false,
     "summary": "Matched Victory Road 1F event data and added the Route 224 Collector, coordinate trigger and two healing Nurses; the map script remains partially reconstructed."
+  },
+  "latest_fullmoon_latias_latios_batch": {
+    "name": "Fullmoon Island Forest Latias and Latios event",
+    "source_files": [
+      "res/field/maps/fullmoon_island_forest/events.json",
+      "res/field/maps/fullmoon_island_forest/scripts.s"
+    ],
+    "event_member": 254,
+    "target_event_bytes": 200,
+    "rebuilt_event_bytes": 200,
+    "event_member_exact": true,
+    "script_member": 282,
+    "target_script_bytes": 712,
+    "rebuilt_script_bytes": 480,
+    "script_member_exact": false,
+    "full_rom_build_sha1": "5f613fd2547dea9653285eece5951bb0b4c8758b",
+    "narc_comparison": {
+      "matched_members": 6316,
+      "compared_members": 6492,
+      "percent": 97.29,
+      "mismatched_members": 176,
+      "excluded_unavailable_target_members": 32
+    },
+    "runtime_verified": false,
+    "summary": "Added the Soul Dew-gated Red/Blue choice and repeatable level-68 Latias/Latios encounters; the map script remains partially reconstructed."
   }
 }

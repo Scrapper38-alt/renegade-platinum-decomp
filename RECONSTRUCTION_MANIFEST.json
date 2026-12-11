@@ -2149,5 +2149,33 @@
     "runtime_verified": false,
     "audit": ".toolchain/tmp/narc-coverage-after-route-212-north.json",
     "summary": "Restored all target event slots, flags and coordinate triggers; Galactic, Barry, and TV crew dialogue handlers are partly reconstructed. Script member 453 remains incomplete; the full ROM build fails during MWCC compilation of unchanged src/string_template.c."
+  },
+  "latest_old_chateau_dining_room_batch": {
+    "name": "Old Chateau Dining Room ghost event objects",
+    "source_files": [
+      "res/field/maps/old_chateau_dining_area/events.json",
+      "res/field/maps/old_chateau_dining_area/scripts.s"
+    ],
+    "event_member": 285,
+    "target_event_bytes": 240,
+    "rebuilt_event_bytes": 240,
+    "event_member_exact": true,
+    "script_member": 333,
+    "target_script_bytes": 468,
+    "rebuilt_script_bytes": 152,
+    "script_member_exact": false,
+    "full_rom_build_sha1": "7a931dd4ce0053c8188b652717e381ee87d3da57",
+    "full_rom_build_current": false,
+    "narc_comparison": {
+      "matched_members": 6320,
+      "compared_members": 6492,
+      "percent": 97.35,
+      "mismatched_members": 172,
+      "excluded_unavailable_target_members": 32
+    },
+    "map_narcs_regenerated": true,
+    "runtime_verified": false,
+    "audit": ".toolchain/tmp/narc-coverage-after-old-chateau-dining.json",
+    "summary": "Restored the target ghost Maid and two old-man objects. Event data matches exactly; the corresponding interaction scripts remain placeholder handlers. Full ROM rebuild currently stops while MWCC compiles unchanged src/string_template.c."
   }
 }

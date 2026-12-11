@@ -52,6 +52,51 @@
             "x": 37,
             "z": 6,
             "y": 0
+        },
+        {
+            "id": "LOCALID_GHOST_MAID",
+            "graphics_id": "OBJ_EVENT_GFX_MAID",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "0",
+            "script": "OldChateauDiningArea_GhostMaid",
+            "initial_dir": "DIR_SOUTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 10,
+            "z": 3,
+            "y": 0
+        },
+        {
+            "id": "LOCALID_GHOST_OLD_MAN_1",
+            "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "0",
+            "script": "OldChateauDiningArea_GhostOldMan1",
+            "initial_dir": "DIR_WEST",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 30,
+            "z": 7,
+            "y": 0
+        },
+        {
+            "id": "LOCALID_GHOST_OLD_MAN_2",
+            "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "0",
+            "script": "OldChateauDiningArea_GhostOldMan2",
+            "initial_dir": "DIR_EAST",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 11,
+            "z": 7,
+            "y": 0
         }
     ],
     "warp_events": [

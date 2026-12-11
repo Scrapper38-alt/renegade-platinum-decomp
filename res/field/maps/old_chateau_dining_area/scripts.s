@@ -4,6 +4,9 @@
 
     ScriptEntry OldChateauDiningArea_OnTransition
     ScriptEntry OldChateauDiningArea_OnFrame_OldManLeave
+    ScriptEntry OldChateauDiningArea_GhostMaid
+    ScriptEntry OldChateauDiningArea_GhostOldMan1
+    ScriptEntry OldChateauDiningArea_GhostOldMan2
     ScriptEntryEnd
 
 OldChateauDiningArea_OnTransition:
@@ -26,6 +29,15 @@ OldChateauDiningArea_OnFrame_OldManLeave:
     RemoveObject LOCALID_OLD_MAN
     SetVar VAR_OLD_CHATEAU_DINING_AREA_OLD_MAN_STATE, 0
     ReleaseAll
+    End
+
+OldChateauDiningArea_GhostMaid:
+    End
+
+OldChateauDiningArea_GhostOldMan1:
+    End
+
+OldChateauDiningArea_GhostOldMan2:
     End
 
     .balign 4, 0

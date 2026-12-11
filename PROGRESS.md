@@ -2,6 +2,10 @@
 
 Ergänzt das fehlende Crimson-Ribbon-Objekt an `(72,11)` und die drei Koordinationsereignisse. Die Quest-Skripte behandeln Miras Bitte, das Verlassen und Wiederkehren, das Finden des Bands sowie die Level-25-Gabite-Begegnungen. Eventmitglied 273 stimmt vollständig mit 1.112/1.112 Zielbytes überein. Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `7a931dd4ce0053c8188b652717e381ee87d3da57`. Die NARC-Byte-Identität beträgt 6.317/6.492 (**97,30 %**), mit 175 verbleibenden Abweichungen und 32 ausgeschlossenen ungültigen Zielmitgliedern. Mira vergibt nach Fund des Bands TM85; bei voller Tasche bleibt das Bandobjekt verfügbar. Das Map-Skriptmitglied 318 ist 924/960 Bytes und noch nicht bytegenau; Laufzeitverhalten ist ungeprüft.
 
+## Old Chateau Dining Room: Geisterfiguren
+
+Die drei Zielobjekte der Geisterszene (Maid und zwei alte Männer) sowie ihre Skriptplätze wurden ergänzt. Eventmitglied 285 stimmt jetzt bytegenau mit 240/240 Zielbytes überein. Die NARC-Byte-Identität beträgt 6.320/6.492 (**97,35 %**). Das Map-Skriptmitglied 333 ist mit 152/468 Bytes weiterhin stark unvollständig; die zusätzlichen Interaktionen sind Platzhalter und Laufzeit ungeprüft. Der vollständige ROM-Build scheitert weiterhin beim MWCC-Aufruf für `src/string_template.c`; Kartenarchive wurden erfolgreich gebaut. Audit: `.toolchain/tmp/narc-coverage-after-old-chateau-dining.json`.
+
 ## Route 212 Nord: Team-Galactic-Szene und TV-Team
 
 Die fehlenden zehn Zielobjekte, beide Koordinationsereignisse, die versteckten Story-Flags und die Team-Galactic-/TV-Dialoghandler wurden ergänzt. Eventmitglied 353 stimmt jetzt bytegenau mit 1.444/1.444 Zielbytes überein. Die NARC-Byte-Identität beträgt 6.319/6.492 (**97,34 %**). Das Map-Skriptmitglied 453 ist 908/1.540 Bytes und noch nicht exakt; die Szenensteuerung ist daher nur teilweise rekonstruiert. Laufzeit ungeprüft. Ein vollständiger ROM-Build scheitert weiterhin beim MWCC-Aufruf für `src/string_template.c`; Kartenarchive wurden erfolgreich gebaut. Audit: `.toolchain/tmp/narc-coverage-after-route-212-north.json`.

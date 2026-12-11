@@ -35,7 +35,6 @@ SnowpointTempleB5F_Regigigas:
     ShakeObject LOCALID_REGIGIGAS, 8, 90, 3, 0
     LockObject LOCALID_REGIGIGAS
     GoTo SnowpointTempleB5F_EncounterRegigigas
-    End
 
 SnowpointTempleB5F_GatherThreePokemon:
     BufferPlayerName 0
@@ -58,11 +57,40 @@ SnowpointTempleB5F_EncounterRegigigas:
     CheckDidNotCapture VAR_RESULT
     GoToIfEq VAR_RESULT, TRUE, SnowpointTempleB5F_RegigigasDisappeared
     SetFlag FLAG_CAUGHT_REGIGIGAS
+    BufferPlayerName 0
+    Message SnowpointTempleB5F_Text_Imported_008
+    WaitButton
+    CloseMessage
+    Message SnowpointTempleB5F_Text_Imported_010
+    WaitButton
+    CloseMessage
+    Message SnowpointTempleB5F_Text_Imported_011
+    WaitButton
+    CloseMessage
+    CheckItem ITEM_HM08, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, SnowpointTempleB5F_RegigigasRewardDone
+    SetVar VAR_0x8004, ITEM_HM08
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SnowpointTempleB5F_RegigigasBagFull
+    Message SnowpointTempleB5F_Text_Imported_013
+    CallCommonScript CommonScript_AddItemQuantity
+    Message SnowpointTempleB5F_Text_Imported_014
+    WaitButton
+    CloseMessage
+SnowpointTempleB5F_RegigigasRewardDone:
+    SetFlag FLAG_UNK_0x0A0F
+    SetVar VAR_SNOWPOINT_CITY_STATE, 1
+    ReleaseAll
+    End
+
+SnowpointTempleB5F_RegigigasBagFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
     ReleaseAll
     End
 
 SnowpointTempleB5F_RegigigasDisappeared:
-    Message SnowpointTempleB5F_Text_RegigigasDisappeared
+    Message SnowpointTempleB5F_Text_Imported_009
     WaitButton
     CloseMessage
     ReleaseAll
@@ -74,19 +102,66 @@ SnowpointTempleB5F_BlackOut:
     End
 
 SnowpointTempleB5F_Maylene:
+    GoToIfEq 0x4054, 0, SnowpointTempleB5F_MayleneBeforeHelp
     NPCMessage SnowpointTempleB5F_Text_Imported_004
     End
 
+SnowpointTempleB5F_MayleneBeforeHelp:
+    NPCMessage SnowpointTempleB5F_Text_Imported_006
+    End
+
 SnowpointTempleB5F_Candice:
+    GoToIfSet FLAG_CAUGHT_REGIGIGAS, SnowpointTempleB5F_RegigigasRewardRetry
+    GoToIfEq 0x4054, 0, SnowpointTempleB5F_CandiceBeforeHelp
     NPCMessage SnowpointTempleB5F_Text_Imported_005
     End
+
+SnowpointTempleB5F_CandiceBeforeHelp:
+    NPCMessage SnowpointTempleB5F_Text_Imported_007
+    End
+
+SnowpointTempleB5F_RegigigasRewardRetry:
+    CheckItem ITEM_HM08, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, SnowpointTempleB5F_RegigigasRewardDone
+    SetVar VAR_0x8004, ITEM_HM08
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SnowpointTempleB5F_RegigigasBagFull
+    Message SnowpointTempleB5F_Text_Imported_013
+    CallCommonScript CommonScript_AddItemQuantity
+    Message SnowpointTempleB5F_Text_Imported_014
+    WaitButton
+    CloseMessage
+    GoTo SnowpointTempleB5F_RegigigasRewardDone
 
 SnowpointTempleB5F_CoordEvent:
     GoToIfEq 0x4054, 1, SnowpointTempleB5F_CoordEventEnd
     CheckHasAllLegendaryTitansInParty VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, SnowpointTempleB5F_CoordEventEnd
+    BufferPlayerName 0
+    Message SnowpointTempleB5F_Text_Imported_006
+    WaitButton
+    CloseMessage
+    Message SnowpointTempleB5F_Text_Imported_007
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, SnowpointTempleB5F_CoordEventDeclined
+    Message SnowpointTempleB5F_Text_Imported_012
+    WaitButton
+    CloseMessage
     SetVar 0x4054, 1
-    Call SnowpointTempleB5F_Regigigas
+    GoToIfSet FLAG_AWAKENED_REGIGIGAS, SnowpointTempleB5F_CoordEventEncounter
+    SetFlag FLAG_AWAKENED_REGIGIGAS
+    BufferPlayerName 0
+    Message SnowpointTempleB5F_Text_KingShallAppear
+    CloseMessage
+    ReleaseObject LOCALID_REGIGIGAS
+    ShakeObject LOCALID_REGIGIGAS, 8, 90, 3, 0
+    LockObject LOCALID_REGIGIGAS
+SnowpointTempleB5F_CoordEventEncounter:
+    GoTo SnowpointTempleB5F_EncounterRegigigas
+SnowpointTempleB5F_CoordEventDeclined:
+    CloseMessage
+    ReleaseAll
+    End
 SnowpointTempleB5F_CoordEventEnd:
     End
 

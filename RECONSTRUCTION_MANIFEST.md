@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest build: US Rev 0 SHA-1 `71b8b1883d5036ac48399e999578d52f58ef0243`. Latest scoped changed-NARC byte identity: 6,270/6,492 (96.58%); this is not overall implementation completion. Snowpoint Temple B5F event member 272 and Solaceon Northeast House event member 417 match; their script members and runtime behavior remain unverified.
+Latest build: US Rev 0 SHA-1 `d5c9286f54e48b2cb921304dcc48e5064f024f69`. Latest scoped changed-NARC byte identity: 6,270/6,492 (96.58%); this is not overall implementation completion. Snowpoint Temple B5F event member 272 and Solaceon Northeast House event member 417 match. Snowpoint script member 317 and Solaceon script member 1082 remain non-identical; runtime behavior is unverified.
 
 ## Baseline and references
 

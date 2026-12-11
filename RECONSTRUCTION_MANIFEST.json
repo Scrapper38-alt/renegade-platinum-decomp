@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "71b8b1883d5036ac48399e999578d52f58ef0243",
-      "build": "Full US Rev 0 build succeeded after adding the Snowpoint Temple B5F Maylene and Candice event roster and coordinate trigger."
+      "sha1": "6abec0c8c67a72df29b299af615683ff68369ea3",
+      "build": "Full US Rev 0 build succeeded after adding the Snowpoint Temple B5F HM08 bag-full retry."
     }
   },
   "categories": [
@@ -492,16 +492,16 @@
     "invalid_or_unavailable_target_indices_excluded": 32,
     "matched_members": 6270,
     "mismatched_members": 222,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-npcs.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-flow.json",
     "percent": 96.58,
-    "rom_sha1": "71b8b1883d5036ac48399e999578d52f58ef0243"
+    "rom_sha1": "6abec0c8c67a72df29b299af615683ff68369ea3"
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
     "limitations": "NARC payload byte identity only, not overall implementation completion. 222 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility.",
     "matched_members": 6270,
     "percent": 96.58,
-    "scope": "Fresh US Rev 0 build 71b8b1883d5036ac48399e999578d52f58ef0243 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "scope": "Fresh US Rev 0 build 6abec0c8c67a72df29b299af615683ff68369ea3 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
     "target_changed_members_compared": 6492
   },
   "latest_source_batch": {
@@ -1000,7 +1000,7 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-npcs.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-flow.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
     "matched_members": 6270,
@@ -1083,7 +1083,7 @@
   "latest_snowpoint_temple_b5f_batch": {
     "event_member": 272,
     "event_member_matches_target": true,
-    "script_member": 270,
+    "script_member": 317,
     "script_member_matches_target": false,
     "target_objects": [
       "Regigigas",
@@ -1096,8 +1096,17 @@
       "var_raw": "0x4054",
       "upstream_enum_alias": "VAR_UNDERGROUND_ITEMS_GIVEN_AWAY"
     },
+    "implemented_script_paths": [
+      "before/after NPC dialogue",
+      "yes/no help prompt",
+      "Regigigas battle",
+      "post-battle text",
+      "conditional HM08 gift",
+      "HM08 bag-full retry through Candice",
+      "target text when Regigigas is not caught"
+    ],
     "runtime_tested": false,
-    "rom_sha1": "71b8b1883d5036ac48399e999578d52f58ef0243",
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-npcs.json"
+    "rom_sha1": "d5c9286f54e48b2cb921304dcc48e5064f024f69",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-outcome.json"
   }
 }

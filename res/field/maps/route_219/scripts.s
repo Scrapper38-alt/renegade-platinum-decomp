@@ -76,7 +76,13 @@ Route219_WaterMasterPostBattle:
     End
 
 Route219_WaterMasterLostBattle:
-    BlackOutFromBattle
+    ReturnToField
+    FadeScreenOut 3, COLOR_BLACK
+    WaitFadeScreen
+    HealParty
+    Message Route219_Text_Imported_006
+    WaitButton
+    CloseMessage
     ReleaseAll
     End
 

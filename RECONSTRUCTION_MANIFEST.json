@@ -550,7 +550,7 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh map-script archive rebuild and three-way member audit after correcting the Route 219 Water Master prize item.",
+    "scope": "Fresh map-script archive rebuild and three-way member audit after Route 219 prize and lost-battle flow corrections.",
     "matched_members": 6331,
     "target_changed_members_compared": 6492,
     "percent": 97.52,
@@ -1064,7 +1064,7 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-route219-splash-plate.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-route219-lost-battle-flow.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
     "matched_members": 6331,
@@ -2496,8 +2496,8 @@
     "audit": ".toolchain/tmp/narc-coverage-after-iron-island-b3f-exact.json",
     "summary": "Restored the target Relicanth/Wailord and Valor Lakefront gate checks while preserving platform-lift setup and the Iron Ruins state reset. Script member 330 is byte-identical; full-ROM and runtime validation remain outstanding."
   },
-  "latest_route219_splash_plate_batch": {
-    "name": "Route 219 Water Master prize correction",
+  "latest_route219_target_behavior_batch": {
+    "name": "Route 219 Water Master target behavior corrections",
     "source_files": [
       "res/field/maps/route_219/scripts.s"
     ],
@@ -2514,7 +2514,8 @@
     },
     "map_narcs_regenerated": true,
     "runtime_verified": false,
-    "audit": ".toolchain/tmp/narc-coverage-after-route219-splash-plate.json",
-    "summary": "Replaced the inferred Water Stone reward with the target Splash Plate after confirming raw script item ID 0x012B. The script member still differs in control flow; archive identity coverage is unchanged."
+    "audit": ".toolchain/tmp/narc-coverage-after-route219-lost-battle-flow.json",
+    "summary": "Corrected the Water Master reward to the target Splash Plate and replaced blackout on defeat with the target heal-and-dialogue sequence. Script member 477 remains non-identical; archive identity coverage remains 6331/6492.",
+    "loss_flow": "ReturnToField, FadeScreenOut, WaitFadeScreen, HealParty, target post-loss message, release"
   }
 }

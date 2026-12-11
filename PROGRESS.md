@@ -1,3 +1,7 @@
+## Route 219 Water Master loss flow
+
+A lost challenge now follows the reference sequence: return to the field, fade out, wait for the fade, heal the party, show the Water Master’s loss dialogue, then release the player. Script member 477 still differs overall because other commands and control flow remain unresolved. NARC identity remains **6,331/6,492 (97,52 %)**, with 161 valid mismatches and 32 unavailable/invalid target members excluded. Audit: `.toolchain/tmp/narc-coverage-after-route219-lost-battle-flow.json`.
+
 ## Route 219 Water Master prize correction
 
 The target script sets item ID `0x012B`, which is `ITEM_SPLASH_PLATE`; the previous inferred Water Stone reward was wrong. Route 219 now awards the Splash Plate. Script member 477 still differs from the target because other control-flow differences remain. Fresh changed-NARC identity is **6,331/6,492 (97,52 %)**, unchanged by this item correction; 161 valid members differ and 32 unavailable/invalid target members are excluded. This is NARC payload identity only, not overall reconstruction completion. Audit: `.toolchain/tmp/narc-coverage-after-route219-splash-plate.json`.
@@ -769,7 +773,7 @@ Buck's Route 227 event now checks the defeated-trainer flags for Heather and the
 
 ## Route 219 Water Master challenge and repeated Local ID support
 
-Added the target Beauty NPC at `(172,878)` with hide flag `0x0A27` and target Local ID 3, intentionally shared with the existing item object. Added optional `local_id` support to mapproc so this target data can be represented. Event member 377 now matches all 196 target bytes. Added the one-Pokémon Water-type check and trainer-1045 challenge. The target script sets item ID `0x012B`, which is `ITEM_SPLASH_PLATE`; the earlier Water Stone inference was incorrect and has been corrected. Script member 477 remains non-identical; runtime is untested. Full US Rev 0 ROM build SHA-1: `1029d83db77c4d07180633c35aa5932668984f9d`. Scoped exact changed-NARC coverage is 6,244/6,492 (**96.18%**), with 248 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route219-water-master.json`.
+Added the target Beauty NPC at `(172,878)` with hide flag `0x0A27` and target Local ID 3, intentionally shared with the existing item object. Added optional `local_id` support to mapproc so this target data can be represented. Event member 377 now matches all 196 target bytes. Added the one-Pokémon Water-type check and trainer-1045 challenge. The target script sets item ID `0x012B`, which is `ITEM_SPLASH_PLATE`; the earlier Water Stone inference was incorrect and has been corrected. The loss branch now heals the party and shows the target post-loss dialogue rather than triggering a blackout. Script member 477 remains non-identical; runtime is untested. Full US Rev 0 ROM build SHA-1: `1029d83db77c4d07180633c35aa5932668984f9d`. Scoped exact changed-NARC coverage is 6,244/6,492 (**96.18%**), with 248 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route219-water-master.json`.
 
 
 ## Stark Mountain Room 3 off-map boulder record

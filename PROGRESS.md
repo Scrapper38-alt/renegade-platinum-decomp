@@ -754,3 +754,8 @@ Aligned the Game Director and Flying Master records to the target graphics IDs, 
 ## Route 202 Bug-type Master
 
 Added the hidden Bug Catcher at `(170,824)`, using flag `0x0A27`. The script requires exactly one Bug-type Pokémon, battles Renegade trainer 1030 Bugsy (Scizor), and awards one Insect Plate. The target dialogue was already present. Route 202 event member 329 and script member 318 remain non-identical because other map records and handlers still differ. Full US Rev 0 build succeeded, SHA-1 `2da7ac873ac84a85c02356383c4f3b9a778f9738`. Scoped changed-NARC byte identity remains 6,265/6,492 (**96.50%**), with 227 valid mismatches and 32 unavailable target entries excluded; this is not overall game completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route202-bug-master.json`.
+
+
+## Route 202 event ordering alignment
+
+Reordered Route 202's first two trainer object records to match the target ordering. The Route 202 event member is now four differing bytes from the target (down from six before alignment), but remains non-identical; its script member also remains non-identical. Full US Rev 0 build succeeded, SHA-1 `012e5ecd312f2470d02f88374967ed7063461a2f`. Scoped changed-NARC byte identity remains 6,265/6,492 (**96.50%**); runtime behavior and the remaining event-byte differences are unresolved. Audit: `.toolchain/tmp/narc-coverage-after-route202-event-alignment-final.json`.

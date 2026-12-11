@@ -27,6 +27,10 @@ Route226House_Meister:
     ReleaseAll
     End
 
+Route226House_BgSign:
+    EventMessage Route226House_Text_VisitedOver150Countries
+    End
+
 Route226House_AskTrade:
     Message Route226House_Text_AskTradeMagikarpForMagikarp
     ShowYesNoMenu VAR_RESULT
@@ -75,8 +79,4 @@ Route226House_MakeFriendsAnywhere:
     WaitButton
     CloseMessage
     ReleaseAll
-    End
-
-Route226House_BgSign:
-    EventMessage Route226House_Text_VisitedOver150Countries
     End

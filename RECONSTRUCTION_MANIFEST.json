@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "2d11bf97a7d17a989856389bd53c829353a76442",
-      "build": "Full US Rev 0 build succeeded after matching the Celestic Town Southwest House handler order."
+      "sha1": "1b448bf77a4c628d22d43bddbbd307f6beb80442",
+      "build": "Full US Rev 0 build succeeded after matching the Route 226 Meister's House script layout."
     }
   },
   "categories": [
@@ -1064,15 +1064,15 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-celestic-southwest-script.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-route226-sign-layout.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
-    "matched_members": 6304,
-    "mismatched_members": 188,
+    "matched_members": 6305,
+    "mismatched_members": 187,
     "excluded_unavailable_target_members": 32,
-    "percent": 97.1,
+    "percent": 97.12,
     "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion.",
-    "build_sha1": "2d11bf97a7d17a989856389bd53c829353a76442",
+    "build_sha1": "1b448bf77a4c628d22d43bddbbd307f6beb80442",
     "compared_members": 6492
   },
   "latest_veilstone_deoxys_batch": {
@@ -1809,5 +1809,24 @@
     },
     "runtime_verified": false,
     "summary": "Moved the Happiny cry/dialogue handler ahead of the Analog/Digital branch; script member 1094 now matches byte-for-byte."
+  },
+  "latest_route226_house_script_batch": {
+    "name": "Route 226 Meister house sign script layout",
+    "source_files": [
+      "res/field/maps/route_226_house/scripts.s"
+    ],
+    "script_archive_member": 1122,
+    "target_bytes": 248,
+    "rebuilt_bytes": 248,
+    "script_member_exact": true,
+    "full_rom_build_sha1": "1b448bf77a4c628d22d43bddbbd307f6beb80442",
+    "narc_comparison": {
+      "matched_members": 6305,
+      "compared_members": 6492,
+      "percent": 97.12,
+      "mismatched_members": 187
+    },
+    "runtime_verified": false,
+    "summary": "Placed the BG sign handler between the terminating first-visit branch and the trade branch; script member 1122 now matches byte-for-byte."
   }
 }

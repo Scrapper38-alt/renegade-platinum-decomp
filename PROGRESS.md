@@ -1,10 +1,10 @@
+## Iron Island B3F: Regi-Ruinen-Warp und Plattformlift
+
+Der Warp zur Eisen-Ruine folgt jetzt den Referenzbedingungen: Relicanth und Wailord im Team sowie `FLAG_GALACTIC_LEFT_LAKE_VALOR`. Plattformlift-Initialisierung und Eisen-Ruinen-Zustandsreset bleiben erhalten. Skriptmitglied 330 stimmt mit 141/141 Bytes bytegenau überein. NARC-Byteidentität: **6.331/6.492 (97,52 %)**; 161 Abweichungen und 32 ungültige oder nicht verfügbare Zielmitglieder bleiben. Karten-Skriptarchiv erfolgreich gebaut; vollständiger ROM-Build und Emulatorprüfung sind offen. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-b3f-exact.json`.
+
 ## Route 225: Heather-Kampfablauf
 
 Heather fragt vor dem optionalen Kampf, spielt nach einem Sieg die Badge-Fanfare und verwendet Ziel-Flagge `0x08C9` für den wiederholten Dialog. Ablehnungs-, Niederlagen- und Nachkampfpfade entsprechen der Referenz. Skriptmitglied 486 stimmt mit 186/186 Bytes bytegenau überein.
-
-## Route 230: Luna-Kampfablauf
-
-Luna fragt vor dem Kampf, spielt nach dem Sieg die Badge-Fanfare und verwendet die Ziel-Flagge `0x08CE` für den wiederholten Dialog. Die Verlier- und Ablehnpfade sind gemäß Referenz eingebunden. Skriptmitglied 1123 stimmt mit 205/205 Bytes bytegenau überein.
 
 ## Route 230: Luna-Kampfablauf
 

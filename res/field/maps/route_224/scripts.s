@@ -11,9 +11,12 @@
     ScriptEntry Route224_ProfOak
     ScriptEntry Route224_CoordEvent_Marley
     ScriptEntry Route224_Marley
+    ScriptEntry Route224_Nurse
+    ScriptEntry Route224_Counterpart
     ScriptEntryEnd
 
 Route224_OnTransition:
+    Call Route224_SetCounterpartGraphics
     CallIfEq VAR_SHAYMIN_EVENT_STATE, 1, Route224_IncreaseVars
     GoToIfSet FLAG_WROTE_ON_ROUTE_224_TABLET, Route224_DontHideProfOak
     CheckGameCompleted VAR_MAP_LOCAL_0x00
@@ -27,6 +30,16 @@ Route224_OnTransition:
     ClearFlag FLAG_HIDE_ROUTE_224_PROF_OAK
 Route224_DontHideProfOak:
     End
+
+Route224_SetCounterpartGraphics:
+    GetPlayerGender VAR_MAP_LOCAL_0x01
+    GoToIfEq VAR_MAP_LOCAL_0x01, GENDER_MALE, Route224_SetDawnGraphics
+    SetVar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_PLAYER_M
+    Return
+
+Route224_SetDawnGraphics:
+    SetVar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_PLAYER_F
+    Return
 
 Route224_OnResume:
     GoToIfSet FLAG_WROTE_ON_ROUTE_224_TABLET, Route224_OnResumeEnd
@@ -462,6 +475,81 @@ Route224_ThankYouToo:
     Message Route224_Text_ThankYouToo
     WaitButton
     CloseMessage
+    ReleaseAll
+    End
+
+Route224_Nurse:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message Route224_Text_Imported_013
+    CloseMessage
+    FadeScreenOut FADE_SCREEN_SPEED_FAST, COLOR_BLACK
+    WaitFadeScreen
+    PlayFanfare SEQ_ASA_sseq
+    WaitFanfare
+    HealParty
+    FadeScreenIn FADE_SCREEN_SPEED_FAST, COLOR_BLACK
+    WaitFadeScreen
+    Message Route224_Text_Imported_014
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route224_Counterpart:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GetPlayerGender VAR_RESULT
+    GoToIfEq VAR_RESULT, GENDER_MALE, Route224_Dawn
+    Message Route224_Text_Imported_016
+    GoTo Route224_CounterpartBattle
+
+Route224_Dawn:
+    Message Route224_Text_Imported_015
+
+Route224_CounterpartBattle:
+    WaitButton
+    CloseMessage
+    GetPlayerStarterSpecies VAR_0x8008
+    GetPlayerGender VAR_RESULT
+    GoToIfEq VAR_RESULT, GENDER_MALE, Route224_DawnTeam
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0980_LUCAS
+    GoToIfEq VAR_0x8008, SPECIES_TURTWIG, Route224_LucasTurtwig
+    GoToIfEq VAR_0x8008, SPECIES_PIPLUP, Route224_LucasPiplup
+    GoTo Route224_StartCounterpartBattle
+
+Route224_DawnTeam:
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0977_DAWN
+    GoToIfEq VAR_0x8008, SPECIES_TURTWIG, Route224_DawnTurtwig
+    GoToIfEq VAR_0x8008, SPECIES_PIPLUP, Route224_DawnPiplup
+    GoTo Route224_StartCounterpartBattle
+
+Route224_DawnTurtwig:
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0975_DAWN
+    GoTo Route224_StartCounterpartBattle
+
+Route224_DawnPiplup:
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0976_DAWN
+    GoTo Route224_StartCounterpartBattle
+
+Route224_LucasTurtwig:
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0978_LUCAS
+    GoTo Route224_StartCounterpartBattle
+
+Route224_LucasPiplup:
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0979_LUCAS
+
+Route224_StartCounterpartBattle:
+    StartTrainerBattle VAR_0x8004, 0
+    CheckWonBattle VAR_0x8008
+    GoToIfEq VAR_0x8008, FALSE, Route224_CounterpartLost
+    SetFlag FLAG_UNK_0x0A12
+    ReleaseAll
+    End
+
+Route224_CounterpartLost:
     ReleaseAll
     End
 

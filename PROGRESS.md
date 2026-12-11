@@ -40,9 +40,12 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `e58860a7004ea87977418d081a2a786e804702cb`; latest changed-NARC identity is 6,307/6,492 (97.15%), a scoped byte-identity metric, not total completion. There are 185 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-restaurant-second-waiter-final.json`.
+- Current full US Rev 0 ROM build SHA-1: `981e7a2f7e5ffe7e709ab1c27c1505b3f0f3f61f`; latest changed-NARC identity is 6,308/6,492 (97.17%), a scoped byte-identity metric, not total completion. There are 184 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-route224-complete-final.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
+
+
+- Route 224 now includes the reference nurse at `(879,557)` and the dynamic Dawn/Lucas counterpart at `(908,492)`. The nurse heals the party; the counterpart selects one of the existing level-69 Renegade teams 975–980 from player gender and starter, then hides after a win using target flag `0x0A12`. Zone-event member 385 matches all 972 target bytes. Route 224 script member 485 remains incomplete (1,976 built bytes vs. 2,900 target bytes); the handlers compile but have not been tested in an emulator. Full ROM SHA-1 `981e7a2f7e5ffe7e709ab1c27c1505b3f0f3f61f`; scoped changed-NARC identity 6,308/6,492 (97.17%), not overall completion. Audit: `.toolchain/tmp/narc-coverage-after-route224-complete-final.json`.
 
 ## Baseline build and reference ROM
 

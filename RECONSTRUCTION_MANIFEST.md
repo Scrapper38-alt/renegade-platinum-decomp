@@ -794,3 +794,8 @@ Zone-event member 291 now matches all 128 target bytes, including the north-faci
 ## Seven Stars Restaurant second waiter
 
 Restaurant event member 323 now matches all 668 target bytes, including zero hide flags on the 18 trainer objects and the second waiter at `(8,12)`. The new native handler reuses the existing waiter's generic greeting as a placeholder; target script member 417 remains non-identical (8,532 built bytes vs. 7,884 target bytes), so the exact target interaction is still to be reconstructed. Full US Rev 0 build SHA-1: `e58860a7004ea87977418d081a2a786e804702cb`. Scoped changed-NARC identity: 6,307/6,492 (**97.15%**), with 185 mismatches and 32 unavailable target entries excluded. This is not an overall completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-restaurant-second-waiter-final.json`. Runtime is untested.
+
+
+## Route 224 nurse and counterpart event
+
+Added the target nurse at `(879,557)` with the imported greeting, party-healing sequence, and closing text. Added the dynamic player counterpart at `(908,492)`; the handler chooses Dawn or Lucas by player gender and the corresponding level-69 Renegade trainer team among IDs 975–980 from the selected starter. Winning sets target hide flag `0x0A12`. Zone-event member 385 matches all 972 target bytes. Script member 485 remains non-identical: 1,976 built bytes vs. 2,900 target bytes, so other target scene/script behavior remains unresolved. Full US Rev 0 build SHA-1: `981e7a2f7e5ffe7e709ab1c27c1505b3f0f3f61f`. Scoped changed-NARC identity is 6,308/6,492 (**97.17%**), with 184 mismatches and 32 unavailable target entries excluded; this is not overall completion. Audit: `.toolchain/tmp/narc-coverage-after-route224-complete-final.json`. Runtime is untested.

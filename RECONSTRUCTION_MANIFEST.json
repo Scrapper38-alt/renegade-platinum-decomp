@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "83d647b88aed36e3a8bb0a58476b39a2fa96ce6c",
-      "build": "Full US Rev 0 build succeeded after implementing the Old Chateau back middle east room one-time Gengar encounter."
+      "sha1": "de6062871a246f7679521aa042694f121171c34e",
+      "build": "Full US Rev 0 build succeeded after exact reconstruction of the Old Chateau back middle east room Gengar script."
     }
   },
   "categories": [
@@ -508,10 +508,10 @@
     },
     "narc_comparison": {
       "archives_parsed": 29,
-      "archives_with_member_changes": 26,
-      "matched_members": 6292,
+      "archives_with_member_changes": 2,
+      "matched_members": 6309,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 200,
+      "mismatched_members": 183,
       "excluded_invalid_target_indices": 32,
       "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison; NARC payload identity only."
     },
@@ -526,7 +526,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "f3eb722165110c7dfdccacdb50e04ba087ddefdc",
+    "rom_sha1": "de6062871a246f7679521aa042694f121171c34e",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -539,22 +539,22 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "cdf02c258c199815aa3caa540c3acea3a2448f55",
+    "rom_sha1": "de6062871a246f7679521aa042694f121171c34e",
     "compared_members": 6492,
-    "matched_members": 6298,
-    "mismatched_members": 194,
+    "matched_members": 6309,
+    "mismatched_members": 183,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.01,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route216-workers.json",
+    "percent": 97.18,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-oldchateau-gengar-exact-final.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build cdf02c258c199815aa3caa540c3acea3a2448f55 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6298,
+    "scope": "Fresh US Rev 0 build de6062871a246f7679521aa042694f121171c34e compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6309,
     "target_changed_members_compared": 6492,
-    "percent": 97.01,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 194 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.18,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 183 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "Route 216 weather roadblock workers",
@@ -1064,15 +1064,15 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-oldchateau-gengar-exact-event.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-oldchateau-gengar-exact-final.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
-    "matched_members": 6306,
-    "mismatched_members": 186,
+    "matched_members": 6309,
+    "mismatched_members": 183,
     "excluded_unavailable_target_members": 32,
-    "percent": 97.13,
+    "percent": 97.18,
     "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion.",
-    "build_sha1": "83d647b88aed36e3a8bb0a58476b39a2fa96ce6c",
+    "build_sha1": "de6062871a246f7679521aa042694f121171c34e",
     "compared_members": 6492
   },
   "latest_veilstone_deoxys_batch": {
@@ -1868,18 +1868,18 @@
     "event_member_exact": true,
     "script_member": 339,
     "target_script_bytes": 240,
-    "rebuilt_script_bytes": 220,
-    "script_member_exact": false,
-    "target_mechanics": "Interact with glowing-red-eyes painting; leave the room to encounter level-20 Gengar once.",
-    "implemented_mechanics": "Painting interaction state/message, north-facing BG event, exit coord trigger, level-20 Gengar battle, and one-time state update on win or blackout.",
-    "full_rom_build_sha1": "83d647b88aed36e3a8bb0a58476b39a2fa96ce6c",
+    "rebuilt_script_bytes": 240,
+    "script_member_exact": true,
+    "target_mechanics": "Interact with the glowing-red-eyes painting; leave the room to encounter level-20 Gengar. The encounter remains available after a blackout and completes after a won battle.",
+    "implemented_mechanics": "Painting repeat text and state flow, slow fade and timed cry sequence, level-20 legendary Gengar encounter, map-local object flag cleanup, retry after blackout, and target shared script branch layout.",
+    "full_rom_build_sha1": "de6062871a246f7679521aa042694f121171c34e",
     "narc_comparison": {
-      "matched_members": 6306,
+      "matched_members": 6309,
       "compared_members": 6492,
-      "percent": 97.13,
-      "mismatched_members": 186
+      "percent": 97.18,
+      "mismatched_members": 183
     },
     "runtime_verified": false,
-    "summary": "Restored the painting BG event and the exit coordinate event; zone-event member 291 matches all 128 target bytes. Native handlers implement the documented one-time Gengar encounter. Script member 339 remains 220 bytes vs. 240 target bytes; its conditional branch layout and additional target flow remain under investigation."
+    "summary": "Zone-event member 291 and script member 339 now match the target byte-for-byte (128/128 and 240/240 bytes). The native script reproduces the target timed legendary encounter and shared dialogue/state paths. Runtime remains untested."
   }
 }

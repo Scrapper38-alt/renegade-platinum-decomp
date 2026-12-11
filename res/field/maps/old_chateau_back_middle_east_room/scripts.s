@@ -14,11 +14,6 @@ OldChateauBackMiddleEastRoom_OnTransition:
     SetFlag FLAG_HIDE_OLD_CHATEAU_BACK_MIDDLE_EAST_ROOM_TWIN
     End
 
-OldChateauBackMiddleEastRoom_ShowTwin:
-    ClearFlag FLAG_HIDE_OLD_CHATEAU_BACK_MIDDLE_EAST_ROOM_TWIN
-    SetVar VAR_OLD_CHATEAU_BACK_MIDDLE_EAST_ROOM_TWIN_STATE, 1
-    End
-
 OldChateauBackMiddleEastRoom_OnFrame_TwinLeave:
     LockAll
     ApplyMovement LOCALID_TWIN, OldChateauBackMiddleEastRoom_Movement_TwinLeave
@@ -33,7 +28,7 @@ OldChateauBackMiddleEastRoom_Ghost:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     CompareVarToValue VAR_HIDDEN_LOCATION_NEW_MOON_ISLAND, 2
-    GoToIf 1, OldChateauBackMiddleEastRoom_GhostEnd
+    GoToIf 1, OldChateauBackMiddleEastRoom_GhostRepeat
     Message 110
     WaitButton
     CloseMessage
@@ -44,19 +39,33 @@ OldChateauBackMiddleEastRoom_GhostEnd:
 
 OldChateauBackMiddleEastRoom_Gengar:
     LockAll
-    FadeScreenOut
+    FadeScreenOut FADE_SCREEN_SPEED_SLOW, COLOR_BLACK
     WaitFadeScreen
+    WaitTime 15, VAR_RESULT
     PlayCry SPECIES_GENGAR
     WaitCry
-    StartWildBattle SPECIES_GENGAR, 20
+    WaitTime 15, VAR_RESULT
+    StartLegendaryBattle SPECIES_GENGAR, 20
+    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, OldChateauBackMiddleEastRoom_GengarBlackOut
     SetVar VAR_HIDDEN_LOCATION_NEW_MOON_ISLAND, 2
     ReleaseAll
     End
 
+OldChateauBackMiddleEastRoom_ShowTwin:
+    ClearFlag FLAG_HIDE_OLD_CHATEAU_BACK_MIDDLE_EAST_ROOM_TWIN
+    SetVar VAR_OLD_CHATEAU_BACK_MIDDLE_EAST_ROOM_TWIN_STATE, 1
+    End
+
+OldChateauBackMiddleEastRoom_GhostRepeat:
+    Message 111
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 OldChateauBackMiddleEastRoom_GengarBlackOut:
-    SetVar VAR_HIDDEN_LOCATION_NEW_MOON_ISLAND, 2
     BlackOutFromBattle
     ReleaseAll
     End

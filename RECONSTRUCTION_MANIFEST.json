@@ -1109,5 +1109,15 @@
     "runtime_tested": false,
     "rom_sha1": "a2d0f89965ac02ab0c51137c8a9aa0a769262986",
     "narc_audit": ".toolchain/tmp/narc-coverage-after-regigigas-elite-four-reset.json"
+  },
+  "latest_eterna_condominiums_tm04_batch": {
+    "map": "Eterna City Condominiums 4F",
+    "target_script_member": 87,
+    "script_member_matches_target": true,
+    "behavior": "Corrects the one-time TM04 gift quantity from 99 to 1, matching the target script byte-for-byte.",
+    "included_in_changed_narc_coverage": false,
+    "runtime_tested": false,
+    "rom_sha1": "d9a84ad170e4072c314ab1bdf08c7bfe4e932b8a",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-eterna-condominiums-tm04.json"
   }
 }

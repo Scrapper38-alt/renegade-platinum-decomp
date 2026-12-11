@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest build: US Rev 0 SHA-1 `a2d0f89965ac02ab0c51137c8a9aa0a769262986`. Latest scoped changed-NARC byte identity: 6,270/6,492 (96.58%); this is not overall implementation completion. Snowpoint Temple B5F event member 272 and Solaceon Northeast House event member 417 match. Snowpoint script member 317 and Solaceon script member 1082 remain non-identical; runtime behavior is unverified.
+Latest build: US Rev 0 SHA-1 `d9a84ad170e4072c314ab1bdf08c7bfe4e932b8a`. Latest scoped changed-NARC byte identity: 6,270/6,492 (96.58%); this is not overall implementation completion. Snowpoint Temple B5F event member 272 and Solaceon Northeast House event member 417 match. Snowpoint script member 317 and Solaceon script member 1082 remain non-identical; runtime behavior is unverified. Eterna Condominiums 4F script member 87 is now byte-identical to the target, but excluded from the scoped score because it was not changed from clean Platinum in the target ROM.
 
 ## Baseline and references
 

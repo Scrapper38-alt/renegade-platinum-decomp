@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `a2d0f89965ac02ab0c51137c8a9aa0a769262986`.
+- Current full US Rev 0 ROM build SHA-1: `d9a84ad170e4072c314ab1bdf08c7bfe4e932b8a`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -784,3 +784,7 @@ Added the target Socialite at `(2,3)` and reconstructed her party check for Pony
 ## Snowpoint Temple B5F Maylene and Candice event
 
 Added the target Maylene and Candice records and the coordinate trigger around Regigigas. Zone-event member 272 matches the target byte-for-byte, including both hidden flags, script slots, positions, and the raw target variable `0x4054` (represented by the upstream enum alias `VAR_UNDERGROUND_ITEMS_GIVEN_AWAY`). The native script now includes before/after dialogue branches, the help prompt, the Regigigas encounter, post-battle messages, an HM08 gift path with a bag-full retry, the target dialogue when Regigigas is not caught, and the documented Elite Four respawn behavior. An uncaught Regigigas is hidden until Hall of Fame; then its hidden and awakened states reset. Script member 317 still differs from the target; runtime behavior is untested. Full US Rev 0 build succeeded; SHA-1 `a2d0f89965ac02ab0c51137c8a9aa0a769262986`. Scoped changed-NARC byte identity remains 6,270/6,492 (**96.58%**), with 222 valid mismatches and 32 unavailable target entries excluded. This is not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-regigigas-elite-four-reset.json`.
+
+## Eterna City Condominiums 4F TM04 quantity
+
+Corrected the unused fourth-floor gift from TM04 ×99 to the reference quantity of one. Script member 87 now matches the target byte-for-byte. The scoped changed-NARC score remains 6,270/6,492 (**96.58%**) because this member is unchanged between the clean and target ROMs and therefore is outside that metric's denominator. Full US Rev 0 build succeeded; SHA-1 `d9a84ad170e4072c314ab1bdf08c7bfe4e932b8a`. Audit: `.toolchain/tmp/narc-coverage-after-eterna-condominiums-tm04.json`.

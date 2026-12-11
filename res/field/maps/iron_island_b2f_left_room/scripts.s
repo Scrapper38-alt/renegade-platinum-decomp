@@ -13,6 +13,7 @@
     ScriptEntry IronIslandB2FLeftRoom_Dummy7
     ScriptEntry IronIslandB2FLeftRoom_Riley
     ScriptEntry IronIslandB2FLeftRoom_CoordEvent_Grunts
+    ScriptEntry IronIslandB2FLeftRoom_Nurse
     ScriptEntryEnd
 
 IronIslandB2FLeftRoom_OnTransition:
@@ -447,6 +448,25 @@ IronIslandB2FLeftRoom_TryGiveEgg:
 
 IronIslandB2FLeftRoom_LetsMeetAgain:
     Message IronIslandB2FLeftRoom_Text_LetsMeetAgain
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+IronIslandB2FLeftRoom_Nurse:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message IronIslandB2FLeftRoom_Text_Imported_025
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    PlayFanfare SEQ_ASA_sseq
+    WaitFanfare
+    HealParty
+    FadeScreenIn
+    WaitFadeScreen
+    Message IronIslandB2FLeftRoom_Text_Imported_026
     WaitButton
     CloseMessage
     ReleaseAll

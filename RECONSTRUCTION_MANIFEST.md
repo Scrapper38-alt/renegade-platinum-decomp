@@ -598,3 +598,7 @@ Replaced the original Riolu Egg gift flow with the target script's HM04 gift aft
 ## Pokémon League Flying-type Master
 
 Added the hidden Beauty at `(859,564)` with local ID 3 and the Type Master hide flag `0x0A27`. The encounter checks for exactly one Flying-type Pokémon, challenges Renegade trainer 1038 Louie (Yanmega), and awards one Sky Plate after victory. The map event member remains non-identical because another target-only object is still missing, and the script member/runtime remain unverified. Full US Rev 0 build succeeded, SHA-1 `6b4516d7480b256b1a8a99611241acd4ed6faed5`. Scoped changed-NARC byte identity remains 6,264/6,492 (**96.49%**); 228 valid mismatches and 32 unavailable target entries remain. This is not overall completion. Audit: `.toolchain/tmp/narc-coverage-after-pokemon-league-flying.json`.
+
+## Pokémon League Game Director event
+
+Added the target Game Director object at `(847,572)` under flag `0x0A37`, alongside the Flying Master. The event member still differs from target: the Game Director and Master graphics IDs are each one higher in the target archive than their current source enum values. The Game Director interaction is only a stub, and the target rift dialogue is not implemented. Full US Rev 0 build succeeded, SHA-1 `7631ccb81c4151a91e70df57d963fe11abfa61a3`. Scoped changed-NARC identity remains 6,264/6,492 (**96.49%**); the League event is not counted as an exact match. Audit: `.toolchain/tmp/narc-coverage-after-pokemon-league-director.json`.

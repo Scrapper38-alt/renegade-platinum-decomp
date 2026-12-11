@@ -5,7 +5,7 @@
     ScriptEntry PokemonLeague_ArrowSignpostPokemonleague
     ScriptEntry PokemonLeague_SignboardVictoryRoad
     ScriptEntry PokemonLeague_Statue
-    ScriptEntry PokemonLeague_Unused4
+    ScriptEntry PokemonLeague_GameDirector
     ScriptEntry PokemonLeague_FlyingMaster
     ScriptEntryEnd
 
@@ -21,7 +21,7 @@ PokemonLeague_Statue:
     EventMessage PokemonLeague_Text_PinnacleOfTrainerdom
     End
 
-PokemonLeague_Unused4:
+PokemonLeague_GameDirector:
     End
 
 PokemonLeague_FlyingMaster:

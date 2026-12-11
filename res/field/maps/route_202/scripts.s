@@ -10,6 +10,7 @@
     ScriptEntry Route202_TrainerTipsSignpost
     ScriptEntry Route202_CoordEvent_CatchingTutorial
     ScriptEntry Route202_Counterpart
+    ScriptEntry Route202_BugMaster
     ScriptEntryEnd
 
 Route202_OnTransition:
@@ -544,3 +545,74 @@ Route202_Movement_Unused4:
 Route202_Movement_CameraMoveEast:
     WalkNormalEast
     EndMovement
+
+Route202_BugMaster:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckTrainerFlag TRAINER_RENEGADE_1030_BUGSY
+    GoToIfDefeated TRAINER_RENEGADE_1030_BUGSY, Route202_BugMasterRepeat
+    Message Route202_Text_Imported_022
+    WaitButton
+    Message Route202_Text_Imported_023
+    CloseMessage
+    GetPartyCount VAR_RESULT
+    GoToIfNe VAR_RESULT, 1, Route202_BugMasterInvalidParty
+    GetPartyMonType VAR_0x8004, VAR_0x8005, 0
+    GoToIfEq VAR_0x8004, TYPE_BUG, Route202_BugMasterReady
+    GoToIfEq VAR_0x8005, TYPE_BUG, Route202_BugMasterReady
+
+Route202_BugMasterInvalidParty:
+    Message Route202_Text_Imported_029
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route202_BugMasterReady:
+    Message Route202_Text_Imported_024
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route202_BugMasterDeclined
+    CloseMessage
+    Message Route202_Text_Imported_025
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1030_BUGSY
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route202_BugMasterLost
+    Message Route202_Text_Imported_026
+    WaitButton
+    SetVar VAR_0x8004, ITEM_INSECT_PLATE
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Route202_BugMasterBagFull
+    CallCommonScript CommonScript_AddItemQuantity
+    SetTrainerFlag TRAINER_RENEGADE_1030_BUGSY
+    Message Route202_Text_Imported_028
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route202_BugMasterBagFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+Route202_BugMasterDeclined:
+    Message Route202_Text_Imported_029
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route202_BugMasterRepeat:
+    Message Route202_Text_Imported_027
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route202_BugMasterLost:
+    BlackOutFromBattle
+    ReleaseAll
+    End

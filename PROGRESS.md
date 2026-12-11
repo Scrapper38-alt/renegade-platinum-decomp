@@ -750,3 +750,7 @@ Replaced the Game Director stub with a portal flow based on the official Special
 ## Pokémon League event record alignment
 
 Aligned the Game Director and Flying Master records to the target graphics IDs, movement type, and facing direction. Zone-event member 171 now matches the target byte-for-byte. The target uses slot 243 (currently named `OBJ_EVENT_GFX_OVEN_UNUSED` in the source enum) for the roaming Game Director and the Ace Trainer F slot for the Flying Master. Exact event-member coverage rose to 6,265/6,492 (**96.50%**). Full US Rev 0 build succeeded, SHA-1 `6e84f79f925dbc81c531f560e4904c255aa24a2f`. Script member remains non-identical and runtime presentation is untested. Audit: `.toolchain/tmp/narc-coverage-after-pokemon-league-sprite-ids.json`.
+
+## Route 202 Bug-type Master
+
+Added the hidden Bug Catcher at `(170,824)`, using flag `0x0A27`. The script requires exactly one Bug-type Pokémon, battles Renegade trainer 1030 Bugsy (Scizor), and awards one Insect Plate. The target dialogue was already present. Route 202 event member 329 and script member 318 remain non-identical because other map records and handlers still differ. Full US Rev 0 build succeeded, SHA-1 `2da7ac873ac84a85c02356383c4f3b9a778f9738`. Scoped changed-NARC byte identity remains 6,265/6,492 (**96.50%**), with 227 valid mismatches and 32 unavailable target entries excluded; this is not overall game completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route202-bug-master.json`.

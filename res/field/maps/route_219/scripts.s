@@ -44,7 +44,7 @@ Route219_WaterMasterReady:
     GoToIfEq VAR_RESULT, FALSE, Route219_WaterMasterLostBattle
     Message Route219_Text_Imported_005
     WaitButton
-    SetVar VAR_0x8004, ITEM_WATER_STONE
+    SetVar VAR_0x8004, ITEM_SPLASH_PLATE
     SetVar VAR_0x8005, 1
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Route219_WaterMasterBagFull
     CallCommonScript CommonScript_AddItemQuantity

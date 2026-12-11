@@ -18,7 +18,7 @@
 
 - Route 230 Luna script member 1123 now matches byte-for-byte (205/205 bytes). The flow includes the target yes/no prompt, badge fanfare, reference flag `0x08CE`, and decline/loss/post-battle paths.
 
-- The fresh changed-NARC audit after these updates is 6,331/6,492 (**97.52%**), with 161 mismatches and 32 unavailable target entries excluded. This remains a NARC payload identity metric only. Map script archive rebuilt; full-ROM build and emulator validation remain outstanding. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-b3f-exact.json`.
+- The fresh changed-NARC audit after these updates is 6,331/6,492 (**97.52%**), with 161 mismatches and 32 unavailable target entries excluded. This remains a NARC payload identity metric only. Map script archive rebuilt after the Route 219 prize correction; full-ROM build and emulator validation remain outstanding. Audit: `.toolchain/tmp/narc-coverage-after-route219-splash-plate.json`.
 
 - Mt. Coronet 1F North Room 2 script member 233 now matches byte-for-byte (116/116 bytes). The dynamic Iceberg Ruins warp follows the target checks for Relicanth, Wailord, and `FLAG_GALACTIC_LEFT_LAKE_VALOR`; the Regi-ruins state reset remains. The fresh changed-NARC audit is 6,328/6,492 (**97.47%**), with 164 mismatches and 32 unavailable target entries excluded. This remains a NARC payload identity metric only. Map script archive rebuilt; full-ROM build and emulator validation remain outstanding. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-north-ruins-exact.json`.
 
@@ -626,7 +626,7 @@ Route 227 now checks all six custom leader trainer flags before Buck's challenge
 
 ## Route 219 Water Master challenge and repeated Local ID support
 
-Added the target Water Master at `(172,878)` using Local ID 3, which duplicates the existing Antidote's ID as in the target. Mapproc now accepts an optional `local_id` field. Event member 377 is byte-identical. The source handler checks for a one-Pokémon Water-type team and battles trainer 1045. The Water Stone prize is inferred, not confirmed from the target script. Script member 477 remains non-identical and runtime behavior is untested. Full US Rev 0 ROM build succeeded; SHA-1 `1029d83db77c4d07180633c35aa5932668984f9d`. Scoped exact changed-NARC coverage is 6,244/6,492 (**96.18%**), with 248 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route219-water-master.json`.
+Added the target Water Master at `(172,878)` using Local ID 3, which duplicates the existing Antidote's ID as in the target. Mapproc now accepts an optional `local_id` field. Event member 377 is byte-identical. The source handler checks for a one-Pokémon Water-type team and battles trainer 1045. The target script directly sets item ID `0x012B`, confirmed as `ITEM_SPLASH_PLATE`; the earlier Water Stone inference was incorrect, and the reward has been corrected. Script member 477 remains non-identical and runtime behavior is untested. Full US Rev 0 ROM build succeeded; SHA-1 `1029d83db77c4d07180633c35aa5932668984f9d`. Scoped exact changed-NARC coverage is 6,244/6,492 (**96.18%**), with 248 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route219-water-master.json`.
 
 
 ## Stark Mountain Room 3 off-map boulder record

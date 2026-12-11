@@ -1,5 +1,14 @@
 {
-    "bg_events": [],
+    "bg_events": [
+        {
+            "script": "OldChateauBackMiddleEastRoom_Ghost",
+            "type": "BG_EVENT_TYPE_FACING",
+            "x": 12,
+            "z": 2,
+            "y": 0,
+            "player_facing_dir": "BG_EVENT_DIR_ALL"
+        }
+    ],
     "object_events": [
         {
             "id": "LOCALID_ITEM_TM90",

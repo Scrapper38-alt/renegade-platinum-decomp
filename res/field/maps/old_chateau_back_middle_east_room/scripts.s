@@ -4,6 +4,7 @@
 
     ScriptEntry OldChateauBackMiddleEastRoom_OnTransition
     ScriptEntry OldChateauBackMiddleEastRoom_OnFrame_TwinLeave
+    ScriptEntry OldChateauBackMiddleEastRoom_Ghost
     ScriptEntryEnd
 
 OldChateauBackMiddleEastRoom_OnTransition:
@@ -24,6 +25,19 @@ OldChateauBackMiddleEastRoom_OnFrame_TwinLeave:
     SetFlag FLAG_HIDE_OLD_CHATEAU_BACK_MIDDLE_EAST_ROOM_TWIN
     RemoveObject LOCALID_TWIN
     SetVar VAR_OLD_CHATEAU_BACK_MIDDLE_EAST_ROOM_TWIN_STATE, 0
+    ReleaseAll
+    End
+
+OldChateauBackMiddleEastRoom_Ghost:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CompareVarToValue VAR_HIDDEN_LOCATION_NEW_MOON_ISLAND, 2
+    GoToIf 1, OldChateauBackMiddleEastRoom_GhostEnd
+    Message 110
+    WaitButton
+    CloseMessage
+    SetVar VAR_HIDDEN_LOCATION_NEW_MOON_ISLAND, 1
+OldChateauBackMiddleEastRoom_GhostEnd:
     ReleaseAll
     End
 

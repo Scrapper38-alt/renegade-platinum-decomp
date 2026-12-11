@@ -2072,5 +2072,24 @@
     },
     "runtime_verified": false,
     "summary": "Added the Soul Dew-gated Red/Blue choice and repeatable level-68 Latias/Latios encounters; the map script remains partially reconstructed."
+  },
+  "latest_wayward_cave_event_partial_batch": {
+    "name": "Wayward Cave 1F event corrections",
+    "files": [
+      "res/field/maps/wayward_cave_1f/events.json"
+    ],
+    "details": [
+      "Mira position and movement range match target",
+      "Collector Terry and Ruin Maniac Gerald sight ranges match target",
+      "Target-only item event remains unidentified"
+    ],
+    "full_rom_build_sha1": "8fb8ff248613536f8626376081624565486c981a",
+    "scoped_changed_narc_byte_identity": {
+      "matched_members": 6316,
+      "comparable_members": 6492,
+      "percent": 97.29,
+      "mismatches": 176,
+      "excluded_unavailable_target_members": 32
+    }
   }
 }

@@ -822,3 +822,7 @@ Das fehlende Objekt mit lokaler ID 12 (Expert-M-Grafik, keine Bewegung, Position
 ### Survival Area Rival object removal
 
 Removed the extra Barry object; event member 429 now matches all 468 target bytes. Full US Rev 0 ROM SHA-1: `88f47e5c947f9fad900871a2dbbc22a25346f9d4`. Scoped changed-NARC identity is 6,311/6,492 (97.21%), with 181 mismatches and 32 unavailable target members excluded. Audit: `.toolchain/tmp/narc-coverage-after-survival-area-no-rival.json`.
+
+## Wayward Cave 1F event corrections
+
+Mira’s coordinates and movement range and the sight ranges for Collector Terry and Ruin Maniac Gerald now match the target. Build SHA-1: `8fb8ff248613536f8626376081624565486c981a`. The map event member remains incomplete because a target-only item event has not yet been identified. Scoped changed-NARC byte identity remains 6,316/6,492 (97.29%); this is not total implementation or whole-ROM identity.

@@ -1,3 +1,7 @@
+## Wayward Cave 1F: event corrections
+
+Mira now matches the target’s position `(38,42)` and stationary movement; Collector Terry and Ruin Maniac Gerald use sight range 2. A full US Rev 0 build succeeded (SHA-1 `8fb8ff248613536f8626376081624565486c981a`). The Wayward Cave event member still differs because target object 26 is an additional item event whose flag/reward remains unidentified. Scoped changed-NARC byte identity remains 6,316/6,492 (**97.29%**), with 176 mismatches and 32 unavailable target entries excluded; this percentage is not overall completion or whole-ROM identity.
+
 # Reconstruction Progress
 
 ## Fullmoon Island Forest: Latias und Latios

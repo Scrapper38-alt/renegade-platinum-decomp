@@ -1,3 +1,5 @@
+- Latest full US Rev 0 build succeeds with SHA-1 `8fb8ff248613536f8626376081624565486c981a`. Scoped changed-NARC byte identity remains 6,316/6,492 (**97.29%**). Wayward Cave 1F Mira’s coordinates/movement and two trainers’ sight ranges now match their target event records; that member still differs due one unidentified added target item event. The percentage counts byte-identical comparable changed NARC members only.
+
 # Validation Report
 
 ## Completed

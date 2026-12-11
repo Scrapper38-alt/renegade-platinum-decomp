@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full ROM: US Rev 0 SHA-1 `29d81a00ef8d79d4803fe2a7918a661ea4f6340d`. Fresh scoped changed-NARC byte identity is 6,284/6,492 (96.80%); this measures NARC payload identity only, not overall implementation completion. The Eterna Forest Outside events and scripts are included in this build. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified.
+Latest full ROM: US Rev 0 SHA-1 `326b788fdc5167b2412cb029ade42c6c1c0fad26`. Fresh scoped changed-NARC byte identity is 6,285/6,492 (96.81%); this measures NARC payload identity only, not overall implementation completion. The Eterna Forest Outside events and scripts are included in this build. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified.
 
 ## Baseline and references
 
@@ -587,7 +587,7 @@ Added the hidden male Scientist at `(116,505)`, facing south under flag `0x0A27`
 
 ## Snowpoint City temple sequence
 
-Restored the Gym Guide and Palmer objects, both hidden Ace Trainer objects, and all six target coordinate-event slots. The temple gate challenge uses Renegade trainers 936 Aran and 937 Nephenee; stage triggers use target variable `VAR_WIFI_FRONTIER_CLEARED`. Palmer has a new state-gated dialogue/battle handler, and the existing Ice Master Hazel event remains at local ID 17. Zone-event member 164 matches all 760 target bytes exactly. Script entries 13–15 and 18–20 match their target bodies; entries 16 and 21 remain non-identical and their complete target behavior is not established. Full US Rev 0 build succeeded; SHA-1 `29d81a00ef8d79d4803fe2a7918a661ea4f6340d`. Changed-NARC identity is 6,284/6,492 (**96.80%**), with 208 mismatches and 32 unavailable target entries excluded. This is NARC byte identity, not overall completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json`.
+Restored the Gym Guide and Palmer objects, both hidden Ace Trainer objects, and all six target coordinate-event slots. The temple gate challenge uses Renegade trainers 936 Aran and 937 Nephenee; stage triggers use target variable `VAR_WIFI_FRONTIER_CLEARED`. Palmer has a new state-gated dialogue/battle handler, and the existing Ice Master Hazel event remains at local ID 17. Zone-event member 164 matches all 760 target bytes exactly. Script entries 13–15 and 18–20 match their target bodies; entries 16 and 21 remain non-identical and their complete target behavior is not established. Full US Rev 0 build succeeded; SHA-1 `326b788fdc5167b2412cb029ade42c6c1c0fad26`. Changed-NARC identity is 6,284/6,492 (**96.80%**), with 208 mismatches and 32 unavailable target entries excluded. This is NARC byte identity, not overall completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json`.
 
 ## Iron Island Riley exterior battle
 
@@ -684,3 +684,8 @@ Added the target Dahlia object at `(882,747)` and a challenge flow gated on all 
 ## Eterna Forest Outside Beedrill swarm
 
 Added the target Worker and three Bug Catcher objects under `FLAG_TRAVELED_WITH_CHERYL` and restored the two dialogue scripts. Event member 200 matches the target's 536 bytes exactly; the 19-byte script bodies for entries 5 and 6 also match. Overall script member 218 still differs because the existing Breeder and Honey Tree handlers are not byte-equivalent. Full US Rev 0 ROM build succeeded; SHA-1 `638eeac604d9f979f7d250c1e44926d1b72c75c9`. Fresh changed-NARC payload identity is 6,283/6,492 (96.78%), with 209 valid mismatches and 32 unavailable target entries excluded; this is not a total game completion percentage. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-beedrill.json`.
+
+
+## Mt. Coronet 2F event alignment
+
+Removed the extra Strength Boulder object, which is absent from the reference map data. Zone-event member 205 now matches all 400 target bytes. Full US Rev 0 build SHA-1: `326b788fdc5167b2412cb029ade42c6c1c0fad26`. Fresh changed-NARC payload identity is 6,285/6,492 (**96.81%**), with 207 valid mismatches and 32 unavailable target entries excluded. This is NARC byte identity, not overall completion. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-2f.json`.

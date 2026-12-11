@@ -794,3 +794,9 @@ The full US Rev 0 build succeeds with the postgame GS Ball pickup at Celestic To
 - Zone-event member 164 matches the 760-byte target exactly. The new event records include the target Gym Guide, Palmer placeholder, paired Ace Trainers, and all six target coordinate-event entries.
 - Script entries 13–15 and 18–20 match their target bodies. Entries 16 and 21 differ; script semantics and runtime behavior are not fully verified.
 - Full US Rev 0 build succeeded; SHA-1 `29d81a00ef8d79d4803fe2a7918a661ea4f6340d`. Fresh changed-NARC identity is 6,284/6,492 (96.80%), with 208 valid mismatches and 32 unavailable target entries excluded. This is only NARC payload identity. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json`.
+
+## Mt. Coronet 2F event alignment
+
+- Removed the non-target Strength Boulder object from `mt_coronet_2f/events.json`. Event archive member 205 now matches the complete 400-byte target member.
+- Full US Rev 0 build succeeded; SHA-1 `326b788fdc5167b2412cb029ade42c6c1c0fad26`. Fresh changed-NARC identity is 6,285/6,492 (96.81%), with 207 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-2f.json`.
+- The map was not tested in an emulator.

@@ -509,9 +509,9 @@
     "narc_comparison": {
       "archives_parsed": 29,
       "archives_with_member_changes": 26,
-      "matched_members": 6251,
+      "matched_members": 6285,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 241,
+      "mismatched_members": 207,
       "excluded_invalid_target_indices": 32,
       "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison; NARC payload identity only."
     },
@@ -526,7 +526,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "3d7d5e2afdc319f339210bd6135dde57c4f3d0ef",
+    "rom_sha1": "326b788fdc5167b2412cb029ade42c6c1c0fad26",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -539,34 +539,32 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "29d81a00ef8d79d4803fe2a7918a661ea4f6340d",
+    "rom_sha1": "326b788fdc5167b2412cb029ade42c6c1c0fad26",
     "compared_members": 6492,
-    "matched_members": 6284,
-    "mismatched_members": 208,
+    "matched_members": 6285,
+    "mismatched_members": 207,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 96.8,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json",
+    "percent": 96.81,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-mt-coronet-2f.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build 29d81a00ef8d79d4803fe2a7918a661ea4f6340d compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6284,
+    "scope": "Fresh US Rev 0 build 326b788fdc5167b2412cb029ade42c6c1c0fad26 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6285,
     "target_changed_members_compared": 6492,
-    "percent": 96.8,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 208 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.81,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 207 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Lost Tower 1F Ghost-type Master",
+    "name": "Mt. Coronet 2F target event alignment",
     "source_files": [
-      "res/field/maps/route_209_lost_tower_1f/events.json",
-      "res/field/maps/route_209_lost_tower_1f/scripts.s"
+      "res/field/maps/mt_coronet_2f/events.json"
     ],
-    "event_member_343_exact": true,
-    "script_member_442_exact": false,
-    "trainer_id": "TRAINER_RENEGADE_1037_ROSS",
+    "event_member_205_exact": true,
+    "removed_object": "LOCALID_STRENGTH_BOULDER, absent from target map event member",
     "runtime_verified": false,
-    "summary": "Added target Scientist and hidden Psychic-graphic Ghost-type Master. The challenge requires a single Ghost-type Pokémon, starts Ross’s Gengar battle, awards the Spooky Plate, and sets his trainer flag after item delivery. Event archive member is exact; script member is still different."
+    "summary": "Removed the extra Strength Boulder object. The 400-byte target event member now matches exactly."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -1400,5 +1398,28 @@
       "note": "NARC payload identity only, not total game completion."
     },
     "narc_audit": ".toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json"
+  },
+  "latest_mt_coronet_2f_cleanup_batch": {
+    "source_files": [
+      "res/field/maps/mt_coronet_2f/events.json"
+    ],
+    "event_member": {
+      "archive": "zone_event.narc",
+      "member": 205,
+      "target_bytes": 400,
+      "matches_target": true
+    },
+    "removed_object": "LOCALID_STRENGTH_BOULDER",
+    "runtime_tested": false,
+    "full_rom_rebuilt": true,
+    "rom_sha1": "326b788fdc5167b2412cb029ade42c6c1c0fad26",
+    "narc_identity": {
+      "matched": 6285,
+      "comparable": 6492,
+      "percent": 96.81,
+      "note": "NARC payload identity only, not total game completion."
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-mt-coronet-2f.json",
+    "rom_diff": ".toolchain/tmp/rom-diff-after-mt-coronet-2f.json"
   }
 }

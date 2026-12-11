@@ -873,3 +873,8 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Restored the target Gym Guide and Palmer objects, both hidden Ace Trainers, and all six coordinate-event slots. The temple gate challenge uses Renegade trainers 936 Aran and 937 Nephenee; stage scripts set `VAR_WIFI_FRONTIER_CLEARED` to 1–4. Palmer's postgame state-gated dialogue/battle handler and the existing Hazel Ice Master are present.
 - Zone-event member 164 matches all 760 target bytes. Script entries 13–15 and 18–20 match the target bodies; entries 16 and 21 remain non-identical and their complete target behavior is not established. Runtime is untested.
 - Full US Rev 0 build succeeded; SHA-1 `29d81a00ef8d79d4803fe2a7918a661ea4f6340d`. Fresh changed-NARC byte identity is 6,284/6,492 (**96.80%**), with 208 valid mismatches and 32 unavailable target entries excluded. This does not measure total game completion. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json`.
+
+## Latest batch: Mt. Coronet 2F event alignment
+
+- Removed the extra Strength Boulder object; the reference map has eight object records and does not contain it. `zone_event.narc` member 205 now matches all 400 target bytes.
+- Full US Rev 0 build succeeded; SHA-1 `326b788fdc5167b2412cb029ade42c6c1c0fad26`. Fresh changed-NARC byte identity is 6,285/6,492 (**96.81%**); 207 valid mismatches remain and 32 unavailable target entries are excluded. This is not a whole-game completion percentage. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-2f.json`.

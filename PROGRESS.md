@@ -903,3 +903,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Restored the Nurse at `(249,912)` and added its target healing script as local ID 5; shifted Honey Tree to ID 6. The 56-byte Nurse command body matches target, and zone-event member 378 matches all 768 bytes. The entire script member still differs elsewhere.
 - Full US Rev 0 build succeeded; SHA-1 `93dac9c292e3fd783d3aadc1ac6e882ddeeca312`. Changed-NARC identity is 6,289/6,492 (**96.87%**), with 203 mismatches and 32 unavailable target entries excluded. This does not measure total game completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-221-nurse.json`.
+
+
+## Latest batch: Mt. Coronet Outside South events
+
+- Removed seven Rock Smash objects and the Strength Boulder; target zone-event member 208 contains no object events and now matches all 172 target bytes.
+- Full US Rev 0 build succeeded; SHA-1 `3e255c9cac44201781d0457accf31ce991ce61e8`. Fresh changed-NARC identity is 6,290/6,492 (**96.89%**), with 202 valid mismatches and 32 unavailable target entries excluded. This is not a whole-game completion percentage. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-outside-south.json`.

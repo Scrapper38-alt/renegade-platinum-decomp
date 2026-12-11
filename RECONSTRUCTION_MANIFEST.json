@@ -509,9 +509,9 @@
     "narc_comparison": {
       "archives_parsed": 29,
       "archives_with_member_changes": 26,
-      "matched_members": 6289,
+      "matched_members": 6290,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 203,
+      "mismatched_members": 202,
       "excluded_invalid_target_indices": 32,
       "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison; NARC payload identity only."
     },
@@ -526,7 +526,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "93dac9c292e3fd783d3aadc1ac6e882ddeeca312",
+    "rom_sha1": "3e255c9cac44201781d0457accf31ce991ce61e8",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -539,37 +539,40 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "93dac9c292e3fd783d3aadc1ac6e882ddeeca312",
+    "rom_sha1": "3e255c9cac44201781d0457accf31ce991ce61e8",
     "compared_members": 6492,
-    "matched_members": 6289,
-    "mismatched_members": 203,
+    "matched_members": 6290,
+    "mismatched_members": 202,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 96.87,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route-221-nurse.json",
+    "percent": 96.89,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-mt-coronet-outside-south.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build 93dac9c292e3fd783d3aadc1ac6e882ddeeca312 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6289,
+    "scope": "Fresh US Rev 0 build 3e255c9cac44201781d0457accf31ce991ce61e8 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6290,
     "target_changed_members_compared": 6492,
-    "percent": 96.87,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 203 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.89,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 202 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Route 221 Nurse healing interaction",
+    "name": "Mt. Coronet Outside South event cleanup",
     "source_files": [
-      "res/field/maps/route_221/events.json",
-      "res/field/maps/route_221/scripts.s"
+      "res/field/maps/mt_coronet_outside_south/events.json"
     ],
-    "event_member_378_exact": true,
-    "nurse_script_id": 5,
-    "honey_tree_script_id_after_shift": 6,
-    "nurse_script_body_bytes": 56,
-    "target_nurse_body_matches": true,
-    "full_script_member_478_matches": false,
+    "event_member_208_exact": true,
+    "removed_object_events": 8,
+    "full_rom_build_sha1": "3e255c9cac44201781d0457accf31ce991ce61e8",
+    "changed_narc_members": {
+      "matched_members": 6290,
+      "target_changed_members_compared": 6492,
+      "percent": 96.89,
+      "mismatched_members": 202,
+      "excluded_invalid_target_indices": 32
+    },
     "runtime_verified": false,
-    "summary": "Added the Nurse object and healing routine; moved the Honey Tree handler to target ID 6. The event member and 56-byte Nurse body match target."
+    "summary": "Removed the seven Rock Smash objects and Strength Boulder; reference event member 208 contains no object records and now matches all 172 bytes."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -1557,5 +1560,23 @@
       "note": "NARC payload identity only, not total game completion."
     },
     "narc_audit": ".toolchain/tmp/narc-coverage-after-route-221-nurse.json"
+  },
+  "latest_mt_coronet_outside_south_batch": {
+    "name": "Mt. Coronet Outside South event cleanup",
+    "source_files": [
+      "res/field/maps/mt_coronet_outside_south/events.json"
+    ],
+    "event_member_208_exact": true,
+    "removed_object_events": 8,
+    "full_rom_build_sha1": "3e255c9cac44201781d0457accf31ce991ce61e8",
+    "changed_narc_members": {
+      "matched_members": 6290,
+      "target_changed_members_compared": 6492,
+      "percent": 96.89,
+      "mismatched_members": 202,
+      "excluded_invalid_target_indices": 32
+    },
+    "runtime_verified": false,
+    "summary": "Removed the seven Rock Smash objects and Strength Boulder; reference event member 208 contains no object records and now matches all 172 bytes."
   }
 }

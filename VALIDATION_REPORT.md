@@ -24,7 +24,9 @@
 
 - Solaceon Northeast House script member 1082 now matches byte-for-byte (404/404 bytes). Magmar, Slugma, and Magmortar follow the reference rejection dialogue; the other supported species take the wish sequence.
 
-- The fresh changed-NARC audit after these updates is 6,334/6,492 (**97.57%**), with 158 mismatches and 32 unavailable target entries excluded. This remains a NARC payload identity metric only. Map script archive rebuilt after exact Solaceon Northeast House, Route 219, and Route 204 North script reconstruction; full-ROM build and emulator validation remain outstanding. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-northeast-jirachi-exact.json`.
+- Solaceon Ruins Room 1 Psychic Master script member 250 now matches byte-for-byte (271/271 bytes), including the Mind Plate, repeat flag `0x08EB`, and party healing after a loss.
+
+- The fresh changed-NARC audit after these updates is 6,335/6,492 (**97.58%**), with 157 mismatches and 32 unavailable target entries excluded. This remains a NARC payload identity metric only. Map script archive rebuilt after exact Solaceon Ruins Room 1, Solaceon Northeast House, Route 219, and Route 204 North script reconstruction; full-ROM build and emulator validation remain outstanding. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-ruins-room1-script.json`.
 
 - Mt. Coronet 1F North Room 2 script member 233 now matches byte-for-byte (116/116 bytes). The dynamic Iceberg Ruins warp follows the target checks for Relicanth, Wailord, and `FLAG_GALACTIC_LEFT_LAKE_VALOR`; the Regi-ruins state reset remains. The fresh changed-NARC audit is 6,328/6,492 (**97.47%**), with 164 mismatches and 32 unavailable target entries excluded. This remains a NARC payload identity metric only. Map script archive rebuilt; full-ROM build and emulator validation remain outstanding. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-north-ruins-exact.json`.
 
@@ -710,7 +712,7 @@ The US Rev 0 ROM builds successfully with SHA-1 `64f76e64fac5203046d0d19f07edd92
 
 ## Route 207 and Solaceon Ruins Type Masters
 
-Full US Rev 0 build succeeds with SHA-1 `1b43acc99808943f58c89f97bf9c96283dfad1cf`. The Route 207 source now implements the documented Rock-type challenge and Stone Plate reward; event member 339 remains non-identical due other target NPC, coordinate, counterpart, and cyclist changes. The Solaceon Ruins Room 1 event member 221 is now byte-identical after adding the Psychic-type challenge and Mind Plate reward. The relevant target dialogue banks are byte-identical. The Solaceon full map script member and Route 207 script member remain different. Fresh scoped NARC coverage is 6,261/6,492 (**96.44%**), with 231 valid mismatches and 32 unavailable target entries excluded. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-psychic-master.json`.
+Full US Rev 0 build succeeds with SHA-1 `1b43acc99808943f58c89f97bf9c96283dfad1cf`. The Route 207 source now implements the documented Rock-type challenge and Stone Plate reward; event member 339 remains non-identical due other target NPC, coordinate, counterpart, and cyclist changes. The Solaceon Ruins Room 1 event member 221 is now byte-identical after adding the Psychic-type challenge and Mind Plate reward. The relevant target dialogue banks are byte-identical. The Solaceon script member 250 now matches all 271 target bytes; Route 207 script member remains different. Fresh scoped NARC coverage is 6,261/6,492 (**96.44%**), with 231 valid mismatches and 32 unavailable target entries excluded. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-psychic-master.json`.
 
 
 ## Celestic Town Dragon-type Master

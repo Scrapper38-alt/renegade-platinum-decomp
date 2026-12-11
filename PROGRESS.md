@@ -1,3 +1,7 @@
+## Solaceon Ruins Room 1 Psychic Master script exact
+
+Rebuilt the Psychic Master flow from the reference: one Psychic-type party member, Mind Plate reward, persistent flag `0x08EB`, target repeat and decline dialogue, and party healing after a loss. Script member 250 now matches all **271/271 bytes**. Changed-NARC identity is **6,335/6,492 (97,58 %)**; 157 valid mismatches and 32 unavailable/invalid target members remain. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-ruins-room1-script.json`.
+
 ## Solaceon Northeast House: Jirachi wish script exact
 
 Reordered the wish sequence and species-response handlers to target offsets. Ponyta, Rapidash, Moltres, Quilava, and Infernape follow the successful wish path; Magmar, Slugma, and Magmortar use the reference rejection dialogue instead. Script member 1082 now matches all **404/404 bytes**. Changed-NARC identity is **6,334/6,492 (97,57 %)**, with 158 valid mismatches and 32 unavailable/invalid target members excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-northeast-jirachi-exact.json`.
@@ -862,7 +866,7 @@ Added the hidden Hiker at `(314,723)` with Type Master flag `0x0A27`. The source
 
 ## Solaceon Ruins Psychic-type Master
 
-Added the hidden Psychic at `(4,7)` under flag `0x0A27`, with a one-Psychic challenge against Renegade trainer 1048 Frasier and the Mind Plate reward. The target dialogue bank already existed. Zone-event member 221 now matches byte-for-byte; the whole map script member remains different. Latest scoped NARC byte identity is 6,261/6,492 (**96.44%**), with 231 valid mismatches and 32 unavailable target entries excluded. This is not an overall completion percentage. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-psychic-master.json`.
+Added the hidden Psychic at `(4,7)` under flag `0x0A27`, with a one-Psychic challenge against Renegade trainer 1048 Frasier and the Mind Plate reward. The target dialogue bank already existed. Zone-event member 221 now matches byte-for-byte; the initial script implementation was later brought byte-for-byte in line with reference member 250 (271 bytes). Latest scoped NARC byte identity is 6,335/6,492 (**97.58%**), with 157 valid mismatches and 32 unavailable target entries excluded. This is not an overall completion percentage. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-ruins-room1-script.json`.
 
 
 ## Celestic Town Dragon-type Master

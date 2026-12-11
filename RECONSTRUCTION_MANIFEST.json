@@ -550,11 +550,11 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh map-script archive rebuild and three-way member audit after exact Solaceon Northeast House script reconstruction.",
-    "matched_members": 6334,
+    "scope": "Fresh map-script archive rebuild and three-way member audit after exact Solaceon Ruins Room 1 Psychic Master script reconstruction.",
+    "matched_members": 6335,
     "target_changed_members_compared": 6492,
-    "percent": 97.57,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 158 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.58,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 157 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "Route 216 weather roadblock workers",
@@ -1064,13 +1064,13 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-solaceon-northeast-jirachi-exact.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-solaceon-ruins-room1-script.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
-    "matched_members": 6334,
-    "mismatched_members": 158,
+    "matched_members": 6335,
+    "mismatched_members": 157,
     "excluded_unavailable_target_members": 32,
-    "percent": 97.57,
+    "percent": 97.58,
     "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion.",
     "build_sha1": null,
     "compared_members": 6492
@@ -2600,5 +2600,30 @@
     "runtime_verified": false,
     "audit": ".toolchain/tmp/narc-coverage-after-solaceon-northeast-jirachi-exact.json",
     "summary": "Reordered the wish sequence and restored target species-specific rejection branches; script member 1082 is byte-identical."
+  },
+  "latest_solaceon_ruins_room1_psychic_script_batch": {
+    "name": "Solaceon Ruins Room 1 Psychic Master script exact reconstruction",
+    "source_files": [
+      "res/field/maps/solaceon_ruins_room_1/scripts.s"
+    ],
+    "script_member": 250,
+    "target_script_bytes": 271,
+    "rebuilt_script_bytes": 271,
+    "script_member_exact": true,
+    "trainer": "TRAINER_RENEGADE_1048_FRASIER",
+    "reward": "ITEM_MIND_PLATE",
+    "persistent_target_flag": "0x08EB",
+    "loss_flow": "ReturnToField, FadeScreen with FADE_TYPE_BRIGHTNESS_IN, WaitFadeScreen, HealParty, target post-loss message, release",
+    "narc_comparison": {
+      "matched_members": 6335,
+      "compared_members": 6492,
+      "percent": 97.58,
+      "mismatched_members": 157,
+      "excluded_unavailable_target_members": 32
+    },
+    "full_rom_rebuilt": false,
+    "runtime_verified": false,
+    "audit": ".toolchain/tmp/narc-coverage-after-solaceon-ruins-room1-script.json",
+    "summary": "Recreated the Psychic-type challenge, Mind Plate gift, target repeat flag, and loss recovery; script member 250 is byte-identical."
   }
 }

@@ -24,20 +24,34 @@ SolaceonRuinsRoom1_PsychicMaster:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckTrainerFlag TRAINER_RENEGADE_1048_FRASIER
-    GoToIfDefeated TRAINER_RENEGADE_1048_FRASIER, SolaceonRuinsRoom1_PsychicMasterRepeat
+    GoToIfSet 0x08EB, SolaceonRuinsRoom1_PsychicMasterRepeat
     Message SolaceonRuinsRoom1_Text_Imported_001
-    WaitButton
-    Message SolaceonRuinsRoom1_Text_Imported_002
-    CloseMessage
     GetPartyCount VAR_RESULT
-    GoToIfNe VAR_RESULT, 1, SolaceonRuinsRoom1_PsychicMasterInvalidParty
+    GoToIfEq VAR_RESULT, 1, SolaceonRuinsRoom1_PsychicMasterCheckType
+    GoTo SolaceonRuinsRoom1_PsychicMasterInvalidParty
+
+SolaceonRuinsRoom1_PsychicMasterPostBattleDuplicate:
+    Message SolaceonRuinsRoom1_Text_Imported_007
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SolaceonRuinsRoom1_PsychicMasterRepeat:
+    Message SolaceonRuinsRoom1_Text_Imported_007
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SolaceonRuinsRoom1_PsychicMasterCheckType:
     GetPartyMonType VAR_0x8004, VAR_0x8005, 0
     GoToIfEq VAR_0x8004, TYPE_PSYCHIC, SolaceonRuinsRoom1_PsychicMasterReady
     GoToIfEq VAR_0x8005, TYPE_PSYCHIC, SolaceonRuinsRoom1_PsychicMasterReady
+    GoTo SolaceonRuinsRoom1_PsychicMasterInvalidParty
 
 SolaceonRuinsRoom1_PsychicMasterInvalidParty:
-    Message SolaceonRuinsRoom1_Text_Imported_008
+    Message SolaceonRuinsRoom1_Text_Imported_002
     WaitButton
     CloseMessage
     ReleaseAll
@@ -47,30 +61,17 @@ SolaceonRuinsRoom1_PsychicMasterReady:
     Message SolaceonRuinsRoom1_Text_Imported_003
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, SolaceonRuinsRoom1_PsychicMasterDeclined
-    CloseMessage
     Message SolaceonRuinsRoom1_Text_Imported_004
     CloseMessage
     StartTrainerBattle TRAINER_RENEGADE_1048_FRASIER
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, SolaceonRuinsRoom1_PsychicMasterLost
     Message SolaceonRuinsRoom1_Text_Imported_005
-    WaitButton
     SetVar VAR_0x8004, ITEM_MIND_PLATE
     SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SolaceonRuinsRoom1_PsychicMasterBagFull
     CallCommonScript CommonScript_AddItemQuantity
-    SetTrainerFlag TRAINER_RENEGADE_1048_FRASIER
-    Message SolaceonRuinsRoom1_Text_Imported_007
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SolaceonRuinsRoom1_PsychicMasterBagFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
-    End
+    SetFlag 0x08EB
+    GoTo SolaceonRuinsRoom1_PsychicMasterRepeat
 
 SolaceonRuinsRoom1_PsychicMasterDeclined:
     Message SolaceonRuinsRoom1_Text_Imported_008
@@ -79,16 +80,13 @@ SolaceonRuinsRoom1_PsychicMasterDeclined:
     ReleaseAll
     End
 
-SolaceonRuinsRoom1_PsychicMasterRepeat:
+SolaceonRuinsRoom1_PsychicMasterLost:
+    ReturnToField
+    FadeScreen FADE_SCREEN_CMD_STEPS, 3, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK
+    WaitFadeScreen
+    HealParty
     Message SolaceonRuinsRoom1_Text_Imported_006
     WaitButton
     CloseMessage
     ReleaseAll
     End
-
-SolaceonRuinsRoom1_PsychicMasterLost:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-    .balign 4, 0

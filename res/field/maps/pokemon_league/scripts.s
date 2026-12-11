@@ -22,6 +22,59 @@ PokemonLeague_Statue:
     End
 
 PokemonLeague_GameDirector:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfUnset FLAG_GAME_COMPLETED, PokemonLeague_RiftNoResponse
+    CheckItem ITEM_COUPON_3, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, PokemonLeague_RiftNoResponse
+    Message PokemonLeague_Text_Imported_003
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, PokemonLeague_RiftDeclined
+    CheckItem ITEM_RED_CHAIN, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, PokemonLeague_RiftNoResponse
+    CloseMessage
+    Message PokemonLeague_Text_Imported_004
+    WaitButton
+    RemoveItem ITEM_RED_CHAIN, 1, VAR_RESULT
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    PlayCry SPECIES_RAYQUAZA
+    WaitCry
+    Message PokemonLeague_Text_Imported_005
+    WaitCry
+    CloseMessage
+    StartLegendaryBattle SPECIES_RAYQUAZA, 70
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, PokemonLeague_RiftBlackout
+    CheckDidNotCapture VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, PokemonLeague_RiftEnd
+    FadeScreenOut
+    WaitFadeScreen
+    SetFlag FLAG_UNK_0x0A37
+    FadeScreenIn
+    WaitFadeScreen
+    Message PokemonLeague_Text_Imported_006
+    WaitButton
+    GoTo PokemonLeague_RiftEnd
+
+PokemonLeague_RiftNoResponse:
+    Message PokemonLeague_Text_Imported_007
+    WaitButton
+    GoTo PokemonLeague_RiftEnd
+
+PokemonLeague_RiftDeclined:
+    CloseMessage
+    GoTo PokemonLeague_RiftEnd
+
+PokemonLeague_RiftBlackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+PokemonLeague_RiftEnd:
+    CloseMessage
+    ReleaseAll
     End
 
 PokemonLeague_FlyingMaster:

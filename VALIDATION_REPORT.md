@@ -812,3 +812,9 @@ The full US Rev 0 build succeeds with the postgame GS Ball pickup at Celestic To
 - Restored the target Pokecenter Nurse record at local ID 17, coordinates `(31,2)`, and script ID 10. Zone-event member 282 matches the complete 740-byte target member.
 - Full US Rev 0 build succeeded; SHA-1 `484a1c006ff4bdb656d6e70c5bd0bcd776b70a29`. Fresh changed-NARC identity is 6,287/6,492 (96.84%), with 205 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-nurse.json`.
 - The script ID binding and emulator behavior have not been verified.
+
+## Iron Island B2F Left healing nurse script
+
+- Added the missing tenth native handler. Its 56-byte command body, including `HealParty` and the final `End`, matches target script ID 10 exactly. Script archive member 329 still differs elsewhere.
+- Event member 282 remains byte-identical to target. Full US Rev 0 build succeeded; SHA-1 `060f1ae87306f0e27c0aac05e7392c600a79bc30`. Changed-NARC identity remains 6,287/6,492 (96.84%); the script member remains a mismatch, so the aggregate count did not change. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-healer.json`.
+- Emulator behavior was not tested.

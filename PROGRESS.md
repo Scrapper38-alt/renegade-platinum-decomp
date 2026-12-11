@@ -888,3 +888,8 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Restored the target Nurse object at local ID 17 and `(31,2)`; the 740-byte zone-event member 282 matches exactly. The numeric event script ID is 10; its runtime binding remains unverified.
 - Full US Rev 0 build succeeded; SHA-1 `484a1c006ff4bdb656d6e70c5bd0bcd776b70a29`. Fresh changed-NARC byte identity is 6,287/6,492 (**96.84%**); 205 valid mismatches remain and 32 unavailable target entries are excluded. This is not a whole-game completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-nurse.json`.
+
+## Latest batch: Iron Island B2F Left healing nurse
+
+- Added the missing 10th local handler: imported nurse dialogue, fade, fanfare, `HealParty`, and farewell. Its 56-byte command body matches target script ID 10 through `End`; the full `scr_seq.narc` member 329 remains different elsewhere. Event member 282 remains exact.
+- Full US Rev 0 build succeeded; SHA-1 `060f1ae87306f0e27c0aac05e7392c600a79bc30`. Changed-NARC identity remains 6,287/6,492 (**96.84%**) with 205 mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-healer.json`.

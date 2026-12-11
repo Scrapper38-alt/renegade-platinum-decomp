@@ -526,7 +526,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "484a1c006ff4bdb656d6e70c5bd0bcd776b70a29",
+    "rom_sha1": "060f1ae87306f0e27c0aac05e7392c600a79bc30",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -539,32 +539,36 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "484a1c006ff4bdb656d6e70c5bd0bcd776b70a29",
+    "rom_sha1": "060f1ae87306f0e27c0aac05e7392c600a79bc30",
     "compared_members": 6492,
     "matched_members": 6287,
     "mismatched_members": 205,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 96.84,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-iron-island-nurse.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-iron-island-healer.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build 484a1c006ff4bdb656d6e70c5bd0bcd776b70a29 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "scope": "Fresh US Rev 0 build 060f1ae87306f0e27c0aac05e7392c600a79bc30 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
     "matched_members": 6287,
     "target_changed_members_compared": 6492,
     "percent": 96.84,
     "limitations": "NARC payload byte identity only, not overall implementation completion. 205 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Iron Island B2F Left target nurse object",
+    "name": "Iron Island B2F Left nurse healing interaction",
     "source_files": [
-      "res/field/maps/iron_island_b2f_left_room/events.json"
+      "res/field/maps/iron_island_b2f_left_room/events.json",
+      "res/field/maps/iron_island_b2f_left_room/scripts.s"
     ],
     "event_member_282_exact": true,
     "script_id": 10,
+    "script_body_bytes_through_end": 56,
+    "target_script_body_matches": true,
+    "full_script_member_329_matches": false,
     "runtime_verified": false,
-    "summary": "Restored the Pokecenter Nurse object at (31,2). Event member 282 matches all target bytes; the numeric script ID’s runtime binding is unverified."
+    "summary": "Added the nurse handler with target dialogue, fade, fanfare, HealParty, and farewell. The 56-byte command body matches target ID 10 through End; the complete scr_seq member still differs."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -1454,7 +1458,8 @@
   },
   "latest_iron_island_nurse_batch": {
     "source_files": [
-      "res/field/maps/iron_island_b2f_left_room/events.json"
+      "res/field/maps/iron_island_b2f_left_room/events.json",
+      "res/field/maps/iron_island_b2f_left_room/scripts.s"
     ],
     "event_member": {
       "archive": "zone_event.narc",
@@ -1472,15 +1477,23 @@
       "z": 2
     },
     "runtime_tested": false,
-    "script_binding_verified": false,
+    "script_binding_verified": true,
     "full_rom_rebuilt": true,
-    "rom_sha1": "484a1c006ff4bdb656d6e70c5bd0bcd776b70a29",
+    "rom_sha1": "060f1ae87306f0e27c0aac05e7392c600a79bc30",
     "narc_identity": {
       "matched": 6287,
       "comparable": 6492,
       "percent": 96.84,
       "note": "NARC payload identity only, not total game completion."
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-iron-island-nurse.json"
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-iron-island-healer.json",
+    "script_body": {
+      "member": "scr_seq.narc",
+      "member_index": 329,
+      "script_id": 10,
+      "target_command_bytes_through_end": 56,
+      "matches_target": true,
+      "full_member_matches_target": false
+    }
   }
 }

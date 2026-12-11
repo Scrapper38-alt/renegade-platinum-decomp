@@ -898,3 +898,8 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Restored target object local ID 17 at `(6,6)` with the unused oven graphic, west/east movement, flag `0x0A36`, and script ID 3. Zone-event member 256 matches all 636 target bytes.
 - Full US Rev 0 build succeeded; SHA-1 `826ed8bd9614436969881639de6518d0c1e7c396`. Fresh changed-NARC byte identity is 6,288/6,492 (**96.86%**); 204 valid mismatches remain and 32 unavailable target entries are excluded. This is not whole-game completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-stark-mountain-object.json`.
+
+## Latest batch: Route 221 Nurse
+
+- Restored the Nurse at `(249,912)` and added its target healing script as local ID 5; shifted Honey Tree to ID 6. The 56-byte Nurse command body matches target, and zone-event member 378 matches all 768 bytes. The entire script member still differs elsewhere.
+- Full US Rev 0 build succeeded; SHA-1 `93dac9c292e3fd783d3aadc1ac6e882ddeeca312`. Changed-NARC identity is 6,289/6,492 (**96.87%**), with 203 mismatches and 32 unavailable target entries excluded. This does not measure total game completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-221-nurse.json`.

@@ -6,6 +6,7 @@
     ScriptEntry Route221_WorkerEast
     ScriptEntry Route221_SignboardPalPark
     ScriptEntry Route221_OnTransition
+    ScriptEntry Route221_Nurse
     ScriptEntry RenegadeHoneyTree_route_221
     ScriptEntryEnd
 
@@ -27,6 +28,25 @@ Route221_WorkerEast:
 
 Route221_SignboardPalPark:
     ShowLandmarkSign Route221_Text_SignPalPark
+    End
+
+Route221_Nurse:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message Route221_Text_Imported_003
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    PlayFanfare SEQ_ASA_sseq
+    WaitFanfare
+    HealParty
+    FadeScreenIn
+    WaitFadeScreen
+    Message Route221_Text_Imported_004
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
     .balign 4, 0

@@ -824,3 +824,9 @@ The full US Rev 0 build succeeds with the postgame GS Ball pickup at Celestic To
 - Restored the target object at local ID 17, position `(6,6)`, with target graphic, movement, flag, and script ID. Zone-event member 256 matches the complete 636-byte target member.
 - Full US Rev 0 build succeeded; SHA-1 `826ed8bd9614436969881639de6518d0c1e7c396`. Fresh changed-NARC identity is 6,288/6,492 (96.86%), with 204 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-stark-mountain-object.json`.
 - Runtime behavior was not tested in an emulator.
+
+## Route 221 Nurse and Honey Tree script order
+
+- Added the Nurse object and 56-byte healing routine at target script ID 5; moved the Honey Tree handler to target ID 6. The 56-byte Nurse body matches target through `End`. Event member 378 matches all 768 target bytes. Script member 478 still differs elsewhere.
+- Full US Rev 0 build succeeded; SHA-1 `93dac9c292e3fd783d3aadc1ac6e882ddeeca312`. Fresh changed-NARC identity is 6,289/6,492 (96.87%), with 203 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route-221-nurse.json`.
+- Emulator behavior was not tested.

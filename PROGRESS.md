@@ -1,6 +1,6 @@
-## Wayward Cave 1F: event corrections
+## Wayward Cave 1F: Mira-Quest und Gabite-Ereignisse
 
-Mira now matches the target’s position `(38,42)` and stationary movement; Collector Terry and Ruin Maniac Gerald use sight range 2. A full US Rev 0 build succeeded (SHA-1 `8fb8ff248613536f8626376081624565486c981a`). The Wayward Cave event member still differs because target object 26 is an additional item event whose flag/reward remains unidentified. Scoped changed-NARC byte identity remains 6,316/6,492 (**97.29%**), with 176 mismatches and 32 unavailable target entries excluded; this percentage is not overall completion or whole-ROM identity.
+Ergänzt das fehlende Crimson-Ribbon-Objekt an `(72,11)` und die drei Koordinationsereignisse. Die Quest-Skripte behandeln Miras Bitte, das Verlassen und Wiederkehren, das Finden des Bands sowie die Level-25-Gabite-Begegnungen. Eventmitglied 273 stimmt vollständig mit 1.112/1.112 Zielbytes überein. Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `b6c058aa69ac7540d60375337d3f308928490df7`. Die NARC-Byte-Identität beträgt 6.317/6.492 (**97,30 %**), mit 175 verbleibenden Abweichungen und 32 ausgeschlossenen ungültigen Zielmitgliedern. Mira vergibt nach Fund des Bands TM85; bei voller Tasche bleibt das Bandobjekt verfügbar. Die Map-Skripte sind noch nicht bytegenau; Laufzeitverhalten ist ungeprüft.
 
 # Reconstruction Progress
 

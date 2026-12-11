@@ -6,7 +6,11 @@
     ScriptEntry WaywardCave1F_OnTransition
     ScriptEntry WaywardCave1F_Mira
     ScriptEntry WaywardCave1F_Dummy3
-    ScriptEntry WaywardCave1F_CoordEvent_Exit
+    ScriptEntry WaywardCave1F_GabiteEncounter
+    ScriptEntry WaywardCave1F_GabiteEncounterAlternate
+    ScriptEntry WaywardCave1F_MiraLeavesBeforeFindingRibbon
+    ScriptEntry WaywardCave1F_MiraReturnsToSearch
+    ScriptEntry WaywardCave1F_LostRibbon
     ScriptEntryEnd
 
 WaywardCave1F_OnTransition:
@@ -79,13 +83,80 @@ WaywardCave1F_IncreaseFollowerMiraTimesTalked:
 WaywardCave1F_Dummy3:
     End
 
-WaywardCave1F_CoordEvent_Exit:
+WaywardCave1F_GabiteEncounter:
     LockAll
     ClearHasPartner
     SetMovementType LOCALID_MIRA, MOVEMENT_TYPE_LOOK_WEST
-    GetPlayerDir VAR_RESULT
-    GoToIfEq VAR_RESULT, DIR_WEST, WaywardCave1F_NoticeExitWest
-    GoTo WaywardCave1F_NoticeExitSouth
+    PlaySE SE_CONFIRM_sseq_3
+    PlayCry SPECIES_GABITE
+    Message WaywardCave1F_Text_Imported_012
+    WaitCry
+    CloseMessage
+    StartLegendaryBattle SPECIES_GABITE, 25
+    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, WaywardCave1F_GabiteEncounterEnd
+    SetVar VAR_UNUSED_0x40EB, 1
+WaywardCave1F_GabiteEncounterEnd:
+    ReleaseAll
+    End
+
+WaywardCave1F_GabiteEncounterAlternate:
+    LockAll
+    ClearHasPartner
+    SetMovementType LOCALID_MIRA, MOVEMENT_TYPE_LOOK_WEST
+    PlaySE SE_CONFIRM_sseq_3
+    PlayCry SPECIES_GABITE
+    Message WaywardCave1F_Text_Imported_012
+    WaitCry
+    CloseMessage
+    StartLegendaryBattle SPECIES_GABITE, 25
+    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, WaywardCave1F_GabiteEncounterAlternateEnd
+    SetVar VAR_UNUSED_0x40EB, 1
+WaywardCave1F_GabiteEncounterAlternateEnd:
+    ReleaseAll
+    End
+
+WaywardCave1F_MiraLeavesBeforeFindingRibbon:
+    LockAll
+    BufferPlayerName 0
+    ClearHasPartner
+    SetMovementType LOCALID_MIRA, MOVEMENT_TYPE_LOOK_WEST
+    ApplyMovement LOCALID_MIRA, WaywardCave1F_Movement_MiraWaitByExit
+    WaitMovement
+    BufferPlayerName 0
+    Message WaywardCave1F_Text_Imported_014
+    CloseMessage
+    ApplyMovement LOCALID_MIRA, WaywardCave1F_Movement_MiraFacePlayer
+    WaitMovement
+    SetVar VAR_UNUSED_0x40EA, 0
+    SetVar VAR_WAYWARD_CAVE_1F_FOLLOWER_MIRA_STATE, 0
+    SetVar VAR_UNUSED_0x40D2, 1
+    ReleaseAll
+    End
+
+WaywardCave1F_MiraReturnsToSearch:
+    LockAll
+    ApplyMovement LOCALID_MIRA, WaywardCave1F_Movement_MiraFacePlayer
+    WaitMovement
+    BufferPlayerName 0
+    Message WaywardCave1F_Text_Imported_015
+    PlayFanfare SEQ_GONIN_sseq
+    Message WaywardCave1F_Text_PlayerDecidedToGoWithMira
+    WaitFanfare
+    WaitButton
+    CloseMessage
+    SetFlag FLAG_TALKED_TO_WAYWARD_CAVE_1F_MIRA
+    SetVar VAR_WAYWARD_CAVE_1F_FOLLOWER_MIRA_STATE, 1
+    SetVar VAR_PARTNER_TRAINER_ID, TRAINER_MIRA_WAYWARD_CAVE
+    SetHasPartner
+    SetMovementType LOCALID_MIRA, MOVEMENT_TYPE_FOLLOW_PLAYER
+    SetVar VAR_UNUSED_0x40EA, 1
+    SetVar VAR_UNUSED_0x40D2, 0
+    ReleaseAll
+    End
 
 WaywardCave1F_NoticeExitWest:
     ApplyMovement LOCALID_PLAYER, WaywardCave1F_Movement_PlayerWalkOnSpotEast
@@ -125,6 +196,54 @@ WaywardCave1F_RemoveMira:
     SetVar VAR_WAYWARD_CAVE_1F_FOLLOWER_MIRA_STATE, 2
     ReleaseAll
     End
+
+WaywardCave1F_LostRibbon:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    GoToIfCannotFitItem ITEM_TM85, 1, VAR_RESULT, WaywardCave1F_LostRibbonBagFull
+    RemoveObject LOCALID_MIRAS_CRIMSON_RIBBON
+    SetFlag FLAG_UNK_0x09F8
+    PlayFanfare SEQ_FANFA4_sseq
+    BufferPlayerName 0
+    Message WaywardCave1F_Text_Imported_016
+    WaitFanfare
+    CloseMessage
+    ApplyMovement LOCALID_MIRA, WaywardCave1F_Movement_MiraFoundRibbon
+    WaitMovement
+    BufferPlayerName 0
+    Message WaywardCave1F_Text_Imported_017
+    WaitButton
+    CloseMessage
+    Message WaywardCave1F_Text_Imported_018
+    SetVar VAR_0x8004, ITEM_TM85
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantityNoLineFeed
+    SetFlag FLAG_TRAVELED_WITH_MIRA
+    SetVar VAR_UNUSED_0x40EA, 2
+    SetVar VAR_UNUSED_0x40D2, 2
+    ReleaseAll
+    End
+
+WaywardCave1F_LostRibbonBagFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+    .balign 4, 0
+WaywardCave1F_Movement_MiraWaitByExit:
+    FaceWest
+    EndMovement
+
+    .balign 4, 0
+WaywardCave1F_Movement_MiraFacePlayer:
+    FaceSouth
+    EndMovement
+
+    .balign 4, 0
+WaywardCave1F_Movement_MiraFoundRibbon:
+    EmoteExclamationMark
+    EndMovement
 
     .balign 4, 0
 WaywardCave1F_Movement_PlayerWalkOnSpotEast:

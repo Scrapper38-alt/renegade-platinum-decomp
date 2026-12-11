@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full ROM: US Rev 0 SHA-1 `5f613fd2547dea9653285eece5951bb0b4c8758b`. Fresh scoped changed-NARC byte identity is 6,316/6,492 (97.29%); this measures NARC payload identity only, not overall implementation completion or whole-ROM byte identity. 176 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Fullmoon Island Forest event member 254 matches all 200 target bytes; script member 282 is 480/712 bytes and remains incomplete. Runtime is unverified.
+Latest full ROM: US Rev 0 SHA-1 `b6c058aa69ac7540d60375337d3f308928490df7`. Scoped changed-NARC byte identity is 6,317/6,492 (97.30%); this measures NARC payload identity only, not overall implementation completion or whole-ROM byte identity. 175 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Wayward Cave 1F event member 273 now matches all 1,112 target bytes; its script behavior and runtime remain unverified.
 
 ## Fullmoon Island Latias/Latios event
 
@@ -826,3 +826,7 @@ Removed the extra Barry object; event member 429 now matches all 468 target byte
 ## Wayward Cave 1F event corrections
 
 Mira’s coordinates and movement range and the sight ranges for Collector Terry and Ruin Maniac Gerald now match the target. Build SHA-1: `8fb8ff248613536f8626376081624565486c981a`. The map event member remains incomplete because a target-only item event has not yet been identified. Scoped changed-NARC byte identity remains 6,316/6,492 (97.29%); this is not total implementation or whole-ROM identity.
+
+## Wayward Cave 1F Mira and Gabite events
+
+Added the target Crimson-Ribbon object and three coordinate events. Native map scripts now handle Mira’s leave/return/item scenes, the TM85 reward and the level-25 Gabite battle entry points. Event member 273 is byte-exact (1,112/1,112); the script member is still incomplete. Full build SHA-1: `33f8c33ad663e9e621806a1aa288e81f7e983c4a`. Scoped changed-NARC identity: 6,317/6,492 (97.30%), not whole-ROM identity or total implementation progress. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-wayward-mira-gabite.json`.

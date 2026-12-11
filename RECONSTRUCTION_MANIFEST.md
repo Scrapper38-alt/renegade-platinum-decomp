@@ -789,3 +789,8 @@ Zone-event member 291 now matches all 128 target bytes, including the north-faci
 ### Old Chateau one-time Gengar encounter
 
 Zone-event member 291 now matches all 128 target bytes, including the north-facing painting interaction and the exit trigger at `(13,7)`. Native scripts gate the event with `VAR_HIDDEN_LOCATION_NEW_MOON_ISLAND` and run the documented one-time level-20 Gengar battle. Script member 339 remains non-identical (220 built bytes vs. 240 target bytes); branch layout and runtime behavior are unverified. Full US Rev 0 build SHA-1 `83d647b88aed36e3a8bb0a58476b39a2fa96ce6c`; scoped changed-NARC identity is 6,306/6,492 (97.13%). Audit: `.toolchain/tmp/narc-coverage-after-oldchateau-gengar-exact-event.json`.
+
+
+## Seven Stars Restaurant second waiter
+
+Restaurant event member 323 now matches all 668 target bytes, including zero hide flags on the 18 trainer objects and the second waiter at `(8,12)`. The new native handler reuses the existing waiter's generic greeting as a placeholder; target script member 417 remains non-identical (8,532 built bytes vs. 7,884 target bytes), so the exact target interaction is still to be reconstructed. Full US Rev 0 build SHA-1: `e58860a7004ea87977418d081a2a786e804702cb`. Scoped changed-NARC identity: 6,307/6,492 (**97.15%**), with 185 mismatches and 32 unavailable target entries excluded. This is not an overall completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-restaurant-second-waiter-final.json`. Runtime is untested.

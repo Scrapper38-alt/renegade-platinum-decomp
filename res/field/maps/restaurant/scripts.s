@@ -24,6 +24,7 @@
     ScriptEntry Restaurant_BeautyGabriella
     ScriptEntry Restaurant_ScientistEmilio
     ScriptEntry Restaurant_BreederKaylee
+    ScriptEntry Restaurant_Waiter2
     ScriptEntryEnd
     End
 
@@ -180,6 +181,10 @@ Restaurant_OnFrame_Closed:
     End
 
 Restaurant_Waiter:
+    NPCMessage Restaurant_Text_PartakeInBattles
+    End
+
+Restaurant_Waiter2:
     NPCMessage Restaurant_Text_PartakeInBattles
     End
 

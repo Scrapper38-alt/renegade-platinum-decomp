@@ -40,7 +40,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `83d647b88aed36e3a8bb0a58476b39a2fa96ce6c`; latest changed-NARC identity is 6,306/6,492 (97.13%), a scoped byte-identity metric, not total completion. There are 187 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-oldchateau-gengar-exact-event.json`.
+- Current full US Rev 0 ROM build SHA-1: `e58860a7004ea87977418d081a2a786e804702cb`; latest changed-NARC identity is 6,307/6,492 (97.15%), a scoped byte-identity metric, not total completion. There are 185 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-restaurant-second-waiter-final.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 

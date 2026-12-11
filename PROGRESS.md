@@ -1,3 +1,7 @@
+## Route 230: Luna-Kampfablauf
+
+Luna fragt jetzt vor dem Kampf, spielt nach dem Sieg die Badge-Fanfare und verwendet die Ziel-Flagge `0x08CE` für den wiederholten Dialog. Die Verlier- und Ablehnpfade sind gemäß Referenz eingebunden. Skriptmitglied 1123 stimmt mit 205/205 Bytes bytegenau überein. NARC-Byteidentität: **6.329/6.492 (97,49 %)**; 163 Abweichungen und 32 ungültige oder nicht verfügbare Zielmitglieder bleiben. Karten-Skriptarchiv erfolgreich gebaut; vollständiger ROM-Build und Emulatorprüfung sind offen. Audit: `.toolchain/tmp/narc-coverage-after-route230-luna-exact.json`.
+
 ## Mt. Coronet 1F Nord, Raum 2: Eisberg-Ruinen-Warp
 
 Die Warp-Freischaltung prüft jetzt die Zielbedingungen: Relicanth und Wailord im Team sowie `FLAG_GALACTIC_LEFT_LAKE_VALOR`. Die bestehende Regi-Ruinen-Zustandsrücksetzung bleibt erhalten. Skriptmitglied 233 stimmt mit 116/116 Bytes bytegenau überein. NARC-Byteidentität: **6.328/6.492 (97,47 %)**; 164 Abweichungen und 32 ungültige oder nicht verfügbare Zielmitglieder bleiben. Karten-Skriptarchiv erfolgreich gebaut; vollständiger ROM-Build und Emulatorprüfung sind offen. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-north-ruins-exact.json`.

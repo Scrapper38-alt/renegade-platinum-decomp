@@ -659,3 +659,8 @@ The postgame Celestic cave painting now awards one GS Ball (`ITEM_SEAL_BAG`) usi
 ## Eterna Forest Celebi portals
 
 The native map data now includes the ten target portal/placeholder object records and both target coordinate records; `zone_event.narc` member 201 is byte-identical to the 1,276-byte reference member. Native scripts gate the event on the postgame GS Ball flag and Eterna City-side entrance, assign eight memory portals to trainer IDs 1029–1036, and hide each after victory. The central encounter is a repeatable level-40 Celebi battle, gated on all eight wins and hidden after capture. Script member 219 remains non-identical to the target (whose NARC section sizing is malformed). The extra coordinate handlers now implement Cheryl's fear interaction and trainer battle/farewell using the decoded target command sequence, with some target movement and dialogue details still missing. Runtime behavior is untested. Full ROM SHA-1: `959c1bf679f1b7b683977ac256308c1eab6c524e`. Changed-NARC byte identity: 6,278/6,492 (96.70%); this measure is not whole-game completion. Audit: `.toolchain/tmp/narc-coverage-after-eterna-cheryl-portals.json`.
+
+
+## Route 209 Mew event record alignment
+
+Changed the target Mew event's `LOCALID_HONEY_TREE_SKIER` graphics enum to index 34. Route 209 event member 342 now matches all bytes; the reference graphics choice is preserved as encoded. Full US Rev 0 build SHA-1: `4ba628fed393b7a95b95d096bae5858956934bf1`. Scoped changed-NARC payload identity is 6,279/6,492 (**96.72%**), with 213 mismatches and 32 unavailable target entries excluded. The four Mew event scripts still differ and the event chain has not been emulator-tested. Audit: `.toolchain/tmp/narc-coverage-after-route209-skier.json`.

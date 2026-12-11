@@ -735,6 +735,13 @@ Matched the target's object records: Clowns 1 and 2 are retained as zeroed place
 - Eterna Forest event member 201 remains byte-identical. Script member 219 remains non-identical; exact semantic equivalence is not established. The two Cheryl coordinate handlers omit some target dialogue/movement details, and neither those handlers nor the Celebi progression has been emulator-tested.
 - Audit: `.toolchain/tmp/narc-coverage-after-eterna-cheryl-portals.json`.
 
+
+## Route 209 Mew event object alignment
+
+- Changed the Mew event object's graphics index to match target member 342; member 342 now matches all 1,420 bytes.
+- Full US Rev 0 build SHA-1: `4ba628fed393b7a95b95d096bae5858956934bf1`. Changed-NARC audit: 6,279/6,492 members byte-identical (**96.72%**), with 213 valid mismatches and 32 unavailable entries excluded.
+- The four associated Route 203, Route 209, Pastoria, and Route 201 script members remain non-identical. The Mew chain has not been emulator-tested. Audit: `.toolchain/tmp/narc-coverage-after-route209-skier.json`.
+
 - The Route 203, Pastoria City, and Route 201 Mew event records now match target; Route 209 differs only on Skier F graphics ID. All four Mew-related script archive members still differ, and no emulator test has been run.
 
 

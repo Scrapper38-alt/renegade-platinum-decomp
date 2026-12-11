@@ -836,3 +836,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Replaced the two Eterna Forest coordinate-event no-ops with Cheryl's Chateau fear interaction and her trainer battle/farewell flow (Renegade trainer 1064). These handlers follow the decoded target command sequence but still omit some target movement/dialogue details; runtime behavior has not been tested.
 - Corrected the central Celebi portal condition: it stays hidden until all eight memory-portals have been cleared, then appears unless Celebi has already been caught.
 - Full US Rev 0 build succeeded; SHA-1 `959c1bf679f1b7b683977ac256308c1eab6c524e`. Scoped changed-NARC payload identity remains 6,278/6,492 (**96.70%**): 214 valid mismatches and 32 unavailable target entries excluded. This archive-byte metric is not an overall reconstruction percentage. Audit: `.toolchain/tmp/narc-coverage-after-eterna-cheryl-portals.json`.
+
+
+## Latest batch: Route 209 Mew event object alignment
+
+- Changed the Route 209 Mew event's `LOCALID_HONEY_TREE_SKIER` graphics enum to the target graphics index (34). This removes its only remaining event-archive byte difference; zone-event member 342 now matches byte-for-byte. The unusual reference choice is retained as recorded in the target data.
+- Full US Rev 0 build succeeded; SHA-1 `4ba628fed393b7a95b95d096bae5858956934bf1`. Scoped changed-NARC payload identity rose to 6,279/6,492 (**96.72%**), with 213 valid mismatches and 32 unavailable target entries excluded. This is archive byte identity, not overall reconstruction completion. Audit: `.toolchain/tmp/narc-coverage-after-route209-skier.json`.

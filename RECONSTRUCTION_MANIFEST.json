@@ -539,46 +539,46 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "7b443829fd8f21bc4f8717292d0920fb38511556",
+    "rom_sha1": "60cc3c412b6b2ec58dcf701de945b1148fdcd593",
     "compared_members": 6492,
-    "matched_members": 6293,
-    "mismatched_members": 199,
+    "matched_members": 6294,
+    "mismatched_members": 198,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 96.93,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route204-grunts-exact.json",
+    "percent": 96.95,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-cycling-road-dancers-final.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build 7b443829fd8f21bc4f8717292d0920fb38511556 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6293,
+    "scope": "Fresh US Rev 0 build 60cc3c412b6b2ec58dcf701de945b1148fdcd593 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6294,
     "target_changed_members_compared": 6492,
-    "percent": 96.93,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 199 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.95,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 198 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Route 204 North Galaktik-Rüpel",
+    "name": "Route 206 Cycling Road South Gate NPCs",
     "source_files": [
-      "res/field/maps/route_204_north/events.json",
-      "res/field/maps/route_204_north/scripts.s"
+      "res/field/maps/route_206_cycling_road_south_gate/events.json",
+      "res/field/maps/route_206_cycling_road_south_gate/scripts.s"
     ],
-    "zone_event_archive_member": 332,
-    "zone_event_target_bytes": 508,
-    "zone_event_rebuilt_bytes": 508,
+    "zone_event_archive_member": 337,
+    "zone_event_target_bytes": 376,
+    "zone_event_rebuilt_bytes": 376,
     "zone_event_member_exact": true,
-    "script_archive_member": 431,
-    "script_target_bytes": 238,
-    "script_rebuilt_bytes": 216,
+    "script_archive_member": 436,
+    "script_target_bytes": 264,
+    "script_rebuilt_bytes": 264,
     "script_member_exact": false,
-    "full_rom_build_sha1": "7b443829fd8f21bc4f8717292d0920fb38511556",
+    "full_rom_build_sha1": "60cc3c412b6b2ec58dcf701de945b1148fdcd593",
     "narc_comparison": {
-      "matched_members": 6293,
+      "matched_members": 6294,
       "compared_members": 6492,
-      "percent": 96.93,
-      "mismatched_members": 199
+      "percent": 96.95,
+      "mismatched_members": 198
     },
     "runtime_verified": false,
-    "summary": "Added the three Route 204 North Galactic Grunts using target graphics, positions, hiding flag, and dialogue. Event member 332 is byte-identical; script member 431 still has a 22-byte discrepancy elsewhere in the script payload."
+    "summary": "Added five Route 206 Cycling Road South Gate NPCs using target graphics, coordinates, bicycle flag, movement, and dialogue; repositioned the Battle Girl. Event member 337 is byte-identical. Script member 436 has the same size as target but remains byte-different."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",

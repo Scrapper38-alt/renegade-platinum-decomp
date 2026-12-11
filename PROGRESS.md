@@ -1,5 +1,10 @@
 # Reconstruction Progress
 
+## Route 206 Cycling Road Südtor
+
+- Fünf männliche NPCs mit Zielgrafik, Wanderbewegung, Flag „Fahrrad erhalten“, Zielkoordinaten und gemeinsamem Text „Today, we’re dancing for no reason“ ergänzt. Der vorhandene Battle Girl NPC steht nun auf der Zielposition. Eventmitglied 337 ist exakt: 376/376 Bytes.
+- Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `60cc3c412b6b2ec58dcf701de945b1148fdcd593`. Der scoped NARC-Audit liegt bei 6.294/6.492 (**96,95 %**); 198 gültige Zielmitglieder unterscheiden sich weiterhin und 32 ungültige oder nicht verfügbare Zielindizes sind ausgeschlossen. Dies ist NARC-Byte-Identität, kein Gesamtfortschritt. Scriptmitglied 436 ist trotz passender Größe noch nicht vollständig bytegleich; Laufzeitverhalten ist nicht im Emulator geprüft. Audit: `.toolchain/tmp/narc-coverage-after-cycling-road-dancers-final.json`.
+
 ## Route 204 North Galaktik-Rüpel
 
 - Die drei im Ziel fehlenden Rüpel sind als native Map-Objekte samt Zielgrafiken, versteckendem Flag, Koordinaten und Dialogen ergänzt. `zone_event.narc` Mitglied 332 entspricht jetzt allen 508 Zielbytes; Scriptmitglied 431 bleibt wegen bereits abweichender Route-204-Skriptbereiche insgesamt verschieden. Laufzeitverhalten ist nicht im Emulator geprüft.
@@ -15,7 +20,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `7b443829fd8f21bc4f8717292d0920fb38511556`; latest changed-NARC identity is 6,293/6,492 (96.93%), a scoped byte-identity metric, not total completion. There are 199 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-route204-grunts-exact.json`.
+- Current full US Rev 0 ROM build SHA-1: `60cc3c412b6b2ec58dcf701de945b1148fdcd593`; latest changed-NARC identity is 6,294/6,492 (96.95%), a scoped byte-identity metric, not total completion. There are 198 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-cycling-road-dancers-final.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 

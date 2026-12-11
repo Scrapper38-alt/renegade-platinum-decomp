@@ -9,6 +9,7 @@
     ScriptEntry Route206CyclingRoadSouthGate_CoordEvent_ClearFlagForceBikingInGate
     ScriptEntry Route206CyclingRoadSouthGate_BattleGirl
     ScriptEntry Route206CyclingRoadSouthGate_OnFrame_TryForceBiking
+    ScriptEntry Route206CyclingRoadSouthGate_CyclistMessage
     ScriptEntryEnd
 
 Route206CyclingRoadSouthGate_OnTransition:
@@ -84,4 +85,8 @@ Route206CyclingRoadSouthGate_GoThroughMtCoronet:
     WaitButton
     CloseMessage
     ReleaseAll
+    End
+
+Route206CyclingRoadSouthGate_CyclistMessage:
+    NPCMessage Route206CyclingRoadSouthGate_Text_Imported_005
     End

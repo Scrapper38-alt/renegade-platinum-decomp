@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "e8736fb496c0acc341a2a1ae64114e12f674e33f",
-      "build": "Full US Rev 0 build succeeded after adding the Solaceon Town Lucian TM29 gift event."
+      "sha1": "af3eaa950cbc4285c7baabcf55d7342b350c0b42",
+      "build": "Full US Rev 0 build succeeded after restoring the reserved Celestic Town object event."
     }
   },
   "categories": [
@@ -1907,5 +1907,27 @@
     },
     "runtime_verified": false,
     "summary": "Event member 412 matches byte-for-byte; script member 1076 remains 8 bytes larger than target and is not byte-identical."
+  },
+  "latest_celestic_placeholder_batch": {
+    "name": "Celestic Town reserved object event",
+    "source_files": [
+      "res/field/maps/celestic_town/events.json"
+    ],
+    "event_member": 421,
+    "target_event_bytes": 680,
+    "previous_rebuilt_event_bytes": 628,
+    "rebuilt_event_bytes": 660,
+    "event_member_exact": false,
+    "unresolved_target_event": "BG event at (463,529), script ID 13; native handler not yet identified.",
+    "full_rom_build_sha1": "af3eaa950cbc4285c7baabcf55d7342b350c0b42",
+    "narc_comparison": {
+      "matched_members": 6310,
+      "compared_members": 6492,
+      "percent": 97.2,
+      "mismatched_members": 182,
+      "excluded_unavailable_target_members": 32
+    },
+    "runtime_verified": false,
+    "summary": "Restored target object local ID 12 at (0,0); event member grew by 32 bytes but remains non-identical."
   }
 }

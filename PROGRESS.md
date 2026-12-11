@@ -1041,3 +1041,8 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Restored the target painting interaction at `(12,2)` and exit coordinate event at `(13,7)`. Zone-event member 291 now matches all 128 target bytes. Native scripts show the glowing-red-eyes message, gate the event with `VAR_HIDDEN_LOCATION_NEW_MOON_ISLAND`, and start the documented level-20 Gengar battle once when leaving the room.
 - Script member 339 is 220 bytes vs. 240 target bytes. The local script is not byte-identical; its conditional branch layout and additional target flow remain open. Runtime is untested.
 - Full US Rev 0 build succeeded; SHA-1 `83d647b88aed36e3a8bb0a58476b39a2fa96ce6c`. Scoped changed-NARC identity is 6,306/6,492 (**97.13%**), with 186 mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-oldchateau-gengar-exact-event.json`.
+
+## Celestic Town: fehlender reservierter Objektplatz
+
+- Das unsichtbare Zielobjekt mit lokaler ID 12, Expert-M-Grafik, Standardbewegung und Position `(0,0)` wurde anhand des Referenzdatensatzes wiederhergestellt. Das Eventmitglied 421 wuchs von 628 auf 660 Bytes; es bleibt gegenüber den 680 Zielbytes abweichend, weil ein zusätzliches BG-Ereignis (Script-ID 13) noch nicht sicher einer nativen Skriptlogik zugeordnet werden konnte.
+- Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `af3eaa950cbc4285c7baabcf55d7342b350c0b42`. Die NARC-Byte-Identität bleibt bei 6.310/6.492 (**97,20 %**), da Mitglied 421 weiterhin abweicht. Audit: `.toolchain/tmp/narc-coverage-after-celestic-placeholder.json`.

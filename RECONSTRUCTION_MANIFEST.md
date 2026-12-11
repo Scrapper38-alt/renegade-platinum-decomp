@@ -808,3 +808,8 @@ Added the target nurse at `(879,557)` with the imported greeting, party-healing 
 ### Solaceon Town Lucian TM29 gift
 
 Event member 412 matches the target byte-for-byte (880 bytes). Added Lucian's coordinate-triggered entrance, imported dialogue, TM29 gift, and exit sequence in native map scripts. Script member 1076 remains non-identical (812 built bytes vs. 804 target bytes); target layout and emulator behavior remain unverified. Full US Rev 0 ROM SHA-1: `e8736fb496c0acc341a2a1ae64114e12f674e33f`. Scoped changed-NARC identity is 6,310/6,492 (97.20%), excluding 32 unavailable target entries. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-lucian.json`.
+
+
+### Celestic Town reserviertes Objekt
+
+Das fehlende Objekt mit lokaler ID 12 (Expert-M-Grafik, keine Bewegung, Position `(0,0)`) ist in `res/field/maps/celestic_town/events.json` wiederhergestellt. Eventmitglied 421 wuchs von 628 auf 660 Bytes; das zusätzliche Ziel-BG-Ereignis bleibt ungelöst. Full US Rev 0 ROM SHA-1: `af3eaa950cbc4285c7baabcf55d7342b350c0b42`. Die scoped NARC-Identität bleibt 6,310/6,492 (97.20%). Audit: `.toolchain/tmp/narc-coverage-after-celestic-placeholder.json`.

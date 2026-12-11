@@ -863,3 +863,8 @@ The full US Rev 0 build succeeds with the postgame GS Ball pickup at Celestic To
 ## Solaceon Town Lucian TM29 gift
 
 The target event member 412 is byte-identical (880/880 bytes). The native script adds Lucian's arrival and exit movements, the imported target dialogue, and a TM29 gift using the target quantity and the existing common Add Item script. Script member 1076 remains different: 812 built bytes vs. 804 target bytes. Full US Rev 0 build SHA-1: `e8736fb496c0acc341a2a1ae64114e12f674e33f`. Scoped changed-NARC identity: 6,310/6,492 (97.20%); 182 comparable changed members differ and 32 unavailable target entries are excluded. This is archive payload identity, not full-ROM byte identity or overall reconstruction completion. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-lucian.json`.
+
+
+## Celestic Town reserviertes Objekt
+
+Der fehlende lokale Objektplatz 12 wurde mit Expert-M-Grafik, Standardbewegung und Position `(0,0)` ergänzt. Eventmitglied 421 wuchs von 628 auf 660 Bytes, bleibt aber gegenüber den 680 Zielbytes abweichend: Ein Ziel-BG-Ereignis mit Script-ID 13 ist noch nicht sicher zugeordnet. Vollständiger US Rev 0 Build SHA-1: `af3eaa950cbc4285c7baabcf55d7342b350c0b42`. Scoped NARC-Identität unverändert 6,310/6,492 (97.20%). Runtime ungeprüft. Audit: `.toolchain/tmp/narc-coverage-after-celestic-placeholder.json`.

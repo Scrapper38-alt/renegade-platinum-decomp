@@ -14,15 +14,320 @@
     ScriptEntry EternaForest_MossRock
     ScriptEntry EternaForest_OnTransition
     ScriptEntry EternaForest_OnFrame_CherylOldChateauCutscene
+    ScriptEntry EternaForest_DummyPortal12
+    ScriptEntry EternaForest_DummyPortal13
+    ScriptEntry EternaForest_DummyPortal14
+    ScriptEntry EternaForest_PortalFalkner
+    ScriptEntry EternaForest_CelebiPortal
+    ScriptEntry EternaForest_PortalBugsy
+    ScriptEntry EternaForest_PortalWhitney
+    ScriptEntry EternaForest_PortalMorty
+    ScriptEntry EternaForest_PortalChuck
+    ScriptEntry EternaForest_PortalJasmine
+    ScriptEntry EternaForest_PortalPryce
+    ScriptEntry EternaForest_PortalClair
     ScriptEntryEnd
 
 EternaForest_OnTransition:
-    GoToIfUnset FLAG_TRAVELED_WITH_CHERYL, EternaForest_ResetFollowerCherylState
+    CallIfUnset FLAG_TRAVELED_WITH_CHERYL, EternaForest_ResetFollowerCherylState
+    GoToIfUnset FLAG_UNK_0x0A3C, EternaForest_HideCelebiPortals
+    GoToIfSet FLAG_UNK_0x0A42, EternaForest_ExistingCelebiEvent
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    GoToIfEq VAR_0x8004, 28, EternaForest_StartCelebiIntro
+    GoToIfEq VAR_0x8004, 29, EternaForest_StartCelebiIntro
+    End
+
+EternaForest_StartCelebiIntro:
+    Call EternaForest_CelebiIntro
+    Call EternaForest_UpdateCelebiPortals
+    End
+
+EternaForest_ExistingCelebiEvent:
+    Call EternaForest_UpdateCelebiPortals
+    End
+
+EternaForest_HideCelebiPortals:
+    SetFlag FLAG_UNK_0x0A1E
+    SetFlag FLAG_UNK_0x0A20
+    SetFlag FLAG_UNK_0x0A21
+    SetFlag FLAG_UNK_0x0A22
+    SetFlag FLAG_UNK_0x0A23
+    SetFlag FLAG_UNK_0x0A24
+    SetFlag FLAG_UNK_0x0A25
+    SetFlag FLAG_UNK_0x0A3B
+    SetFlag FLAG_UNK_0x0A1F
+    End
+
+EternaForest_CelebiIntro:
+    LockAll
+    SetFlag FLAG_UNK_0x0A42
+    SetFlag FLAG_UNK_0x0A1F
+    ClearFlag FLAG_UNK_0x0A1E
+    ClearFlag FLAG_UNK_0x0A20
+    ClearFlag FLAG_UNK_0x0A21
+    ClearFlag FLAG_UNK_0x0A22
+    ClearFlag FLAG_UNK_0x0A23
+    ClearFlag FLAG_UNK_0x0A24
+    ClearFlag FLAG_UNK_0x0A25
+    ClearFlag FLAG_UNK_0x0A3B
+    Message EternaForest_Text_Imported_029
+    WaitButton
+    CloseMessage
+    PlayCry SPECIES_CELEBI
+    WaitCry
+    Message EternaForest_Text_Imported_019
+    WaitButton
+    CloseMessage
+    Message EternaForest_Text_Imported_028
+    WaitButton
+    CloseMessage
+    Message EternaForest_Text_Imported_025
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    Return
+
+EternaForest_UpdateCelebiPortals:
+    GoToIfSet FLAG_UNK_0x0A43, EternaForest_HideCentralCelebiPortal
+    GoToIfSet FLAG_UNK_0x0A1E, EternaForest_HideCentralCelebiPortal
+    GoToIfSet FLAG_UNK_0x0A20, EternaForest_HideCentralCelebiPortal
+    GoToIfSet FLAG_UNK_0x0A21, EternaForest_HideCentralCelebiPortal
+    GoToIfSet FLAG_UNK_0x0A22, EternaForest_HideCentralCelebiPortal
+    GoToIfSet FLAG_UNK_0x0A23, EternaForest_HideCentralCelebiPortal
+    GoToIfSet FLAG_UNK_0x0A24, EternaForest_HideCentralCelebiPortal
+    GoToIfSet FLAG_UNK_0x0A25, EternaForest_HideCentralCelebiPortal
+    GoToIfSet FLAG_UNK_0x0A3B, EternaForest_HideCentralCelebiPortal
+    ClearFlag FLAG_UNK_0x0A1F
+    Return
+
+EternaForest_HideCentralCelebiPortal:
+    SetFlag FLAG_UNK_0x0A1F
+    Return
+
+EternaForest_DummyPortal12:
+    End
+
+EternaForest_DummyPortal13:
+    End
+
+EternaForest_DummyPortal14:
+    End
+
+EternaForest_PortalFalkner:
+    LockAll
+    PlaySE SE_CONFIRM_sseq_3
+    Message EternaForest_Text_Imported_020
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, EternaForest_PortalCancel
+    CloseMessage
+    Message EternaForest_Text_Imported_021
+    WaitButton
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1029_FALKNER
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, EternaForest_PortalBlackOut
+    SetFlag FLAG_UNK_0x0A1E
+    Message EternaForest_Text_Imported_023
+    WaitButton
+    CloseMessage
+    Call EternaForest_UpdateCelebiPortals
+    ReleaseAll
+    End
+
+EternaForest_PortalBugsy:
+    LockAll
+    PlaySE SE_CONFIRM_sseq_3
+    Message EternaForest_Text_Imported_020
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, EternaForest_PortalCancel
+    CloseMessage
+    Message EternaForest_Text_Imported_021
+    WaitButton
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1030_BUGSY
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, EternaForest_PortalBlackOut
+    SetFlag FLAG_UNK_0x0A20
+    Message EternaForest_Text_Imported_023
+    WaitButton
+    CloseMessage
+    Call EternaForest_UpdateCelebiPortals
+    ReleaseAll
+    End
+
+EternaForest_PortalWhitney:
+    LockAll
+    PlaySE SE_CONFIRM_sseq_3
+    Message EternaForest_Text_Imported_020
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, EternaForest_PortalCancel
+    CloseMessage
+    Message EternaForest_Text_Imported_021
+    WaitButton
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1031_WHITNEY
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, EternaForest_PortalBlackOut
+    SetFlag FLAG_UNK_0x0A21
+    Message EternaForest_Text_Imported_023
+    WaitButton
+    CloseMessage
+    Call EternaForest_UpdateCelebiPortals
+    ReleaseAll
+    End
+
+EternaForest_PortalMorty:
+    LockAll
+    PlaySE SE_CONFIRM_sseq_3
+    Message EternaForest_Text_Imported_020
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, EternaForest_PortalCancel
+    CloseMessage
+    Message EternaForest_Text_Imported_021
+    WaitButton
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1032_MORTY
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, EternaForest_PortalBlackOut
+    SetFlag FLAG_UNK_0x0A22
+    Message EternaForest_Text_Imported_023
+    WaitButton
+    CloseMessage
+    Call EternaForest_UpdateCelebiPortals
+    ReleaseAll
+    End
+
+EternaForest_PortalChuck:
+    LockAll
+    PlaySE SE_CONFIRM_sseq_3
+    Message EternaForest_Text_Imported_020
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, EternaForest_PortalCancel
+    CloseMessage
+    Message EternaForest_Text_Imported_021
+    WaitButton
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1033_CHUCK
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, EternaForest_PortalBlackOut
+    SetFlag FLAG_UNK_0x0A23
+    Message EternaForest_Text_Imported_023
+    WaitButton
+    CloseMessage
+    Call EternaForest_UpdateCelebiPortals
+    ReleaseAll
+    End
+
+EternaForest_PortalJasmine:
+    LockAll
+    PlaySE SE_CONFIRM_sseq_3
+    Message EternaForest_Text_Imported_020
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, EternaForest_PortalCancel
+    CloseMessage
+    Message EternaForest_Text_Imported_021
+    WaitButton
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1034_JASMINE
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, EternaForest_PortalBlackOut
+    SetFlag FLAG_UNK_0x0A24
+    Message EternaForest_Text_Imported_023
+    WaitButton
+    CloseMessage
+    Call EternaForest_UpdateCelebiPortals
+    ReleaseAll
+    End
+
+EternaForest_PortalPryce:
+    LockAll
+    PlaySE SE_CONFIRM_sseq_3
+    Message EternaForest_Text_Imported_020
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, EternaForest_PortalCancel
+    CloseMessage
+    Message EternaForest_Text_Imported_021
+    WaitButton
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1035_PRYCE
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, EternaForest_PortalBlackOut
+    SetFlag FLAG_UNK_0x0A25
+    Message EternaForest_Text_Imported_023
+    WaitButton
+    CloseMessage
+    Call EternaForest_UpdateCelebiPortals
+    ReleaseAll
+    End
+
+EternaForest_PortalClair:
+    LockAll
+    PlaySE SE_CONFIRM_sseq_3
+    Message EternaForest_Text_Imported_020
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, EternaForest_PortalCancel
+    CloseMessage
+    Message EternaForest_Text_Imported_021
+    WaitButton
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1036_CLAIR
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, EternaForest_PortalBlackOut
+    SetFlag FLAG_UNK_0x0A3B
+    Message EternaForest_Text_Imported_023
+    WaitButton
+    CloseMessage
+    Call EternaForest_UpdateCelebiPortals
+    ReleaseAll
+    End
+
+EternaForest_PortalCancel:
+    CloseMessage
+    Message EternaForest_Text_Imported_022
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaForest_PortalBlackOut:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+EternaForest_CelebiPortal:
+    LockAll
+    PlaySE SE_CONFIRM_sseq_3
+    Message EternaForest_Text_Imported_027
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, EternaForest_PortalCancel
+    CloseMessage
+    PlayCry SPECIES_CELEBI
+    WaitCry
+    StartLegendaryBattle SPECIES_CELEBI, 40
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, EternaForest_CelebiBlackOut
+    CheckDidNotCapture VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, EternaForest_CelebiEscaped
+    SetFlag FLAG_UNK_0x0A43
+    SetFlag FLAG_UNK_0x0A1F
+    ReleaseAll
+    End
+
+EternaForest_CelebiEscaped:
+    Message EternaForest_Text_Imported_028
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaForest_CelebiBlackOut:
+    BlackOutFromBattle
+    ReleaseAll
     End
 
 EternaForest_ResetFollowerCherylState:
     SetVar VAR_ETERNA_FOREST_FOLLOWER_CHERYL_STATE, 0
-    End
+    Return
 
 EternaForest_CoordEvent_CherylStartFollowing:
     LockAll

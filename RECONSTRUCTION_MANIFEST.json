@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "de24cc3bcfbc7d71df2f4fd673250005d502afaa",
-      "build": "Full US Rev 0 build succeeded after reconstructing the Route 220 Lugia portal, Professor Oak legendary quest rewards, and postgame GS Ball pickup."
+      "sha1": "ac584e2da40fda32e1bf3ffbfd8121d4da82e71e",
+      "build": "Full US Rev 0 build succeeded after adding the Eterna Forest Celebi event and eight memory battles."
     }
   },
   "categories": [
@@ -1259,5 +1259,28 @@
     "runtime_tested": false,
     "rom_sha1": "de24cc3bcfbc7d71df2f4fd673250005d502afaa",
     "narc_audit": ".toolchain/tmp/narc-coverage-after-gs-ball.json"
+  },
+  "latest_celebi_event_batch": {
+    "source_map": "ETERNA_FOREST",
+    "behavior": "Implements the postgame GS Ball trigger from the Eterna City side, eight hidden time portals with the Renegade Johto Gym Leader trainer IDs 1029–1036, portal disappearance after victory, and a repeatable level-40 Celebi encounter until capture.",
+    "event_member": {
+      "member": 201,
+      "matches_target": true,
+      "bytes": 1276
+    },
+    "script_member": {
+      "member": 219,
+      "matches_target": false,
+      "note": "Native scripts are reconstructed from the target trainer IDs, event flags, and imported dialogue; the target script archive has malformed section sizing and member 219 differs substantially."
+    },
+    "runtime_tested": false,
+    "rom_sha1": "ac584e2da40fda32e1bf3ffbfd8121d4da82e71e",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-celebi.json",
+    "scoped_changed_narc_identity": {
+      "matched": 6278,
+      "comparable": 6492,
+      "percent": 96.7,
+      "note": "NARC payload byte identity only; not overall game completion."
+    }
   }
 }

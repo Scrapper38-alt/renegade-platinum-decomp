@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest build: US Rev 0 SHA-1 `45243ef919c8095ee46e8a854a82440ad78fc2b1`. Latest scoped changed-NARC byte identity: 6,273/6,492 (96.63%); this is not overall implementation completion. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified. Eterna Condominiums 4F script member 87 and the new-game initialization script match the target but are excluded from the scoped score because clean Platinum already contains those payloads.
+Latest build: US Rev 0 SHA-1 `ac584e2da40fda32e1bf3ffbfd8121d4da82e71e`. Latest scoped changed-NARC byte identity: 6,278/6,492 (96.70%); this is NARC payload identity only, not overall implementation completion. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified. Eterna Condominiums 4F script member 87 and the new-game initialization script match the target but are excluded from the scoped score because clean Platinum already contains those payloads.
 
 ## Baseline and references
 
@@ -24,7 +24,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | `demo/title/titledemo.narc` | 219192 | 219180 | 2 / 29 | Logo palette and tile payload match; two NCGR metadata offsets differ |
 | `fielddata/areadata/area_build_model/area_build.narc` | 6468 | 6466 | 0 / 71 | Not implemented; semantic comparison pending |
 | `fielddata/encountdata/pl_enc_data.narc` | 79108 | 79064 | 118 / 183 | All 183 target records imported into native map JSON; exact data match after normalizing one omitted zero tail |
-| `fielddata/eventdata/zone_event.narc` | 157800 | 149692 | 115 / 163 target-changed records match; 48 remain | Battleground, Hearthome Poffin House, and selected map events are implemented |
+| `fielddata/eventdata/zone_event.narc` | 157800 | 149692 | 128 / 163 target-changed records match; 35 remain | Battleground, Hearthome Poffin House, and selected map events are implemented |
 | `fielddata/land_data/land_data.narc` | 16125840 | 16125838 | 0 / 666 | Not implemented; semantic comparison pending |
 | `fielddata/mapmatrix/map_matrix.narc` | 13052 | 13049 | 0 / 289 | Not implemented; semantic comparison pending |
 | `fielddata/pokemon_trade/fld_trade.narc` | 404 | 404 | 0 / 4 | Four Renegade trade records imported into native JSON and byte-exact |
@@ -654,3 +654,8 @@ Added the postgame portal requiring Silver Wing plus Articuno, Zapdos, and Moltr
 ## GS Ball at the Celestic shrine
 
 The postgame Celestic cave painting now awards one GS Ball (`ITEM_SEAL_BAG`) using the existing shining-sphere dialogue and one-time flag `0x0A3C`. Event member 428 is unchanged and remains byte-identical; script member 1095 differs from target. Full US Rev 0 build SHA-1: `de24cc3bcfbc7d71df2f4fd673250005d502afaa`. Scoped changed-NARC identity remains 6,277/6,492 (**96.69%**); 215 valid mismatches and 32 unavailable target entries are excluded. This is not a total implementation percentage. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-gs-ball.json`.
+
+
+## Eterna Forest Celebi portals
+
+The native map data now includes the ten target portal/placeholder object records and both target coordinate records; `zone_event.narc` member 201 is byte-identical to the 1,276-byte reference member. Native scripts gate the event on the postgame GS Ball flag and Eterna City-side entrance, assign eight memory portals to trainer IDs 1029–1036, hide each after victory, and reveal a repeatable level-40 Celebi encounter after all eight wins. Script member 219 remains non-identical to the target (whose NARC section sizing is malformed), and two extra coordinate handlers remain placeholders. Runtime behavior is untested. Full ROM SHA-1: `ac584e2da40fda32e1bf3ffbfd8121d4da82e71e`. Changed-NARC byte identity: 6,278/6,492 (96.70%); this measure is not whole-game completion.

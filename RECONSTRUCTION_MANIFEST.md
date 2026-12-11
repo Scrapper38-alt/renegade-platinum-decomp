@@ -739,3 +739,8 @@ Added the target exclamation animation and two direction-dependent walking route
 ## Route 216 script exact reconstruction
 
 Reordered native handler and branch labels to match the target script layout, including the five-badge TM13 gift, Hiker and bed healing branches, Gardenia dialogue, direction-dependent exit, return flag, sound, and movement sequences. Route 216 script member 470 matches all 504 target bytes; event member 370 also remains byte-identical. Full US Rev 0 build SHA-1: `f3eb722165110c7dfdccacdb50e04ba087ddefdc`. Fresh changed-NARC identity is 6,292/6,492 (**96.92%**), with 200 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route-216-script-exact.json`.
+
+
+## Route 213 second Fisherman
+
+Added the extra Fisherman at `(661,845)` with a dedicated handler using the existing hotel dialogue. Zone-event member 359 matches all 1,544 target bytes. The local handler body is not verified against the target script. Full US Rev 0 build SHA-1: `cce4c6e7e7964327d361d6aa635f4e1fa7097b87`. Changed-NARC identity: 6,299/6,492 (**97.03%**), 193 mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route213-fisherman.json`.

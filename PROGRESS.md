@@ -964,3 +964,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Route 216 script archive member 470 now matches all 504 target bytes, including all five handlers and Gardenia’s movement/exit logic. Event member 370 also matches all 196 target bytes.
 - Full US Rev 0 build succeeded; SHA-1 `f3eb722165110c7dfdccacdb50e04ba087ddefdc`. Fresh changed-NARC identity is 6,292/6,492 (**96.92%**), with 200 valid mismatches and 32 unavailable target entries excluded. This remains a scoped byte-identity metric, not overall game completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-216-script-exact.json`.
+
+
+## Latest batch: Route 213 second Fisherman
+
+- Added the additional Fisherman at `(661,845)` and a dedicated local handler using the existing hotel dialogue. Zone-event member 359 now matches all 1,544 target bytes; the handler body is not verified against the target script.
+- Full US Rev 0 build succeeded; SHA-1 `cce4c6e7e7964327d361d6aa635f4e1fa7097b87`. Scoped changed-NARC identity is 6,299/6,492 (**97.03%**), with 193 mismatches and 32 unavailable target entries excluded. This is a byte-identity metric, not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-route213-fisherman.json`.

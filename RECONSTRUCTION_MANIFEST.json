@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "ac584e2da40fda32e1bf3ffbfd8121d4da82e71e",
-      "build": "Full US Rev 0 build succeeded after adding the Eterna Forest Celebi event and eight memory battles."
+      "sha1": "cce4c6e7e7964327d361d6aa635f4e1fa7097b87",
+      "build": "Full US Rev 0 build succeeded after adding the second Route 213 Fisherman event and its local handler."
     }
   },
   "categories": [
@@ -1064,14 +1064,16 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-flow.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-route213-fisherman.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
-    "matched_members": 6270,
-    "mismatched_members": 222,
+    "matched_members": 6299,
+    "mismatched_members": 193,
     "excluded_unavailable_target_members": 32,
-    "percent": 96.58,
-    "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion."
+    "percent": 97.03,
+    "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion.",
+    "build_sha1": "cce4c6e7e7964327d361d6aa635f4e1fa7097b87",
+    "compared_members": 6492
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",
@@ -1686,5 +1688,31 @@
     },
     "runtime_verified": false,
     "summary": "Reordered native script labels and reconstructed Gardenia’s direction-dependent return routine so route 216 script member 470 and event member 370 both match the target byte-for-byte."
+  },
+  "latest_route213_fisherman_batch": {
+    "name": "Route 213 second Fisherman event",
+    "source_files": [
+      "res/field/maps/route_213/events.json",
+      "res/field/maps/route_213/scripts.s"
+    ],
+    "zone_event_member": 359,
+    "zone_event_target_bytes": 1544,
+    "zone_event_member_exact": true,
+    "additional_object_local_id": 35,
+    "additional_object_coordinates": [
+      661,
+      845
+    ],
+    "handler": "Route213_Fisherman2",
+    "script_body_runtime_equivalence_verified": false,
+    "full_rom_build_sha1": "cce4c6e7e7964327d361d6aa635f4e1fa7097b87",
+    "narc_comparison": {
+      "matched_members": 6299,
+      "compared_members": 6492,
+      "percent": 97.03,
+      "mismatched_members": 193
+    },
+    "runtime_verified": false,
+    "summary": "Added the second target Fisherman object and a dedicated local interaction using the existing Route 213 hotel dialogue. The zone-event member now matches all 1,544 target bytes; the handler body was not verified against the target script."
   }
 }

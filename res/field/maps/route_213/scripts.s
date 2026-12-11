@@ -13,6 +13,7 @@
     ScriptEntry Route213_SignboardDrFootstepsHouse
     ScriptEntry RenegadeHoneyTree_route_213
     ScriptEntry Route213_SuicunePortal
+    ScriptEntry Route213_Fisherman2
     ScriptEntryEnd
 
 Route213_OnTransition:
@@ -325,6 +326,10 @@ Route213_Collector:
     End
 
 Route213_Fisherman:
+    NPCMessage Route213_Text_TheresAFancyHotel
+    End
+
+Route213_Fisherman2:
     NPCMessage Route213_Text_TheresAFancyHotel
     End
 

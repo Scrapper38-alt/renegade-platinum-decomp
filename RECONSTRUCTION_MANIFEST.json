@@ -1152,5 +1152,14 @@
     "runtime_tested": false,
     "rom_sha1": "b83ddc078443423788d68b43a93d8b7ff96198cb",
     "narc_audit": ".toolchain/tmp/narc-coverage-after-survival-house-dialog-target-text.json"
+  },
+  "latest_route_225_healing_batch": {
+    "map": "ROUTE_225_HOUSE",
+    "script_member": 487,
+    "script_matches_target": true,
+    "behavior": "The resident heals the party for free and displays the target Battle Zone dialogue.",
+    "runtime_tested": false,
+    "rom_sha1": "45243ef919c8095ee46e8a854a82440ad78fc2b1",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-route225-healing-service.json"
   }
 }

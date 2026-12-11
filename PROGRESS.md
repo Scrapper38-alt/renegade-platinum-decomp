@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `b83ddc078443423788d68b43a93d8b7ff96198cb`.
+- Current full US Rev 0 ROM build SHA-1: `45243ef919c8095ee46e8a854a82440ad78fc2b1`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -800,3 +800,7 @@ Implemented the official progression gate: Pal Park's Darach challenges the play
 ## Survival Area south house dialogue
 
 Replaced the incorrect TM42 x99 gift from the Survival Area south house with the target Black Belt climate dialogue. `NPCMessage SurvivalAreaSouthHouse_Text_Imported_002` now compiles to target script member 1102 byte-for-byte. Full US Rev 0 build succeeded; SHA-1 `b83ddc078443423788d68b43a93d8b7ff96198cb`. Scoped changed-NARC byte identity is 6,272/6,492 (**96.61%**), with 220 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-survival-house-dialog-target-text.json`.
+
+## Route 225 house healing service
+
+Replaced the Fresh Water handout with the target's free party-healing sequence and restored the two imported Battle Zone messages. Script member 487 now matches the target byte-for-byte. Full US Rev 0 build succeeded; SHA-1 `45243ef919c8095ee46e8a854a82440ad78fc2b1`. Scoped changed-NARC byte identity is 6,273/6,492 (**96.63%**), with 219 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route225-healing-service.json`.

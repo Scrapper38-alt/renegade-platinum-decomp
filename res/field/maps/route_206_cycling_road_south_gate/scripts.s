@@ -60,16 +60,13 @@ Route206CyclingRoadSouthGate_BattleGirl:
     ReleaseAll
     End
 
-Route206CyclingRoadSouthGate_GoThroughMtCoronet:
-    Message Route206CyclingRoadSouthGate_Text_GoThroughMtCoronet
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 Route206CyclingRoadSouthGate_CyclistMessage:
     NPCMessage Route206CyclingRoadSouthGate_Text_Imported_005
     End
+
+Route206CyclingRoadSouthGate_ForceBikingInGateOnFrame:
+    SetFlag FLAG_FORCE_BIKING_IN_GATE
+    Return
 
 Route206CyclingRoadSouthGate_ForceBikingInGateCoordEvent:
     SetFlag FLAG_FORCE_BIKING_IN_GATE
@@ -77,10 +74,12 @@ Route206CyclingRoadSouthGate_ForceBikingInGateCoordEvent:
     ReleaseAll
     End
 
-
-Route206CyclingRoadSouthGate_ForceBikingInGateOnFrame:
-    SetFlag FLAG_FORCE_BIKING_IN_GATE
-    Return
+Route206CyclingRoadSouthGate_GoThroughMtCoronet:
+    Message Route206CyclingRoadSouthGate_Text_GoThroughMtCoronet
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 
     .balign 4, 0
 Route206CyclingRoadSouthGate_Movement_CashierMExclamationMark:

@@ -2,9 +2,9 @@
 
 Die Lass-Handler-Routine steht jetzt vor den Hilfsroutinen des Ass-Trainers, wie in der Referenz. Die abschließenden drei Füllbytes wurden entfernt; Skriptmitglied 45 stimmt mit 121/121 Bytes bytegenau überein. NARC-Byteidentität: **6.324/6.492 (97,41 %)**, 168 Abweichungen und 32 ungültige oder nicht verfügbare Zielmitglieder ausgeschlossen. Das ist weiterhin ausschließlich ein Vergleich geänderter NARC-Mitglieder. Karten-Skriptarchiv erfolgreich gebaut; vollständiger ROM-Build und Emulatorprüfung sind offen. Audit: `.toolchain/tmp/narc-coverage-after-canalave-southeast-script-exact.json`.
 
-## Route 206 Cycling Road Südtor: Skriptanordnung
+## Route 206 Cycling Road Südtor: Skriptmitglied bytegenau
 
-Den Force-Biking-Handler, den On-Frame-Helfer und die beiden Bewegungsdatenblöcke an die Referenzreihenfolge angenähert. Die ersten vier referenzierten Handler-Offsets stimmen jetzt mit dem Ziel überein; `CyclistMessage` liegt weiterhin 11 Bytes später. Skriptmitglied 436 ist trotz gleicher Länge (264/264 Bytes) nicht bytegenau. Der NARC-Wert bleibt **97,40 % (6.323/6.492)**; dieser Teilversuch hat die Zahl exakt passender Mitglieder nicht erhöht. Karten-Skriptarchiv erfolgreich gebaut, Laufzeit ungeprüft. Audit: `.toolchain/tmp/narc-coverage-after-route206-script-order-2.json`.
+Force-Biking-Handler, On-Frame-Helfer, `GoThroughMtCoronet` und Bewegungsdaten stehen jetzt in der Referenzreihenfolge. Skriptmitglied 436 stimmt mit 264/264 Bytes bytegenau überein. NARC-Byteidentität: **6.325/6.492 (97,43 %)**, 167 Abweichungen und 32 ungültige oder nicht verfügbare Zielmitglieder ausgeschlossen. Karten-Skriptarchiv erfolgreich gebaut; vollständiger ROM-Build und Emulatorprüfung sind offen. Audit: `.toolchain/tmp/narc-coverage-after-route206-script-exact.json`.
 
 ## Twinleaf Rival House 2F: Skriptreihenfolge
 

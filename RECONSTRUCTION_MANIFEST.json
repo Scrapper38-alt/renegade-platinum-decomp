@@ -1974,5 +1974,28 @@
     },
     "runtime_verified": false,
     "summary": "Aligned Oreburgh Gate 1F event data and implemented the Ground-Type Master challenge and Earth Plate reward; script remains non-identical."
+  },
+  "latest_celestic_ruins_inscription_batch": {
+    "name": "Celestic Town ruins inscription event",
+    "source_files": [
+      "res/field/maps/celestic_town/events.json",
+      "res/field/maps/celestic_town/scripts.s"
+    ],
+    "event_member": 421,
+    "target_event_bytes": 680,
+    "rebuilt_event_bytes": 680,
+    "event_member_exact": true,
+    "script_member": 1086,
+    "script_member_exact": false,
+    "full_rom_build_sha1": "6a32faf28579af27c03f9f81ab7a9614fd20dcca",
+    "narc_comparison": {
+      "matched_members": 6313,
+      "compared_members": 6492,
+      "percent": 97.24,
+      "mismatched_members": 179,
+      "excluded_unavailable_target_members": 32
+    },
+    "runtime_verified": false,
+    "summary": "Added the missing facing interaction after the hidden item in target order. Event member 421 now matches the target; the script archive member remains different."
   }
 }

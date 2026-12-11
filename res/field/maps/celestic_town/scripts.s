@@ -15,6 +15,7 @@
     ScriptEntry CelesticTown_MapSignpost
     ScriptEntry CelesticTown_EtchingDialga
     ScriptEntry CelesticTown_EtchingPalkia
+    ScriptEntry CelesticTown_RuinsInscription
     ScriptEntryEnd
 
 CelesticTown_OnTransition:
@@ -289,6 +290,10 @@ CelesticTown_EtchingDialga:
 
 CelesticTown_EtchingPalkia:
     EventMessage CelesticTown_Text_EtchingPalkia
+    End
+
+CelesticTown_RuinsInscription:
+    EventMessage CelesticTown_Text_ExamineRuins
     End
 
     .balign 4, 0

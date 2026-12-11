@@ -2,11 +2,11 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full ROM: US Rev 0 SHA-1 `45f3ccc3f3a979cf7e2c6d17d7019641bb01ef22`. Fresh scoped changed-NARC byte identity is 6,312/6,492 (97.23%); this measures NARC payload identity only, not overall implementation completion or whole-ROM byte identity. 180 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Oreburgh Gate 1F event member 251 matches all 196 target bytes; script member 279 is 424/488 bytes and remains different. Runtime behavior is unverified.
+Latest full ROM: US Rev 0 SHA-1 `6a32faf28579af27c03f9f81ab7a9614fd20dcca`. Fresh scoped changed-NARC byte identity is 6,313/6,492 (97.24%); this measures NARC payload identity only, not overall implementation completion or whole-ROM byte identity. 179 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Celestic Town event member 421 matches all 680 target bytes; script member 1086 remains different and runtime behavior is unverified.
 
-## Oreburgh Gate 1F Ground-Type Master
+## Celestic Town ruins inscription
 
-Removed eight non-target Rock Smash objects, corrected the two trainer positions and sight ranges, and added the hidden Ground-Type Master with a one-Pokémon Ground-type challenge against trainer 1041 Dexter and an Earth Plate reward. Event member 251 matches all 196 target bytes. Script member 279 remains different (424 built bytes vs. 488 target bytes). Full US Rev 0 build SHA-1: `45f3ccc3f3a979cf7e2c6d17d7019641bb01ef22`. Scoped changed-NARC identity: 6,312/6,492 (97.23%); 180 mismatches and 32 unavailable target entries excluded. Runtime untested. Audit: `.toolchain/tmp/narc-coverage-after-oreburgh-gate-type-master.json`.
+Added the facing interaction at `(463,529)` after the hidden item to match target ordering and reused the existing ruins dialogue. Event member 421 matches all 680 target bytes; script member 1086 remains non-identical. Full US Rev 0 build SHA-1: `6a32faf28579af27c03f9f81ab7a9614fd20dcca`. Scoped changed-NARC identity: 6,313/6,492 (97.24%), with 179 mismatches and 32 unavailable target entries excluded. Runtime untested. Audit: `.toolchain/tmp/narc-coverage-after-celestic-ruins-inscription-final.json`.
 
 ## Baseline and references
 

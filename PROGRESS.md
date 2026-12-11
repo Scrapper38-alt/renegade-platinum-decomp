@@ -1,5 +1,10 @@
 # Reconstruction Progress
 
+## Celestic Town: Ruineninschrift
+
+- Das fehlende Interaktionsfeld bei `(463, 529)` wurde ergänzt und hinter dem versteckten Item in die Zielreihenfolge gesetzt. Eventmitglied 421 stimmt nun bytegenau mit 680/680 Bytes überein. Das Feld verwendet den vorhandenen Ruinen-Text; Scriptmitglied 1086 bleibt insgesamt abweichend, Laufzeit ist ungeprüft.
+- Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `6a32faf28579af27c03f9f81ab7a9614fd20dcca`. Scoped changed-NARC-Identität: 6.313/6.492 (**97,24 %**), 179 Abweichungen und 32 nicht verfügbare Zielmitglieder ausgeschlossen. Das ist NARC-Byte-Identität, kein Gesamtfortschritt und keine Byte-Identität der kompletten ROM. Audit: `.toolchain/tmp/narc-coverage-after-celestic-ruins-inscription-final.json`.
+
 ## Oreburgh Gate 1F: Ground-Type Master
 
 - Oreburgh Gate 1F now matches the target event layout: the eight extra Rock Smash objects were removed, Picnicker Diana and Camper Curtis were aligned, and the hidden Ground-Type Master was added. Event member 251 matches all 196 target bytes.

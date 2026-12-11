@@ -54,6 +54,14 @@
             "z": 523,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_ALL"
+        },
+        {
+            "script": "CelesticTown_RuinsInscription",
+            "type": "BG_EVENT_TYPE_FACING",
+            "x": 463,
+            "z": 529,
+            "y": 0,
+            "player_facing_dir": "BG_EVENT_DIR_NORTH"
         }
     ],
     "object_events": [

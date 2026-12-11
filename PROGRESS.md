@@ -46,6 +46,7 @@
 
 
 - Route 224 now includes the reference nurse at `(879,557)` and the dynamic Dawn/Lucas counterpart at `(908,492)`. The nurse heals the party; the counterpart selects one of the existing level-69 Renegade teams 975–980 from player gender and starter, then hides after a win using target flag `0x0A12`. Zone-event member 385 matches all 972 target bytes. Route 224 script member 485 remains incomplete (1,976 built bytes vs. 2,900 target bytes); the handlers compile but have not been tested in an emulator. Full ROM SHA-1 `981e7a2f7e5ffe7e709ab1c27c1505b3f0f3f61f`; scoped changed-NARC identity 6,308/6,492 (97.17%), not overall completion. Audit: `.toolchain/tmp/narc-coverage-after-route224-complete-final.json`.
+- Follow-up bytecode audit: target script member 485 has nine relative entry pointers. Target zone-event member 385 references local script IDs 3–8 (other references are global trainer/visible-item script ranges); entry 9 at byte offset `0x270` has no direct event reference. A raw scan found no relative pointer in the same member targeting that entry. Its role remains unresolved, so this alone does not establish a missing active event. The member’s remaining byte difference is still open.
 
 ## Baseline build and reference ROM
 

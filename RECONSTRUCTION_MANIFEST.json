@@ -539,46 +539,46 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "62634902d9e787a100329affc71352b0c2f93806",
+    "rom_sha1": "0f93004ac866929ce6a7d95d0ca52ad0b422ecca",
     "compared_members": 6492,
-    "matched_members": 6296,
-    "mismatched_members": 196,
+    "matched_members": 6297,
+    "mismatched_members": 195,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 96.98,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route207-psychic.json",
+    "percent": 97.0,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-palmer-home.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build 62634902d9e787a100329affc71352b0c2f93806 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6296,
+    "scope": "Fresh US Rev 0 build 0f93004ac866929ce6a7d95d0ca52ad0b422ecca compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6297,
     "target_changed_members_compared": 6492,
-    "percent": 96.98,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 196 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.0,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 195 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Route 207 Psychic and Cycling Road event",
+    "name": "Twinleaf Rival House Palmer",
     "source_files": [
-      "res/field/maps/route_207/events.json",
-      "res/field/maps/route_207/scripts.s"
+      "res/field/maps/twinleaf_town_rival_house_1f/events.json",
+      "res/field/maps/twinleaf_town_rival_house_1f/scripts.s"
     ],
-    "zone_event_archive_member": 339,
-    "zone_event_target_bytes": 1140,
-    "zone_event_rebuilt_bytes": 1140,
+    "zone_event_archive_member": 391,
+    "zone_event_target_bytes": 104,
+    "zone_event_rebuilt_bytes": 104,
     "zone_event_member_exact": true,
-    "script_archive_member": 438,
-    "script_target_bytes": 1316,
-    "script_rebuilt_bytes": 1144,
+    "script_archive_member": 1053,
+    "script_target_bytes": 197,
+    "script_rebuilt_bytes": 244,
     "script_member_exact": false,
-    "full_rom_build_sha1": "62634902d9e787a100329affc71352b0c2f93806",
+    "full_rom_build_sha1": "0f93004ac866929ce6a7d95d0ca52ad0b422ecca",
     "narc_comparison": {
-      "matched_members": 6296,
+      "matched_members": 6297,
       "compared_members": 6492,
-      "percent": 96.98,
-      "mismatched_members": 196
+      "percent": 97.0,
+      "mismatched_members": 195
     },
     "runtime_verified": false,
-    "summary": "Recreated Route 207 counterpart/cyclist records, added the Psychic object and coordinate callback, and aligned local script IDs for the Honey Tree and Rock Master. Event member 339 is byte-identical. The full Psychic/Kadabra story and script member 438 remain unverified and non-identical."
+    "summary": "Added Palmer at his target coordinates behind the Rival Left Home flag and added the Palmer greeting and mother's at-home dialogue branch. Event member 391 is byte-identical; script member 1053 remains non-identical."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",

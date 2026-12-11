@@ -3,6 +3,7 @@
 
 
     ScriptEntry TwinleafTownRivalHouse1F_RivalsMom
+    ScriptEntry TwinleafTownRivalHouse1F_Palmer
     ScriptEntryEnd
 
 TwinleafTownRivalHouse1F_RivalsMom:
@@ -11,6 +12,7 @@ TwinleafTownRivalHouse1F_RivalsMom:
     FacePlayer
     GoToIfSet FLAG_HAS_POKEDEX, TwinleafTownRivalHouse1F_TookOffLikeUsual
     GoToIfGe VAR_VISITED_LAKE_VERITY_WITH_RIVAL, 1, TwinleafTownRivalHouse1F_FriendsWithPokemonToo
+    GoToIfUnset FLAG_RIVAL_LEFT_HOME, TwinleafTownRivalHouse1F_PalmerIsHome
     GoToIfSet FLAG_TALKED_TO_RIVAL_HOUSE_RIVAL_MOM_RIVAL_LEFT, TwinleafTownRivalHouse1F_HeShouldBeOnRoute201
     GoToIfSet FLAG_RIVAL_LEFT_HOME, TwinleafTownRivalHouse1F_RocketedOffLikeUsual
     GetPlayerGender VAR_RESULT
@@ -31,6 +33,15 @@ TwinleafTownRivalHouse1F_ComeCallingOnRival:
     GoTo TwinleafTownRivalHouse1F_Release
 
 TwinleafTownRivalHouse1F_Release:
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+TwinleafTownRivalHouse1F_PalmerIsHome:
+    BufferPlayerName 0
+    BufferRivalName 1
+    Message TwinleafTownRivalHouse1F_Text_Imported_007
     WaitButton
     CloseMessage
     ReleaseAll
@@ -67,6 +78,10 @@ TwinleafTownRivalHouse1F_TookOffLikeUsual:
     WaitButton
     CloseMessage
     ReleaseAll
+    End
+
+TwinleafTownRivalHouse1F_Palmer:
+    NPCMessage TwinleafTownRivalHouse1F_Text_Imported_006
     End
 
     .balign 4, 0

@@ -1,5 +1,10 @@
 # Reconstruction Progress
 
+## Twinleaf Rival House: Palmer
+
+- Palmers Objekt samt Zielposition und Sichtbarkeitsflag ergänzt. Die Mutter erhält den Text für Palmers Anwesenheit; Palmers Begrüßung ist als native NPC-Interaktion eingebunden. Eventmitglied 391 ist exakt: 104/104 Bytes. Scriptmitglied 1053 bleibt abweichend; Laufzeitverhalten ist nicht im Emulator geprüft.
+- Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `0f93004ac866929ce6a7d95d0ca52ad0b422ecca`. Scoped NARC-Byte-Identität: 6.297/6.492 (**97,00 %**), 195 gültige Zielmitglieder unterscheiden sich, 32 ungültige oder nicht verfügbare Zielindizes ausgeschlossen. Audit: `.toolchain/tmp/narc-coverage-after-palmer-home.json`.
+
 ## Route 207: Psychic und Cycling Road
 
 - Gegenpart, Radfahrer und Rock-Master auf die Zielwerte gesetzt; Psychic-NPC und Koordinaten-Event ergänzt. Die Ziel-IDs für Psychic, Auslöser, Honigbaum und Rock-Master sind in nativer Reihenfolge abgebildet. Eventmitglied 339 ist exakt: 1.140/1.140 Bytes. Die vollständige Story- und Kadabra-Logik ist nicht im Emulator geprüft; Scriptmitglied 438 bleibt insgesamt verschieden.
@@ -30,7 +35,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `62634902d9e787a100329affc71352b0c2f93806`; latest changed-NARC identity is 6,296/6,492 (96.98%), a scoped byte-identity metric, not total completion. There are 196 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-route207-psychic.json`.
+- Current full US Rev 0 ROM build SHA-1: `0f93004ac866929ce6a7d95d0ca52ad0b422ecca`; latest changed-NARC identity is 6,297/6,492 (97.00%), a scoped byte-identity metric, not total completion. There are 195 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-palmer-home.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 

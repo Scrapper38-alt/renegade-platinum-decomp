@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "cce4c6e7e7964327d361d6aa635f4e1fa7097b87",
-      "build": "Full US Rev 0 build succeeded after adding the second Route 213 Fisherman event and its local handler."
+      "sha1": "3435d986da82cbbe7767cc97427095f7075387b7",
+      "build": "Full US Rev 0 build succeeded after correcting the Hearthome Pokémon Center script alignment."
     }
   },
   "categories": [
@@ -1064,15 +1064,15 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-route213-fisherman.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-hearthome-pc-align.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
-    "matched_members": 6299,
-    "mismatched_members": 193,
+    "matched_members": 6300,
+    "mismatched_members": 192,
     "excluded_unavailable_target_members": 32,
-    "percent": 97.03,
+    "percent": 97.04,
     "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion.",
-    "build_sha1": "cce4c6e7e7964327d361d6aa635f4e1fa7097b87",
+    "build_sha1": "3435d986da82cbbe7767cc97427095f7075387b7",
     "compared_members": 6492
   },
   "latest_veilstone_deoxys_batch": {
@@ -1714,5 +1714,24 @@
     },
     "runtime_verified": false,
     "summary": "Added the second target Fisherman object and a dedicated local interaction using the existing Route 213 hotel dialogue. The zone-event member now matches all 1,544 target bytes; the handler body was not verified against the target script."
+  },
+  "latest_hearthome_pokecenter_script_batch": {
+    "name": "Hearthome Pokémon Center script alignment",
+    "source_files": [
+      "res/field/maps/hearthome_city_pokecenter_1f/scripts.s"
+    ],
+    "script_archive_member": 102,
+    "target_bytes": 552,
+    "rebuilt_bytes": 552,
+    "script_member_exact": true,
+    "full_rom_build_sha1": "3435d986da82cbbe7767cc97427095f7075387b7",
+    "narc_comparison": {
+      "matched_members": 6300,
+      "compared_members": 6492,
+      "percent": 97.04,
+      "mismatched_members": 192
+    },
+    "runtime_verified": false,
+    "summary": "Removed a non-target alignment byte before the Game Director handler; script member 102 now matches the target byte-for-byte."
   }
 }

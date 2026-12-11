@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full ROM: US Rev 0 SHA-1 `cdf02c258c199815aa3caa540c3acea3a2448f55`. Fresh scoped changed-NARC byte identity is 6,298/6,492 (97.01%); this measures NARC payload identity only, not overall implementation completion. 194 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Route 216 event member 369 matches all 668 target bytes with both weather-roadblock workers. Twinleaf Rival House event member 391 matches all 104 target bytes with Palmer added. Route 207 event member 339 matches all 1,140 target bytes; its script member 438 remains different. Route 212 South event member 357 matches all 1,684 target bytes, while script member 457 remains shorter than target. Route 206 Cycling Road South Gate event member 337 and Route 204 North event member 332 also match exactly. Runtime behavior is unverified.
+Latest full ROM: US Rev 0 SHA-1 `3435d986da82cbbe7767cc97427095f7075387b7`. Fresh scoped changed-NARC byte identity is 6,300/6,492 (97.04%); this measures NARC payload identity only, not overall implementation completion. 192 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Route 213 event member 359 matches all 1,544 target bytes. Hearthome Pokémon Center script member 102 matches all 552 target bytes. Route 216 event member 369 matches all 668 target bytes with both weather-roadblock workers. Twinleaf Rival House event member 391 matches all 104 target bytes with Palmer added. Route 207 event member 339 matches all 1,140 target bytes; its script member 438 remains different. Route 212 South event member 357 matches all 1,684 target bytes, while script member 457 remains shorter than target. Route 206 Cycling Road South Gate event member 337 and Route 204 North event member 332 also match exactly. Runtime behavior is unverified.
 
 ## Baseline and references
 
@@ -744,3 +744,8 @@ Reordered native handler and branch labels to match the target script layout, in
 ## Route 213 second Fisherman
 
 Added the extra Fisherman at `(661,845)` with a dedicated handler using the existing hotel dialogue. Zone-event member 359 matches all 1,544 target bytes. The local handler body is not verified against the target script. Full US Rev 0 build SHA-1: `cce4c6e7e7964327d361d6aa635f4e1fa7097b87`. Changed-NARC identity: 6,299/6,492 (**97.03%**), 193 mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route213-fisherman.json`.
+
+
+## Hearthome Pokémon Center script alignment
+
+Removed an extra alignment byte before the Game Director handler. Script archive member 102 now matches all 552 target bytes. Full US Rev 0 build SHA-1: `3435d986da82cbbe7767cc97427095f7075387b7`. Changed-NARC identity is 6,300/6,492 (**97.04%**), with 192 mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-hearthome-pc-align.json`.

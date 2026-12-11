@@ -27,8 +27,6 @@ HearthomeCityPokecenter1F_Guitarist:
     NPCMessage HearthomeCityPokecenter1F_Text_FantinaLikesContestsToo
     End
 
-    .balign 4, 0
-
 HearthomeCityPokecenter1F_GameDirector:
     PlaySE SE_CONFIRM_sseq_3
     LockAll

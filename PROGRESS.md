@@ -40,7 +40,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `cdf02c258c199815aa3caa540c3acea3a2448f55`; latest changed-NARC identity is 6,298/6,492 (97.01%), a scoped byte-identity metric, not total completion. There are 194 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-route216-workers.json`.
+- Current full US Rev 0 ROM build SHA-1: `3435d986da82cbbe7767cc97427095f7075387b7`; latest changed-NARC identity is 6,300/6,492 (97.04%), a scoped byte-identity metric, not total completion. There are 192 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-hearthome-pc-align.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -970,3 +970,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Added the additional Fisherman at `(661,845)` and a dedicated local handler using the existing hotel dialogue. Zone-event member 359 now matches all 1,544 target bytes; the handler body is not verified against the target script.
 - Full US Rev 0 build succeeded; SHA-1 `cce4c6e7e7964327d361d6aa635f4e1fa7097b87`. Scoped changed-NARC identity is 6,299/6,492 (**97.03%**), with 193 mismatches and 32 unavailable target entries excluded. This is a byte-identity metric, not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-route213-fisherman.json`.
+
+
+## Hearthome Pokémon Center script alignment
+
+- Removed the extra alignment directive before the Game Director handler. Script archive member 102 now matches the target byte-for-byte (552/552 bytes).
+- Full US Rev 0 build succeeded; SHA-1 `3435d986da82cbbe7767cc97427095f7075387b7`. Scoped changed-NARC identity is 6,300/6,492 (**97.04%**), with 192 mismatches and 32 unavailable target entries excluded. This is a byte-identity metric, not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-hearthome-pc-align.json`.

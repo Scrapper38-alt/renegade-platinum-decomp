@@ -337,8 +337,83 @@ PalParkLobby_Daughter_IHopeYouDoBetter:
     End
 
 PalParkLobby_Dad:
-    BufferPlayerName 0
-    NPCMessage PalParkLobby_Text_DaughterIsBigFan
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    SetVar VAR_0x8004, ITEM_S_S_TICKET
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, PalParkLobby_DarachBagIsFull
+    Message PalParkLobby_Text_Imported_084
+    WaitButton
+    Message PalParkLobby_Text_Imported_085
+    WaitButton
+    Message PalParkLobby_Text_Imported_086
+    WaitButton
+    Message PalParkLobby_Text_Imported_087
+    WaitButton
+    Message PalParkLobby_Text_Imported_088
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, PalParkLobby_DarachDeclined
+    Message PalParkLobby_Text_Imported_090
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_0969_DARACH
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, PalParkLobby_DarachLost
+    Message PalParkLobby_Text_Imported_091
+    WaitButton
+    Message PalParkLobby_Text_Imported_093
+    WaitButton
+    Message PalParkLobby_Text_Imported_094
+    WaitButton
+    Message PalParkLobby_Text_Imported_095
+    WaitButton
+    Message PalParkLobby_Text_Imported_096
+    WaitButton
+    Message PalParkLobby_Text_Imported_097
+    WaitButton
+    Message PalParkLobby_Text_Imported_098
+    WaitButton
+    Message PalParkLobby_Text_Imported_099
+    WaitButton
+    Message PalParkLobby_Text_Imported_100
+    WaitButton
+    Message PalParkLobby_Text_Imported_101
+    WaitButton
+    Message PalParkLobby_Text_Imported_102
+    SetVar VAR_0x8004, ITEM_S_S_TICKET
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    Message PalParkLobby_Text_Imported_103
+    WaitButton
+    Message PalParkLobby_Text_Imported_104
+    WaitButton
+    Message PalParkLobby_Text_Imported_105
+    WaitButton
+    CloseMessage
+    SetFlag FLAG_UNK_0x0A0C
+    RemoveObject LOCALID_POKEFAN_M
+    RemoveObject LOCALID_LASS_2
+    ReleaseAll
+    End
+
+PalParkLobby_DarachDeclined:
+    Message PalParkLobby_Text_Imported_089
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PalParkLobby_DarachLost:
+    Message PalParkLobby_Text_Imported_092
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PalParkLobby_DarachBagIsFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
     End
 
 PalParkLobby_ShowWatcherBoy:

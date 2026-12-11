@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `94dcf4cd46bd7b1b98d06ebb6a4330f1ef581712`.
+- Current full US Rev 0 ROM build SHA-1: `1e7abf272df61070b9116603c61c36673b35ab68`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -792,3 +792,7 @@ Corrected the unused fourth-floor gift from TM04 ×99 to the reference quantity 
 ## New-game restaurant flag correction
 
 Restored the target's `FLAG_HIDE_RESTAURANT_KENDRICK_GABRIELLA` initializer in place of `FLAG_UNK_0x0A0D`. The `scripts_init_new_game` payload now matches the target byte-for-byte. This member is unchanged between clean Platinum and the target, so the scoped changed-NARC score remains 6,270/6,492 (**96.58%**) with 181 changed script members mismatching. Full US Rev 0 build succeeded; SHA-1 `94dcf4cd46bd7b1b98d06ebb6a4330f1ef581712`. Audit: `.toolchain/tmp/narc-coverage-after-new-game-flag-correction.json`.
+
+## Pal Park Tea and Route 218 Canalave gate
+
+Implemented the official progression gate: Pal Park's Darach challenges the player with target trainer 969, then gives the Tea key item after the post-battle Caitlin dialogue. The Route 218 guard checks for Tea, consumes it, opens the gate state, and uses the imported pre-/post-unlock dialogue. The coordinate trigger and policeman event now match target zone-event member 376 byte-for-byte. The existing Pokédex form-detection script is retained in slot 2; the Tea gate uses target slot 3. Script members 476 (Route 218) and 479 (Pal Park Lobby) remain non-identical, and runtime behavior is untested. Full US Rev 0 build succeeded; SHA-1 `1e7abf272df61070b9116603c61c36673b35ab68`. Scoped changed-NARC byte identity is 6,271/6,492 (**96.60%**), with 221 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-palpark-tea-gate-with-pokedex.json`.

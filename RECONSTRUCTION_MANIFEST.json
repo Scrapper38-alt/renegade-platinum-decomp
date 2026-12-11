@@ -1129,5 +1129,19 @@
     "runtime_tested": false,
     "rom_sha1": "94dcf4cd46bd7b1b98d06ebb6a4330f1ef581712",
     "narc_audit": ".toolchain/tmp/narc-coverage-after-new-game-flag-correction.json"
+  },
+  "latest_pal_park_tea_gate_batch": {
+    "progression": "Require the Tea key item from Pal Park before entering Canalave City.",
+    "pal_park_battle_trainer": "TRAINER_RENEGADE_0969_DARACH",
+    "pal_park_script_member": 479,
+    "pal_park_script_matches_target": false,
+    "route_218_event_member": 376,
+    "route_218_event_matches_target": true,
+    "route_218_script_member": 476,
+    "route_218_script_matches_target": false,
+    "behavior": "Darach battles the player and gives Tea after the imported Caitlin scene; the guard consumes Tea and opens the route gate. The Pokédex form-detection handler remains in its source slot.",
+    "runtime_tested": false,
+    "rom_sha1": "1e7abf272df61070b9116603c61c36673b35ab68",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-palpark-tea-gate-with-pokedex.json"
   }
 }

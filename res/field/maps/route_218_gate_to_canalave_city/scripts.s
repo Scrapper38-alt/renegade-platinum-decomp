@@ -5,7 +5,51 @@
 
     ScriptEntry Route218GateToCanalaveCity_Policeman
     ScriptEntry Route218GateToCanalaveCity_CoordEvent_ScientistM
+    ScriptEntry Route218GateToCanalaveCity_CoordEvent_Guard
     ScriptEntryEnd
+
+Route218GateToCanalaveCity_Policeman:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfEq 0x406C, 1, Route218GateToCanalaveCity_GateAlreadyOpen
+    CheckItem ITEM_S_S_TICKET, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route218GateToCanalaveCity_ExplainClosure
+    Message Route218GateToCanalaveCity_Text_Imported_006
+    WaitButton
+    CloseMessage
+    RemoveItem ITEM_S_S_TICKET, 1, VAR_RESULT
+    SetVar 0x406C, 1
+    Message Route218GateToCanalaveCity_Text_Imported_007
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route218GateToCanalaveCity_GateAlreadyOpen:
+    Message Route218GateToCanalaveCity_Text_Imported_007
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route218GateToCanalaveCity_ExplainClosure:
+    Message Route218GateToCanalaveCity_Text_Imported_005
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route218GateToCanalaveCity_CoordEvent_Guard:
+    GoToIfEq 0x406C, 1, Route218GateToCanalaveCity_CoordEventEnd
+    LockAll
+    FacePlayer
+    Message Route218GateToCanalaveCity_Text_Imported_005
+    WaitButton
+    CloseMessage
+    ReleaseAll
+Route218GateToCanalaveCity_CoordEventEnd:
+    End
 
 Route218GateToCanalaveCity_CoordEvent_ScientistM:
     LockAll
@@ -34,7 +78,7 @@ Route218GateToCanalaveCity_UpgradePokdex:
     Call Route218GateToCanalaveCity_ScientistMLeave
     PlaySE SEQ_SE_DP_KAIDAN2_sseq
     SetFlag FLAG_HIDE_ROUTE_218_GATE_TO_CANALAVE_CITY_SCIENTIST_M
-    RemoveObject LOCALID_SCIENTIST_M
+    RemoveObject 1
     SetVar VAR_ROUTE_218_GATE_TO_CANALAVE_CITY_STATE, 1
     ReleaseAll
     End
@@ -49,27 +93,27 @@ Route218GateToCanalaveCity_ScientistMWalkToPlayer:
     End
 
 Route218GateToCanalaveCity_ScientistMWalkToPlayerZ5:
-    ApplyMovement LOCALID_SCIENTIST_M, Route218GateToCanalaveCity_Movement_ScientistMWalkToPlayerZ5
+    ApplyMovement 1, Route218GateToCanalaveCity_Movement_ScientistMWalkToPlayerZ5
     WaitMovement
     Return
 
 Route218GateToCanalaveCity_ScientistMWalkToPlayerZ6:
-    ApplyMovement LOCALID_SCIENTIST_M, Route218GateToCanalaveCity_Movement_ScientistMWalkToPlayerZ6
+    ApplyMovement 1, Route218GateToCanalaveCity_Movement_ScientistMWalkToPlayerZ6
     WaitMovement
     Return
 
 Route218GateToCanalaveCity_ScientistMWalkToPlayerZ7:
-    ApplyMovement LOCALID_SCIENTIST_M, Route218GateToCanalaveCity_Movement_ScientistMWalkToPlayerZ7
+    ApplyMovement 1, Route218GateToCanalaveCity_Movement_ScientistMWalkToPlayerZ7
     WaitMovement
     Return
 
 Route218GateToCanalaveCity_ScientistMWalkToPlayerZ8:
-    ApplyMovement LOCALID_SCIENTIST_M, Route218GateToCanalaveCity_Movement_ScientistMWalkToPlayerZ8
+    ApplyMovement 1, Route218GateToCanalaveCity_Movement_ScientistMWalkToPlayerZ8
     WaitMovement
     Return
 
 Route218GateToCanalaveCity_ScientistMWalkToPlayerZ9:
-    ApplyMovement LOCALID_SCIENTIST_M, Route218GateToCanalaveCity_Movement_ScientistMWalkToPlayerZ9
+    ApplyMovement 1, Route218GateToCanalaveCity_Movement_ScientistMWalkToPlayerZ9
     WaitMovement
     Return
 
@@ -83,27 +127,27 @@ Route218GateToCanalaveCity_ScientistMLeave:
     End
 
 Route218GateToCanalaveCity_ScientistMLeaveZ5:
-    ApplyMovement LOCALID_SCIENTIST_M, Route218GateToCanalaveCity_Movement_ScientistMLeaveZ5
+    ApplyMovement 1, Route218GateToCanalaveCity_Movement_ScientistMLeaveZ5
     WaitMovement
     Return
 
 Route218GateToCanalaveCity_ScientistMLeaveZ6:
-    ApplyMovement LOCALID_SCIENTIST_M, Route218GateToCanalaveCity_Movement_ScientistMLeaveZ6
+    ApplyMovement 1, Route218GateToCanalaveCity_Movement_ScientistMLeaveZ6
     WaitMovement
     Return
 
 Route218GateToCanalaveCity_ScientistMLeaveZ7:
-    ApplyMovement LOCALID_SCIENTIST_M, Route218GateToCanalaveCity_Movement_ScientistMLeaveZ7
+    ApplyMovement 1, Route218GateToCanalaveCity_Movement_ScientistMLeaveZ7
     WaitMovement
     Return
 
 Route218GateToCanalaveCity_ScientistMLeaveZ8:
-    ApplyMovement LOCALID_SCIENTIST_M, Route218GateToCanalaveCity_Movement_ScientistMLeaveZ8
+    ApplyMovement 1, Route218GateToCanalaveCity_Movement_ScientistMLeaveZ8
     WaitMovement
     Return
 
 Route218GateToCanalaveCity_ScientistMLeaveZ9:
-    ApplyMovement LOCALID_SCIENTIST_M, Route218GateToCanalaveCity_Movement_ScientistMLeaveZ9
+    ApplyMovement 1, Route218GateToCanalaveCity_Movement_ScientistMLeaveZ9
     WaitMovement
     Return
 
@@ -176,9 +220,5 @@ Route218GateToCanalaveCity_Movement_ScientistMLeaveZ9:
     WalkNormalNorth 2
     WalkNormalEast 4
     EndMovement
-
-Route218GateToCanalaveCity_Policeman:
-    NPCMessage Route218GateToCanalaveCity_Text_ISureAmThirsty
-    End
 
     .balign 4, 0

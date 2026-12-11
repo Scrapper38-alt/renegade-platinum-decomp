@@ -20,6 +20,10 @@ CanalaveCitySoutheastHouse_AceTrainerF:
     GoTo CanalaveCitySoutheastHouse_ExplainSkillSwap
     End
 
+CanalaveCitySoutheastHouse_Lass:
+    NPCMessage CanalaveCitySoutheastHouse_Text_OtherLandsPopulated
+    End
+
 CanalaveCitySoutheastHouse_ExplainSkillSwap:
     Message CanalaveCitySoutheastHouse_Text_ExplainSkillSwap
     WaitButton
@@ -32,9 +36,3 @@ CanalaveCitySoutheastHouse_BagIsFull:
     CloseMessage
     ReleaseAll
     End
-
-CanalaveCitySoutheastHouse_Lass:
-    NPCMessage CanalaveCitySoutheastHouse_Text_OtherLandsPopulated
-    End
-
-    .balign 4, 0

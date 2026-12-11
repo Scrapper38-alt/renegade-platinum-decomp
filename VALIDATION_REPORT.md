@@ -12,6 +12,8 @@
 
 ## Latest implementation audit
 
+- Canalave City Southeast House script member 45 now matches byte-for-byte (121/121 bytes). Moving the Lass handler before the Ace Trainer helper routines and removing the final three alignment bytes reproduced the target member. The fresh changed-NARC audit is 6,324/6,492 (**97.41%**), with 168 mismatches and 32 unavailable target entries excluded. This remains a NARC payload identity metric, not overall reconstruction or whole-ROM identity. Map script archive rebuilt; full-ROM build and emulator behavior are unverified. Audit: `.toolchain/tmp/narc-coverage-after-canalave-southeast-script-exact.json`.
+
 - Route 206 Cycling Road South Gate script member 436 remains 264/264 bytes but is not byte-identical. Moving the force-biking helper/event and movement data aligned the first four referenced handler offsets with the target; the `CyclistMessage` entry remains 11 bytes later. The scoped changed-NARC audit remains 6,323/6,492 (**97.40%**), with 169 differing members and 32 unavailable target entries excluded. This batch did not increase byte-identical member coverage. Map script NARC rebuilt successfully; runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route206-script-order-2.json`.
 
 - Twinleaf Rival House 2F script member 1054 now matches byte-for-byte (184/184 bytes) after moving the Wii and PC handlers before the movement data. The fresh changed-NARC audit is 6,323/6,492 (**97.40%**), with 169 mismatches and 32 unavailable target entries excluded; all remaining mismatches are in `scr_seq.narc`. This is NARC payload identity only. Map archives rebuilt; full-ROM build and emulator behavior remain unverified. Audit: `.toolchain/tmp/narc-coverage-after-twinleaf-rival-house-script-order.json`.

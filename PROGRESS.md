@@ -1,5 +1,11 @@
 # Reconstruction Progress
 
+## Victory Road 1F: Heil-NPCs und Route-224-Sammler
+
+- Collector-Objekt an die Zielposition verschoben, den zusätzlichen Route-224-Sammler, beide Heil-NPCs sowie den Ziel-Koordinatentrigger ergänzt. Eventmitglied 238 stimmt mit 728/728 Bytes bytegenau überein.
+- Beide Krankenschwestern heilen die Gruppe mit den Zieltexten. Der Koordinatentrigger setzt `VAR_SPIRITOMB_COUNTER` auf 1 und zeigt „Hold it!“; der neue Collector verwendet den vorhandenen Route-224-Hinweis. Scriptmitglied 267 bleibt unvollständig (208 statt 412 Zielbytes); Laufzeit ungeprüft.
+- Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `5e62ca97aa9f44f358d5eecec0565936f0d7a788`. Scoped changed-NARC-Identität: 6.315/6.492 (**97,27 %**), 177 Abweichungen und 32 nicht verfügbare Zielmitglieder ausgeschlossen. Dies ist NARC-Byte-Identität, kein Gesamtfortschritt oder ROM-Identität. Audit: `.toolchain/tmp/narc-coverage-after-victory-road-1f-support.json`.
+
 ## Solaceon Ruins Room 7: Jirachi-Wunsch
 
 - Map-Eventmitglied 235 wurde um den Ziel-Schriftzug, die verborgene Jirachi-Figur und den außerhalb der Karte positionierten Jigglypuff ergänzt; nach Korrektur der Blickrichtungen stimmt der Datensatz bytegenau mit 312/312 Bytes überein.

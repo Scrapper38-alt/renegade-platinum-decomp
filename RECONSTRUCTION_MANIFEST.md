@@ -2,11 +2,11 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full ROM: US Rev 0 SHA-1 `a9f566a1fa71759acbde45abb832d7d4e3664fd9`. Fresh scoped changed-NARC byte identity is 6,314/6,492 (97.26%); this measures NARC payload identity only, not overall implementation completion or whole-ROM byte identity. 178 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Solaceon Ruins Room 7 event member 235 matches all 312 target bytes; script member 264 is 353/608 bytes and remains incomplete. Runtime is unverified.
+Latest full ROM: US Rev 0 SHA-1 `5e62ca97aa9f44f358d5eecec0565936f0d7a788`. Fresh scoped changed-NARC byte identity is 6,315/6,492 (97.27%); this measures NARC payload identity only, not overall implementation completion or whole-ROM byte identity. 177 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Victory Road 1F event member 238 matches all 728 target bytes; script member 267 is 208/412 bytes and remains incomplete. Runtime is unverified.
 
-## Solaceon Ruins Room 7 Jirachi event
+## Victory Road 1F support events
 
-Restored the Jirachi sign, hidden character and off-map Jigglypuff. The native script gates the sign on wish flags `0x08DA`–`0x08DC`, checks for Jigglypuff, plays the Jigglypuff cry and starts a level-40 Jirachi battle. Zone-event member 235 matches all 312 target bytes. Script member 264 remains incomplete (353 built bytes vs. 608 target bytes); runtime is untested. Full US Rev 0 build SHA-1: `a9f566a1fa71759acbde45abb832d7d4e3664fd9`. Scoped changed-NARC identity: 6,314/6,492 (97.26%), with 178 mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-ruins-jirachi-final2.json`.
+Moved the original Collector off-map, added the hidden Route-224 Collector, the target coordinate trigger, and two healing Nurses with imported text and party healing. Event member 238 matches all 728 target bytes. Script member 267 remains incomplete (208 built bytes vs. 412 target bytes). Full US Rev 0 build SHA-1: `5e62ca97aa9f44f358d5eecec0565936f0d7a788`. Scoped changed-NARC identity: 6,315/6,492 (97.27%), with 177 mismatches and 32 unavailable target entries excluded. Runtime untested. Audit: `.toolchain/tmp/narc-coverage-after-victory-road-1f-support.json`.
 
 ## Baseline and references
 

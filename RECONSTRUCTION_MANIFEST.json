@@ -2022,5 +2022,30 @@
     },
     "runtime_verified": false,
     "summary": "Restored target event objects and added the documented three-wish gate and Jigglypuff-assisted level-40 Jirachi encounter; the full target script remains partially reconstructed."
+  },
+  "latest_victory_road_1f_support_batch": {
+    "name": "Victory Road 1F Route 224 support events",
+    "source_files": [
+      "res/field/maps/victory_road_1f/events.json",
+      "res/field/maps/victory_road_1f/scripts.s"
+    ],
+    "event_member": 238,
+    "target_event_bytes": 728,
+    "rebuilt_event_bytes": 728,
+    "event_member_exact": true,
+    "script_member": 267,
+    "target_script_bytes": 412,
+    "rebuilt_script_bytes": 208,
+    "script_member_exact": false,
+    "full_rom_build_sha1": "5e62ca97aa9f44f358d5eecec0565936f0d7a788",
+    "narc_comparison": {
+      "matched_members": 6315,
+      "compared_members": 6492,
+      "percent": 97.27,
+      "mismatched_members": 177,
+      "excluded_unavailable_target_members": 32
+    },
+    "runtime_verified": false,
+    "summary": "Matched Victory Road 1F event data and added the Route 224 Collector, coordinate trigger and two healing Nurses; the map script remains partially reconstructed."
   }
 }

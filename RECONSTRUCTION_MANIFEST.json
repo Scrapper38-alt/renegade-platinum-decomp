@@ -526,12 +526,12 @@
     "mismatched_members": 153,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 97.64,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-pastoria-gym-script.json",
-    "note": "Current artifact is a changed-NARC member comparison, not a complete ROM comparison. The existing .nds output predates the latest sources; the current full build fails in the SDK precompiled-header target."
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-current-rebuild.json",
+    "note": "Current artifact is a changed-NARC member comparison, not a complete ROM comparison. A fresh build regenerated map archives but stopped at the SDK precompiled-header target because host gcc receives CodeWarrior-only flags. The existing .nds output predates the latest sources."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh scr_seq.narc rebuild and three-way member audit after exact Pastoria City Gym script reconstruction.",
+    "scope": "Fresh scr_seq.narc rebuild during the latest full-build attempt and three-way member audit.",
     "matched_members": 6339,
     "target_changed_members_compared": 6492,
     "percent": 97.64,

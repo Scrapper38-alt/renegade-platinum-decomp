@@ -3,7 +3,7 @@
 ## Current status
 
 - The latest `scr_seq.narc` rebuild and audit report 6,339/6,492 comparable changed members byte-identical (**97.64%**); 153 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion or whole-ROM identity. Oreburgh City Middle House script member 64 matches all 323 target bytes; Oreburgh City Gym script member 52 matches all 401 target bytes; Veilstone City Gym script member 137 matches all 451 target bytes; Pastoria City Gym script member 125 matches all 481 target bytes and now gives the target HM07 reward.
-- A full ROM build was attempted after the archive rebuild but failed while compiling the NitroSDK precompiled header: the target invokes host `gcc` with CodeWarrior-only flags. The existing `.nds` output predates this source change. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-pastoria-gym-script.json`.
+- A fresh full ROM build regenerated the map archives, then failed while compiling the NitroSDK precompiled header: host `gcc` receives CodeWarrior-only flags (`-wrap:sdk`, `-proc`, `-sym`, and `-fp`). The existing `.nds` output predates this source change. A fresh archive-member audit confirms 6,339/6,492 comparable changed members byte-identical (97.64%); runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-current-rebuild.json`.
 
 ## Completed
 

@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "0e6fd7c048a661725df79c692d625ea01dcd41b7",
-      "build": "Full US Rev 0 build succeeded after matching the Eterna City Condominiums 2F script layout."
+      "sha1": "2d11bf97a7d17a989856389bd53c829353a76442",
+      "build": "Full US Rev 0 build succeeded after matching the Celestic Town Southwest House handler order."
     }
   },
   "categories": [
@@ -1064,15 +1064,15 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-eterna-condo-script.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-celestic-southwest-script.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
-    "matched_members": 6303,
-    "mismatched_members": 189,
+    "matched_members": 6304,
+    "mismatched_members": 188,
     "excluded_unavailable_target_members": 32,
-    "percent": 97.09,
+    "percent": 97.1,
     "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion.",
-    "build_sha1": "0e6fd7c048a661725df79c692d625ea01dcd41b7",
+    "build_sha1": "2d11bf97a7d17a989856389bd53c829353a76442",
     "compared_members": 6492
   },
   "latest_veilstone_deoxys_batch": {
@@ -1790,5 +1790,24 @@
     },
     "runtime_verified": false,
     "summary": "Reordered the two simple NPC handlers before the gift branches and removed non-target trailing alignment; script member 85 now matches byte-for-byte."
+  },
+  "latest_celestic_southwest_script_batch": {
+    "name": "Celestic Town Southwest House script order",
+    "source_files": [
+      "res/field/maps/celestic_town_southwest_house/scripts.s"
+    ],
+    "script_archive_member": 1094,
+    "target_bytes": 100,
+    "rebuilt_bytes": 100,
+    "script_member_exact": true,
+    "full_rom_build_sha1": "2d11bf97a7d17a989856389bd53c829353a76442",
+    "narc_comparison": {
+      "matched_members": 6304,
+      "compared_members": 6492,
+      "percent": 97.1,
+      "mismatched_members": 188
+    },
+    "runtime_verified": false,
+    "summary": "Moved the Happiny cry/dialogue handler ahead of the Analog/Digital branch; script member 1094 now matches byte-for-byte."
   }
 }

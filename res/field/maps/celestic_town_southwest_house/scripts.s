@@ -20,13 +20,13 @@ CelesticTownPokecenter1F_BlackBelt:
     ReleaseAll
     End
 
+CelesticTownPokecenter1F_Happiny:
+    PokemonCryAndMessage SPECIES_HAPPINY, CelesticTownSoutheastHouse_Text_HappinyCry
+    End
+
 CelesticTownSoutheastHouse_AnalogOrDigital:
     Message CelesticTownSoutheastHouse_Text_AnalogOrDigital
     WaitButton
     CloseMessage
     ReleaseAll
-    End
-
-CelesticTownPokecenter1F_Happiny:
-    PokemonCryAndMessage SPECIES_HAPPINY, CelesticTownSoutheastHouse_Text_HappinyCry
     End

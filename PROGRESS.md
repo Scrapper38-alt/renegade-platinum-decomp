@@ -40,7 +40,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `0e6fd7c048a661725df79c692d625ea01dcd41b7`; latest changed-NARC identity is 6,303/6,492 (97.09%), a scoped byte-identity metric, not total completion. There are 189 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-eterna-condo-script.json`.
+- Current full US Rev 0 ROM build SHA-1: `2d11bf97a7d17a989856389bd53c829353a76442`; latest changed-NARC identity is 6,304/6,492 (97.10%), a scoped byte-identity metric, not total completion. There are 188 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-celestic-southwest-script.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -994,3 +994,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Moved the Twin and Expert NPC message handlers directly behind the gift handler, then placed the Bag Full and repeat-gift branches afterward in target order. Removed the two trailing alignment bytes. Script archive member 85 now matches all 142 target bytes.
 - Full US Rev 0 build succeeded; SHA-1 `0e6fd7c048a661725df79c692d625ea01dcd41b7`. Scoped changed-NARC identity is 6,303/6,492 (**97.09%**), with 189 mismatches and 32 unavailable target entries excluded. This measures archive payload identity, not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-eterna-condo-script.json`.
+
+
+## Celestic Town Southwest House script order
+
+- Moved the Happiny cry/dialogue handler before the Black Belt's Analog/Digital branch, matching the target script layout while preserving the branch condition. Script archive member 1094 now matches all 100 target bytes.
+- Full US Rev 0 build succeeded; SHA-1 `2d11bf97a7d17a989856389bd53c829353a76442`. Scoped changed-NARC identity is 6,304/6,492 (**97.10%**), with 188 mismatches and 32 unavailable target entries excluded. This measures archive payload identity, not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-celestic-southwest-script.json`.

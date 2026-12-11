@@ -31,6 +31,20 @@ TwinleafTownRivalHouse2F_OnFrame_Rival:
     ReleaseAll
     End
 
+TwinleafTownRivalHouse2F_Wii:
+    EventMessage TwinleafTownRivalHouse2F_Text_ItsAWii
+    End
+
+TwinleafTownRivalHouse2F_PC:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    BufferPlayerName 0
+    Message TwinleafTownRivalHouse2F_Text_PCAdventureRules
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
     .balign 4, 0
 TwinleafTownRivalHouse2F_Movement_RivalNoticePlayer:
     WalkOnSpotNormalWest
@@ -51,19 +65,3 @@ TwinleafTownRivalHouse2F_Movement_PlayerMoveAwayFromStairs:
     WalkNormalSouth
     WalkOnSpotNormalNorth
     EndMovement
-
-TwinleafTownRivalHouse2F_Wii:
-    EventMessage TwinleafTownRivalHouse2F_Text_ItsAWii
-    End
-
-TwinleafTownRivalHouse2F_PC:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    BufferPlayerName 0
-    Message TwinleafTownRivalHouse2F_Text_PCAdventureRules
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-    .balign 4, 0

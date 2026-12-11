@@ -12,6 +12,8 @@
 
 ## Latest implementation audit
 
+- Twinleaf Rival House 2F script member 1054 now matches byte-for-byte (184/184 bytes) after moving the Wii and PC handlers before the movement data. The fresh changed-NARC audit is 6,323/6,492 (**97.40%**), with 169 mismatches and 32 unavailable target entries excluded; all remaining mismatches are in `scr_seq.narc`. This is NARC payload identity only. Map archives rebuilt; full-ROM build and emulator behavior remain unverified. Audit: `.toolchain/tmp/narc-coverage-after-twinleaf-rival-house-script-order.json`.
+
 - Reordered the seven movement blocks in the Mt. Coronet 1F South Cyrus scene to match target relative offsets. Script member 223 now matches byte-for-byte. The updated scoped changed-NARC audit is 6,322/6,492 (**97.38%**); 170 members differ and 32 unavailable target entries are excluded. The map/script NARC build succeeded; emulator behavior and a current full-ROM build remain unverified. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-1f-south-order.json`.
 
 - Grand Lake Route 213 Lobby now includes the target Black Belt and Hiker, corrected the Ace Trainer's target location, and adds their imported Electivire/Magmortar dialogue. Event member 362 matches all 200 target bytes. Scoped changed-NARC identity is 6,321/6,492 (**97.37%**); 171 members differ and 32 unavailable target entries are excluded. Script member 462 is 212/312 bytes and remains different; runtime is untested. Map NARCs build successfully, while the full ROM build still stops at the MWCC compile of unchanged `src/string_template.c`. The ROM SHA-1 remains `7a931dd4ce0053c8188b652717e381ee87d3da57`. Audit: `.toolchain/tmp/narc-coverage-after-grand-lake-lobby.json`.

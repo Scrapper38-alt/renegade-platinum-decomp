@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest successfully built full ROM: US Rev 0 SHA-1 `7a931dd4ce0053c8188b652717e381ee87d3da57`. Current source archives produce 6,322/6,492 comparable changed-NARC members byte-identical (97.38%); 170 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity only, not overall implementation completion or whole-ROM byte identity. All comparable changed `zone_event.narc` members now match the target; the remaining mismatches are in `scr_seq.narc`. Mt. Coronet 1F South script member 223 now matches after reordering the Cyrus-scene movement blocks. Full ROM rebuild and runtime remain unverified.
+Latest successfully built full ROM: US Rev 0 SHA-1 `7a931dd4ce0053c8188b652717e381ee87d3da57`. Current source archives produce 6,323/6,492 comparable changed-NARC members byte-identical (97.40%); 169 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity only, not overall implementation completion or whole-ROM byte identity. All comparable changed `zone_event.narc` members now match the target; the remaining mismatches are in `scr_seq.narc`. Mt. Coronet 1F South script member 223 and Twinleaf Rival House 2F script member 1054 now match after reordering movement blocks. Full ROM rebuild and runtime remain unverified.
 
 ## Fullmoon Island Latias/Latios event
 

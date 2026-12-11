@@ -1,3 +1,7 @@
+## Twinleaf Rival House 2F: Skriptreihenfolge
+
+Die Wii- und PC-Handler stehen jetzt vor den Bewegungsdaten wie in der Referenz. Dadurch stimmt Skriptmitglied 1054 mit 184/184 Bytes bytegenau überein. Die NARC-Byte-Identität beträgt 6.323/6.492 (**97,40 %**); 169 Skriptmitglieder weichen noch ab, 32 ungültige oder nicht verfügbare Zielmitglieder sind ausgeschlossen. Alle verbleibenden Unterschiede liegen in `scr_seq.narc`. Das ist ein NARC-Bytevergleich und kein Gesamtfortschritt der Rekonstruktion. Kartenarchive wurden gebaut; vollständiger ROM-Build und Emulatorprüfung sind ungeprüft. Audit: `.toolchain/tmp/narc-coverage-after-twinleaf-rival-house-script-order.json`.
+
 ## Wayward Cave 1F: Mira-Quest und Gabite-Ereignisse
 
 Ergänzt das fehlende Crimson-Ribbon-Objekt an `(72,11)` und die drei Koordinationsereignisse. Die Quest-Skripte behandeln Miras Bitte, das Verlassen und Wiederkehren, das Finden des Bands sowie die Level-25-Gabite-Begegnungen. Eventmitglied 273 stimmt vollständig mit 1.112/1.112 Zielbytes überein. Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `7a931dd4ce0053c8188b652717e381ee87d3da57`. Die NARC-Byte-Identität beträgt 6.317/6.492 (**97,30 %**), mit 175 verbleibenden Abweichungen und 32 ausgeschlossenen ungültigen Zielmitgliedern. Mira vergibt nach Fund des Bands TM85; bei voller Tasche bleibt das Bandobjekt verfügbar. Das Map-Skriptmitglied 318 ist 924/960 Bytes und noch nicht bytegenau; Laufzeitverhalten ist ungeprüft.

@@ -10,12 +10,13 @@
 
 ## Latest implementation audit
 
-- Latest full US Rev 0 build succeeds with SHA-1 `1e7abf272df61070b9116603c61c36673b35ab68`. The scoped NARC audit matches 6,271/6,492 (**96.60%**) valid target-changed members; 221 mismatches and 32 unavailable target members remain. This is a byte-identity metric for changed NARC payloads, not an overall reconstruction or gameplay completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-palpark-tea-gate-with-pokedex.json`.
+- Latest full US Rev 0 build succeeds with SHA-1 `b83ddc078443423788d68b43a93d8b7ff96198cb`. The scoped NARC audit matches 6,272/6,492 (**96.61%**) valid target-changed members; 220 mismatches and 32 unavailable target members remain. This is a byte-identity metric for changed NARC payloads, not an overall reconstruction or gameplay completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-survival-house-dialog-target-text.json`.
 - Snowpoint Temple B5F event member 272 now matches the target byte-for-byte. Script member 317 remains non-identical. Native source now includes conditional NPC dialogue, a help prompt, the Regigigas encounter, post-battle text, the target post-battle text when Regigigas escapes uncaught, HM08 gift flow with a full-bag retry, and the documented hide-and-respawn sequence after the next Hall of Fame victory; runtime behavior has not been emulator-tested.
 - Solaceon Northeast House event member 417 matches the target byte-for-byte. Script member 1082 remains non-identical; its party-dependent Socialite interaction has not been emulator-tested.
 - Eterna City Condominiums 4F script member 87 now matches the target byte-for-byte after correcting the TM04 quantity to one. This member is not included in the changed-NARC score because clean Platinum already contains the target payload.
 - `scripts_init_new_game` now matches the target byte-for-byte after restoring the restaurant trainer hide flag. It is likewise outside the target-changed member denominator.
 - Route 218 Canalave Gate zone-event member 376 now matches the target byte-for-byte. Native code implements the Tea check/consumption and Pal Park Darach battle/reward. Route 218 script member 476 (648 bytes rebuilt vs. 708 target) and Pal Park Lobby script member 479 (2,936 bytes rebuilt vs. 4,048 target) remain different; no emulator validation has been run.
+- Survival Area south house script member 1102 now matches byte-for-byte after removing the incorrect 99-copy TM42 gift and restoring the target Black Belt dialogue. This interaction has not been tested in an emulator.
 
 ## Important limitations
 

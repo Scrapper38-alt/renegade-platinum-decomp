@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest build: US Rev 0 SHA-1 `1e7abf272df61070b9116603c61c36673b35ab68`. Latest scoped changed-NARC byte identity: 6,271/6,492 (96.60%); this is not overall implementation completion. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified. Eterna Condominiums 4F script member 87 and the new-game initialization script match the target but are excluded from the scoped score because clean Platinum already contains those payloads.
+Latest build: US Rev 0 SHA-1 `b83ddc078443423788d68b43a93d8b7ff96198cb`. Latest scoped changed-NARC byte identity: 6,272/6,492 (96.61%); this is not overall implementation completion. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 also matches byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified. Eterna Condominiums 4F script member 87 and the new-game initialization script match the target but are excluded from the scoped score because clean Platinum already contains those payloads.
 
 ## Baseline and references
 

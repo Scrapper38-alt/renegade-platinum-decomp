@@ -1143,5 +1143,14 @@
     "runtime_tested": false,
     "rom_sha1": "1e7abf272df61070b9116603c61c36673b35ab68",
     "narc_audit": ".toolchain/tmp/narc-coverage-after-palpark-tea-gate-with-pokedex.json"
+  },
+  "latest_survival_area_dialogue_batch": {
+    "map": "SURVIVAL_AREA_SOUTH_HOUSE",
+    "script_member": 1102,
+    "script_matches_target": true,
+    "behavior": "The Black Belt gives the target climate dialogue; the erroneous TM42 x99 gift was removed.",
+    "runtime_tested": false,
+    "rom_sha1": "b83ddc078443423788d68b43a93d8b7ff96198cb",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-survival-house-dialog-target-text.json"
   }
 }

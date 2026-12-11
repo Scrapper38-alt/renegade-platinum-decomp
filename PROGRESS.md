@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `1e7abf272df61070b9116603c61c36673b35ab68`.
+- Current full US Rev 0 ROM build SHA-1: `b83ddc078443423788d68b43a93d8b7ff96198cb`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -796,3 +796,7 @@ Restored the target's `FLAG_HIDE_RESTAURANT_KENDRICK_GABRIELLA` initializer in p
 ## Pal Park Tea and Route 218 Canalave gate
 
 Implemented the official progression gate: Pal Park's Darach challenges the player with target trainer 969, then gives the Tea key item after the post-battle Caitlin dialogue. The Route 218 guard checks for Tea, consumes it, opens the gate state, and uses the imported pre-/post-unlock dialogue. The coordinate trigger and policeman event now match target zone-event member 376 byte-for-byte. The existing Pokédex form-detection script is retained in slot 2; the Tea gate uses target slot 3. Script members 476 (Route 218) and 479 (Pal Park Lobby) remain non-identical, and runtime behavior is untested. Full US Rev 0 build succeeded; SHA-1 `1e7abf272df61070b9116603c61c36673b35ab68`. Scoped changed-NARC byte identity is 6,271/6,492 (**96.60%**), with 221 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-palpark-tea-gate-with-pokedex.json`.
+
+## Survival Area south house dialogue
+
+Replaced the incorrect TM42 x99 gift from the Survival Area south house with the target Black Belt climate dialogue. `NPCMessage SurvivalAreaSouthHouse_Text_Imported_002` now compiles to target script member 1102 byte-for-byte. Full US Rev 0 build succeeded; SHA-1 `b83ddc078443423788d68b43a93d8b7ff96198cb`. Scoped changed-NARC byte identity is 6,272/6,492 (**96.61%**), with 220 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-survival-house-dialog-target-text.json`.

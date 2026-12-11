@@ -868,3 +868,8 @@ The target event member 412 is byte-identical (880/880 bytes). The native script
 ## Celestic Town reserviertes Objekt
 
 Der fehlende lokale Objektplatz 12 wurde mit Expert-M-Grafik, Standardbewegung und Position `(0,0)` ergänzt. Eventmitglied 421 wuchs von 628 auf 660 Bytes, bleibt aber gegenüber den 680 Zielbytes abweichend: Ein Ziel-BG-Ereignis mit Script-ID 13 ist noch nicht sicher zugeordnet. Vollständiger US Rev 0 Build SHA-1: `af3eaa950cbc4285c7baabcf55d7342b350c0b42`. Scoped NARC-Identität unverändert 6,310/6,492 (97.20%). Runtime ungeprüft. Audit: `.toolchain/tmp/narc-coverage-after-celestic-placeholder.json`.
+
+
+## Survival Area Rival object removal
+
+The extra Barry object was removed from the Survival Area event list, matching the target's 11 object records. Event member 429 now matches exactly (468/468 bytes). Full US Rev 0 build SHA-1: `88f47e5c947f9fad900871a2dbbc22a25346f9d4`. Scoped changed-NARC identity: 6,311/6,492 (97.21%), with 181 mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-survival-area-no-rival.json`.

@@ -1,5 +1,10 @@
 # Reconstruction Progress
 
+## Survival Area: zusätzliches Rivalenobjekt entfernt
+
+- Das Referenzarchiv enthält kein Barry-Objekt in Survival Area. Das überschüssige lokale Objekt wurde entfernt; Eventmitglied 429 stimmt nun bytegenau mit 468/468 Bytes überein.
+- Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `88f47e5c947f9fad900871a2dbbc22a25346f9d4`. Scoped NARC-Byte-Identität: 6.311/6.492 (**97,21 %**), 181 Abweichungen und 32 nicht verfügbare Zielindizes ausgeschlossen. Audit: `.toolchain/tmp/narc-coverage-after-survival-area-no-rival.json`.
+
 ## Solaceon Town: Lucian gifts TM29
 
 - Lucian now appears at the target coordinate trigger, walks in, gives TM29 Psychic (target quantity 99), and exits; target text and the existing Add Item common script are reused. Zone-event member 412 matches all 880 target bytes. Script member 1076 is 812 bytes in the build vs. 804 target bytes, so it remains non-identical; emulator behavior is untested.
@@ -45,7 +50,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `e8736fb496c0acc341a2a1ae64114e12f674e33f`; latest changed-NARC identity is 6,310/6,492 (97.20%), a scoped byte-identity metric, not total completion. There are 182 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-lucian.json`.
+- Current full US Rev 0 ROM build SHA-1: `88f47e5c947f9fad900871a2dbbc22a25346f9d4`; latest changed-NARC identity is 6,311/6,492 (97.21%), a scoped byte-identity metric, not total completion. There are 181 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-survival-area-no-rival.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 

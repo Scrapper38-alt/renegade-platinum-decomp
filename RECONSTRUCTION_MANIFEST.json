@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "af3eaa950cbc4285c7baabcf55d7342b350c0b42",
-      "build": "Full US Rev 0 build succeeded after restoring the reserved Celestic Town object event."
+      "sha1": "88f47e5c947f9fad900871a2dbbc22a25346f9d4",
+      "build": "Full US Rev 0 build succeeded after removing the non-target Barry object from Survival Area."
     }
   },
   "categories": [
@@ -1929,5 +1929,25 @@
     },
     "runtime_verified": false,
     "summary": "Restored target object local ID 12 at (0,0); event member grew by 32 bytes but remains non-identical."
+  },
+  "latest_survival_area_rival_object_batch": {
+    "name": "Survival Area Rival object removal",
+    "source_files": [
+      "res/field/maps/survival_area/events.json"
+    ],
+    "event_member": 429,
+    "target_event_bytes": 468,
+    "rebuilt_event_bytes": 468,
+    "event_member_exact": true,
+    "full_rom_build_sha1": "88f47e5c947f9fad900871a2dbbc22a25346f9d4",
+    "narc_comparison": {
+      "matched_members": 6311,
+      "compared_members": 6492,
+      "percent": 97.21,
+      "mismatched_members": 181,
+      "excluded_unavailable_target_members": 32
+    },
+    "runtime_verified": false,
+    "summary": "Removed the extra Barry event object; Survival Area event member 429 now matches byte-for-byte."
   }
 }

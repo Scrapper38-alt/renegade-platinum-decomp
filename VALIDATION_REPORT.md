@@ -10,8 +10,8 @@
 
 ## Latest implementation audit
 
-- Latest full US Rev 0 build succeeds with SHA-1 `d5c9286f54e48b2cb921304dcc48e5064f024f69`. The scoped NARC audit matches 6,270/6,492 (**96.58%**) valid target-changed members; 222 mismatches and 32 unavailable target members remain. This is a byte-identity metric for changed NARC payloads, not an overall reconstruction or gameplay completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-regigigas-outcome.json`.
-- Snowpoint Temple B5F event member 272 now matches the target byte-for-byte. Script member 317 remains non-identical. Native source now includes conditional NPC dialogue, a help prompt, the Regigigas encounter, post-battle text, the target post-battle text when Regigigas escapes uncaught, and HM08 gift flow with a full-bag retry; runtime behavior has not been emulator-tested.
+- Latest full US Rev 0 build succeeds with SHA-1 `a2d0f89965ac02ab0c51137c8a9aa0a769262986`. The scoped NARC audit matches 6,270/6,492 (**96.58%**) valid target-changed members; 222 mismatches and 32 unavailable target members remain. This is a byte-identity metric for changed NARC payloads, not an overall reconstruction or gameplay completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-regigigas-elite-four-reset.json`.
+- Snowpoint Temple B5F event member 272 now matches the target byte-for-byte. Script member 317 remains non-identical. Native source now includes conditional NPC dialogue, a help prompt, the Regigigas encounter, post-battle text, the target post-battle text when Regigigas escapes uncaught, HM08 gift flow with a full-bag retry, and the documented hide-and-respawn sequence after the next Hall of Fame victory; runtime behavior has not been emulator-tested.
 - Solaceon Northeast House event member 417 matches the target byte-for-byte. Script member 1082 remains non-identical; its party-dependent Socialite interaction has not been emulator-tested.
 
 ## Important limitations

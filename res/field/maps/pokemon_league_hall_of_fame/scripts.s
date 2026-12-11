@@ -165,6 +165,7 @@ PokemonLeagueHallOfFame_DontShowStarkMountainHeatran:
 PokemonLeagueHallOfFame_TryShowSnowpointTempleRegigigas:
     GetNationalDexEnabled VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, PokemonLeagueHallOfFame_DontShowSnowpointTempleRegigigas
+    ClearFlag FLAG_AWAKENED_REGIGIGAS
     ClearFlag FLAG_HIDE_SNOWPOINT_TEMPLE_B5F_REGIGIGAS
 PokemonLeagueHallOfFame_DontShowSnowpointTempleRegigigas:
     Return

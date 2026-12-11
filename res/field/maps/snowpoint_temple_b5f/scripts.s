@@ -90,6 +90,7 @@ SnowpointTempleB5F_RegigigasBagFull:
     End
 
 SnowpointTempleB5F_RegigigasDisappeared:
+    SetFlag FLAG_HIDE_SNOWPOINT_TEMPLE_B5F_REGIGIGAS
     Message SnowpointTempleB5F_Text_Imported_009
     WaitButton
     CloseMessage

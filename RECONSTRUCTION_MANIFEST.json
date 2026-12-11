@@ -1103,10 +1103,11 @@
       "post-battle text",
       "conditional HM08 gift",
       "HM08 bag-full retry through Candice",
-      "target text when Regigigas is not caught"
+      "target text when Regigigas is not caught",
+      "hide uncaught Regigigas until Hall of Fame and reset its awakened state"
     ],
     "runtime_tested": false,
-    "rom_sha1": "d5c9286f54e48b2cb921304dcc48e5064f024f69",
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-outcome.json"
+    "rom_sha1": "a2d0f89965ac02ab0c51137c8a9aa0a769262986",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-regigigas-elite-four-reset.json"
   }
 }

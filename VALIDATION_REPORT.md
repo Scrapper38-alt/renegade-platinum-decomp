@@ -774,3 +774,10 @@ Professor Oak's postgame legendary quest menu and the Route 220 Lugia portal com
 ## Celestic GS Ball batch
 
 The full US Rev 0 build succeeds with the postgame GS Ball pickup at Celestic Town Cave. Build SHA-1: `de24cc3bcfbc7d71df2f4fd673250005d502afaa`. Changed-NARC payload identity remains 6,277/6,492 (96.69%), excluding 32 invalid or unavailable target members; the script member remains different and no emulator behavior was checked. Audit: `.toolchain/tmp/narc-coverage-after-gs-ball.json`.
+
+
+## Eterna Forest Outside Beedrill swarm
+
+- Built `zone_event.narc` member 200 is byte-identical to the 536-byte target. The two new 19-byte script bodies (member 218 entries 5 and 6) also match their corresponding target bodies exactly.
+- Full US Rev 0 ROM build succeeded; SHA-1 `638eeac604d9f979f7d250c1e44926d1b72c75c9`. Fresh extraction reports changed-NARC identity 6,283/6,492 (96.78%), excluding 32 unavailable target entries. This excludes non-NARC resources and is not overall completion. Audit: `.toolchain/tmp/narc-coverage-after-eterna-beedrill.json`.
+- Existing Eterna Forest Outside script entry 4 (Breeder) and entry 7 (Honey Tree) remain non-identical to target. Runtime testing was not performed.

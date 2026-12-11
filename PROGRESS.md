@@ -1,11 +1,16 @@
 # Reconstruction Progress
 
+## Eterna Forest Outside Beedrill swarm
+
+- Added the reference's Worker and three Bug Catchers, gated by `FLAG_TRAVELED_WITH_CHERYL`, and restored the two dialogue handlers. The two new handlers match their target script bodies byte-for-byte; zone-event member 200 matches all 536 target bytes.
+- The full ROM rebuild succeeded; SHA-1 is `638eeac604d9f979f7d250c1e44926d1b72c75c9`. Fresh extraction and audit report 6,283/6,492 changed NARC payloads byte-identical (**96.78%**), with 209 valid mismatches and 32 unavailable target entries excluded. This is not overall game completion. Script member 218 still differs overall because the existing Breeder and Honey Tree bodies differ from target; the two added 19-byte bodies themselves match. Runtime behavior remains untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-beedrill.json`.
+
 ## Current state
 
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `f6b6607a83184ada0bfcda65207fd3b5149ce7bd`.
+- Current full US Rev 0 ROM build SHA-1: `638eeac604d9f979f7d250c1e44926d1b72c75c9`; latest changed-NARC identity is 6,283/6,492 (96.78%), not total completion.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 

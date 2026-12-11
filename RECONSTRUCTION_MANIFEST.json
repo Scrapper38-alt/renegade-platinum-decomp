@@ -201,7 +201,7 @@
     },
     {
       "id": "overworld_maps_scripts_and_events",
-      "status": "selected_shop_trade_move_reminder_gift_scripts_added; Battleground_target_event_roster_and_trainer_flows_added; remaining_map_story_and_NPC_reconstruction_open; Eterna_Pokecenter_Idol_Clefairy_and_v1_1_save_migration_added; event_and_text_members_exact; script_bytecode_open",
+      "status": "selected_shop_trade_move_reminder_gift_scripts_added; Battleground_target_event_roster_and_trainer_flows_added; remaining_map_story_and_NPC_reconstruction_open; Eterna_Pokecenter_Idol_Clefairy_and_v1_1_save_migration_added; event_and_text_members_exact; script_bytecode_open; Eterna_Forest_Outside_Beedrill_NPCs_and_dialogue_added;_full_US_Rev_0_build_succeeded;_runtime_test_open",
       "evidence": [
         "official Documentation/NPCChanges.txt",
         "official Documentation/TradeChanges.txt",
@@ -322,6 +322,14 @@
             "res/trainers/data/renegade_0973_dahlia.json"
           ],
           "validation": "Event member 149 matches all 944 target bytes. Dahlia uses Renegade trainer 973 with the release level-63 team; source checks all eight badges and hides her after victory. Full US Rev 0 ROM SHA-1 02b005034fd4791c19ed4c7710521516701846e1. Scoped changed-NARC identity 6,282/6,492 (96.77%), with 210 valid mismatches and 32 unavailable entries excluded. Script/runtime behavior is untested."
+        },
+        {
+          "feature": "Eterna Forest Outside Beedrill swarm NPCs and dialogue",
+          "source": [
+            "res/field/maps/eterna_forest_outside/events.json",
+            "res/field/maps/eterna_forest_outside/scripts.s"
+          ],
+          "validation": "Fresh full US Rev 0 build succeeded (SHA-1 638eeac604d9f979f7d250c1e44926d1b72c75c9). Event member 200 matches all 536 target bytes. Script member 218 entries 5 and 6 each match their target 19-byte bodies; entries 4 (Breeder) and 7 (Honey Tree) remain non-identical. Fresh changed-NARC identity is 6283/6492 (96.78%), not overall completion. Runtime not tested."
         }
       ]
     },
@@ -521,22 +529,23 @@
     }
   },
   "latest_rom_comparison": {
-    "compared_members": 6492,
     "full_rom_build": true,
+    "rom_sha1": "638eeac604d9f979f7d250c1e44926d1b72c75c9",
+    "compared_members": 6492,
+    "matched_members": 6283,
+    "mismatched_members": 209,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "matched_members": 6277,
-    "mismatched_members": 215,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-gs-ball.json",
-    "percent": 96.69,
-    "rom_sha1": "de24cc3bcfbc7d71df2f4fd673250005d502afaa"
+    "percent": 96.78,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-eterna-beedrill.json",
+    "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 215 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility.",
-    "matched_members": 6277,
-    "percent": 96.69,
-    "scope": "Fresh US Rev 0 build de24cc3bcfbc7d71df2f4fd673250005d502afaa compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "target_changed_members_compared": 6492
+    "scope": "Fresh US Rev 0 build 638eeac604d9f979f7d250c1e44926d1b72c75c9 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6283,
+    "target_changed_members_compared": 6492,
+    "percent": 96.78,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 209 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "Lost Tower 1F Ghost-type Master",
@@ -1316,5 +1325,36 @@
       "percent": 96.7,
       "note": "NARC payload byte identity only; not overall game completion."
     }
+  },
+  "latest_eterna_forest_outside_beedrill_batch": {
+    "event_member": {
+      "archive": "zone_event.narc",
+      "member": 200,
+      "target_bytes": 536,
+      "matches_target": true
+    },
+    "script_member": {
+      "archive": "scr_seq.narc",
+      "member": 218,
+      "target_script_entries": [
+        5,
+        6
+      ],
+      "entry_body_bytes": 19,
+      "target_body_matches": true,
+      "full_member_matches_target": false
+    },
+    "runtime_tested": false,
+    "full_rom_rebuilt": true,
+    "full_rom_build_blocker": null,
+    "last_packaged_rom_sha1": "638eeac604d9f979f7d250c1e44926d1b72c75c9",
+    "last_scoped_changed_narc_identity": {
+      "matched": 6283,
+      "comparable": 6492,
+      "percent": 96.78,
+      "note": "NARC payload byte identity only, not overall game completion."
+    },
+    "rom_sha1": "638eeac604d9f979f7d250c1e44926d1b72c75c9",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-eterna-beedrill.json"
   }
 }

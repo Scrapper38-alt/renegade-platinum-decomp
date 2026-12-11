@@ -6,6 +6,8 @@
     ScriptEntry EternaForestOutside_Dummy2
     ScriptEntry EternaForestOutside_Dummy3
     ScriptEntry EternaForestOutside_PokemonBreederF
+    ScriptEntry EternaForestOutside_BeedrillSwarmReporter
+    ScriptEntry EternaForestOutside_BeedrillSwarmBugCatcher
     ScriptEntry RenegadeHoneyTree_eterna_forest_outside
     ScriptEntryEnd
 
@@ -30,6 +32,26 @@ EternaForestOutside_PokemonBreederF:
 
 EternaForestOutside_ITradeBerriesForAccessories:
     Message EternaForestOutside_Text_ITradeBerriesForAccessories
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaForestOutside_BeedrillSwarmReporter:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message EternaForestOutside_Text_Imported_004
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaForestOutside_BeedrillSwarmBugCatcher:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message EternaForestOutside_Text_Imported_005
     WaitButton
     CloseMessage
     ReleaseAll

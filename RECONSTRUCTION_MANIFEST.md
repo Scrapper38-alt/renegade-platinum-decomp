@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest build: US Rev 0 SHA-1 `ac584e2da40fda32e1bf3ffbfd8121d4da82e71e`. Latest scoped changed-NARC byte identity: 6,278/6,492 (96.70%); this is NARC payload identity only, not overall implementation completion. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified. Eterna Condominiums 4F script member 87 and the new-game initialization script match the target but are excluded from the scoped score because clean Platinum already contains those payloads.
+Latest full ROM: US Rev 0 SHA-1 `638eeac604d9f979f7d250c1e44926d1b72c75c9`. Fresh scoped changed-NARC byte identity is 6,283/6,492 (96.78%); this measures NARC payload identity only, not overall implementation completion. The Eterna Forest Outside events and scripts are included in this build. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified.
 
 ## Baseline and references
 
@@ -679,3 +679,8 @@ Aligned the Hiker and Psychic event records to target and restored the target Ps
 ## Sunyshore City Dahlia challenge
 
 Added the target Dahlia object at `(882,747)` and a challenge flow gated on all eight Sinnoh badges. It uses Renegade trainer 973 (Arcade Star Dahlia, level-63 team), offers the target yes/no dialogue, and hides her after victory with the Frontier farewell. Zone-event member 149 matches all 944 target bytes. Script behavior is not emulator-tested or byte-verified. Full US Rev 0 build SHA-1: `02b005034fd4791c19ed4c7710521516701846e1`. Scoped changed-NARC payload identity is 6,282/6,492 (**96.77%**), with 210 valid mismatches and 32 unavailable target entries excluded. This is not a whole-game completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-dahlia.json`.
+
+
+## Eterna Forest Outside Beedrill swarm
+
+Added the target Worker and three Bug Catcher objects under `FLAG_TRAVELED_WITH_CHERYL` and restored the two dialogue scripts. Event member 200 matches the target's 536 bytes exactly; the 19-byte script bodies for entries 5 and 6 also match. Overall script member 218 still differs because the existing Breeder and Honey Tree handlers are not byte-equivalent. Full US Rev 0 ROM build succeeded; SHA-1 `638eeac604d9f979f7d250c1e44926d1b72c75c9`. Fresh changed-NARC payload identity is 6,283/6,492 (96.78%), with 209 valid mismatches and 32 unavailable target entries excluded; this is not a total game completion percentage. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-beedrill.json`.

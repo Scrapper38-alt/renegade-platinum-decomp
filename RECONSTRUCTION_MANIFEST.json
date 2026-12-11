@@ -433,27 +433,7 @@
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
     "raw_inventory": "../reference-material/rom-diff/clean-vs-renegade.json",
     "narc_member_inventory": "../reference-material/rom-diff/narc-members.json",
-    "summary": {
-      "left_file_count": 462,
-      "right_file_count": 461,
-      "changed_named_paths": 30,
-      "changed_fat_entries": 197,
-      "arm9_equal": false,
-      "arm7_equal": true,
-      "overlays_equal": false,
-      "headers": {
-        "left": {
-          "title": "POKEMON PL",
-          "game_code": "CPUE",
-          "revision": 0
-        },
-        "right": {
-          "title": "POKEMON PL",
-          "game_code": "CPUE",
-          "revision": 1
-        }
-      }
-    },
+    "summary": "Exact Oreburgh City Middle House Move Deleter script reconstruction; member 64 matches all 323 target bytes.",
     "changed_paths": [
       "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "battle/graphic/pl_batt_obj.narc",
@@ -491,7 +471,8 @@
       "Byte-level archive/member differences have not been semantically normalized.",
       "Some NARC files have invalid declared section/FAT bounds; scr_seq.narc declares a GMIF section 154 bytes longer than the actual section; its 1,124 FAT entries were still parsed.",
       "FAT ID differences include path/ID shifts caused by one missing path; do not treat all changed FAT entries as changed game content."
-    ]
+    ],
+    "audit": ".toolchain/tmp/narc-coverage-after-oreburgh-middle-house-script.json"
   },
   "current_comparison": {
     "target_rom": "../reference-material/reference-roms/Renegade Platinum v1.3.0 Complete US Rev 0.nds",
@@ -538,23 +519,23 @@
     }
   },
   "latest_rom_comparison": {
-    "full_rom_build": true,
-    "rom_sha1": "de6062871a246f7679521aa042694f121171c34e",
+    "full_rom_build": false,
+    "rom_sha1": null,
     "compared_members": 6492,
-    "matched_members": 6309,
-    "mismatched_members": 183,
+    "matched_members": 6336,
+    "mismatched_members": 156,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.18,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-oldchateau-gengar-exact-final.json",
-    "note": "NARC payload byte identity only, not overall implementation completion."
+    "percent": 97.6,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-oreburgh-middle-house-script.json",
+    "note": "Current artifact is a changed-NARC member comparison, not a complete ROM comparison. The existing .nds output predates the latest sources; the current full build fails in the SDK precompiled-header target."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh map-script archive rebuild and three-way member audit after exact Solaceon Ruins Room 1 Psychic Master script reconstruction.",
-    "matched_members": 6335,
+    "scope": "Fresh scr_seq.narc rebuild and three-way member audit after exact Oreburgh City Middle House Move Deleter script reconstruction.",
+    "matched_members": 6336,
     "target_changed_members_compared": 6492,
-    "percent": 97.58,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 157 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.6,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 156 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "Route 216 weather roadblock workers",
@@ -2625,5 +2606,38 @@
     "runtime_verified": false,
     "audit": ".toolchain/tmp/narc-coverage-after-solaceon-ruins-room1-script.json",
     "summary": "Recreated the Psychic-type challenge, Mind Plate gift, target repeat flag, and loss recovery; script member 250 is byte-identical."
+  },
+  "latest_oreburgh_middle_house_move_deleter_batch": {
+    "name": "Oreburgh City Middle House Move Deleter exact reconstruction",
+    "source_files": [
+      "res/field/maps/oreburgh_city_middle_house/scripts.s"
+    ],
+    "script_member": 64,
+    "target_script_bytes": 323,
+    "rebuilt_script_bytes": 323,
+    "script_member_exact": true,
+    "target_event_member": 57,
+    "target_text_bank": 78,
+    "event_member_exact": true,
+    "text_bank_exact": true,
+    "features": [
+      "one-time introduction using FLAG_MAP_LOCAL_0x01",
+      "target yes/no branch behavior",
+      "native party and move selection",
+      "target cancel and reselect paths",
+      "clear selected move and play SEQ_WASURE_sseq fanfare"
+    ],
+    "narc_comparison": {
+      "matched_members": 6336,
+      "compared_members": 6492,
+      "percent": 97.6,
+      "mismatched_members": 156,
+      "excluded_unavailable_target_members": 32
+    },
+    "full_rom_build": false,
+    "full_rom_build_issue": "NitroSDK precompiled-header build invokes host gcc with CodeWarrior-only flags.",
+    "runtime_verified": false,
+    "audit": ".toolchain/tmp/narc-coverage-after-oreburgh-middle-house-script.json",
+    "summary": "Native Move Deleter script member 64 is byte-identical to the 323-byte target payload."
   }
 }

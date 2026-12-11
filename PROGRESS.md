@@ -1,3 +1,9 @@
+## Oreburgh City Middle House Move Deleter exact reconstruction
+
+- Rebuilt the target one-time introduction flag, yes/no branches, party/move selection, target cancellation paths, and forgotten-move fanfare using native script commands. Script NARC member 64 now matches all **323/323 bytes**.
+- Fresh changed-NARC identity is **6,336/6,492 (97.60%)**, with 156 valid mismatches and 32 unavailable/invalid target entries excluded. This is NARC payload identity only. Audit: `.toolchain/tmp/narc-coverage-after-oreburgh-middle-house-script.json`.
+- The full ROM build remains blocked after archive packing: the SDK precompiled-header target invokes host `gcc` with CodeWarrior-only flags. Emulator behavior remains untested.
+
 ## Solaceon Ruins Room 1 Psychic Master script exact
 
 Rebuilt the Psychic Master flow from the reference: one Psychic-type party member, Mind Plate reward, persistent flag `0x08EB`, target repeat and decline dialogue, and party healing after a loss. Script member 250 now matches all **271/271 bytes**. Changed-NARC identity is **6,335/6,492 (97,58 %)**; 157 valid mismatches and 32 unavailable/invalid target members remain. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-ruins-room1-script.json`.

@@ -15,6 +15,7 @@
     ScriptEntry SolaceonTown_OnTransition
     ScriptEntry SolaceonTown_OnResume
     ScriptEntry SolaceonTown_CoordEvent_Rival
+    ScriptEntry SolaceonTown_CoordEvent_Lucian
     ScriptEntryEnd
 
 SolaceonTown_OnResume:
@@ -23,10 +24,6 @@ SolaceonTown_OnResume:
 SolaceonTown_OnTransition:
     CheckDaycareHasEgg VAR_MAP_LOCAL_0x00
     GoToIfNe VAR_MAP_LOCAL_0x00, FALSE, SolaceonTown_SetDayCareManDirEast
-    End
-
-SolaceonTown_SetDayCareManDirEast:
-    SetObjectEventDir LOCALID_DAY_CARE_MAN, DIR_EAST
     End
 
 SolaceonTown_Rancher1:
@@ -171,4 +168,84 @@ SolaceonTown_Movement_PlayerNoticeRival:
     .balign 4, 0
 SolaceonTown_Movement_PlayerFaceNorth:
     FaceNorth
+    EndMovement
+
+SolaceonTown_SetDayCareManDirEast:
+    SetObjectEventDir LOCALID_DAY_CARE_MAN, DIR_EAST
+    End
+
+SolaceonTown_CoordEvent_Lucian:
+    LockAll
+    PlaySE SEQ_SE_DP_KAIDAN2_sseq
+    RemoveObject LOCALID_LUCIAN
+    SetObjectEventPos LOCALID_LUCIAN, 595, 656
+    AddObject LOCALID_LUCIAN
+    LockObject LOCALID_LUCIAN
+    WaitSE SEQ_SE_DP_KAIDAN2_sseq
+    ApplyMovement LOCALID_LUCIAN, SolaceonTown_Movement_LucianNoticePlayer
+    WaitMovement
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    CallIfEq VAR_0x8005, 660, SolaceonTown_LucianWalkSouth4
+    CallIfEq VAR_0x8005, 661, SolaceonTown_LucianWalkSouth5
+    Message SolaceonTown_Text_Imported_015
+    SetVar VAR_0x8004, ITEM_TM29
+    SetVar VAR_0x8005, 99
+    CallCommonScript CommonScript_AddItemQuantity
+    Message SolaceonTown_Text_Imported_016
+    CloseMessage
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    CallIfEq VAR_0x8005, 660, SolaceonTown_LucianWalkNorth4
+    CallIfEq VAR_0x8005, 661, SolaceonTown_LucianWalkNorth5
+    PlaySE SEQ_SE_DP_KAIDAN2_sseq
+    RemoveObject LOCALID_LUCIAN
+    WaitSE SEQ_SE_DP_KAIDAN2_sseq
+    SetVar VAR_UNUSED_0x406F, 1
+    ReleaseAll
+    End
+
+SolaceonTown_LucianWalkSouth4:
+    ApplyMovement LOCALID_LUCIAN, SolaceonTown_Movement_LucianWalkSouth4
+    WaitMovement
+    Return
+
+SolaceonTown_LucianWalkSouth5:
+    ApplyMovement LOCALID_LUCIAN, SolaceonTown_Movement_LucianWalkSouth5
+    WaitMovement
+    Return
+
+SolaceonTown_LucianWalkNorth4:
+    ApplyMovement LOCALID_LUCIAN, SolaceonTown_Movement_LucianWalkNorth4
+    WaitMovement
+    Return
+
+SolaceonTown_LucianWalkNorth5:
+    ApplyMovement LOCALID_LUCIAN, SolaceonTown_Movement_LucianWalkNorth5
+    WaitMovement
+    Return
+
+    .balign 4, 0
+SolaceonTown_Movement_LucianNoticePlayer:
+    EmoteExclamationMark
+    EndMovement
+
+    .balign 4, 0
+SolaceonTown_Movement_LucianWalkSouth4:
+    WalkNormalSouth 4
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
+SolaceonTown_Movement_LucianWalkSouth5:
+    WalkNormalSouth 5
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
+SolaceonTown_Movement_LucianWalkNorth4:
+    WalkNormalNorth 4
+    EndMovement
+
+    .balign 4, 0
+SolaceonTown_Movement_LucianWalkNorth5:
+    WalkNormalNorth 5
     EndMovement

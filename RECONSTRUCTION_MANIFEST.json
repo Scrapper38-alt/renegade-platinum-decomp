@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "de6062871a246f7679521aa042694f121171c34e",
-      "build": "Full US Rev 0 build succeeded after exact reconstruction of the Old Chateau back middle east room Gengar script."
+      "sha1": "e8736fb496c0acc341a2a1ae64114e12f674e33f",
+      "build": "Full US Rev 0 build succeeded after adding the Solaceon Town Lucian TM29 gift event."
     }
   },
   "categories": [
@@ -1881,5 +1881,31 @@
     },
     "runtime_verified": false,
     "summary": "Zone-event member 291 and script member 339 now match the target byte-for-byte (128/128 and 240/240 bytes). The native script reproduces the target timed legendary encounter and shared dialogue/state paths. Runtime remains untested."
+  },
+  "latest_solaceon_lucian_batch": {
+    "name": "Solaceon Town Lucian TM29 gift",
+    "source_files": [
+      "res/field/maps/solaceon_town/events.json",
+      "res/field/maps/solaceon_town/scripts.s"
+    ],
+    "event_member": 412,
+    "target_event_bytes": 880,
+    "rebuilt_event_bytes": 880,
+    "event_member_exact": true,
+    "script_member": 1076,
+    "target_script_bytes": 804,
+    "rebuilt_script_bytes": 812,
+    "script_member_exact": false,
+    "mechanics": "Lucian appears at the coordinate trigger, gives TM29 Psychic with target quantity 99, then exits; imported target dialogue and existing common Add Item routine are used.",
+    "full_rom_build_sha1": "e8736fb496c0acc341a2a1ae64114e12f674e33f",
+    "narc_comparison": {
+      "matched_members": 6310,
+      "compared_members": 6492,
+      "percent": 97.2,
+      "mismatched_members": 182,
+      "excluded_unavailable_target_members": 32
+    },
+    "runtime_verified": false,
+    "summary": "Event member 412 matches byte-for-byte; script member 1076 remains 8 bytes larger than target and is not byte-identical."
   }
 }

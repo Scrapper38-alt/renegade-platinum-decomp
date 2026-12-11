@@ -803,3 +803,8 @@ Restaurant event member 323 now matches all 668 target bytes, including zero hid
 ## Route 224 nurse and counterpart event
 
 Added the target nurse at `(879,557)` with the imported greeting, party-healing sequence, and closing text. Added the dynamic player counterpart at `(908,492)`; the handler chooses Dawn or Lucas by player gender and the corresponding level-69 Renegade trainer team among IDs 975–980 from the selected starter. Winning sets target hide flag `0x0A12`. Zone-event member 385 matches all 972 target bytes. Script member 485 remains non-identical: 1,976 built bytes vs. 2,900 target bytes, so other target scene/script behavior remains unresolved. Full US Rev 0 build SHA-1: `981e7a2f7e5ffe7e709ab1c27c1505b3f0f3f61f`. Scoped changed-NARC identity is 6,308/6,492 (**97.17%**), with 184 mismatches and 32 unavailable target entries excluded; this is not overall completion. Audit: `.toolchain/tmp/narc-coverage-after-route224-complete-final.json`. Runtime is untested.
+
+
+### Solaceon Town Lucian TM29 gift
+
+Event member 412 matches the target byte-for-byte (880 bytes). Added Lucian's coordinate-triggered entrance, imported dialogue, TM29 gift, and exit sequence in native map scripts. Script member 1076 remains non-identical (812 built bytes vs. 804 target bytes); target layout and emulator behavior remain unverified. Full US Rev 0 ROM SHA-1: `e8736fb496c0acc341a2a1ae64114e12f674e33f`. Scoped changed-NARC identity is 6,310/6,492 (97.20%), excluding 32 unavailable target entries. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-lucian.json`.

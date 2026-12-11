@@ -1,5 +1,10 @@
 # Reconstruction Progress
 
+## Solaceon Town: Lucian gifts TM29
+
+- Lucian now appears at the target coordinate trigger, walks in, gives TM29 Psychic (target quantity 99), and exits; target text and the existing Add Item common script are reused. Zone-event member 412 matches all 880 target bytes. Script member 1076 is 812 bytes in the build vs. 804 target bytes, so it remains non-identical; emulator behavior is untested.
+- Full US Rev 0 build succeeded, SHA-1 `e8736fb496c0acc341a2a1ae64114e12f674e33f`. Scoped changed-NARC identity is 6,310/6,492 (**97.20%**), with 182 mismatches and 32 unavailable target entries excluded. This is archive payload identity, not overall implementation or full-ROM identity. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-lucian.json`.
+
 ## Route 216: Straßensperre nach Route 217
 
 - Zwei Arbeiter mit Zielpositionen, Flag und Dialogen für die Wetter-Sperre hinzugefügt. Eventmitglied 369 ist exakt: 668/668 Bytes. Scriptmitglied 469 bleibt geringfügig verschieden; Laufzeitverhalten ist nicht im Emulator geprüft.
@@ -40,7 +45,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `de6062871a246f7679521aa042694f121171c34e`; latest changed-NARC identity is 6,309/6,492 (97.18%), a scoped byte-identity metric, not total completion. There are 183 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-oldchateau-gengar-exact-final.json`.
+- Current full US Rev 0 ROM build SHA-1: `e8736fb496c0acc341a2a1ae64114e12f674e33f`; latest changed-NARC identity is 6,310/6,492 (97.20%), a scoped byte-identity metric, not total completion. There are 182 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-lucian.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 

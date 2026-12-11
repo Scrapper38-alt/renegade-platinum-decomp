@@ -858,3 +858,8 @@ The full US Rev 0 build succeeds with the postgame GS Ball pickup at Celestic To
 
 
 - Old Chateau one-time Gengar event: full build succeeded (ROM SHA-1 `83d647b88aed36e3a8bb0a58476b39a2fa96ce6c`). Zone-event member 291 matches all 128 target bytes, including the north-facing painting interaction and exit coordinate event. Native scripts implement the level-20 Gengar battle and one-time state update on win or blackout. Script member 339 remains 220/240 bytes; runtime is untested. Scoped changed-NARC identity is 6,306/6,492 (97.13%); audit: `.toolchain/tmp/narc-coverage-after-oldchateau-gengar-exact-event.json`.
+
+
+## Solaceon Town Lucian TM29 gift
+
+The target event member 412 is byte-identical (880/880 bytes). The native script adds Lucian's arrival and exit movements, the imported target dialogue, and a TM29 gift using the target quantity and the existing common Add Item script. Script member 1076 remains different: 812 built bytes vs. 804 target bytes. Full US Rev 0 build SHA-1: `e8736fb496c0acc341a2a1ae64114e12f674e33f`. Scoped changed-NARC identity: 6,310/6,492 (97.20%); 182 comparable changed members differ and 32 unavailable target entries are excluded. This is archive payload identity, not full-ROM byte identity or overall reconstruction completion. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-lucian.json`.

@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `6e84f79f925dbc81c531f560e4904c255aa24a2f`.
+- Current full US Rev 0 ROM build SHA-1: `05e1bba5c9c91f984717a64653c1de489140789d`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -774,3 +774,8 @@ Removed the two Rock Smash objects from Snowpoint Temple B2F; the target contain
 ## Jubilife City clown event reconstruction
 
 Matched the target's object records: Clowns 1 and 2 are retained as zeroed placeholders, while Clown 3 uses the target Idol graphics and stationary movement with its hide flag and script retained. Zone-event member 2 now matches byte-for-byte; the full Jubilife map script remains non-identical. Full US Rev 0 build succeeded, SHA-1 `642a2a2e1bc5bc32b6446c0f346e7bf0c5497576`. Scoped changed-NARC byte identity is 6,268/6,492 (**96.55%**), with 224 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-jubilife-events-final.json`.
+
+
+## Solaceon Northeast House wish Socialite
+
+Added the target Socialite at `(2,3)` and reconstructed her party check for Ponyta, Rapidash, Moltres, Quilava, Infernape, Magmar, Slugma, or Magmortar. A match triggers the imported response, Jirachi cry, and completion flag; the target contains no Jirachi gift command. Event member 417 now matches byte-for-byte. Script member 1082 remains different, and the interaction has not been tested in an emulator. Full US Rev 0 build succeeded; SHA-1 `05e1bba5c9c91f984717a64653c1de489140789d`. Scoped changed-NARC byte identity is 6,269/6,492 (**96.57%**), with 223 valid mismatches and 32 unavailable target entries excluded. This archive metric is not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-socialite.json`.

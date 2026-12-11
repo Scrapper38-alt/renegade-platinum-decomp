@@ -2,6 +2,8 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
+Latest build: US Rev 0 SHA-1 `05e1bba5c9c91f984717a64653c1de489140789d`. Latest scoped changed-NARC byte identity: 6,269/6,492 (96.57%); this is not overall implementation completion. Solaceon Northeast House event member 417 matches; script member 1082 and runtime behavior remain unverified.
+
 ## Baseline and references
 
 - Upstream `pret/pokeplatinum` commit: `79f40c44924565dc1e88a498db9728f633dabe01`.

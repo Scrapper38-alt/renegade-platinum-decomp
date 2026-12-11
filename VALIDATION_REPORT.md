@@ -8,6 +8,11 @@
 - A reusable NitroFS inventory/diff script and NARC member comparison script are in `tools/renegade/`. Raw outputs are stored outside Git under `../reference-material/rom-diff/`.
 - Initial clean-to-reference comparison found 30 named NitroFS paths changed; ARM9 differs and ARM7 is byte-identical. Both ROMs have 122 ARM9 overlay records.
 
+## Latest implementation audit
+
+- Latest full US Rev 0 build succeeds with SHA-1 `05e1bba5c9c91f984717a64653c1de489140789d`. The scoped NARC audit matches 6,269/6,492 (**96.57%**) valid target-changed members; 223 mismatches and 32 unavailable target members remain. This is a byte-identity metric for changed NARC payloads, not an overall reconstruction or gameplay completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-socialite.json`.
+- Solaceon Northeast House event member 417 now matches the target byte-for-byte. Script member 1082 remains non-identical; its party-dependent Socialite interaction has not been emulator-tested.
+
 ## Important limitations
 
 - The latest Fairy batch closes the previous personal-record type-byte gap: all 508 records now match the target exactly. It also adds native Fairy behavior and Pokédex/Battle Hall presentation.

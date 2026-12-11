@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "2dafe3d98257e26af67d533ad4c54178bfc95501",
-      "build": "Full US Rev 0 build succeeded after the Veilstone Department Store Bertha TM26 gift."
+      "sha1": "05e1bba5c9c91f984717a64653c1de489140789d",
+      "build": "Full US Rev 0 build succeeded after the Solaceon Northeast House wish Socialite event and script."
     }
   },
   "categories": [
@@ -490,18 +490,18 @@
     "compared_members": 6492,
     "full_rom_build": true,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "matched_members": 6255,
-    "mismatched_members": 237,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-hooh-bytefix.json",
-    "percent": 96.35,
-    "rom_sha1": "7ddc9d1d0b9deaeb87d21bf4be8bbe526c2337c9"
+    "matched_members": 6269,
+    "mismatched_members": 223,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-solaceon-socialite.json",
+    "percent": 96.57,
+    "rom_sha1": "05e1bba5c9c91f984717a64653c1de489140789d"
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 237 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility.",
-    "matched_members": 6255,
-    "percent": 96.35,
-    "scope": "Fresh US Rev 0 build 7ddc9d1d0b9deaeb87d21bf4be8bbe526c2337c9 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 223 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility.",
+    "matched_members": 6269,
+    "percent": 96.57,
+    "scope": "Fresh US Rev 0 build 05e1bba5c9c91f984717a64653c1de489140789d compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
     "target_changed_members_compared": 6492
   },
   "latest_source_batch": {
@@ -1000,13 +1000,13 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-veilstone-bertha.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-solaceon-socialite.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
-    "matched_members": 6259,
-    "mismatched_members": 233,
+    "matched_members": 6269,
+    "mismatched_members": 223,
     "excluded_unavailable_target_members": 32,
-    "percent": 96.41,
+    "percent": 96.57,
     "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion."
   },
   "latest_veilstone_deoxys_batch": {
@@ -1068,5 +1068,16 @@
     "percent": 96.41,
     "bertha_handler_exact": true,
     "bertha_handler_bytes": 76
+  },
+  "latest_solaceon_wish_socialite_batch": {
+    "map": "Solaceon Town Northeast House",
+    "target_event_member": 417,
+    "event_member_matches_target": true,
+    "target_script_member": 1082,
+    "script_member_matches_target": false,
+    "behavior": "Checks the party for Ponyta, Rapidash, Moltres, Quilava, Infernape, Magmar, Slugma, or Magmortar; a match plays the imported response and Jirachi cry and sets the completion flag. The reference script has no Jirachi gift command.",
+    "runtime_tested": false,
+    "rom_sha1": "05e1bba5c9c91f984717a64653c1de489140789d",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-solaceon-socialite.json"
   }
 }

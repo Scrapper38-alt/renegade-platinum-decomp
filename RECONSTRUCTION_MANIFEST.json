@@ -1997,5 +1997,30 @@
     },
     "runtime_verified": false,
     "summary": "Added the missing facing interaction after the hidden item in target order. Event member 421 now matches the target; the script archive member remains different."
+  },
+  "latest_solaceon_ruins_jirachi_batch": {
+    "name": "Solaceon Ruins Room 7 Jirachi wish event",
+    "source_files": [
+      "res/field/maps/solaceon_ruins_room_7/events.json",
+      "res/field/maps/solaceon_ruins_room_7/scripts.s"
+    ],
+    "event_member": 235,
+    "target_event_bytes": 312,
+    "rebuilt_event_bytes": 312,
+    "event_member_exact": true,
+    "script_member": 264,
+    "target_script_bytes": 608,
+    "rebuilt_script_bytes": 353,
+    "script_member_exact": false,
+    "full_rom_build_sha1": "a9f566a1fa71759acbde45abb832d7d4e3664fd9",
+    "narc_comparison": {
+      "matched_members": 6314,
+      "compared_members": 6492,
+      "percent": 97.26,
+      "mismatched_members": 178,
+      "excluded_unavailable_target_members": 32
+    },
+    "runtime_verified": false,
+    "summary": "Restored target event objects and added the documented three-wish gate and Jigglypuff-assisted level-40 Jirachi encounter; the full target script remains partially reconstructed."
   }
 }

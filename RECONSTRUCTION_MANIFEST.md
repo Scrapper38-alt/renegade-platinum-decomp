@@ -2,11 +2,11 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full ROM: US Rev 0 SHA-1 `6a32faf28579af27c03f9f81ab7a9614fd20dcca`. Fresh scoped changed-NARC byte identity is 6,313/6,492 (97.24%); this measures NARC payload identity only, not overall implementation completion or whole-ROM byte identity. 179 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Celestic Town event member 421 matches all 680 target bytes; script member 1086 remains different and runtime behavior is unverified.
+Latest full ROM: US Rev 0 SHA-1 `a9f566a1fa71759acbde45abb832d7d4e3664fd9`. Fresh scoped changed-NARC byte identity is 6,314/6,492 (97.26%); this measures NARC payload identity only, not overall implementation completion or whole-ROM byte identity. 178 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Solaceon Ruins Room 7 event member 235 matches all 312 target bytes; script member 264 is 353/608 bytes and remains incomplete. Runtime is unverified.
 
-## Celestic Town ruins inscription
+## Solaceon Ruins Room 7 Jirachi event
 
-Added the facing interaction at `(463,529)` after the hidden item to match target ordering and reused the existing ruins dialogue. Event member 421 matches all 680 target bytes; script member 1086 remains non-identical. Full US Rev 0 build SHA-1: `6a32faf28579af27c03f9f81ab7a9614fd20dcca`. Scoped changed-NARC identity: 6,313/6,492 (97.24%), with 179 mismatches and 32 unavailable target entries excluded. Runtime untested. Audit: `.toolchain/tmp/narc-coverage-after-celestic-ruins-inscription-final.json`.
+Restored the Jirachi sign, hidden character and off-map Jigglypuff. The native script gates the sign on wish flags `0x08DA`–`0x08DC`, checks for Jigglypuff, plays the Jigglypuff cry and starts a level-40 Jirachi battle. Zone-event member 235 matches all 312 target bytes. Script member 264 remains incomplete (353 built bytes vs. 608 target bytes); runtime is untested. Full US Rev 0 build SHA-1: `a9f566a1fa71759acbde45abb832d7d4e3664fd9`. Scoped changed-NARC identity: 6,314/6,492 (97.26%), with 178 mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-ruins-jirachi-final2.json`.
 
 ## Baseline and references
 

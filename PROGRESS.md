@@ -1,5 +1,11 @@
 # Reconstruction Progress
 
+## Solaceon Ruins Room 7: Jirachi-Wunsch
+
+- Map-Eventmitglied 235 wurde um den Ziel-Schriftzug, die verborgene Jirachi-Figur und den außerhalb der Karte positionierten Jigglypuff ergänzt; nach Korrektur der Blickrichtungen stimmt der Datensatz bytegenau mit 312/312 Bytes überein.
+- Der native Ablauf verwendet die drei vorherigen Wunsch-Flags `0x08DA`–`0x08DC`, fordert Jigglypuff zum Singen auf und startet Jirachi auf Level 40. Scriptmitglied 264 bleibt unvollständig (353 Built-Bytes vs. 608 Ziel-Bytes); Laufzeitverhalten ist ungeprüft.
+- Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `a9f566a1fa71759acbde45abb832d7d4e3664fd9`. Scoped changed-NARC-Identität: 6.314/6.492 (**97,26 %**), 178 Abweichungen und 32 nicht verfügbare Zielmitglieder ausgeschlossen. Das ist NARC-Byte-Identität, kein Gesamtfortschritt oder ROM-Identität. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-ruins-jirachi-final2.json`.
+
 ## Celestic Town: Ruineninschrift
 
 - Das fehlende Interaktionsfeld bei `(463, 529)` wurde ergänzt und hinter dem versteckten Item in die Zielreihenfolge gesetzt. Eventmitglied 421 stimmt nun bytegenau mit 680/680 Bytes überein. Das Feld verwendet den vorhandenen Ruinen-Text; Scriptmitglied 1086 bleibt insgesamt abweichend, Laufzeit ist ungeprüft.

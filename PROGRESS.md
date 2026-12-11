@@ -40,7 +40,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `3435d986da82cbbe7767cc97427095f7075387b7`; latest changed-NARC identity is 6,300/6,492 (97.04%), a scoped byte-identity metric, not total completion. There are 192 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-hearthome-pc-align.json`.
+- Current full US Rev 0 ROM build SHA-1: `8f1f3ce981c5445e2f66b046ea090043f94e54c3`; latest changed-NARC identity is 6,301/6,492 (97.06%), a scoped byte-identity metric, not total completion. There are 191 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-route216-trim.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -976,3 +976,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Removed the extra alignment directive before the Game Director handler. Script archive member 102 now matches the target byte-for-byte (552/552 bytes).
 - Full US Rev 0 build succeeded; SHA-1 `3435d986da82cbbe7767cc97427095f7075387b7`. Scoped changed-NARC identity is 6,300/6,492 (**97.04%**), with 192 mismatches and 32 unavailable target entries excluded. This is a byte-identity metric, not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-hearthome-pc-align.json`.
+
+
+## Route 216 script padding alignment
+
+- Removed the three trailing alignment bytes from the Route 216 script source. Script archive member 469 now matches all 125 target bytes.
+- Full US Rev 0 build succeeded; SHA-1 `8f1f3ce981c5445e2f66b046ea090043f94e54c3`. Scoped changed-NARC identity is 6,301/6,492 (**97.06%**), with 191 mismatches and 32 unavailable target entries excluded. This measures archive payload identity, not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-route216-trim.json`.

@@ -10,7 +10,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `b8e299fbf37ff4b4af5d8f6b657295003297835b`; latest changed-NARC identity is 6,291/6,492 (96.90%), a scoped byte-identity metric, not total completion. There are 201 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-route-216-gardenia-gift.json`.
+- Current full US Rev 0 ROM build SHA-1: `f3eb722165110c7dfdccacdb50e04ba087ddefdc`; latest changed-NARC identity is 6,292/6,492 (96.92%), a scoped byte-identity metric, not total completion. There are 201 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-route-216-gardenia-gift.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -928,3 +928,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Recreated Gardenia’s target exclamation animation and both target walking paths, selected from the player’s facing direction. The three movement action sequences match target bytes exactly. The full script member 470 is still non-identical (504 bytes in both builds).
 - Full US Rev 0 build succeeded; SHA-1 `b8e299fbf37ff4b4af5d8f6b657295003297835b`. Changed-NARC identity remains 6,291/6,492 (**96.90%**), with 201 valid mismatches and 32 unavailable target entries excluded. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-216-gardenia-movement.json`.
+
+
+## Latest batch: Route 216 script exact reconstruction
+
+- Route 216 script archive member 470 now matches all 504 target bytes, including all five handlers and Gardenia’s movement/exit logic. Event member 370 also matches all 196 target bytes.
+- Full US Rev 0 build succeeded; SHA-1 `f3eb722165110c7dfdccacdb50e04ba087ddefdc`. Fresh changed-NARC identity is 6,292/6,492 (**96.92%**), with 200 valid mismatches and 32 unavailable target entries excluded. This remains a scoped byte-identity metric, not overall game completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-216-script-exact.json`.

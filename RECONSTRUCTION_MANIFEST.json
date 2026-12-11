@@ -509,9 +509,9 @@
     "narc_comparison": {
       "archives_parsed": 29,
       "archives_with_member_changes": 26,
-      "matched_members": 6291,
+      "matched_members": 6292,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 201,
+      "mismatched_members": 200,
       "excluded_invalid_target_indices": 32,
       "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison; NARC payload identity only."
     },
@@ -526,7 +526,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "b8e299fbf37ff4b4af5d8f6b657295003297835b",
+    "rom_sha1": "f3eb722165110c7dfdccacdb50e04ba087ddefdc",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -539,51 +539,43 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "b8e299fbf37ff4b4af5d8f6b657295003297835b",
+    "rom_sha1": "f3eb722165110c7dfdccacdb50e04ba087ddefdc",
     "compared_members": 6492,
-    "matched_members": 6291,
-    "mismatched_members": 201,
+    "matched_members": 6292,
+    "mismatched_members": 200,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 96.9,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route-216-gardenia-movement.json",
+    "percent": 96.92,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route-216-script-exact.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build b8e299fbf37ff4b4af5d8f6b657295003297835b compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6291,
+    "scope": "Fresh US Rev 0 build f3eb722165110c7dfdccacdb50e04ba087ddefdc compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6292,
     "target_changed_members_compared": 6492,
-    "percent": 96.9,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 201 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.92,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 200 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Route 216 Gardenia exit movement",
+    "name": "Route 216 scripts exact reconstruction",
     "source_files": [
       "res/field/maps/route_216_house/scripts.s"
     ],
-    "gardenia_emote_movement_matches_target": true,
-    "gardenia_exit_paths_match_target": true,
-    "exit_path_1": [
-      "WalkNormalWest",
-      "WalkNormalSouth 5"
-    ],
-    "exit_path_2": [
-      "WalkNormalSouth",
-      "WalkNormalWest",
-      "WalkNormalSouth 4"
-    ],
-    "route_216_script_member_target_bytes": 504,
-    "route_216_script_member_rebuilt_bytes": 504,
-    "route_216_script_member_exact": false,
-    "full_rom_build_sha1": "b8e299fbf37ff4b4af5d8f6b657295003297835b",
+    "script_archive_member": 470,
+    "script_target_bytes": 504,
+    "script_rebuilt_bytes": 504,
+    "script_member_exact": true,
+    "zone_event_member_370_exact": true,
+    "gardenia_movement_data_exact": true,
+    "full_rom_build_sha1": "f3eb722165110c7dfdccacdb50e04ba087ddefdc",
     "narc_comparison": {
-      "matched_members": 6291,
+      "matched_members": 6292,
       "compared_members": 6492,
-      "percent": 96.9,
-      "mismatched_members": 201
+      "percent": 96.92,
+      "mismatched_members": 200
     },
     "runtime_verified": false,
-    "summary": "Reconstructed Gardenia’s exclamation movement and both direction-dependent walking paths from target script movement data. The movement action bytes now match exactly; the entire script member still differs."
+    "summary": "Reordered native script labels and reconstructed Gardenia’s direction-dependent return routine so route 216 script member 470 and event member 370 both match the target byte-for-byte."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -1670,5 +1662,26 @@
     },
     "runtime_verified": false,
     "summary": "Reconstructed Gardenia’s exclamation movement and both direction-dependent walking paths from target script movement data. The movement action bytes now match exactly; the entire script member still differs."
+  },
+  "latest_route_216_script_exact_batch": {
+    "name": "Route 216 scripts exact reconstruction",
+    "source_files": [
+      "res/field/maps/route_216_house/scripts.s"
+    ],
+    "script_archive_member": 470,
+    "script_target_bytes": 504,
+    "script_rebuilt_bytes": 504,
+    "script_member_exact": true,
+    "zone_event_member_370_exact": true,
+    "gardenia_movement_data_exact": true,
+    "full_rom_build_sha1": "f3eb722165110c7dfdccacdb50e04ba087ddefdc",
+    "narc_comparison": {
+      "matched_members": 6292,
+      "compared_members": 6492,
+      "percent": 96.92,
+      "mismatched_members": 200
+    },
+    "runtime_verified": false,
+    "summary": "Reordered native script labels and reconstructed Gardenia’s direction-dependent return routine so route 216 script member 470 and event member 370 both match the target byte-for-byte."
   }
 }

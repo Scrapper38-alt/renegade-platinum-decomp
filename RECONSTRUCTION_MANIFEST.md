@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full ROM: US Rev 0 SHA-1 `b8e299fbf37ff4b4af5d8f6b657295003297835b`. Fresh scoped changed-NARC byte identity is 6,291/6,492 (96.90%); this measures NARC payload identity only, not overall implementation completion. 201 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. The Eterna Forest Outside events and scripts are included in this build. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified.
+Latest full ROM: US Rev 0 SHA-1 `f3eb722165110c7dfdccacdb50e04ba087ddefdc`. Fresh scoped changed-NARC byte identity is 6,292/6,492 (96.92%); this measures NARC payload identity only, not overall implementation completion. 200 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. The Eterna Forest Outside events and scripts are included in this build. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified.
 
 ## Baseline and references
 
@@ -734,3 +734,8 @@ Added the target Ice Beam NPC and Gardenia to Route 216, aligned the existing Hi
 ## Route 216 Gardenia exit movement
 
 Added the target exclamation animation and two direction-dependent walking routes for Gardenia. Both walking sequences and the exclamation movement data match the target byte-for-byte; the full script member 470 remains different although both versions are 504 bytes. Full US Rev 0 build SHA-1: `b8e299fbf37ff4b4af5d8f6b657295003297835b`. Changed-NARC identity remains 6,291/6,492 (**96.90%**), with 201 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route-216-gardenia-movement.json`.
+
+
+## Route 216 script exact reconstruction
+
+Reordered native handler and branch labels to match the target script layout, including the five-badge TM13 gift, Hiker and bed healing branches, Gardenia dialogue, direction-dependent exit, return flag, sound, and movement sequences. Route 216 script member 470 matches all 504 target bytes; event member 370 also remains byte-identical. Full US Rev 0 build SHA-1: `f3eb722165110c7dfdccacdb50e04ba087ddefdc`. Fresh changed-NARC identity is 6,292/6,492 (**96.92%**), with 200 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route-216-script-exact.json`.

@@ -7,6 +7,8 @@
     ScriptEntry GrandLakeRoute213Lobby_Policeman
     ScriptEntry GrandLakeRoute213Lobby_AceTrainerF
     ScriptEntry GrandLakeRoute213Lobby_Looker
+    ScriptEntry GrandLakeRoute213Lobby_BlackBelt
+    ScriptEntry GrandLakeRoute213Lobby_Hiker
     ScriptEntryEnd
 
 GrandLakeRoute213Lobby_OnTransition:
@@ -45,6 +47,14 @@ GrandLakeRoute213Lobby_Looker:
     WaitButton
     CloseMessage
     ReleaseAll
+    End
+
+GrandLakeRoute213Lobby_BlackBelt:
+    NPCMessage GrandLakeRoute213Lobby_Text_Imported_010
+    End
+
+GrandLakeRoute213Lobby_Hiker:
+    NPCMessage GrandLakeRoute213Lobby_Text_Imported_006
     End
 
 GrandLakeRoute213Lobby_IWillSearchInside:

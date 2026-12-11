@@ -2177,5 +2177,33 @@
     "runtime_verified": false,
     "audit": ".toolchain/tmp/narc-coverage-after-old-chateau-dining.json",
     "summary": "Restored the target ghost Maid and two old-man objects. Event data matches exactly; the corresponding interaction scripts remain placeholder handlers. Full ROM rebuild currently stops while MWCC compiles unchanged src/string_template.c."
+  },
+  "latest_grand_lake_route_213_lobby_batch": {
+    "name": "Grand Lake Route 213 Lobby guests",
+    "source_files": [
+      "res/field/maps/grand_lake_route_213_lobby/events.json",
+      "res/field/maps/grand_lake_route_213_lobby/scripts.s"
+    ],
+    "event_member": 362,
+    "target_event_bytes": 200,
+    "rebuilt_event_bytes": 200,
+    "event_member_exact": true,
+    "script_member": 462,
+    "target_script_bytes": 312,
+    "rebuilt_script_bytes": 212,
+    "script_member_exact": false,
+    "full_rom_build_sha1": "7a931dd4ce0053c8188b652717e381ee87d3da57",
+    "full_rom_build_current": false,
+    "narc_comparison": {
+      "matched_members": 6321,
+      "compared_members": 6492,
+      "percent": 97.37,
+      "mismatched_members": 171,
+      "excluded_unavailable_target_members": 32
+    },
+    "map_narcs_regenerated": true,
+    "runtime_verified": false,
+    "audit": ".toolchain/tmp/narc-coverage-after-grand-lake-lobby.json",
+    "summary": "Restored the Black Belt and Hiker guests and corrected the Ace Trainer position. Their imported Electivire/Magmortar dialogue is present. Event member 362 is byte-identical; script member 462 remains partial."
   }
 }

@@ -95,23 +95,27 @@ IronIsland_Riley:
     LockAll
     FacePlayer
     BufferPlayerName 0
-    Message IronIsland_Text_ImRileyHeresAGift
-    SetVar VAR_0x8004, ITEM_HM04
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_AddItemQuantity
-    CheckBadgeAcquired BADGE_ID_MINE, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, IronIsland_YouNeedMineBadge
-    GoTo IronIsland_YouCanJoinMeInside
-    End
-
-IronIsland_YouCanJoinMeInside:
-    Message IronIsland_Text_YouCanJoinMeInside
+    Message IronIsland_Text_Imported_006
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_0970_RILEY
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, IronIsland_RileyBattleLost
+    Message IronIsland_Text_Imported_007
+    CloseMessage
+    FadeScreenOut FADE_SCREEN_SPEED_FAST, COLOR_BLACK
+    WaitFadeScreen
+    PlayFanfare SEQ_ASA_sseq
+    WaitFanfare
+    HealParty
+    FadeScreenIn FADE_SCREEN_SPEED_FAST, COLOR_BLACK
+    WaitFadeScreen
+    Message IronIsland_Text_Imported_008
+    CloseMessage
     GoTo IronIsland_RileyEnterIronIsland
-    End
 
-IronIsland_YouNeedMineBadge:
-    Message IronIsland_Text_YouNeedMineBadge
-    GoTo IronIsland_RileyEnterIronIsland
+IronIsland_RileyBattleLost:
+    BlackOutFromBattle
+    ReleaseAll
     End
 
 IronIsland_RileyEnterIronIsland:

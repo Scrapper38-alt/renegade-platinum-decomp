@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "8f1f3ce981c5445e2f66b046ea090043f94e54c3",
-      "build": "Full US Rev 0 build succeeded after trimming Route 216 script padding."
+      "sha1": "3584fc791d310765f53904d80ec92be5a12548e5",
+      "build": "Full US Rev 0 build succeeded after adding the Lake Acuity player-name text buffer."
     }
   },
   "categories": [
@@ -1064,15 +1064,15 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-route216-trim.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-lake-acuity-name-buffer.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
-    "matched_members": 6301,
-    "mismatched_members": 191,
+    "matched_members": 6302,
+    "mismatched_members": 190,
     "excluded_unavailable_target_members": 32,
-    "percent": 97.06,
+    "percent": 97.07,
     "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion.",
-    "build_sha1": "8f1f3ce981c5445e2f66b046ea090043f94e54c3",
+    "build_sha1": "3584fc791d310765f53904d80ec92be5a12548e5",
     "compared_members": 6492
   },
   "latest_veilstone_deoxys_batch": {
@@ -1752,5 +1752,24 @@
     },
     "runtime_verified": false,
     "summary": "Removed the final three alignment bytes; script member 469 now matches the target byte-for-byte."
+  },
+  "latest_lake_acuity_dialogue_batch": {
+    "name": "Lake Acuity rival dialogue player-name buffer",
+    "source_files": [
+      "res/field/maps/lake_acuity/scripts.s"
+    ],
+    "script_archive_member": 360,
+    "target_bytes": 572,
+    "rebuilt_bytes": 572,
+    "script_member_exact": true,
+    "full_rom_build_sha1": "3584fc791d310765f53904d80ec92be5a12548e5",
+    "narc_comparison": {
+      "matched_members": 6302,
+      "compared_members": 6492,
+      "percent": 97.07,
+      "mismatched_members": 190
+    },
+    "runtime_verified": false,
+    "summary": "Added the target player-name buffer to the Jupiter confrontation line; Lake Acuity script member 360 now matches target byte-for-byte."
   }
 }

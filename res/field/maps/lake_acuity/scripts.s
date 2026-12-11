@@ -16,6 +16,7 @@ LakeAcuity_CoordEvent_JupiterRival:
     ApplyMovement LOCALID_RIVAL, LakeAcuity_Movement_RivalWalkOnSpotNorth
     WaitMovement
     BufferRivalName 0
+    BufferPlayerName 1
     Message LakeAcuity_Text_YoureNotGettingAway
     CloseMessage
     ApplyMovement LOCALID_JUPITER, LakeAcuity_Movement_JupiterWalkOnSpotSouth

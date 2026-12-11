@@ -15,7 +15,7 @@
 
 WaywardCave1F_OnTransition:
     SetFlag FLAG_FIRST_ARRIVAL_WAYWARD_CAVE
-    GoToIfUnset FLAG_TRAVELED_WITH_MIRA, WaywardCave1F_ResetFollowerMiraState
+    GoToIfSet FLAG_TRAVELED_WITH_MIRA, WaywardCave1F_ResetFollowerMiraState
     End
 
 WaywardCave1F_ResetFollowerMiraState:
@@ -43,6 +43,8 @@ WaywardCave1F_Mira:
     SetVar VAR_PARTNER_TRAINER_ID, TRAINER_MIRA_WAYWARD_CAVE
     SetHasPartner
     SetMovementType LOCALID_MIRA, MOVEMENT_TYPE_FOLLOW_PLAYER
+    SetVar VAR_UNUSED_0x40EA, 1
+    HealParty
     ReleaseAll
     End
 

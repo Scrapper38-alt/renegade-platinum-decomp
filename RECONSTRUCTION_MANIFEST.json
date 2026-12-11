@@ -2086,7 +2086,7 @@
     "script_entries": 8,
     "script_member_exact": false,
     "runtime_verified": false,
-    "full_rom_build_sha1": "b6c058aa69ac7540d60375337d3f308928490df7",
+    "full_rom_build_sha1": "7a931dd4ce0053c8188b652717e381ee87d3da57",
     "narc_comparison": {
       "matched_members": 6317,
       "compared_members": 6492,
@@ -2095,6 +2095,9 @@
       "excluded_unavailable_target_members": 32
     },
     "audit": ".toolchain/tmp/narc-coverage-after-wayward-mira-gabite.json",
-    "summary": "Restored the Crimson-Ribbon object and coordinate-event records byte-for-byte, and implemented native map handlers for Mira’s leave/return/found-item scenes, the TM85 reward and level-25 Gabite encounters. Script byte identity and runtime remain unverified."
+    "summary": "Restored the Crimson-Ribbon object and coordinate-event records byte-for-byte, and implemented native map handlers for Mira’s leave/return/found-item scenes, the TM85 reward and level-25 Gabite encounters. Script member 318 is 924/960 bytes; runtime remains unverified.",
+    "script_member": 318,
+    "target_script_bytes": 960,
+    "rebuilt_script_bytes": 924
   }
 }

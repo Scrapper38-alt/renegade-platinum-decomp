@@ -530,18 +530,18 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "638eeac604d9f979f7d250c1e44926d1b72c75c9",
+    "rom_sha1": "725cf4178f9914dcf8c407074c17edbdf28c58d6",
     "compared_members": 6492,
     "matched_members": 6283,
     "mismatched_members": 209,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 96.78,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-eterna-beedrill.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-new-game-flag-reversal.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build 638eeac604d9f979f7d250c1e44926d1b72c75c9 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "scope": "Fresh US Rev 0 build 725cf4178f9914dcf8c407074c17edbdf28c58d6 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
     "matched_members": 6283,
     "target_changed_members_compared": 6492,
     "percent": 96.78,
@@ -1166,12 +1166,13 @@
   "latest_new_game_flag_correction_batch": {
     "target_script_member": 412,
     "script_name": "scripts_init_new_game",
-    "script_member_matches_target": true,
-    "behavior": "Restores FLAG_HIDE_RESTAURANT_KENDRICK_GABRIELLA in the new-game initializer.",
+    "script_member_bytes": 480,
+    "script_member_matches_clean_and_target": true,
+    "behavior": "Restores the target initializer SetFlag FLAG_HIDE_IRON_ISLAND_HOUSE_BYRON (flag 589). Prior note calling it the restaurant flag was incorrect.",
     "included_in_changed_narc_coverage": false,
     "runtime_tested": false,
-    "rom_sha1": "94dcf4cd46bd7b1b98d06ebb6a4330f1ef581712",
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-new-game-flag-correction.json"
+    "rom_sha1": "725cf4178f9914dcf8c407074c17edbdf28c58d6",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-new-game-flag-reversal.json"
   },
   "latest_pal_park_tea_gate_batch": {
     "progression": "Require the Tea key item from Pal Park before entering Canalave City.",
@@ -1347,7 +1348,7 @@
     "runtime_tested": false,
     "full_rom_rebuilt": true,
     "full_rom_build_blocker": null,
-    "last_packaged_rom_sha1": "638eeac604d9f979f7d250c1e44926d1b72c75c9",
+    "last_packaged_rom_sha1": "725cf4178f9914dcf8c407074c17edbdf28c58d6",
     "last_scoped_changed_narc_identity": {
       "matched": 6283,
       "comparable": 6492,

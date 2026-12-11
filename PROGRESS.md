@@ -10,7 +10,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `638eeac604d9f979f7d250c1e44926d1b72c75c9`; latest changed-NARC identity is 6,283/6,492 (96.78%), not total completion.
+- Current full US Rev 0 ROM build SHA-1: `725cf4178f9914dcf8c407074c17edbdf28c58d6`; latest changed-NARC identity is 6,283/6,492 (96.78%), not total completion.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -794,9 +794,9 @@ Added the target Maylene and Candice records and the coordinate trigger around R
 
 Corrected the unused fourth-floor gift from TM04 ×99 to the reference quantity of one. Script member 87 now matches the target byte-for-byte. The scoped changed-NARC score remains 6,270/6,492 (**96.58%**) because this member is unchanged between the clean and target ROMs and therefore is outside that metric's denominator. Full US Rev 0 build succeeded; SHA-1 `d9a84ad170e4072c314ab1bdf08c7bfe4e932b8a`. Audit: `.toolchain/tmp/narc-coverage-after-eterna-condominiums-tm04.json`.
 
-## New-game restaurant flag correction
+## New-game initializer flag reconciliation
 
-Restored the target's `FLAG_HIDE_RESTAURANT_KENDRICK_GABRIELLA` initializer in place of `FLAG_UNK_0x0A0D`. The `scripts_init_new_game` payload now matches the target byte-for-byte. This member is unchanged between clean Platinum and the target, so the scoped changed-NARC score remains 6,270/6,492 (**96.58%**) with 181 changed script members mismatching. Full US Rev 0 build succeeded; SHA-1 `94dcf4cd46bd7b1b98d06ebb6a4330f1ef581712`. Audit: `.toolchain/tmp/narc-coverage-after-new-game-flag-correction.json`.
+Corrected an earlier mistaken transcription: target script member 412 initializes `FLAG_HIDE_IRON_ISLAND_HOUSE_BYRON` (flag 589), not the restaurant trainer flag. The rebuilt `scripts_init_new_game` now matches clean Platinum and Renegade byte-for-byte. It is unchanged in the clean-to-target diff and therefore excluded from the changed-NARC coverage denominator. Full US Rev 0 build SHA-1: `725cf4178f9914dcf8c407074c17edbdf28c58d6`. Changed-NARC identity remains 6,283/6,492 (96.78%); this is NARC payload identity, not total game completion. Audit: `.toolchain/tmp/narc-coverage-after-new-game-flag-reversal.json`.
 
 ## Pal Park Tea and Route 218 Canalave gate
 

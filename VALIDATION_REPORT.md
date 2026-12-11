@@ -15,7 +15,7 @@
 - Snowpoint Temple B5F event member 272 now matches the target byte-for-byte. Script member 317 remains non-identical. Native source now includes conditional NPC dialogue, a help prompt, the Regigigas encounter, post-battle text, the target post-battle text when Regigigas escapes uncaught, HM08 gift flow with a full-bag retry, and the documented hide-and-respawn sequence after the next Hall of Fame victory; runtime behavior has not been emulator-tested.
 - Solaceon Northeast House event member 417 matches the target byte-for-byte. Script member 1082 remains non-identical; its party-dependent Socialite interaction has not been emulator-tested.
 - Eterna City Condominiums 4F script member 87 now matches the target byte-for-byte after correcting the TM04 quantity to one. This member is not included in the changed-NARC score because clean Platinum already contains the target payload.
-- `scripts_init_new_game` now matches the target byte-for-byte after restoring the restaurant trainer hide flag. It is likewise outside the target-changed member denominator.
+- `scripts_init_new_game` now matches clean Platinum and Renegade byte-for-byte after restoring `FLAG_HIDE_IRON_ISLAND_HOUSE_BYRON` (flag 589). A previous note incorrectly named the restaurant flag. Member 412 is outside the target-changed member denominator.
 - Route 218 Canalave Gate zone-event member 376 now matches the target byte-for-byte. Native code implements the Tea check/consumption and Pal Park Darach battle/reward. Route 218 script member 476 (648 bytes rebuilt vs. 708 target) and Pal Park Lobby script member 479 (2,936 bytes rebuilt vs. 4,048 target) remain different; no emulator validation has been run.
 - Survival Area south house script member 1102 now matches byte-for-byte after removing the incorrect 99-copy TM42 gift and restoring the target Black Belt dialogue. This interaction has not been tested in an emulator.
 - Route 225 house script member 487 now matches byte-for-byte; the resident provides the target free party-healing service with the imported Battle Zone dialogue instead of a Fresh Water gift. This interaction has not been tested in an emulator.
@@ -781,3 +781,9 @@ The full US Rev 0 build succeeds with the postgame GS Ball pickup at Celestic To
 - Built `zone_event.narc` member 200 is byte-identical to the 536-byte target. The two new 19-byte script bodies (member 218 entries 5 and 6) also match their corresponding target bodies exactly.
 - Full US Rev 0 ROM build succeeded; SHA-1 `638eeac604d9f979f7d250c1e44926d1b72c75c9`. Fresh extraction reports changed-NARC identity 6,283/6,492 (96.78%), excluding 32 unavailable target entries. This excludes non-NARC resources and is not overall completion. Audit: `.toolchain/tmp/narc-coverage-after-eterna-beedrill.json`.
 - Existing Eterna Forest Outside script entry 4 (Breeder) and entry 7 (Honey Tree) remain non-identical to target. Runtime testing was not performed.
+
+
+## New-game initializer flag reconciliation
+
+- Restored the target and clean Platinum command at script member 412: set `FLAG_HIDE_IRON_ISLAND_HOUSE_BYRON` (589). The rebuilt 480-byte member matches the target exactly.
+- Full US Rev 0 ROM build succeeded; SHA-1 `725cf4178f9914dcf8c407074c17edbdf28c58d6`. Fresh changed-NARC identity remains 6,283/6,492 (96.78%) because this member is unchanged between clean and target and excluded from the metric. Audit: `.toolchain/tmp/narc-coverage-after-new-game-flag-reversal.json`.

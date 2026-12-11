@@ -15,6 +15,11 @@
     ScriptEntry SnowpointCity_MapSignpost
     ScriptEntry SnowpointCity_GymSignpost
     ScriptEntry SnowpointCity_SailorSSSpiral
+    ScriptEntry SnowpointCity_Unused13
+    ScriptEntry SnowpointCity_Unused14
+    ScriptEntry SnowpointCity_Unused15
+    ScriptEntry SnowpointCity_Unused16
+    ScriptEntry SnowpointCity_IceMaster
     ScriptEntryEnd
 
 SnowpointCity_OnTransition:
@@ -303,6 +308,89 @@ SnowpointCity_Movement_SailorSSSpiralFaceSouth:
 SnowpointCity_Movement_SetInvisible:
     SetInvisible
     EndMovement
+
+SnowpointCity_Unused13:
+    End
+
+SnowpointCity_Unused14:
+    End
+
+SnowpointCity_Unused15:
+    End
+
+SnowpointCity_Unused16:
+    End
+
+SnowpointCity_IceMaster:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckTrainerFlag TRAINER_RENEGADE_1049_HAZEL
+    GoToIfDefeated TRAINER_RENEGADE_1049_HAZEL, SnowpointCity_IceMasterRepeat
+    Message SnowpointCity_Text_Imported_039
+    WaitButton
+    Message SnowpointCity_Text_Imported_040
+    CloseMessage
+    GetPartyCount VAR_RESULT
+    GoToIfNe VAR_RESULT, 1, SnowpointCity_IceMasterInvalidParty
+    GetPartyMonType VAR_0x8004, VAR_0x8005, 0
+    GoToIfEq VAR_0x8004, TYPE_ICE, SnowpointCity_IceMasterReady
+    GoToIfEq VAR_0x8005, TYPE_ICE, SnowpointCity_IceMasterReady
+
+SnowpointCity_IceMasterInvalidParty:
+    Message SnowpointCity_Text_Imported_046
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_IceMasterReady:
+    Message SnowpointCity_Text_Imported_041
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, SnowpointCity_IceMasterDeclined
+    CloseMessage
+    Message SnowpointCity_Text_Imported_042
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1049_HAZEL
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SnowpointCity_IceMasterLost
+    Message SnowpointCity_Text_Imported_043
+    WaitButton
+    SetVar VAR_0x8004, ITEM_ICICLE_PLATE
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SnowpointCity_IceMasterBagFull
+    CallCommonScript CommonScript_AddItemQuantity
+    SetTrainerFlag TRAINER_RENEGADE_1049_HAZEL
+    Message SnowpointCity_Text_Imported_045
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_IceMasterBagFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_IceMasterDeclined:
+    Message SnowpointCity_Text_Imported_046
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_IceMasterRepeat:
+    Message SnowpointCity_Text_Imported_044
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_IceMasterLost:
+    BlackOutFromBattle
+    ReleaseAll
+    End
 
     .balign 4, 0
 SnowpointCity_Movement_PlayerWalkToShip:

@@ -662,3 +662,7 @@ Full US Rev 0 build succeeds with SHA-1 `0653d09d002c55ad1558a34e11446add39d1623
 ## Iron Island Steel-type Master
 
 Added the hidden male Scientist at `(116,505)`, facing south under flag `0x0A27`. The encounter validates one Steel-type Pokémon, uses Renegade trainer 1043 Julian, and grants the Iron Plate after victory. Zone-event member 277 is byte-identical; the full script archive member remains different, and runtime is untested. Full US Rev 0 build SHA-1: `77f8d8d0125d0a431130b7a7747eee06b4bb6f81`. Scoped changed-NARC byte identity: 6,264/6,492 (**96.49%**), not an overall completion percentage; 228 valid mismatches and 32 unavailable target entries remain. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-steel-master.json`.
+
+## Snowpoint City Ice-type Master
+
+Added the hidden Ace Trainer at `(378,220)`, local ID 17 and script slot 17 under flag `0x0A27`. The source requires one Ice-type Pokémon, challenges trainer 1049 Hazel and awards the Icicle Plate. The complete Snowpoint event and script members remain different: the Palmer and temple sequence, additional objects and coordinate triggers are outstanding. The placeholder script slots are not implemented. Runtime is untested. Full US Rev 0 build succeeded; SHA-1 `0911c55696c7b467adbe0de4392f3cff39c96c1d`. Changed-NARC byte identity remains 6,264/6,492 (**96.49%**), with 228 mismatches and 32 unavailable target entries excluded; this is not overall completion. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-ice-final.json`.

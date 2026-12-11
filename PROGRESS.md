@@ -1,3 +1,7 @@
+## Route 206 Cycling Road Südtor: Skriptanordnung
+
+Den Force-Biking-Handler, den On-Frame-Helfer und die beiden Bewegungsdatenblöcke an die Referenzreihenfolge angenähert. Die ersten vier referenzierten Handler-Offsets stimmen jetzt mit dem Ziel überein; `CyclistMessage` liegt weiterhin 11 Bytes später. Skriptmitglied 436 ist trotz gleicher Länge (264/264 Bytes) nicht bytegenau. Der NARC-Wert bleibt **97,40 % (6.323/6.492)**; dieser Teilversuch hat die Zahl exakt passender Mitglieder nicht erhöht. Karten-Skriptarchiv erfolgreich gebaut, Laufzeit ungeprüft. Audit: `.toolchain/tmp/narc-coverage-after-route206-script-order-2.json`.
+
 ## Twinleaf Rival House 2F: Skriptreihenfolge
 
 Die Wii- und PC-Handler stehen jetzt vor den Bewegungsdaten wie in der Referenz. Dadurch stimmt Skriptmitglied 1054 mit 184/184 Bytes bytegenau überein. Die NARC-Byte-Identität beträgt 6.323/6.492 (**97,40 %**); 169 Skriptmitglieder weichen noch ab, 32 ungültige oder nicht verfügbare Zielmitglieder sind ausgeschlossen. Alle verbleibenden Unterschiede liegen in `scr_seq.narc`. Das ist ein NARC-Bytevergleich und kein Gesamtfortschritt der Rekonstruktion. Kartenarchive wurden gebaut; vollständiger ROM-Build und Emulatorprüfung sind ungeprüft. Audit: `.toolchain/tmp/narc-coverage-after-twinleaf-rival-house-script-order.json`.

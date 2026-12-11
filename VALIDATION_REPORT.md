@@ -12,6 +12,8 @@
 
 ## Latest implementation audit
 
+- Route 206 Cycling Road South Gate script member 436 remains 264/264 bytes but is not byte-identical. Moving the force-biking helper/event and movement data aligned the first four referenced handler offsets with the target; the `CyclistMessage` entry remains 11 bytes later. The scoped changed-NARC audit remains 6,323/6,492 (**97.40%**), with 169 differing members and 32 unavailable target entries excluded. This batch did not increase byte-identical member coverage. Map script NARC rebuilt successfully; runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route206-script-order-2.json`.
+
 - Twinleaf Rival House 2F script member 1054 now matches byte-for-byte (184/184 bytes) after moving the Wii and PC handlers before the movement data. The fresh changed-NARC audit is 6,323/6,492 (**97.40%**), with 169 mismatches and 32 unavailable target entries excluded; all remaining mismatches are in `scr_seq.narc`. This is NARC payload identity only. Map archives rebuilt; full-ROM build and emulator behavior remain unverified. Audit: `.toolchain/tmp/narc-coverage-after-twinleaf-rival-house-script-order.json`.
 
 - Reordered the seven movement blocks in the Mt. Coronet 1F South Cyrus scene to match target relative offsets. Script member 223 now matches byte-for-byte. The updated scoped changed-NARC audit is 6,322/6,492 (**97.38%**); 170 members differ and 32 unavailable target entries are excluded. The map/script NARC build succeeded; emulator behavior and a current full-ROM build remain unverified. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-1f-south-order.json`.

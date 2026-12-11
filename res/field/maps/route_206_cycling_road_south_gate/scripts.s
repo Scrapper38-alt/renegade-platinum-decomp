@@ -21,10 +21,6 @@ Route206CyclingRoadSouthGate_OnFrame_TryForceBiking:
     SetVar VAR_MAP_LOCAL_0x03, 1
     End
 
-Route206CyclingRoadSouthGate_ForceBikingInGateOnFrame:
-    SetFlag FLAG_FORCE_BIKING_IN_GATE
-    Return
-
 Route206CyclingRoadSouthGate_CashierM:
     NPCMessage Route206CyclingRoadSouthGate_Text_LearnHowToShiftGears
     End
@@ -41,22 +37,6 @@ Route206CyclingRoadSouthGate_CoordEvent_OnlyCyclists:
     WaitMovement
     ReleaseAll
     End
-
-Route206CyclingRoadSouthGate_ForceBikingInGateCoordEvent:
-    SetFlag FLAG_FORCE_BIKING_IN_GATE
-    SetVar VAR_MAP_LOCAL_0x02, 1
-    ReleaseAll
-    End
-
-    .balign 4, 0
-Route206CyclingRoadSouthGate_Movement_CashierMExclamationMark:
-    EmoteExclamationMark
-    EndMovement
-
-    .balign 4, 0
-Route206CyclingRoadSouthGate_Movement_PlayerWalkSouth:
-    WalkNormalSouth
-    EndMovement
 
 Route206CyclingRoadSouthGate_CoordEvent_ClearFlagForceBikingInGate:
     LockAll
@@ -90,3 +70,24 @@ Route206CyclingRoadSouthGate_GoThroughMtCoronet:
 Route206CyclingRoadSouthGate_CyclistMessage:
     NPCMessage Route206CyclingRoadSouthGate_Text_Imported_005
     End
+
+Route206CyclingRoadSouthGate_ForceBikingInGateCoordEvent:
+    SetFlag FLAG_FORCE_BIKING_IN_GATE
+    SetVar VAR_MAP_LOCAL_0x02, 1
+    ReleaseAll
+    End
+
+
+Route206CyclingRoadSouthGate_ForceBikingInGateOnFrame:
+    SetFlag FLAG_FORCE_BIKING_IN_GATE
+    Return
+
+    .balign 4, 0
+Route206CyclingRoadSouthGate_Movement_CashierMExclamationMark:
+    EmoteExclamationMark
+    EndMovement
+
+    .balign 4, 0
+Route206CyclingRoadSouthGate_Movement_PlayerWalkSouth:
+    WalkNormalSouth
+    EndMovement

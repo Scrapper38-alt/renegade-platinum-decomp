@@ -1,3 +1,7 @@
+## Mt. Coronet 1F Nord, Raum 2: Eisberg-Ruinen-Warp
+
+Die Warp-Freischaltung prüft jetzt die Zielbedingungen: Relicanth und Wailord im Team sowie `FLAG_GALACTIC_LEFT_LAKE_VALOR`. Die bestehende Regi-Ruinen-Zustandsrücksetzung bleibt erhalten. Skriptmitglied 233 stimmt mit 116/116 Bytes bytegenau überein. NARC-Byteidentität: **6.328/6.492 (97,47 %)**; 164 Abweichungen und 32 ungültige oder nicht verfügbare Zielmitglieder bleiben. Karten-Skriptarchiv erfolgreich gebaut; vollständiger ROM-Build und Emulatorprüfung sind offen. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-north-ruins-exact.json`.
+
 ## Route 218 Tor nach Jubelstadt: zehn Dive Balls zum Old Rod
 
 Der Fischer vergibt jetzt zusätzlich zehn Dive Balls mit dem Old Rod und verwendet den vorhandenen Zieltext dazu. Die Routinen wurden in Zielreihenfolge angeordnet; Skriptmitglied 475 stimmt mit 214/214 Bytes bytegenau überein. NARC-Byteidentität: **6.327/6.492 (97,46 %)**; 165 Abweichungen und 32 ungültige oder nicht verfügbare Zielmitglieder bleiben. Karten-Skriptarchiv erfolgreich gebaut; vollständiger ROM-Build und Emulatorprüfung sind offen. Audit: `.toolchain/tmp/narc-coverage-after-route218-diving-balls-exact.json`.

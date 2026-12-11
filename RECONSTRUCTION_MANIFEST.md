@@ -606,3 +606,7 @@ Added the target Game Director object at `(847,572)` under flag `0x0A37`, alongs
 ## Pokémon League Rayquaza rift
 
 Replaced the Game Director stub with a portal flow based on the official SpecialEvents requirements and imported dialogue: it requires postgame completion, checks the Jade Orb (internally `ITEM_COUPON_3`), asks to connect the rift, consumes the Red Chain, and starts a level-70 Rayquaza encounter. A caught Rayquaza hides the portal; an uncaught result leaves it available for another battle. Build succeeded, SHA-1 `fcef4134a59b2270587b6331f328c999ebfa21d5`. Scoped changed-NARC byte identity remains 6,264/6,492 (**96.49%**); the full Pokémon League event and script members remain non-identical. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-pokemon-league-rayquaza.json`.
+
+## Pokémon League event record alignment
+
+Aligned the Game Director and Flying Master records to the target graphics IDs, movement type, and facing direction. Zone-event member 171 now matches the target byte-for-byte. The target uses slot 243 (currently named `OBJ_EVENT_GFX_OVEN_UNUSED` in the source enum) for the roaming Game Director and the Ace Trainer F slot for the Flying Master. Exact event-member coverage rose to 6,265/6,492 (**96.50%**). Full US Rev 0 build succeeded, SHA-1 `6e84f79f925dbc81c531f560e4904c255aa24a2f`. Script member remains non-identical and runtime presentation is untested. Audit: `.toolchain/tmp/narc-coverage-after-pokemon-league-sprite-ids.json`.

@@ -867,3 +867,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Added Dahlia at target coordinates `(882,747)` with target graphics, facing, and hide flag. Her handler waits for all eight Sinnoh badges, then offers trainer 973's level-63 Arcade Star team; victory hides her and uses the imported Frontier farewell text.
 - Sunyshore City event member 149 now matches all 944 target bytes. Full US Rev 0 build succeeded; SHA-1 `02b005034fd4791c19ed4c7710521516701846e1`. Scoped changed-NARC identity is 6,282/6,492 (**96.77%**), with 210 valid mismatches and 32 unavailable target entries excluded. This is not overall game completion. Script/runtime equivalence is unverified. Audit: `.toolchain/tmp/narc-coverage-after-dahlia.json`.
+
+## Latest batch: Snowpoint City temple sequence
+
+- Restored the target Gym Guide and Palmer objects, both hidden Ace Trainers, and all six coordinate-event slots. The temple gate challenge uses Renegade trainers 936 Aran and 937 Nephenee; stage scripts set `VAR_WIFI_FRONTIER_CLEARED` to 1–4. Palmer's postgame state-gated dialogue/battle handler and the existing Hazel Ice Master are present.
+- Zone-event member 164 matches all 760 target bytes. Script entries 13–15 and 18–20 match the target bodies; entries 16 and 21 remain non-identical and their complete target behavior is not established. Runtime is untested.
+- Full US Rev 0 build succeeded; SHA-1 `29d81a00ef8d79d4803fe2a7918a661ea4f6340d`. Fresh changed-NARC byte identity is 6,284/6,492 (**96.80%**), with 208 valid mismatches and 32 unavailable target entries excluded. This does not measure total game completion. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json`.

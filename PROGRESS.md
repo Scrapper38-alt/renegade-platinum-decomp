@@ -2,6 +2,10 @@
 
 Ergänzt das fehlende Crimson-Ribbon-Objekt an `(72,11)` und die drei Koordinationsereignisse. Die Quest-Skripte behandeln Miras Bitte, das Verlassen und Wiederkehren, das Finden des Bands sowie die Level-25-Gabite-Begegnungen. Eventmitglied 273 stimmt vollständig mit 1.112/1.112 Zielbytes überein. Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `7a931dd4ce0053c8188b652717e381ee87d3da57`. Die NARC-Byte-Identität beträgt 6.317/6.492 (**97,30 %**), mit 175 verbleibenden Abweichungen und 32 ausgeschlossenen ungültigen Zielmitgliedern. Mira vergibt nach Fund des Bands TM85; bei voller Tasche bleibt das Bandobjekt verfügbar. Das Map-Skriptmitglied 318 ist 924/960 Bytes und noch nicht bytegenau; Laufzeitverhalten ist ungeprüft.
 
+## Pokémon Mansion: Zimmer der Dienstmädchen
+
+Ergänzt die vier in der Referenz fehlenden Figuren (befreite Maid, gestresste Maid, Jigglypuff und befreite Dame) samt Zieltexten und Sichtbarkeits-Flags. Das Eventmitglied 355 stimmt bytegenau mit der Referenz überein. Die NARC-Byte-Identität beträgt jetzt 6.318/6.492 (**97,32 %**), also eine weitere exakt abgeglichene Archivposition. Der vollständige ROM-Build scheitert derzeit beim unveränderten `src/string_template.c`-MWCC-Aufruf; die Kartenarchive einschließlich `zone_event.narc` und `scr_seq.narc` wurden erzeugt. Die ROM-Datei hat daher noch den SHA-1 des letzten erfolgreichen Builds `7a931dd4ce0053c8188b652717e381ee87d3da57`. Laufzeitverhalten ist ungeprüft. Audit: `.toolchain/tmp/narc-coverage-after-pokemon-mansion-room.json`.
+
 # Reconstruction Progress
 
 ## Fullmoon Island Forest: Latias und Latios

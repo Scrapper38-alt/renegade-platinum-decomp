@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "88f47e5c947f9fad900871a2dbbc22a25346f9d4",
-      "build": "Full US Rev 0 build succeeded after removing the non-target Barry object from Survival Area."
+      "sha1": "7a931dd4ce0053c8188b652717e381ee87d3da57",
+      "build": "Last successful full US Rev 0 build; the latest source changes regenerated map NARCs, but the full build currently stops at the unchanged src/string_template.c MWCC compile."
     }
   },
   "categories": [
@@ -2099,5 +2099,27 @@
     "script_member": 318,
     "target_script_bytes": 960,
     "rebuilt_script_bytes": 924
+  },
+  "latest_pokemon_mansion_maids_room_batch": {
+    "name": "Pokémon Mansion Maid Room NPC restoration",
+    "source_files": [
+      "res/field/maps/pokemon_mansion_maids_room/events.json",
+      "res/field/maps/pokemon_mansion_maids_room/scripts.s"
+    ],
+    "event_member": 355,
+    "event_member_exact": true,
+    "full_rom_build_sha1": "7a931dd4ce0053c8188b652717e381ee87d3da57",
+    "full_rom_build_current": false,
+    "narc_comparison": {
+      "matched_members": 6318,
+      "compared_members": 6492,
+      "percent": 97.32,
+      "mismatched_members": 174,
+      "excluded_unavailable_target_members": 32
+    },
+    "map_narcs_regenerated": true,
+    "runtime_verified": false,
+    "audit": ".toolchain/tmp/narc-coverage-after-pokemon-mansion-room.json",
+    "summary": "Restored four target NPCs with imported dialogue and target visibility flags. Event member 355 is byte-identical. Full ROM linking remains unverified because MWCC fails while compiling unchanged src/string_template.c."
   }
 }

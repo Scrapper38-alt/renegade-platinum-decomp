@@ -5,6 +5,11 @@
     ScriptEntry PokemonMansionMaidsRoom_MaidMiddle
     ScriptEntry PokemonMansionMaidsRoom_MaidEast
     ScriptEntry PokemonMansionMaidsRoom_Bed
+    ScriptEntry PokemonMansionMaidsRoom_FreedMaid
+    ScriptEntry PokemonMansionMaidsRoom_StressedMaid
+    ScriptEntry PokemonMansionMaidsRoom_Dummy6
+    ScriptEntry PokemonMansionMaidsRoom_Jigglypuff
+    ScriptEntry PokemonMansionMaidsRoom_FreedLady
     ScriptEntryEnd
 
 PokemonMansionMaidsRoom_MaidMiddle:
@@ -69,6 +74,32 @@ PokemonMansionMaidsRoom_Rest:
 PokemonMansionMaidsRoom_BedEnd:
     CloseMessage
     ReleaseAll
+    End
+
+PokemonMansionMaidsRoom_FreedMaid:
+    NPCMessage PokemonMansionMaidsRoom_Text_Imported_007
+    End
+
+PokemonMansionMaidsRoom_StressedMaid:
+    NPCMessage PokemonMansionMaidsRoom_Text_Imported_009
+    End
+
+PokemonMansionMaidsRoom_Dummy6:
+    End
+
+PokemonMansionMaidsRoom_Jigglypuff:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    PlayCry SPECIES_JIGGLYPUFF
+    WaitCry
+    Message PokemonMansionMaidsRoom_Text_Imported_008
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PokemonMansionMaidsRoom_FreedLady:
+    NPCMessage PokemonMansionMaidsRoom_Text_Imported_006
     End
 
     .balign 4, 0

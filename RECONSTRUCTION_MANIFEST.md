@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full ROM: US Rev 0 SHA-1 `7a931dd4ce0053c8188b652717e381ee87d3da57`. Scoped changed-NARC byte identity is 6,317/6,492 (97.30%); this measures NARC payload identity only, not overall implementation completion or whole-ROM byte identity. 175 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Wayward Cave 1F event member 273 now matches all 1,112 target bytes; its script behavior and runtime remain unverified.
+Latest successfully built full ROM: US Rev 0 SHA-1 `7a931dd4ce0053c8188b652717e381ee87d3da57`. Current source archives produce 6,318/6,492 comparable changed-NARC members byte-identical (97.32%); 174 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity only, not overall implementation completion or whole-ROM byte identity. Pokémon Mansion Maid Room event member 355 now matches the target exactly. The latest full ROM rebuild is blocked at the unchanged MWCC compile of `src/string_template.c`, though the changed map NARCs were generated. Runtime remains unverified.
 
 ## Fullmoon Island Latias/Latios event
 

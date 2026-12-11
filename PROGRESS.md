@@ -893,3 +893,8 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Added the missing 10th local handler: imported nurse dialogue, fade, fanfare, `HealParty`, and farewell. Its 56-byte command body matches target script ID 10 through `End`; the full `scr_seq.narc` member 329 remains different elsewhere. Event member 282 remains exact.
 - Full US Rev 0 build succeeded; SHA-1 `060f1ae87306f0e27c0aac05e7392c600a79bc30`. Changed-NARC identity remains 6,287/6,492 (**96.84%**) with 205 mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-healer.json`.
+
+## Latest batch: Stark Mountain Room 1 object
+
+- Restored target object local ID 17 at `(6,6)` with the unused oven graphic, west/east movement, flag `0x0A36`, and script ID 3. Zone-event member 256 matches all 636 target bytes.
+- Full US Rev 0 build succeeded; SHA-1 `826ed8bd9614436969881639de6518d0c1e7c396`. Fresh changed-NARC byte identity is 6,288/6,492 (**96.86%**); 204 valid mismatches remain and 32 unavailable target entries are excluded. This is not whole-game completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-stark-mountain-object.json`.

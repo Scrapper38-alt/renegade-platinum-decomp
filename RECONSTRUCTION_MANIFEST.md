@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full ROM: US Rev 0 SHA-1 `060f1ae87306f0e27c0aac05e7392c600a79bc30`. Fresh scoped changed-NARC byte identity is 6,287/6,492 (96.84%); this measures NARC payload identity only, not overall implementation completion. The Eterna Forest Outside events and scripts are included in this build. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified.
+Latest full ROM: US Rev 0 SHA-1 `826ed8bd9614436969881639de6518d0c1e7c396`. Fresh scoped changed-NARC byte identity is 6,288/6,492 (96.86%); this measures NARC payload identity only, not overall implementation completion. The Eterna Forest Outside events and scripts are included in this build. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified.
 
 ## Baseline and references
 
@@ -704,3 +704,8 @@ Restored the target Pokecenter Nurse object at local ID 17 and coordinates `(31,
 ## Iron Island B2F Left healing nurse script
 
 Added the tenth local handler and linked the Nurse object to it. The script displays imported messages 25 and 26, fades out, plays the healing fanfare, calls `HealParty`, and fades back in. The 56-byte command body matches target script ID 10 through `End`. Script member 329 as a whole remains non-identical. Zone-event member 282 still matches all 740 target bytes. Full US Rev 0 build SHA-1: `060f1ae87306f0e27c0aac05e7392c600a79bc30`. Changed-NARC identity remains 6,287/6,492 (**96.84%**), with 205 mismatches. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-healer.json`.
+
+
+## Stark Mountain Room 1 object alignment
+
+Restored the target object at local ID 17 with the unused oven graphic, west/east wandering movement, flag `FLAG_UNK_0x0A36`, script ID 3, and position `(6,6)`. Zone-event member 256 matches all 636 target bytes. Full US Rev 0 build SHA-1: `826ed8bd9614436969881639de6518d0c1e7c396`. Fresh changed-NARC payload identity is 6,288/6,492 (**96.86%**), with 204 valid mismatches and 32 unavailable target entries excluded. This is NARC byte identity, not overall completion. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-stark-mountain-object.json`.

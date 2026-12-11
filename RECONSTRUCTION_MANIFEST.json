@@ -509,9 +509,9 @@
     "narc_comparison": {
       "archives_parsed": 29,
       "archives_with_member_changes": 26,
-      "matched_members": 6287,
+      "matched_members": 6288,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 205,
+      "mismatched_members": 204,
       "excluded_invalid_target_indices": 32,
       "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison; NARC payload identity only."
     },
@@ -526,7 +526,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "060f1ae87306f0e27c0aac05e7392c600a79bc30",
+    "rom_sha1": "826ed8bd9614436969881639de6518d0c1e7c396",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -539,36 +539,31 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "060f1ae87306f0e27c0aac05e7392c600a79bc30",
+    "rom_sha1": "826ed8bd9614436969881639de6518d0c1e7c396",
     "compared_members": 6492,
-    "matched_members": 6287,
-    "mismatched_members": 205,
+    "matched_members": 6288,
+    "mismatched_members": 204,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 96.84,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-iron-island-healer.json",
+    "percent": 96.86,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-stark-mountain-object.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build 060f1ae87306f0e27c0aac05e7392c600a79bc30 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6287,
+    "scope": "Fresh US Rev 0 build 826ed8bd9614436969881639de6518d0c1e7c396 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6288,
     "target_changed_members_compared": 6492,
-    "percent": 96.84,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 205 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.86,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 204 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Iron Island B2F Left nurse healing interaction",
+    "name": "Stark Mountain Room 1 target object",
     "source_files": [
-      "res/field/maps/iron_island_b2f_left_room/events.json",
-      "res/field/maps/iron_island_b2f_left_room/scripts.s"
+      "res/field/maps/stark_mountain_room_1/events.json"
     ],
-    "event_member_282_exact": true,
-    "script_id": 10,
-    "script_body_bytes_through_end": 56,
-    "target_script_body_matches": true,
-    "full_script_member_329_matches": false,
+    "event_member_256_exact": true,
     "runtime_verified": false,
-    "summary": "Added the nurse handler with target dialogue, fade, fanfare, HealParty, and farewell. The 56-byte command body matches target ID 10 through End; the complete scr_seq member still differs."
+    "summary": "Restored target object local ID 17 using OBJ_EVENT_GFX_OVEN_UNUSED, flag 0x0A36, script ID 3, and position (6,6). The 636-byte event member matches exactly."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -1495,5 +1490,35 @@
       "matches_target": true,
       "full_member_matches_target": false
     }
+  },
+  "latest_stark_mountain_room_1_object_batch": {
+    "source_files": [
+      "res/field/maps/stark_mountain_room_1/events.json"
+    ],
+    "event_member": {
+      "archive": "zone_event.narc",
+      "member": 256,
+      "target_bytes": 636,
+      "matches_target": true
+    },
+    "restored_object": {
+      "local_id": 17,
+      "graphics_id": "OBJ_EVENT_GFX_OVEN_UNUSED",
+      "movement_type": "MOVEMENT_TYPE_WANDER_WEST_AND_EAST",
+      "hidden_flag": "FLAG_UNK_0x0A36",
+      "script_id": 3,
+      "x": 6,
+      "z": 6
+    },
+    "runtime_tested": false,
+    "full_rom_rebuilt": true,
+    "rom_sha1": "826ed8bd9614436969881639de6518d0c1e7c396",
+    "narc_identity": {
+      "matched": 6288,
+      "comparable": 6492,
+      "percent": 96.86,
+      "note": "NARC payload identity only, not total game completion."
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-stark-mountain-object.json"
   }
 }

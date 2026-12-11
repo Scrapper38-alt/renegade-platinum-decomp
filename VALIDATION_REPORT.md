@@ -818,3 +818,9 @@ The full US Rev 0 build succeeds with the postgame GS Ball pickup at Celestic To
 - Added the missing tenth native handler. Its 56-byte command body, including `HealParty` and the final `End`, matches target script ID 10 exactly. Script archive member 329 still differs elsewhere.
 - Event member 282 remains byte-identical to target. Full US Rev 0 build succeeded; SHA-1 `060f1ae87306f0e27c0aac05e7392c600a79bc30`. Changed-NARC identity remains 6,287/6,492 (96.84%); the script member remains a mismatch, so the aggregate count did not change. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-healer.json`.
 - Emulator behavior was not tested.
+
+## Stark Mountain Room 1 object alignment
+
+- Restored the target object at local ID 17, position `(6,6)`, with target graphic, movement, flag, and script ID. Zone-event member 256 matches the complete 636-byte target member.
+- Full US Rev 0 build succeeded; SHA-1 `826ed8bd9614436969881639de6518d0c1e7c396`. Fresh changed-NARC identity is 6,288/6,492 (96.86%), with 204 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-stark-mountain-object.json`.
+- Runtime behavior was not tested in an emulator.

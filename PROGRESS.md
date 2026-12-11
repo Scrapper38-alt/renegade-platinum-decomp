@@ -10,7 +10,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `725cf4178f9914dcf8c407074c17edbdf28c58d6`; latest changed-NARC identity is 6,283/6,492 (96.78%), not total completion.
+- Current full US Rev 0 ROM build SHA-1: `29d81a00ef8d79d4803fe2a7918a661ea4f6340d`; latest changed-NARC identity is 6,284/6,492 (96.80%), not total completion.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -728,9 +728,9 @@ Added the hidden Lass at `(47,41)` using the shared Type Master hide flag `0x0A2
 
 Added the hidden male Scientist at `(116,505)`, facing south under flag `0x0A27`. The source validates one Steel-type party member, battles Renegade trainer 1043 Julian (Lucario), and awards the Iron Plate. Zone-event member 277 is byte-identical; the full map script member remains non-identical and runtime behavior is untested. Full US Rev 0 build SHA-1: `77f8d8d0125d0a431130b7a7747eee06b4bb6f81`. Scoped changed-NARC identity is 6,264/6,492 (**96.49%**), with 228 valid mismatches and 32 unavailable target entries excluded. This is not an overall completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-iron-island-steel-master.json`.
 
-## Snowpoint City Ice-type Master
+## Snowpoint City temple event and Ice-type Master
 
-Added the hidden Ace Trainer at `(378,220)`, local ID 17 and script slot 17 under flag `0x0A27`. The source requires one Ice-type Pokémon, challenges trainer 1049 Hazel and awards the Icicle Plate. The complete Snowpoint event and script members remain different: the Palmer and temple sequence, additional objects and coordinate triggers are outstanding. The placeholder script slots are not implemented. Runtime is untested. Full US Rev 0 build succeeded; SHA-1 `0911c55696c7b467adbe0de4392f3cff39c96c1d`. Changed-NARC byte identity remains 6,264/6,492 (**96.49%**), with 228 mismatches and 32 unavailable target entries excluded; this is not overall completion. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-ice-final.json`.
+Restored the Gym Guide and Palmer objects, both hidden Ace Trainer objects, and all six target coordinate-event slots. The temple gate challenge uses Renegade trainers 936 Aran and 937 Nephenee; stage triggers use target variable `VAR_WIFI_FRONTIER_CLEARED`. Palmer has a new state-gated dialogue/battle handler, and the existing Ice Master Hazel event remains at local ID 17. Zone-event member 164 matches all 760 target bytes exactly. Script entries 13–15 and 18–20 match their target bodies; entries 16 and 21 remain non-identical and their complete target behavior is not established. Full US Rev 0 build succeeded; SHA-1 `29d81a00ef8d79d4803fe2a7918a661ea4f6340d`. Changed-NARC identity is 6,284/6,492 (**96.80%**), with 208 mismatches and 32 unavailable target entries excluded. This is NARC byte identity, not overall completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json`.
 
 ## Iron Island Riley exterior battle
 

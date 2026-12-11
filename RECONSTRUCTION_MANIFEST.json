@@ -201,7 +201,7 @@
     },
     {
       "id": "overworld_maps_scripts_and_events",
-      "status": "selected_shop_trade_move_reminder_gift_scripts_added; Battleground_target_event_roster_and_trainer_flows_added; remaining_map_story_and_NPC_reconstruction_open; Eterna_Pokecenter_Idol_Clefairy_and_v1_1_save_migration_added; event_and_text_members_exact; script_bytecode_open; Eterna_Forest_Outside_Beedrill_NPCs_and_dialogue_added;_full_US_Rev_0_build_succeeded;_runtime_test_open",
+      "status": "selected_shop_trade_move_reminder_gift_scripts_added; Battleground_target_event_roster_and_trainer_flows_added; remaining_map_story_and_NPC_reconstruction_open; Eterna_Pokecenter_Idol_Clefairy_and_v1_1_save_migration_added; event_and_text_members_exact; script_bytecode_open; Eterna_Forest_Outside_Beedrill_NPCs_and_dialogue_added;_full_US_Rev_0_build_succeeded;_runtime_test_open; Snowpoint_City_temple_events_and_Palmer_flow_added;_event_member_exact;_scripts_and_runtime_open",
       "evidence": [
         "official Documentation/NPCChanges.txt",
         "official Documentation/TradeChanges.txt",
@@ -330,6 +330,15 @@
             "res/field/maps/eterna_forest_outside/scripts.s"
           ],
           "validation": "Fresh full US Rev 0 build succeeded (SHA-1 638eeac604d9f979f7d250c1e44926d1b72c75c9). Event member 200 matches all 536 target bytes. Script member 218 entries 5 and 6 each match their target 19-byte bodies; entries 4 (Breeder) and 7 (Honey Tree) remain non-identical. Fresh changed-NARC identity is 6283/6492 (96.78%), not overall completion. Runtime not tested."
+        },
+        {
+          "feature": "Snowpoint City temple event and staged Palmer sequence",
+          "source": [
+            "res/field/maps/snowpoint_city/events.json",
+            "res/field/maps/snowpoint_city/scripts.s",
+            "res/text/snowpoint_city.json"
+          ],
+          "validation": "Zone-event member 164 matches all 760 target bytes. Script entries 13–15 and 18–20 match their target bodies; entries 16 and 21 remain non-identical and semantics/runtime are not fully verified. Full US Rev 0 ROM SHA-1 29d81a00ef8d79d4803fe2a7918a661ea4f6340d. Changed-NARC identity 6284/6492 (96.80%), not overall completion."
         }
       ]
     },
@@ -530,22 +539,22 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "725cf4178f9914dcf8c407074c17edbdf28c58d6",
+    "rom_sha1": "29d81a00ef8d79d4803fe2a7918a661ea4f6340d",
     "compared_members": 6492,
-    "matched_members": 6283,
-    "mismatched_members": 209,
+    "matched_members": 6284,
+    "mismatched_members": 208,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 96.78,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-new-game-flag-reversal.json",
+    "percent": 96.8,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build 725cf4178f9914dcf8c407074c17edbdf28c58d6 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6283,
+    "scope": "Fresh US Rev 0 build 29d81a00ef8d79d4803fe2a7918a661ea4f6340d compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6284,
     "target_changed_members_compared": 6492,
-    "percent": 96.78,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 209 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.8,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 208 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "Lost Tower 1F Ghost-type Master",
@@ -1171,8 +1180,8 @@
     "behavior": "Restores the target initializer SetFlag FLAG_HIDE_IRON_ISLAND_HOUSE_BYRON (flag 589). Prior note calling it the restaurant flag was incorrect.",
     "included_in_changed_narc_coverage": false,
     "runtime_tested": false,
-    "rom_sha1": "725cf4178f9914dcf8c407074c17edbdf28c58d6",
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-new-game-flag-reversal.json"
+    "rom_sha1": "29d81a00ef8d79d4803fe2a7918a661ea4f6340d",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json"
   },
   "latest_pal_park_tea_gate_batch": {
     "progression": "Require the Tea key item from Pal Park before entering Canalave City.",
@@ -1348,7 +1357,7 @@
     "runtime_tested": false,
     "full_rom_rebuilt": true,
     "full_rom_build_blocker": null,
-    "last_packaged_rom_sha1": "725cf4178f9914dcf8c407074c17edbdf28c58d6",
+    "last_packaged_rom_sha1": "29d81a00ef8d79d4803fe2a7918a661ea4f6340d",
     "last_scoped_changed_narc_identity": {
       "matched": 6283,
       "comparable": 6492,
@@ -1357,5 +1366,39 @@
     },
     "rom_sha1": "638eeac604d9f979f7d250c1e44926d1b72c75c9",
     "narc_audit": ".toolchain/tmp/narc-coverage-after-eterna-beedrill.json"
+  },
+  "latest_snowpoint_city_temple_batch": {
+    "event_member": {
+      "archive": "zone_event.narc",
+      "member": 164,
+      "target_bytes": 760,
+      "matches_target": true
+    },
+    "script_member": {
+      "archive": "scr_seq.narc",
+      "member": 174,
+      "target_entry_lengths": {
+        "13": 16,
+        "14": 19,
+        "15": 2,
+        "18": 16,
+        "19": 16,
+        "20": 16
+      },
+      "these_entries_match": true,
+      "entries_still_different": [
+        16,
+        21
+      ]
+    },
+    "runtime_tested": false,
+    "rom_sha1": "29d81a00ef8d79d4803fe2a7918a661ea4f6340d",
+    "narc_identity": {
+      "matched": 6284,
+      "comparable": 6492,
+      "percent": 96.8,
+      "note": "NARC payload identity only, not total game completion."
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json"
   }
 }

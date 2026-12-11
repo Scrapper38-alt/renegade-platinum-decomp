@@ -15,11 +15,15 @@
     ScriptEntry SnowpointCity_MapSignpost
     ScriptEntry SnowpointCity_GymSignpost
     ScriptEntry SnowpointCity_SailorSSSpiral
-    ScriptEntry SnowpointCity_Unused13
-    ScriptEntry SnowpointCity_Unused14
+    ScriptEntry SnowpointCity_PalmerStateStart
+    ScriptEntry SnowpointCity_TempleWelcome
     ScriptEntry SnowpointCity_Unused15
-    ScriptEntry SnowpointCity_Unused16
+    ScriptEntry SnowpointCity_TempleStrengthChallenge
     ScriptEntry SnowpointCity_IceMaster
+    ScriptEntry SnowpointCity_PalmerState2
+    ScriptEntry SnowpointCity_PalmerState3
+    ScriptEntry SnowpointCity_PalmerState4
+    ScriptEntry SnowpointCity_PalmerEvent
     ScriptEntryEnd
 
 SnowpointCity_OnTransition:
@@ -309,16 +313,115 @@ SnowpointCity_Movement_SetInvisible:
     SetInvisible
     EndMovement
 
-SnowpointCity_Unused13:
+SnowpointCity_PalmerStateStart:
+    LockAll
+    ScrCmd_29F 1
+    SetVar VAR_WIFI_FRONTIER_CLEARED, 1
+    ReleaseAll
     End
 
-SnowpointCity_Unused14:
+SnowpointCity_TempleWelcome:
+    NPCMessage SnowpointCity_Text_Imported_020
     End
 
 SnowpointCity_Unused15:
     End
 
-SnowpointCity_Unused16:
+SnowpointCity_TempleStrengthChallenge:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message SnowpointCity_Text_Imported_036
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, SnowpointCity_TempleStrengthDeclined
+    CloseMessage
+    Message SnowpointCity_Text_Imported_037
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_0936_ARAN, TRAINER_RENEGADE_0937_NEPHENEE
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SnowpointCity_TempleStrengthLost
+    Message SnowpointCity_Text_Imported_038
+    WaitButton
+    SetFlag FLAG_UNK_0x0A17
+    RemoveObject LOCALID_ACE_TRAINER_SNOW_M_1
+    RemoveObject LOCALID_ACE_TRAINER_SNOW_M_2
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_TempleStrengthDeclined:
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_TempleStrengthLost:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+SnowpointCity_PalmerState2:
+    LockAll
+    ScrCmd_29F 1
+    SetVar VAR_WIFI_FRONTIER_CLEARED, 2
+    ReleaseAll
+    End
+
+SnowpointCity_PalmerState3:
+    LockAll
+    ScrCmd_29F 1
+    SetVar VAR_WIFI_FRONTIER_CLEARED, 3
+    ReleaseAll
+    End
+
+SnowpointCity_PalmerState4:
+    LockAll
+    ScrCmd_29F 1
+    SetVar VAR_WIFI_FRONTIER_CLEARED, 4
+    ReleaseAll
+    End
+
+SnowpointCity_PalmerEvent:
+    GoToIfNe VAR_WIFI_FRONTIER_CLEARED, 4, SnowpointCity_PalmerEventEnd
+    LockAll
+    SetObjectEventPos LOCALID_PALMER, 366, 202
+    AddObject LOCALID_PALMER
+    FacePlayer
+    Message SnowpointCity_Text_Imported_021
+    WaitButton
+    Message SnowpointCity_Text_Imported_022
+    ShowYesNoMenu VAR_RESULT
+    CloseMessage
+    GoToIfEq VAR_RESULT, MENU_YES, SnowpointCity_PalmerEventReady
+    Message SnowpointCity_Text_Imported_024
+    GoTo SnowpointCity_PalmerEventBattle
+SnowpointCity_PalmerEventReady:
+    Message SnowpointCity_Text_Imported_023
+SnowpointCity_PalmerEventBattle:
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_0971_PALMER
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SnowpointCity_PalmerEventLost
+    Message SnowpointCity_Text_Imported_026
+    WaitButton
+    Message SnowpointCity_Text_Imported_029
+    WaitButton
+    Message SnowpointCity_Text_Imported_030
+    WaitButton
+    SetVar VAR_WIFI_FRONTIER_CLEARED, 5
+    SetFlag FLAG_UNK_0x0A0F
+    RemoveObject LOCALID_PALMER
+    CloseMessage
+    ReleaseAll
+    End
+SnowpointCity_PalmerEventLost:
+    Message SnowpointCity_Text_Imported_025
+    WaitButton
+    SetVar VAR_WIFI_FRONTIER_CLEARED, 5
+    RemoveObject LOCALID_PALMER
+    CloseMessage
+    ReleaseAll
+    End
+SnowpointCity_PalmerEventEnd:
     End
 
 SnowpointCity_IceMaster:

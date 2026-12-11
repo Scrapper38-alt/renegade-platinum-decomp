@@ -787,3 +787,10 @@ The full US Rev 0 build succeeds with the postgame GS Ball pickup at Celestic To
 
 - Restored the target and clean Platinum command at script member 412: set `FLAG_HIDE_IRON_ISLAND_HOUSE_BYRON` (589). The rebuilt 480-byte member matches the target exactly.
 - Full US Rev 0 ROM build succeeded; SHA-1 `725cf4178f9914dcf8c407074c17edbdf28c58d6`. Fresh changed-NARC identity remains 6,283/6,492 (96.78%) because this member is unchanged between clean and target and excluded from the metric. Audit: `.toolchain/tmp/narc-coverage-after-new-game-flag-reversal.json`.
+
+
+## Snowpoint City temple sequence
+
+- Zone-event member 164 matches the 760-byte target exactly. The new event records include the target Gym Guide, Palmer placeholder, paired Ace Trainers, and all six target coordinate-event entries.
+- Script entries 13–15 and 18–20 match their target bodies. Entries 16 and 21 differ; script semantics and runtime behavior are not fully verified.
+- Full US Rev 0 build succeeded; SHA-1 `29d81a00ef8d79d4803fe2a7918a661ea4f6340d`. Fresh changed-NARC identity is 6,284/6,492 (96.80%), with 208 valid mismatches and 32 unavailable target entries excluded. This is only NARC payload identity. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json`.

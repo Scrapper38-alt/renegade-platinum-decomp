@@ -2205,5 +2205,28 @@
     "runtime_verified": false,
     "audit": ".toolchain/tmp/narc-coverage-after-grand-lake-lobby.json",
     "summary": "Restored the Black Belt and Hiker guests and corrected the Ace Trainer position. Their imported Electivire/Magmortar dialogue is present. Event member 362 is byte-identical; script member 462 remains partial."
+  },
+  "latest_mt_coronet_1f_south_script_batch": {
+    "name": "Mt. Coronet 1F South Cyrus movement script ordering",
+    "source_files": [
+      "res/field/maps/mt_coronet_1f_south/scripts.s"
+    ],
+    "script_member": 223,
+    "target_script_bytes": 196,
+    "rebuilt_script_bytes": 196,
+    "script_member_exact": true,
+    "full_rom_build_sha1": "7a931dd4ce0053c8188b652717e381ee87d3da57",
+    "full_rom_build_current": false,
+    "narc_comparison": {
+      "matched_members": 6322,
+      "compared_members": 6492,
+      "percent": 97.38,
+      "mismatched_members": 170,
+      "excluded_unavailable_target_members": 32
+    },
+    "map_narcs_regenerated": true,
+    "runtime_verified": false,
+    "audit": ".toolchain/tmp/narc-coverage-after-mt-coronet-1f-south-order.json",
+    "summary": "Reordered the seven Cyrus-scene movement blocks to match target relative offsets. Script member 223 is now byte-identical; full ROM and runtime validation remain outstanding."
   }
 }

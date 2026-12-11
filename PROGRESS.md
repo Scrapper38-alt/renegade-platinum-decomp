@@ -2,6 +2,10 @@
 
 Ergänzt das fehlende Crimson-Ribbon-Objekt an `(72,11)` und die drei Koordinationsereignisse. Die Quest-Skripte behandeln Miras Bitte, das Verlassen und Wiederkehren, das Finden des Bands sowie die Level-25-Gabite-Begegnungen. Eventmitglied 273 stimmt vollständig mit 1.112/1.112 Zielbytes überein. Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `7a931dd4ce0053c8188b652717e381ee87d3da57`. Die NARC-Byte-Identität beträgt 6.317/6.492 (**97,30 %**), mit 175 verbleibenden Abweichungen und 32 ausgeschlossenen ungültigen Zielmitgliedern. Mira vergibt nach Fund des Bands TM85; bei voller Tasche bleibt das Bandobjekt verfügbar. Das Map-Skriptmitglied 318 ist 924/960 Bytes und noch nicht bytegenau; Laufzeitverhalten ist ungeprüft.
 
+## Mt. Coronet 1F Süd: Cyrus-Zwischensequenz
+
+Die sieben Bewegungsblöcke der Cyrus-Szene wurden in die Referenzreihenfolge gebracht; dadurch stimmen die relativen Skriptziele überein. Skriptmitglied 223 ist jetzt bytegenau. Die NARC-Byte-Identität beträgt 6.322/6.492 (**97,38 %**); 170 Mitglieder im Skriptarchiv weichen noch ab. Die Szene wurde nicht im Emulator geprüft. Voll-ROM-Build und Save-Kompatibilität bleiben ungeprüft.
+
 ## Grand Lake Route 213 Lobby: Hotelgäste
 
 Die fehlenden Gäste (Schwarzgurt und Wanderer) wurden ergänzt und die Zielposition des Ass-Trainers korrigiert. Eventmitglied 362 stimmt mit 200/200 Zielbytes überein. Die NARC-Byte-Identität beträgt 6.321/6.492 (**97,37 %**). Skriptmitglied 462 ist 212/312 Bytes und noch nicht exakt; Laufzeit ungeprüft. Der vollständige ROM-Build scheitert weiterhin beim MWCC-Aufruf für `src/string_template.c`; die Kartenarchive wurden erfolgreich gebaut. Audit: `.toolchain/tmp/narc-coverage-after-grand-lake-lobby.json`.

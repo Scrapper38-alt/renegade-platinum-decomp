@@ -30,6 +30,13 @@ MtCoronet1FSouth_CoordEvent_Cyrus:
     End
 
     .balign 4, 0
+MtCoronet1FSouth_Movement_PlayerWatchCyrusWalkToPlayer:
+    WalkOnSpotNormalNorth
+    Delay8 4
+    WalkOnSpotNormalEast
+    EndMovement
+
+    .balign 4, 0
 MtCoronet1FSouth_Movement_CyrusWalkToPlayer:
     WalkNormalSouth 6
     WalkOnSpotNormalWest
@@ -41,24 +48,6 @@ MtCoronet1FSouth_Movement_CyrusWalkOnSpotNorth:
     EndMovement
 
     .balign 4, 0
-MtCoronet1FSouth_Movement_CyrusWalkOnSpotWest:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-MtCoronet1FSouth_Movement_CyrusLeave:
-    Delay8 3
-    WalkNormalWest 10
-    EndMovement
-
-    .balign 4, 0
-MtCoronet1FSouth_Movement_PlayerWatchCyrusWalkToPlayer:
-    WalkOnSpotNormalNorth
-    Delay8 4
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
 MtCoronet1FSouth_Movement_PlayerWalkOnSpotNorthEast:
     Delay8 3
     WalkOnSpotNormalNorth
@@ -67,9 +56,20 @@ MtCoronet1FSouth_Movement_PlayerWalkOnSpotNorthEast:
     EndMovement
 
     .balign 4, 0
+MtCoronet1FSouth_Movement_CyrusWalkOnSpotWest:
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
 MtCoronet1FSouth_Movement_PlayerMoveAsideAndWatchCyrusLeave:
     WalkNormalSouth
     WalkOnSpotNormalNorth
     Delay8 2
     WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
+MtCoronet1FSouth_Movement_CyrusLeave:
+    Delay8 3
+    WalkNormalWest 10
     EndMovement

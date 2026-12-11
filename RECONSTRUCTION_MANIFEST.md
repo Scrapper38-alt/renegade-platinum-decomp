@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest successfully built full ROM: US Rev 0 SHA-1 `7a931dd4ce0053c8188b652717e381ee87d3da57`. Current source archives produce 6,321/6,492 comparable changed-NARC members byte-identical (97.37%); 171 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity only, not overall implementation completion or whole-ROM byte identity. Pokémon Mansion Maid Room event member 355, Route 212 North event member 353, Old Chateau Dining Room event member 285, and Grand Lake Route 213 Lobby event member 362 match the target exactly. The Old Chateau Dining Room script member 333 is only 152/468 bytes and the Grand Lake Lobby script member 462 is 212/312 bytes. The latest full ROM rebuild is blocked at the unchanged MWCC compile of `src/string_template.c`, though the changed map NARCs were generated. Runtime remains unverified.
+Latest successfully built full ROM: US Rev 0 SHA-1 `7a931dd4ce0053c8188b652717e381ee87d3da57`. Current source archives produce 6,322/6,492 comparable changed-NARC members byte-identical (97.38%); 170 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity only, not overall implementation completion or whole-ROM byte identity. All comparable changed `zone_event.narc` members now match the target; the remaining mismatches are in `scr_seq.narc`. Mt. Coronet 1F South script member 223 now matches after reordering the Cyrus-scene movement blocks. Full ROM rebuild and runtime remain unverified.
 
 ## Fullmoon Island Latias/Latios event
 

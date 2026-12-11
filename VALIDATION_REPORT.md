@@ -732,3 +732,8 @@ Matched the target's object records: Clowns 1 and 2 are retained as zeroed place
 ## Latest native build and NARC audit
 
 Professor Oak's postgame legendary quest menu and the Route 220 Lugia portal compile in a full US Rev 0 build. ROM SHA-1: `f6b6607a83184ada0bfcda65207fd3b5149ce7bd`. The latest audit found 6,277 byte-identical members out of 6,492 comparable changed NARC members (96.69%); 215 valid changed members differ and 32 invalid or unavailable target indices were excluded. The Route 220 event member 446 matches exactly. Oak's script and Lugia script behavior have not been tested in an emulator; the new Lugia script member has no direct target index because the archive member counts differ. Audit: `.toolchain/tmp/narc-coverage-after-oak-quests.json`.
+
+
+## Celestic GS Ball batch
+
+The full US Rev 0 build succeeds with the postgame GS Ball pickup at Celestic Town Cave. Build SHA-1: `de24cc3bcfbc7d71df2f4fd673250005d502afaa`. Changed-NARC payload identity remains 6,277/6,492 (96.69%), excluding 32 invalid or unavailable target members; the script member remains different and no emulator behavior was checked. Audit: `.toolchain/tmp/narc-coverage-after-gs-ball.json`.

@@ -649,3 +649,8 @@ Added the postgame Oak dialogue menu for Pokédex, legendary information, and qu
 ## Route 220 Lugia portal
 
 Added the postgame portal requiring Silver Wing plus Articuno, Zapdos, and Moltres in the party, followed by a level-70 Lugia battle. The portal hides after capture. Route 220 event member 446 is byte-identical to target. The rebuilt script archive's extra entries prevent a direct valid target-index comparison for its new member. Full US Rev 0 build SHA-1: `f6b6607a83184ada0bfcda65207fd3b5149ce7bd`. Latest scoped changed-NARC byte identity: 6,277/6,492 (**96.69%**), with 215 valid mismatches and 32 unavailable target entries excluded. This is not overall game completion. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-oak-quests.json`.
+
+
+## GS Ball at the Celestic shrine
+
+The postgame Celestic cave painting now awards one GS Ball (`ITEM_SEAL_BAG`) using the existing shining-sphere dialogue and one-time flag `0x0A3C`. Event member 428 is unchanged and remains byte-identical; script member 1095 differs from target. Full US Rev 0 build SHA-1: `de24cc3bcfbc7d71df2f4fd673250005d502afaa`. Scoped changed-NARC identity remains 6,277/6,492 (**96.69%**); 215 valid mismatches and 32 unavailable target entries are excluded. This is not a total implementation percentage. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-gs-ball.json`.

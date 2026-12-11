@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "f6b6607a83184ada0bfcda65207fd3b5149ce7bd",
-      "build": "Full US Rev 0 build succeeded after adding Professor Oak’s postgame legendary quest menu and the Route 220 Lugia portal."
+      "sha1": "de24cc3bcfbc7d71df2f4fd673250005d502afaa",
+      "build": "Full US Rev 0 build succeeded after reconstructing the Route 220 Lugia portal, Professor Oak legendary quest rewards, and postgame GS Ball pickup."
     }
   },
   "categories": [
@@ -492,16 +492,16 @@
     "invalid_or_unavailable_target_indices_excluded": 32,
     "matched_members": 6277,
     "mismatched_members": 215,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-oak-quests.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-gs-ball.json",
     "percent": 96.69,
-    "rom_sha1": "f6b6607a83184ada0bfcda65207fd3b5149ce7bd"
+    "rom_sha1": "de24cc3bcfbc7d71df2f4fd673250005d502afaa"
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
     "limitations": "NARC payload byte identity only, not overall implementation completion. 215 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility.",
     "matched_members": 6277,
     "percent": 96.69,
-    "scope": "Fresh US Rev 0 build f6b6607a83184ada0bfcda65207fd3b5149ce7bd compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "scope": "Fresh US Rev 0 build de24cc3bcfbc7d71df2f4fd673250005d502afaa compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
     "target_changed_members_compared": 6492
   },
   "latest_source_batch": {
@@ -1243,5 +1243,21 @@
     "runtime_tested": false,
     "rom_sha1": "f6b6607a83184ada0bfcda65207fd3b5149ce7bd",
     "narc_audit": ".toolchain/tmp/narc-coverage-after-oak-quests.json"
+  },
+  "latest_gs_ball_batch": {
+    "source_map": "CELESTIC_TOWN_CAVE",
+    "behavior": "After game completion, examining the Celestic cave painting awards the one-time GS Ball (ITEM_SEAL_BAG), using the existing shining-sphere text and flag 0x0A3C.",
+    "event_member": {
+      "member": 428,
+      "matches_target": true,
+      "event_data_unchanged": true
+    },
+    "script_member": {
+      "member": 1095,
+      "matches_target": false
+    },
+    "runtime_tested": false,
+    "rom_sha1": "de24cc3bcfbc7d71df2f4fd673250005d502afaa",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-gs-ball.json"
   }
 }

@@ -12,8 +12,27 @@
 CelesticTownCave_Painting:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
+    GoToIfSet FLAG_GAME_COMPLETED, CelesticTownCave_CheckForGSBall
     GoToIfSet FLAG_ARRESTED_CHARON_STARK_MOUNTAIN, CelesticTownCave_PaintingCynthia
     GoTo CelesticTownCave_ExaminePainting
+    End
+
+CelesticTownCave_CheckForGSBall:
+    GoToIfSet FLAG_UNK_0x0A3C, CelesticTownCave_ExaminePainting
+    BufferPlayerName 0
+    Message CelesticTownCave_Text_PlayerExaminedPainting
+    SetVar VAR_0x8004, ITEM_SEAL_BAG
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, CelesticTownCave_GSBallBagIsFull
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag FLAG_UNK_0x0A3C
+    GoTo CelesticTownCave_ExaminePainting
+    End
+
+CelesticTownCave_GSBallBagIsFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
     End
 
 CelesticTownCave_ExaminePainting:

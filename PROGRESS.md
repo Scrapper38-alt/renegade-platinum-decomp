@@ -815,3 +815,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Added a postgame Oak menu for Pokédex and legendary information. His quest branch awards the Silver Wing after the Kanto birds are in the party and the Rainbow Wing after the Johto beasts are in the party, with one-time reward flags.
 - Added the Route 220 Lugia portal. It requires the Silver Wing and all three Kanto birds, starts a level-70 Lugia battle, and removes the portal after capture. The Route 220 event member 446 matches the target byte-for-byte. The script archive has differing member counts, so the new script at build member 1125 has no valid direct target index.
 - Full US Rev 0 build succeeded. ROM SHA-1: `f6b6607a83184ada0bfcda65207fd3b5149ce7bd`. The latest NARC audit reports 6,277/6,492 comparable changed members byte-identical (**96.69%**), with 215 valid mismatches and 32 unavailable target entries excluded. This is a byte-identity measure for changed NARC data, not the percentage of the game reconstructed. Oak's script and runtime behavior remain unverified in an emulator. Audit: `.toolchain/tmp/narc-coverage-after-oak-quests.json`.
+
+
+## Latest batch: GS Ball at the Celestic shrine
+
+- After game completion, checking the Celestic cave painting now grants one GS Ball (`ITEM_SEAL_BAG`) once, reusing the text describing the shining sphere and flag `0x0A3C`. This is the prerequisite item for the documented Celebi sequence.
+- The full US Rev 0 build succeeded. ROM SHA-1: `de24cc3bcfbc7d71df2f4fd673250005d502afaa`. Latest changed-NARC payload identity remains 6,277/6,492 (**96.69%**), with 215 valid mismatches and 32 unavailable target entries excluded; this does not represent whole-game completion. Celestic event member 428 matches; script member 1095 differs. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-gs-ball.json`.

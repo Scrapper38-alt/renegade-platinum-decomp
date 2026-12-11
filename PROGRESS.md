@@ -1,5 +1,10 @@
 # Reconstruction Progress
 
+## Route 216: Straßensperre nach Route 217
+
+- Zwei Arbeiter mit Zielpositionen, Flag und Dialogen für die Wetter-Sperre hinzugefügt. Eventmitglied 369 ist exakt: 668/668 Bytes. Scriptmitglied 469 bleibt geringfügig verschieden; Laufzeitverhalten ist nicht im Emulator geprüft.
+- Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `cdf02c258c199815aa3caa540c3acea3a2448f55`. Scoped NARC-Byte-Identität: 6.298/6.492 (**97,01 %**), 194 gültige Zielmitglieder unterscheiden sich, 32 ungültige oder nicht verfügbare Zielindizes ausgeschlossen. Audit: `.toolchain/tmp/narc-coverage-after-route216-workers.json`.
+
 ## Twinleaf Rival House: Palmer
 
 - Palmers Objekt samt Zielposition und Sichtbarkeitsflag ergänzt. Die Mutter erhält den Text für Palmers Anwesenheit; Palmers Begrüßung ist als native NPC-Interaktion eingebunden. Eventmitglied 391 ist exakt: 104/104 Bytes. Scriptmitglied 1053 bleibt abweichend; Laufzeitverhalten ist nicht im Emulator geprüft.
@@ -35,7 +40,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `0f93004ac866929ce6a7d95d0ca52ad0b422ecca`; latest changed-NARC identity is 6,297/6,492 (97.00%), a scoped byte-identity metric, not total completion. There are 195 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-palmer-home.json`.
+- Current full US Rev 0 ROM build SHA-1: `cdf02c258c199815aa3caa540c3acea3a2448f55`; latest changed-NARC identity is 6,298/6,492 (97.01%), a scoped byte-identity metric, not total completion. There are 194 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-route216-workers.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 

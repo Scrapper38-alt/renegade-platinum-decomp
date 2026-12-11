@@ -539,46 +539,46 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "0f93004ac866929ce6a7d95d0ca52ad0b422ecca",
+    "rom_sha1": "cdf02c258c199815aa3caa540c3acea3a2448f55",
     "compared_members": 6492,
-    "matched_members": 6297,
-    "mismatched_members": 195,
+    "matched_members": 6298,
+    "mismatched_members": 194,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.0,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-palmer-home.json",
+    "percent": 97.01,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route216-workers.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build 0f93004ac866929ce6a7d95d0ca52ad0b422ecca compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6297,
+    "scope": "Fresh US Rev 0 build cdf02c258c199815aa3caa540c3acea3a2448f55 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6298,
     "target_changed_members_compared": 6492,
-    "percent": 97.0,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 195 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.01,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 194 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Twinleaf Rival House Palmer",
+    "name": "Route 216 weather roadblock workers",
     "source_files": [
-      "res/field/maps/twinleaf_town_rival_house_1f/events.json",
-      "res/field/maps/twinleaf_town_rival_house_1f/scripts.s"
+      "res/field/maps/route_216/events.json",
+      "res/field/maps/route_216/scripts.s"
     ],
-    "zone_event_archive_member": 391,
-    "zone_event_target_bytes": 104,
-    "zone_event_rebuilt_bytes": 104,
+    "zone_event_archive_member": 369,
+    "zone_event_target_bytes": 668,
+    "zone_event_rebuilt_bytes": 668,
     "zone_event_member_exact": true,
-    "script_archive_member": 1053,
-    "script_target_bytes": 197,
-    "script_rebuilt_bytes": 244,
+    "script_archive_member": 469,
+    "script_target_bytes": 125,
+    "script_rebuilt_bytes": 128,
     "script_member_exact": false,
-    "full_rom_build_sha1": "0f93004ac866929ce6a7d95d0ca52ad0b422ecca",
+    "full_rom_build_sha1": "cdf02c258c199815aa3caa540c3acea3a2448f55",
     "narc_comparison": {
-      "matched_members": 6297,
+      "matched_members": 6298,
       "compared_members": 6492,
-      "percent": 97.0,
-      "mismatched_members": 195
+      "percent": 97.01,
+      "mismatched_members": 194
     },
     "runtime_verified": false,
-    "summary": "Added Palmer at his target coordinates behind the Rival Left Home flag and added the Palmer greeting and mother's at-home dialogue branch. Event member 391 is byte-identical; script member 1053 remains non-identical."
+    "summary": "Added both Route 216 workers with target graphics, coordinates, shared hide flag, and target messages. Event member 369 is byte-identical; script member 469 remains a few bytes different."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",

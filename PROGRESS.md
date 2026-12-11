@@ -909,3 +909,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Removed seven Rock Smash objects and the Strength Boulder; target zone-event member 208 contains no object events and now matches all 172 target bytes.
 - Full US Rev 0 build succeeded; SHA-1 `3e255c9cac44201781d0457accf31ce991ce61e8`. Fresh changed-NARC identity is 6,290/6,492 (**96.89%**), with 202 valid mismatches and 32 unavailable target entries excluded. This is not a whole-game completion percentage. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-outside-south.json`.
+
+
+## Latest batch: Route 204 North Youngster position
+
+- Moved the existing Youngster to `(177,695)`; his full target event record now matches. Zone-event member 332 still differs because three target object records are absent.
+- Full US Rev 0 build succeeded; SHA-1 `f9e8839f7c0872dd5d138e3f3af7357ffa87f3c9`. Fresh changed-NARC identity remains 6,290/6,492 (**96.89%**), with 202 valid mismatches and 32 unavailable target entries excluded. This remains a scoped byte-identity metric, not whole-game completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-204-north-youngster.json`.

@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full ROM: US Rev 0 SHA-1 `3e255c9cac44201781d0457accf31ce991ce61e8`. Fresh scoped changed-NARC byte identity is 6,290/6,492 (96.89%); this measures NARC payload identity only, not overall implementation completion. 202 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. The Eterna Forest Outside events and scripts are included in this build. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified.
+Latest full ROM: US Rev 0 SHA-1 `f9e8839f7c0872dd5d138e3f3af7357ffa87f3c9`. Fresh scoped changed-NARC byte identity is 6,290/6,492 (96.89%); this measures NARC payload identity only, not overall implementation completion. 202 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. The Eterna Forest Outside events and scripts are included in this build. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified.
 
 ## Baseline and references
 
@@ -719,3 +719,8 @@ Added the target Nurse at `(249,912)` and inserted its healing handler as local 
 ## Mt. Coronet Outside South event cleanup
 
 Removed the seven Rock Smash objects and Strength Boulder from `mt_coronet_outside_south/events.json`. The reference map has no object records; zone-event member 208 now matches all 172 target bytes. Full US Rev 0 build SHA-1: `3e255c9cac44201781d0457accf31ce991ce61e8`. Fresh changed-NARC identity is 6,290/6,492 (**96.89%**), with 202 valid mismatches and 32 unavailable target entries excluded. This is NARC byte identity, not overall completion. Runtime behavior is untested. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-outside-south.json`.
+
+
+## Route 204 North Youngster position
+
+Moved the existing Youngster to the target coordinates `(177,695)`. His complete object record now matches target member 332; the full zone-event member remains different because three target object records are still absent. Full US Rev 0 build SHA-1: `f9e8839f7c0872dd5d138e3f3af7357ffa87f3c9`. Changed-NARC identity remains 6,290/6,492 (**96.89%**), with 202 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-route-204-north-youngster.json`.

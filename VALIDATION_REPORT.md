@@ -830,3 +830,5 @@ The full US Rev 0 build succeeds with the postgame GS Ball pickup at Celestic To
 - Added the Nurse object and 56-byte healing routine at target script ID 5; moved the Honey Tree handler to target ID 6. The 56-byte Nurse body matches target through `End`. Event member 378 matches all 768 target bytes. Script member 478 still differs elsewhere.
 - Full US Rev 0 build succeeded; SHA-1 `93dac9c292e3fd783d3aadc1ac6e882ddeeca312`. Fresh changed-NARC identity is 6,289/6,492 (96.87%), with 203 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route-221-nurse.json`.
 - Emulator behavior was not tested.
+
+- Route 204 North object index 4 now matches the target's complete Youngster record at `(177,695)`. Member 332 remains different because the target has three additional object records; this coordinate-only correction did not change the aggregate. Latest build SHA-1 is `f9e8839f7c0872dd5d138e3f3af7357ffa87f3c9`; the scoped NARC metric remains 6,290/6,492 (96.89%). Audit: `.toolchain/tmp/narc-coverage-after-route-204-north-youngster.json`.

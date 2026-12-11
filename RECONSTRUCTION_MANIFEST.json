@@ -526,7 +526,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "3e255c9cac44201781d0457accf31ce991ce61e8",
+    "rom_sha1": "f9e8839f7c0872dd5d138e3f3af7357ffa87f3c9",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -539,40 +539,49 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "3e255c9cac44201781d0457accf31ce991ce61e8",
+    "rom_sha1": "f9e8839f7c0872dd5d138e3f3af7357ffa87f3c9",
     "compared_members": 6492,
     "matched_members": 6290,
     "mismatched_members": 202,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 96.89,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-mt-coronet-outside-south.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route-204-north-youngster.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build 3e255c9cac44201781d0457accf31ce991ce61e8 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "scope": "Fresh US Rev 0 build f9e8839f7c0872dd5d138e3f3af7357ffa87f3c9 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
     "matched_members": 6290,
     "target_changed_members_compared": 6492,
     "percent": 96.89,
     "limitations": "NARC payload byte identity only, not overall implementation completion. 202 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Mt. Coronet Outside South event cleanup",
+    "name": "Route 204 North Youngster position alignment",
     "source_files": [
-      "res/field/maps/mt_coronet_outside_south/events.json"
+      "res/field/maps/route_204_north/events.json"
     ],
-    "event_member_208_exact": true,
-    "removed_object_events": 8,
-    "full_rom_build_sha1": "3e255c9cac44201781d0457accf31ce991ce61e8",
-    "changed_narc_members": {
+    "zone_event_member": 332,
+    "youngster_target_position": [
+      177,
+      695
+    ],
+    "youngster_source_position": [
+      177,
+      695
+    ],
+    "youngster_record_exact": true,
+    "member_exact": false,
+    "unresolved_target_objects": 3,
+    "full_rom_build_sha1": "f9e8839f7c0872dd5d138e3f3af7357ffa87f3c9",
+    "narc_comparison": {
       "matched_members": 6290,
-      "target_changed_members_compared": 6492,
+      "compared_members": 6492,
       "percent": 96.89,
-      "mismatched_members": 202,
-      "excluded_invalid_target_indices": 32
+      "mismatched_members": 202
     },
     "runtime_verified": false,
-    "summary": "Removed the seven Rock Smash objects and Strength Boulder; reference event member 208 contains no object records and now matches all 172 bytes."
+    "summary": "Moved the existing Youngster to the target coordinates. His full 32-byte event record now matches. The map member still differs because three target object records remain unimplemented."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -1578,5 +1587,32 @@
     },
     "runtime_verified": false,
     "summary": "Removed the seven Rock Smash objects and Strength Boulder; reference event member 208 contains no object records and now matches all 172 bytes."
+  },
+  "latest_route_204_north_youngster_batch": {
+    "name": "Route 204 North Youngster position alignment",
+    "source_files": [
+      "res/field/maps/route_204_north/events.json"
+    ],
+    "zone_event_member": 332,
+    "youngster_target_position": [
+      177,
+      695
+    ],
+    "youngster_source_position": [
+      177,
+      695
+    ],
+    "youngster_record_exact": true,
+    "member_exact": false,
+    "unresolved_target_objects": 3,
+    "full_rom_build_sha1": "f9e8839f7c0872dd5d138e3f3af7357ffa87f3c9",
+    "narc_comparison": {
+      "matched_members": 6290,
+      "compared_members": 6492,
+      "percent": 96.89,
+      "mismatched_members": 202
+    },
+    "runtime_verified": false,
+    "summary": "Moved the existing Youngster to the target coordinates. His full 32-byte event record now matches. The map member still differs because three target object records remain unimplemented."
   }
 }

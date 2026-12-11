@@ -10,8 +10,9 @@
 
 ## Latest implementation audit
 
-- Latest full US Rev 0 build succeeds with SHA-1 `05e1bba5c9c91f984717a64653c1de489140789d`. The scoped NARC audit matches 6,269/6,492 (**96.57%**) valid target-changed members; 223 mismatches and 32 unavailable target members remain. This is a byte-identity metric for changed NARC payloads, not an overall reconstruction or gameplay completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-socialite.json`.
-- Solaceon Northeast House event member 417 now matches the target byte-for-byte. Script member 1082 remains non-identical; its party-dependent Socialite interaction has not been emulator-tested.
+- Latest full US Rev 0 build succeeds with SHA-1 `71b8b1883d5036ac48399e999578d52f58ef0243`. The scoped NARC audit matches 6,270/6,492 (**96.58%**) valid target-changed members; 222 mismatches and 32 unavailable target members remain. This is a byte-identity metric for changed NARC payloads, not an overall reconstruction or gameplay completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-regigigas-npcs.json`.
+- Snowpoint Temple B5F event member 272 now matches the target byte-for-byte. Script member 270 remains non-identical; the Maylene/Candice and Regigigas event flow has not been emulator-tested.
+- Solaceon Northeast House event member 417 matches the target byte-for-byte. Script member 1082 remains non-identical; its party-dependent Socialite interaction has not been emulator-tested.
 
 ## Important limitations
 

@@ -5,7 +5,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `05e1bba5c9c91f984717a64653c1de489140789d`.
+- Current full US Rev 0 ROM build SHA-1: `71b8b1883d5036ac48399e999578d52f58ef0243`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -779,3 +779,8 @@ Matched the target's object records: Clowns 1 and 2 are retained as zeroed place
 ## Solaceon Northeast House wish Socialite
 
 Added the target Socialite at `(2,3)` and reconstructed her party check for Ponyta, Rapidash, Moltres, Quilava, Infernape, Magmar, Slugma, or Magmortar. A match triggers the imported response, Jirachi cry, and completion flag; the target contains no Jirachi gift command. Event member 417 now matches byte-for-byte. Script member 1082 remains different, and the interaction has not been tested in an emulator. Full US Rev 0 build succeeded; SHA-1 `05e1bba5c9c91f984717a64653c1de489140789d`. Scoped changed-NARC byte identity is 6,269/6,492 (**96.57%**), with 223 valid mismatches and 32 unavailable target entries excluded. This archive metric is not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-socialite.json`.
+
+
+## Snowpoint Temple B5F Maylene and Candice event
+
+Added the target Maylene and Candice records and the coordinate trigger around Regigigas. Zone-event member 272 now matches the target byte-for-byte, including both hidden flags, script slots, positions, and the raw target variable `0x4054` (represented by the upstream enum alias `VAR_UNDERGROUND_ITEMS_GIVEN_AWAY`). Their dialogue handlers and the party check/Regigigas trigger are source-implemented, but script member 270 still differs from the target and runtime behavior is untested. Full US Rev 0 build succeeded; SHA-1 `71b8b1883d5036ac48399e999578d52f58ef0243. Scoped changed-NARC byte identity is 6,270/6,492 (**96.58%**), with 222 valid mismatches and 32 unavailable target entries excluded. This is not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-regigigas-npcs.json`.

@@ -5,6 +5,9 @@
 
     ScriptEntry SnowpointTempleB5F_OnLoad
     ScriptEntry SnowpointTempleB5F_Regigigas
+    ScriptEntry SnowpointTempleB5F_Maylene
+    ScriptEntry SnowpointTempleB5F_Candice
+    ScriptEntry SnowpointTempleB5F_CoordEvent
     ScriptEntryEnd
 
 SnowpointTempleB5F_OnLoad:
@@ -68,6 +71,23 @@ SnowpointTempleB5F_RegigigasDisappeared:
 SnowpointTempleB5F_BlackOut:
     BlackOutFromBattle
     ReleaseAll
+    End
+
+SnowpointTempleB5F_Maylene:
+    NPCMessage SnowpointTempleB5F_Text_Imported_004
+    End
+
+SnowpointTempleB5F_Candice:
+    NPCMessage SnowpointTempleB5F_Text_Imported_005
+    End
+
+SnowpointTempleB5F_CoordEvent:
+    GoToIfEq 0x4054, 1, SnowpointTempleB5F_CoordEventEnd
+    CheckHasAllLegendaryTitansInParty VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SnowpointTempleB5F_CoordEventEnd
+    SetVar 0x4054, 1
+    Call SnowpointTempleB5F_Regigigas
+SnowpointTempleB5F_CoordEventEnd:
     End
 
     .balign 4, 0

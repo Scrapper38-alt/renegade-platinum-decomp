@@ -52,37 +52,6 @@ SolaceonTownNortheastHouse_WishSocialite:
     ReleaseAll
     End
 
-SolaceonTownNortheastHouse_WishSocialitePonyta:
-    Message SolaceonTownNortheastHouse_Text_Imported_003
-    GoTo SolaceonTownNortheastHouse_WishSocialiteShowedPokemon
-
-SolaceonTownNortheastHouse_WishSocialiteRapidash:
-    Message SolaceonTownNortheastHouse_Text_Imported_004
-    GoTo SolaceonTownNortheastHouse_WishSocialiteShowedPokemon
-
-SolaceonTownNortheastHouse_WishSocialiteMagmar:
-    Message SolaceonTownNortheastHouse_Text_Imported_005
-    GoTo SolaceonTownNortheastHouse_WishSocialiteShowedPokemon
-
-SolaceonTownNortheastHouse_WishSocialiteMoltres:
-    Message SolaceonTownNortheastHouse_Text_Imported_006
-    GoTo SolaceonTownNortheastHouse_WishSocialiteShowedPokemon
-
-SolaceonTownNortheastHouse_WishSocialiteQuilava:
-    Message SolaceonTownNortheastHouse_Text_Imported_007
-    GoTo SolaceonTownNortheastHouse_WishSocialiteShowedPokemon
-
-SolaceonTownNortheastHouse_WishSocialiteSlugma:
-    Message SolaceonTownNortheastHouse_Text_Imported_008
-    GoTo SolaceonTownNortheastHouse_WishSocialiteShowedPokemon
-
-SolaceonTownNortheastHouse_WishSocialiteInfernape:
-    Message SolaceonTownNortheastHouse_Text_Imported_009
-    GoTo SolaceonTownNortheastHouse_WishSocialiteShowedPokemon
-
-SolaceonTownNortheastHouse_WishSocialiteMagmortar:
-    Message SolaceonTownNortheastHouse_Text_Imported_010
-
 SolaceonTownNortheastHouse_WishSocialiteShowedPokemon:
     Message SolaceonTownNortheastHouse_Text_Imported_011
     CloseMessage
@@ -99,6 +68,45 @@ SolaceonTownNortheastHouse_WishSocialiteShowedPokemon:
     SetFlag 0x08DB
     ReleaseAll
     End
+
+SolaceonTownNortheastHouse_WishSocialitePonyta:
+    Message SolaceonTownNortheastHouse_Text_Imported_003
+    GoTo SolaceonTownNortheastHouse_WishSocialiteShowedPokemon
+
+SolaceonTownNortheastHouse_WishSocialiteRapidash:
+    Message SolaceonTownNortheastHouse_Text_Imported_004
+    GoTo SolaceonTownNortheastHouse_WishSocialiteShowedPokemon
+
+SolaceonTownNortheastHouse_WishSocialiteMoltres:
+    Message SolaceonTownNortheastHouse_Text_Imported_006
+    GoTo SolaceonTownNortheastHouse_WishSocialiteShowedPokemon
+
+SolaceonTownNortheastHouse_WishSocialiteQuilava:
+    Message SolaceonTownNortheastHouse_Text_Imported_007
+    GoTo SolaceonTownNortheastHouse_WishSocialiteShowedPokemon
+
+SolaceonTownNortheastHouse_WishSocialiteInfernape:
+    Message SolaceonTownNortheastHouse_Text_Imported_009
+    GoTo SolaceonTownNortheastHouse_WishSocialiteShowedPokemon
+
+SolaceonTownNortheastHouse_WishSocialiteReject:
+    Message SolaceonTownNortheastHouse_Text_Imported_012
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SolaceonTownNortheastHouse_WishSocialiteMagmar:
+    Message SolaceonTownNortheastHouse_Text_Imported_005
+    GoTo SolaceonTownNortheastHouse_WishSocialiteReject
+
+SolaceonTownNortheastHouse_WishSocialiteSlugma:
+    Message SolaceonTownNortheastHouse_Text_Imported_008
+    GoTo SolaceonTownNortheastHouse_WishSocialiteReject
+
+SolaceonTownNortheastHouse_WishSocialiteMagmortar:
+    Message SolaceonTownNortheastHouse_Text_Imported_010
+    GoTo SolaceonTownNortheastHouse_WishSocialiteReject
 
 SolaceonTownNortheastHouse_WishSocialiteAlreadyHelped:
     Message SolaceonTownNortheastHouse_Text_Imported_014

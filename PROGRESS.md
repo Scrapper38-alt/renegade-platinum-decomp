@@ -1,3 +1,7 @@
+## Solaceon Northeast House: Jirachi wish script exact
+
+Reordered the wish sequence and species-response handlers to target offsets. Ponyta, Rapidash, Moltres, Quilava, and Infernape follow the successful wish path; Magmar, Slugma, and Magmortar use the reference rejection dialogue instead. Script member 1082 now matches all **404/404 bytes**. Changed-NARC identity is **6,334/6,492 (97,57 %)**, with 158 valid mismatches and 32 unavailable/invalid target members excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-northeast-jirachi-exact.json`.
+
 ## Route 204 North script exact reconstruction
 
 Reordered the Ace Trainer gift, signpost and three Galactic Grunt handlers to target offsets, retained the target TM78 reward, and restored the unreferenced signpost byte block found in the reference. Script member 431 now matches all **238/238 bytes**. Changed-NARC identity is **6,333/6,492 (97,55 %)**; 159 valid mismatches and 32 unavailable/invalid target members remain. Full-ROM and runtime validation remain open. Audit: `.toolchain/tmp/narc-coverage-after-route204-north-exact.json`.
@@ -929,7 +933,7 @@ Matched the target's object records: Clowns 1 and 2 are retained as zeroed place
 
 ## Solaceon Northeast House wish Socialite
 
-Added the target Socialite at `(2,3)` and reconstructed her party check for Ponyta, Rapidash, Moltres, Quilava, Infernape, Magmar, Slugma, or Magmortar. A match triggers the imported response, Jirachi cry, and completion flag; the target contains no Jirachi gift command. Event member 417 now matches byte-for-byte. Script member 1082 remains different, and the interaction has not been tested in an emulator. Full US Rev 0 build succeeded; SHA-1 `05e1bba5c9c91f984717a64653c1de489140789d`. Scoped changed-NARC byte identity is 6,269/6,492 (**96.57%**), with 223 valid mismatches and 32 unavailable target entries excluded. This archive metric is not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-socialite.json`.
+Added the target Socialite at `(2,3)` and reconstructed her party check for Ponyta, Rapidash, Moltres, Quilava, Infernape, Magmar, Slugma, or Magmortar. The target accepts the first five into the wish sequence and rejects Magmar, Slugma, and Magmortar with the target dialogue; there is no Jirachi gift command. Event member 417 and script member 1082 now match byte-for-byte (404 bytes). The interaction has not been tested in an emulator. Full US Rev 0 build succeeded; SHA-1 `05e1bba5c9c91f984717a64653c1de489140789d`. Scoped changed-NARC byte identity is 6,269/6,492 (**96.57%**), with 223 valid mismatches and 32 unavailable target entries excluded. This archive metric is not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-socialite.json`.
 
 
 ## Snowpoint Temple B5F Maylene and Candice event

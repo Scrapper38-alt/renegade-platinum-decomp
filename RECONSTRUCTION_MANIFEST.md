@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest successfully built full ROM: US Rev 0 SHA-1 `7a931dd4ce0053c8188b652717e381ee87d3da57`. Current source archives produce 6,318/6,492 comparable changed-NARC members byte-identical (97.32%); 174 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity only, not overall implementation completion or whole-ROM byte identity. Pokémon Mansion Maid Room event member 355 now matches the target exactly. The latest full ROM rebuild is blocked at the unchanged MWCC compile of `src/string_template.c`, though the changed map NARCs were generated. Runtime remains unverified.
+Latest successfully built full ROM: US Rev 0 SHA-1 `7a931dd4ce0053c8188b652717e381ee87d3da57`. Current source archives produce 6,319/6,492 comparable changed-NARC members byte-identical (97.34%); 173 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity only, not overall implementation completion or whole-ROM byte identity. Pokémon Mansion Maid Room event member 355 and Route 212 North event member 353 match the target exactly. Route 212 North script member 453 is still partial (908 vs. 1,540 bytes). The latest full ROM rebuild is blocked at the unchanged MWCC compile of `src/string_template.c`, though the changed map NARCs were generated. Runtime remains unverified.
 
 ## Fullmoon Island Latias/Latios event
 

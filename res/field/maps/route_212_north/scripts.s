@@ -12,6 +12,17 @@
     ScriptEntry Route212North_PolicemanDylan
     ScriptEntry Route212North_PolicemanCaleb
     ScriptEntry Route212North_OnTransition
+    ScriptEntry Route212North_GalacticGruntTree
+    ScriptEntry Route212North_GalacticGruntPath
+    ScriptEntry Route212North_GalacticGruntWoman
+    ScriptEntry Route212North_GalacticInvasion
+    ScriptEntry Route212North_BarryReturn
+    ScriptEntry Route212North_Idol
+    ScriptEntry Route212North_Reporter
+    ScriptEntry Route212North_Cameraman
+    ScriptEntry Route212North_Worker
+    ScriptEntry Route212North_Dummy20
+    ScriptEntry Route212North_Dummy21
     ScriptEntry RenegadeHoneyTree_route_212_north
     ScriptEntryEnd
 
@@ -77,6 +88,62 @@ Route212North_PolicemanDylan:
 
 Route212North_PolicemanCaleb:
     NPCMessage Route212North_Text_PatrolTooMuch
+    End
+
+Route212North_GalacticGruntTree:
+    NPCMessage Route212North_Text_Imported_009
+    End
+
+Route212North_GalacticGruntPath:
+    NPCMessage Route212North_Text_Imported_011
+    End
+
+Route212North_GalacticGruntWoman:
+    NPCMessage Route212North_Text_Imported_013
+    End
+
+Route212North_GalacticInvasion:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    Message Route212North_Text_Imported_017
+    WaitButton
+    CloseMessage
+    SetVar VAR_UNUSED_0x40A2, 1
+    ReleaseAll
+    End
+
+Route212North_BarryReturn:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    Message Route212North_Text_Imported_020
+    WaitButton
+    Message Route212North_Text_Imported_021
+    WaitButton
+    CloseMessage
+    SetVar VAR_UNUSED_0x408F, 1
+    ReleaseAll
+    End
+
+Route212North_Idol:
+    NPCMessage Route212North_Text_Imported_022
+    End
+
+Route212North_Reporter:
+    NPCMessage Route212North_Text_Imported_023
+    End
+
+Route212North_Cameraman:
+    NPCMessage Route212North_Text_Imported_024
+    End
+
+Route212North_Worker:
+    NPCMessage Route212North_Text_Imported_025
+    End
+
+Route212North_Dummy20:
+    End
+
+Route212North_Dummy21:
     End
 
     .balign 4, 0

@@ -1341,4 +1341,11 @@ EternaCity_GruntM4_LostBattle:
     End
 
 EternaCity_GardeniaTarget:
-    GoTo EternaCity_Gardenia
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message EternaCity_Text_Imported_048
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End

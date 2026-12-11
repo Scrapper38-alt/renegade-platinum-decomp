@@ -509,9 +509,9 @@
     "narc_comparison": {
       "archives_parsed": 29,
       "archives_with_member_changes": 26,
-      "matched_members": 6290,
+      "matched_members": 6291,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 202,
+      "mismatched_members": 201,
       "excluded_invalid_target_indices": 32,
       "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison; NARC payload identity only."
     },
@@ -526,7 +526,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "f9e8839f7c0872dd5d138e3f3af7357ffa87f3c9",
+    "rom_sha1": "e76da93221bace003a37283e9975481790456d3b",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -539,49 +539,47 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "f9e8839f7c0872dd5d138e3f3af7357ffa87f3c9",
+    "rom_sha1": "e76da93221bace003a37283e9975481790456d3b",
     "compared_members": 6492,
-    "matched_members": 6290,
-    "mismatched_members": 202,
+    "matched_members": 6291,
+    "mismatched_members": 201,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 96.89,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route-204-north-youngster.json",
+    "percent": 96.9,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route-216-gardenia-gift.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build f9e8839f7c0872dd5d138e3f3af7357ffa87f3c9 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6290,
+    "scope": "Fresh US Rev 0 build e76da93221bace003a37283e9975481790456d3b compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6291,
     "target_changed_members_compared": 6492,
-    "percent": 96.89,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 202 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.9,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 201 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Route 204 North Youngster position alignment",
+    "name": "Route 216 Gardenia and Ice Beam gift",
     "source_files": [
-      "res/field/maps/route_204_north/events.json"
+      "res/field/maps/route_216_house/events.json",
+      "res/field/maps/route_216_house/scripts.s",
+      "res/field/maps/eterna_city/scripts.s"
     ],
-    "zone_event_member": 332,
-    "youngster_target_position": [
-      177,
-      695
-    ],
-    "youngster_source_position": [
-      177,
-      695
-    ],
-    "youngster_record_exact": true,
-    "member_exact": false,
-    "unresolved_target_objects": 3,
-    "full_rom_build_sha1": "f9e8839f7c0872dd5d138e3f3af7357ffa87f3c9",
+    "zone_event_member_370_exact": true,
+    "ice_beam_gift_badge_count": 5,
+    "tm13_quantity": 99,
+    "gardenia_return_flag": "FLAG_HIDE_ETERNA_CITY_GARDENIA",
+    "eterna_city_guide_uses_target_dialogue": true,
+    "script_member_470_target_bytes": 504,
+    "script_member_470_rebuilt_bytes": 372,
+    "script_member_470_exact": false,
+    "full_rom_build_sha1": "e76da93221bace003a37283e9975481790456d3b",
     "narc_comparison": {
-      "matched_members": 6290,
+      "matched_members": 6291,
       "compared_members": 6492,
-      "percent": 96.89,
-      "mismatched_members": 202
+      "percent": 96.9,
+      "mismatched_members": 201
     },
     "runtime_verified": false,
-    "summary": "Moved the existing Youngster to the target coordinates. His full 32-byte event record now matches. The map member still differs because three target object records remain unimplemented."
+    "summary": "Added the target Ice Beam NPC and Gardenia at Route 216. The gift requires five badges and grants 99 TM13; meeting Gardenia removes her Route 216 object and sets the target flag. Updated Eterna City guide dialogue. Event member 370 is exact; the full script archive member remains different."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -1614,5 +1612,30 @@
     },
     "runtime_verified": false,
     "summary": "Moved the existing Youngster to the target coordinates. His full 32-byte event record now matches. The map member still differs because three target object records remain unimplemented."
+  },
+  "latest_route_216_gardenia_batch": {
+    "name": "Route 216 Gardenia and Ice Beam gift",
+    "source_files": [
+      "res/field/maps/route_216_house/events.json",
+      "res/field/maps/route_216_house/scripts.s",
+      "res/field/maps/eterna_city/scripts.s"
+    ],
+    "zone_event_member_370_exact": true,
+    "ice_beam_gift_badge_count": 5,
+    "tm13_quantity": 99,
+    "gardenia_return_flag": "FLAG_HIDE_ETERNA_CITY_GARDENIA",
+    "eterna_city_guide_uses_target_dialogue": true,
+    "script_member_470_target_bytes": 504,
+    "script_member_470_rebuilt_bytes": 372,
+    "script_member_470_exact": false,
+    "full_rom_build_sha1": "e76da93221bace003a37283e9975481790456d3b",
+    "narc_comparison": {
+      "matched_members": 6291,
+      "compared_members": 6492,
+      "percent": 96.9,
+      "mismatched_members": 201
+    },
+    "runtime_verified": false,
+    "summary": "Added the target Ice Beam NPC and Gardenia at Route 216. The gift requires five badges and grants 99 TM13; meeting Gardenia removes her Route 216 object and sets the target flag. Updated Eterna City guide dialogue. Event member 370 is exact; the full script archive member remains different."
   }
 }

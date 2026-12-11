@@ -10,7 +10,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `29d81a00ef8d79d4803fe2a7918a661ea4f6340d`; latest changed-NARC identity is 6,284/6,492 (96.80%), not total completion.
+- Current full US Rev 0 ROM build SHA-1: `e76da93221bace003a37283e9975481790456d3b`; latest changed-NARC identity is 6,291/6,492 (96.90%), a scoped byte-identity metric, not total completion. There are 201 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-route-216-gardenia-gift.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 
@@ -915,3 +915,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Moved the existing Youngster to `(177,695)`; his full target event record now matches. Zone-event member 332 still differs because three target object records are absent.
 - Full US Rev 0 build succeeded; SHA-1 `f9e8839f7c0872dd5d138e3f3af7357ffa87f3c9`. Fresh changed-NARC identity remains 6,290/6,492 (**96.89%**), with 202 valid mismatches and 32 unavailable target entries excluded. This remains a scoped byte-identity metric, not whole-game completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-route-204-north-youngster.json`.
+
+
+## Latest batch: Route 216 Gardenia and Ice Beam gift
+
+- Added the target Ice Beam NPC, Gardenia, and exact Route 216 event records. The NPC grants 99 TM13 after five badges; repeat and early dialogue use target messages. Gardenia’s encounter removes her Route 216 object and sets the return flag; Eterna City’s guide now explains that she is away.
+- Zone-event member 370 matches all 196 target bytes. Script member 470 remains 372 built bytes vs. 504 target bytes; Gardenia’s movement sequence and full script equivalence remain unresolved. Runtime is untested.
+- Full US Rev 0 build succeeded; SHA-1 `e76da93221bace003a37283e9975481790456d3b`. Fresh changed-NARC identity is 6,291/6,492 (**96.90%**), with 201 valid mismatches and 32 unavailable target entries excluded. This is scoped archive identity, not overall game completion. Audit: `.toolchain/tmp/narc-coverage-after-route-216-gardenia-gift.json`.

@@ -878,3 +878,8 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Removed the extra Strength Boulder object; the reference map has eight object records and does not contain it. `zone_event.narc` member 205 now matches all 400 target bytes.
 - Full US Rev 0 build succeeded; SHA-1 `326b788fdc5167b2412cb029ade42c6c1c0fad26`. Fresh changed-NARC byte identity is 6,285/6,492 (**96.81%**); 207 valid mismatches remain and 32 unavailable target entries are excluded. This is not a whole-game completion percentage. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-2f.json`.
+
+## Latest batch: Mt. Coronet B1F target object
+
+- Restored object local ID 24 at `(22,36)` with target graphics, movement, hide flag, and script slot. Zone-event member 216 matches all 920 target bytes.
+- Full US Rev 0 build succeeded; SHA-1 `f84a9a15ea54c75e68de13d425bdba12a8206c5f`. Fresh changed-NARC byte identity is 6,286/6,492 (**96.83%**); 206 valid mismatches remain and 32 unavailable target entries are excluded. This is not a whole-game completion percentage. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-b1f.json`.

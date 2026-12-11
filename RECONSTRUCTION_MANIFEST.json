@@ -509,9 +509,9 @@
     "narc_comparison": {
       "archives_parsed": 29,
       "archives_with_member_changes": 26,
-      "matched_members": 6285,
+      "matched_members": 6286,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 207,
+      "mismatched_members": 206,
       "excluded_invalid_target_indices": 32,
       "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison; NARC payload identity only."
     },
@@ -526,7 +526,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "326b788fdc5167b2412cb029ade42c6c1c0fad26",
+    "rom_sha1": "f84a9a15ea54c75e68de13d425bdba12a8206c5f",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -539,32 +539,31 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "326b788fdc5167b2412cb029ade42c6c1c0fad26",
+    "rom_sha1": "f84a9a15ea54c75e68de13d425bdba12a8206c5f",
     "compared_members": 6492,
-    "matched_members": 6285,
-    "mismatched_members": 207,
+    "matched_members": 6286,
+    "mismatched_members": 206,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 96.81,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-mt-coronet-2f.json",
+    "percent": 96.83,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-mt-coronet-b1f.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build 326b788fdc5167b2412cb029ade42c6c1c0fad26 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6285,
+    "scope": "Fresh US Rev 0 build f84a9a15ea54c75e68de13d425bdba12a8206c5f compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6286,
     "target_changed_members_compared": 6492,
-    "percent": 96.81,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 207 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.83,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 206 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Mt. Coronet 2F target event alignment",
+    "name": "Mt. Coronet B1F target object restoration",
     "source_files": [
-      "res/field/maps/mt_coronet_2f/events.json"
+      "res/field/maps/mt_coronet_b1f/events.json"
     ],
-    "event_member_205_exact": true,
-    "removed_object": "LOCALID_STRENGTH_BOULDER, absent from target map event member",
+    "event_member_216_exact": true,
     "runtime_verified": false,
-    "summary": "Removed the extra Strength Boulder object. The 400-byte target event member now matches exactly."
+    "summary": "Restored target object local ID 24 with the unused oven graphic, hidden flag 0x0A35, script slot 9, and target coordinates. The complete 920-byte event member matches."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -1421,5 +1420,35 @@
     },
     "narc_audit": ".toolchain/tmp/narc-coverage-after-mt-coronet-2f.json",
     "rom_diff": ".toolchain/tmp/rom-diff-after-mt-coronet-2f.json"
+  },
+  "latest_mt_coronet_b1f_event_batch": {
+    "source_files": [
+      "res/field/maps/mt_coronet_b1f/events.json"
+    ],
+    "event_member": {
+      "archive": "zone_event.narc",
+      "member": 216,
+      "target_bytes": 920,
+      "matches_target": true
+    },
+    "restored_object": {
+      "local_id": 24,
+      "graphics_id": "OBJ_EVENT_GFX_OVEN_UNUSED",
+      "movement_type": "MOVEMENT_TYPE_WANDER_WEST_AND_EAST",
+      "hidden_flag": "FLAG_UNK_0x0A35",
+      "script_id": 9,
+      "x": 22,
+      "z": 36
+    },
+    "runtime_tested": false,
+    "full_rom_rebuilt": true,
+    "rom_sha1": "f84a9a15ea54c75e68de13d425bdba12a8206c5f",
+    "narc_identity": {
+      "matched": 6286,
+      "comparable": 6492,
+      "percent": 96.83,
+      "note": "NARC payload identity only, not total game completion."
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-mt-coronet-b1f.json"
   }
 }

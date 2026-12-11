@@ -800,3 +800,9 @@ The full US Rev 0 build succeeds with the postgame GS Ball pickup at Celestic To
 - Removed the non-target Strength Boulder object from `mt_coronet_2f/events.json`. Event archive member 205 now matches the complete 400-byte target member.
 - Full US Rev 0 build succeeded; SHA-1 `326b788fdc5167b2412cb029ade42c6c1c0fad26`. Fresh changed-NARC identity is 6,285/6,492 (96.81%), with 207 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-2f.json`.
 - The map was not tested in an emulator.
+
+## Mt. Coronet B1F event restoration
+
+- Restored target object local ID 24 with unused oven graphic, west/east wandering movement, flag `0x0A35`, script slot 9, and target coordinates `(22,36)`. Zone-event member 216 matches the complete 920-byte target member.
+- Full US Rev 0 build succeeded; SHA-1 `f84a9a15ea54c75e68de13d425bdba12a8206c5f`. Fresh changed-NARC identity is 6,286/6,492 (96.83%), with 206 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-b1f.json`.
+- Runtime behavior was not tested in an emulator.

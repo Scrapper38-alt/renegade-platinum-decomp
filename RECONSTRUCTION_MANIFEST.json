@@ -539,43 +539,46 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "f3eb722165110c7dfdccacdb50e04ba087ddefdc",
+    "rom_sha1": "7b443829fd8f21bc4f8717292d0920fb38511556",
     "compared_members": 6492,
-    "matched_members": 6292,
-    "mismatched_members": 200,
+    "matched_members": 6293,
+    "mismatched_members": 199,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 96.92,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route-216-script-exact.json",
+    "percent": 96.93,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route204-grunts-exact.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build f3eb722165110c7dfdccacdb50e04ba087ddefdc compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
-    "matched_members": 6292,
+    "scope": "Fresh US Rev 0 build 7b443829fd8f21bc4f8717292d0920fb38511556 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "matched_members": 6293,
     "target_changed_members_compared": 6492,
-    "percent": 96.92,
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 200 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 96.93,
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 199 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Route 216 scripts exact reconstruction",
+    "name": "Route 204 North Galaktik-Rüpel",
     "source_files": [
-      "res/field/maps/route_216_house/scripts.s"
+      "res/field/maps/route_204_north/events.json",
+      "res/field/maps/route_204_north/scripts.s"
     ],
-    "script_archive_member": 470,
-    "script_target_bytes": 504,
-    "script_rebuilt_bytes": 504,
-    "script_member_exact": true,
-    "zone_event_member_370_exact": true,
-    "gardenia_movement_data_exact": true,
-    "full_rom_build_sha1": "f3eb722165110c7dfdccacdb50e04ba087ddefdc",
+    "zone_event_archive_member": 332,
+    "zone_event_target_bytes": 508,
+    "zone_event_rebuilt_bytes": 508,
+    "zone_event_member_exact": true,
+    "script_archive_member": 431,
+    "script_target_bytes": 238,
+    "script_rebuilt_bytes": 216,
+    "script_member_exact": false,
+    "full_rom_build_sha1": "7b443829fd8f21bc4f8717292d0920fb38511556",
     "narc_comparison": {
-      "matched_members": 6292,
+      "matched_members": 6293,
       "compared_members": 6492,
-      "percent": 96.92,
-      "mismatched_members": 200
+      "percent": 96.93,
+      "mismatched_members": 199
     },
     "runtime_verified": false,
-    "summary": "Reordered native script labels and reconstructed Gardenia’s direction-dependent return routine so route 216 script member 470 and event member 370 both match the target byte-for-byte."
+    "summary": "Added the three Route 204 North Galactic Grunts using target graphics, positions, hiding flag, and dialogue. Event member 332 is byte-identical; script member 431 still has a 22-byte discrepancy elsewhere in the script payload."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",

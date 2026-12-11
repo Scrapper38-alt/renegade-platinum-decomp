@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full ROM: US Rev 0 SHA-1 `f3eb722165110c7dfdccacdb50e04ba087ddefdc`. Fresh scoped changed-NARC byte identity is 6,292/6,492 (96.92%); this measures NARC payload identity only, not overall implementation completion. 200 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. The Eterna Forest Outside events and scripts are included in this build. Snowpoint Temple B5F event member 272, Solaceon Northeast House event member 417, and Route 218 Canalave Gate event member 376 match byte-for-byte. Survival Area south house script member 1102 and Route 225 house script member 487 also match byte-for-byte. Route 218 script member 476 and Pal Park Lobby script member 479 remain non-identical; runtime behavior is unverified.
+Latest full ROM: US Rev 0 SHA-1 `7b443829fd8f21bc4f8717292d0920fb38511556`. Fresh scoped changed-NARC byte identity is 6,293/6,492 (96.93%); this measures NARC payload identity only, not overall implementation completion. 199 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Route 204 North event member 332 now matches all 508 target bytes with the three Galaktik-Rüpel objects and their dialogue entries. Route 204 North script member 431 still differs overall; runtime behavior is unverified.
 
 ## Baseline and references
 

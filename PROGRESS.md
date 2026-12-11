@@ -1,5 +1,10 @@
 # Reconstruction Progress
 
+## Route 204 North Galaktik-Rüpel
+
+- Die drei im Ziel fehlenden Rüpel sind als native Map-Objekte samt Zielgrafiken, versteckendem Flag, Koordinaten und Dialogen ergänzt. `zone_event.narc` Mitglied 332 entspricht jetzt allen 508 Zielbytes; Scriptmitglied 431 bleibt wegen bereits abweichender Route-204-Skriptbereiche insgesamt verschieden. Laufzeitverhalten ist nicht im Emulator geprüft.
+- Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `7b443829fd8f21bc4f8717292d0920fb38511556`. Der frische NARC-Audit steht bei 6.293/6.492 (**96,93 %**), 199 gültige Zielmitglieder unterscheiden sich weiterhin; 32 ungültige oder nicht verfügbare Zielindizes sind ausgeschlossen. Dies ist NARC-Byte-Identität, kein Gesamtfortschritt. Audit: `.toolchain/tmp/narc-coverage-after-route204-grunts-exact.json`.
+
 ## Eterna Forest Outside Beedrill swarm
 
 - Added the reference's Worker and three Bug Catchers, gated by `FLAG_TRAVELED_WITH_CHERYL`, and restored the two dialogue handlers. The two new handlers match their target script bodies byte-for-byte; zone-event member 200 matches all 536 target bytes.
@@ -10,7 +15,7 @@
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `f3eb722165110c7dfdccacdb50e04ba087ddefdc`; latest changed-NARC identity is 6,292/6,492 (96.92%), a scoped byte-identity metric, not total completion. There are 201 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-route-216-gardenia-gift.json`.
+- Current full US Rev 0 ROM build SHA-1: `7b443829fd8f21bc4f8717292d0920fb38511556`; latest changed-NARC identity is 6,293/6,492 (96.93%), a scoped byte-identity metric, not total completion. There are 199 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-route204-grunts-exact.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 

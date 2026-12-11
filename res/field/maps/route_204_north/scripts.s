@@ -5,6 +5,9 @@
     ScriptEntry Route204North_Youngster
     ScriptEntry Route204North_AceTrainerF
     ScriptEntry Route204North_ArrowSignpostFloaromaTown
+    ScriptEntry Route204North_GalacticGrunt1
+    ScriptEntry Route204North_GalacticGrunt2
+    ScriptEntry Route204North_GalacticGrunt3
     ScriptEntryEnd
 
 Route204North_Youngster:
@@ -39,6 +42,18 @@ Route204North_BagIsFull:
 
 Route204North_ArrowSignpostFloaromaTown:
     ShowArrowSign Route204North_Text_SignFloaromaTown
+    End
+
+Route204North_GalacticGrunt1:
+    NPCMessage Route204North_Text_Imported_004
+    End
+
+Route204North_GalacticGrunt2:
+    NPCMessage Route204North_Text_Imported_005
+    End
+
+Route204North_GalacticGrunt3:
+    NPCMessage Route204North_Text_Imported_006
     End
 
     .balign 4, 0

@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "6abec0c8c67a72df29b299af615683ff68369ea3",
-      "build": "Full US Rev 0 build succeeded after adding the Snowpoint Temple B5F HM08 bag-full retry."
+      "sha1": "4cc4412a3becf67f6a2cfe96430d40bae35f738e",
+      "build": "Full US Rev 0 build succeeded after reconstructing the Route 203, Route 209, Pastoria City, and Route 201 Mew event chain."
     }
   },
   "categories": [
@@ -490,18 +490,18 @@
     "compared_members": 6492,
     "full_rom_build": true,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "matched_members": 6270,
-    "mismatched_members": 222,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-flow.json",
-    "percent": 96.58,
-    "rom_sha1": "6abec0c8c67a72df29b299af615683ff68369ea3"
+    "matched_members": 6276,
+    "mismatched_members": 216,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-mew-events-v2.json",
+    "percent": 96.67,
+    "rom_sha1": "4cc4412a3becf67f6a2cfe96430d40bae35f738e"
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "limitations": "NARC payload byte identity only, not overall implementation completion. 222 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility.",
-    "matched_members": 6270,
-    "percent": 96.58,
-    "scope": "Fresh US Rev 0 build 6abec0c8c67a72df29b299af615683ff68369ea3 compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "limitations": "NARC payload byte identity only, not overall implementation completion. 216 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility.",
+    "matched_members": 6276,
+    "percent": 96.67,
+    "scope": "Fresh US Rev 0 build 4cc4412a3becf67f6a2cfe96430d40bae35f738e compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
     "target_changed_members_compared": 6492
   },
   "latest_source_batch": {
@@ -1161,5 +1161,55 @@
     "runtime_tested": false,
     "rom_sha1": "45243ef919c8095ee46e8a854a82440ad78fc2b1",
     "narc_audit": ".toolchain/tmp/narc-coverage-after-route225-healing-service.json"
+  },
+  "latest_mew_event_batch": {
+    "source_maps": [
+      "ROUTE_203",
+      "ROUTE_209",
+      "PASTORIA_CITY",
+      "ROUTE_201"
+    ],
+    "behavior": "Implements Oran Berry/Shroomish, Sitrus Berry/Buneary, Old Gateau/Torchic, Pachirisu transformation, and repeatable level-40 Mew encounter; Pastoria Ninja Boy Jirachi wish flow is added.",
+    "event_members": {
+      "route_203": {
+        "member": 330,
+        "matches_target": true
+      },
+      "route_209": {
+        "member": 342,
+        "matches_target": false,
+        "remaining_difference": "Target Skier F graphics ID is 34; source enum emits 33."
+      },
+      "pastoria_city": {
+        "member": 119,
+        "matches_target": true
+      },
+      "route_201": {
+        "member": 328,
+        "matches_target": true
+      }
+    },
+    "script_members": {
+      "route_203": {
+        "member": 429,
+        "matches_target": false
+      },
+      "route_209": {
+        "member": 441,
+        "matches_target": false
+      },
+      "pastoria_city": {
+        "member": 123,
+        "matches_target": false
+      },
+      "route_201": {
+        "member": 427,
+        "matches_target": false
+      }
+    },
+    "runtime_tested": false,
+    "save_compatibility_verified": false,
+    "rom_sha1": "4cc4412a3becf67f6a2cfe96430d40bae35f738e",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-mew-events-v2.json"
   }
 }

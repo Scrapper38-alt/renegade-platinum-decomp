@@ -1,5 +1,6 @@
 #include "macros/scrcmd.inc"
 #include "res/text/bank/route_209.h"
+#include "res/field/maps/locals/route_209.h"
 
 
     ScriptEntry Route209_PokefanM
@@ -12,6 +13,9 @@
     ScriptEntry Route209_OnTransition
     ScriptEntry Route209_TrainerTipsSignpost
     ScriptEntry RenegadeHoneyTree_route_209
+    ScriptEntry Route209_MansionGuard
+    ScriptEntry Route209_HoneyTreeBattle
+    ScriptEntry Route209_MewBuneary
     ScriptEntryEnd
 
 Route209_OnTransition:
@@ -249,5 +253,60 @@ RenegadeHoneyTree_route_209_Cancel:
     End
 RenegadeHoneyTree_route_209_Blackout:
     BlackOutFromBattle
+    ReleaseAll
+    End
+
+Route209_MansionGuard:
+    NPCMessage Route209_Text_Imported_022
+    End
+
+Route209_HoneyTreeBattle:
+    GoTo RenegadeHoneyTree_route_209
+
+Route209_MewBuneary:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    PlayCry SPECIES_BUNEARY
+    Message Route209_Text_Imported_026
+    CheckItem ITEM_SITRUS_BERRY, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route209_MewBuneary_NoBerry
+    Message Route209_Text_Imported_027
+    Message Route209_Text_Imported_032
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route209_MewBuneary_Declined
+    RemoveItem ITEM_SITRUS_BERRY, 1, VAR_RESULT
+    PlayCry SPECIES_BUNEARY
+    Message Route209_Text_Imported_028
+    Message Route209_Text_Imported_029
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    RemoveObject LOCALID_MEW_BUNEARY
+    SetFlag 0x0A1B
+    SetObjectEventPos LOCALID_MEW_ROUTE_209, 553, 675
+    AddObject LOCALID_MEW_ROUTE_209
+    FadeScreenIn
+    WaitFadeScreen
+    PlayCry SPECIES_MEW
+    Message Route209_Text_Imported_030
+    WaitCry
+    WaitButton
+    CloseMessage
+    RemoveObject LOCALID_MEW_ROUTE_209
+    Message Route209_Text_Imported_031
+    WaitButton
+    CloseMessage
+    ClearFlag 0x0A1C
+    ReleaseAll
+    End
+
+Route209_MewBuneary_NoBerry:
+    CloseMessage
+    ReleaseAll
+    End
+
+Route209_MewBuneary_Declined:
+    CloseMessage
     ReleaseAll
     End

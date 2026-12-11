@@ -636,3 +636,7 @@ Removed the two Rock Smash objects from Snowpoint Temple B2F; the target contain
 ## Jubilife City clown event reconstruction
 
 Matched the target's object records: Clowns 1 and 2 are retained as zeroed placeholders, while Clown 3 uses the target Idol graphics and stationary movement with its hide flag and script retained. Zone-event member 2 now matches byte-for-byte; the full Jubilife map script remains non-identical. Full US Rev 0 build succeeded, SHA-1 `642a2a2e1bc5bc32b6446c0f346e7bf0c5497576`. Scoped changed-NARC byte identity is 6,268/6,492 (**96.55%**), with 224 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-jubilife-events-final.json`.
+
+## Mew and Pastoria wish events
+
+Implemented the four-stage official Mew sequence and Pastoria's Jirachi wish interaction. Zone-event members 330, 119, and 328 match target; Route 209 member 342 differs only on Skier F's target graphics ID. Script members 429, 441, 123, and 427 remain non-identical. Full US Rev 0 ROM build SHA-1: `4cc4412a3becf67f6a2cfe96430d40bae35f738e`. Scoped changed-NARC identity: 6,276/6,492 (**96.67%**), with 216 valid mismatches and 32 unavailable target entries excluded. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-mew-events-v2.json`.

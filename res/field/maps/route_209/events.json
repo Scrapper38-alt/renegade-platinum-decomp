@@ -61,7 +61,7 @@
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         },
         {
-            "script": "RenegadeHoneyTree_route_209",
+            "script": "Route209_HoneyTreeBattle",
             "type": "BG_EVENT_TYPE_FACING",
             "x": 551,
             "z": 709,
@@ -69,7 +69,7 @@
             "player_facing_dir": "BG_EVENT_DIR_NORTH"
         },
         {
-            "script": "RenegadeHoneyTree_route_209",
+            "script": "Route209_HoneyTreeBattle",
             "type": "BG_EVENT_TYPE_FACING",
             "x": 552,
             "z": 709,
@@ -91,8 +91,8 @@
             "initial_dir": "DIR_SOUTH",
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 522,
-            "z": 725,
+            "x": 547,
+            "z": 716,
             "y": 0
         },
         {
@@ -137,7 +137,7 @@
             "hidden_flag": "FLAG_HIDE_ROUTE_209_JOGGER_RICHARD",
             "trainer": {
                 "id": "TRAINER_JOGGER_RICHARD",
-                "sight_range": 4
+                "sight_range": 1
             },
             "initial_dir": "DIR_SOUTH",
             "movement_range_x": 8,
@@ -594,6 +594,50 @@
             "x": 556,
             "z": 703,
             "y": 0
+        },
+        {
+            "id": "LOCALID_HONEY_TREE_SKIER",
+            "graphics_id": "OBJ_EVENT_GFX_SKIER_F",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_UNK_0x09FA",
+            "script": "RenegadeHoneyTree_route_209",
+            "initial_dir": "DIR_SOUTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 529,
+            "z": 722,
+            "y": 0
+        },
+        {
+            "id": "LOCALID_MEW_BUNEARY",
+            "graphics_id": "OBJ_EVENT_GFX_BUNEARY",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_UNK_0x0A1B",
+            "script": "Route209_MewBuneary",
+            "initial_dir": "DIR_NORTH",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 548,
+            "z": 674,
+            "y": 0
+        },
+        {
+            "id": "LOCALID_MEW_ROUTE_209",
+            "graphics_id": "OBJ_EVENT_GFX_UNUSED_WOMAN_1",
+            "movement_type": "MOVEMENT_TYPE_NONE",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "0",
+            "initial_dir": "DIR_WEST",
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 999,
+            "z": 999,
+            "y": 0
         }
     ],
     "warp_events": [
@@ -619,5 +663,16 @@
             "dest_warp_id": "WARP_ROUTE_209"
         }
     ],
-    "coord_events": []
+    "coord_events": [
+        {
+            "script": "Route209_MansionGuard",
+            "x": 529,
+            "z": 723,
+            "y": 0,
+            "width": 1,
+            "length": 2,
+            "var": "VAR_UNUSED_0x40AF",
+            "value": 0
+        }
+    ]
 }

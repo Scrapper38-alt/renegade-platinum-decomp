@@ -18,6 +18,8 @@
     ScriptEntry Route201_CoordEvent_FollowingRivalStopPlayerEast
     ScriptEntry Route201_ProfRowan
     ScriptEntry Route201_CoordEvent_RivalStartFollowing
+    ScriptEntry Route201_MewPachirisu
+    ScriptEntry Route201_MewBattle
     ScriptEntryEnd
 
 Route201_OnTransition:
@@ -1255,3 +1257,46 @@ Route201_TrainerTipsSignpost:
     End
 
     .balign 4, 0
+
+Route201_MewPachirisu:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    PlayCry SPECIES_PACHIRISU
+    Message Route201_Text_Imported_063
+    CloseMessage
+    RemoveObject LOCALID_MEW_PACHIRISU
+    SetFlag 0x0A1D
+    ClearFlag 0x0A3A
+    AddObject LOCALID_MEW_ROUTE_201
+    PlayCry SPECIES_MEW
+    Message Route201_Text_Imported_064
+    WaitCry
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route201_MewBattle:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    PlayCry SPECIES_MEW
+    Message Route201_Text_Imported_065
+    CloseMessage
+    StartLegendaryBattle SPECIES_MEW, 40
+    ClearFlag 0x008E
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route201_MewBattle_Blackout
+    CheckDidNotCapture VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, Route201_MewBattle_Release
+    RemoveObject LOCALID_MEW_ROUTE_201
+    SetFlag 0x0A3A
+Route201_MewBattle_Release:
+    ReleaseAll
+    End
+
+Route201_MewBattle_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End

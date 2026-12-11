@@ -26,6 +26,9 @@
     ScriptEntry PastoriaCity_CoordEvent_Bomb
     ScriptEntry PastoriaCity_CoordEvent_BlockGreatMarsh
     ScriptEntry PastoriaCity_CoordEvent_FaceBoard
+    ScriptEntry PastoriaCity_GymGuide
+    ScriptEntry PastoriaCity_MewTorchic
+    ScriptEntry PastoriaCity_NinjaBoy
     ScriptEntryEnd
 
 PastoriaCity_OnTransition:
@@ -982,3 +985,108 @@ PastoriaCity_Movement_CroagunkLeave:
 PastoriaCity_Movement_PlayerWalkOnSpotSouth:
     WalkOnSpotNormalSouth
     EndMovement
+
+PastoriaCity_GymGuide:
+    NPCMessage PastoriaCity_Text_Imported_045
+    End
+
+PastoriaCity_MewTorchic:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    PlayCry SPECIES_TORCHIC
+    Message PastoriaCity_Text_Imported_046
+    CheckItem ITEM_OLD_GATEAU, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, PastoriaCity_MewTorchic_NoGateau
+    Message PastoriaCity_Text_Imported_047
+    Message PastoriaCity_Text_Imported_052
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, PastoriaCity_MewTorchic_Declined
+    RemoveItem ITEM_OLD_GATEAU, 1, VAR_RESULT
+    PlayCry SPECIES_TORCHIC
+    Message PastoriaCity_Text_Imported_048
+    Message PastoriaCity_Text_Imported_049
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    RemoveObject LOCALID_MEW_TORCHIC
+    SetFlag 0x0A1C
+    SetObjectEventPos LOCALID_MEW_PASTORIA, 623, 831
+    AddObject LOCALID_MEW_PASTORIA
+    FadeScreenIn
+    WaitFadeScreen
+    PlayCry SPECIES_MEW
+    Message PastoriaCity_Text_Imported_050
+    WaitCry
+    WaitButton
+    CloseMessage
+    RemoveObject LOCALID_MEW_PASTORIA
+    Message PastoriaCity_Text_Imported_051
+    WaitButton
+    CloseMessage
+    ClearFlag 0x0A1D
+    ReleaseAll
+    End
+
+PastoriaCity_MewTorchic_NoGateau:
+    CloseMessage
+    ReleaseAll
+    End
+
+PastoriaCity_MewTorchic_Declined:
+    CloseMessage
+    ReleaseAll
+    End
+
+PastoriaCity_NinjaBoy:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet 0x08DC, PastoriaCity_NinjaBoy_Complete
+    Message PastoriaCity_Text_Imported_053
+    CheckPartyHasSpecies VAR_RESULT, SPECIES_CARVANHA
+    GoToIfEq VAR_RESULT, TRUE, PastoriaCity_NinjaBoy_Carvanha
+    CheckPartyHasSpecies VAR_RESULT, SPECIES_SHARPEDO
+    GoToIfEq VAR_RESULT, TRUE, PastoriaCity_NinjaBoy_Sharpedo
+    CheckPartyHasSpecies VAR_RESULT, SPECIES_GYARADOS
+    GoToIfEq VAR_RESULT, TRUE, PastoriaCity_NinjaBoy_Gyarados
+    Message PastoriaCity_Text_Imported_054
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PastoriaCity_NinjaBoy_Carvanha:
+    Message PastoriaCity_Text_Imported_055
+    GoTo PastoriaCity_NinjaBoy_ShowJirachi
+
+PastoriaCity_NinjaBoy_Sharpedo:
+    Message PastoriaCity_Text_Imported_056
+    GoTo PastoriaCity_NinjaBoy_ShowJirachi
+
+PastoriaCity_NinjaBoy_Gyarados:
+    Message PastoriaCity_Text_Imported_057
+
+PastoriaCity_NinjaBoy_ShowJirachi:
+    Message PastoriaCity_Text_Imported_058
+    CloseMessage
+    WaitTime 10, VAR_RESULT
+    FadeScreenOut
+    WaitFadeScreen
+    PlayCry SPECIES_JIRACHI
+    WaitCry
+    FadeScreenIn
+    WaitFadeScreen
+    Message PastoriaCity_Text_Imported_060
+    WaitButton
+    CloseMessage
+    SetFlag 0x08DC
+    ReleaseAll
+    End
+
+PastoriaCity_NinjaBoy_Complete:
+    Message PastoriaCity_Text_Imported_059
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End

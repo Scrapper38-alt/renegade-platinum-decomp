@@ -9,6 +9,7 @@
     ScriptEntry Route203_TrainerTipsSignpostEast
     ScriptEntry Route203_TrainerTipsSignpostWest
     ScriptEntry Route203_CoordEvent_Rival
+    ScriptEntry Route203_MewShroomish
     ScriptEntryEnd
 
 Route203_Lass:
@@ -72,6 +73,55 @@ Route203_RivalIntro:
     GoToIfEq VAR_RESULT, SPECIES_TURTWIG, Route203_StartRivalBattleTurtwig
     GoToIfEq VAR_RESULT, SPECIES_CHIMCHAR, Route203_StartRivalBattleChimchar
     GoTo Route203_StartRivalBattlePiplup
+
+Route203_MewShroomish:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    PlayCry SPECIES_SHROOMISH
+    Message Route203_Text_Imported_009
+    CheckItem ITEM_ORAN_BERRY, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route203_MewShroomish_NoBerry
+    Message Route203_Text_Imported_010
+    Message Route203_Text_Imported_015
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route203_MewShroomish_Declined
+    RemoveItem ITEM_ORAN_BERRY, 1, VAR_RESULT
+    PlayCry SPECIES_SHROOMISH
+    Message Route203_Text_Imported_011
+    Message Route203_Text_Imported_012
+    WaitButton
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    RemoveObject LOCALID_MEW_SHROOMISH
+    SetFlag 0x0A1A
+    SetObjectEventPos LOCALID_MEW_ROUTE_203, 212, 749
+    AddObject LOCALID_MEW_ROUTE_203
+    FadeScreenIn
+    WaitFadeScreen
+    PlayCry SPECIES_MEW
+    Message Route203_Text_Imported_013
+    WaitCry
+    WaitButton
+    CloseMessage
+    RemoveObject LOCALID_MEW_ROUTE_203
+    Message Route203_Text_Imported_014
+    WaitButton
+    CloseMessage
+    ClearFlag 0x0A1B
+    ReleaseAll
+    End
+
+Route203_MewShroomish_NoBerry:
+    CloseMessage
+    ReleaseAll
+    End
+
+Route203_MewShroomish_Declined:
+    CloseMessage
+    ReleaseAll
+    End
 
 Route203_StartRivalBattlePiplup:
     StartTrainerBattle TRAINER_RIVAL_ROUTE_203_PIPLUP

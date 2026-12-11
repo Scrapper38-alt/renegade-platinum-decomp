@@ -10,7 +10,7 @@
 
 ## Latest implementation audit
 
-- Latest full US Rev 0 build succeeds with SHA-1 `45243ef919c8095ee46e8a854a82440ad78fc2b1`. The scoped NARC audit matches 6,273/6,492 (**96.63%**) valid target-changed members; 219 mismatches and 32 unavailable target members remain. This is a byte-identity metric for changed NARC payloads, not an overall reconstruction or gameplay completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-route225-healing-service.json`.
+- Latest full US Rev 0 build succeeds with SHA-1 `4cc4412a3becf67f6a2cfe96430d40bae35f738e`. The scoped NARC audit matches 6,276/6,492 (**96.67%**) valid target-changed members; 216 mismatches and 32 unavailable target members remain. This is a byte-identity metric for changed NARC payloads, not an overall reconstruction or gameplay completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-mew-events-v2.json`.
 - Snowpoint Temple B5F event member 272 now matches the target byte-for-byte. Script member 317 remains non-identical. Native source now includes conditional NPC dialogue, a help prompt, the Regigigas encounter, post-battle text, the target post-battle text when Regigigas escapes uncaught, HM08 gift flow with a full-bag retry, and the documented hide-and-respawn sequence after the next Hall of Fame victory; runtime behavior has not been emulator-tested.
 - Solaceon Northeast House event member 417 matches the target byte-for-byte. Script member 1082 remains non-identical; its party-dependent Socialite interaction has not been emulator-tested.
 - Eterna City Condominiums 4F script member 87 now matches the target byte-for-byte after correcting the TM04 quantity to one. This member is not included in the changed-NARC score because clean Platinum already contains the target payload.
@@ -725,3 +725,5 @@ Removed the two Rock Smash objects from Snowpoint Temple B2F; the target contain
 ## Jubilife City clown event reconstruction
 
 Matched the target's object records: Clowns 1 and 2 are retained as zeroed placeholders, while Clown 3 uses the target Idol graphics and stationary movement with its hide flag and script retained. Zone-event member 2 now matches byte-for-byte; the full Jubilife map script remains non-identical. Full US Rev 0 build succeeded, SHA-1 `642a2a2e1bc5bc32b6446c0f346e7bf0c5497576`. Scoped changed-NARC byte identity is 6,268/6,492 (**96.55%**), with 224 valid mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-jubilife-events-final.json`.
+
+- The Route 203, Pastoria City, and Route 201 Mew event records now match target; Route 209 differs only on Skier F graphics ID. All four Mew-related script archive members still differ, and no emulator test has been run.

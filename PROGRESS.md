@@ -1,3 +1,9 @@
+## Veilstone City Gym script exact reconstruction
+
+- Moved Maylene's TM60/repeat/loss helpers after the guide, statue, and three poster entry scripts, matching the target's seven-entry layout. Script NARC member 137 now matches all **451/451 bytes**.
+- Fresh changed-NARC identity is **6,338/6,492 (97.63%)**, with 154 valid mismatches and 32 unavailable/invalid target entries excluded. This remains a NARC payload identity metric only. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-gym-script.json`.
+- Full ROM rebuild and emulator behavior remain outstanding; the current full build still fails at the SDK precompiled-header target because host `gcc` receives CodeWarrior-only flags.
+
 ## Oreburgh City Gym script exact reconstruction
 
 - Reordered the Gym Leader helper flows after the Gym Guide and statue handlers to match the reference entry layout; removed three trailing alignment bytes. Script NARC member 52 now matches all **401/401 bytes**.

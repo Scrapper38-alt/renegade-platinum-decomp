@@ -46,6 +46,41 @@ VeilstoneGym_Maylene:
     GoTo VeilstoneGym_MayleneTryGiveTM60
     End
 
+VeilstoneGym_GymGuide:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfBadgeAcquired BADGE_ID_COBBLE, VeilstoneGym_GymGuideAfterbadge
+    Message VeilstoneGym_Text_GymGuideBeforeBadge
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneGym_GymStatue:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    GoToIfBadgeAcquired BADGE_ID_COBBLE, VeilstoneGym_GymStatueAfterBadge
+    BufferRivalName 0
+    BufferRivalName 1
+    Message VeilstoneGym_Text_GymStatueBeforeBadge
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneGym_LeftPoster:
+    EventMessage VeilstoneGym_Text_GoodDeedEveryDay
+    End
+
+VeilstoneGym_RightPoster:
+    EventMessage VeilstoneGym_Text_TreasureEveryEncounter
+    End
+
+VeilstoneGym_MiddlePoster:
+    EventMessage VeilstoneGym_Text_OneDayAtATime
+    End
+
 VeilstoneGym_MayleneTryGiveTM60:
     SetVar VAR_0x8004, ITEM_TM60
     SetVar VAR_0x8005, 99
@@ -80,32 +115,9 @@ VeilstoneGym_LostBattle:
     ReleaseAll
     End
 
-VeilstoneGym_GymGuide:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfBadgeAcquired BADGE_ID_COBBLE, VeilstoneGym_GymGuideAfterbadge
-    Message VeilstoneGym_Text_GymGuideBeforeBadge
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 VeilstoneGym_GymGuideAfterbadge:
     BufferPlayerName 0
     Message VeilstoneGym_Text_GymGuideAfterBadge
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneGym_GymStatue:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    GoToIfBadgeAcquired BADGE_ID_COBBLE, VeilstoneGym_GymStatueAfterBadge
-    BufferRivalName 0
-    BufferRivalName 1
-    Message VeilstoneGym_Text_GymStatueBeforeBadge
     WaitButton
     CloseMessage
     ReleaseAll
@@ -120,17 +132,3 @@ VeilstoneGym_GymStatueAfterBadge:
     CloseMessage
     ReleaseAll
     End
-
-VeilstoneGym_LeftPoster:
-    EventMessage VeilstoneGym_Text_GoodDeedEveryDay
-    End
-
-VeilstoneGym_RightPoster:
-    EventMessage VeilstoneGym_Text_TreasureEveryEncounter
-    End
-
-VeilstoneGym_MiddlePoster:
-    EventMessage VeilstoneGym_Text_OneDayAtATime
-    End
-
-    .balign 4, 0

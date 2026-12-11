@@ -433,7 +433,7 @@
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",
     "raw_inventory": "../reference-material/rom-diff/clean-vs-renegade.json",
     "narc_member_inventory": "../reference-material/rom-diff/narc-members.json",
-    "summary": "Exact Oreburgh City Gym script reconstruction; member 52 matches all 401 target bytes.",
+    "summary": "Exact Veilstone City Gym script reconstruction; member 137 matches all 451 target bytes.",
     "changed_paths": [
       "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "battle/graphic/pl_batt_obj.narc",
@@ -472,7 +472,7 @@
       "Some NARC files have invalid declared section/FAT bounds; scr_seq.narc declares a GMIF section 154 bytes longer than the actual section; its 1,124 FAT entries were still parsed.",
       "FAT ID differences include path/ID shifts caused by one missing path; do not treat all changed FAT entries as changed game content."
     ],
-    "audit": ".toolchain/tmp/narc-coverage-after-oreburgh-city-gym-script.json"
+    "audit": ".toolchain/tmp/narc-coverage-after-veilstone-gym-script.json"
   },
   "current_comparison": {
     "target_rom": "../reference-material/reference-roms/Renegade Platinum v1.3.0 Complete US Rev 0.nds",
@@ -522,20 +522,20 @@
     "full_rom_build": false,
     "rom_sha1": null,
     "compared_members": 6492,
-    "matched_members": 6337,
-    "mismatched_members": 155,
+    "matched_members": 6338,
+    "mismatched_members": 154,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.61,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-oreburgh-city-gym-script.json",
+    "percent": 97.63,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-veilstone-gym-script.json",
     "note": "Current artifact is a changed-NARC member comparison, not a complete ROM comparison. The existing .nds output predates the latest sources; the current full build fails in the SDK precompiled-header target."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh scr_seq.narc rebuild and three-way member audit after exact Oreburgh City Gym script reconstruction.",
-    "matched_members": 6337,
+    "scope": "Fresh scr_seq.narc rebuild and three-way member audit after exact Veilstone City Gym script reconstruction.",
+    "matched_members": 6338,
     "target_changed_members_compared": 6492,
-    "percent": 97.61,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 155 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.63,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 154 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "Route 216 weather roadblock workers",
@@ -2661,5 +2661,27 @@
     "runtime_verified": false,
     "audit": ".toolchain/tmp/narc-coverage-after-oreburgh-city-gym-script.json",
     "summary": "Oreburgh City Gym script member 52 now matches the complete 401-byte target payload."
+  },
+  "latest_veilstone_city_gym_script_batch": {
+    "name": "Veilstone City Gym native script exact reconstruction",
+    "source_files": [
+      "res/field/maps/veilstone_city_gym/scripts.s"
+    ],
+    "script_member": 137,
+    "target_script_bytes": 451,
+    "rebuilt_script_bytes": 451,
+    "script_member_exact": true,
+    "change": "Moved Maylene reward, bag-full, repeat, loss and post-badge handlers after all seven target entry scripts.",
+    "narc_comparison": {
+      "matched_members": 6338,
+      "compared_members": 6492,
+      "percent": 97.63,
+      "mismatched_members": 154,
+      "excluded_unavailable_target_members": 32
+    },
+    "full_rom_build": false,
+    "runtime_verified": false,
+    "audit": ".toolchain/tmp/narc-coverage-after-veilstone-gym-script.json",
+    "summary": "Veilstone City Gym script member 137 now matches the complete 451-byte target payload."
   }
 }

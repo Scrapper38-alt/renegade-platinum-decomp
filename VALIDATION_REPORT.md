@@ -12,6 +12,12 @@
 
 ## Latest implementation audit
 
+- Route 225 Heather script member 486 now matches byte-for-byte (186/186 bytes). The optional challenge has the target yes/no prompt, victory fanfare, persistent flag, and decline/loss/post-battle paths.
+
+- Route 230 Luna script member 1123 now matches byte-for-byte (205/205 bytes). The flow includes the target yes/no prompt, badge fanfare, reference flag `0x08CE`, and decline/loss/post-battle paths.
+
+- The fresh changed-NARC audit after these updates is 6,330/6,492 (**97.50%**), with 162 mismatches and 32 unavailable target entries excluded. This remains a NARC payload identity metric only. Map script archive rebuilt; full-ROM build and emulator validation remain outstanding. Audit: `.toolchain/tmp/narc-coverage-after-route225-heather-exact.json`.
+
 - Route 230 Luna script member 1123 now matches byte-for-byte (205/205 bytes). The native flow now includes the target yes/no battle prompt, badge fanfare and reference flag `0x08CE`, plus the decline, loss, and post-battle paths. The fresh changed-NARC audit is 6,329/6,492 (**97.49%**), with 163 mismatches and 32 unavailable target entries excluded. This remains a NARC payload identity metric only. Map script archive rebuilt; full-ROM build and emulator validation remain outstanding. Audit: `.toolchain/tmp/narc-coverage-after-route230-luna-exact.json`.
 
 - Mt. Coronet 1F North Room 2 script member 233 now matches byte-for-byte (116/116 bytes). The dynamic Iceberg Ruins warp follows the target checks for Relicanth, Wailord, and `FLAG_GALACTIC_LEFT_LAKE_VALOR`; the Regi-ruins state reset remains. The fresh changed-NARC audit is 6,328/6,492 (**97.47%**), with 164 mismatches and 32 unavailable target entries excluded. This remains a NARC payload identity metric only. Map script archive rebuilt; full-ROM build and emulator validation remain outstanding. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet-north-ruins-exact.json`.

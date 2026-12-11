@@ -550,11 +550,11 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh map-script archive rebuild and three-way member audit after Route 230 Luna battle flow correction.",
-    "matched_members": 6329,
+    "scope": "Fresh map-script archive rebuild and three-way member audit after Route 230 Luna and Route 225 Heather script corrections.",
+    "matched_members": 6330,
     "target_changed_members_compared": 6492,
-    "percent": 97.49,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 163 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.5,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 162 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "Route 216 weather roadblock workers",
@@ -1064,13 +1064,13 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-route230-luna-exact.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-route225-heather-exact.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
-    "matched_members": 6329,
-    "mismatched_members": 163,
+    "matched_members": 6330,
+    "mismatched_members": 162,
     "excluded_unavailable_target_members": 32,
-    "percent": 97.49,
+    "percent": 97.5,
     "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion.",
     "build_sha1": null,
     "compared_members": 6492
@@ -2421,7 +2421,7 @@
     "summary": "Restored the target party and story-flag requirements for the dynamic Iceberg Ruins warp while preserving the state reset. Script member 233 is byte-identical; full-ROM and runtime validation remain outstanding."
   },
   "latest_route230_luna_script_batch": {
-    "name": "Route 230 Luna yes/no trainer battle and badge flow",
+    "name": "Route 230 Luna optional badge battle",
     "source_files": [
       "res/field/maps/route_230/scripts.s"
     ],
@@ -2433,15 +2433,39 @@
     "full_rom_build_sha1": "7a931dd4ce0053c8188b652717e381ee87d3da57",
     "full_rom_build_current": false,
     "narc_comparison": {
-      "matched_members": 6329,
+      "matched_members": 6330,
       "compared_members": 6492,
-      "percent": 97.49,
-      "mismatched_members": 163,
+      "percent": 97.5,
+      "mismatched_members": 162,
       "excluded_unavailable_target_members": 32
     },
     "map_narcs_regenerated": true,
     "runtime_verified": false,
-    "audit": ".toolchain/tmp/narc-coverage-after-route230-luna-exact.json",
-    "summary": "Restored the target yes/no battle prompt, trainer victory/post-battle flag, badge fanfare, and decline/loss handlers. Script member 1123 is byte-identical; full-ROM build and runtime validation remain outstanding."
+    "audit": ".toolchain/tmp/narc-coverage-after-route225-heather-exact.json",
+    "summary": "Restored the target yes/no challenge prompt, badge fanfare, persistent target flag, and decline/loss/post-battle paths. Script member 1123 is byte-identical; full-ROM and runtime validation remain outstanding."
+  },
+  "latest_route225_heather_script_batch": {
+    "name": "Route 225 Heather optional badge battle",
+    "source_files": [
+      "res/field/maps/route_225/scripts.s"
+    ],
+    "script_member": 486,
+    "target_script_bytes": 186,
+    "rebuilt_script_bytes": 186,
+    "script_member_exact": true,
+    "persistent_flag": "FLAG_DEFEATED_TRAINER_POKE_KID_ARIEL (target value 0x08C9)",
+    "full_rom_build_sha1": "7a931dd4ce0053c8188b652717e381ee87d3da57",
+    "full_rom_build_current": false,
+    "narc_comparison": {
+      "matched_members": 6330,
+      "compared_members": 6492,
+      "percent": 97.5,
+      "mismatched_members": 162,
+      "excluded_unavailable_target_members": 32
+    },
+    "map_narcs_regenerated": true,
+    "runtime_verified": false,
+    "audit": ".toolchain/tmp/narc-coverage-after-route225-heather-exact.json",
+    "summary": "Restored the target yes/no challenge prompt, badge fanfare, persistent target flag, and decline/loss/post-battle paths. Script member 486 is byte-identical; full-ROM and runtime validation remain outstanding."
   }
 }

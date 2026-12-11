@@ -115,15 +115,55 @@ Route216House_Gardenia:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     Message Route216House_Text_Imported_012
-    WaitButton
     CloseMessage
     FacePlayer
+    ApplyMovement LOCALID_GARDENIA, Route216House_GardeniaEmoteExclamation
+    WaitMovement
     Message Route216House_Text_Imported_013
-    WaitButton
     CloseMessage
-    RemoveObject LOCALID_GARDENIA
-    SetFlag FLAG_HIDE_ETERNA_CITY_GARDENIA
+    Call Route216House_GardeniaReturnToGym
     ReleaseAll
     End
+
+Route216House_GardeniaReturnToGym:
+    GetPlayerDir VAR_0x800C
+    GoToIfEq VAR_0x800C, DIR_NORTH, Route216House_GardeniaReturnWestSouth
+    GoToIfEq VAR_0x800C, DIR_WEST, Route216House_GardeniaReturnWestSouth
+    GoToIfEq VAR_0x800C, DIR_EAST, Route216House_GardeniaReturnSouthWestSouth
+    GoTo Route216House_GardeniaReturnDone
+
+Route216House_GardeniaReturnWestSouth:
+    ApplyMovement LOCALID_GARDENIA, Route216House_Movement_GardeniaWestSouth
+    WaitMovement
+    GoTo Route216House_GardeniaReturnDone
+
+Route216House_GardeniaReturnSouthWestSouth:
+    ApplyMovement LOCALID_GARDENIA, Route216House_Movement_GardeniaSouthWestSouth
+    WaitMovement
+
+Route216House_GardeniaReturnDone:
+    RemoveObject LOCALID_GARDENIA
+    SetFlag FLAG_HIDE_ETERNA_CITY_GARDENIA
+    PlaySE 0x0603
+    WaitSE 0x0603
+    Return
+
+    .balign 4, 0
+Route216House_GardeniaEmoteExclamation:
+    EmoteExclamationMark
+    EndMovement
+
+    .balign 4, 0
+Route216House_Movement_GardeniaWestSouth:
+    WalkNormalWest
+    WalkNormalSouth 5
+    EndMovement
+
+    .balign 4, 0
+Route216House_Movement_GardeniaSouthWestSouth:
+    WalkNormalSouth
+    WalkNormalWest
+    WalkNormalSouth 4
+    EndMovement
 
     .balign 4, 0

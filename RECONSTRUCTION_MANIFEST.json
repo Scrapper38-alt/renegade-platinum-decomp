@@ -526,7 +526,7 @@
       ]
     },
     "changed_fat_entries": 305,
-    "rom_sha1": "e76da93221bace003a37283e9975481790456d3b",
+    "rom_sha1": "b8e299fbf37ff4b4af5d8f6b657295003297835b",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -539,39 +539,43 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "e76da93221bace003a37283e9975481790456d3b",
+    "rom_sha1": "b8e299fbf37ff4b4af5d8f6b657295003297835b",
     "compared_members": 6492,
     "matched_members": 6291,
     "mismatched_members": 201,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 96.9,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route-216-gardenia-gift.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route-216-gardenia-movement.json",
     "note": "NARC payload byte identity only, not overall implementation completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh US Rev 0 build e76da93221bace003a37283e9975481790456d3b compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
+    "scope": "Fresh US Rev 0 build b8e299fbf37ff4b4af5d8f6b657295003297835b compared three-way against clean Platinum and Renegade Platinum v1.3.0.",
     "matched_members": 6291,
     "target_changed_members_compared": 6492,
     "percent": 96.9,
     "limitations": "NARC payload byte identity only, not overall implementation completion. 201 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Route 216 Gardenia and Ice Beam gift",
+    "name": "Route 216 Gardenia exit movement",
     "source_files": [
-      "res/field/maps/route_216_house/events.json",
-      "res/field/maps/route_216_house/scripts.s",
-      "res/field/maps/eterna_city/scripts.s"
+      "res/field/maps/route_216_house/scripts.s"
     ],
-    "zone_event_member_370_exact": true,
-    "ice_beam_gift_badge_count": 5,
-    "tm13_quantity": 99,
-    "gardenia_return_flag": "FLAG_HIDE_ETERNA_CITY_GARDENIA",
-    "eterna_city_guide_uses_target_dialogue": true,
-    "script_member_470_target_bytes": 504,
-    "script_member_470_rebuilt_bytes": 372,
-    "script_member_470_exact": false,
-    "full_rom_build_sha1": "e76da93221bace003a37283e9975481790456d3b",
+    "gardenia_emote_movement_matches_target": true,
+    "gardenia_exit_paths_match_target": true,
+    "exit_path_1": [
+      "WalkNormalWest",
+      "WalkNormalSouth 5"
+    ],
+    "exit_path_2": [
+      "WalkNormalSouth",
+      "WalkNormalWest",
+      "WalkNormalSouth 4"
+    ],
+    "route_216_script_member_target_bytes": 504,
+    "route_216_script_member_rebuilt_bytes": 504,
+    "route_216_script_member_exact": false,
+    "full_rom_build_sha1": "b8e299fbf37ff4b4af5d8f6b657295003297835b",
     "narc_comparison": {
       "matched_members": 6291,
       "compared_members": 6492,
@@ -579,7 +583,7 @@
       "mismatched_members": 201
     },
     "runtime_verified": false,
-    "summary": "Added the target Ice Beam NPC and Gardenia at Route 216. The gift requires five badges and grants 99 TM13; meeting Gardenia removes her Route 216 object and sets the target flag. Updated Eterna City guide dialogue. Event member 370 is exact; the full script archive member remains different."
+    "summary": "Reconstructed Gardenia’s exclamation movement and both direction-dependent walking paths from target script movement data. The movement action bytes now match exactly; the entire script member still differs."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -1637,5 +1641,34 @@
     },
     "runtime_verified": false,
     "summary": "Added the target Ice Beam NPC and Gardenia at Route 216. The gift requires five badges and grants 99 TM13; meeting Gardenia removes her Route 216 object and sets the target flag. Updated Eterna City guide dialogue. Event member 370 is exact; the full script archive member remains different."
+  },
+  "latest_route_216_gardenia_movement_batch": {
+    "name": "Route 216 Gardenia exit movement",
+    "source_files": [
+      "res/field/maps/route_216_house/scripts.s"
+    ],
+    "gardenia_emote_movement_matches_target": true,
+    "gardenia_exit_paths_match_target": true,
+    "exit_path_1": [
+      "WalkNormalWest",
+      "WalkNormalSouth 5"
+    ],
+    "exit_path_2": [
+      "WalkNormalSouth",
+      "WalkNormalWest",
+      "WalkNormalSouth 4"
+    ],
+    "route_216_script_member_target_bytes": 504,
+    "route_216_script_member_rebuilt_bytes": 504,
+    "route_216_script_member_exact": false,
+    "full_rom_build_sha1": "b8e299fbf37ff4b4af5d8f6b657295003297835b",
+    "narc_comparison": {
+      "matched_members": 6291,
+      "compared_members": 6492,
+      "percent": 96.9,
+      "mismatched_members": 201
+    },
+    "runtime_verified": false,
+    "summary": "Reconstructed Gardenia’s exclamation movement and both direction-dependent walking paths from target script movement data. The movement action bytes now match exactly; the entire script member still differs."
   }
 }

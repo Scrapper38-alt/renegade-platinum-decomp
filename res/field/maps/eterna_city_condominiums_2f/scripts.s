@@ -22,10 +22,12 @@ EternaCityCondominiums2F_ExpertF:
     ReleaseAll
     End
 
-EternaCityCondominiums2F_BagIsFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
+EternaCityCondominiums2F_Twin:
+    NPCMessage EternaCityCondominiums2F_Text_GardeniaGoesToEternaForest
+    End
+
+EternaCityCondominiums2F_ExpertM:
+    NPCMessage EternaCityCondominiums2F_Text_RecycleUsedDuringBattle
     End
 
 EternaCityCondominiums2F_LongHistory:
@@ -35,12 +37,8 @@ EternaCityCondominiums2F_LongHistory:
     ReleaseAll
     End
 
-EternaCityCondominiums2F_Twin:
-    NPCMessage EternaCityCondominiums2F_Text_GardeniaGoesToEternaForest
+EternaCityCondominiums2F_BagIsFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
     End
-
-EternaCityCondominiums2F_ExpertM:
-    NPCMessage EternaCityCondominiums2F_Text_RecycleUsedDuringBattle
-    End
-
-    .balign 4, 0

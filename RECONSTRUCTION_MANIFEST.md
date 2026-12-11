@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full ROM: US Rev 0 SHA-1 `3584fc791d310765f53904d80ec92be5a12548e5`. Fresh scoped changed-NARC byte identity is 6,302/6,492 (97.07%); this measures NARC payload identity only, not overall implementation completion. 190 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Route 213 event member 359 matches all 1,544 target bytes. Hearthome Pokémon Center script member 102 and Route 216 script member 469 and Lake Acuity script member 360 match all 125 and 572 target bytes, respectively. Route 216 event member 369 matches all 668 target bytes with both weather-roadblock workers. Twinleaf Rival House event member 391 matches all 104 target bytes with Palmer added. Route 207 event member 339 matches all 1,140 target bytes; its script member 438 remains different. Route 212 South event member 357 matches all 1,684 target bytes, while script member 457 remains shorter than target. Route 206 Cycling Road South Gate event member 337 and Route 204 North event member 332 also match exactly. Runtime behavior is unverified.
+Latest full ROM: US Rev 0 SHA-1 `0e6fd7c048a661725df79c692d625ea01dcd41b7`. Fresh scoped changed-NARC byte identity is 6,303/6,492 (97.09%); this measures NARC payload identity only, not overall implementation completion. 189 comparable target-changed NARC members remain different; 32 invalid/unavailable target indices are excluded. Route 213 event member 359 matches all 1,544 target bytes. Hearthome Pokémon Center script member 102 and Route 216 script member 469 and Lake Acuity script member 360 match all 125 and 572 target bytes, respectively. Route 216 event member 369 matches all 668 target bytes with both weather-roadblock workers. Twinleaf Rival House event member 391 matches all 104 target bytes with Palmer added. Route 207 event member 339 matches all 1,140 target bytes; its script member 438 remains different. Route 212 South event member 357 matches all 1,684 target bytes, while script member 457 remains shorter than target. Route 206 Cycling Road South Gate event member 337 and Route 204 North event member 332 also match exactly. Runtime behavior is unverified.
 
 ## Baseline and references
 
@@ -759,3 +759,8 @@ Removed three trailing alignment bytes from the Route 216 script source. Script 
 ## Lake Acuity rival dialogue name buffer
 
 Added the target `BufferPlayerName 1` call before the Jupiter confrontation line. Script archive member 360 now matches all 572 target bytes. Full US Rev 0 build SHA-1: `3584fc791d310765f53904d80ec92be5a12548e5`. Changed-NARC identity is 6,302/6,492 (**97.07%**), with 190 mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-lake-acuity-name-buffer.json`.
+
+
+## Eterna City Condominiums 2F script alignment
+
+Reordered the two simple NPC handlers before the gift branches and removed two trailing alignment bytes. Script archive member 85 now matches all 142 target bytes. Full US Rev 0 build SHA-1: `0e6fd7c048a661725df79c692d625ea01dcd41b7`. Changed-NARC identity is 6,303/6,492 (**97.09%**), with 189 mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-condo-script.json`.

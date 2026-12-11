@@ -43,6 +43,29 @@ OreburghGym_Roark:
     GoTo OreburghGym_RoarkGiveTM76
     End
 
+OreburghGym_GymGuide:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfBadgeAcquired BADGE_ID_COAL, OreburghGym_GymGuideAfterBadge
+    Message OreburghGym_Text_GymGuideBeforeBadge
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+OreburghGym_GymStatue:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    GoToIfBadgeAcquired BADGE_ID_COAL, OreburghGym_GymStatueAfterBadge
+    BufferRivalName 0
+    BufferRivalName 1
+    Message OreburghGym_Text_GymStatueBeforeBadge
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 OreburghGym_RoarkGiveTM76:
     SetVar VAR_0x8004, ITEM_TM76
     SetVar VAR_0x8005, 99
@@ -76,32 +99,9 @@ OreburghGym_LostBattle:
     ReleaseAll
     End
 
-OreburghGym_GymGuide:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfBadgeAcquired BADGE_ID_COAL, OreburghGym_GymGuideAfterBadge
-    Message OreburghGym_Text_GymGuideBeforeBadge
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 OreburghGym_GymGuideAfterBadge:
     BufferPlayerName 0
     Message OreburghGym_Text_GymGuideAfterBadge
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-OreburghGym_GymStatue:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    GoToIfBadgeAcquired BADGE_ID_COAL, OreburghGym_GymStatueAfterBadge
-    BufferRivalName 0
-    BufferRivalName 1
-    Message OreburghGym_Text_GymStatueBeforeBadge
     WaitButton
     CloseMessage
     ReleaseAll
@@ -116,5 +116,3 @@ OreburghGym_GymStatueAfterBadge:
     CloseMessage
     ReleaseAll
     End
-
-    .balign 4, 0

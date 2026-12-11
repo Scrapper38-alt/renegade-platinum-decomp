@@ -1,3 +1,9 @@
+## Oreburgh City Gym script exact reconstruction
+
+- Reordered the Gym Leader helper flows after the Gym Guide and statue handlers to match the reference entry layout; removed three trailing alignment bytes. Script NARC member 52 now matches all **401/401 bytes**.
+- Fresh changed-NARC identity is **6,337/6,492 (97.61%)**, with 155 valid mismatches and 32 unavailable/invalid target entries excluded. This remains a NARC payload identity metric only. Audit: `.toolchain/tmp/narc-coverage-after-oreburgh-city-gym-script.json`.
+- The full ROM build is still blocked at the SDK precompiled-header target because host `gcc` receives CodeWarrior-only flags. Runtime is untested.
+
 ## Oreburgh City Middle House Move Deleter exact reconstruction
 
 - Rebuilt the target one-time introduction flag, yes/no branches, party/move selection, target cancellation paths, and forgotten-move fanfare using native script commands. Script NARC member 64 now matches all **323/323 bytes**.

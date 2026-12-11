@@ -756,6 +756,13 @@ Matched the target's object records: Clowns 1 and 2 are retained as zeroed place
 - Zone-event member 435 matches target byte-for-byte (164 bytes), including Hiker/Psychic placement and the Psyduck event object.
 - Script member 1103 is 635 bytes in both ROMs but differs in 460 bytes. NARC payload identity is 6,281/6,492 (**96.75%**), with 211 valid mismatches and 32 unavailable target entries excluded. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-survival-npcs.json`.
 
+
+## Sunyshore City Dahlia challenge
+
+- Full US Rev 0 ROM build succeeded; SHA-1: `02b005034fd4791c19ed4c7710521516701846e1`.
+- Zone-event member 149 matches the 944-byte target exactly. The source checks all eight badges, offers the Dahlia battle, and hides the object after victory; battle flow/runtime is untested and script member remains non-identical.
+- Changed-NARC identity is 6,282/6,492 (**96.77%**), with 210 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-dahlia.json`.
+
 - The Route 203, Pastoria City, and Route 201 Mew event records now match target; Route 209 differs only on Skier F graphics ID. All four Mew-related script archive members still differ, and no emulator test has been run.
 
 

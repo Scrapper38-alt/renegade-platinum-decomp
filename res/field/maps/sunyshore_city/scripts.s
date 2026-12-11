@@ -22,6 +22,7 @@
     ScriptEntry SunyshoreCity_SealMerchant_Unused
     ScriptEntry SunyshoreCity_Flint
     ScriptEntry SunyshoreCity_OnTransition
+    ScriptEntry SunyshoreCity_Dahlia
     ScriptEntryEnd
 
 SunyshoreCity_OnTransition:
@@ -661,6 +662,60 @@ SunyshoreCity_FlintLeaveEast:
 
 SunyshoreCity_RemoveVolkner:
     RemoveObject LOCALID_FLINT
+    ReleaseAll
+    End
+
+SunyshoreCity_Dahlia:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckBadgeAcquired BADGE_ID_COAL, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
+    CheckBadgeAcquired BADGE_ID_FOREST, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
+    CheckBadgeAcquired BADGE_ID_COBBLE, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
+    CheckBadgeAcquired BADGE_ID_FEN, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
+    CheckBadgeAcquired BADGE_ID_RELIC, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
+    CheckBadgeAcquired BADGE_ID_MINE, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
+    CheckBadgeAcquired BADGE_ID_ICICLE, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
+    CheckBadgeAcquired BADGE_ID_BEACON, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
+    Message SunyshoreCity_Text_Imported_033
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, SunyshoreCity_DahliaDeclined
+    Message SunyshoreCity_Text_Imported_035
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_0973_DAHLIA
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaBlackout
+    SetTrainerFlag TRAINER_RENEGADE_0973_DAHLIA
+    SetFlag FLAG_UNK_0x0A11
+    Message SunyshoreCity_Text_Imported_036
+    WaitButton
+    GoTo SunyshoreCity_DahliaEnd
+
+SunyshoreCity_DahliaStillOnGymChallenge:
+    Message SunyshoreCity_Text_Imported_032
+    WaitButton
+    GoTo SunyshoreCity_DahliaEnd
+
+SunyshoreCity_DahliaDeclined:
+    Message SunyshoreCity_Text_Imported_034
+    WaitButton
+    GoTo SunyshoreCity_DahliaEnd
+
+SunyshoreCity_DahliaBlackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+SunyshoreCity_DahliaEnd:
+    CloseMessage
     ReleaseAll
     End
 

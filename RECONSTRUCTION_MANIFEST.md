@@ -674,3 +674,8 @@ Restored the target portal object and implemented its documented requirements an
 ## Survival Area North House event alignment
 
 Aligned the Hiker and Psychic event records to target and restored the target Psyduck object at `(4,3)` with the imported Psyduck cry dialogue. Zone-event member 435 now matches all 164 target bytes. Script member 1103 has the same 635-byte size as target but 460 byte differences; runtime semantics remain unverified. Full US Rev 0 build SHA-1: `b75c726dd525215aadf833849831d96ddc0cb597`. Scoped changed-NARC payload identity is 6,281/6,492 (**96.75%**), with 211 mismatches and 32 unavailable target entries excluded. This is not a total implementation percentage. Audit: `.toolchain/tmp/narc-coverage-after-survival-npcs.json`.
+
+
+## Sunyshore City Dahlia challenge
+
+Added the target Dahlia object at `(882,747)` and a challenge flow gated on all eight Sinnoh badges. It uses Renegade trainer 973 (Arcade Star Dahlia, level-63 team), offers the target yes/no dialogue, and hides her after victory with the Frontier farewell. Zone-event member 149 matches all 944 target bytes. Script behavior is not emulator-tested or byte-verified. Full US Rev 0 build SHA-1: `02b005034fd4791c19ed4c7710521516701846e1`. Scoped changed-NARC payload identity is 6,282/6,492 (**96.77%**), with 210 valid mismatches and 32 unavailable target entries excluded. This is not a whole-game completion percentage. Audit: `.toolchain/tmp/narc-coverage-after-dahlia.json`.

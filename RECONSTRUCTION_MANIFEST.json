@@ -312,6 +312,16 @@
             "res/text/survival_area_north_house.json"
           ],
           "validation": "Zone-event member 435 matches the 164-byte target. Hiker and Psychic coordinates/facing are aligned, and Psyduck at (4,3) uses the imported target cry text. Script member 1103 is 635 bytes in both builds but differs in 460 bytes. Full US Rev 0 ROM SHA-1 b75c726dd525215aadf833849831d96ddc0cb597. Scoped changed-NARC identity 6,281/6,492 (96.75%); 32 unavailable entries excluded. Runtime remains untested."
+        },
+        {
+          "feature": "Sunyshore City Dahlia challenge after all eight badges",
+          "source": [
+            "res/field/maps/sunyshore_city/events.json",
+            "res/field/maps/sunyshore_city/scripts.s",
+            "res/text/sunyshore_city.json",
+            "res/trainers/data/renegade_0973_dahlia.json"
+          ],
+          "validation": "Event member 149 matches all 944 target bytes. Dahlia uses Renegade trainer 973 with the release level-63 team; source checks all eight badges and hides her after victory. Full US Rev 0 ROM SHA-1 02b005034fd4791c19ed4c7710521516701846e1. Scoped changed-NARC identity 6,282/6,492 (96.77%), with 210 valid mismatches and 32 unavailable entries excluded. Script/runtime behavior is untested."
         }
       ]
     },
@@ -399,7 +409,8 @@
     "Latest build: Cheryl coordinate handlers and Celebi portal gate are source-implemented; the US Rev 0 ROM builds successfully (SHA-1 959c1bf679f1b7b683977ac256308c1eab6c524e). Scoped changed-NARC identity is 6,278/6,492 (96.70%), not an overall completion percentage. Eterna Forest event member 201 matches; script member 219 differs and runtime remains untested. Audit: .toolchain/tmp/narc-coverage-after-eterna-cheryl-portals.json.",
     "Latest build: Route 209 Mew event member 342 now matches target after aligning its object graphics enum; US Rev 0 ROM SHA-1 4ba628fed393b7a95b95d096bae5858956934bf1. Scoped changed-NARC identity is 6,279/6,492 (96.72%), not an overall completion percentage. Four Mew script members remain non-identical and runtime is untested. Audit: .toolchain/tmp/narc-coverage-after-route209-skier.json.",
     "Latest build: Oreburgh Gate B1F Mewtwo portal is source-implemented; event member 252 matches target. ROM SHA-1 284ad5a835973cd53000e5102a04d4ca80568e2a. Scoped changed-NARC identity is 6,280/6,492 (96.73%), not overall completion. Script member 280 is 192 bytes vs. 282 target bytes; runtime is untested. Audit: .toolchain/tmp/narc-coverage-after-mewtwo-oreburgh-final.json.",
-    "Latest build: Survival Area North House event member 435 is byte-identical to target. ROM SHA-1 b75c726dd525215aadf833849831d96ddc0cb597. Scoped changed-NARC identity is 6,281/6,492 (96.75%), not total implementation progress. Script member 1103 differs in 460 bytes; runtime untested. Audit: .toolchain/tmp/narc-coverage-after-survival-npcs.json."
+    "Latest build: Survival Area North House event member 435 is byte-identical to target. ROM SHA-1 b75c726dd525215aadf833849831d96ddc0cb597. Scoped changed-NARC identity is 6,281/6,492 (96.75%), not total implementation progress. Script member 1103 differs in 460 bytes; runtime untested. Audit: .toolchain/tmp/narc-coverage-after-survival-npcs.json.",
+    "Latest build: Sunyshore City event member 149 now matches target after adding Dahlia and her challenge event. ROM SHA-1 02b005034fd4791c19ed4c7710521516701846e1. Scoped changed-NARC identity is 6,282/6,492 (96.77%), not overall completion. Script/runtime remains untested. Audit: .toolchain/tmp/narc-coverage-after-dahlia.json."
   ],
   "differential_analysis": {
     "comparison": "clean user-provided US Rev 0 vs official Renegade Platinum v1.3.0 Complete patch output",

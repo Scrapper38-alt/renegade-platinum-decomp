@@ -856,3 +856,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Matched the Hiker's off-map position and the Psychic's position/facing to target; restored the target Psyduck at `(4,3)` with its imported cry text. Event member 435 now matches all 164 target bytes.
 - Full US Rev 0 build succeeded; SHA-1 `b75c726dd525215aadf833849831d96ddc0cb597`. Scoped changed-NARC identity rose to 6,281/6,492 (**96.75%**), with 211 valid mismatches and 32 unavailable target entries excluded. This remains an archive-byte metric, not total game completion.
 - Script member 1103 is 635 bytes like the target but has 460 differing bytes; dialogue/runtime equivalence is unverified. Audit: `.toolchain/tmp/narc-coverage-after-survival-npcs.json`.
+
+
+## Latest batch: Sunyshore City Dahlia challenge
+
+- Added Dahlia at target coordinates `(882,747)` with target graphics, facing, and hide flag. Her handler waits for all eight Sinnoh badges, then offers trainer 973's level-63 Arcade Star team; victory hides her and uses the imported Frontier farewell text.
+- Sunyshore City event member 149 now matches all 944 target bytes. Full US Rev 0 build succeeded; SHA-1 `02b005034fd4791c19ed4c7710521516701846e1`. Scoped changed-NARC identity is 6,282/6,492 (**96.77%**), with 210 valid mismatches and 32 unavailable target entries excluded. This is not overall game completion. Script/runtime equivalence is unverified. Audit: `.toolchain/tmp/narc-coverage-after-dahlia.json`.

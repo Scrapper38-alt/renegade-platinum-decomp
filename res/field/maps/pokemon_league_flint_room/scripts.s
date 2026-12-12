@@ -32,24 +32,14 @@ PokemonLeagueFlintRoom_Flint:
     ReleaseAll
     End
 
-PokemonLeagueFlintRoom_StartFlintBattle:
-    StartTrainerBattle TRAINER_ELITE_FOUR_FLINT
-    Return
-
-PokemonLeagueFlintRoom_StartFlintRematchBattle:
-    StartTrainerBattle TRAINER_ELITE_FOUR_FLINT_REMATCH
-    Return
-
-PokemonLeagueFlintRoom_CreateJournalEventDefeatedFlint:
-    CreateJournalEvent LOCATION_EVENT_BEAT_ELITE_FOUR_MEMBER, TRAINER_ELITE_FOUR_FLINT
-    Return
-
-PokemonLeagueFlintRoom_CreateJournalEventDefeatedRematchFlint:
-    CreateJournalEvent LOCATION_EVENT_BEAT_ELITE_FOUR_MEMBER, TRAINER_ELITE_FOUR_FLINT_REMATCH
-    Return
-
-PokemonLeagueFlintRoom_BlackOut:
-    BlackOutFromBattle
+PokemonLeagueFlintRoom_OnFrame_EnterRoom:
+    LockAll
+    ApplyMovement LOCALID_PLAYER, PokemonLeagueFlintRoom_Movement_PlayerEnterRoom
+    WaitMovement
+    PlaySE SEQ_SE_DP_KI_GASYAN_sseq
+    ClearFlag FLAG_HIDE_POKEMON_LEAGUE_FLINT_ROOM_ENTRANCE_DOOR
+    AddObject LOCALID_ENTRANCE_DOOR
+    SetVar VAR_MAP_LOCAL_0x01, 1
     ReleaseAll
     End
 
@@ -73,6 +63,28 @@ PokemonLeagueFlintRoom_FlintGameCompletedIntro:
     Message PokemonLeagueFlintRoom_Text_FlintGameCompletedIntro
     Return
 
+PokemonLeagueFlintRoom_StartFlintBattle:
+    Call PokemonLeagueFlintRoom_ChooseFlintTrainer
+    StartTrainerBattle VAR_0x8004
+    Return
+
+PokemonLeagueFlintRoom_StartFlintRematchBattle:
+    StartTrainerBattle TRAINER_ELITE_FOUR_FLINT_REMATCH
+    Return
+
+PokemonLeagueFlintRoom_BlackOut:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+PokemonLeagueFlintRoom_CreateJournalEventDefeatedFlint:
+    CreateJournalEvent LOCATION_EVENT_BEAT_ELITE_FOUR_MEMBER, TRAINER_ELITE_FOUR_FLINT
+    Return
+
+PokemonLeagueFlintRoom_CreateJournalEventDefeatedRematchFlint:
+    CreateJournalEvent LOCATION_EVENT_BEAT_ELITE_FOUR_MEMBER, TRAINER_ELITE_FOUR_FLINT_REMATCH
+    Return
+
 PokemonLeagueFlintRoom_FlintDefeat:
     Message PokemonLeagueFlintRoom_Text_FlintDefeat
     Return
@@ -89,27 +101,29 @@ PokemonLeagueFlintRoom_FlintGameCompletedPostBattle:
     Message PokemonLeagueFlintRoom_Text_FlintGameCompletedPostBattle
     Return
 
+PokemonLeagueFlintRoom_ChooseFlintTrainer:
+    GetRandom VAR_RESULT, 4
+    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_FLINT
+    GoToIfEq VAR_RESULT, 0, PokemonLeagueFlintRoom_ChooseFlintTrainerReturn
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0987_FLINT
+    GoToIfEq VAR_RESULT, 1, PokemonLeagueFlintRoom_ChooseFlintTrainerReturn
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0988_FLINT
+    GoToIfEq VAR_RESULT, 2, PokemonLeagueFlintRoom_ChooseFlintTrainerReturn
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0989_FLINT
+    Return
+
+PokemonLeagueFlintRoom_ChooseFlintTrainerReturn:
+    Return
+
     .balign 4, 0
+PokemonLeagueFlintRoom_Movement_PlayerEnterRoom:
+    WalkNormalNorth 2
+    EndMovement
+
 PokemonLeagueFlintRoom_Movement_WalkFastInPlace:
     LockDir
     WalkOnSpotNormalSouth 3
     WalkOnSpotFastSouth 4
     WalkOnSpotFasterSouth 2
     UnlockDir
-    EndMovement
-
-PokemonLeagueFlintRoom_OnFrame_EnterRoom:
-    LockAll
-    ApplyMovement LOCALID_PLAYER, PokemonLeagueFlintRoom_Movement_PlayerEnterRoom
-    WaitMovement
-    PlaySE SEQ_SE_DP_KI_GASYAN_sseq
-    ClearFlag FLAG_HIDE_POKEMON_LEAGUE_FLINT_ROOM_ENTRANCE_DOOR
-    AddObject LOCALID_ENTRANCE_DOOR
-    SetVar VAR_MAP_LOCAL_0x01, 1
-    ReleaseAll
-    End
-
-    .balign 4, 0
-PokemonLeagueFlintRoom_Movement_PlayerEnterRoom:
-    WalkNormalNorth 2
     EndMovement

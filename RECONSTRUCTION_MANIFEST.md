@@ -1,3 +1,7 @@
+## Latest exact script batch
+
+Oreburgh Gate B1F script member 280 matches all 282 target bytes. The event now follows the reference’s invitation check, portal fade sequence, level-70 Mewtwo battle, win/capture checks, captured-portal removal, and blackout behavior. Full US Rev 0 ROM SHA-1: `c3e6f5628345a9859c45f6f4ce8e564312206a87`. Changed-NARC identity: **6,396/6,492 (98.52%)**; 96 valid mismatches and 32 unavailable target members are excluded. Runtime and save compatibility remain untested.
+
 # Renegade Platinum Reconstruction Manifest
 
 ## Latest script cleanup

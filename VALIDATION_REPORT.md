@@ -2,8 +2,8 @@
 
 ## Current status
 
-- Latest US Rev 0 ROM output after Veilstone Store Elevator script cleanup: SHA-1 `d75e1dd233ed522430e70c342f45d9ddd614ede3`. Fresh changed-NARC audit remains 6,395/6,492 (**98.51%**); 97 valid members differ and 32 unavailable target entries are excluded. The elevator script member is 1,032 bytes, matching target size, but remains non-identical.
-- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-veilstone-elevator-layout.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-elevator-layout.json`.
+- Latest US Rev 0 ROM after Oreburgh Gate Mewtwo event reconstruction: SHA-1 `c3e6f5628345a9859c45f6f4ce8e564312206a87`. Fresh changed-NARC audit is 6,396/6,492 (**98.52%**); 96 valid members differ and 32 unavailable target entries are excluded. Oreburgh Gate B1F script member 280 matches all 282 target bytes.
+- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-mewtwo-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-mewtwo-exact.json`.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest implementation audit

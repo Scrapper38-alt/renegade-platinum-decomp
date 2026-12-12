@@ -1,3 +1,9 @@
+## Latest batch: Oreburgh Gate Mewtwo event exact reconstruction
+
+- Rebuilt the target’s invitation flow, white portal fades, level-70 Mewtwo battle, post-battle win/capture checks, portal removal, and blackout/exit handlers in native script source. Oreburgh Gate B1F script member 280 matches all **282/282 bytes**.
+- Full US Rev 0 ROM build succeeded; SHA-1: `c3e6f5628345a9859c45f6f4ce8e564312206a87`. Fresh changed-NARC identity is **6,396/6,492 (98.52%)**; 96 valid members differ and 32 unavailable target entries are excluded. This percentage covers comparable changed NARC payloads only.
+- Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM7 matches, ARM9/overlays differ, and the target header is Rev 1 while this build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-mewtwo-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-mewtwo-exact.json`.
+
 ## Latest batch: Veilstone Store Elevator script cleanup
 
 - Removed unreachable `End` commands after unconditional jumps in the current-floor and arrival handlers. The rebuilt script member is now 1,032 bytes, matching target size, but branch offsets and floor references still differ, so it is not byte-identical.

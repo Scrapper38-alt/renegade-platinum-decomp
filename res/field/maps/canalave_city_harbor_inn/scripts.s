@@ -13,38 +13,6 @@ CanalaveCityHarborInn_OnTransition:
     GoToIfUnset FLAG_CAUGHT_DARKRAI, CanalaveCityHarborInn_CheckGameCompleted
     End
 
-CanalaveCityHarborInn_CheckGameCompleted:
-    GoToIfSet FLAG_GAME_COMPLETED, CanalaveCityHarborInn_CheckNationalDexEnabled
-    End
-
-CanalaveCityHarborInn_CheckNationalDexEnabled:
-    GetNationalDexEnabled VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, TRUE, CanalaveCityHarborInn_CheckMemberCard
-    End
-
-CanalaveCityHarborInn_CheckMemberCard:
-    CheckItem ITEM_MEMBER_CARD, 1, VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, TRUE, CanalaveCityHarborInn_CheckDistributionEventDarkrai
-    End
-
-CanalaveCityHarborInn_CheckDistributionEventDarkrai:
-    CheckDistributionEvent DISTRIBUTION_EVENT_DARKRAI, VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, TRUE, CanalaveCityWestHouse_CheckWokeUpLittleBoy
-    End
-
-CanalaveCityWestHouse_CheckWokeUpLittleBoy:
-    GoToIfSet FLAG_WOKE_UP_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_LITTLE_BOY, CanalaveCityWestHouse_TryStartDarkraiEvent
-    End
-
-CanalaveCityWestHouse_TryStartDarkraiEvent:
-    GoToIfGe VAR_DARKRAI_EVENT_STATE, 2, CanalaveCityHarborInn_OnTransitionEnd
-    ClearFlag FLAG_HIDE_CANALAVE_CITY_HARBOR_INN_GYM_GUIDE
-    SetVar VAR_DARKRAI_EVENT_STATE, 1
-    End
-
-CanalaveCityHarborInn_OnTransitionEnd:
-    End
-
 CanalaveCityHarborInn_OnFrame_Sleep:
     LockAll
     WaitTime 30, VAR_RESULT
@@ -78,24 +46,6 @@ CanalaveCityHarborInn_OnFrame_Sleep:
     ReleaseAll
     End
 
-    .balign 4, 0
-CanalaveCityHarborInn_Movement_PlayerLayDownOnBed:
-    WalkNormalNorth
-    WalkNormalEast 3
-    WalkNormalNorth
-    WalkNormalEast
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-CanalaveCityHarborInn_Movement_GymGuideWalkToBed:
-    WalkNormalEast 3
-    WalkNormalNorth 2
-    WalkOnSpotNormalSouth
-    Delay8 2
-    WalkOnSpotNormalEast
-    EndMovement
-
 CanalaveCityHarborInn_OnFrame_Awaken:
     LockAll
     Call CanalaveCityHarborInn_ResetOrFinishDarkraiEvent
@@ -109,13 +59,62 @@ CanalaveCityHarborInn_OnFrame_Awaken:
     ReleaseAll
     End
 
+CanalaveCityHarborInn_CheckGameCompleted:
+    GoToIfSet FLAG_GAME_COMPLETED, CanalaveCityHarborInn_CheckNationalDexEnabled
+    End
+
 CanalaveCityHarborInn_ResetOrFinishDarkraiEvent:
     GoToIfSet FLAG_CAUGHT_DARKRAI, CanalaveCityHarborInn_FinishDarkraiEvent
     SetVar VAR_DARKRAI_EVENT_STATE, 0
     Return
 
+CanalaveCityHarborInn_CheckNationalDexEnabled:
+    GetNationalDexEnabled VAR_MAP_LOCAL_0x00
+    GoToIfEq VAR_MAP_LOCAL_0x00, TRUE, CanalaveCityHarborInn_CheckMemberCard
+    End
+
 CanalaveCityHarborInn_FinishDarkraiEvent:
     SetVar VAR_DARKRAI_EVENT_STATE, 3
     Return
+
+CanalaveCityHarborInn_CheckMemberCard:
+    CheckItem ITEM_MEMBER_CARD, 1, VAR_MAP_LOCAL_0x00
+    GoToIfEq VAR_MAP_LOCAL_0x00, TRUE, CanalaveCityHarborInn_CheckDistributionEventDarkrai
+    End
+
+CanalaveCityHarborInn_CheckDistributionEventDarkrai:
+    CheckDistributionEvent DISTRIBUTION_EVENT_DARKRAI, VAR_MAP_LOCAL_0x00
+    GoToIfEq VAR_MAP_LOCAL_0x00, TRUE, CanalaveCityWestHouse_CheckWokeUpLittleBoy
+    End
+
+CanalaveCityWestHouse_CheckWokeUpLittleBoy:
+    GoToIfSet FLAG_WOKE_UP_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_LITTLE_BOY, CanalaveCityWestHouse_TryStartDarkraiEvent
+    End
+
+CanalaveCityWestHouse_TryStartDarkraiEvent:
+    GoToIfGe VAR_DARKRAI_EVENT_STATE, 2, CanalaveCityHarborInn_OnTransitionEnd
+    ClearFlag FLAG_HIDE_CANALAVE_CITY_HARBOR_INN_GYM_GUIDE
+    SetVar VAR_DARKRAI_EVENT_STATE, 1
+    End
+
+CanalaveCityHarborInn_OnTransitionEnd:
+    End
+
+    .balign 4, 0
+CanalaveCityHarborInn_Movement_GymGuideWalkToBed:
+    WalkNormalEast 3
+    WalkNormalNorth 2
+    WalkOnSpotNormalSouth
+    Delay8 2
+    WalkOnSpotNormalEast
+    EndMovement
+
+CanalaveCityHarborInn_Movement_PlayerLayDownOnBed:
+    WalkNormalNorth
+    WalkNormalEast 3
+    WalkNormalNorth
+    WalkNormalEast
+    WalkOnSpotNormalSouth
+    EndMovement
 
     .balign 4, 0

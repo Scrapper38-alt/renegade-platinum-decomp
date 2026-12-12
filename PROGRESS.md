@@ -1449,3 +1449,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Reordered the handlers, Looker callbacks, and movement routines to match the target script layout. Script archive member 149 now matches all 848 target bytes.
 - Full US Rev 0 build succeeded; SHA-1: `3525476a4f27164f6ff29f8abf88e89aff46156c`. Fresh changed-NARC identity is **6,375/6,492 (98.20%)**, with 117 mismatches and 32 invalid/unavailable target entries excluded.
 - This is byte identity among comparable changed NARC payloads, not overall completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ and the target header is US Rev 1 while the build is US Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route149-layout.json`, `.toolchain/tmp/target-vs-current-fullrom-after-route149-layout.json`.
+
+
+## Canalave Harbor Inn Darkrai script layout
+
+- Reordered the sleep/awaken handlers, Darkrai transition helpers, and movement data using the target's entry pointers and helper offsets. The two main entry pointers now match target values `0x17` and `0xB0`; helper and movement order also follow target layout evidence.
+- Full US Rev 0 build succeeded; SHA-1: `cfdfafd4b30752dabc47831d5c05c6b2e1e5448d`. The script member remains non-identical at 416 rebuilt bytes versus 404 target bytes, so changed-NARC identity is unchanged at **6,375/6,492 (98.20%)** with 117 mismatches and 32 unavailable target entries excluded.
+- Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ and the build is US Rev 0 versus target US Rev 1. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-canalave-inn-exact.json`, `.toolchain/tmp/target-vs-current-fullrom-after-canalave-inn-layout.json`.

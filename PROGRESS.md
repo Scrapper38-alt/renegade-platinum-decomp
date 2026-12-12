@@ -1,3 +1,8 @@
+## Latest batch: Cycle Shop reference script
+
+- Reconstructed the target Pokéfan scene: close the first message, play the exclamation movement, show imported message 7, and award one Dawn Stone. Moved the manual and Galactic-dialogue helpers after the five entry scripts to match target control flow. Script NARC member 78 now matches all **218/218 bytes**.
+- Full US Rev 0 ROM build succeeded; SHA-1 `e29155b48a3a46022ba350916ef49e3bbcf9b640`. Fresh changed-NARC identity is **6,341/6,492 (97.67%)**, with 151 valid mismatches and 32 unavailable/invalid target entries excluded. This is scoped NARC payload identity, not overall completion or whole-ROM identity. The whole-ROM diff remains 20 changed named paths and 304 FAT entries; runtime remains untested. Audits: `.toolchain/tmp/narc-coverage-after-cycle-shop.json` and `.toolchain/tmp/target-vs-current-fullrom-after-cycle-shop.json`.
+
 ## Hall-of-Fame script: restore target and clean-ROM parity
 
 - Removed the extra `ClearFlag FLAG_AWAKENED_REGIGIGAS` from the Hall-of-Fame reset path. The rebuilt member 198 now matches both the clean Platinum and Renegade target payloads at **708/708 bytes**.
@@ -191,7 +196,7 @@ Ergänzt die vier in der Referenz fehlenden Figuren (befreite Maid, gestresste M
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `88f47e5c947f9fad900871a2dbbc22a25346f9d4`; latest changed-NARC identity is 6,311/6,492 (97.21%), a scoped byte-identity metric, not total completion. There are 181 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-survival-area-no-rival.json`.
+- Current full US Rev 0 ROM build SHA-1: `e29155b48a3a46022ba350916ef49e3bbcf9b640`; latest changed-NARC identity is 6,341/6,492 (97.67%), a scoped byte-identity metric, not total completion. There are 151 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-cycle-shop.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 

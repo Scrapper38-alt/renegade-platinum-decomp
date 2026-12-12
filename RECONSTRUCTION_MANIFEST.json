@@ -520,51 +520,47 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "e769a4e06fdbebc20df1254e313f067cd086fd8a",
+    "rom_sha1": "e29155b48a3a46022ba350916ef49e3bbcf9b640",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-hall-of-fame.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-cycle-shop.json",
     "compared_members": 6492,
-    "matched_members": 6340,
-    "mismatched_members": 152,
+    "matched_members": 6341,
+    "mismatched_members": 151,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.66,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-hall-of-fame.json",
-    "note": "Successful US Rev 0 build after restoring Hall-of-Fame script parity with clean Platinum and Renegade. The 97.66% metric counts only target-changed NARC members; whole ROM remains non-identical with 20 named-path differences and 304 changed FAT entries."
+    "percent": 97.67,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-cycle-shop.json",
+    "note": "Successful full US Rev 0 build after exact Cycle Shop script reconstruction. The 97.67% metric counts only comparable, valid target-changed NARC members; whole ROM remains non-identical with 20 named-path differences and 304 changed FAT entries."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Hall-of-Fame baseline parity fix.",
-    "matched_members": 6340,
+    "scope": "Fresh full-ROM extraction and three-way member audit after exact Cycle Shop script reconstruction.",
+    "matched_members": 6341,
     "target_changed_members_compared": 6492,
-    "percent": 97.66,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 152 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.67,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 151 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Route 216 weather roadblock workers",
+    "name": "Cycle Shop Pokéfan script exact reconstruction",
     "source_files": [
-      "res/field/maps/route_216/events.json",
-      "res/field/maps/route_216/scripts.s"
+      "res/field/maps/cycle_shop/scripts.s"
     ],
-    "zone_event_archive_member": 369,
-    "zone_event_target_bytes": 668,
-    "zone_event_rebuilt_bytes": 668,
-    "zone_event_member_exact": true,
-    "script_archive_member": 469,
-    "script_target_bytes": 125,
-    "script_rebuilt_bytes": 128,
-    "script_member_exact": false,
-    "full_rom_build_sha1": "cdf02c258c199815aa3caa540c3acea3a2448f55",
+    "script_archive_member": 78,
+    "script_target_bytes": 218,
+    "script_rebuilt_bytes": 218,
+    "script_member_exact": true,
+    "script_sha256": "59ed3d5b0dcdfc636de4a0b9c5f9cd6747febef536bbc22208b24753b2201349",
+    "full_rom_build_sha1": "e29155b48a3a46022ba350916ef49e3bbcf9b640",
     "narc_comparison": {
-      "matched_members": 6298,
+      "matched_members": 6341,
       "compared_members": 6492,
-      "percent": 97.01,
-      "mismatched_members": 194
+      "percent": 97.67,
+      "mismatched_members": 151
     },
     "runtime_verified": false,
-    "summary": "Added both Route 216 workers with target graphics, coordinates, shared hide flag, and target messages. Event member 369 is byte-identical; script member 469 remains a few bytes different."
+    "summary": "Reconstructed the target Pokéfan response, exclamation movement, imported message, Dawn Stone gift, and helper layout. Script member 78 is byte-identical; emulator behavior remains untested."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",

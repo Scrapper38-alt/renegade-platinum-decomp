@@ -194,7 +194,11 @@ Added the Idol with the target TM85 check/consumption, Clefairy learning scene, 
 
 ## Latest scoped NARC audit
 
-The current build matches 5,896 of 6,492 valid shared NARC member indices changed in the target (90.82%). 32 of 6,524 target-changed indices were unavailable or invalid and excluded. This does not measure overall game completion and excludes binaries, overlays, non-NARC assets, semantic equivalence, and runtime behavior. ROM SHA-1: `be71eaf82f67ec8b4ac6e58d4e08d4986b45bf3f`.
+The current build matches 6,341 of 6,492 valid shared NARC member indices changed in the target (97.67%). 32 of 6,524 target-changed indices were unavailable or invalid and excluded. The 151 remaining comparable mismatches are all in `fielddata/script/scr_seq.narc`. This does not measure overall game completion and excludes binaries, overlays, non-NARC assets, semantic equivalence, and runtime behavior. Full US Rev 0 ROM SHA-1: `e29155b48a3a46022ba350916ef49e3bbcf9b640`; whole-ROM diff remains 20 changed named paths and 304 changed FAT entries. Audit: `.toolchain/tmp/narc-coverage-after-cycle-shop.json`.
+
+## Cycle Shop Pokéfan script
+
+Rebuilt target script member 78 with the exclamation movement, imported follow-up message, one Dawn Stone reward, and target helper placement. The member matches the target byte-for-byte (218/218). The source compiles and the full US Rev 0 ROM builds; emulator behavior is untested.
 
 ## Target text bank import
 

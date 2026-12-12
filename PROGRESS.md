@@ -1,3 +1,8 @@
+## Latest batch: Elite Four Aaron randomized teams exact reconstruction
+
+- Reconstructed Aaron’s target player-name intro and four-way standard battle selection (base team plus Renegade trainers 0981–0983), while preserving the Charon rematch path and matching the room-entry, journal, helper, and movement layout. Script NARC member 188 matches the target byte-for-byte (**308/308 bytes**).
+- Full US Rev 0 build succeeded; SHA-1 `0146ecee9ce6b89c16724fbe9e73af8192e23d6a`. Changed-NARC identity is **6,381/6,492 (98.29%)**; 111 comparable members differ and 32 malformed/unavailable target entries are excluded. This percentage covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header Rev 1 vs rebuilt Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-aaron-random-teams-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-aaron-random-teams-exact.json`.
+
 ## Latest batch: Elite Four Bertha randomized teams exact reconstruction
 
 - Reconstructed Bertha’s four-way standard battle selection (base team plus Renegade trainers 0984–0986), the post-game alternate introduction, rematch path, room-entry handler order, and supporting dialogue/journal helpers. Script NARC member 190 matches the target byte-for-byte (**336/336 bytes**).

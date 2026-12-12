@@ -13,7 +13,8 @@ PokemonLeagueAaronRoom_Aaron:
     FacePlayer
     GoToIfSet FLAG_DEFEATED_AARON, PokemonLeagueAaronRoom_AaronPostBattle
     PlayTrainerEncounterBGM TRAINER_ELITE_FOUR_AARON
-    Message PokemonLeagueAaronRoom_Text_AaronIntro
+    BufferPlayerName 0
+    Message PokemonLeagueAaronRoom_Text_Imported_003
     CloseMessage
     CallIfUnset FLAG_ARRESTED_CHARON_STARK_MOUNTAIN, PokemonLeagueAaronRoom_StartAaronBattle
     CallIfSet FLAG_ARRESTED_CHARON_STARK_MOUNTAIN, PokemonLeagueAaronRoom_StartAaronRematchBattle
@@ -30,34 +31,6 @@ PokemonLeagueAaronRoom_Aaron:
     ReleaseAll
     End
 
-PokemonLeagueAaronRoom_StartAaronBattle:
-    StartTrainerBattle TRAINER_ELITE_FOUR_AARON
-    Return
-
-PokemonLeagueAaronRoom_StartAaronRematchBattle:
-    StartTrainerBattle TRAINER_ELITE_FOUR_AARON_REMATCH
-    Return
-
-PokemonLeagueAaronRoom_CreateJournalEventDefeatedAaron:
-    CreateJournalEvent LOCATION_EVENT_BEAT_ELITE_FOUR_MEMBER, TRAINER_ELITE_FOUR_AARON
-    Return
-
-PokemonLeagueAaronRoom_CreateJournalEventDefeatedRematchAaron:
-    CreateJournalEvent LOCATION_EVENT_BEAT_ELITE_FOUR_MEMBER, TRAINER_ELITE_FOUR_AARON_REMATCH
-    Return
-
-PokemonLeagueAaronRoom_BlackOut:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-PokemonLeagueAaronRoom_AaronPostBattle:
-    Message PokemonLeagueAaronRoom_Text_AaronPostBattle
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 PokemonLeagueAaronRoom_OnFrame_EnterRoom:
     LockAll
     ApplyMovement LOCALID_PLAYER, PokemonLeagueAaronRoom_Movement_PlayerEnterRoom
@@ -68,6 +41,49 @@ PokemonLeagueAaronRoom_OnFrame_EnterRoom:
     SetVar VAR_MAP_LOCAL_0x01, 1
     ReleaseAll
     End
+
+PokemonLeagueAaronRoom_AaronPostBattle:
+    Message PokemonLeagueAaronRoom_Text_AaronPostBattle
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PokemonLeagueAaronRoom_StartAaronBattle:
+    Call PokemonLeagueAaronRoom_ChooseAaronTrainer
+    StartTrainerBattle VAR_0x8004
+    Return
+
+PokemonLeagueAaronRoom_StartAaronRematchBattle:
+    StartTrainerBattle TRAINER_ELITE_FOUR_AARON_REMATCH
+    Return
+
+PokemonLeagueAaronRoom_BlackOut:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+PokemonLeagueAaronRoom_CreateJournalEventDefeatedAaron:
+    CreateJournalEvent LOCATION_EVENT_BEAT_ELITE_FOUR_MEMBER, TRAINER_ELITE_FOUR_AARON
+    Return
+
+PokemonLeagueAaronRoom_CreateJournalEventDefeatedRematchAaron:
+    CreateJournalEvent LOCATION_EVENT_BEAT_ELITE_FOUR_MEMBER, TRAINER_ELITE_FOUR_AARON_REMATCH
+    Return
+
+PokemonLeagueAaronRoom_ChooseAaronTrainer:
+    GetRandom VAR_RESULT, 4
+    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_AARON
+    GoToIfEq VAR_RESULT, 0, PokemonLeagueAaronRoom_ChooseAaronTrainerReturn
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0981_AARON
+    GoToIfEq VAR_RESULT, 1, PokemonLeagueAaronRoom_ChooseAaronTrainerReturn
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0982_AARON
+    GoToIfEq VAR_RESULT, 2, PokemonLeagueAaronRoom_ChooseAaronTrainerReturn
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0983_AARON
+    Return
+
+PokemonLeagueAaronRoom_ChooseAaronTrainerReturn:
+    Return
 
     .balign 4, 0
 PokemonLeagueAaronRoom_Movement_PlayerEnterRoom:

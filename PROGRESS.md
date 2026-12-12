@@ -1337,3 +1337,8 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Converted the fire-ironworks honey-tree species selection into a shared `Call`/`Return` helper without changing its ten target outcomes or level 40 encounter.
 - Full US Rev 0 build succeeded; SHA-1: `9554b93b37f4c77183f4453003132d5c025fe645`. Fresh changed-NARC identity remains **6,360/6,492 (97.97%)**. Fuego Ironworks script member 220 is closer in size (352 rebuilt bytes vs. 356 target bytes) but still differs; 132 comparable mismatches remain. Audit: `.toolchain/tmp/narc-coverage-after-fuego-helper.json`.
+
+## Honey Tree blackout handler layout follow-up
+
+- Moved the shared blackout handlers after the species-helper `Return` in Route 218 and Fuego Ironworks, matching their ordering in the target bytecode.
+- Full US Rev 0 build succeeded; SHA-1: `821180c3e8744c1b7400e326a038be624e23e572`. Fresh changed-NARC identity remains **6,360/6,492 (97.97%)**. Neither script member is byte-identical yet; Route 218 remains 520 vs. 528 bytes and Fuego Ironworks 352 vs. 356 bytes. Audit: `.toolchain/tmp/narc-coverage-after-honey-handler-order.json`.

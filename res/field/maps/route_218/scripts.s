@@ -98,11 +98,6 @@ RenegadeHoneyTree_route_218_Cancel:
     ReleaseAll
     End
 
-RenegadeHoneyTree_route_218_Blackout:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
 Route218_HoneyTreeSpecies:
     GetRandom VAR_RESULT, 10
     SetVar VAR_0x8004, SPECIES_COMBEE
@@ -126,3 +121,8 @@ Route218_HoneyTreeSpecies:
     SetVar VAR_0x8004, SPECIES_HERACROSS
 Route218_HoneyTreeSpecies_Return:
     Return
+
+RenegadeHoneyTree_route_218_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End

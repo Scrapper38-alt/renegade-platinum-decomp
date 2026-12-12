@@ -44,11 +44,6 @@ RenegadeHoneyTree_fuego_ironworks_outside_Cancel:
     ReleaseAll
     End
 
-RenegadeHoneyTree_fuego_ironworks_outside_Blackout:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
 FuegoIronworksOutside_HoneyTreeSpecies:
     GetRandom VAR_RESULT, 10
     SetVar VAR_0x8004, SPECIES_COMBEE
@@ -72,3 +67,8 @@ FuegoIronworksOutside_HoneyTreeSpecies:
     SetVar VAR_0x8004, SPECIES_HERACROSS
 FuegoIronworksOutside_HoneyTreeSpecies_Return:
     Return
+
+RenegadeHoneyTree_fuego_ironworks_outside_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End

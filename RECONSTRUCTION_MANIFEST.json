@@ -520,7 +520,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "9554b93b37f4c77183f4453003132d5c025fe645",
+    "rom_sha1": "821180c3e8744c1b7400e326a038be624e23e572",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -531,12 +531,12 @@
     "mismatched_members": 132,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 97.97,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-fuego-helper.json",
-    "note": "Successful full US Rev 0 build after Fuego Ironworks Outside Honey Tree helper refactor. Fresh ROM extraction and NARC coverage audit completed. Scoped changed-NARC identity remains 6360/6492 (97.97%); Fuego Ironworks script member 220 remains 4 bytes shorter than target, and whole ROM remains non-identical."
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-honey-handler-order.json",
+    "note": "Successful full US Rev 0 build after Route 218 and Fuego Ironworks Honey Tree blackout-handler layout updates. Fresh ROM extraction and NARC coverage audit completed. Scoped changed-NARC identity remains 6360/6492 (97.97%); whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Fuego Ironworks Outside Honey Tree helper refactor.",
+    "scope": "Fresh full-ROM extraction and three-way member audit after Route 218 and Fuego Ironworks Honey Tree blackout-handler layout updates.",
     "matched_members": 6360,
     "target_changed_members_compared": 6492,
     "percent": 97.97,
@@ -3059,5 +3059,36 @@
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "audit": ".toolchain/tmp/narc-coverage-after-fuego-helper.json"
+  },
+  "latest_honey_tree_layout_followup": {
+    "name": "Route 218 and Fuego Ironworks blackout-handler ordering",
+    "source_files": [
+      "res/field/maps/route_218/scripts.s",
+      "res/field/maps/fuego_ironworks_outside/scripts.s"
+    ],
+    "full_rom_build": true,
+    "full_rom_sha1": "821180c3e8744c1b7400e326a038be624e23e572",
+    "scripts": {
+      "route_218": {
+        "member": 474,
+        "target_bytes": 528,
+        "rebuilt_bytes": 520,
+        "byte_identical": false
+      },
+      "fuego_ironworks_outside": {
+        "member": 220,
+        "target_bytes": 356,
+        "rebuilt_bytes": 352,
+        "byte_identical": false
+      }
+    },
+    "narc_identity": {
+      "matched_members": 6360,
+      "compared_members": 6492,
+      "percent": 97.97,
+      "mismatched_members": 132,
+      "unavailable_target_indices_excluded": 32
+    },
+    "audit": ".toolchain/tmp/narc-coverage-after-honey-handler-order.json"
   }
 }

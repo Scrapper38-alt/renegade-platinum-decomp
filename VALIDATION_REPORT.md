@@ -2,12 +2,12 @@
 
 ## Current status
 
-- The latest `scr_seq.narc` rebuild and fresh ROM extraction report 6,345/6,492 comparable changed members byte-identical (**97.74%**); 147 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion or whole-ROM identity. Route 206 North Gate script member 88 matches all 368 target bytes; Mt. Coronet 2F member 224 matches 504, Cycle Shop member 78 matches 218, Eterna Forest Outside script member 218 matches all 312 target bytes, and Fullmoon Island member 281 matches all 338 target bytes.
-- The current US Rev 0 ROM builds successfully with the task-local SDK environment. Its SHA-1 is `c6cfd86d4a84da8c9f5841a17a49175bf9762b0c`; the Renegade reference SHA-1 is `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries, so the rebuilt ROM is not byte-identical. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-fullmoon-island.json` and `.toolchain/tmp/narc-coverage-after-fullmoon-island.json`.
+- The latest `scr_seq.narc` rebuild and fresh ROM extraction report 6,346/6,492 comparable changed members byte-identical (**97.75%**); 146 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion or whole-ROM identity. Route 206 North Gate script member 88 matches all 368 target bytes; Mt. Coronet 2F member 224 matches 504, Cycle Shop member 78 matches 218, Eterna Forest Outside script member 218 matches all 312 target bytes, Fullmoon Island member 281 matches all 338 target bytes, and Pastoria City East House member 133 matches all 281 target bytes.
+- The current US Rev 0 ROM builds successfully with the task-local SDK environment. Its SHA-1 is `0f91bfcc19d8fba36d4ac9023aead3fab4cb4bac`; the Renegade reference SHA-1 is `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries, so the rebuilt ROM is not byte-identical. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-pastoria-east-house.json` and `.toolchain/tmp/narc-coverage-after-pastoria-east-house.json`.
 
 ## Latest implementation audit
 
-- Fullmoon Island script member 281 matches all 338 target bytes, including the 0x012C sail-back branch and all five movement stream terminators. Full-ROM build succeeded; scoped NARC identity is 6,345/6,492 (97.74%). Runtime remains untested.
+- Pastoria City East House script member 133 matches all 281 target bytes, including the Heart Scale name buffer and Move Maniac dialogue flow. Full-ROM build succeeded; scoped NARC identity is 6,346/6,492 (97.75%). Runtime remains untested.
 
 ## Completed
 

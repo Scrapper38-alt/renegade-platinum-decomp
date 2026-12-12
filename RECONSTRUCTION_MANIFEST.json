@@ -520,46 +520,46 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "c6cfd86d4a84da8c9f5841a17a49175bf9762b0c",
+    "rom_sha1": "0f91bfcc19d8fba36d4ac9023aead3fab4cb4bac",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-fullmoon-island.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-pastoria-east-house.json",
     "compared_members": 6492,
-    "matched_members": 6345,
-    "mismatched_members": 147,
+    "matched_members": 6346,
+    "mismatched_members": 146,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.74,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-fullmoon-island.json",
-    "note": "Successful full US Rev 0 build after exact Eterna Forest Outside and Fullmoon Island script reconstruction. Scoped changed-NARC identity is 6,345/6,492 (97.74%); whole ROM remains non-identical."
+    "percent": 97.75,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-pastoria-east-house.json",
+    "note": "Successful full US Rev 0 build after exact Fullmoon Island and Pastoria City East House script reconstruction. Scoped changed-NARC identity is 6,346/6,492 (97.75%); whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Fullmoon Island script reconstruction.",
-    "matched_members": 6345,
+    "scope": "Fresh full-ROM extraction and three-way member audit after Pastoria City East House script reconstruction.",
+    "matched_members": 6346,
     "target_changed_members_compared": 6492,
-    "percent": 97.74,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 147 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.75,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 146 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Fullmoon Island sailor and movement script exact reconstruction",
+    "name": "Pastoria City East House move tutor script exact reconstruction",
     "source_files": [
-      "res/field/maps/fullmoon_island/scripts.s"
+      "res/field/maps/pastoria_city_east_house/scripts.s"
     ],
-    "script_archive_member": 281,
-    "script_target_bytes": 338,
-    "script_rebuilt_bytes": 338,
+    "script_archive_member": 133,
+    "script_target_bytes": 281,
+    "script_rebuilt_bytes": 281,
     "script_member_exact": true,
-    "full_rom_build_sha1": "c6cfd86d4a84da8c9f5841a17a49175bf9762b0c",
+    "full_rom_build_sha1": "0f91bfcc19d8fba36d4ac9023aead3fab4cb4bac",
     "narc_comparison": {
-      "matched_members": 6345,
+      "matched_members": 6346,
       "compared_members": 6492,
-      "percent": 97.74,
-      "mismatched_members": 147
+      "percent": 97.75,
+      "mismatched_members": 146
     },
     "runtime_verified": false,
-    "summary": "Added the target flag 0x012C travel branch and shared sail-back handler, then matched all five movement stream end markers to the two-byte target encoding. Script member 281 is byte-identical; runtime remains untested."
+    "summary": "Matched the Heart Scale name buffer, both repeated NPC message bodies, Move Maniac branch layout, player name buffer, and the target order of Egg/no-moves responses. Script member 133 is byte-identical; runtime remains untested."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -2764,5 +2764,21 @@
     "runtime_tested": false,
     "narc_audit": ".toolchain/tmp/narc-coverage-after-fullmoon-island.json",
     "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-fullmoon-island.json"
+  },
+  "latest_pastoria_city_east_house_script_exact": {
+    "script_archive_member": 133,
+    "target_bytes": 281,
+    "rebuilt_bytes": 281,
+    "member_exact": true,
+    "full_rom_sha1": "0f91bfcc19d8fba36d4ac9023aead3fab4cb4bac",
+    "narc_identity": {
+      "matched": 6346,
+      "comparable": 6492,
+      "percent": 97.75,
+      "mismatches": 146
+    },
+    "runtime_tested": false,
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-pastoria-east-house.json",
+    "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-pastoria-east-house.json"
   }
 }

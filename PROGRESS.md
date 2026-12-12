@@ -1,3 +1,8 @@
+## Latest batch: Pastoria City East House Move Maniac script exact reconstruction
+
+- Matched script NARC member 133 (**281/281 bytes**), including the Heart Scale name buffer, repeated NPC message bodies, Move Maniac branch layout, player-name buffer, and target order of Egg/no-moves responses.
+- Full US Rev 0 ROM build succeeded; SHA-1 `0f91bfcc19d8fba36d4ac9023aead3fab4cb4bac`. Fresh changed-NARC identity is **6,346/6,492 (97.75%)**, with 146 valid mismatches and 32 unavailable/invalid target entries excluded. This remains a scoped NARC payload metric, not overall completion or whole-ROM identity. Whole-ROM diff remains 20 named paths and 304 FAT entries. Runtime remains untested. Audits: `.toolchain/tmp/narc-coverage-after-pastoria-east-house.json` and `.toolchain/tmp/target-vs-current-fullrom-after-pastoria-east-house.json`.
+
 ## Latest batch: Fullmoon Island sailor script exact reconstruction
 
 - Added the target `0x012C` check and shared sail-back menu path. Reproduced all five movement stream terminators in the target's two-byte encoding. Script NARC member 281 now matches **338/338 bytes**.

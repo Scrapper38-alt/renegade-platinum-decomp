@@ -969,6 +969,6 @@ The extra Barry object was removed from the Survival Area event list, matching t
 
 ## Veilstone City Southwest House
 
-- Script NARC member 154 builds after reordering the Beauty massage exits around the Fighting-type Master's handler and expanding the party-count check. The rebuilt member is 536 bytes versus 563 target bytes and is not byte-identical; its script entry layout and bytecode still need reconstruction. Runtime behavior is untested.
-- Full US Rev 0 build succeeded; ROM SHA-1: `6b0985add3d31d1a62dfffcecc1b981421089c2f`. Changed-NARC identity remains 6,352/6,492 (**97.84%**), with 140 mismatches and 32 unavailable target entries excluded.
-- Target-vs-rebuilt whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries. The reference is US Rev 1; the rebuilt ROM is US Rev 0. Emulator behavior and save compatibility are unverified. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-southwest-black-belt.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-southwest-black-belt.json`.
+- Script NARC member 154 is byte-identical to the 563-byte target after reconstructing the duplicate dialogue helper, script-entry offsets, Fighting Master branches, and fade timing. Runtime behavior is untested.
+- Full US Rev 0 build succeeded; ROM SHA-1: `2619a615779b98068c70e73e80166804cdf84093`. Changed-NARC identity is 6,353/6,492 (**97.86%**), with 139 mismatches and 32 unavailable target entries excluded.
+- Target-vs-rebuilt whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries. The reference is US Rev 1; the rebuilt ROM is US Rev 0. Emulator behavior and save compatibility are unverified. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-southwest-exact.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-southwest-exact.json`.

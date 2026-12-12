@@ -520,27 +520,27 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "e76e05f7d3e671052ad649382f59a2bb47a8c75a",
+    "rom_sha1": "2619a615779b98068c70e73e80166804cdf84093",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-floaroma-town.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-veilstone-southwest-exact.json",
     "compared_members": 6492,
-    "matched_members": 6352,
-    "mismatched_members": 140,
+    "matched_members": 6353,
+    "mismatched_members": 139,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.84,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-floaroma-town.json",
-    "note": "Successful full US Rev 0 build after Floaroma Town script reconstruction. Scoped changed-NARC identity remains 6352/6492 (97.84%); member 1068 differs by one command opcode byte and whole ROM remains non-identical."
+    "percent": 97.86,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-veilstone-southwest-exact.json",
+    "note": "Successful full US Rev 0 build after Veilstone City Southwest House script member 154 was matched exactly. Scoped changed-NARC identity is 6353/6492 (97.86%); whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Floaroma Town script reconstruction.",
-    "matched_members": 6352,
+    "scope": "Fresh full-ROM extraction and three-way member audit after Veilstone City Southwest House script member 154 matched exactly.",
+    "matched_members": 6353,
     "target_changed_members_compared": 6492,
-    "percent": 97.84,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 140 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.86,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 139 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "Route 217 Ice Stone and Maylene script exact reconstruction",
@@ -2911,18 +2911,18 @@
     "script_source": "res/field/maps/veilstone_city_southwest_house/scripts.s",
     "narc_member": 154,
     "target_member_bytes": 563,
-    "rebuilt_member_bytes": 536,
-    "member_byte_identical": false,
-    "full_rom_sha1": "6b0985add3d31d1a62dfffcecc1b981421089c2f",
+    "rebuilt_member_bytes": 563,
+    "member_byte_identical": true,
+    "full_rom_sha1": "2619a615779b98068c70e73e80166804cdf84093",
     "narc_identity": {
-      "matched": 6352,
+      "matched": 6353,
       "comparable": 6492,
-      "percent": 97.84,
-      "mismatches": 140
+      "percent": 97.86,
+      "mismatches": 139
     },
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-veilstone-southwest-black-belt.json",
-    "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-veilstone-southwest-black-belt.json"
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-veilstone-southwest-exact.json",
+    "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-veilstone-southwest-exact.json"
   }
 }

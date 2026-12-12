@@ -60,12 +60,19 @@ PokemonLeagueChampionRoom_CynthiaGameCompletedIntro:
     Return
 
 PokemonLeagueChampionRoom_StartCynthiaBattle:
-    StartTrainerBattle TRAINER_CHAMPION_CYNTHIA
+    Call PokemonLeagueChampionRoom_SelectCynthiaTrainer
+    StartTrainerBattle VAR_0x8004
     Return
 
 PokemonLeagueChampionRoom_StartCynthiaRematchBattle:
     StartTrainerBattle TRAINER_CHAMPION_CYNTHIA_REMATCH
     Return
+
+PokemonLeagueChampionRoom_BlackOut:
+    ClearFlag FLAG_ALT_MUSIC_CHAMPION_ROOM
+    BlackOutFromBattle
+    ReleaseAll
+    End
 
 PokemonLeagueChampionRoom_CreateJournalEventDefeatedCynthia:
     CreateJournalEvent LOCATION_EVENT_BEAT_CHAMPION, TRAINER_CHAMPION_CYNTHIA
@@ -75,25 +82,22 @@ PokemonLeagueChampionRoom_CreateJournalEventDefeatedRematchCynthia:
     CreateJournalEvent LOCATION_EVENT_BEAT_CHAMPION, TRAINER_CHAMPION_CYNTHIA_REMATCH
     Return
 
-PokemonLeagueChampionRoom_BlackOut:
-    ClearFlag FLAG_ALT_MUSIC_CHAMPION_ROOM
-    BlackOutFromBattle
-    ReleaseAll
-    End
+PokemonLeagueChampionRoom_SelectCynthiaTrainer:
+    GetRandom VAR_RESULT, 4
+    SetVar VAR_0x8004, TRAINER_CHAMPION_CYNTHIA
+    GoToIfEq VAR_RESULT, 0, PokemonLeagueChampionRoom_SelectCynthiaTrainerReturn
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0993_CYNTHIA
+    GoToIfEq VAR_RESULT, 1, PokemonLeagueChampionRoom_SelectCynthiaTrainerReturn
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0994_CYNTHIA
+    GoToIfEq VAR_RESULT, 2, PokemonLeagueChampionRoom_SelectCynthiaTrainerReturn
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0995_CYNTHIA
+    Return
+PokemonLeagueChampionRoom_SelectCynthiaTrainerReturn:
+    Return
 
     .balign 4, 0
 PokemonLeagueChampionRoom_Movement_PlayerApproachCynthia:
     WalkNormalNorth 4
-    EndMovement
-
-    .balign 4, 0
-PokemonLeagueChampionRoom_Movement_PlayerEnterElevator:
-    WalkNormalNorth 6
-    EndMovement
-
-    .balign 4, 0
-PokemonLeagueChampionRoom_Movement_PlayerEnterHallwayToHallOfFame:
-    WalkNormalNorth 6
     EndMovement
 
     .balign 4, 0
@@ -103,6 +107,16 @@ PokemonLeagueChampionRoom_Movement_CynthiaWalkAwayFromElevator:
     EndMovement
 
     .balign 4, 0
+PokemonLeagueChampionRoom_Movement_PlayerEnterElevator:
+    WalkNormalNorth 6
+    EndMovement
+
+    .balign 4, 0
 PokemonLeagueChampionRoom_Movement_CynthiaFacePlayer:
     WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
+PokemonLeagueChampionRoom_Movement_PlayerEnterHallwayToHallOfFame:
+    WalkNormalNorth 6
     EndMovement

@@ -2,7 +2,7 @@
 
 ## Current status
 
-- Latest full US Rev 0 build after exact Route 209 Lost Tower reconstruction: SHA-1 `c9be3c0a26b03c681eb4a19613b64ab5285af21b`. Changed-NARC identity is 6,373/6,492 (**98.17%**); 119 comparable members differ and 32 malformed/unavailable target entries are excluded. Route 209 Lost Tower script member 442 matches all 349 target bytes. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, the ROM header is US Rev 0 versus target US Rev 1, and runtime/save compatibility remain unverified.
+- Latest full US Rev 0 build after Champion Cynthia random-team reconstruction: SHA-1 `a838f387ca195b04068ac5811cc81bd59206efcc`. Changed-NARC identity is 6,374/6,492 (**98.18%**); 118 comparable members differ and 32 malformed/unavailable target entries are excluded. Champion Room script member 196 matches all 424 target bytes; target-changed trainer data also matches (759 `trdata` and 852 `trpoke` entries). Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, the ROM header is US Rev 0 versus target US Rev 1, and runtime/save compatibility remain unverified.
 - Latest full US Rev 0 build after the Route 218 script reconstruction: SHA-1 `6524c03ddf2cdf334b3ca194b30723b94d7ac422`. Changed-NARC identity is 6,372/6,492 (**98.15%**); 120 comparable members differ and 32 malformed/unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Route 218 script member 474 matches all 528 target bytes. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; runtime and save compatibility remain unverified.
 
 
@@ -10,6 +10,8 @@
 - Focused validation: `verify_honey_trees.py` reports 20/20 checked honey trees match reference values and built triggers. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-grand-lake-hotel-exact.json` and `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`.
 
 ## Latest implementation audit
+
+- Champion Room script member 196 matches all 424 target bytes, including random selection among Cynthia and three Renegade teams. Changed trainer data is already exact across 759 `trdata` and 852 `trpoke` target-changed entries. Build SHA-1: `a838f387ca195b04068ac5811cc81bd59206efcc`; changed-NARC identity: **6,374/6,492 (98.18%)**. Whole-ROM comparison remains 20 changed paths and 304 changed FAT entries. Runtime and save compatibility remain untested.
 
 - Route 209 Lost Tower script member 442 matches all 349 target bytes, including the Scientist's Reaper Cloth gift and the Ghost Master's single-Ghost challenge, loss recovery, reward, and repeat flow. Build SHA-1: `c9be3c0a26b03c681eb4a19613b64ab5285af21b`; changed-NARC identity: **6,373/6,492 (98.17%)**. Whole-ROM comparison remains 20 changed paths and 304 changed FAT entries. Runtime and save compatibility remain untested.
 

@@ -1,3 +1,8 @@
+## Latest batch: Champion Cynthia random team selection
+
+- Added the target random selection for Cynthia's first Champion battle: standard Cynthia (`0x010B`) or one of Renegade teams 993–995 (`0x03E1`–`0x03E3`). Script NARC member 196 matches all **424/424 bytes**. The target-changed trainer-data members also match: 759/759 `trdata` and 852/852 `trpoke` entries.
+- Full US Rev 0 build SHA-1: `a838f387ca195b04068ac5811cc81bd59206efcc`. Changed-NARC identity is **6,374/6,492 (98.18%)**, with 118 mismatches and 32 unavailable target entries excluded. This remains a scoped NARC payload metric, not overall completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-champion-randomizer.json`, `.toolchain/tmp/target-vs-current-fullrom-after-champion-randomizer.json`.
+
 ## Latest batch: Lost Tower 1F Ghost Master exact script
 
 - Matched script NARC member 442 byte-for-byte (349/349). The Scientist gives one Reaper Cloth, then uses flag `0x08BA` for her repeat dialogue. The Ghost Master requires exactly one Ghost-type Pokémon, uses flag `0x08DF`, awards the Spooky Plate after victory, and follows the target loss recovery sequence.

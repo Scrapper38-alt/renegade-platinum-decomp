@@ -20,8 +20,6 @@ Route205North_ArrowSignpostEternaCity:
     ShowArrowSign Route205North_Text_SignEternaCity
     End
 
-    .balign 4, 0
-
 RenegadeHoneyTree_route_205_north:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -35,26 +33,7 @@ RenegadeHoneyTree_route_205_north:
     WaitButton
     CloseMessage
     WaitTime 30, VAR_RESULT
-    GetRandom VAR_RESULT, 10
-    SetVar VAR_0x8004, SPECIES_STARLY
-    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_205_north_Battle
-    SetVar VAR_0x8004, SPECIES_STARLY
-    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_205_north_Battle
-    SetVar VAR_0x8004, SPECIES_STARLY
-    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_205_north_Battle
-    SetVar VAR_0x8004, SPECIES_PIDGEY
-    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_205_north_Battle
-    SetVar VAR_0x8004, SPECIES_PIDGEY
-    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_205_north_Battle
-    SetVar VAR_0x8004, SPECIES_HOOTHOOT
-    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_205_north_Battle
-    SetVar VAR_0x8004, SPECIES_HOOTHOOT
-    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_205_north_Battle
-    SetVar VAR_0x8004, SPECIES_TAILLOW
-    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_205_north_Battle
-    SetVar VAR_0x8004, SPECIES_TAILLOW
-    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_205_north_Battle
-    SetVar VAR_0x8004, SPECIES_FARFETCHD
+    Call RenegadeHoneyTree_route_205_north_Species
 RenegadeHoneyTree_route_205_north_Battle:
     PlayCry VAR_0x8004
     WaitCry
@@ -64,14 +43,44 @@ RenegadeHoneyTree_route_205_north_Battle:
     GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_205_north_Blackout
     ReleaseAll
     End
+
 RenegadeHoneyTree_route_205_north_NoHoney:
     Message Route205North_Text_Imported_005
     WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 RenegadeHoneyTree_route_205_north_Cancel:
     CloseMessage
     ReleaseAll
     End
+
+RenegadeHoneyTree_route_205_north_Species:
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_STARLY
+    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_205_north_Species_Return
+    SetVar VAR_0x8004, SPECIES_STARLY
+    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_205_north_Species_Return
+    SetVar VAR_0x8004, SPECIES_STARLY
+    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_205_north_Species_Return
+    SetVar VAR_0x8004, SPECIES_PIDGEY
+    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_205_north_Species_Return
+    SetVar VAR_0x8004, SPECIES_PIDGEY
+    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_205_north_Species_Return
+    SetVar VAR_0x8004, SPECIES_HOOTHOOT
+    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_205_north_Species_Return
+    SetVar VAR_0x8004, SPECIES_HOOTHOOT
+    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_205_north_Species_Return
+    SetVar VAR_0x8004, SPECIES_TAILLOW
+    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_205_north_Species_Return
+    SetVar VAR_0x8004, SPECIES_TAILLOW
+    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_205_north_Species_Return
+    SetVar VAR_0x8004, SPECIES_FARFETCHD
+RenegadeHoneyTree_route_205_north_Species_Return:
+    Return
+
 RenegadeHoneyTree_route_205_north_Blackout:
     BlackOutFromBattle
     ReleaseAll
     End
+    Return

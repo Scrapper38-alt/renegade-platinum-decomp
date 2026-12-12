@@ -883,3 +883,7 @@ The newest validated US Rev 0 build is SHA-1 `6ea435df3fe8a498a0606007dc2033e759
 ## Latest validated script batch
 
 The latest successful US Rev 0 build is SHA-1 `09c80617d267e03c4b4613b532013e63cb0f3258`. Acuity Cavern member 361 (107 bytes) and Flower Paradise member 310 (189 bytes) now match exactly. Route 218 member 474 and Fuego Ironworks Outside member 220 have target-sized payloads but remain byte-different; Route 221 member 478 is 478/496 bytes. The fresh changed-NARC audit is 6,365/6,492 (**98.04%**), with 127 remaining script mismatches and 32 invalid/unavailable target entries excluded. This does not measure overall gameplay completion or whole-ROM identity. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-script-batch-final.json`.
+
+## Route 205 North follow-up
+
+The newest validated US Rev 0 build is SHA-1 `069b617858ac0340461810a26c7af5dba864d1bb`. Route 205 North member 434 is now 406 bytes, matching the target length, after reconstructing the handler offset, NoHoney cleanup, species helper, and trailing Return; it remains byte-different. Changed-NARC identity remains 6,365/6,492 (**98.04%**), with 127 script mismatches. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-route205.json`.

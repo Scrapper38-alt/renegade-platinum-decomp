@@ -1377,3 +1377,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Added the `NoHoney` cleanup sequence to Route 218 and Fuego Ironworks. Removed Route 221's extra alignment before its Honey Tree handler. These three Honey Tree members remain non-identical: Route 218 528/528 bytes, Fuego 356/356 bytes, Route 221 478/496 bytes.
 - Full US Rev 0 build succeeded; SHA-1: `09c80617d267e03c4b4613b532013e63cb0f3258`. Fresh changed-NARC identity is **6,365/6,492 (98.04%)**, with 127 mismatches and 32 unavailable target entries excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Audit: `.toolchain/tmp/narc-coverage-after-script-batch-final.json`.
 - Runtime and save compatibility remain untested. This percentage is byte identity among comparable changed NARC members, not total game completion or whole-ROM identity.
+
+## Route 205 North Honey Tree handler reconstruction
+
+- Removed the excess alignment before the handler, added the target's separate `NoHoney` cleanup path, moved the ten-way species roll into a `Call`/`Return` helper, and added the trailing `Return` after blackout. The encounter distribution and level remain unchanged.
+- Full US Rev 0 build succeeded; SHA-1: `069b617858ac0340461810a26c7af5dba864d1bb`. Route 205 North member 434 now matches the target size (406/406 bytes) but is not byte-identical. Fresh changed-NARC identity remains **6,365/6,492 (98.04%)**; 127 mismatches remain, all in `fielddata/script/scr_seq.narc`. Audit: `.toolchain/tmp/narc-coverage-after-route205.json`.
+- Runtime and save compatibility remain untested.

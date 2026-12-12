@@ -118,6 +118,11 @@ for script_file in "${SCRIPT_FILES[@]}" ; do
     if [ "$COMPILE_ONLY" -eq 0 ]; then
         "$OBJCOPY" -O binary --file-alignment 4 "$script_obj" "$script_bin"
         tail_padding=$(sed -nE 's/^[[:space:]]*\/\/[[:space:]]*@script-tail-padding[[:space:]]+([1-3])[[:space:]]*$/\1/p' "$script_file")
+        zero_tail_padding=$(sed -nE 's/^[[:space:]]*\/\/[[:space:]]*@script-tail-zero-padding[[:space:]]+([1-3])[[:space:]]*$/\1/p' "$script_file")
+        if [ -n "$tail_padding" ] && [ -n "$zero_tail_padding" ]; then
+            echo "error: choose only one script tail padding directive in $script_file" >&2
+            exit 1
+        fi
         if [ -n "$tail_padding" ]; then
             expected_tail="0200"
             for ((pad_index = 0; pad_index < tail_padding; pad_index++)); do
@@ -130,6 +135,19 @@ for script_file in "${SCRIPT_FILES[@]}" ; do
             fi
             script_size=$(wc -c < "$script_bin")
             truncate -s $((script_size - tail_padding)) "$script_bin"
+        fi
+        if [ -n "$zero_tail_padding" ]; then
+            expected_tail=""
+            for ((pad_index = 0; pad_index < zero_tail_padding; pad_index++)); do
+                expected_tail="${expected_tail}00"
+            done
+            tail_bytes=$(tail -c "$zero_tail_padding" "$script_bin" | od -An -tx1 | tr -d ' \n')
+            if [ "$tail_bytes" != "$expected_tail" ]; then
+                echo "error: expected $zero_tail_padding zero padding bytes after the final data in $script_file" >&2
+                exit 1
+            fi
+            script_size=$(wc -c < "$script_bin")
+            truncate -s $((script_size - zero_tail_padding)) "$script_bin"
         fi
         "$LD" "$script_obj" -o "$script_obj.dummy"
         rm "$script_obj" "$script_obj.dummy"

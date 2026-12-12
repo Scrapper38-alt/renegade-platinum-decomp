@@ -1,3 +1,9 @@
+## Latest game-content batch: Veilstone Store elevator
+
+- Script member 147 now matches all **1,032/1,032 target bytes**. The six floor handlers and arrival helpers use the target order; the target player-name buffer command and two-byte tail-padding removal are preserved.
+- Full US Rev 0 build succeeded; SHA-1: `aab850d655c4f613e9a28c6aa55845bbe94a2418`. Overall changed-NARC identity is **6,408/6,492 (98.71%)**; 84 mismatches and 32 unavailable target entries remain excluded. Changed script archive identity is 131/215 (60.93%).
+- This is byte identity among comparable changed NARC payloads only, not whole-ROM identity or game completion. Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM9 and overlays differ, ARM7 matches, target is Rev 1 and build is Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-elevator-exact.json`, `.toolchain/tmp/script-diagnostics-after-elevator-exact.json`, `.toolchain/tmp/target-vs-current-fullrom-after-elevator-exact.json`.
+
 ## Latest game-content batch: Celestic Town Northwest House glasses
 
 - Script member 1092 now matches all **181/181 target bytes**. The Gym Guide gives Wise Glasses, Choice Specs, and Black Glasses together once; target repeat dialogue and flag `0x090E` are preserved.

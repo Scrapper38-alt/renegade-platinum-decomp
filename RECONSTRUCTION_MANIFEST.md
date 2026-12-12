@@ -1,3 +1,7 @@
+## Latest exact script batch: Veilstone Store elevator
+
+Script member 147 now matches all 1,032 target bytes. Its floor handlers and helper routines match target order, including the player-name buffer call and tail padding. Full ROM SHA-1: `aab850d655c4f613e9a28c6aa55845bbe94a2418`. Changed-NARC byte identity: 6,408/6,492 (98.71%), with 84 mismatches and 32 unavailable target entries excluded. This is NARC payload identity only, not whole-ROM identity or game completion. Runtime and save compatibility remain untested.
+
 ## Latest exact script batch: Celestic Town Northwest House glasses
 
 Script member 1092 now matches all 181 target bytes. The target Gym Guide gives Wise Glasses, Choice Specs, and Black Glasses once and uses flag `0x090E`. Full ROM SHA-1: `c36bc684145c44a27d28e3f81a0d52aab0e7e71a`. Changed-NARC byte identity: 6,407/6,492 (98.69%), with 85 mismatches and 32 unavailable target entries excluded. This is NARC payload identity only, not whole-ROM identity or game completion. Runtime and save compatibility remain untested.

@@ -66,48 +66,15 @@ VeilstoneStoreElevator_SelectFloor:
     GoToIfEq VAR_0x8008, 5, VeilstoneStoreElevator_SelectFloorB1
     GoTo VeilstoneStoreElevator_SelectNoFloor
 
-VeilstoneStoreElevator_SelectFloorB1:
+VeilstoneStoreElevator_SelectFloor5:
     WaitTime 1, VAR_RESULT
     GetFloorsAbove VAR_ELEVATOR_FLOORS_ABOVE
-    SetSpecialLocation MAP_HEADER_VEILSTONE_STORE_B1F, 1, 18, 2, DIR_SOUTH
-    GoToIfEq VAR_ELEVATOR_FLOORS_ABOVE, 5, VeilstoneStoreElevator_SelectCurrentFloor
-    CallIfGt VAR_ELEVATOR_FLOORS_ABOVE, 5, VeilstoneStoreElevator_GoingUpMessage
-    CallIfLt VAR_ELEVATOR_FLOORS_ABOVE, 5, VeilstoneStoreElevator_GoingDownMessage
+    SetSpecialLocation MAP_HEADER_VEILSTONE_STORE_5F, 1, 18, 2, DIR_SOUTH
+    GoToIfEq VAR_ELEVATOR_FLOORS_ABOVE, 0, VeilstoneStoreElevator_SelectCurrentFloor
+    CallIfGt VAR_ELEVATOR_FLOORS_ABOVE, 0, VeilstoneStoreElevator_GoingUpMessage
+    CallIfLt VAR_ELEVATOR_FLOORS_ABOVE, 0, VeilstoneStoreElevator_GoingDownMessage
     Call VeilstoneStoreElevator_ElevatorAnimation
-    SetVar VAR_ELEVATOR_FLOORS_ABOVE, 5
-    GoTo VeilstoneStoreElevator_ElevatorArrived
-
-VeilstoneStoreElevator_SelectFloor1:
-    WaitTime 1, VAR_RESULT
-    GetFloorsAbove VAR_ELEVATOR_FLOORS_ABOVE
-    SetSpecialLocation MAP_HEADER_VEILSTONE_STORE_1F, 2, 18, 2, DIR_SOUTH
-    GoToIfEq VAR_ELEVATOR_FLOORS_ABOVE, 4, VeilstoneStoreElevator_SelectCurrentFloor
-    CallIfGt VAR_ELEVATOR_FLOORS_ABOVE, 4, VeilstoneStoreElevator_GoingUpMessage
-    CallIfLt VAR_ELEVATOR_FLOORS_ABOVE, 4, VeilstoneStoreElevator_GoingDownMessage
-    Call VeilstoneStoreElevator_ElevatorAnimation
-    SetVar VAR_ELEVATOR_FLOORS_ABOVE, 4
-    GoTo VeilstoneStoreElevator_ElevatorArrived
-
-VeilstoneStoreElevator_SelectFloor2:
-    WaitTime 1, VAR_RESULT
-    GetFloorsAbove VAR_ELEVATOR_FLOORS_ABOVE
-    SetSpecialLocation MAP_HEADER_VEILSTONE_STORE_2F, 2, 18, 2, DIR_SOUTH
-    GoToIfEq VAR_ELEVATOR_FLOORS_ABOVE, 3, VeilstoneStoreElevator_SelectCurrentFloor
-    CallIfGt VAR_ELEVATOR_FLOORS_ABOVE, 3, VeilstoneStoreElevator_GoingUpMessage
-    CallIfLt VAR_ELEVATOR_FLOORS_ABOVE, 3, VeilstoneStoreElevator_GoingDownMessage
-    Call VeilstoneStoreElevator_ElevatorAnimation
-    SetVar VAR_ELEVATOR_FLOORS_ABOVE, 3
-    GoTo VeilstoneStoreElevator_ElevatorArrived
-
-VeilstoneStoreElevator_SelectFloor3:
-    WaitTime 1, VAR_RESULT
-    GetFloorsAbove VAR_ELEVATOR_FLOORS_ABOVE
-    SetSpecialLocation MAP_HEADER_VEILSTONE_STORE_3F, 2, 18, 2, DIR_SOUTH
-    GoToIfEq VAR_ELEVATOR_FLOORS_ABOVE, 2, VeilstoneStoreElevator_SelectCurrentFloor
-    CallIfGt VAR_ELEVATOR_FLOORS_ABOVE, 2, VeilstoneStoreElevator_GoingUpMessage
-    CallIfLt VAR_ELEVATOR_FLOORS_ABOVE, 2, VeilstoneStoreElevator_GoingDownMessage
-    Call VeilstoneStoreElevator_ElevatorAnimation
-    SetVar VAR_ELEVATOR_FLOORS_ABOVE, 2
+    SetVar VAR_ELEVATOR_FLOORS_ABOVE, 0
     GoTo VeilstoneStoreElevator_ElevatorArrived
 
 VeilstoneStoreElevator_SelectFloor4:
@@ -121,16 +88,67 @@ VeilstoneStoreElevator_SelectFloor4:
     SetVar VAR_ELEVATOR_FLOORS_ABOVE, 1
     GoTo VeilstoneStoreElevator_ElevatorArrived
 
-VeilstoneStoreElevator_SelectFloor5:
+VeilstoneStoreElevator_SelectFloor3:
     WaitTime 1, VAR_RESULT
     GetFloorsAbove VAR_ELEVATOR_FLOORS_ABOVE
-    SetSpecialLocation MAP_HEADER_VEILSTONE_STORE_5F, 1, 18, 2, DIR_SOUTH
-    GoToIfEq VAR_ELEVATOR_FLOORS_ABOVE, 0, VeilstoneStoreElevator_SelectCurrentFloor
-    CallIfGt VAR_ELEVATOR_FLOORS_ABOVE, 0, VeilstoneStoreElevator_GoingUpMessage
-    CallIfLt VAR_ELEVATOR_FLOORS_ABOVE, 0, VeilstoneStoreElevator_GoingDownMessage
+    SetSpecialLocation MAP_HEADER_VEILSTONE_STORE_3F, 2, 18, 2, DIR_SOUTH
+    GoToIfEq VAR_ELEVATOR_FLOORS_ABOVE, 2, VeilstoneStoreElevator_SelectCurrentFloor
+    CallIfGt VAR_ELEVATOR_FLOORS_ABOVE, 2, VeilstoneStoreElevator_GoingUpMessage
+    CallIfLt VAR_ELEVATOR_FLOORS_ABOVE, 2, VeilstoneStoreElevator_GoingDownMessage
     Call VeilstoneStoreElevator_ElevatorAnimation
-    SetVar VAR_ELEVATOR_FLOORS_ABOVE, 0
+    SetVar VAR_ELEVATOR_FLOORS_ABOVE, 2
     GoTo VeilstoneStoreElevator_ElevatorArrived
+
+VeilstoneStoreElevator_SelectFloor2:
+    WaitTime 1, VAR_RESULT
+    GetFloorsAbove VAR_ELEVATOR_FLOORS_ABOVE
+    SetSpecialLocation MAP_HEADER_VEILSTONE_STORE_2F, 2, 18, 2, DIR_SOUTH
+    GoToIfEq VAR_ELEVATOR_FLOORS_ABOVE, 3, VeilstoneStoreElevator_SelectCurrentFloor
+    CallIfGt VAR_ELEVATOR_FLOORS_ABOVE, 3, VeilstoneStoreElevator_GoingUpMessage
+    CallIfLt VAR_ELEVATOR_FLOORS_ABOVE, 3, VeilstoneStoreElevator_GoingDownMessage
+    Call VeilstoneStoreElevator_ElevatorAnimation
+    SetVar VAR_ELEVATOR_FLOORS_ABOVE, 3
+    GoTo VeilstoneStoreElevator_ElevatorArrived
+
+VeilstoneStoreElevator_SelectFloor1:
+    WaitTime 1, VAR_RESULT
+    GetFloorsAbove VAR_ELEVATOR_FLOORS_ABOVE
+    SetSpecialLocation MAP_HEADER_VEILSTONE_STORE_1F, 2, 18, 2, DIR_SOUTH
+    GoToIfEq VAR_ELEVATOR_FLOORS_ABOVE, 4, VeilstoneStoreElevator_SelectCurrentFloor
+    CallIfGt VAR_ELEVATOR_FLOORS_ABOVE, 4, VeilstoneStoreElevator_GoingUpMessage
+    CallIfLt VAR_ELEVATOR_FLOORS_ABOVE, 4, VeilstoneStoreElevator_GoingDownMessage
+    Call VeilstoneStoreElevator_ElevatorAnimation
+    SetVar VAR_ELEVATOR_FLOORS_ABOVE, 4
+    GoTo VeilstoneStoreElevator_ElevatorArrived
+
+VeilstoneStoreElevator_SelectFloorB1:
+    WaitTime 1, VAR_RESULT
+    GetFloorsAbove VAR_ELEVATOR_FLOORS_ABOVE
+    SetSpecialLocation MAP_HEADER_VEILSTONE_STORE_B1F, 1, 18, 2, DIR_SOUTH
+    GoToIfEq VAR_ELEVATOR_FLOORS_ABOVE, 5, VeilstoneStoreElevator_SelectCurrentFloor
+    CallIfGt VAR_ELEVATOR_FLOORS_ABOVE, 5, VeilstoneStoreElevator_GoingUpMessage
+    CallIfLt VAR_ELEVATOR_FLOORS_ABOVE, 5, VeilstoneStoreElevator_GoingDownMessage
+    Call VeilstoneStoreElevator_ElevatorAnimation
+    SetVar VAR_ELEVATOR_FLOORS_ABOVE, 5
+    GoTo VeilstoneStoreElevator_ElevatorArrived
+
+VeilstoneStoreElevator_SelectNoFloor:
+    SetVar VAR_ELEVATOR_FLOORS_ABOVE, -1
+    WaitTime 1, VAR_RESULT
+    Message VeilstoneStoreElevator_Text_LookForward
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneStoreElevator_SelectCurrentFloor:
+    SetVar VAR_ELEVATOR_FLOORS_ABOVE, -1
+    WaitTime 1, VAR_RESULT
+    Message VeilstoneStoreElevator_Text_SameFloor
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 
 VeilstoneStoreElevator_GoingUpMessage:
     Message VeilstoneStoreElevator_Text_GoingUp
@@ -145,6 +163,7 @@ VeilstoneStoreElevator_GoingDownMessage:
 VeilstoneStoreElevator_ElevatorAnimation:
     SetVar VAR_ELEVATOR_FLOORS_ABOVE, -1
     CloseMessage
+    BufferPlayerName 0
     ApplyMovement LOCALID_RECEPTIONIST, VeilstoneStoreElevator_Movement_ReceptionistWalkOnSpotSouth
     WaitMovement
     WaitSE SE_CONFIRM_sseq_3
@@ -191,25 +210,8 @@ VeilstoneStoreElevator_ElevatorDone:
     ReleaseAll
     End
 
-VeilstoneStoreElevator_SelectCurrentFloor:
-    SetVar VAR_ELEVATOR_FLOORS_ABOVE, -1
-    WaitTime 1, VAR_RESULT
-    Message VeilstoneStoreElevator_Text_SameFloor
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneStoreElevator_SelectNoFloor:
-    SetVar VAR_ELEVATOR_FLOORS_ABOVE, -1
-    WaitTime 1, VAR_RESULT
-    Message VeilstoneStoreElevator_Text_LookForward
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-    .balign 4, 0
+    .balign 2, 0
 VeilstoneStoreElevator_Movement_ReceptionistWalkOnSpotSouth:
     WalkOnSpotNormalSouth
     EndMovement
+    // @script-tail-zero-padding 2

@@ -1,3 +1,8 @@
+## Latest batch: Route 226 Wyver and Edmund scripts
+
+- Rebuilt both trainer encounters from the reference command flow: Wyver’s invitation, Fang Badge dialogue/fanfare and flag handling; Edmund’s Fire-type party gate, Flame Plate reward, repeat dialogue and loss recovery. Script NARC member 1121 matches all **423/423 bytes**.
+- Full US Rev 0 build SHA-1: `6a685e7b4b1e6ff550a27b0b1508f9b92926c8a6`. Fresh changed-NARC identity is **6,371/6,492 (98.14%)**, with 121 mismatches and 32 invalid/unavailable target entries excluded. This remains a scoped NARC payload metric, not whole-ROM identity or total game completion. Whole-ROM comparison reports 20 changed paths and 304 changed FAT entries; runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-route226-final.json`, `.toolchain/tmp/target-vs-current-fullrom-after-route226-final.json`.
+
 ## Latest batch: Route 217 Ice Stone and Maylene script exact reconstruction
 
 - Script NARC member 471 now matches **440/440 bytes**. The Ice Rock gives the target Ice Stone once, then shows the target repeat message; Maylene's scene includes the target movement and grants 99 TM52 Focus Blast. `ITEM_ICE_STONE` names the Renegade-repurposed ID 457 slot whose data already identifies it as Ice Stone.
@@ -847,7 +852,7 @@ Added Slythe at `(748,280)` with target Ace Trainer graphics, wander movement, a
 
 ## Route 226 Wyver and Fire-type challenge
 
-Added target NPCs Wyver `(716,345)` and the hidden Fire Master `(677,329)`; event member 448 now matches all 728 target bytes. Added Wyver's trainer-1024 challenge and the Fire Master's one-Pokémon Fire-type validation and trainer-1044 battle flow. The Fire Stone reward is inferred from the “precious item” dialogue and is not confirmed against the target script. Full script member 1121 remains non-identical, and runtime behavior is untested. Full US Rev 0 ROM build SHA-1: `c4b9057dc1608198600a01667b198b2b1cdf8625`. Scoped exact changed-NARC coverage is 6,242/6,492 (**96.15%**), with 250 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route226-wyver-firemaster.json`.
+Added target NPCs Wyver `(716,345)` and the hidden Fire Master `(677,329)`; event member 448 now matches all 728 target bytes. Added Wyver's trainer-1024 challenge and the Fire Master's one-Pokémon Fire-type validation and trainer-1044 battle flow. At this earlier audit point, the Flame Plate reward was inferred from dialogue and script member 1121 was still non-identical. The later exact reconstruction is recorded in the Route 226 Wyver and Edmund batch below; runtime remains untested. Full US Rev 0 ROM build SHA-1: `c4b9057dc1608198600a01667b198b2b1cdf8625`. Scoped exact changed-NARC coverage is 6,242/6,492 (**96.15%**), with 250 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route226-wyver-firemaster.json`.
 
 
 ## Route 225 Heather battle event

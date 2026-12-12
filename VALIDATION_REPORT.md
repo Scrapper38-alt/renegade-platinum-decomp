@@ -2,11 +2,14 @@
 
 ## Current status
 
-- The latest full-ROM extraction and three-way changed-NARC audit report 6,369/6,492 comparable changed members byte-identical (**98.11%**); 123 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. All 123 remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Route 221 Honey Tree script member 478 matches all 496 target bytes; Grand Lake Route 213 Lobby script member 462 matches all 312 target bytes.
-- The current US Rev 0 ROM builds successfully; SHA-1: `fea40d77da90311f282f10a3c859391571b18c38`. The Renegade reference is US Rev 1, SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain untested.
+- Latest full US Rev 0 build after the Route 226 Wyver/Edmund script reconstruction: SHA-1 `6a685e7b4b1e6ff550a27b0b1508f9b92926c8a6`. Changed-NARC identity is 6,371/6,492 (**98.14%**); 121 comparable members differ and 32 malformed/unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Route 226 script member 1121 matches all 423 target bytes. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; runtime and save compatibility remain unverified.
+
+- The current US Rev 0 ROM builds successfully; SHA-1: `6a685e7b4b1e6ff550a27b0b1508f9b92926c8a6`. The Renegade reference is US Rev 1, SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain untested.
 - Focused validation: `verify_honey_trees.py` reports 20/20 checked honey trees match reference values and built triggers. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-grand-lake-hotel-exact.json` and `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`.
 
 ## Latest implementation audit
+
+- Route 226 script member 1121 matches all 423 target bytes. Wyver’s prompt, trainer flag `0x08CA`, post-battle badge sequence and Edmund’s party gate/reward/loss flow match the target script layout. Build SHA-1: `6a685e7b4b1e6ff550a27b0b1508f9b92926c8a6`; changed-NARC identity: **6,371/6,492 (98.14%)**. Whole-ROM comparison remains 20 changed paths and 304 changed FAT entries. Runtime and save compatibility remain untested.
 
 - Route 217 script member 471 matches all 440 target bytes. The event grants the Ice Stone once using Renegade's repurposed item slot 457, shows the repeat boulder message, and restores Maylene's TM52 Focus Blast gift (99 copies) and movement. Full-ROM SHA-1: `0cdc16922c64ec5cacc99694eb442d1d545c7b56`; scoped NARC identity: 6,349/6,492 (**97.80%**), with 143 mismatches and 32 unavailable/invalid entries excluded. Whole-ROM comparison reports 20 changed named paths and 304 FAT entries. Runtime remains untested.
 
@@ -631,7 +634,7 @@ Added the target Slythe NPC at `(748,280)` with `ACE_TRAINER_SNOW_F` graphics, w
 
 ## Route 226 Wyver and Fire-type challenge
 
-Added Wyver and the hidden Fire Master with target graphics, flags, positions, and script slots. Event member 448 is byte-identical. The source scripts add Wyver's battle against trainer 1024 and validate a single Fire-type party member before Edmund's trainer-1044 battle. The Fire Stone reward is inferred from target dialogue; the full script member 1121 is not byte-identical, and runtime behavior is unverified. Full US Rev 0 ROM build succeeded; SHA-1 `c4b9057dc1608198600a01667b198b2b1cdf8625`. Scoped exact changed-NARC coverage is 6,242/6,492 (**96.15%**), with 250 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route226-wyver-firemaster.json`.
+Added Wyver and the hidden Fire Master with target graphics, flags, positions, and script slots. Event member 448 is byte-identical. The source scripts add Wyver's battle against trainer 1024 and validate a single Fire-type party member before Edmund's trainer-1044 battle. At this earlier audit point, the Flame Plate reward was inferred from dialogue and script member 1121 was still non-identical. The later exact reconstruction is recorded in the Route 226 Wyver and Edmund batch below; runtime remains untested. Full US Rev 0 ROM build succeeded; SHA-1 `c4b9057dc1608198600a01667b198b2b1cdf8625`. Scoped exact changed-NARC coverage is 6,242/6,492 (**96.15%**), with 250 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route226-wyver-firemaster.json`.
 
 
 ## Route 225 Heather battle event

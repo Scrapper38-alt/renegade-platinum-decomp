@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full US Rev 0 build SHA-1: `fea40d77da90311f282f10a3c859391571b18c38`. The fresh changed-NARC audit reports 6,369/6,492 comparable members byte-identical (**98.11%**); 123 differ and 32 invalid/unavailable target entries are excluded. This measures only NARC payload identity, not overall implementation completion or whole-ROM byte identity. All comparable changed `zone_event.narc` members match; remaining NARC mismatches are in `scr_seq.narc`. Route 221 Honey Tree script member 478 matches all 496 target bytes, and Route 213 Lobby script member 462 matches all 312. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain unverified. Reports: `.toolchain/tmp/target-vs-current-fullrom-after-grand-lake-hotel-exact.json` and `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`.
+Latest full US Rev 0 build after the Route 226 Wyver/Edmund script reconstruction: SHA-1 `6a685e7b4b1e6ff550a27b0b1508f9b92926c8a6`. Changed-NARC identity is 6,371/6,492 (**98.14%**); 121 comparable members differ and 32 malformed/unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Route 226 script member 1121 matches all 423 target bytes. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; runtime and save compatibility remain unverified. Reports: `.toolchain/tmp/narc-coverage-after-route226-final.json` and `.toolchain/tmp/target-vs-current-fullrom-after-route226-final.json`.
 
 ## Fullmoon Island Latias/Latios event
 
@@ -492,7 +492,7 @@ Added the target Slythe NPC at `(748,280)` with `ACE_TRAINER_SNOW_F` graphics, w
 
 ## Route 226 Wyver and Fire-type challenge
 
-Added Wyver and the hidden Fire Master with target graphics, flags, positions, and script slots. Event member 448 is byte-identical. The source scripts add Wyver's battle against trainer 1024 and validate a single Fire-type party member before Edmund's trainer-1044 battle. The Fire Stone reward is inferred from target dialogue; the full script member 1121 is not byte-identical, and runtime behavior is unverified. Full US Rev 0 ROM build succeeded; SHA-1 `c4b9057dc1608198600a01667b198b2b1cdf8625`. Scoped exact changed-NARC coverage is 6,242/6,492 (**96.15%**), with 250 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route226-wyver-firemaster.json`.
+Added Wyver and the hidden Fire Master with target graphics, flags, positions, and script slots. Event member 448 is byte-identical. The source scripts add Wyver's battle against trainer 1024 and validate a single Fire-type party member before Edmund's trainer-1044 battle. At this earlier audit point, the Flame Plate reward was inferred from dialogue and script member 1121 was still non-identical. The later exact reconstruction is recorded in the Route 226 Wyver and Edmund batch below; runtime remains untested. Full US Rev 0 ROM build succeeded; SHA-1 `c4b9057dc1608198600a01667b198b2b1cdf8625`. Scoped exact changed-NARC coverage is 6,242/6,492 (**96.15%**), with 250 valid mismatches and 32 unavailable target entries excluded. Audit: `.toolchain/tmp/narc-coverage-after-route226-wyver-firemaster.json`.
 
 
 ## Route 225 Heather battle event
@@ -916,3 +916,9 @@ The newest successful US Rev 0 build is SHA-1 `976f8a2a10b7376a7176e38efc3310ac9
 - Reordered the cycling-road and Honey Tree helpers to match the target script layout. The Honey Tree now uses the target `Call`-based species helper, separate no-Honey/cancel cleanup, and the two return destinations surrounding the blackout handler.
 - Route 206 script member 435 matches all 556 target bytes. The focused Honey Tree verifier passes 20/20 maps.
 - Full US Rev 0 ROM SHA-1: `3bc331c70adbbb0a1c9f1168ed90ef116b4f72d6`. Changed-NARC identity is **6,370/6,492 (98.12%)**, with 122 mismatches and 32 invalid/unavailable target entries excluded. Whole-ROM comparison still reports 20 changed paths and 304 FAT entries; runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route206-final.json`, `.toolchain/tmp/target-vs-current-fullrom-after-route206-final.json`.
+
+
+## Route 226 Wyver and Edmund exact script reconstruction
+
+- Rebuilt the Wyver badge challenge and Edmund Fire-type challenge using the target’s direct flag checks, prompt and dialogue order, trainer setup, Flame Plate reward item ID, and post-loss behavior. Script member 1121 matches all **423/423 bytes**.
+- Full US Rev 0 build SHA-1: `6a685e7b4b1e6ff550a27b0b1508f9b92926c8a6`. Changed-NARC identity is **6,371/6,492 (98.14%)**, with 121 mismatches and 32 invalid/unavailable target entries excluded. Whole-ROM comparison still reports 20 changed paths and 304 changed FAT entries. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route226-final.json`, `.toolchain/tmp/target-vs-current-fullrom-after-route226-final.json`.

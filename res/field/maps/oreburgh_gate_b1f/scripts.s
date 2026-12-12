@@ -37,6 +37,7 @@ OreburghGateB1F_MewtwoPortal:
     WaitCry
     CloseMessage
     StartLegendaryBattle SPECIES_MEWTWO, 70
+    ClearFlag 0x008E
     CheckDidNotCapture VAR_RESULT
     GoToIfEq VAR_RESULT, TRUE, OreburghGateB1F_MewtwoPortalEnd
     SetFlag FLAG_UNK_0x0A34

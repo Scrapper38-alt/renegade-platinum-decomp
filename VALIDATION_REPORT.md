@@ -1111,6 +1111,7 @@ The extra Barry object was removed from the Survival Area event list, matching t
 ## Oreburgh Gate Mewtwo portal flow update
 
 - The native source prompts first, fades the BGM, shows the Red Chain dialogue, waits and checks target item ID 463. After a successful check and the first portal fade, it shows the Odd Invitation reaction. Renegade Platinum renames the corresponding `ITEM_STORAGE_KEY` to Odd Invitation; the separate Red Chain check and consumption are absent.
-- Full US Rev 0 ROM build succeeded with SHA-1 `696b23aab0d2c4cc3bfa9cbc3476b321a3a15815`. Fresh extraction and NARC audit report 6,369/6,492 (**98.11%**); member 280 is 196 bytes versus 282 target bytes, so exact script encoding is still open. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-order.json`.
+- The native source also clears target flag `0x008E` immediately after starting the Mewtwo battle, as encoded in the target script.
+- Full US Rev 0 ROM build succeeded with SHA-1 `f9de00eaaae29622418bad7965115b973a69b71a`. Fresh extraction and NARC audit report 6,369/6,492 (**98.11%**); member 280 is 200 bytes versus 282 target bytes, so exact script encoding is still open. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-clearflag.json`.
 - The full-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; its header revision is US Rev 0 versus target US Rev 1. Runtime and save compatibility remain untested.
 - Source command indices confirm `0x2BD` is `SCRCMD_STARTLEGENDARYBATTLE` and `0x2BC` is `SCRCMD_CHECKDIDNOTCAPTURE`. Runtime and save compatibility remain untested.

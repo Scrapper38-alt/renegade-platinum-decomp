@@ -18,13 +18,11 @@ FullmoonIsland_Sailor:
     LockAll
     FacePlayer
     GetPlayerDir VAR_0x8004
+    CheckFlag 0x012C
+    GoToIf 1, FullmoonIsland_SailBackToCanalave
     CheckItem ITEM_LUNAR_WING, 1, VAR_RESULT
     GoToIfEq VAR_RESULT, TRUE, FullmoonIsland_ThatsTheLunarWing
-    Message FullmoonIsland_Text_SailBackToCanalave
-    ShowYesNoMenu VAR_RESULT
-    CloseMessage
-    GoToIfEq VAR_RESULT, MENU_YES, FullmoonIsland_TakeShipToCanalave
-    GoTo FullmoonIsland_AllRightThen
+    GoTo FullmoonIsland_SailBackToCanalave
 
 FullmoonIsland_ThatsTheLunarWing:
     Message FullmoonIsland_Text_ThatsTheLunarWing
@@ -79,33 +77,35 @@ FullmoonIsland_PlayerWalkToShipNorth:
     WaitMovement
     Return
 
-    .balign 4, 0
+FullmoonIsland_SailBackToCanalave:
+    Message FullmoonIsland_Text_SailBackToCanalave
+    ShowYesNoMenu VAR_RESULT
+    CloseMessage
+    GoToIfEq VAR_RESULT, MENU_YES, FullmoonIsland_TakeShipToCanalave
+    GoTo FullmoonIsland_AllRightThen
+
 FullmoonIsland_Movement_SailorWalkToShip:
     WalkNormalEast
     Delay15
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
 FullmoonIsland_Movement_SetInvisible:
     SetInvisible
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
 FullmoonIsland_Movement_PlayerWalkToShipSouth:
     WalkNormalSouth
     WalkNormalEast 2
     Delay15
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
 FullmoonIsland_Movement_PlayerWalkToShipEast:
     WalkNormalEast 2
     Delay15
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
 FullmoonIsland_Movement_PlayerWalkToShipNorth:
     WalkNormalNorth
     WalkNormalEast 2
     Delay15
-    EndMovement
+    .short MOVEMENT_ACTION_END

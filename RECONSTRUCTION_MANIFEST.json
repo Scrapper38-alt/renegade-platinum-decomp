@@ -520,46 +520,46 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "7ade68103036a7308de461832a9f9c39ee737834",
+    "rom_sha1": "c6cfd86d4a84da8c9f5841a17a49175bf9762b0c",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-eterna-script-exact.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-fullmoon-island.json",
     "compared_members": 6492,
-    "matched_members": 6344,
-    "mismatched_members": 148,
+    "matched_members": 6345,
+    "mismatched_members": 147,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.72,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-eterna-script-exact.json",
-    "note": "Successful full US Rev 0 build after exact Eterna Forest Outside script reconstruction. Scoped changed-NARC identity is 6,344/6,492 (97.72%); whole ROM remains non-identical."
+    "percent": 97.74,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-fullmoon-island.json",
+    "note": "Successful full US Rev 0 build after exact Eterna Forest Outside and Fullmoon Island script reconstruction. Scoped changed-NARC identity is 6,345/6,492 (97.74%); whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after exact Eterna Forest Outside script reconstruction.",
-    "matched_members": 6344,
+    "scope": "Fresh full-ROM extraction and three-way member audit after Fullmoon Island script reconstruction.",
+    "matched_members": 6345,
     "target_changed_members_compared": 6492,
-    "percent": 97.72,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 148 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.74,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 147 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Eterna Forest Outside script exact reconstruction",
+    "name": "Fullmoon Island sailor and movement script exact reconstruction",
     "source_files": [
-      "res/field/maps/eterna_forest_outside/scripts.s"
+      "res/field/maps/fullmoon_island/scripts.s"
     ],
-    "script_archive_member": 218,
-    "script_target_bytes": 312,
-    "script_rebuilt_bytes": 312,
+    "script_archive_member": 281,
+    "script_target_bytes": 338,
+    "script_rebuilt_bytes": 338,
     "script_member_exact": true,
-    "full_rom_build_sha1": "7ade68103036a7308de461832a9f9c39ee737834",
+    "full_rom_build_sha1": "c6cfd86d4a84da8c9f5841a17a49175bf9762b0c",
     "narc_comparison": {
-      "matched_members": 6344,
+      "matched_members": 6345,
       "compared_members": 6492,
-      "percent": 97.72,
-      "mismatched_members": 148
+      "percent": 97.74,
+      "mismatched_members": 147
     },
     "runtime_verified": false,
-    "summary": "Matched all seven script entry offsets and handler bodies. Moved the repeat accessory dialogue to its shared target position, used SPECIES_BEEDRILL directly for cry/battle, and restored the separate no-Honey close/release/end sequence. Script member 218 is byte-identical; runtime remains untested."
+    "summary": "Added the target flag 0x012C travel branch and shared sail-back handler, then matched all five movement stream end markers to the two-byte target encoding. Script member 281 is byte-identical; runtime remains untested."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -2748,5 +2748,21 @@
     "runtime_tested": false,
     "narc_audit": ".toolchain/tmp/narc-coverage-after-eterna-script-exact.json",
     "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-eterna-script-exact.json"
+  },
+  "latest_fullmoon_island_script_exact": {
+    "script_archive_member": 281,
+    "target_bytes": 338,
+    "rebuilt_bytes": 338,
+    "member_exact": true,
+    "full_rom_sha1": "c6cfd86d4a84da8c9f5841a17a49175bf9762b0c",
+    "narc_identity": {
+      "matched": 6345,
+      "comparable": 6492,
+      "percent": 97.74,
+      "mismatches": 147
+    },
+    "runtime_tested": false,
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-fullmoon-island.json",
+    "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-fullmoon-island.json"
   }
 }

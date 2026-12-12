@@ -1,7 +1,12 @@
-## Latest batch: Eterna Forest Outside script exact reconstruction
+## Latest batch: Fullmoon Island sailor script exact reconstruction
 
-- Matched all seven entry offsets and handler bodies in script NARC member 218 (**312/312 bytes**). Moved the repeat accessory dialogue to the target shared position, used `SPECIES_BEEDRILL` directly for its cry and battle, and restored the separate no-Honey close/release/end sequence.
-- Full US Rev 0 ROM build succeeded; SHA-1 `7ade68103036a7308de461832a9f9c39ee737834`. Fresh changed-NARC identity is **6,344/6,492 (97.72%)**, with 148 valid mismatches and 32 unavailable/invalid target entries excluded. This remains a scoped NARC payload metric, not overall completion or whole-ROM identity. Whole-ROM diff remains 20 named paths and 304 FAT entries. Runtime remains untested. Audits: `.toolchain/tmp/narc-coverage-after-eterna-script-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-eterna-script-exact.json`.
+- Added the target `0x012C` check and shared sail-back menu path. Reproduced all five movement stream terminators in the target's two-byte encoding. Script NARC member 281 now matches **338/338 bytes**.
+- Full US Rev 0 ROM build succeeded; SHA-1 `c6cfd86d4a84da8c9f5841a17a49175bf9762b0c`. Fresh changed-NARC identity is **6,345/6,492 (97.74%)**, with 147 valid mismatches and 32 unavailable/invalid target entries excluded. This remains a scoped NARC payload metric, not overall completion or whole-ROM identity. Whole-ROM diff remains 20 named paths and 304 FAT entries. Runtime remains untested. Audits: `.toolchain/tmp/narc-coverage-after-fullmoon-island.json` and `.toolchain/tmp/target-vs-current-fullrom-after-fullmoon-island.json`.
+
+## Eterna Forest Outside script exact reconstruction
+
+- Matched all seven entry offsets and handler bodies in script NARC member 218 (**312/312 bytes**), including the shared repeat accessory dialogue, direct Beedrill battle setup, and separate no-Honey exit.
+- Scoped changed-NARC identity after the Eterna Forest fix was 6,344/6,492 (97.72%). Runtime remains untested.
 
 ## Latest batch: Route 206 North Gate reward and script
 

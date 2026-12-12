@@ -167,8 +167,8 @@ The latest full US Rev 0 build succeeded with SHA-1 `cfd579756a745013dcece4b4532
 ## Floaroma Pokémon Center Reporter
 
 - Target event member 407 (308 bytes) and text bank member 571 (4,194 bytes) match byte-for-byte.
-- Script member 1070 is 776 bytes in the build and 706 bytes in the target. Target bytecode gives Miracle Seed, Charcoal, and Mystic Water with Chikorita, Cyndaquil, and Totodile, respectively; it also has extra confirmation sounds, a farewell message, and screen fades around NPC removal. These steps have now been added to the native script.
-- Current ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`. No emulator test has been done.
+- Script member 1070 matches the target byte-for-byte (**706/706 bytes**). Flags `0x08C5`, `0x0901`, and `0x0902` mark interview completion, Chikorita delivery, and Cyndaquil delivery; they route later interactions to the next starter gift, ending with Totodile and NPC removal.
+- Current ROM SHA-1: `0b1843f903d37459e5935d0121407317bb2cb163`. Runtime behavior has not been tested.
 
 The Floaroma reporter nickname flow now increments `RECORD_POKEMON_NICKNAMED` when the naming screen reports a nickname, matching the target command sequence. Runtime behavior remains untested.
 

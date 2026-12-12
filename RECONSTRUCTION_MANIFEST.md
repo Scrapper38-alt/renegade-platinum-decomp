@@ -120,7 +120,7 @@ The Expert NPC now follows the target's one-time TM40 (Aerial Ace) gift path usi
 
 ## Floaroma Pokémon Center Reporter
 
-The Reporter and Cameraman were added to Floaroma Town's Pokémon Center with the target message bank. The Reporter offers an interview, starts the Jenny battle after the three questions, and then gives Chikorita, Cyndaquil, and Totodile in order, allowing another interaction if the party is full. Target event member 407 and text member 571 match byte-for-byte. Script member 1070 remains 776 bytes in the build versus 706 bytes in the target. Target bytecode attaches Miracle Seed, Charcoal, and Mystic Water to the three gifts and includes extra confirmation sounds, a farewell message, and fade transitions around removing the NPCs; those behaviors are now present in the native script. Runtime behavior has not been tested. Current ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`.
+The Reporter and Cameraman were added to Floaroma Town's Pokémon Center with the target message bank. The Reporter offers an interview, starts the Jenny battle after the three questions, and then gives Chikorita, Cyndaquil, and Totodile in order, allowing another interaction if the party is full. Target event member 407, text member 571, and script member 1070 (706/706 bytes) match byte-for-byte. Flags `0x08C5`, `0x0901`, and `0x0902` track interview completion, Chikorita delivery, and Cyndaquil delivery, routing later interactions to the next gift. Runtime behavior has not been tested. Latest ROM SHA-1: `0b1843f903d37459e5935d0121407317bb2cb163`.
 
 The Floaroma reporter nickname flow now increments `RECORD_POKEMON_NICKNAMED` when the naming screen reports a nickname, matching the target command sequence. Runtime behavior remains untested.
 

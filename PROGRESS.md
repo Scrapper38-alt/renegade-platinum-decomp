@@ -1,3 +1,9 @@
+## Latest game-content batch: Sendoff Spring Dark Master loss handling
+
+- Replaced the immediate blackout after losing the Dark-type challenge with the target recovery flow: return to field, fade in, heal the party, and show the loss dialogue.
+- Full US Rev 0 build succeeded; SHA-1: `50877ff56d0330a9370e3c701b87df1512d7b8ba`. Script member 288 is now 504/520 bytes and remains non-identical. Changed-NARC identity remains **6,409/6,492 (98.72%)**; script archive identity is 132/215 (**61.40%**).
+- This is byte identity among comparable changed NARC payloads only, not whole-ROM identity or game completion. The full-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM9/overlays differ, ARM7 matches, target is Rev 1 and build Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-sendoff-loss-path.json`, `.toolchain/tmp/script-diagnostics-after-sendoff-loss-path.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-sendoff-loss-path.json`.
+
 ## Latest game-content batch: Victory Road 1F Route 224 coordinator
 
 - Script member 267 now matches the target **412/412 bytes**. Restored the X-coordinate-dependent collector reactions, both target dialogue messages, player/collector movement and target branch layout.

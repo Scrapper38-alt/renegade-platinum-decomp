@@ -492,12 +492,12 @@
       "comparable_valid_target_changed_members": 6492,
       "mismatched_members": 83,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after exact Victory Road 1F Route 224 coordinator reconstruction; NARC payload identity only.",
+      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after the Sendoff Spring Dark Master loss-path correction; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "f93ed42db0ebcc8a21a7c6c8efb6dd14b1452429",
+    "rom_sha1": "50877ff56d0330a9370e3c701b87df1512d7b8ba",
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -522,7 +522,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "f93ed42db0ebcc8a21a7c6c8efb6dd14b1452429",
+    "rom_sha1": "50877ff56d0330a9370e3c701b87df1512d7b8ba",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -532,13 +532,13 @@
     "matched_members": 6409,
     "mismatched_members": 83,
     "percent": 98.72,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-victory-road-224-final.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-victory-road-224-final.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-sendoff-loss-path.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-sendoff-loss-path.json",
     "note": "This percentage is scoped to valid target-changed NARC member payloads. Whole-ROM identity is false; ARM9/overlays differ and the target header is Rev 1 while the build is Rev 0."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Victory Road 1F Route 224 coordinator reconstruction.",
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after Sendoff Spring Dark Master loss-path correction.",
     "matched_members": 6409,
     "target_changed_members_compared": 6492,
     "percent": 98.72,
@@ -547,16 +547,17 @@
     "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 83 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify runtime behavior, save compatibility, or ARM9/overlay equality."
   },
   "latest_source_batch": {
-    "name": "Victory Road 1F Route 224 coordinator exact reconstruction",
+    "name": "Sendoff Spring Dark Master loss-path correction",
     "source_files": [
-      "res/field/maps/victory_road_1f/scripts.s"
+      "res/field/maps/sendoff_spring/scripts.s"
     ],
-    "script_archive_member": 267,
-    "target_member_bytes": 412,
-    "rebuilt_member_bytes": 412,
-    "member_payload_byte_identical": true,
+    "script_archive_member": 288,
+    "target_member_bytes": 520,
+    "rebuilt_member_bytes": 504,
+    "member_payload_byte_identical": false,
+    "behavior": "On battle loss, return to field, fade in, heal party, show the target loss dialogue, then release the player.",
     "full_rom_build": true,
-    "full_rom_sha1": "f93ed42db0ebcc8a21a7c6c8efb6dd14b1452429",
+    "full_rom_sha1": "50877ff56d0330a9370e3c701b87df1512d7b8ba",
     "changed_narc_identity": {
       "matched_members": 6409,
       "comparable_members": 6492,
@@ -570,9 +571,9 @@
       "percent": 61.4,
       "mismatched_members": 83
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-victory-road-224-final.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-victory-road-224-final.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-victory-road-224-final.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-sendoff-loss-path.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-sendoff-loss-path.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-sendoff-loss-path.json",
     "whole_rom_comparison": {
       "changed_named_paths": 20,
       "changed_fat_entries": 304,
@@ -584,16 +585,9 @@
     },
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "reconstructed_behavior": [
-      "coordinate-dependent collector reactions using player X position 37 or 39",
-      "target Hold it and readiness dialogue messages",
-      "collector and player movement choreography",
-      "target collector end-dialogue branch placement"
-    ],
     "notes": [
-      "Script member 267 matches the target byte-for-byte (412/412 bytes).",
-      "Target and rebuilt entry pointers align at all five script entry points.",
-      "NARC percentage is byte identity among comparable changed NARC payloads only; it is not overall completion or whole-ROM identity."
+      "Script member 288 improved from 480 to 504 bytes, but does not yet match the 520-byte reference.",
+      "The change corrects the observed defeat recovery sequence; the scoped NARC byte-identity percentage therefore remains unchanged."
     ]
   },
   "latest_trainer_tail_batch": {
@@ -3792,6 +3786,50 @@
       "Script member 267 matches the target byte-for-byte (412/412 bytes).",
       "Target and rebuilt entry pointers align at all five script entry points.",
       "NARC percentage is byte identity among comparable changed NARC payloads only; it is not overall completion or whole-ROM identity."
+    ]
+  },
+  "latest_sendoff_spring_loss_path_batch": {
+    "name": "Sendoff Spring Dark Master loss-path correction",
+    "source_files": [
+      "res/field/maps/sendoff_spring/scripts.s"
+    ],
+    "script_archive_member": 288,
+    "target_member_bytes": 520,
+    "rebuilt_member_bytes": 504,
+    "member_payload_byte_identical": false,
+    "behavior": "On battle loss, return to field, fade in, heal party, show the target loss dialogue, then release the player.",
+    "full_rom_build": true,
+    "full_rom_sha1": "50877ff56d0330a9370e3c701b87df1512d7b8ba",
+    "changed_narc_identity": {
+      "matched_members": 6409,
+      "comparable_members": 6492,
+      "percent": 98.72,
+      "mismatched_members": 83,
+      "unavailable_target_indices_excluded": 32
+    },
+    "script_archive_identity": {
+      "matched_members": 132,
+      "comparable_target_changed_members": 215,
+      "percent": 61.4,
+      "mismatched_members": 83
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-sendoff-loss-path.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-sendoff-loss-path.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-sendoff-loss-path.json",
+    "whole_rom_comparison": {
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm7_equal": true,
+      "arm9_equal": false,
+      "overlays_equal": false,
+      "target_revision": 1,
+      "rebuilt_revision": 0
+    },
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "notes": [
+      "Script member 288 improved from 480 to 504 bytes, but does not yet match the 520-byte reference.",
+      "The change corrects the observed defeat recovery sequence; the scoped NARC byte-identity percentage therefore remains unchanged."
     ]
   }
 }

@@ -132,7 +132,13 @@ SendoffSpring_DarkMasterRepeat:
     End
 
 SendoffSpring_DarkMasterLost:
-    BlackOutFromBattle
+    ReturnToField
+    FadeScreen FADE_SCREEN_CMD_STEPS, FADE_SCREEN_SPEED_MEDIUM, FADE_TYPE_BRIGHTNESS_IN, COLOR_BLACK
+    WaitFadeScreen
+    HealParty
+    Message SendoffSpring_Text_Imported_010
+    WaitButton
+    CloseMessage
     ReleaseAll
     End
 

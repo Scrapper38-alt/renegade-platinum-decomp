@@ -1,3 +1,7 @@
+## Latest source batch: Sendoff Spring Dark Master loss handling
+
+The Dark Master defeat path now returns the player to the field, fades in, heals the party, and displays target loss text. Script member 288 is 504/520 bytes and remains non-identical. Full US Rev 0 build SHA-1: `50877ff56d0330a9370e3c701b87df1512d7b8ba`. Changed-NARC byte identity remains 6,409/6,492 (98.72%); changed script archive identity is 132/215 (61.40%). This metric covers comparable changed NARC payloads only, not whole-ROM identity or project completion. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-sendoff-loss-path.json`, `.toolchain/tmp/script-diagnostics-after-sendoff-loss-path.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-sendoff-loss-path.json`.
+
 ## Latest exact script batch: Victory Road 1F Route 224 coordinator
 
 Script member 267 now matches all **412/412 target bytes**. The coordinate trigger now performs the target X-position-dependent collector reactions, dialogue and movement sequence. Full US Rev 0 ROM SHA-1: `f93ed42db0ebcc8a21a7c6c8efb6dd14b1452429`. Changed-NARC identity: **6,409/6,492 (98.72%)**, with 83 valid mismatches and 32 unavailable target entries excluded. This is NARC payload identity only, not whole-ROM identity or game completion. Runtime and save compatibility remain untested.

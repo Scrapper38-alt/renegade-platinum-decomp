@@ -10,16 +10,9 @@ SandgemTownCounterpartHouse1F_ExpertM:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GetNationalDexEnabled VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, SandgemTownCounterpartHouse1F_YouveGotANationalPokedex
+    GetNationalDexEnabled VAR_0x800C
+    GoToIfEq VAR_0x800C, TRUE, SandgemTownCounterpartHouse1F_TwinNationalDexMessage
     Message SandgemTownCounterpartHouse1F_Text_RowanIsBack
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SandgemTownCounterpartHouse1F_YouveGotANationalPokedex:
-    Message SandgemTownCounterpartHouse1F_Text_YouveGotANationalPokedex
     WaitButton
     CloseMessage
     ReleaseAll
@@ -29,14 +22,26 @@ SandgemTownCounterpartHouse1F_Twin:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GetNationalDexEnabled VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, SandgemTownCounterpartHouse1F_TwinNationalDex
-    GoTo SandgemTownCounterpartHouse1F_SameAsMyBigSibling
+    GoTo SandgemTownCounterpartHouse1F_TwinGenderDialogue
 
-SandgemTownCounterpartHouse1F_SameAsMyBigSibling:
-    GetPlayerGender VAR_RESULT
-    GoToIfEq VAR_RESULT, GENDER_MALE, SandgemTownCounterpartHouse1F_SameAsMyBigSister
-    GoToIfEq VAR_RESULT, GENDER_FEMALE, SandgemTownCounterpartHouse1F_SameAsMyBigBrother
+SandgemTownCounterpartHouse1F_TwinNationalDexDialogue:
+    Message SandgemTownCounterpartHouse1F_Text_YouveGotANationalPokedex
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SandgemTownCounterpartHouse1F_TwinNationalDexMessage:
+    Message SandgemTownCounterpartHouse1F_Text_YouveGotANationalPokedex
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SandgemTownCounterpartHouse1F_TwinGenderDialogue:
+    GetPlayerGender VAR_0x800C
+    GoToIfEq VAR_0x800C, GENDER_MALE, SandgemTownCounterpartHouse1F_SameAsMyBigSister
+    GoToIfEq VAR_0x800C, GENDER_FEMALE, SandgemTownCounterpartHouse1F_SameAsMyBigBrother
     End
 
 SandgemTownCounterpartHouse1F_SameAsMyBigSister:
@@ -54,42 +59,3 @@ SandgemTownCounterpartHouse1F_CloseMessageSameAsMyBigSibling:
     CloseMessage
     ReleaseAll
     End
-
-SandgemTownCounterpartHouse1F_TwinNationalDex:
-    GoToIfUnset FLAG_GAME_COMPLETED, SandgemTownCounterpartHouse1F_SameAsMyBigSibling
-    GoToIfSet FLAG_TALKED_TO_COUNTERPART_SISTER_WITH_NATIONAL_DEX, SandgemTownCounterpartHouse1F_BufferSwarmMapAndSpecies
-    SetFlag FLAG_TALKED_TO_COUNTERPART_SISTER_WITH_NATIONAL_DEX
-    EnableSwarms
-    BufferPlayerName 0
-    Message SandgemTownCounterpartHouse1F_Text_MassiveOutbreakOfPokemon
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SandgemTownCounterpartHouse1F_BufferSwarmMapAndSpecies:
-    BufferPlayerName 0
-    GetSwarmMapAndSpecies VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x00
-    BufferMapName 1, VAR_MAP_LOCAL_0x01
-    BufferSpeciesNameFromVar 2, VAR_MAP_LOCAL_0x00, 0, 1
-    GetPlayerGender VAR_RESULT
-    GoToIfEq VAR_RESULT, GENDER_MALE, SandgemTownCounterpartHouse1F_BunchOfPokemonAtLocationMale
-    GoToIfEq VAR_RESULT, GENDER_FEMALE, SandgemTownCounterpartHouse1F_BunchOfPokemonAtLocationFemale
-    End
-
-SandgemTownCounterpartHouse1F_BunchOfPokemonAtLocationMale:
-    Message SandgemTownCounterpartHouse1F_Text_BunchOfPokemonAtLocationMale
-    GoTo SandgemTownCounterpartHouse1F_CloseMessageBunchOfPokemonAtLocation
-
-SandgemTownCounterpartHouse1F_BunchOfPokemonAtLocationFemale:
-    BufferPlayerName 0
-    Message SandgemTownCounterpartHouse1F_Text_BunchOfPokemonAtLocationFemale
-    GoTo SandgemTownCounterpartHouse1F_CloseMessageBunchOfPokemonAtLocation
-
-SandgemTownCounterpartHouse1F_CloseMessageBunchOfPokemonAtLocation:
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-    .balign 4, 0

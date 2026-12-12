@@ -488,16 +488,16 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "matched_members": 6404,
+      "matched_members": 6405,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 88,
+      "mismatched_members": 87,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after exact Snowpoint Temple B5F script reconstruction; NARC payload identity only.",
+      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after exact Snowpoint Temple B5F and Sandgem Town Counterpart House script reconstructions; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "8a2d0a8b612ca88bc2752641f41bc525003aa4bd",
+    "rom_sha1": "c247b22a758d8b03aa766df59266a705c332bd08",
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -517,51 +517,51 @@
       "rebuilt_container_sha256": "25e550e18a4aad76fe19e89b95423b0af9d564263f912068cb43dba2727e108f",
       "container_byte_identical": false
     },
-    "matched_members": 6404,
-    "mismatched_members": 88
+    "matched_members": 6405,
+    "mismatched_members": 87
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "8a2d0a8b612ca88bc2752641f41bc525003aa4bd",
+    "rom_sha1": "c247b22a758d8b03aa766df59266a705c332bd08",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6404,
-    "mismatched_members": 88,
-    "percent": 98.64,
+    "matched_members": 6405,
+    "mismatched_members": 87,
+    "percent": 98.66,
     "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-layout.json",
     "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-snowpoint-regigigas-layout.json",
-    "note": "Fresh US Rev 0 ROM and three-way NARC audit after exact Snowpoint Temple B5F script reconstruction. NARC payload identity is 6,404/6,492 (98.64%); 88 valid members differ and 32 unavailable target entries are excluded. Snowpoint script member 317 matches all 568 target bytes. Full-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0. Runtime and save compatibility remain untested."
+    "note": "Fresh US Rev 0 ROM and three-way NARC audit after exact Sandgem Town Counterpart House script reconstruction; NARC payload identity is 6,405/6,492 (98.66%); 87 valid members differ and 32 unavailable target entries are excluded. Snowpoint Temple B5F member 317 and Sandgem Town member 1065 match byte-for-byte. Full-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0. Runtime and save compatibility remain untested."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Snowpoint Temple B5F script reconstruction.",
-    "matched_members": 6404,
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Snowpoint Temple B5F and Sandgem Town Counterpart House script reconstructions.",
+    "matched_members": 6405,
     "target_changed_members_compared": 6492,
-    "percent": 98.64,
-    "mismatched_members": 88,
+    "percent": 98.66,
+    "mismatched_members": 87,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 88 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence outside audited byte-identical members, runtime behavior, or save compatibility."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 87 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence outside audited byte-identical members, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Snowpoint Temple B5F complete script reconstruction",
+    "name": "Sandgem Town Counterpart House exact script reconstruction",
     "source_files": [
-      "res/field/maps/snowpoint_temple_b5f/scripts.s"
+      "res/field/maps/sandgem_town_counterpart_house_1f/scripts.s"
     ],
-    "script_archive_member": 317,
-    "target_member_bytes": 568,
-    "rebuilt_member_bytes": 568,
+    "script_archive_member": 1065,
+    "target_member_bytes": 147,
+    "rebuilt_member_bytes": 147,
     "member_payload_byte_identical": true,
     "full_rom_build": true,
-    "full_rom_sha1": "8a2d0a8b612ca88bc2752641f41bc525003aa4bd",
+    "full_rom_sha1": "c247b22a758d8b03aa766df59266a705c332bd08",
     "narc_identity": {
-      "matched_members": 6404,
+      "matched_members": 6405,
       "compared_members": 6492,
-      "percent": 98.64,
-      "mismatched_members": 88,
+      "percent": 98.66,
+      "mismatched_members": 87,
       "unavailable_target_indices_excluded": 32
     },
     "audit": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-layout.json",
@@ -569,11 +569,10 @@
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Reconstructed the target Regigigas handler layout, including flag 0x0964, the level-70 battle, and the coordinate cutscene.",
-      "Script member 317 matches all 568 target bytes.",
-      "The percentage is scoped changed-NARC payload identity, not overall implementation completion or whole-ROM identity."
-    ],
-    "rom_sha1": "0ebd9dfbcbca56475aa76f580ef35d95ba30fb08"
+      "Reconstructed the National Dex and gender dialogue paths from target script pointers and command bytes.",
+      "Removed swarm activation and outbreak-repeat dialogue branches not present in the target member.",
+      "This is scoped changed-NARC payload identity, not overall implementation completion or whole-ROM identity."
+    ]
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -1060,10 +1059,10 @@
   },
   "latest_narc_audit": {
     "scope": "byte identity among comparable changed NARC payloads only",
-    "matched_members": 6404,
+    "matched_members": 6405,
     "compared_members": 6492,
-    "percent": 98.64,
-    "mismatched_members": 88,
+    "percent": 98.66,
+    "mismatched_members": 87,
     "unavailable_target_indices_excluded": 32,
     "audit": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-layout.json",
     "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-snowpoint-regigigas-layout.json"
@@ -1179,7 +1178,7 @@
     "coordinate_cutscene_source_reconstructed": true,
     "coordinate_cutscene_matches_target_bytewise": true,
     "runtime_tested": false,
-    "rom_sha1": "8a2d0a8b612ca88bc2752641f41bc525003aa4bd",
+    "rom_sha1": "c247b22a758d8b03aa766df59266a705c332bd08",
     "narc_audit": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-layout.json",
     "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-snowpoint-regigigas-layout.json"
   },
@@ -3486,5 +3485,21 @@
     "dark_master_defeated_flag": "0x08EE",
     "dark_master_repeat_message_id": 11,
     "dark_master_repeat_flow_target_aligned": true
+  },
+  "latest_sandgem_town_counterpart_house_batch": {
+    "source_file": "res/field/maps/sandgem_town_counterpart_house_1f/scripts.s",
+    "script_member": 1065,
+    "target_bytes": 147,
+    "rebuilt_bytes": 147,
+    "matches_target_byte_for_byte": true,
+    "implemented_behavior": [
+      "Expert dialogue branches on National Dex ownership",
+      "counterpart twin uses target gender-specific sibling dialogue",
+      "removed swarm activation/repeat-outbreak dialogues absent from target"
+    ],
+    "runtime_tested": false,
+    "rom_sha1": "c247b22a758d8b03aa766df59266a705c332bd08",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-layout.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-snowpoint-regigigas-layout.json"
   }
 }

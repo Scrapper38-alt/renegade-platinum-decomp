@@ -1685,3 +1685,11 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Script NARC member 317 now matches the target byte-for-byte: **568/568 bytes**, with all five script entry pointers matching. The Snowpoint event member 272 also remains exact.
 - Full US Rev 0 build succeeded; SHA-1: `8a2d0a8b612ca88bc2752641f41bc525003aa4bd`. Fresh changed-NARC identity increased to **6,404/6,492 (98.64%)**, with 88 remaining mismatches and 32 unavailable target entries excluded. This percentage measures only byte identity among comparable changed NARC members.
 - Full-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-snowpoint-regigigas-layout.json` and `.toolchain/tmp/target-vs-current-fullrom-after-snowpoint-regigigas-layout.json`.
+
+
+## Sandgem Town Counterpart House exact script reconstruction
+
+- Rebuilt both target handlers: the expert's dialogue branches on National Dex ownership, while the counterpart twin uses the target gender-specific sibling dialogue. Removed the swarm activation and outbreak-repeat dialogue branches absent from the target script.
+- Script NARC member 1065 now matches all **147/147 target bytes**. Snowpoint Temple B5F member 317 also matches all 568 target bytes.
+- Full US Rev 0 build succeeded; SHA-1: `c247b22a758d8b03aa766df59266a705c332bd08`. Fresh changed-NARC identity is **6,405/6,492 (98.66%)**, with 87 remaining mismatches and 32 unavailable target entries excluded. This percentage measures only byte identity among comparable changed NARC members.
+- Full-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-snowpoint-regigigas-layout.json` and `.toolchain/tmp/target-vs-current-fullrom-after-snowpoint-regigigas-layout.json`.

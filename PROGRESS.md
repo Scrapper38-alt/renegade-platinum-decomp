@@ -1358,3 +1358,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Route 218 now has the target's additional `Return` after the species-helper return. Fuego Ironworks Outside no longer inserts alignment before the Honey Tree handler and now includes the target's trailing `Return` after the blackout `End`.
 - Full US Rev 0 build succeeded; SHA-1: `dbe72b8347d6c43d3b64b56a13f8ff67d4b374b4`. The fresh changed-NARC audit remains **6,362/6,492 (98.00%)**. Route 218 member 474 is 524/528 bytes and Fuego member 220 is 350/356 bytes; neither is exact yet. All 130 mismatches remain in `fielddata/script/scr_seq.narc`. Audit: `.toolchain/tmp/narc-coverage-after-honey-fix.json`.
+
+## Snowpoint City Gym exact script reconstruction
+
+- Added `BufferPlayerName 0` before Candice's introductory dialogue, reproduced the duplicated pre-badge Gym Guide handler, and reordered handlers to target offsets. Script archive member 176 matches all 431 target bytes.
+- Full US Rev 0 build succeeded; SHA-1: `f5e32aeb2da200796accf2556cae7ebe0cb5a4a3`. Fresh changed-NARC identity is **6,363/6,492 (98.01%)**, with 129 mismatches and 32 unavailable target entries excluded. Remaining comparable mismatches are all in `fielddata/script/scr_seq.narc`. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint.json`.
+- Runtime and save compatibility remain untested; 98.01% is byte identity among comparable changed NARC members, not overall game completion or whole-ROM identity.

@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "dbe72b8347d6c43d3b64b56a13f8ff67d4b374b4",
-      "build": "Latest full US Rev 0 build after Route 218 and Fuego Ironworks Outside Honey Tree source-layout corrections; fresh NARC audit completed with no additional exact member hit."
+      "sha1": "f5e32aeb2da200796accf2556cae7ebe0cb5a4a3",
+      "build": "Latest full US Rev 0 build after exact Snowpoint City Gym script reconstruction; member 176 matches the 431-byte target."
     }
   },
   "categories": [
@@ -520,62 +520,54 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "dbe72b8347d6c43d3b64b56a13f8ff67d4b374b4",
+    "rom_sha1": "f5e32aeb2da200796accf2556cae7ebe0cb5a4a3",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
     "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route217-flag.json",
     "compared_members": 6492,
-    "matched_members": 6362,
-    "mismatched_members": 130,
+    "matched_members": 6363,
+    "mismatched_members": 129,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 98.0,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-honey-fix.json",
-    "note": "Successful full US Rev 0 build after Route 218 and Fuego Ironworks Outside Honey Tree source-layout corrections. Fresh ROM extraction and NARC coverage audit completed. Scoped changed-NARC identity remains 6362/6492 (98.00%); all 130 remaining comparable mismatches are in fielddata/script/scr_seq.narc. Whole ROM remains non-identical."
+    "percent": 98.01,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-snowpoint.json",
+    "note": "Successful full US Rev 0 build after Snowpoint City Gym script member 176 was reconstructed byte-for-byte. Fresh ROM extraction and NARC coverage audit completed. Scoped changed-NARC identity is 6363/6492 (98.01%); all 129 remaining comparable mismatches are in fielddata/script/scr_seq.narc. Whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Route 218 and Fuego Ironworks Outside Honey Tree source-layout follow-up.",
-    "matched_members": 6362,
+    "scope": "Fresh full-ROM extraction and three-way member audit after exact Snowpoint City Gym script member 176 reconstruction.",
+    "matched_members": 6363,
     "target_changed_members_compared": 6492,
-    "percent": 98.0,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 130 valid target-changed members still differ, all in fielddata/script/scr_seq.narc; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 98.01,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 129 valid target-changed members still differ, all in fielddata/script/scr_seq.narc; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Route 218 and Fuego Ironworks Honey Tree script layout follow-up",
+    "name": "Snowpoint City Gym exact script reconstruction",
     "source_files": [
-      "res/field/maps/route_218/scripts.s",
-      "res/field/maps/fuego_ironworks_outside/scripts.s"
+      "res/field/maps/snowpoint_city_gym/scripts.s"
     ],
-    "scripts": {
-      "route_218": {
-        "member": 474,
-        "target_bytes": 528,
-        "rebuilt_bytes": 524,
-        "byte_identical": false,
-        "change": "Added target-matching Return after the species helper Return."
-      },
-      "fuego_ironworks_outside": {
-        "member": 220,
-        "target_bytes": 356,
-        "rebuilt_bytes": 350,
-        "byte_identical": false,
-        "change": "Removed excess alignment before the handler and added target-matching trailing Return."
-      }
-    },
+    "script_archive_member": 176,
+    "target_member_bytes": 431,
+    "rebuilt_member_bytes": 431,
+    "member_payload_byte_identical": true,
+    "implemented_changes": [
+      "Added BufferPlayerName before Candice’s intro message.",
+      "Added the target’s second copy of the pre-badge Gym Guide handler.",
+      "Reordered handlers to match target offsets and removed trailing alignment."
+    ],
     "full_rom_build": true,
-    "full_rom_sha1": "dbe72b8347d6c43d3b64b56a13f8ff67d4b374b4",
+    "full_rom_sha1": "f5e32aeb2da200796accf2556cae7ebe0cb5a4a3",
     "narc_identity": {
-      "matched_members": 6362,
+      "matched_members": 6363,
       "compared_members": 6492,
-      "percent": 98.0,
-      "mismatched_members": 130,
+      "percent": 98.01,
+      "mismatched_members": 129,
       "unavailable_target_indices_excluded": 32
     },
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "audit": ".toolchain/tmp/narc-coverage-after-honey-fix.json"
+    "audit": ".toolchain/tmp/narc-coverage-after-snowpoint.json"
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",

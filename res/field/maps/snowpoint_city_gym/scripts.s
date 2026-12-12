@@ -12,16 +12,13 @@ SnowpointGym_Init:
     GoToIfSet FLAG_DUMMY_0x00EB, SnowpointCityGym_HideSnowpointCityCandice
     End
 
-SnowpointCityGym_HideSnowpointCityCandice:
-    SetFlag FLAG_HIDE_SNOWPOINT_CITY_CANDICE
-    End
-
 SnowpointGym_Candice:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
     GoToIfBadgeAcquired BADGE_ID_ICICLE, SnowpointGym_CandiceAfterBadge
     CreateJournalEvent LOCATION_EVENT_GYM_WAS_TOO_TOUGH, MAP_HEADER_SNOWPOINT_CITY_GYM
+    BufferPlayerName 0
     Message SnowpointGym_Text_CandiceIntro
     CloseMessage
     StartTrainerBattle TRAINER_LEADER_CANDICE
@@ -45,40 +42,7 @@ SnowpointGym_Candice:
     Message SnowpointGym_Text_CandiceExplainIcicleBadge
     GoTo SnowpointGym_CandiceTryGiveTM72
 
-SnowpointGym_CandiceTryGiveTM72:
-    SetVar VAR_0x8004, ITEM_TM72
-    SetVar VAR_0x8005, 99
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SnowpointGym_CandiceCannotGiveTM72
-    CallCommonScript CommonScript_AddItemQuantity
-    SetFlag FLAG_RECEIVED_CANDICE_TM72
-    BufferItemName 0, VAR_0x8004
-    BufferTMHMMoveName 1, VAR_0x8004
-    Message SnowpointGym_Text_CandiceExplainTM72
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SnowpointGym_CandiceCannotGiveTM72:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
-    End
-
-SnowpointGym_CandiceAfterBadge:
-    GoToIfUnset FLAG_RECEIVED_CANDICE_TM72, SnowpointGym_CandiceTryGiveTM72
-    Message SnowpointGym_Text_CandiceAfterBadge
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SnowpointGym_LostBattle:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-SnowpointGym_GymGuide:
+SnowpointGym_GymGuideCopy:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
@@ -89,9 +53,12 @@ SnowpointGym_GymGuide:
     ReleaseAll
     End
 
-SnowpointGym_GymGuideAfterBadge:
-    BufferPlayerName 0
-    Message SnowpointGym_Text_GymGuideAfterBadge
+SnowpointGym_GymGuide:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfBadgeAcquired BADGE_ID_ICICLE, SnowpointGym_GymGuideAfterBadge
+    Message SnowpointGym_Text_GymGuideBeforeBadge
     WaitButton
     CloseMessage
     ReleaseAll
@@ -109,6 +76,45 @@ SnowpointGym_GymStatue:
     ReleaseAll
     End
 
+SnowpointCityGym_HideSnowpointCityCandice:
+    SetFlag FLAG_HIDE_SNOWPOINT_CITY_CANDICE
+    End
+
+SnowpointGym_CandiceAfterBadge:
+    GoToIfUnset FLAG_RECEIVED_CANDICE_TM72, SnowpointGym_CandiceTryGiveTM72
+    Message SnowpointGym_Text_CandiceAfterBadge
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointGym_LostBattle:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+SnowpointGym_CandiceTryGiveTM72:
+    SetVar VAR_0x8004, ITEM_TM72
+    SetVar VAR_0x8005, 99
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SnowpointGym_CandiceCannotGiveTM72
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag FLAG_RECEIVED_CANDICE_TM72
+    BufferItemName 0, VAR_0x8004
+    BufferTMHMMoveName 1, VAR_0x8004
+    Message SnowpointGym_Text_CandiceExplainTM72
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointGym_GymGuideAfterBadge:
+    BufferPlayerName 0
+    Message SnowpointGym_Text_GymGuideAfterBadge
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 SnowpointGym_GymStatueAfterBadge:
     BufferRivalName 0
     BufferPlayerName 1
@@ -119,4 +125,8 @@ SnowpointGym_GymStatueAfterBadge:
     ReleaseAll
     End
 
-    .balign 4, 0
+SnowpointGym_CandiceCannotGiveTM72:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End

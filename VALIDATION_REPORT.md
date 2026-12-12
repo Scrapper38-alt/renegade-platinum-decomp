@@ -1064,3 +1064,9 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Full US Rev 0 build succeeded. ROM SHA-1: `dbe72b8347d6c43d3b64b56a13f8ff67d4b374b4`.
 - Fresh changed-NARC identity remains **6,362/6,492 (98.00%)**: 130 valid members differ and 32 unavailable target entries are excluded. All mismatches are still in `fielddata/script/scr_seq.narc`.
 - Route 218 member 474 is 524 vs. 528 target bytes; Fuego Ironworks Outside member 220 is 350 vs. 356 target bytes. Both layout edits are confirmed in the new build, but neither member is byte-identical. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-honey-fix.json`.
+
+## Latest full-ROM validation: Snowpoint City Gym
+
+- Full US Rev 0 build succeeded. ROM SHA-1: `f5e32aeb2da200796accf2556cae7ebe0cb5a4a3`.
+- Fresh changed-NARC identity: **6,363/6,492 (98.01%)**; 129 valid members differ and 32 unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`.
+- Snowpoint City Gym script member 176 now matches all 431 target bytes. Runtime and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint.json`.

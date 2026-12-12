@@ -21,29 +21,6 @@ Route206_OnResume:
     GoToIfEq VAR_MAP_LOCAL_0x00, MAP_HEADER_ROUTE_206_CYCLING_ROAD_SOUTH_GATE, Route206_TrySetFlagsCyclingRoad
     End
 
-Route206_TrySetFlagsCyclingRoad:
-    GoToIfSet FLAG_MAP_LOCAL_0x03, Route206_OnResumeEnd
-    GetPlayerMapPos VAR_MAP_LOCAL_0x00, VAR_MAP_LOCAL_0x01
-    GoToIfLt VAR_MAP_LOCAL_0x00, 299, Route206_OnResumeEnd
-    GoToIfGt VAR_MAP_LOCAL_0x00, 306, Route206_OnResumeEnd
-    GoToIfEq VAR_MAP_LOCAL_0x01, 576, Route206_SetFlagsCyclingRoad
-    GoToIfEq VAR_MAP_LOCAL_0x01, 681, Route206_SetFlagsCyclingRoad
-    End
-
-Route206_SetFlagsCyclingRoad:
-    SetFlag FLAG_MAP_LOCAL_0x03
-    SetFlag FLAG_ON_CYCLING_ROAD
-    SetCyclingBGM
-    ForceBicycling TRUE
-    End
-
-Route206_OnResumeEnd:
-    End
-
-Route206_ForceBicycling:
-    ForceBicycling TRUE
-    Return
-
 Route206_Hiker:
     NPCMessage Route206_Text_TwoCavesOnRoute206
     End
@@ -71,26 +48,7 @@ RenegadeHoneyTree_route_206:
     WaitButton
     CloseMessage
     WaitTime 30, VAR_RESULT
-    GetRandom VAR_RESULT, 10
-    SetVar VAR_0x8004, SPECIES_COMBEE
-    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_206_Battle
-    SetVar VAR_0x8004, SPECIES_COMBEE
-    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_206_Battle
-    SetVar VAR_0x8004, SPECIES_COMBEE
-    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_206_Battle
-    SetVar VAR_0x8004, SPECIES_SILCOON
-    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_206_Battle
-    SetVar VAR_0x8004, SPECIES_CASCOON
-    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_206_Battle
-    SetVar VAR_0x8004, SPECIES_BURMY
-    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_206_Battle
-    SetVar VAR_0x8004, SPECIES_BURMY
-    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_206_Battle
-    SetVar VAR_0x8004, SPECIES_PINECO
-    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_206_Battle
-    SetVar VAR_0x8004, SPECIES_PINECO
-    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_206_Battle
-    SetVar VAR_0x8004, SPECIES_HERACROSS
+    Call Route206_HoneyTreeSpecies
 RenegadeHoneyTree_route_206_Battle:
     PlayCry VAR_0x8004
     WaitCry
@@ -100,14 +58,68 @@ RenegadeHoneyTree_route_206_Battle:
     GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_206_Blackout
     ReleaseAll
     End
+
+Route206_TrySetFlagsCyclingRoad:
+    GoToIfSet FLAG_MAP_LOCAL_0x03, Route206_OnResumeEnd
+    GetPlayerMapPos VAR_MAP_LOCAL_0x00, VAR_MAP_LOCAL_0x01
+    GoToIfLt VAR_MAP_LOCAL_0x00, 299, Route206_OnResumeEnd
+    GoToIfGt VAR_MAP_LOCAL_0x00, 306, Route206_OnResumeEnd
+    GoToIfEq VAR_MAP_LOCAL_0x01, 576, Route206_SetFlagsCyclingRoad
+    GoToIfEq VAR_MAP_LOCAL_0x01, 681, Route206_SetFlagsCyclingRoad
+    End
+
+Route206_OnResumeEnd:
+    End
+
+Route206_SetFlagsCyclingRoad:
+    SetFlag FLAG_MAP_LOCAL_0x03
+    SetFlag FLAG_ON_CYCLING_ROAD
+    SetCyclingBGM
+    ForceBicycling TRUE
+    End
+
 RenegadeHoneyTree_route_206_NoHoney:
     Message Route206_Text_Imported_005
     WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 RenegadeHoneyTree_route_206_Cancel:
     CloseMessage
     ReleaseAll
     End
+
+Route206_HoneyTreeSpecies:
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 0, Route206_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 1, Route206_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 2, Route206_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_SILCOON
+    GoToIfEq VAR_RESULT, 3, Route206_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_CASCOON
+    GoToIfEq VAR_RESULT, 4, Route206_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_BURMY
+    GoToIfEq VAR_RESULT, 5, Route206_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_BURMY
+    GoToIfEq VAR_RESULT, 6, Route206_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_PINECO
+    GoToIfEq VAR_RESULT, 7, Route206_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_PINECO
+    GoToIfEq VAR_RESULT, 8, Route206_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_HERACROSS
+    Return
+
 RenegadeHoneyTree_route_206_Blackout:
     BlackOutFromBattle
     ReleaseAll
     End
+Route206_HoneyTreeSpecies_Return:
+    Return
+
+Route206_ForceBicycling:
+    ForceBicycling TRUE
+    Return

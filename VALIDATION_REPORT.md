@@ -1115,3 +1115,9 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Full US Rev 0 ROM build succeeded with SHA-1 `f9de00eaaae29622418bad7965115b973a69b71a`. Fresh extraction and NARC audit report 6,369/6,492 (**98.11%**); member 280 is 200 bytes versus 282 target bytes, so exact script encoding is still open. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-clearflag.json`.
 - The full-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; its header revision is US Rev 0 versus target US Rev 1. Runtime and save compatibility remain untested.
 - Source command indices confirm `0x2BD` is `SCRCMD_STARTLEGENDARYBATTLE` and `0x2BC` is `SCRCMD_CHECKDIDNOTCAPTURE`. Runtime and save compatibility remain untested.
+
+## Route 206 Honey Tree script exact reconstruction
+
+- Route 206 script member 435 matches all 556 target bytes after aligning the entry/helper order, the Honey Tree species `Call`, split no-Honey/cancel cleanup, and the two return targets around the blackout handler.
+- `verify_honey_trees.py` reports 20/20 checked trees match target species, levels, text references, and built triggers.
+- Full US Rev 0 build SHA-1: `3bc331c70adbbb0a1c9f1168ed90ef116b4f72d6`. Fresh changed-NARC identity is 6,370/6,492 (**98.12%**), with 122 remaining script-member mismatches and 32 unavailable target entries excluded. This remains a NARC payload metric, not overall completion or whole-ROM identity. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-route206-final.json`.

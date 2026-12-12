@@ -910,3 +910,9 @@ The newest successful US Rev 0 build is SHA-1 `976f8a2a10b7376a7176e38efc3310ac9
 - Added the target `ClearFlag 0x008E` after the encounter command; source opcodes confirm `0x2BD` is StartLegendaryBattle and `0x2BC` is CheckDidNotCapture.
 - Full US Rev 0 ROM SHA-1: `f9de00eaaae29622418bad7965115b973a69b71a`. Changed-NARC identity remains **6,369/6,492 (98.11%)**, with 123 mismatches and 32 invalid/unavailable target entries excluded. Target script member 280 is 282 bytes; rebuilt member is 200 bytes.
 - Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-clearflag.json`.
+
+## Route 206 Honey Tree exact reconstruction
+
+- Reordered the cycling-road and Honey Tree helpers to match the target script layout. The Honey Tree now uses the target `Call`-based species helper, separate no-Honey/cancel cleanup, and the two return destinations surrounding the blackout handler.
+- Route 206 script member 435 matches all 556 target bytes. The focused Honey Tree verifier passes 20/20 maps.
+- Full US Rev 0 ROM SHA-1: `3bc331c70adbbb0a1c9f1168ed90ef116b4f72d6`. Changed-NARC identity is **6,370/6,492 (98.12%)**, with 122 mismatches and 32 invalid/unavailable target entries excluded. Whole-ROM comparison still reports 20 changed paths and 304 FAT entries; runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route206-final.json`, `.toolchain/tmp/target-vs-current-fullrom-after-route206-final.json`.

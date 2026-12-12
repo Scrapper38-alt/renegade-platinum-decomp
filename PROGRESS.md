@@ -1415,3 +1415,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Full US Rev 0 build succeeded; SHA-1: `f9de00eaaae29622418bad7965115b973a69b71a`.
 - Fresh changed-NARC identity remains **6,369/6,492 (98.11%)**, with 123 mismatches and 32 unavailable target entries excluded. Script member 280 is 200 bytes versus 282 target bytes, so exact script encoding is unresolved. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-clearflag.json`.
 - `0x2BD` maps to `SCRCMD_STARTLEGENDARYBATTLE` and `0x2BC` to `SCRCMD_CHECKDIDNOTCAPTURE` in the source command table; no shared opcode reassignment is needed. Runtime and save compatibility remain untested.
+
+## Route 206 Honey Tree exact reconstruction
+
+- Reordered the cycling-road resume helper and Honey Tree blocks to match the target script layout. The Honey Tree now calls a shared species-selection helper, with separate no-Honey and cancel cleanup paths and both target `Return` points around the blackout handler.
+- Route 206 script member 435 matches the target byte-for-byte (556/556 bytes). The honey-tree verifier reports 20/20 target species, levels, text references, and built triggers match.
+- Full US Rev 0 build succeeded; SHA-1: `3bc331c70adbbb0a1c9f1168ed90ef116b4f72d6`.
+- Fresh changed-NARC identity is **6,370/6,492 (98.12%)**, with 122 mismatches and 32 unavailable target entries excluded. The whole ROM still has 20 changed named paths and 304 changed FAT entries versus the US Rev 1 reference; runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route206-final.json`, `.toolchain/tmp/target-vs-current-fullrom-after-route206-final.json`.

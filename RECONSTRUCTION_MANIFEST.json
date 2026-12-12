@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "f9de00eaaae29622418bad7965115b973a69b71a",
-      "build": "Latest full US Rev 0 build after Mewtwo dialogue and post-battle flag corrections; script member 280 remains non-identical."
+      "sha1": "3bc331c70adbbb0a1c9f1168ed90ef116b4f72d6",
+      "build": "Latest full US Rev 0 build after exact Route 206 Honey Tree script reconstruction; script member 435 matches the target."
     }
   },
   "categories": [
@@ -520,44 +520,45 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "f9de00eaaae29622418bad7965115b973a69b71a",
+    "rom_sha1": "3bc331c70adbbb0a1c9f1168ed90ef116b4f72d6",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-mewtwo-clearflag.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route206-final.json",
     "compared_members": 6492,
-    "matched_members": 6369,
-    "mismatched_members": 123,
+    "matched_members": 6370,
+    "mismatched_members": 122,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 98.11,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-mewtwo-clearflag.json",
-    "note": "Fresh full US Rev 0 build and NARC audit after correcting the Mewtwo invitation flow and post-battle flag. Scoped NARC identity remains 6369/6492 (98.11%); all 123 remaining comparable mismatches are in fielddata/script/scr_seq.narc. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ROM header revision is US Rev 0 versus target US Rev 1."
+    "percent": 98.12,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route206-final.json",
+    "note": "Fresh full US Rev 0 build and three-way NARC audit after exact Route 206 script member 435 reconstruction. Scoped NARC identity is 6370/6492 (98.12%); all 122 remaining comparable mismatches are in fielddata/script/scr_seq.narc. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ROM header revision is US Rev 0 versus target US Rev 1."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Mewtwo dialogue-order and post-battle flag corrections.",
-    "matched_members": 6369,
+    "scope": "Fresh full-ROM extraction and three-way member audit after exact Route 206 script reconstruction.",
+    "matched_members": 6370,
     "target_changed_members_compared": 6492,
-    "percent": 98.11,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 123 valid target-changed members still differ, all in fielddata/script/scr_seq.narc; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 98.12,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 122 valid target-changed members still differ, all in fielddata/script/scr_seq.narc; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Oreburgh Gate Mewtwo invitation flow and battle flag corrections",
+    "name": "Route 206 Honey Tree exact reconstruction",
     "source_files": [
-      "res/field/maps/oreburgh_gate_b1f/scripts.s"
+      "res/field/maps/route_206/scripts.s"
     ],
     "full_rom_build": true,
-    "full_rom_sha1": "f9de00eaaae29622418bad7965115b973a69b71a",
+    "full_rom_sha1": "3bc331c70adbbb0a1c9f1168ed90ef116b4f72d6",
     "narc_identity": {
-      "matched_members": 6369,
+      "matched_members": 6370,
       "compared_members": 6492,
-      "percent": 98.11,
-      "mismatched_members": 123,
+      "percent": 98.12,
+      "mismatched_members": 122,
       "unavailable_target_indices_excluded": 32
     },
-    "audit": ".toolchain/tmp/narc-coverage-after-mewtwo-clearflag.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-mewtwo-clearflag.json",
+    "audit": ".toolchain/tmp/narc-coverage-after-route206-final.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route206-final.json",
+    "focused_validation": "tools/renegade/verify_honey_trees.py: 20/20 checked trees match target species, levels, text references, and built triggers.",
     "runtime_tested": false,
     "save_compatibility_tested": false
   },
@@ -1045,15 +1046,15 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-mewtwo-clearflag.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-route206-final.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
-    "matched_members": 6369,
-    "mismatched_members": 123,
+    "matched_members": 6370,
+    "mismatched_members": 122,
     "excluded_unavailable_target_members": 32,
-    "percent": 98.11,
+    "percent": 98.12,
     "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion.",
-    "build_sha1": "f9de00eaaae29622418bad7965115b973a69b71a",
+    "build_sha1": "3bc331c70adbbb0a1c9f1168ed90ef116b4f72d6",
     "compared_members": 6492
   },
   "latest_veilstone_deoxys_batch": {
@@ -3178,7 +3179,35 @@
     },
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "latest_build_sha1": "f9de00eaaae29622418bad7965115b973a69b71a",
-    "audit": ".toolchain/tmp/narc-coverage-after-mewtwo-clearflag.json"
+    "latest_build_sha1": "3bc331c70adbbb0a1c9f1168ed90ef116b4f72d6",
+    "audit": ".toolchain/tmp/narc-coverage-after-route206-final.json"
+  },
+  "latest_route206_honey_tree_exact": {
+    "name": "Route 206 Honey Tree exact reconstruction",
+    "source_file": "res/field/maps/route_206/scripts.s",
+    "script_archive_member": 435,
+    "target_member_bytes": 556,
+    "rebuilt_member_bytes": 556,
+    "member_payload_byte_identical": true,
+    "details": [
+      "Reordered OnResume and cycling-road helper blocks to target layout.",
+      "Moved target species roll into a Call-based helper.",
+      "Separated no-Honey and cancel cleanup paths.",
+      "Matched the two helper Return destinations around the blackout handler."
+    ],
+    "full_rom_build": true,
+    "full_rom_sha1": "3bc331c70adbbb0a1c9f1168ed90ef116b4f72d6",
+    "narc_identity": {
+      "matched_members": 6370,
+      "compared_members": 6492,
+      "percent": 98.12,
+      "mismatched_members": 122,
+      "unavailable_target_indices_excluded": 32
+    },
+    "audit": ".toolchain/tmp/narc-coverage-after-route206-final.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route206-final.json",
+    "focused_validation": "tools/renegade/verify_honey_trees.py: 20/20 checked trees match target species, levels, text references, and built triggers.",
+    "runtime_tested": false,
+    "save_compatibility_tested": false
   }
 }

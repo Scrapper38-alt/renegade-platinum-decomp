@@ -69,8 +69,8 @@ SendoffSpring_DarkMaster:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckTrainerFlag TRAINER_RENEGADE_1051_KIMBERLY
-    GoToIfDefeated TRAINER_RENEGADE_1051_KIMBERLY, SendoffSpring_DarkMasterRepeat
+    CheckFlag 0x08EE
+    GoToIf 1, SendoffSpring_DarkMasterRepeat
     Message SendoffSpring_Text_Imported_005
     WaitButton
     Message SendoffSpring_Text_Imported_006
@@ -104,7 +104,7 @@ SendoffSpring_DarkMasterReady:
     SetVar VAR_0x8005, 1
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SendoffSpring_DarkMasterBagFull
     CallCommonScript CommonScript_AddItemQuantity
-    SetTrainerFlag TRAINER_RENEGADE_1051_KIMBERLY
+    SetFlag 0x08EE
     Message SendoffSpring_Text_Imported_011
     WaitButton
     CloseMessage
@@ -125,7 +125,7 @@ SendoffSpring_DarkMasterDeclined:
     End
 
 SendoffSpring_DarkMasterRepeat:
-    Message SendoffSpring_Text_Imported_010
+    Message SendoffSpring_Text_Imported_011
     WaitButton
     CloseMessage
     ReleaseAll

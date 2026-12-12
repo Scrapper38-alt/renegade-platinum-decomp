@@ -1,3 +1,9 @@
+## Latest batch: Sendoff Spring Dark Master repeat flow
+
+- Corrected the defeated-state check to target flag `0x08EE` and routed repeat interactions to the target thank-you message (message 11). The target bytecode checks the flag once; using `GoToIfSet` would have emitted a duplicate check, so the script uses the explicit conditional command.
+- Full US Rev 0 ROM build succeeded; SHA-1: `c3633c06d763dd4bda7431bc477673dace855f02`. Fresh changed-NARC identity remains **6,403/6,492 (98.63%)**: 89 valid mismatches, with 32 unavailable target entries excluded. This percentage is byte identity among comparable changed NARC payloads only.
+- Sendoff Spring script member 288 is now 480 bytes versus 520 target bytes and remains non-identical; its first three entry pointers match, while the Dark Master pointer is `0xB6` built vs. `0xD4` target. Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and the target header is Rev 1 while this build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-sendoff-darkmaster-flag-final.json` and `.toolchain/tmp/target-vs-current-fullrom-after-sendoff-darkmaster-flag-final.json`.
+
 ## Latest batch: Grand Lake Valor Lakefront Dray battle exact reconstruction
 
 - Rebuilt both target Dray handler layouts, the game-completed gate, repeat-battle flag `0x08FC`, invitation prompt, trainer battle, and post-victory flag timing. Script NARC member 419 now matches all **411/411 bytes**.
@@ -1655,6 +1661,6 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 ## Sendoff Spring script layout alignment
 
 - Moved the caught-Giratina item helper and Cynthia movement routines after the scene handler so the built entry pointers for Cynthia's OnFrame and dialogue scripts now match the target (`0x1B`, `0x8B`, `0x06`).
-- The Dark Master entry still differs (`0xB6` built vs. `0xD4` target), and script NARC member 288 remains 484 bytes vs. 520 target bytes. Target bytecode contains additional handler blocks that still need source reconstruction.
-- Full US Rev 0 build succeeded; SHA-1: `d588614600f2e538152742db4d00135f031b519e`. Changed-NARC identity remains **6,403/6,492 (98.63%)**, with 89 mismatches and 32 unavailable target entries excluded. This remains a scoped byte-identity metric, not overall implementation completion.
-- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM7 matches while ARM9 and overlays differ. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-sendoff-layout.json` and `.toolchain/tmp/current-fullrom-after-sendoff-layout.json`.
+- Corrected the Dark Master repeat path to check target flag `0x08EE` once and use target text message 11 after victory or on a repeat visit. Script NARC member 288 remains non-identical at 480 bytes vs. 520 target bytes; its fourth entry pointer is `0xB6` built vs. `0xD4` target, and handler layout still needs reconstruction.
+- Full US Rev 0 build succeeded; SHA-1: `c3633c06d763dd4bda7431bc477673dace855f02`. Changed-NARC identity remains **6,403/6,492 (98.63%)**, with 89 mismatches and 32 unavailable target entries excluded. This remains a scoped byte-identity metric, not overall implementation completion.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM7 matches while ARM9 and overlays differ. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-sendoff-darkmaster-flag-final.json` and `.toolchain/tmp/target-vs-current-fullrom-after-sendoff-darkmaster-flag-final.json`.

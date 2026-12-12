@@ -3436,11 +3436,11 @@
     "save_compatibility_tested": false
   },
   "latest_sendoff_spring_layout_alignment": {
-    "name": "Sendoff Spring script layout alignment (in progress)",
+    "name": "Sendoff Spring Dark Master and script layout (in progress)",
     "source_file": "res/field/maps/sendoff_spring/scripts.s",
     "script_archive_member": 288,
     "target_member_bytes": 520,
-    "rebuilt_member_bytes": 484,
+    "rebuilt_member_bytes": 480,
     "member_payload_byte_identical": false,
     "target_entry_pointers": [
       "0x1B",
@@ -3455,7 +3455,7 @@
       "0xB6"
     ],
     "full_rom_build": true,
-    "full_rom_sha1": "d588614600f2e538152742db4d00135f031b519e",
+    "full_rom_sha1": "c3633c06d763dd4bda7431bc477673dace855f02",
     "narc_identity": {
       "matched_members": 6403,
       "compared_members": 6492,
@@ -3463,9 +3463,12 @@
       "mismatched_members": 89,
       "unavailable_target_indices_excluded": 32
     },
-    "audit": ".toolchain/tmp/narc-coverage-after-sendoff-layout.json",
-    "whole_rom_report": ".toolchain/tmp/current-fullrom-after-sendoff-layout.json",
+    "audit": ".toolchain/tmp/narc-coverage-after-sendoff-darkmaster-flag-final.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-sendoff-darkmaster-flag-final.json",
     "runtime_tested": false,
-    "save_compatibility_tested": false
+    "save_compatibility_tested": false,
+    "dark_master_defeated_flag": "0x08EE",
+    "dark_master_repeat_message_id": 11,
+    "dark_master_repeat_flow_target_aligned": true
   }
 }

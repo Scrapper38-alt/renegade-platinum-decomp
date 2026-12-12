@@ -18,20 +18,21 @@ OreburghGateB1F_MewtwoPortal:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, OreburghGateB1F_MewtwoPortalEnd
     FadeOutBGM 0, 10
-    Message OreburghGateB1F_Text_Imported_006
-    WaitButton
     Message OreburghGateB1F_Text_Imported_002
     WaitButton
+    CloseMessage
     CheckItem ITEM_STORAGE_KEY, 1, VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, OreburghGateB1F_MewtwoPortalNoResponse
-    CloseMessage
     FadeScreenOut
+    WaitFadeScreen
+    Message OreburghGateB1F_Text_Imported_006
+    WaitButton
+    CloseMessage
+    FadeScreenIn
     WaitFadeScreen
     WaitTime 30, VAR_RESULT
     PlayCry SPECIES_MEWTWO
     WaitCry
-    FadeScreenIn
-    WaitFadeScreen
     Message OreburghGateB1F_Text_Imported_003
     WaitCry
     CloseMessage

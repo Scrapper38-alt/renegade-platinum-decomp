@@ -1410,6 +1410,7 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 ## Oreburgh Gate Mewtwo invitation flow
 
 - Corrected the native event flow to ask for confirmation first, fade the BGM, play the invitation/Red Chain dialogue, and check target item ID 463 (`ITEM_STORAGE_KEY`, renamed to Odd Invitation in Renegade Platinum). Removed the incorrect separate Red Chain requirement and consumption. Added the portal fade sequence before the Mewtwo cry and battle.
-- Full US Rev 0 build succeeded; SHA-1: `ca936a5c29a84c069589248537a5f64b46c695d9`.
-- Fresh changed-NARC identity remains **6,369/6,492 (98.11%)**, with 123 mismatches and 32 unavailable target entries excluded. Script member 280 remains 192 bytes versus 282 target bytes, so exact script encoding is unresolved. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-flow.json`.
+- Matched the target's observed message order: the Red Chain message and button wait happen before the invitation check; after a successful check and first portal fade, the Odd Invitation reaction appears. Closed the message before the item check.
+- Full US Rev 0 build succeeded; SHA-1: `696b23aab0d2c4cc3bfa9cbc3476b321a3a15815`.
+- Fresh changed-NARC identity remains **6,369/6,492 (98.11%)**, with 123 mismatches and 32 unavailable target entries excluded. Script member 280 is now 196 bytes versus 282 target bytes, so exact script encoding is unresolved. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-order.json`.
 - `0x2BD` maps to `SCRCMD_STARTLEGENDARYBATTLE` and `0x2BC` to `SCRCMD_CHECKDIDNOTCAPTURE` in the source command table; no shared opcode reassignment is needed. Runtime and save compatibility remain untested.

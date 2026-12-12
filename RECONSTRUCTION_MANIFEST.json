@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "ca936a5c29a84c069589248537a5f64b46c695d9",
-      "build": "Latest full build after Mewtwo invitation-flow correction; target NARC member 280 remains non-identical."
+      "sha1": "696b23aab0d2c4cc3bfa9cbc3476b321a3a15815",
+      "build": "Latest full US Rev 0 build after Mewtwo invitation-flow dialogue-order correction; script member 280 remains non-identical."
     }
   },
   "categories": [
@@ -520,64 +520,46 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "ca936a5c29a84c069589248537a5f64b46c695d9",
+    "rom_sha1": "696b23aab0d2c4cc3bfa9cbc3476b321a3a15815",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-mewtwo-flow.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-mewtwo-order.json",
     "compared_members": 6492,
     "matched_members": 6369,
     "mismatched_members": 123,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 98.11,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-mewtwo-flow.json",
-    "note": "Fresh full US Rev 0 build and NARC audit after correcting the Mewtwo invitation flow. Scoped NARC identity remains 6369/6492 (98.11%); all 123 remaining comparable mismatches are in fielddata/script/scr_seq.narc. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ROM is not byte-identical to the US Rev 1 target."
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-mewtwo-order.json",
+    "note": "Fresh full US Rev 0 build and NARC audit after correcting the Mewtwo invitation-flow message order. Scoped NARC identity remains 6369/6492 (98.11%); all 123 remaining comparable mismatches are in fielddata/script/scr_seq.narc. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ROM header revision is US Rev 0 versus target US Rev 1."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Mewtwo invitation-flow correction.",
+    "scope": "Fresh full-ROM extraction and three-way member audit after Mewtwo invitation-flow dialogue-order correction.",
     "matched_members": 6369,
     "target_changed_members_compared": 6492,
     "percent": 98.11,
     "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 123 valid target-changed members still differ, all in fielddata/script/scr_seq.narc; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Exact Fuego Ironworks and Route 205 North Honey Tree scripts",
+    "name": "Oreburgh Gate Mewtwo invitation-flow correction",
     "source_files": [
-      "res/field/maps/fuego_ironworks_outside/scripts.s",
-      "res/field/maps/route_205_north/scripts.s"
-    ],
-    "exact_script_members": [
-      {
-        "map": "fuego_ironworks_outside",
-        "member": 220,
-        "target_bytes": 356,
-        "rebuilt_bytes": 356,
-        "byte_identical": true,
-        "change": "Encoded the nine species-helper branch targets with target offsets (+8) while preserving the original handler order."
-      },
-      {
-        "map": "route_205_north",
-        "member": 434,
-        "target_bytes": 406,
-        "rebuilt_bytes": 406,
-        "byte_identical": true,
-        "change": "Encoded the nine species-helper branches to the target’s second Return after the blackout handler; both Returns have identical helper-return effect."
-      }
+      "res/field/maps/oreburgh_gate_b1f/scripts.s"
     ],
     "full_rom_build": true,
-    "full_rom_sha1": "976f8a2a10b7376a7176e38efc3310ac94f81b7b",
+    "full_rom_sha1": "696b23aab0d2c4cc3bfa9cbc3476b321a3a15815",
     "narc_identity": {
-      "matched_members": 6367,
+      "matched_members": 6369,
       "compared_members": 6492,
-      "percent": 98.07,
-      "mismatched_members": 125,
+      "percent": 98.11,
+      "mismatched_members": 123,
       "unavailable_target_indices_excluded": 32
     },
+    "audit": ".toolchain/tmp/narc-coverage-after-mewtwo-order.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-mewtwo-order.json",
     "runtime_tested": false,
-    "save_compatibility_tested": false,
-    "audit": ".toolchain/tmp/narc-coverage-after-route205-return-target.json"
+    "save_compatibility_tested": false
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -1063,7 +1045,7 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-mewtwo-flow.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-mewtwo-order.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
     "matched_members": 6369,
@@ -1071,7 +1053,7 @@
     "excluded_unavailable_target_members": 32,
     "percent": 98.11,
     "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion.",
-    "build_sha1": "ca936a5c29a84c069589248537a5f64b46c695d9",
+    "build_sha1": "696b23aab0d2c4cc3bfa9cbc3476b321a3a15815",
     "compared_members": 6492
   },
   "latest_veilstone_deoxys_batch": {
@@ -3176,7 +3158,7 @@
     "source_file": "res/field/maps/oreburgh_gate_b1f/scripts.s",
     "script_archive_member": 280,
     "target_member_bytes": 282,
-    "rebuilt_member_bytes": 192,
+    "rebuilt_member_bytes": 196,
     "member_payload_byte_identical": false,
     "target_flow_observed": [
       "Ask whether to link the rift with the Red Chain.",
@@ -3184,7 +3166,7 @@
       "Wait, then check target item/flag ID 463.",
       "On success, play the portal fades, Mewtwo cry, and level-70 encounter."
     ],
-    "source_flow_difference": "The source now follows the target item gate/order: prompt, BGM fade, invitation/Red Chain dialogue, then check item ID 463 (ITEM_STORAGE_KEY renamed Odd Invitation). It no longer separately requires or consumes ITEM_RED_CHAIN. Target-sized/byte-exact script reconstruction remains open.",
+    "source_flow_difference": "The source prompts first, plays the Red Chain dialogue, then checks item ID 463 (ITEM_STORAGE_KEY renamed Odd Invitation). After successful check and initial portal fade, it shows the invitation reaction. It no longer separately requires or consumes ITEM_RED_CHAIN. Exact target script encoding remains open.",
     "target_battle_command_opcode": "0x2BD (SCRCMD_STARTLEGENDARYBATTLE)",
     "target_capture_result_command_opcode": "0x2BC (SCRCMD_CHECKDIDNOTCAPTURE)",
     "open_question": "Exact member 280 script encoding and remaining command/control-flow differences.",
@@ -3196,7 +3178,7 @@
     },
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "latest_build_sha1": "ca936a5c29a84c069589248537a5f64b46c695d9",
-    "audit": ".toolchain/tmp/narc-coverage-after-mewtwo-flow.json"
+    "latest_build_sha1": "696b23aab0d2c4cc3bfa9cbc3476b321a3a15815",
+    "audit": ".toolchain/tmp/narc-coverage-after-mewtwo-order.json"
   }
 }

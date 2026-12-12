@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "b144d1b5d20eccd155db8d70e2badb891864fe6f",
-      "build": "Full build after exact reconstruction of Route 222 Honey Tree script member 481."
+      "sha1": "913d419af4f66cc240450dae01a6735456da0ea4",
+      "build": "Full build after Hall of Origin Arceus event source update; member 238 remains byte-different."
     }
   },
   "categories": [
@@ -1063,8 +1063,8 @@
     "percent": 98.54,
     "mismatched_members": 95,
     "unavailable_target_indices_excluded": 32,
-    "audit": ".toolchain/tmp/narc-coverage-after-route222-exact.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route222-exact.json"
+    "audit": ".toolchain/tmp/narc-coverage-after-hall-origin.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-hall-origin.json"
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",
@@ -3361,6 +3361,28 @@
     },
     "audit": ".toolchain/tmp/narc-coverage-after-route222-exact.json",
     "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route222-exact.json",
+    "runtime_tested": false,
+    "save_compatibility_tested": false
+  },
+  "latest_hall_of_origin_arceus_update": {
+    "name": "Hall of Origin Arceus event reconstruction in progress",
+    "source_file": "res/field/maps/hall_of_origin/scripts.s",
+    "script_archive_member": 238,
+    "target_member_bytes": 404,
+    "rebuilt_member_bytes": 404,
+    "member_payload_byte_identical": false,
+    "implemented": "Removed the extra distribution-event gate; aligned the transition and load handlers with the target caught-Arceus and map-local removal flags.",
+    "full_rom_build": true,
+    "full_rom_sha1": "913d419af4f66cc240450dae01a6735456da0ea4",
+    "narc_identity": {
+      "matched_members": 6397,
+      "compared_members": 6492,
+      "percent": 98.54,
+      "mismatched_members": 95,
+      "unavailable_target_indices_excluded": 32
+    },
+    "audit": ".toolchain/tmp/narc-coverage-after-hall-origin.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-hall-origin.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
   }

@@ -8,6 +8,10 @@ Oreburgh Gate B1F script member 280 matches all 282 target bytes. The event now 
 
 # Renegade Platinum Reconstruction Manifest
 
+## Latest implementation batch: Hall of Origin Arceus event
+
+Removed an extra distribution-event gate from the native transition handler and aligned the load/removal flow with the target’s caught-Arceus and map-local removal flags. Script member 238 is 404 bytes in both target and build, but remains byte-different; exact script reconstruction and runtime behavior are still open. Full US Rev 0 ROM SHA-1: `913d419af4f66cc240450dae01a6735456da0ea4`. Changed-NARC identity remains **6,397/6,492 (98.54%)**, with 95 valid mismatches and 32 unavailable target members excluded.
+
 ## Latest script cleanup
 
 The Veilstone Store Elevator script member is now 1,032 bytes, matching the target size after removing unreachable end commands. Branch offsets and floor references still differ, so the member remains non-identical. Changed-NARC identity remains 6,395/6,492 (98.51%); runtime behavior remains untested.

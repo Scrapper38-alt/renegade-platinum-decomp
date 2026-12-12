@@ -1,5 +1,4 @@
 #include "macros/scrcmd.inc"
-#include "generated/distribution_events.h"
 #include "res/text/bank/hall_of_origin.h"
 #include "res/field/maps/locals/hall_of_origin.h"
 
@@ -11,24 +10,12 @@
     ScriptEntryEnd
 
 HallOfOrigin_OnTransition:
-    CheckDistributionEvent DISTRIBUTION_EVENT_ARCEUS, VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, HallOfOrigin_HideArceus
-    GoToIfSet FLAG_CAUGHT_ARCEUS, HallOfOrigin_HideArceus
+    GoToIfSet FLAG_CAUGHT_ARCEUS, HallOfOrigin_RemoveArceus
     ClearFlag FLAG_HIDE_HALL_OF_ORIGIN_ARCEUS
-    End
-
-HallOfOrigin_HideArceus:
-    SetFlag FLAG_HIDE_HALL_OF_ORIGIN_ARCEUS
     End
 
 HallOfOrigin_OnLoad:
     GoToIfSet FLAG_MAP_LOCAL_REMOVE_OBJECT, HallOfOrigin_RemoveArceus
-    End
-
-HallOfOrigin_RemoveArceus:
-    SetFlag FLAG_HIDE_HALL_OF_ORIGIN_ARCEUS
-    RemoveObject LOCALID_ARCEUS
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     End
 
 HallOfOrigin_CoordEvent_Arceus:
@@ -53,6 +40,12 @@ HallOfOrigin_CoordEvent_Arceus_2:
     CallIfEq VAR_ARCEUS_EVENT_STATE, 0, HallOfOrigin_IncreaseArceusEventState
     SetFlag FLAG_CAUGHT_ARCEUS
     ReleaseAll
+    End
+
+HallOfOrigin_RemoveArceus:
+    SetFlag FLAG_HIDE_HALL_OF_ORIGIN_ARCEUS
+    RemoveObject LOCALID_ARCEUS
+    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     End
 
 HallOfOrigin_IncreaseArceusEventState:

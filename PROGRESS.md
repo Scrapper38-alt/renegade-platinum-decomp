@@ -1,4 +1,10 @@
-## Latest batch: Route 222 Honey Tree exact reconstruction
+## Latest batch: Hall of Origin Arceus event reconstruction in progress
+
+- Compared script NARC member 238 with the target and removed the extra distribution-event gate. The target transition checks the caught-Arceus flag; the load handler uses the map-local remove flag, and both share the removal handler.
+- The source script compiles and the full US Rev 0 ROM build succeeds (SHA-1: `913d419af4f66cc240450dae01a6735456da0ea4`). Member 238 is still 404 bytes on both sides but not byte-identical; this batch is not counted as an exact member match. Runtime behavior remains untested.
+- Fresh changed-NARC identity remains **6,397/6,492 (98.54%)**: 95 valid member mismatches, with 32 unavailable target entries excluded. This percentage measures only comparable changed NARC payloads. Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM7 matches while ARM9/overlays differ. Audits: `.toolchain/tmp/narc-coverage-after-hall-origin.json` and `.toolchain/tmp/target-vs-current-fullrom-after-hall-origin.json`.
+
+## Previous exact batch: Route 222 Honey Tree reconstruction
 
 - Moved the policeman time-state handlers to the target offsets, kept the target’s duplicated Fisherman dialogue block, split the no-Honey and cancel cleanup paths, and changed the ten-species roll to the target Call/Return helper. Route 222 script member 481 matches all **691/691 bytes**.
 - Full US Rev 0 ROM build succeeded; SHA-1: `b144d1b5d20eccd155db8d70e2badb891864fe6f`. The Honey Tree verifier passes **20/20** maps. Fresh changed-NARC identity is **6,397/6,492 (98.54%)**; 95 valid members differ and 32 unavailable target entries are excluded. This percentage is byte identity among comparable changed NARC payloads only.

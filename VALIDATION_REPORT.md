@@ -2,8 +2,8 @@
 
 ## Current status
 
-- Latest US Rev 0 build after the Snowpoint Temple B5F coordinate-scene reconstruction: SHA-1 `0ebd9dfbcbca56475aa76f580ef35d95ba30fb08`. Full build succeeded. Fresh changed-NARC audit is 6,403/6,492 (**98.63%**); 89 valid members differ and 32 unavailable target entries are excluded. This is only byte identity among comparable changed NARC members.
-- Snowpoint event member 272 remains byte-identical. Script member 317 is now 652 bytes vs. 568 target bytes and remains non-identical. The target coordinate scene has been reconstructed in native script source; the broader script member's handler layout and Regigigas encounter branches still differ. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested.
+- Latest US Rev 0 build after the Snowpoint Temple B5F exact script reconstruction: SHA-1 `8a2d0a8b612ca88bc2752641f41bc525003aa4bd`. Full build succeeded. Fresh changed-NARC audit is 6,404/6,492 (**98.64%**); 88 valid members differ and 32 unavailable target entries are excluded. This is only byte identity among comparable changed NARC members.
+- Snowpoint event member 272 and script member 317 (568/568 bytes) match target byte-for-byte. The script includes the target `0x0964` eligibility check, level-70 Regigigas battle, and exact coordinate cutscene. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest implementation audit

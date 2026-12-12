@@ -43,21 +43,6 @@ Route208_BlackBelt:
     ReleaseAll
     End
 
-Route208_GoToRoute209:
-    Message Route208_Text_GoToRoute209
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route208_BagIsFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
-    End
-
-    .balign 4, 0
-
 RenegadeHoneyTree_route_208:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -65,32 +50,13 @@ RenegadeHoneyTree_route_208:
     GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_208_NoHoney
     Message Route208_Text_Imported_006
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, RenegadeHoneyTree_route_208_Cancel
+    GoToIfEq VAR_RESULT, MENU_NO, Route208_RaikouPortalCancelInline
     RemoveItem ITEM_HONEY, 1, VAR_RESULT
     Message Route208_Text_Imported_007
     WaitButton
     CloseMessage
     WaitTime 30, VAR_RESULT
-    GetRandom VAR_RESULT, 10
-    SetVar VAR_0x8004, SPECIES_CHERUBI
-    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_208_Battle
-    SetVar VAR_0x8004, SPECIES_CHERUBI
-    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_208_Battle
-    SetVar VAR_0x8004, SPECIES_CHERUBI
-    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_208_Battle
-    SetVar VAR_0x8004, SPECIES_SHROOMISH
-    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_208_Battle
-    SetVar VAR_0x8004, SPECIES_SHROOMISH
-    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_208_Battle
-    SetVar VAR_0x8004, SPECIES_EXEGGCUTE
-    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_208_Battle
-    SetVar VAR_0x8004, SPECIES_EXEGGCUTE
-    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_208_Battle
-    SetVar VAR_0x8004, SPECIES_SEEDOT
-    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_208_Battle
-    SetVar VAR_0x8004, SPECIES_SEEDOT
-    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_208_Battle
-    SetVar VAR_0x8004, SPECIES_TANGELA
+    Call Route208_HoneyTreeSpecies
 RenegadeHoneyTree_route_208_Battle:
     PlayCry VAR_0x8004
     WaitCry
@@ -100,18 +66,6 @@ RenegadeHoneyTree_route_208_Battle:
     GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_208_Blackout
     ReleaseAll
     End
-RenegadeHoneyTree_route_208_NoHoney:
-    Message Route208_Text_Imported_008
-    WaitButton
-RenegadeHoneyTree_route_208_Cancel:
-    CloseMessage
-    ReleaseAll
-    End
-RenegadeHoneyTree_route_208_Blackout:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
 Route208_RaikouPortal:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -142,7 +96,60 @@ Route208_RaikouPortal:
     Message Route208_Text_Imported_012
     WaitButton
     CloseMessage
-Route208_RaikouPortalEnd:
+    ReleaseAll
+    End
+
+Route208_GoToRoute209:
+    Message Route208_Text_GoToRoute209
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route208_BagIsFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+RenegadeHoneyTree_route_208_NoHoney:
+    Message Route208_Text_Imported_008
+    WaitButton
+RenegadeHoneyTree_route_208_Cancel:
+    CloseMessage
+    ReleaseAll
+    End
+Route208_RaikouPortalCancelInline:
+    CloseMessage
+    ReleaseAll
+    End
+
+Route208_HoneyTreeSpecies:
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_CHERUBI
+    GoToIfEq VAR_RESULT, 0, Route208_HoneyTreeSpecies_Return + 24
+    SetVar VAR_0x8004, SPECIES_CHERUBI
+    GoToIfEq VAR_RESULT, 1, Route208_HoneyTreeSpecies_Return + 24
+    SetVar VAR_0x8004, SPECIES_CHERUBI
+    GoToIfEq VAR_RESULT, 2, Route208_HoneyTreeSpecies_Return + 24
+    SetVar VAR_0x8004, SPECIES_SHROOMISH
+    GoToIfEq VAR_RESULT, 3, Route208_HoneyTreeSpecies_Return + 24
+    SetVar VAR_0x8004, SPECIES_SHROOMISH
+    GoToIfEq VAR_RESULT, 4, Route208_HoneyTreeSpecies_Return + 24
+    SetVar VAR_0x8004, SPECIES_EXEGGCUTE
+    GoToIfEq VAR_RESULT, 5, Route208_HoneyTreeSpecies_Return + 24
+    SetVar VAR_0x8004, SPECIES_EXEGGCUTE
+    GoToIfEq VAR_RESULT, 6, Route208_HoneyTreeSpecies_Return + 24
+    SetVar VAR_0x8004, SPECIES_SEEDOT
+    GoToIfEq VAR_RESULT, 7, Route208_HoneyTreeSpecies_Return + 24
+    SetVar VAR_0x8004, SPECIES_SEEDOT
+    GoToIfEq VAR_RESULT, 8, Route208_HoneyTreeSpecies_Return + 24
+    SetVar VAR_0x8004, SPECIES_TANGELA
+Route208_HoneyTreeSpecies_Return:
+    Return
+
+RenegadeHoneyTree_route_208_Blackout:
+    BlackOutFromBattle
     ReleaseAll
     End
 
@@ -155,3 +162,8 @@ Route208_RaikouPortalBlackout:
     BlackOutFromBattle
     ReleaseAll
     End
+
+Route208_RaikouPortalEnd:
+    ReleaseAll
+    End
+    Return

@@ -1,3 +1,8 @@
+## Latest batch: Elite Four Bertha randomized teams exact reconstruction
+
+- Reconstructed Bertha’s four-way standard battle selection (base team plus Renegade trainers 0984–0986), the post-game alternate introduction, rematch path, room-entry handler order, and supporting dialogue/journal helpers. Script NARC member 190 matches the target byte-for-byte (**336/336 bytes**).
+- Full US Rev 0 build succeeded; SHA-1 `45af9adc55cf664044653b383e6ad866b5bf890c`. Changed-NARC identity is **6,380/6,492 (98.27%)**; 112 comparable members differ and 32 malformed/unavailable target entries are excluded. This percentage covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header Rev 1 vs rebuilt Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-bertha-random-teams.json` and `.toolchain/tmp/target-vs-current-fullrom-after-bertha-random-teams.json`.
+
 ## Latest batch: Elite Four Flint randomized teams exact reconstruction
 
 - Added the target four-way team selection for Flint: standard Flint or Renegade trainers 0987–0989. The post-Charon rematch remains the target rematch trainer. Reordered the room-entry script, battle helpers, journal handlers, dialogue and movement data to the reference layout. Script NARC member 192 matches **432/432 bytes**.

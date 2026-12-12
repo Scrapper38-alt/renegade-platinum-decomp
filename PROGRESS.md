@@ -1251,3 +1251,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Restored the third local script entry, its interview-gated reporter visibility path, the imported reporter dialogue, south-facing movement, and the Ruin Maniac dialogue branch. Script NARC member 467 now matches the complete 200-byte target member.
 - Full US Rev 0 ROM build succeeded; SHA-1: `be73d10e11f08850f16e7bfb9452119369fc41f0`. Fresh changed-NARC identity is 6,351/6,492 (**97.83%**), with 141 valid mismatches and 32 invalid/unavailable target members excluded.
 - Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; the reference is US Rev 1 and this build is US Rev 0. ROM byte identity, emulator behavior, and save compatibility remain unverified. Audit: `.toolchain/tmp/narc-coverage-after-route214-gate.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-route214-gate.json`.
+
+
+## Team Galactic Eterna Building 1F script reconstruction
+
+- Matched the Rotom-room wall script to the target: the Secret Key alone opens the passage, without distribution-event or post-Galactic flags. Moved the three Looker movement sequences into target order. Script NARC member 79 now matches all 400 target bytes.
+- Full US Rev 0 ROM build succeeded; SHA-1: `e0b72cbe574e33801a7459f24aedc0329948f2ab`. Fresh changed-NARC identity is 6,352/6,492 (**97.84%**), with 140 valid mismatches and 32 invalid/unavailable target members excluded.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; the reference is US Rev 1 and this build is US Rev 0. ROM byte identity, emulator behavior, and save compatibility remain unverified. Audit: `.toolchain/tmp/narc-coverage-after-eterna-galactic-1f.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-eterna-galactic-1f.json`.

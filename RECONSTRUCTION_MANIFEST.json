@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "be73d10e11f08850f16e7bfb9452119369fc41f0",
-      "build": "Latest full US Rev 0 build succeeded after Route 214 Gate script member 467 became byte-identical to target."
+      "sha1": "e0b72cbe574e33801a7459f24aedc0329948f2ab",
+      "build": "Latest full US Rev 0 build succeeded after Team Galactic Eterna Building 1F script member 79 became byte-identical to target."
     }
   },
   "categories": [
@@ -520,27 +520,27 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "be73d10e11f08850f16e7bfb9452119369fc41f0",
+    "rom_sha1": "e0b72cbe574e33801a7459f24aedc0329948f2ab",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route214-gate.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-eterna-galactic-1f.json",
     "compared_members": 6492,
-    "matched_members": 6351,
-    "mismatched_members": 141,
+    "matched_members": 6352,
+    "mismatched_members": 140,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.83,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route214-gate.json",
-    "note": "Successful full US Rev 0 build after exact Route 214 Gate script reconstruction. Scoped changed-NARC identity is 6351/6492 (97.83%); whole ROM remains non-identical."
+    "percent": 97.84,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-eterna-galactic-1f.json",
+    "note": "Successful full US Rev 0 build after exact Team Galactic Eterna Building 1F script reconstruction. Scoped changed-NARC identity is 6352/6492 (97.84%); whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Route 214 Gate script reconstruction.",
-    "matched_members": 6351,
+    "scope": "Fresh full-ROM extraction and three-way member audit after Team Galactic Eterna Building 1F script reconstruction.",
+    "matched_members": 6352,
     "target_changed_members_compared": 6492,
-    "percent": 97.83,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 141 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.84,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 140 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "Route 217 Ice Stone and Maylene script exact reconstruction",
@@ -2866,5 +2866,23 @@
     "save_compatibility_tested": false,
     "narc_audit": ".toolchain/tmp/narc-coverage-after-route214-gate.json",
     "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route214-gate.json"
+  },
+  "latest_eterna_galactic_building_1f_script_exact": {
+    "script_source": "res/field/maps/team_galactic_eterna_building_1f/scripts.s",
+    "narc_member": 79,
+    "target_member_bytes": 400,
+    "rebuilt_member_bytes": 400,
+    "member_byte_identical": true,
+    "full_rom_sha1": "e0b72cbe574e33801a7459f24aedc0329948f2ab",
+    "narc_identity": {
+      "matched": 6352,
+      "comparable": 6492,
+      "percent": 97.84,
+      "mismatches": 140
+    },
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-eterna-galactic-1f.json",
+    "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-eterna-galactic-1f.json"
   }
 }

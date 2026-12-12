@@ -63,38 +63,9 @@ TeamGalacticEternaBuilding1F_OnFrame_Looker:
     ReleaseAll
     End
 
-    .balign 4, 0
-TeamGalacticEternaBuilding1F_Movement_PlayerFaceLooker:
-    Delay8 9
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-TeamGalacticEternaBuilding1F_Movement_LookerNoticeAndWalkToPlayer:
-    WalkOnSpotFastWest
-    EmoteExclamationMark
-    Delay8 2
-    WalkNormalWest 2
-    EndMovement
-
-    .balign 4, 0
-TeamGalacticEternaBuilding1F_Movement_LookerSpin:
-    FaceSouth
-    Delay2
-    FaceEast
-    Delay4
-    FaceNorth
-    Delay4
-    FaceWest
-    Delay2
-    EndMovement
-
 TeamGalacticEternaBuilding1F_WallBlockingRotomsRoom:
     CheckItem ITEM_SECRET_KEY, 1, VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, TeamGalacticEternaBuilding1F_WallBlockingRotomsRoomEnd
-    CheckDistributionEvent DISTRIBUTION_EVENT_ROTOM, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, TeamGalacticEternaBuilding1F_WallBlockingRotomsRoomEnd
-    GoToIfUnset FLAG_TEAM_GALACTIC_LEFT_ETERNA_BUILDING, TeamGalacticEternaBuilding1F_WallBlockingRotomsRoomEnd
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
@@ -117,3 +88,29 @@ TeamGalacticEternaBuilding1F_WallBlockingRotomsRoom:
 
 TeamGalacticEternaBuilding1F_WallBlockingRotomsRoomEnd:
     End
+
+    .balign 4, 0
+TeamGalacticEternaBuilding1F_Movement_LookerNoticeAndWalkToPlayer:
+    WalkOnSpotFastWest
+    EmoteExclamationMark
+    Delay8 2
+    WalkNormalWest 2
+    EndMovement
+
+    .balign 4, 0
+TeamGalacticEternaBuilding1F_Movement_PlayerFaceLooker:
+    Delay8 9
+    WalkOnSpotNormalEast
+    EndMovement
+
+    .balign 4, 0
+TeamGalacticEternaBuilding1F_Movement_LookerSpin:
+    FaceSouth
+    Delay2
+    FaceEast
+    Delay4
+    FaceNorth
+    Delay4
+    FaceWest
+    Delay2
+    EndMovement

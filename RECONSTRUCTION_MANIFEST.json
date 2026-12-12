@@ -520,46 +520,47 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "fe21a6988db7e1f2d8328c17f30fb4e2ff3a5442",
+    "rom_sha1": "0cdc16922c64ec5cacc99694eb442d1d545c7b56",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-newmoon-darkrai.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route217-maylene.json",
     "compared_members": 6492,
-    "matched_members": 6348,
-    "mismatched_members": 144,
+    "matched_members": 6349,
+    "mismatched_members": 143,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.78,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-newmoon-darkrai.json",
-    "note": "Successful full US Rev 0 build after exact Newmoon Island Forest Darkrai script reconstruction. Scoped changed-NARC identity is 6,348/6,492 (97.78%); whole ROM remains non-identical."
+    "percent": 97.8,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route217-maylene.json",
+    "note": "Successful full US Rev 0 build after exact Route 217 and Newmoon Island Forest script reconstruction. Scoped changed-NARC identity is 6,349/6,492 (97.80%); whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Newmoon Island Forest Darkrai script reconstruction.",
-    "matched_members": 6348,
+    "scope": "Fresh full-ROM extraction and three-way member audit after Route 217 script reconstruction.",
+    "matched_members": 6349,
     "target_changed_members_compared": 6492,
-    "percent": 97.78,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 144 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.8,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 143 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Newmoon Island Forest Darkrai script exact reconstruction",
+    "name": "Route 217 Ice Stone and Maylene script exact reconstruction",
     "source_files": [
-      "res/field/maps/newmoon_island_forest/scripts.s"
+      "include/constants/items.h",
+      "res/field/maps/route_217/scripts.s"
     ],
-    "script_archive_member": 363,
-    "script_target_bytes": 354,
-    "script_rebuilt_bytes": 354,
+    "script_archive_member": 471,
+    "script_target_bytes": 440,
+    "script_rebuilt_bytes": 440,
     "script_member_exact": true,
-    "full_rom_build_sha1": "fe21a6988db7e1f2d8328c17f30fb4e2ff3a5442",
+    "full_rom_build_sha1": "0cdc16922c64ec5cacc99694eb442d1d545c7b56",
     "narc_comparison": {
-      "matched_members": 6348,
+      "matched_members": 6349,
       "compared_members": 6492,
-      "percent": 97.78,
-      "mismatched_members": 144
+      "percent": 97.8,
+      "mismatched_members": 143
     },
     "runtime_verified": false,
-    "summary": "Matched the National Dex and Member Card gates, Darkrai level 68 battle, caught/Darkrai hide handling, blackout and harbor return paths. Script member 363 is byte-identical; runtime remains untested."
+    "summary": "Matched the first-time Ice Stone event, repeat boulder message, Maylene movement sequence, and TM52 x99 gift. The Ice Stone uses the Renegade alias for the repurposed ID 457 item slot. Script member 471 is byte-identical; runtime remains untested."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -2812,5 +2813,22 @@
     "runtime_tested": false,
     "narc_audit": ".toolchain/tmp/narc-coverage-after-newmoon-darkrai.json",
     "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-newmoon-darkrai.json"
+  },
+  "latest_route217_ice_stone_maylene_script_exact": {
+    "script_archive_member": 471,
+    "target_bytes": 440,
+    "rebuilt_bytes": 440,
+    "member_exact": true,
+    "full_rom_sha1": "0cdc16922c64ec5cacc99694eb442d1d545c7b56",
+    "narc_identity": {
+      "matched": 6349,
+      "comparable": 6492,
+      "percent": 97.8,
+      "mismatches": 143
+    },
+    "runtime_tested": false,
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-route217-maylene.json",
+    "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route217-maylene.json",
+    "ice_stone_item_alias": "ITEM_ICE_STONE aliases the Renegade-repurposed ITEM_CONTEST_PASS slot (457); res/items/data/contest_pass.json supplies Ice Stone metadata."
   }
 }

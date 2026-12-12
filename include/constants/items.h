@@ -6,6 +6,9 @@
 #include "generated/item_hold_effects.h"
 #include "generated/items.h"
 
+// Renegade Platinum repurposes the Contest Pass slot for the Ice Stone.
+#define ITEM_ICE_STONE ITEM_CONTEST_PASS
+
 #define POCKET_ITEMS        0
 #define POCKET_MEDICINE     1
 #define POCKET_BALLS        2

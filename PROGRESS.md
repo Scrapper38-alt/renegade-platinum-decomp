@@ -1,3 +1,8 @@
+## Latest batch: Route 217 Ice Stone and Maylene script exact reconstruction
+
+- Script NARC member 471 now matches **440/440 bytes**. The Ice Rock gives the target Ice Stone once, then shows the target repeat message; Maylene's scene includes the target movement and grants 99 TM52 Focus Blast. `ITEM_ICE_STONE` names the Renegade-repurposed ID 457 slot whose data already identifies it as Ice Stone.
+- Full US Rev 0 ROM build succeeded; SHA-1 `0cdc16922c64ec5cacc99694eb442d1d545c7b56`. Fresh changed-NARC identity is **6,349/6,492 (97.80%)**, with 143 valid mismatches and 32 unavailable/invalid target entries excluded. This remains a scoped NARC payload metric, not overall completion or whole-ROM identity. Whole-ROM comparison remains non-identical: 20 changed named paths and 304 FAT entries. Runtime remains untested. Audits: `.toolchain/tmp/narc-coverage-after-route217-maylene.json` and `.toolchain/tmp/target-vs-current-fullrom-after-route217-maylene.json`.
+
 ## Latest batch: Newmoon Island Forest Darkrai script exact reconstruction
 
 - Matched script NARC member 363 (**354/354 bytes**). The event now follows the reference National Dex and Member Card gates, starts Darkrai at level 68, and reproduces the hide/remove, blackout, capture, and Canalave Harbor Inn return paths.

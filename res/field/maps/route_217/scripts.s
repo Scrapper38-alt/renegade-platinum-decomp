@@ -10,7 +10,17 @@
     ScriptEntryEnd
 
 Route217_IceRock:
-    EventMessage Route217_Text_BoulderEncrustedWithIce
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckFlag 0x090C
+    GoToIf 1, Route217_IceRockRepeat
+    Message Route217_Text_Imported_007
+    SetVarFromValue VAR_0x8004, ITEM_ICE_STONE
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantityNoLineFeed
+    CloseMessage
+    SetFlag 0x090C
+    ReleaseAll
     End
 
 Route217_ArrowSignpostLakeAcuity:
@@ -35,7 +45,11 @@ Route217_CoordEvent_Maylene:
     WaitMovement
     ApplyMovement LOCALID_MAYLENE, Route217_Movement_MayleneWalkNorth
     WaitMovement
-    Message Route217_Text_GoingToSnowpointCity
+    Message Route217_Text_Imported_005
+    SetVarFromValue VAR_0x8004, ITEM_TM52
+    SetVarFromValue VAR_0x8005, 99
+    CallCommonScript CommonScript_AddItemQuantity
+    Message Route217_Text_Imported_006
     CloseMessage
     GetPlayerMapPos VAR_0x8004, VAR_0x8005
     CallIfEq VAR_0x8004, 302, Route217_MayleneLeaveX302
@@ -68,16 +82,21 @@ Route217_MayleneLeaveX303:
     WaitMovement
     Return
 
+Route217_IceRockRepeat:
+    Message Route217_Text_BoulderEncrustedWithIce
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
     .balign 4, 0
 Route217_Movement_PlayerWalkOnSpotSouth:
     WalkOnSpotNormalSouth
     EndMovement
 
     .balign 4, 0
-Route217_Movement_PlayerWatchMayleneLeave:
-    Delay8 2
-    Delay4
-    WalkOnSpotNormalNorth
+Route217_Movement_MayleneWalkNorth:
+    WalkNormalNorth
     EndMovement
 
     .balign 4, 0
@@ -97,8 +116,10 @@ Route217_Movement_MayleneEnterX303:
     EndMovement
 
     .balign 4, 0
-Route217_Movement_MayleneWalkNorth:
-    WalkNormalNorth
+Route217_Movement_PlayerWatchMayleneLeave:
+    Delay8 2
+    Delay4
+    WalkOnSpotNormalNorth
     EndMovement
 
     .balign 4, 0

@@ -36,17 +36,8 @@ Route215_BlackBelt:
     SetFlag FLAG_RECEIVED_ROUTE_215_TM66
     GoTo Route215_PaybackIsHarsh
 
-Route215_PaybackIsHarsh:
-    Message Route215_Text_PaybackIsHarsh
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route215_BagIsFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
+Route215_ArrowSignpostWest_Duplicate:
+    ShowArrowSign Route215_Text_SignCelesticTownSolaceonTown
     End
 
 Route215_ArrowSignpostWest:
@@ -68,8 +59,6 @@ Route215_JoggerScott:
 Route215_JoggerCraig:
     NPCMessage Route215_Text_ImOnlyHuman
     End
-
-    .balign 4, 0
 
 RenegadeHoneyTree_route_215:
     PlaySE SE_CONFIRM_sseq_3
@@ -94,13 +83,7 @@ RenegadeHoneyTree_route_215_Battle:
     GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_215_Blackout
     ReleaseAll
     End
-RenegadeHoneyTree_route_215_NoHoney:
-    Message Route215_Text_Imported_010
-    WaitButton
-RenegadeHoneyTree_route_215_Cancel:
-    CloseMessage
-    ReleaseAll
-    End
+
 Route215_SetJoggersBattle:
     ClearFlag FLAG_HIDE_ROUTE_215_JOGGER_SCOTT
     ClearFlag FLAG_HIDE_ROUTE_215_JOGGER_CRAIG
@@ -113,6 +96,31 @@ Route215_SetJoggersNoBattle:
     ClearFlag FLAG_HIDE_ROUTE_215_JOGGER_CRAIG_NO_BATTLE
     SetFlag FLAG_HIDE_ROUTE_215_JOGGER_SCOTT
     SetFlag FLAG_HIDE_ROUTE_215_JOGGER_CRAIG
+    End
+
+Route215_PaybackIsHarsh:
+    Message Route215_Text_PaybackIsHarsh
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route215_BagIsFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+RenegadeHoneyTree_route_215_NoHoney:
+    Message Route215_Text_Imported_010
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+RenegadeHoneyTree_route_215_Cancel:
+    CloseMessage
+    ReleaseAll
     End
 
 Route215_HoneyTreeSpecies:

@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "89d528d4bda610f0a2d2e6560870a0cc649dd5cf",
-      "build": "Full build after Route 215 Honey Tree script reconstruction."
+      "sha1": "c7eae202081ae74f3065e5415319422b3423f204",
+      "build": "Full build after exact Route 215 Honey Tree script reconstruction."
     }
   },
   "categories": [
@@ -3414,24 +3414,24 @@
     "save_compatibility_tested": false
   },
   "latest_route215_honey_tree_script_reconstruction": {
-    "name": "Route 215 Honey Tree script reconstruction",
+    "name": "Route 215 Honey Tree exact script reconstruction",
     "source_file": "res/field/maps/route_215/scripts.s",
     "script_archive_member": 468,
     "target_member_bytes": 705,
-    "rebuilt_member_bytes": 680,
-    "member_payload_byte_identical": false,
+    "rebuilt_member_bytes": 705,
+    "member_payload_byte_identical": true,
     "honey_tree_verification": "20/20 maps match target values and built triggers",
     "full_rom_build": true,
-    "full_rom_sha1": "89d528d4bda610f0a2d2e6560870a0cc649dd5cf",
+    "full_rom_sha1": "c7eae202081ae74f3065e5415319422b3423f204",
     "narc_identity": {
-      "matched_members": 6402,
+      "matched_members": 6403,
       "compared_members": 6492,
-      "percent": 98.61,
-      "mismatched_members": 90,
+      "percent": 98.63,
+      "mismatched_members": 89,
       "unavailable_target_indices_excluded": 32
     },
-    "audit": ".toolchain/tmp/narc-coverage-after-route215.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route215.json",
+    "audit": ".toolchain/tmp/narc-coverage-after-route215-exact.json",
+    "whole_rom_report": ".toolchain/tmp/current-fullrom-after-route215-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
   }

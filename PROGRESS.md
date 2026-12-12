@@ -3,6 +3,11 @@
 - Reordered the script entry layout to the target, matched the Squirtle/Charmander/Bulbasaur reporter quiz and gift paths, corrected party-count and nickname variables, and aligned the legacy save migration handler. Script NARC member 5 matches the target byte-for-byte (**1196/1196 bytes**).
 - Full US Rev 0 build succeeded; SHA-1 `0b1843f903d37459e5935d0121407317bb2cb163`. Changed-NARC identity is **6,384/6,492 (98.34%)**; 108 comparable members differ and 32 unavailable target entries are excluded. This is only comparable changed NARC payload identity, not overall implementation completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-jubilife-pokecenter-starters-migration-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-jubilife-pokecenter-starters-migration-exact.json`.
 
+## Latest batch: Oreburgh City Pokémon Center Reporter decline flow
+
+- Matched the target's direct rejection path: after declining the interview, the reporter closes the dialogue and releases control without jumping through a shared helper. Script member 53 remains non-identical at 1,084 rebuilt bytes versus 1,054 target bytes.
+- Full US Rev 0 build succeeded; SHA-1 `ac32bb76d35c44fdf024fc5ec9b1b947906458d4`. Changed-NARC identity remains **6,384/6,492 (98.34%)**; 108 comparable members differ and 32 unavailable target entries are excluded. This is a scoped NARC payload metric, not overall completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-oreburgh-reporter-decline-path.json` and `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-reporter-decline-path.json`.
+
 ## Latest batch: Oreburgh City Pokémon Center Reporter sound sequence
 
 - Added the target confirmation sound and `WaitSE` after the third correct interview answer and before the winning fanfare. The script entry is still not byte-identical: target member 53 is 1,054 bytes, rebuilt member is 1,084 bytes.

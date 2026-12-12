@@ -120,7 +120,10 @@ OreburghCityPokecenter1F_Interviewer:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, OreburghCityPokecenter1F_InterviewAccepted
     Message OreburghCityPokecenter1F_Text_InterviewDeclined
-    GoTo OreburghCityPokecenter1F_InterviewEnd
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 
 OreburghCityPokecenter1F_InterviewAccepted:
     PlayFanfare SEQ_SLOT_ATARI_sseq
@@ -281,7 +284,6 @@ OreburghCityPokecenter1F_FinishStarterGifts:
 
 OreburghCityPokecenter1F_PartyFull:
     Message OreburghCityPokecenter1F_Text_PartyFull
-OreburghCityPokecenter1F_InterviewEnd:
     WaitButton
     CloseMessage
     ReleaseAll

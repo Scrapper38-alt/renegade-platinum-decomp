@@ -1,3 +1,8 @@
+## Latest batch: Jubilife TV 1F lottery and Facade scripts exact reconstruction
+
+- Reordered Jubilife TV’s native script handlers to the target entry layout, retained the target’s duplicate records NPC message block, removed the target-absent bag-capacity check from the Facade gift, matched the gift flag timing and corrected the lottery no-match branch. Script NARC member 11 now matches **778/778 bytes**.
+- Full US Rev 0 build succeeded; SHA-1 `3ab0b92dfe747b0abd14941fed64ba5c8f5e5819`. Changed-NARC identity is **6,383/6,492 (98.32%)**; 109 comparable members differ and 32 malformed/unavailable target entries are excluded. This percentage covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ and ARM7 matches. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-jubilife-tv1f-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-jubilife-tv1f-exact.json`.
+
 ## Latest batch: Jubilife TV Facade gift flag timing
 
 - Moved the Idol’s gift flag to after the TM42 explanation dialog is confirmed and closed, matching the target bytecode. The previous batch also removed the non-target bag-capacity rejection.

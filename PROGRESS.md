@@ -1,3 +1,8 @@
+## Latest batch: Lost Tower 1F Scientist gift and Ghost Master
+
+- Implemented the Scientist's one-time Reaper Cloth gift (flag `0x08BA`) and repeat dialogue. Reworked the Ghost Master flow to require exactly one Ghost-type Pokémon, use target flag `0x08DF`, and award the Spooky Plate after victory. The rebuilt script member 442 is 362 bytes versus 349 target bytes, so exact script identity and full control-flow equivalence are still being reconciled.
+- Full US Rev 0 build SHA-1: `89c1c04fbeef08363c10eaabd204edf7e7956161`. Changed-NARC identity remains **6,372/6,492 (98.15%)**, with 120 mismatches and 32 unavailable target entries excluded. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-route209.json`, `.toolchain/tmp/target-vs-current-fullrom-after-route209-script.json`.
+
 ## Latest batch: Route 218 Guitarist flag and Honey Tree script
 
 - Added the target `0x2532` flag to the Guitarist dialogue, aligned the Route 218 Honey Tree entry to its target byte position, and corrected the species-helper return destination. Script NARC member 474 now matches **528/528 bytes**.

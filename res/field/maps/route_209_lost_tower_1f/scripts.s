@@ -21,29 +21,44 @@ Route209LostTower1F_PokemonBreederF2:
     NPCMessage Route209LostTower1F_Text_ThisIsTheLostTower
     End
 
-    .balign 4, 0
-
 Route209LostTower1F_ScientistF:
-    NPCMessage Route209LostTower1F_Text_Imported_003
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckFlag 0x08BA
+    GoToIf 1, Route209LostTower1F_ScientistFRepeat
+    Message Route209LostTower1F_Text_Imported_002
+    SetVar VAR_0x8004, ITEM_REAPER_CLOTH
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag 0x08BA
+    CloseMessage
+    ReleaseAll
     End
 
 Route209LostTower1F_GhostMaster:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfDefeated TRAINER_RENEGADE_1037_ROSS, Route209LostTower1F_GhostMasterRepeat
+    CheckFlag 0x08DF
+    GoToIf 1, Route209LostTower1F_GhostMasterRepeat
     Message Route209LostTower1F_Text_Imported_004
-    WaitButton
-    Message Route209LostTower1F_Text_Imported_005
-    CloseMessage
     GetPartyCount VAR_RESULT
     GoToIfNe VAR_RESULT, 1, Route209LostTower1F_GhostMasterInvalidParty
     GetPartyMonType VAR_0x8004, VAR_0x8005, 0
     GoToIfEq VAR_0x8004, TYPE_GHOST, Route209LostTower1F_GhostMasterReady
     GoToIfEq VAR_0x8005, TYPE_GHOST, Route209LostTower1F_GhostMasterReady
+    GoTo Route209LostTower1F_GhostMasterInvalidParty
+
+Route209LostTower1F_ScientistFRepeat:
+    Message Route209LostTower1F_Text_Imported_003
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 
 Route209LostTower1F_GhostMasterInvalidParty:
-    Message Route209LostTower1F_Text_Imported_011
+    Message Route209LostTower1F_Text_Imported_005
     WaitButton
     CloseMessage
     ReleaseAll
@@ -64,7 +79,7 @@ Route209LostTower1F_GhostMasterReady:
     SetVar VAR_0x8005, 1
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Route209LostTower1F_GhostMasterBagFull
     CallCommonScript CommonScript_AddItemQuantity
-    SetTrainerFlag TRAINER_RENEGADE_1037_ROSS
+    SetFlag 0x08DF
     WaitButton
     GoTo Route209LostTower1F_GhostMasterEnd
 

@@ -2,6 +2,7 @@
 
 ## Current status
 
+- Latest full US Rev 0 build after the Lost Tower 1F script changes: SHA-1 `89c1c04fbeef08363c10eaabd204edf7e7956161`. Changed-NARC identity remains 6,372/6,492 (**98.15%**); 120 comparable members differ and 32 malformed/unavailable target entries are excluded. Route 209 Lost Tower 1F script member 442 is 362 bytes rebuilt versus 349 target bytes, so byte identity and complete control-flow equivalence are not established. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; runtime and save compatibility remain unverified.
 - Latest full US Rev 0 build after the Route 218 script reconstruction: SHA-1 `6524c03ddf2cdf334b3ca194b30723b94d7ac422`. Changed-NARC identity is 6,372/6,492 (**98.15%**); 120 comparable members differ and 32 malformed/unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Route 218 script member 474 matches all 528 target bytes. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; runtime and save compatibility remain unverified.
 
 

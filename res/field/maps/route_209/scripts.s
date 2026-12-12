@@ -257,7 +257,15 @@ RenegadeHoneyTree_route_209_Blackout:
     End
 
 Route209_MansionGuard:
-    NPCMessage Route209_Text_Imported_022
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    BufferPlayerName 0
+    ApplyMovement LOCALID_HONEY_TREE_SKIER, Route209_MansionGuard_Movement_Guard
+    WaitMovement
+    Message Route209_Text_Imported_022
+    ApplyMovement LOCALID_PLAYER, Route209_MansionGuard_Movement_Player
+    WaitMovement
+    ReleaseAll
     End
 
 Route209_HoneyTreeBattle:
@@ -310,3 +318,14 @@ Route209_MewBuneary_Declined:
     CloseMessage
     ReleaseAll
     End
+
+    .balign 4, 0
+Route209_MansionGuard_Movement_Guard:
+    FaceSouth
+    EmoteExclamationMark
+    EndMovement
+
+    .balign 4, 0
+Route209_MansionGuard_Movement_Player:
+    WalkNormalWest
+    EndMovement

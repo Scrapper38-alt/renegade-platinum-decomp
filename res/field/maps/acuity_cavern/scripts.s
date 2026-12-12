@@ -13,43 +13,31 @@ AcuityCavern_OnTransition:
     End
 
 AcuityCavern_OnLoad:
-    GoToIfSet FLAG_MAP_LOCAL_REMOVE_OBJECT, AcuityCavern_RemoveUxie
-    End
-
-AcuityCavern_RemoveUxie:
-    SetFlag FLAG_HIDE_ACUITY_CAVERN_UXIE
-    SetFlag FLAG_UNK_0x0A2F
-    RemoveObject LOCALID_UXIE
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     End
 
 AcuityCavern_Uxie:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
-    FacePlayer
     PlayCry SPECIES_UXIE
     Message AcuityCavern_Text_UxieCry
+    WaitCry
     CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_UXIE, 50
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
+    StartLegendaryBattle SPECIES_UXIE, 60
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, AcuityCavern_LostBattle
     CheckDidNotCapture VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, AcuityCavern_UxieDisappeared
-    SetFlag FLAG_CAUGHT_UXIE
-    ReleaseAll
-    End
-
-AcuityCavern_UxieDisappeared:
-    Message AcuityCavern_Text_UxieDisappeared
-    WaitButton
-    CloseMessage
+    GoToIfEq VAR_RESULT, TRUE, AcuityCavern_UxieNotCaptured
+    RemoveObject LOCALID_UXIE
+    SetFlag FLAG_UNK_0x0A2F
     ReleaseAll
     End
 
 AcuityCavern_LostBattle:
     BlackOutFromBattle
+    ReleaseAll
+    End
+
+AcuityCavern_UxieNotCaptured:
     ReleaseAll
     End
 

@@ -1,5 +1,5 @@
 {
-  "project": "Pok\u00e9mon Renegade Platinum",
+  "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "language": "English",
   "base_repository": "pret/pokeplatinum",
@@ -7,7 +7,7 @@
   "status": "partial_native_reconstruction_with_exact_data_batches; runtime_validation_and_full_audit_pending",
   "reference_package": {
     "status": "acquired_official_v1.3.0",
-    "source": "Drayano's Project Pok\u00e9mon release post and linked Google Drive folder",
+    "source": "Drayano's Project Pokémon release post and linked Google Drive folder",
     "archive_path_outside_git": "../reference-material/official-release/RenegadePlatinumV130.zip",
     "archive_sha256": "6f66647d134b19369157876879ef9a90458dba0e94208e896d87818cbf55ce8b",
     "extracted_documentation_path_outside_git": "../reference-material/official-release/extracted/Documentation",
@@ -83,7 +83,7 @@
             "src/type_icon.c",
             "res/graphics/pokedex/type_icons.png"
           ],
-          "validation": "All 508 personal records compare byte-for-byte with the target. Pok\u00e9dex zukan.narc contains 130 members; only members 88, 89, and 90 differ for Fairy icon/cell/animation resources."
+          "validation": "All 508 personal records compare byte-for-byte with the target. Pokédex zukan.narc contains 130 members; only members 88, 89, and 90 differ for Fairy icon/cell/animation resources."
         },
         {
           "feature": "Set shiny XOR threshold to 128, producing 1-in-512 shiny odds",
@@ -127,7 +127,7 @@
           "validation": "All 183 members in the rebuilt pl_enc_data.narc now match target byte-for-byte. Route 217 declares archive_payload_size=380 to preserve the target payload length while verifying that omitted bytes are zero."
         },
         {
-          "feature": "Import four Renegade in-game trade Pok\u00e9mon records and documented nicknames",
+          "feature": "Import four Renegade in-game trade Pokémon records and documented nicknames",
           "source": [
             "res/npc_trades/*.json",
             "tools/renegade/import_npc_trades.py"
@@ -210,13 +210,13 @@
       ],
       "implemented_features": [
         {
-          "feature": "Add the Trainers\u2019 School Hidden Power teller and source NPC dialogues/events for audited maps",
+          "feature": "Add the Trainers’ School Hidden Power teller and source NPC dialogues/events for audited maps",
           "source": [
             "res/field/maps/trainers_school/{events.json,scripts.s}",
             "res/text/trainers_school.json",
             "res/field/maps/{trainers_school,snowpoint_city_west_house,floaroma_town_southeast_house,floaroma_town_middle_house}/events.json"
           ],
-          "validation": "The project build completed. The Floaroma middle-house event member 411 matches target; script member 1075 is 256 bytes versus 292 target bytes. The target script references the Aerial Ace gift/repeat dialogue, not the Flying Club text IDs 9\u201318. Runtime behavior is untested."
+          "validation": "The project build completed. The Floaroma middle-house event member 411 matches target; script member 1075 is 256 bytes versus 292 target bytes. The target script references the Aerial Ace gift/repeat dialogue, not the Flying Club text IDs 9–18. Runtime behavior is untested."
         },
         {
           "feature": "Make the Pastoria Move Relearner free as in Renegade Platinum",
@@ -254,7 +254,7 @@
             "res/text/floaroma_town_middle_house.json",
             "tools/renegade/import_event_text_banks.py"
           ],
-          "validation": "The rebuilt event member 411 matches the 92-byte target. Script member 1075 is 256 bytes versus 292 target bytes. The script grants TM40 x99 under target flag 0x08B6; runtime behavior is untested. Target text IDs 9\u201318 contain Flying Club lines but are not referenced by this script member."
+          "validation": "The rebuilt event member 411 matches the 92-byte target. Script member 1075 is 256 bytes versus 292 target bytes. The script grants TM40 x99 under target flag 0x08B6; runtime behavior is untested. Target text IDs 9–18 contain Flying Club lines but are not referenced by this script member."
         },
         {
           "feature": "Add the one-time Battleground Mysterious Invitation nurse gift and import target Battleground text",
@@ -285,7 +285,7 @@
           "validation": "All 18 target object records and the warp now match across position, graphics, movement, flags, facing, data, and range fields; only script-table indices differ. Static trainer handlers cover all eight Gym Leaders and five partner Trainers; the map also includes Barry and gender/starter-selected Dawn or Lucas challenge teams. Event member 433 is byte-sized equal to target (604 bytes). Scr_seq member 1101 is 6,536 bytes versus 2,432 target bytes. The target script's 23 battles versus dialogue's claim of 24 is a verified target-side text/code inconsistency. No emulator test; static interactions are source-built but not runtime-validated."
         },
         {
-          "feature": "Add the Eterna Pok\u00e9mon Center Idol TM85/Clefairy event and v1.1.0 save migration NPC",
+          "feature": "Add the Eterna Pokémon Center Idol TM85/Clefairy event and v1.1.0 save migration NPC",
           "source": [
             "res/field/maps/eterna_city_pokecenter_1f/events.json",
             "res/field/maps/eterna_city_pokecenter_1f/scripts.s",
@@ -338,7 +338,7 @@
             "res/field/maps/snowpoint_city/scripts.s",
             "res/text/snowpoint_city.json"
           ],
-          "validation": "Zone-event member 164 matches all 760 target bytes. Script entries 13\u201315 and 18\u201320 match their target bodies; entries 16 and 21 remain non-identical and semantics/runtime are not fully verified. Full US Rev 0 ROM SHA-1 29d81a00ef8d79d4803fe2a7918a661ea4f6340d. Changed-NARC identity 6284/6492 (96.80%), not overall completion."
+          "validation": "Zone-event member 164 matches all 760 target bytes. Script entries 13–15 and 18–20 match their target bodies; entries 16 and 21 remain non-identical and semantics/runtime are not fully verified. Full US Rev 0 ROM SHA-1 29d81a00ef8d79d4803fe2a7918a661ea4f6340d. Changed-NARC identity 6284/6492 (96.80%), not overall completion."
         }
       ]
     },
@@ -353,14 +353,14 @@
     },
     {
       "id": "presentation_and_resources",
-      "status": "Fairy/title assets, all Pok\u00e9mon icons, battle sprites, palettes, and sprite offsets exact; other resources, audio, and full ROM audit open",
+      "status": "Fairy/title assets, all Pokémon icons, battle sprites, palettes, and sprite offsets exact; other resources, audio, and full ROM audit open",
       "evidence": [
-        "rom-diff/clean-vs-renegade.json: graphics, title, Pok\u00e9dex and message archives",
+        "rom-diff/clean-vs-renegade.json: graphics, title, Pokédex and message archives",
         "rom-diff/target-vs-final.json and rom-diff/narc-final.json: pl_pokegra and height archives exact"
       ],
       "implemented_features": [
         {
-          "feature": "Import Renegade Pok\u00e9mon battle sprites and palettes into native per-species assets",
+          "feature": "Import Renegade Pokémon battle sprites and palettes into native per-species assets",
           "source": [
             "res/pokemon/<species>/{female,male}_{back,front}.png",
             "res/pokemon/<species>/{normal,shiny}.pal"
@@ -390,21 +390,21 @@
     "Official Renegade Platinum v1.3.0 Complete reference ROM was generated by applying the official patch to the user-provided clean US Rev 0 ROM; it is outside Git.",
     "First source-native implementation batch sets hatch_cycles=0 in all 508 species/form data records. The ROM rebuild succeeds; the upstream vanilla checksum test is expected to fail after source changes.",
     "Both pristine upstream US Rev 0 and US Rev 1 builds matched their expected SHA-1 values before the implementation batch.",
-    "Fairy-type batch added native type relationships, move types, Pok\u00e9dex/battle icon presentation, and Battle Hall support; all 508 target personal records now match exactly.",
+    "Fairy-type batch added native type relationships, move types, Pokédex/battle icon presentation, and Battle Hall support; all 508 target personal records now match exactly.",
     "Wild encounter data was imported into 158 source map JSON files; all 183 archive entries match the target semantically, including placeholder records generated without separate JSON files.",
-    "The current NPC batch builds as a ROM (SHA-1 f807225d1befd7f64c1d490c867dfe226fab3a2a). New egg, seller, item-fanatic, Hidden Power, and trade flows are source-implemented but not emulator-tested. The Floaroma middle-house TM40 gift/repeat flow is source-implemented; text IDs 9\u201318 with Flying Club dialogue are unreferenced by the target script.",
+    "The current NPC batch builds as a ROM (SHA-1 f807225d1befd7f64c1d490c867dfe226fab3a2a). New egg, seller, item-fanatic, Hidden Power, and trade flows are source-implemented but not emulator-tested. The Floaroma middle-house TM40 gift/repeat flow is source-implemented; text IDs 9–18 with Flying Club dialogue are unreferenced by the target script.",
     "Trade dialogue batch corrected Oreburgh, Eterna, and Route 226 request species and exact target text. Built message bank members 74, 97, and 643 are byte-identical to the target; the resulting ROM SHA-1 is 15f1715fdbd6d99a1b6f70fb0ca7431a26125672.",
     "Pastoria Move Relearner no longer asks for or consumes Heart Scales. Target message-bank member 140 matches byte-for-byte; build at that batch was 0a598b42ef97daef18ff8b329329d0027e81719d.",
     "Route 208 rare-berry shop added with target event member 341 and text bank member 479 byte-exact. Script member 440 differs in size (2,568 build vs 1,490 target); runtime behavior untested. Batch ROM SHA-1: f4fe87af41ba2c7270eeec7e61e1facfd846dbf6.",
     "Solaceon Day Care training and berry seller are source-implemented. Text bank 578 matches exactly; event member 416 differs by three bytes; script member 1081 is shorter than target (1,160 vs 1,592 bytes). The six Power-item intro pack and training teams use the existing audited trainer IDs. Experience unlocks use defeated Maylene, first arrival Celestic, defeated Candice, defeated Marley on Victory Road, game completion, and Charon arrest. Emulator behavior remains untested. Batch ROM SHA-1: ddb2190761cf42e732ed954f781fc14bc212ad5e.",
     "The Move Deleter relocation was located in Oreburgh City Middle House rather than the similarly named West House. Target event member 57 and message bank 78 match exactly; native script member 64 is 250 bytes versus 323 target bytes. The event implements party and move selection with Egg/one-move checks, confirmation, and move-slot clearing. Runtime equivalence remains untested. ROM SHA-1 at that batch: 3b88d2fed57c89a579d1f6aa1000786ed73ee26b.",
-    "Floaroma Middle House now gives TM40 x99 once using raw target flag 0x08B6 and shows the imported Aerial Ace description and repeat line. Target event member 411 matches; script member 1075 is 256 bytes vs 292 target bytes. The Flying Club dialogue at text IDs 9\u201318 is not referenced by the target script. Runtime behavior remains untested. Current ROM SHA-1: b166f5e2b31d04d7a2069fd44ac6d3036d53f9bb.",
-    "Floaroma Town Pok\u00e9mon Center reporter/cameraman event reconstructed. Target event member 407 (308 bytes) and text member 571 (4,194 bytes) match exactly; source script member 1070 is 688 bytes versus 706 target bytes. ROM SHA-1: 60de746e0c5eee2f020c74e32be58bd4a30d19d1. Runtime equivalence remains untested.",
+    "Floaroma Middle House now gives TM40 x99 once using raw target flag 0x08B6 and shows the imported Aerial Ace description and repeat line. Target event member 411 matches; script member 1075 is 256 bytes vs 292 target bytes. The Flying Club dialogue at text IDs 9–18 is not referenced by the target script. Runtime behavior remains untested. Current ROM SHA-1: b166f5e2b31d04d7a2069fd44ac6d3036d53f9bb.",
+    "Floaroma Town Pokémon Center reporter/cameraman event reconstructed. Target event member 407 (308 bytes) and text member 571 (4,194 bytes) match exactly; source script member 1070 is 688 bytes versus 706 target bytes. ROM SHA-1: 60de746e0c5eee2f020c74e32be58bd4a30d19d1. Runtime equivalence remains untested.",
     "Target Floaroma reporter script bytecode was decoded: starter gifts carry Miracle Seed (Chikorita), Charcoal (Cyndaquil), and Mystic Water (Totodile), with additional confirmation sounds, a farewell message, and fade transitions around NPC removal. The current native script does not yet reproduce all of these behaviors.",
-    "Official SpecialEvents.txt lists one random baby-egg event, nine grouped gift-Pok\u00e9mon events, four special encounters, and 35 legendary encounters. The source inventory currently has native logic for the Jubilife random egg and Floaroma reporter gift; the remaining documented acquisition behaviors have not all been audited against target scripts/events.",
+    "Official SpecialEvents.txt lists one random baby-egg event, nine grouped gift-Pokémon events, four special encounters, and 35 legendary encounters. The source inventory currently has native logic for the Jubilife random egg and Floaroma reporter gift; the remaining documented acquisition behaviors have not all been audited against target scripts/events.",
     "Reporter held items, confirmation sounds, farewell, and fade transitions added; rebuilt ROM SHA-1 24a0a02bea784c048d3cf86296be82e5cfba7c16. Script member 1070 is 760 bytes versus 706 target bytes; runtime equivalence remains unverified.",
     "Floaroma reporter nickname flow now increments RECORD_POKEMON_NICKNAMED when naming succeeds. Build SHA-1 efae6aee77a5692369f9b7de65f5c3e7d21204a0; script member 1070 is 776 bytes versus 706 target bytes; runtime untested.",
-    "Oreburgh reporter quiz, Helen battle, and three level-10 Hoenn starter gifts implemented. Event member 47 (404 bytes) and text member 68 (8,176 bytes) match target exactly; script member 53 is 1,076 versus 1,054 bytes and runtime is untested. Target message IDs 43\u201344 are unused migration text: the target script does not reference them and the map has no migration NPC. ROM SHA-1: b49e64a8b6da3379825ede7572f4e3d4e4375798.",
+    "Oreburgh reporter quiz, Helen battle, and three level-10 Hoenn starter gifts implemented. Event member 47 (404 bytes) and text member 68 (8,176 bytes) match target exactly; script member 53 is 1,076 versus 1,054 bytes and runtime is untested. Target message IDs 43–44 are unused migration text: the target script does not reference them and the map has no migration NPC. ROM SHA-1: b49e64a8b6da3379825ede7572f4e3d4e4375798.",
     "Jubilife reporter quiz and Kanto starter gifts implemented; text bank 26 matches exactly, event member 5 is missing the legacy save migration NPC, and script member 5 differs (788 vs 1196 bytes). Runtime and save migration untested. ROM SHA-1: 5b8838fe1d9ce3c3c5f496162a4d05bff4deff42.",
     "Jubilife migration NPC and target flag/item checks with variable updates implemented. Event member 5 matches exactly; script member 5 is 1252 vs 1196 bytes. No save migration runtime test. ROM SHA-1: 5b2dd027ec0c324dd82acfb7dddfe615073d7a6e.",
     "Sandgem lab briefcase starter gifts implemented; event member 401 and text member 565 match target, script member 1064 is 2756 vs 2960 bytes. Movement and party-full behavior require runtime validation. ROM SHA-1: 135c2878e9eccf18dbb3a663e79da3d708bcfdd1.",
@@ -416,11 +416,11 @@
     "Steven menu corrected against target bytecode: General, Quests, Battle, Nothing; Quests starts with Magma Stone exchange. Script member 70 is 764 vs 936 bytes; runtime untested. ROM SHA-1: 907d42d726f2636c753ed6f3f7df8e997641096c.",
     "Route 209 Odd Keystone now directly starts level-30 Spiritomb without Underground counter. Script member 441 remains 708 vs 1368 bytes; other route events and runtime remain unverified. ROM SHA-1: da75db83e5de46f00a9172cde6675f2d43eb363c.",
     "Old Chateau Rotom encounter updated: the TV can start the target level-20 battle without caught, daily-battle, or nighttime gating. Script archive member 337 is 109 bytes in the target and 112 bytes in the build; the source-level behavior is aligned, but exact script equivalence and runtime remain unverified. Batch ROM SHA-1: bc2c32599731a683ae1ec17d80c8486ade2b6c60.",
-    "The battle obedience check now always returns success for player Pok\u00e9mon, matching the official release changelog statement that traded Pok\u00e9mon obey regardless of badges. The whole player-party check is bypassed; runtime battles remain untested. Batch ROM SHA-1: cf9caf00199daae5c493670e2264fb93be23711e.",
-    "Imported 259 target-derived Pok\u00e9dex encounter-location member lists into structured JSON and native generator overrides. Rebuilt zukan_enc_platinum.narc has all 4,954 member payloads byte-identical to target (71,592 bytes); its outer container hash differs. Full ROM SHA-1: 9bff3ca98e260ef9c63f61733a29e5e4c0ab2868.",
+    "The battle obedience check now always returns success for player Pokémon, matching the official release changelog statement that traded Pokémon obey regardless of badges. The whole player-party check is bypassed; runtime battles remain untested. Batch ROM SHA-1: cf9caf00199daae5c493670e2264fb93be23711e.",
+    "Imported 259 target-derived Pokédex encounter-location member lists into structured JSON and native generator overrides. Rebuilt zukan_enc_platinum.narc has all 4,954 member payloads byte-identical to target (71,592 bytes); its outer container hash differs. Full ROM SHA-1: 9bff3ca98e260ef9c63f61733a29e5e4c0ab2868.",
     "The rebuilt zukan_enc_platinum.narc has all 4,954 member payloads byte-identical to target; the 71,592-byte NARC containers have different SHA-256 values, so container-level byte identity is not claimed.",
     "Battleground invitation nurse batch built as ROM SHA-1 5bff1d27b39df7f0d2c312bf88c045755db07bb1. Exact target-changed NARC coverage freshly recalculated as 5,578/6,216 (89.74%) for shared valid member indices; not a total implementation percentage. Text bank 593 matches exactly; Battleground event/script and runtime work remain incomplete.",
-    "Eterna Pok\u00e9mon Center: added Idol/Clefairy with one TM85 consumption, completion flag 0x08DA, plus the old-save v1.1.0 migration NPC and target flag/item-to-variable checks. Event member 68 and text member 89 are byte-exact; script member 75 is 980 vs 1,152 target bytes. ROM SHA-1: 32fa1ad45aa8bd761499643a57296f7b4691a7f1. Runtime behavior remains untested.",
+    "Eterna Pokémon Center: added Idol/Clefairy with one TM85 consumption, completion flag 0x08DA, plus the old-save v1.1.0 migration NPC and target flag/item-to-variable checks. Event member 68 and text member 89 are byte-exact; script member 75 is 980 vs 1,152 target bytes. ROM SHA-1: 32fa1ad45aa8bd761499643a57296f7b4691a7f1. Runtime behavior remains untested.",
     "Latest scoped audit of the rebuilt ROM: 5,896/6,492 comparable target-changed NARC member indices match byte-for-byte (90.82%); 32/6,524 target-changed indices were unavailable or invalid. This NARC-only metric is not overall project completion. Current ROM SHA-1: be71eaf82f67ec8b4ac6e58d4e08d4986b45bf3f.",
     "Imported 95 target text banks whose message counts match native source, preserving existing IDs. Seventy JSON files changed; built pl_msg.narc matches 103/224 target-changed members, leaving 121 unresolved. Importer: tools/renegade/import_matching_target_text_banks.py. Runtime behavior is untested.",
     "Latest build: Cheryl coordinate handlers and Celebi portal gate are source-implemented; the US Rev 0 ROM builds successfully (SHA-1 959c1bf679f1b7b683977ac256308c1eab6c524e). Scoped changed-NARC identity is 6,278/6,492 (96.70%), not an overall completion percentage. Eterna Forest event member 201 matches; script member 219 differs and runtime remains untested. Audit: .toolchain/tmp/narc-coverage-after-eterna-cheryl-portals.json.",
@@ -496,7 +496,7 @@
       "excluded_invalid_target_indices": 32,
       "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison; NARC payload identity only."
     },
-    "pok\u00e9dex_archive": {
+    "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
       "rebuilt_members": 130,
@@ -520,52 +520,66 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "821180c3e8744c1b7400e326a038be624e23e572",
+    "rom_sha1": "afc2ab0fa6e49c928c646245db5473a23d86f567",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
     "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route217-flag.json",
     "compared_members": 6492,
-    "matched_members": 6360,
-    "mismatched_members": 132,
+    "matched_members": 6362,
+    "mismatched_members": 130,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.97,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-honey-handler-order.json",
-    "note": "Successful full US Rev 0 build after Route 218 and Fuego Ironworks Honey Tree blackout-handler layout updates. Fresh ROM extraction and NARC coverage audit completed. Scoped changed-NARC identity remains 6360/6492 (97.97%); whole ROM remains non-identical."
+    "percent": 98.0,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-batch.json",
+    "note": "Successful full US Rev 0 build after exact reconstructions for everywhere and Canalave City Gym plus event-source corrections for Acuity Cavern, Flower Paradise, and Route 209. Fresh ROM extraction and NARC coverage audit completed. Scoped changed-NARC identity is 6362/6492 (98.00%); all 130 remaining comparable mismatches are in fielddata/script/scr_seq.narc. Whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Route 218 and Fuego Ironworks Honey Tree blackout-handler layout updates.",
-    "matched_members": 6360,
+    "scope": "Fresh full-ROM extraction and three-way member audit after Everywhere and Canalave City Gym exact script reconstructions and related script follow-ups.",
+    "matched_members": 6362,
     "target_changed_members_compared": 6492,
-    "percent": 97.97,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 132 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 98.0,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 130 valid target-changed members still differ, all in fielddata/script/scr_seq.narc; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Route 217 Northeast House Lunar Wing and Member Card event",
+    "name": "Global encounters and gym/event script follow-up",
     "source_files": [
-      "res/field/maps/route_217_northeast_house/scripts.s"
+      "res/field/maps/everywhere/scripts.s",
+      "res/field/maps/canalave_city_gym/scripts.s",
+      "res/field/maps/acuity_cavern/scripts.s",
+      "res/field/maps/flower_paradise/scripts.s",
+      "res/field/maps/route_209/scripts.s"
     ],
-    "script_archive_member": 473,
-    "target_member_bytes": 148,
-    "rebuilt_member_bytes": 148,
-    "script_member_exact": false,
-    "differing_byte_offsets": [
-      14,
-      15,
-      114,
-      115
+    "exact_script_members": [
+      {
+        "map": "everywhere",
+        "member": 401,
+        "target_bytes": 902,
+        "rebuilt_bytes": 902,
+        "byte_identical": true
+      },
+      {
+        "map": "canalave_city_gym",
+        "member": 38,
+        "target_bytes": 470,
+        "rebuilt_bytes": 470,
+        "byte_identical": true
+      }
     ],
-    "full_rom_build_sha1": "0c244eec2e2d26f9916ef8613864436fce39d260",
+    "full_rom_build": true,
+    "full_rom_sha1": "afc2ab0fa6e49c928c646245db5473a23d86f567",
     "narc_identity": {
-      "matched_members": 6357,
+      "matched_members": 6362,
       "compared_members": 6492,
-      "percent": 97.92,
-      "mismatched_members": 135
+      "percent": 98.0,
+      "mismatched_members": 130,
+      "unavailable_target_indices_excluded": 32
     },
-    "runtime_verified": false,
-    "summary": "Replaced the Spell Tag handout with the target sleeping-woman event. Script member 473 matches target length and command/movement layout; only the two references to the event flag differ because the source uses its existing one-time gift flag to avoid shifting the source flag table. Full US Rev 0 ROM built and freshly audited."
+    "remaining_mismatch_scope": "All remaining comparable mismatches are in fielddata/script/scr_seq.narc.",
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "audit": ".toolchain/tmp/narc-coverage-after-batch.json"
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -996,7 +1010,7 @@
   },
   "latest_native_resource_batch": {
     "resources": [
-      "Pok\u00e9dex Fairy type icons: zukan.narc members 88\u201390",
+      "Pokédex Fairy type icons: zukan.narc members 88–90",
       "Shadow Force particle: waza_particle.narc member 484"
     ],
     "target_members_byte_identical": true,
@@ -1080,7 +1094,7 @@
     "percent": 96.36
   },
   "latest_veilstone_center_batch": {
-    "name": "Veilstone Pok\u00e9mon Center Nils and Game Director",
+    "name": "Veilstone Pokémon Center Nils and Game Director",
     "source_files": [
       "res/field/maps/veilstone_city_pokecenter_1f/events.json",
       "res/field/maps/veilstone_city_pokecenter_1f/scripts.s"
@@ -1094,7 +1108,7 @@
     "trainer": "TRAINER_RENEGADE_0935_NILS",
     "reward": "ITEM_DRAGON_SCALE",
     "one_time_flag": "0x08C2",
-    "summary": "Added Nils\u2019s target Dragon battle and Dragon Scale award via CommonScript_AddItemQuantity, and the hidden Game Director legacy-save migration. Event member 133 and script member 138 match target byte-for-byte; runtime remains untested.",
+    "summary": "Added Nils’s target Dragon battle and Dragon Scale award via CommonScript_AddItemQuantity, and the hidden Game Director legacy-save migration. Event member 133 and script member 138 match target byte-for-byte; runtime remains untested.",
     "rom_sha1": "b3d02b0f94039bd947c5c1090beb48c038a0ce0f",
     "matched_members": 6258,
     "compared_members": 6492,
@@ -1193,7 +1207,7 @@
     "route_218_event_matches_target": true,
     "route_218_script_member": 476,
     "route_218_script_matches_target": false,
-    "behavior": "Darach battles the player and gives Tea after the imported Caitlin scene; the guard consumes Tea and opens the route gate. The Pok\u00e9dex form-detection handler remains in its source slot.",
+    "behavior": "Darach battles the player and gives Tea after the imported Caitlin scene; the guard consumes Tea and opens the route gate. The Pokédex form-detection handler remains in its source slot.",
     "runtime_tested": false,
     "rom_sha1": "1e7abf272df61070b9116603c61c36673b35ab68",
     "narc_audit": ".toolchain/tmp/narc-coverage-after-palpark-tea-gate-with-pokedex.json"
@@ -1284,7 +1298,7 @@
   },
   "latest_oak_legendary_quest_batch": {
     "source_map": "ETERNA_CITY_SOUTH_HOUSE",
-    "behavior": "Postgame Oak menu now exposes Pok\u00e9dex and legendary information. Quests award Silver Wing for the Kanto birds and Rainbow Wing for the Johto beasts when all three corresponding Pok\u00e9mon are in the party; each reward is one-time.",
+    "behavior": "Postgame Oak menu now exposes Pokédex and legendary information. Quests award Silver Wing for the Kanto birds and Rainbow Wing for the Johto beasts when all three corresponding Pokémon are in the party; each reward is one-time.",
     "event_member": {
       "member": 81,
       "matches_target": null,
@@ -1316,7 +1330,7 @@
   },
   "latest_celebi_event_batch": {
     "source_map": "ETERNA_FOREST",
-    "behavior": "Implements the postgame GS Ball trigger from the Eterna City side, eight hidden time portals with the Renegade Johto Gym Leader trainer IDs 1029\u20131036, portal disappearance after victory, and a repeatable level-40 Celebi encounter until capture.",
+    "behavior": "Implements the postgame GS Ball trigger from the Eterna City side, eight hidden time portals with the Renegade Johto Gym Leader trainer IDs 1029–1036, portal disappearance after victory, and a repeatable level-40 Celebi encounter until capture.",
     "event_member": {
       "member": 201,
       "matches_target": true,
@@ -1653,7 +1667,7 @@
       "mismatched_members": 201
     },
     "runtime_verified": false,
-    "summary": "Reconstructed Gardenia\u2019s exclamation movement and both direction-dependent walking paths from target script movement data. The movement action bytes now match exactly; the entire script member still differs."
+    "summary": "Reconstructed Gardenia’s exclamation movement and both direction-dependent walking paths from target script movement data. The movement action bytes now match exactly; the entire script member still differs."
   },
   "latest_route_216_script_exact_batch": {
     "name": "Route 216 scripts exact reconstruction",
@@ -1674,7 +1688,7 @@
       "mismatched_members": 200
     },
     "runtime_verified": false,
-    "summary": "Reordered native script labels and reconstructed Gardenia\u2019s direction-dependent return routine so route 216 script member 470 and event member 370 both match the target byte-for-byte."
+    "summary": "Reordered native script labels and reconstructed Gardenia’s direction-dependent return routine so route 216 script member 470 and event member 370 both match the target byte-for-byte."
   },
   "latest_route213_fisherman_batch": {
     "name": "Route 213 second Fisherman event",
@@ -1703,7 +1717,7 @@
     "summary": "Added the second target Fisherman object and a dedicated local interaction using the existing Route 213 hotel dialogue. The zone-event member now matches all 1,544 target bytes; the handler body was not verified against the target script."
   },
   "latest_hearthome_pokecenter_script_batch": {
-    "name": "Hearthome Pok\u00e9mon Center script alignment",
+    "name": "Hearthome Pokémon Center script alignment",
     "source_files": [
       "res/field/maps/hearthome_city_pokecenter_1f/scripts.s"
     ],
@@ -2082,13 +2096,13 @@
       "excluded_unavailable_target_members": 32
     },
     "audit": ".toolchain/tmp/narc-coverage-after-wayward-mira-gabite.json",
-    "summary": "Restored the Crimson-Ribbon object and coordinate-event records byte-for-byte, and implemented native map handlers for Mira\u2019s leave/return/found-item scenes, the TM85 reward and level-25 Gabite encounters. Script member 318 is 924/960 bytes; runtime remains unverified.",
+    "summary": "Restored the Crimson-Ribbon object and coordinate-event records byte-for-byte, and implemented native map handlers for Mira’s leave/return/found-item scenes, the TM85 reward and level-25 Gabite encounters. Script member 318 is 924/960 bytes; runtime remains unverified.",
     "script_member": 318,
     "target_script_bytes": 960,
     "rebuilt_script_bytes": 924
   },
   "latest_pokemon_mansion_maids_room_batch": {
-    "name": "Pok\u00e9mon Mansion Maid Room NPC restoration",
+    "name": "Pokémon Mansion Maid Room NPC restoration",
     "source_files": [
       "res/field/maps/pokemon_mansion_maids_room/events.json",
       "res/field/maps/pokemon_mansion_maids_room/scripts.s"
@@ -3090,5 +3104,21 @@
       "unavailable_target_indices_excluded": 32
     },
     "audit": ".toolchain/tmp/narc-coverage-after-honey-handler-order.json"
+  },
+  "honey_tree_validation": {
+    "result": "20/20",
+    "checks": [
+      "target encounter species or distribution",
+      "target encounter level",
+      "target text references",
+      "rebuilt background-event triggers"
+    ],
+    "special_cases": [
+      "eterna_forest_outside uses a fixed Beedrill encounter",
+      "route_209 background events use Route209_HoneyTreeBattle wrapper"
+    ],
+    "validator": "tools/renegade/verify_honey_trees.py",
+    "latest_full_rom_sha1": "821180c3e8744c1b7400e326a038be624e23e572",
+    "scope_note": "This check covers honey-tree behavior and event triggers only; it is not overall gameplay validation or whole-ROM identity."
   }
 }

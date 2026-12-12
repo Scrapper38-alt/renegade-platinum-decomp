@@ -1052,3 +1052,9 @@ The extra Barry object was removed from the Survival Area event list, matching t
 
 - Corrected the honey-tree verifier for Eterna Forest's fixed Beedrill encounter and Route 209's wrapper script entry. It now confirms **20/20** target species distributions, levels, dialogue references, and built background-event triggers.
 - This check covers the listed honey-tree behavior and event triggers only. Latest byte-identity audit remains 6,360/6,492 (**97.97%**) comparable changed NARC members; it is not overall gameplay completion or whole-ROM identity.
+
+## Latest full-ROM validation: global and map script follow-up
+
+- Full US Rev 0 build succeeded. ROM size: 134,217,728 bytes; SHA-1: `afc2ab0fa6e49c928c646245db5473a23d86f567`.
+- Fresh three-way NARC audit: 6,362/6,492 comparable target-changed members match byte-for-byte (**98.00%**); 130 valid members differ and 32 unavailable target indices are excluded. All 130 remaining comparable mismatches are in `fielddata/script/scr_seq.narc`.
+- The global `everywhere` script member 401 (902 bytes) and Canalave City Gym member 38 (470 bytes) now match exactly. Acuity Cavern, Flower Paradise, and Route 209 received target-evidence script corrections, but their members still require further comparison. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-batch.json`.

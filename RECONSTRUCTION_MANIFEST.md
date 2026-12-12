@@ -858,3 +858,14 @@ Moved the Maylene reward and follow-up handlers after all seven target entry scr
 ## Pastoria City Gym script exact reconstruction
 
 Reordered Wake's reward and follow-up handlers to match the target's seven script entries, removed the unreachable end command after its reward jump, and corrected the prize to one HM07 (Waterfall). Script member 125 matches all 481 target bytes. The fresh changed-NARC payload identity is 6,339/6,492 (97.64%), with 153 valid mismatches and 32 invalid/unavailable target entries excluded; this is not a whole-ROM equivalence claim. Full ROM rebuild remains blocked at the NitroSDK precompiled-header step; runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-pastoria-gym-script.json`.
+
+
+## Latest validated build and remaining script members
+
+The latest successful US Rev 0 build is SHA-1 `821180c3e8744c1b7400e326a038be624e23e572`. A fresh three-way NARC audit reports 6,360/6,492 comparable changed members byte-identical (**97.97%**), with 132 differing members, all in `fielddata/script/scr_seq.narc`; 32 malformed/unavailable target entries are excluded. This is NARC payload identity only, not whole-ROM identity or total game completion. The target ROM is US Rev 1 and the rebuild is US Rev 0.
+
+The corrected honey-tree verifier reports **20/20** entries matching target species, levels, text references, and built background triggers. Eterna Forest's fixed Beedrill encounter and Route 209's wrapper script are handled as their actual source patterns require. Runtime play and save compatibility remain untested. Latest audit: `.toolchain/tmp/narc-coverage-after-honey-handler-order.json`.
+
+## Latest validated build and remaining script members
+
+The latest successful US Rev 0 build is SHA-1 `afc2ab0fa6e49c928c646245db5473a23d86f567`. A fresh full-ROM extraction and three-way NARC audit reports 6,362/6,492 comparable changed members byte-identical (**98.00%**), with 130 differing members, all in `fielddata/script/scr_seq.narc`; 32 malformed/unavailable target entries are excluded. The `everywhere` script member 401 and Canalave City Gym member 38 now match exactly. This is NARC payload identity, not overall completion or whole-ROM identity. The target ROM is US Rev 1 and this build is US Rev 0; runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-batch.json`.

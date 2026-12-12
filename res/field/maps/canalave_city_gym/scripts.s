@@ -46,9 +46,46 @@ CanalaveGym_Byron:
     SetVar VAR_CANALAVE_CITY_STATE, 2
     SetFlag FLAG_HIDE_SANDGEM_TOWN_LAB_PROF_ROWAN
     Message CanalaveGym_Text_ByronExplainMineBadge
-    GoTo CanalaveGym_ByronTryGiveTM91
+    GoTo CanalaveGym_ByronTryGiveTM91_StatueRoute
 
 CanalaveGym_ByronTryGiveTM91:
+    SetVar VAR_0x8004, ITEM_TM91
+    SetVar VAR_0x8005, 99
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, CanalaveGym_ByronCannotGiveTM91
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag FLAG_RECEIVED_BYRON_TM91
+    BufferItemName 0, VAR_0x8004
+    BufferTMHMMoveName 1, VAR_0x8004
+    Message CanalaveGym_Text_ByronExplainTM91
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CanalaveGym_GymGuide:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfBadgeAcquired BADGE_ID_MINE, CanalaveGym_GymGuideAfterBadge
+    Message CanalaveGym_Text_GymGuideBeforeBadge
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CanalaveGym_GymStatue:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    GoToIfBadgeAcquired BADGE_ID_MINE, CanalaveGym_GymStatueAfterBadge
+    BufferRivalName 0
+    BufferRivalName 1
+    Message CanalaveGym_Text_GymStatueBeforeBadge
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CanalaveGym_ByronTryGiveTM91_StatueRoute:
     SetVar VAR_0x8004, ITEM_TM91
     SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, CanalaveGym_ByronCannotGiveTM91
@@ -69,7 +106,7 @@ CanalaveGym_ByronCannotGiveTM91:
     End
 
 CanalaveGym_ByronAfterBadge:
-    GoToIfUnset FLAG_RECEIVED_BYRON_TM91, CanalaveGym_ByronTryGiveTM91
+    GoToIfUnset FLAG_RECEIVED_BYRON_TM91, CanalaveGym_ByronTryGiveTM91_StatueRoute
     BufferRivalName 1
     Message CanalaveGym_Text_ByronAfterBadge
     WaitButton
@@ -82,32 +119,9 @@ CanalaveGym_Lostbattle:
     ReleaseAll
     End
 
-CanalaveGym_GymGuide:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfBadgeAcquired BADGE_ID_MINE, CanalaveGym_GymGuideAfterBadge
-    Message CanalaveGym_Text_GymGuideBeforeBadge
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 CanalaveGym_GymGuideAfterBadge:
     BufferPlayerName 0
     Message CanalaveGym_Text_GymGuideAfterBadge
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-CanalaveGym_GymStatue:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    GoToIfBadgeAcquired BADGE_ID_MINE, CanalaveGym_GymStatueAfterBadge
-    BufferRivalName 0
-    BufferRivalName 1
-    Message CanalaveGym_Text_GymStatueBeforeBadge
     WaitButton
     CloseMessage
     ReleaseAll

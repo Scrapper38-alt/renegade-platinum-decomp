@@ -1347,3 +1347,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Updated `verify_honey_trees.py` to validate Eterna Forest's fixed Beedrill encounter and Route 209's event-script wrapper instead of treating them as generic random-roll scripts/direct script entries.
 - The verifier now reports **20/20** honey trees matching target species, levels, text references, and built background triggers. This validates those specific behaviors; it does not change the latest NARC byte-identity metric of **6,360/6,492 (97.97%)**. Latest full ROM remains SHA-1 `821180c3e8744c1b7400e326a038be624e23e572`.
+
+## Global encounters and gym/event script follow-up
+
+- Reconstructed the global `everywhere` script entries, including the roaming/legendary handlers, and aligned Canalave Gym's duplicated TM91 reward handler with the target. Script members 401 (902 bytes) and 38 (470 bytes) now match byte-for-byte. Also updated the Uxie encounter, Flower Paradise gates, and Route 209 mansion-guard scene from target script evidence.
+- Full US Rev 0 build succeeded; SHA-1: `afc2ab0fa6e49c928c646245db5473a23d86f567`. Fresh changed-NARC identity is **6,362/6,492 (98.00%)**, with 130 mismatches and 32 unavailable target entries excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Audit: `.toolchain/tmp/narc-coverage-after-batch.json`.
+- Runtime and save compatibility remain untested. This is a byte-identity score for comparable changed NARC members, not overall game completion or whole-ROM identity.

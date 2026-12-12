@@ -83,9 +83,7 @@ CanalaveCityHarborInn_CheckMemberCard:
     End
 
 CanalaveCityHarborInn_CheckDistributionEventDarkrai:
-    CheckDistributionEvent DISTRIBUTION_EVENT_DARKRAI, VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, TRUE, CanalaveCityWestHouse_CheckWokeUpLittleBoy
-    End
+    GoTo CanalaveCityWestHouse_CheckWokeUpLittleBoy
 
 CanalaveCityWestHouse_CheckWokeUpLittleBoy:
     GoToIfSet FLAG_WOKE_UP_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_LITTLE_BOY, CanalaveCityWestHouse_TryStartDarkraiEvent

@@ -1442,3 +1442,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Route 206 script member 435 matches the target byte-for-byte (556/556 bytes). The honey-tree verifier reports 20/20 target species, levels, text references, and built triggers match.
 - Full US Rev 0 build succeeded; SHA-1: `3bc331c70adbbb0a1c9f1168ed90ef116b4f72d6`.
 - Fresh changed-NARC identity is **6,370/6,492 (98.12%)**, with 122 mismatches and 32 unavailable target entries excluded. The whole ROM still has 20 changed named paths and 304 changed FAT entries versus the US Rev 1 reference; runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route206-final.json`, `.toolchain/tmp/target-vs-current-fullrom-after-route206-final.json`.
+
+
+## Veilstone Galactic Warehouse exact script
+
+- Reordered the handlers, Looker callbacks, and movement routines to match the target script layout. Script archive member 149 now matches all 848 target bytes.
+- Full US Rev 0 build succeeded; SHA-1: `3525476a4f27164f6ff29f8abf88e89aff46156c`. Fresh changed-NARC identity is **6,375/6,492 (98.20%)**, with 117 mismatches and 32 invalid/unavailable target entries excluded.
+- This is byte identity among comparable changed NARC payloads, not overall completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ and the target header is US Rev 1 while the build is US Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route149-layout.json`, `.toolchain/tmp/target-vs-current-fullrom-after-route149-layout.json`.

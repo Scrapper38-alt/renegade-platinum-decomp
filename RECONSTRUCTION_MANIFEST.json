@@ -522,59 +522,53 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "a838f387ca195b04068ac5811cc81bd59206efcc",
+    "rom_sha1": "3525476a4f27164f6ff29f8abf88e89aff46156c",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-champion-randomizer.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route149-layout.json",
     "compared_members": 6492,
-    "matched_members": 6374,
-    "mismatched_members": 118,
+    "matched_members": 6375,
+    "mismatched_members": 117,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 98.18,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-champion-randomizer.json",
-    "note": "Fresh full US Rev 0 build and three-way NARC audit after exact Champion Room script member 196 reconstruction. Scoped NARC identity is 6374/6492 (98.18%); 118 valid target-changed members differ, all in fielddata/script/scr_seq.narc, with 32 invalid/unavailable target indices excluded. Target-changed trainer archives are exact across 759 trdata and 852 trpoke entries. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ROM header revision is US Rev 0 versus target US Rev 1."
+    "percent": 98.2,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route149-layout.json",
+    "note": "Fresh full US Rev 0 build and three-way NARC audit after exact Veilstone Galactic Warehouse script member 149 reconstruction. Scoped NARC identity is 6375/6492 (98.20%); 117 valid target-changed script members differ, with 32 invalid/unavailable target indices excluded. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ and the ROM header is US Rev 0 versus target US Rev 1."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after exact Champion Room script member 196 reconstruction.",
-    "matched_members": 6374,
+    "scope": "Fresh full-ROM extraction and three-way member audit after exact Veilstone Galactic Warehouse script member 149 reconstruction.",
+    "matched_members": 6375,
     "target_changed_members_compared": 6492,
-    "percent": 98.18,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 118 valid target-changed members still differ, all in fielddata/script/scr_seq.narc; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 98.2,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 117 valid target-changed members still differ, all in fielddata/script/scr_seq.narc; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Champion Cynthia random team selection exact script reconstruction",
+    "name": "Veilstone Galactic Warehouse exact script reconstruction",
     "source_files": [
-      "res/field/maps/pokemon_league_champion_room/scripts.s"
+      "res/field/maps/veilstone_city_galactic_warehouse/scripts.s"
     ],
-    "script_archive_member": 196,
-    "target_member_bytes": 424,
-    "rebuilt_member_bytes": 424,
+    "script_archive_member": 149,
+    "target_member_bytes": 848,
+    "rebuilt_member_bytes": 848,
     "member_payload_byte_identical": true,
     "full_rom_build": true,
-    "full_rom_sha1": "a838f387ca195b04068ac5811cc81bd59206efcc",
+    "full_rom_sha1": "3525476a4f27164f6ff29f8abf88e89aff46156c",
     "narc_identity": {
-      "matched_members": 6374,
+      "matched_members": 6375,
       "compared_members": 6492,
-      "percent": 98.18,
-      "mismatched_members": 118,
+      "percent": 98.2,
+      "mismatched_members": 117,
       "unavailable_target_indices_excluded": 32
     },
-    "trainer_archives": {
-      "trdata_target_changed_members": 759,
-      "trdata_matched_members": 759,
-      "trpoke_target_changed_members": 852,
-      "trpoke_matched_members": 852
-    },
-    "audit": ".toolchain/tmp/narc-coverage-after-champion-randomizer.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-champion-randomizer.json",
+    "audit": ".toolchain/tmp/narc-coverage-after-route149-layout.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route149-layout.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "First Cynthia battle randomly selects trainer 0x010B or Renegade Cynthia trainers 0x03E1, 0x03E2, or 0x03E3.",
-      "Rematch trainer 0x0366 remains unchanged."
+      "Reordered handlers and movement routines to reproduce all 848 target bytes.",
+      "Whole-ROM comparison still has 20 changed named paths and 304 changed FAT entries; ARM9 and overlays differ, and target header is US Rev 1 while rebuilt ROM is US Rev 0."
     ]
   },
   "latest_trainer_tail_batch": {

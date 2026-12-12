@@ -23,21 +23,6 @@ PoffinHouse_OnResume:
     CallIfUnset FLAG_HIDE_POFFIN_HOUSE_REPORTER, PoffinHouse_HideReporter
     End
 
-PoffinHouse_HideReporter:
-    SetFlag FLAG_HIDE_POFFIN_HOUSE_REPORTER
-    Return
-
-PoffinHouse_ShowReporter:
-    GoToIfSet FLAG_HIDE_POFFIN_HOUSE_REPORTER, PoffinHouse_AddReporter
-    ClearFlag FLAG_HIDE_POFFIN_HOUSE_REPORTER
-    End
-
-PoffinHouse_AddReporter:
-    ClearFlag FLAG_HIDE_POFFIN_HOUSE_REPORTER
-    AddObject LOCALID_REPORTER
-    End
-
-
 PoffinHouse_Idol:
     NPCMessage PoffinHouse_Text_AdviceOnCookingPoffins
     End
@@ -65,6 +50,19 @@ PoffinHouse_Collector:
     CallIf 1, PoffinHouse_CollectorCheckBurnHeal
     CompareVarToValue VAR_0x800C, MENU_NO
     CallIf 1, PoffinHouse_CollectorDecline
+    End
+
+PoffinHouse_HideReporter:
+    SetFlag FLAG_HIDE_POFFIN_HOUSE_REPORTER
+    Return
+
+PoffinHouse_ShowReporter:
+    GoToIfSet FLAG_HIDE_POFFIN_HOUSE_REPORTER, PoffinHouse_AddReporter
+    End
+
+PoffinHouse_AddReporter:
+    ClearFlag FLAG_HIDE_POFFIN_HOUSE_REPORTER
+    AddObject LOCALID_REPORTER
     End
 
 PoffinHouse_ExplainScald:

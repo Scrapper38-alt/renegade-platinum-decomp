@@ -520,23 +520,23 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "6c8d698cc2c3b8d40252f3f27c42bde0396f4345",
+    "rom_sha1": "266456c79d23d5169e9e5e90649f327ce8963e51",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-build.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-poffin-house.json",
     "compared_members": 6492,
     "matched_members": 6339,
     "mismatched_members": 153,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 97.64,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-current-rom-build.json",
-    "note": "The ROM build succeeded with SKREW_LIBDIR set to tools/metroskrew/lib/metroskrew. Whole-ROM comparison is separate from the changed-NARC member metric: the built ROM is not byte-identical to the target, with 20 named path differences and 304 changed FAT entries."
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-poffin-house-final.json",
+    "note": "Successful US Rev 0 build after Poffin House reporter-helper edit. NARC payload identity is separate from whole-ROM identity; the ROM remains non-identical with 20 named-path differences and 304 changed FAT entries."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh scr_seq.narc extracted from the latest successful full-ROM build and three-way member audit.",
+    "scope": "Fresh full-ROM extraction and three-way member audit after the Poffin House reporter-helper edit.",
     "matched_members": 6339,
     "target_changed_members_compared": 6492,
     "percent": 97.64,
@@ -2716,5 +2716,14 @@
     "runtime_verified": false,
     "audit": ".toolchain/tmp/narc-coverage-after-pastoria-gym-script.json",
     "summary": "Pastoria City Gym script member 125 matches all 481 target bytes and reproduces the HM07 x1 reward."
+  },
+  "latest_poffin_house_reporter_script_batch": {
+    "script_source": "res/field/maps/poffin_house/scripts.s",
+    "narc_member": 118,
+    "target_member_bytes": 365,
+    "rebuilt_member_bytes": 365,
+    "member_byte_identical": false,
+    "result": "Reporter helpers were moved after the Collector entry; redundant ClearFlag removed from the already-visible path. The script still differs from the reference and the changed-NARC match count remains 6339/6492.",
+    "audit_report_outside_git": ".toolchain/tmp/narc-coverage-after-poffin-house-final.json"
   }
 }

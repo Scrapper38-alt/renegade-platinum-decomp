@@ -488,16 +488,16 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "archives_parsed": 29,
-      "archives_with_member_changes": 1,
-      "matched_members": 6372,
+      "matched_members": 6403,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 120,
+      "mismatched_members": 89,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after exact Route 218 script member 474 reconstruction; NARC payload identity only."
+      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after Snowpoint Temple B5F coordinate-scene reconstruction; NARC payload identity only.",
+      "archives_parsed": 29,
+      "archives_with_member_changes": 1
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "6524c03ddf2cdf334b3ca194b30723b94d7ac422",
+    "rom_sha1": "0ebd9dfbcbca56475aa76f580ef35d95ba30fb08",
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -517,61 +517,63 @@
       "rebuilt_container_sha256": "25e550e18a4aad76fe19e89b95423b0af9d564263f912068cb43dba2727e108f",
       "container_byte_identical": false
     },
-    "matched_members": 6372,
-    "mismatched_members": 120
+    "matched_members": 6403,
+    "mismatched_members": 89
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "d75e1dd233ed522430e70c342f45d9ddd614ede3",
+    "rom_sha1": "0ebd9dfbcbca56475aa76f580ef35d95ba30fb08",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6395,
-    "mismatched_members": 97,
-    "percent": 98.51,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-veilstone-elevator-layout.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-veilstone-elevator-layout.json",
-    "note": "Fresh US Rev 0 ROM and three-way NARC audit after removing unreachable End commands from the Veilstone Store Elevator script. Changed-NARC identity remains 6,395/6,492 (98.51%); 97 valid members differ and 32 invalid/unavailable target entries are excluded. The elevator script is 1,032 bytes, matching target size, but branch offsets and floor references remain different. This scoped metric is not whole-ROM identity or total game completion. Full-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build revision is 0, and runtime/save compatibility remain unverified."
+    "matched_members": 6403,
+    "mismatched_members": 89,
+    "percent": 98.63,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-snowpoint-cutscene-final.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-snowpoint-cutscene.json",
+    "note": "Fresh US Rev 0 ROM and three-way NARC audit after reconstructing the Snowpoint Temple B5F coordinate scene. NARC payload identity is 6,403/6,492 (98.63%); 89 valid members differ and 32 unavailable target entries are excluded. Snowpoint script member 317 remains 652 bytes vs. 568 target bytes and is not byte-identical. Full-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0. Runtime and save compatibility remain untested."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after the Veilstone Store Elevator script cleanup.",
-    "matched_members": 6395,
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after Snowpoint Temple B5F coordinate cutscene reconstruction.",
+    "matched_members": 6403,
     "target_changed_members_compared": 6492,
-    "percent": 98.51,
-    "mismatched_members": 97,
+    "percent": 98.63,
+    "mismatched_members": 89,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 97 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 89 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Veilstone Store Elevator script cleanup",
+    "name": "Snowpoint Temple B5F coordinate cutscene reconstruction",
     "source_files": [
-      "res/field/maps/veilstone_store_elevator/scripts.s"
+      "res/field/maps/snowpoint_temple_b5f/scripts.s"
     ],
-    "script_archive_member": 147,
-    "target_member_bytes": 1032,
-    "rebuilt_member_bytes": 1032,
+    "script_archive_member": 317,
+    "target_member_bytes": 568,
+    "rebuilt_member_bytes": 652,
     "member_payload_byte_identical": false,
     "full_rom_build": true,
-    "full_rom_sha1": "d75e1dd233ed522430e70c342f45d9ddd614ede3",
+    "full_rom_sha1": "0ebd9dfbcbca56475aa76f580ef35d95ba30fb08",
     "narc_identity": {
-      "matched_members": 6395,
+      "matched_members": 6403,
       "compared_members": 6492,
-      "percent": 98.51,
-      "mismatched_members": 97,
+      "percent": 98.63,
+      "mismatched_members": 89,
       "unavailable_target_indices_excluded": 32
     },
-    "audit": ".toolchain/tmp/narc-coverage-after-veilstone-elevator-layout.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-veilstone-elevator-layout.json",
+    "audit": ".toolchain/tmp/narc-coverage-after-snowpoint-cutscene-final.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-snowpoint-cutscene.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Removed unreachable End commands after unconditional jumps.",
-      "Target size matches at 1,032 bytes; branch offsets and floor references remain different. The scoped percentage remains unchanged."
-    ]
+      "Reconstructed the target coordinate scene from target script opcodes, text references, and movement offsets.",
+      "Script member 317 remains larger than target and is not byte-identical; handler layout and Regigigas encounter branches remain unresolved.",
+      "The percentage is scoped changed-NARC payload identity, not overall implementation completion or whole-ROM identity."
+    ],
+    "rom_sha1": "0ebd9dfbcbca56475aa76f580ef35d95ba30fb08"
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -1058,13 +1060,13 @@
   },
   "latest_narc_audit": {
     "scope": "byte identity among comparable changed NARC payloads only",
-    "matched_members": 6399,
+    "matched_members": 6403,
     "compared_members": 6492,
-    "percent": 98.57,
-    "mismatched_members": 93,
+    "percent": 98.63,
+    "mismatched_members": 89,
     "unavailable_target_indices_excluded": 32,
-    "audit": ".toolchain/tmp/narc-coverage-after-bebe-exact.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-bebe-exact.json"
+    "audit": ".toolchain/tmp/narc-coverage-after-snowpoint-cutscene-final.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-snowpoint-cutscene.json"
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",
@@ -1141,29 +1143,9 @@
     "event_member": 272,
     "event_member_matches_target": true,
     "script_member": 317,
-    "script_member_matches_target": false,
-    "target_objects": [
-      "Regigigas",
-      "Maylene",
-      "Candice"
-    ],
-    "coordinate_trigger": {
-      "x": 11,
-      "z": 15,
-      "var_raw": "0x4054",
-      "upstream_enum_alias": "VAR_UNDERGROUND_ITEMS_GIVEN_AWAY"
-    },
-    "implemented_script_paths": [
-      "Maylene script entry is End, matching target",
-      "Candice script entry is End, matching target",
-      "Regigigas encounter and post-battle handling remain source-implemented but unverified",
-      "coordinate event has not yet been reconstructed to target movement/cutscene flow"
-    ],
-    "runtime_tested": false,
-    "rom_sha1": "fe6ac3c087ad4e90aabb074037c7a05e2345432c",
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-snowpoint-silent-npcs.json",
-    "script_member_current_bytes": 476,
     "script_member_target_bytes": 568,
+    "script_member_current_bytes": 652,
+    "script_member_matches_target": false,
     "target_entry_pointers": [
       "0x12",
       "0x1B",
@@ -1178,12 +1160,28 @@
       "0x147",
       "0x145"
     ],
-    "removed_non_target_paths": [
-      "before/after NPC dialogue",
-      "HM08 retry through Candice"
+    "target_objects": [
+      "Regigigas",
+      "Maylene",
+      "Candice"
     ],
-    "coordinate_cutscene_matches_target": false,
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-snowpoint-silent-npcs.json"
+    "coordinate_trigger": {
+      "x": 11,
+      "z": 15,
+      "var_raw": "0x4054",
+      "upstream_enum_alias": "VAR_UNDERGROUND_ITEMS_GIVEN_AWAY"
+    },
+    "implemented_script_paths": [
+      "Maylene and Candice object handlers remain End, matching target",
+      "Coordinate event now reproduces target dialogue, Regigigas cry/fade sequence, HM08 gift, leader/player movements, NPC removal, target flags, and Snowpoint city state update",
+      "Regigigas object encounter and post-battle handling remain source-implemented but are not fully reconciled against target"
+    ],
+    "coordinate_cutscene_source_reconstructed": true,
+    "coordinate_cutscene_matches_target_bytewise": false,
+    "runtime_tested": false,
+    "rom_sha1": "0ebd9dfbcbca56475aa76f580ef35d95ba30fb08",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-snowpoint-cutscene-final.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-snowpoint-cutscene.json"
   },
   "latest_eterna_condominiums_tm04_batch": {
     "map": "Eterna City Condominiums 4F",

@@ -109,35 +109,87 @@ SnowpointTempleB5F_Candice:
     End
 
 SnowpointTempleB5F_CoordEvent:
-    GoToIfEq 0x4054, 1, SnowpointTempleB5F_CoordEventEnd
-    CheckHasAllLegendaryTitansInParty VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, SnowpointTempleB5F_CoordEventEnd
+    LockAll
+    ApplyMovement LOCALID_CANDICE, SnowpointTempleB5F_Movement_LeadersReact
+    WaitMovement
     BufferPlayerName 0
     Message SnowpointTempleB5F_Text_Imported_006
-    WaitButton
     CloseMessage
     Message SnowpointTempleB5F_Text_Imported_007
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, SnowpointTempleB5F_CoordEventDeclined
-    Message SnowpointTempleB5F_Text_Imported_012
-    WaitButton
     CloseMessage
-    SetVar 0x4054, 1
-    GoToIfSet FLAG_AWAKENED_REGIGIGAS, SnowpointTempleB5F_CoordEventEncounter
-    SetFlag FLAG_AWAKENED_REGIGIGAS
-    BufferPlayerName 0
-    Message SnowpointTempleB5F_Text_KingShallAppear
-    CloseMessage
+    ApplyMovement LOCALID_MAYLENE, SnowpointTempleB5F_Movement_LeadersReact
+    ApplyMovement LOCALID_CANDICE, SnowpointTempleB5F_Movement_LeadersReact
+    WaitMovement
+    WaitTime 15
     ReleaseObject LOCALID_REGIGIGAS
     ShakeObject LOCALID_REGIGIGAS, 8, 90, 3, 0
     LockObject LOCALID_REGIGIGAS
-SnowpointTempleB5F_CoordEventEncounter:
-    GoTo SnowpointTempleB5F_EncounterRegigigas
-SnowpointTempleB5F_CoordEventDeclined:
+    PlayCry SPECIES_REGIGIGAS
+    Message SnowpointTempleB5F_Text_RegigigasCry
+    WaitCry
     CloseMessage
+    ApplyMovement LOCALID_PLAYER, SnowpointTempleB5F_Movement_PlayerStepForward
+    WaitMovement
+    FadeScreenOut
+    WaitFadeScreen
+    PlayCry SPECIES_REGIGIGAS
+    WaitCry
+    WaitTime 30
+    PlayCry SPECIES_REGIGIGAS
+    WaitCry
+    WaitTime 30
+    PlayCry SPECIES_REGIGIGAS
+    WaitCry
+    FadeScreenIn
+    WaitFadeScreen
+    Message SnowpointTempleB5F_Text_Imported_009
+    CloseMessage
+    ApplyMovement LOCALID_CANDICE, SnowpointTempleB5F_Movement_West
+    ApplyMovement LOCALID_MAYLENE, SnowpointTempleB5F_Movement_East
+    ApplyMovement LOCALID_PLAYER, SnowpointTempleB5F_Movement_East
+    WaitMovement
+    Message SnowpointTempleB5F_Text_Imported_013
+    CloseMessage
+    SetVar VAR_0x8004, ITEM_HM08
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    Message SnowpointTempleB5F_Text_Imported_014
+    CloseMessage
+    ApplyMovement LOCALID_PLAYER, SnowpointTempleB5F_Movement_West
+    WaitMovement
+    BufferPlayerName 0
+    Message SnowpointTempleB5F_Text_Imported_011
+    CloseMessage
+    SetVar 0x4054, 1
+    FadeScreenOut
+    WaitFadeScreen
+    RemoveObject LOCALID_MAYLENE
+    RemoveObject LOCALID_CANDICE
+    SetFlag FLAG_UNK_0x0A0F
+    SetVar VAR_SNOWPOINT_CITY_STATE, 7
+    FadeScreenIn
+    WaitFadeScreen
     ReleaseAll
     End
-SnowpointTempleB5F_CoordEventEnd:
-    End
+
+    .balign 4, 0
+SnowpointTempleB5F_Movement_LeadersReact:
+    EmoteExclamationMark 1
+    EndMovement
+
+    .balign 4, 0
+SnowpointTempleB5F_Movement_PlayerStepForward:
+    WalkNormalNorth 2
+    EndMovement
+
+    .balign 4, 0
+SnowpointTempleB5F_Movement_West:
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
+SnowpointTempleB5F_Movement_East:
+    WalkOnSpotNormalEast
+    EndMovement
 
     .balign 4, 0

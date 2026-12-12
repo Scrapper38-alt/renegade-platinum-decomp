@@ -2,11 +2,9 @@
 
 ## Current status
 
-- Latest full US Rev 0 build after exact reconstruction of Pokémon Mansion Maid’s Room script member 455: SHA-1 `a0eeab37efd3c4784742bba394a97dc0f06d5bdb`. Fresh changed-NARC audit: 6,389/6,492 (**98.41%**); 103 valid members differ and 32 unavailable target entries are excluded. Member 455 matches all 361 target bytes; Stark Mountain member 285 remains exact at 548 bytes; Oreburgh Reporter member 53 remains exact at 1,054 bytes.
-- This percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still has 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-maids-room-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-maids-room-exact.json`.
-
-- The current US Rev 0 ROM builds successfully; SHA-1: `a0eeab37efd3c4784742bba394a97dc0f06d5bdb`. The Renegade reference is US Rev 1, SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain untested.
-- Focused validation: `verify_honey_trees.py` reports 20/20 checked honey trees match reference values and built triggers.
+- Latest US Rev 0 ROM output after exact reconstruction of Veilstone Store 3F script member 144: SHA-1 `f238e417bad4c031852091ea1f96ca2e609574fe`. Fresh changed-NARC audit: 6,390/6,492 (**98.43%**); 102 valid members differ and 32 unavailable target entries are excluded. Member 144 matches all 455 target bytes; Maid’s Room member 455 (361 bytes), Stark Mountain member 285 (548 bytes), and Oreburgh Reporter member 53 (1,054 bytes) remain exact.
+- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-veilstone-store-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-store-exact.json`.
+- The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. An incremental Ninja rebuild inside the sandbox also fails while invoking the CodeWarrior compiler; the verified ROM output and fresh audits are from the completed build above.
 
 ## Latest implementation audit
 

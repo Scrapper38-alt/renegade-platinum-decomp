@@ -1,3 +1,9 @@
+## Latest batch: Veilstone Store 3F exact script reconstruction
+
+- Reordered the attendant handlers and duplicated the personalized recommendation body to match the target layout. Script NARC member 144 matches all **455/455 bytes**.
+- Fresh US Rev 0 ROM SHA-1: `f238e417bad4c031852091ea1f96ca2e609574fe`. The changed-NARC audit is **6,390/6,492 (98.43%)**; 102 valid members differ and 32 unavailable target entries are excluded. This measures only comparable changed NARC payloads, not whole-ROM identity or total implementation completion.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-veilstone-store-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-store-exact.json`.
+
 ## Latest batch: Pokémon Mansion Maid’s Room exact script reconstruction
 
 - Matched the eight entry pointers and script member 455 to the target, including the duplicated freed-maid dialogue, target dialogue IDs, bed helpers, bag-full helper, and Jigglypuff sound sequence. Member 455 matches all **361/361 bytes**.

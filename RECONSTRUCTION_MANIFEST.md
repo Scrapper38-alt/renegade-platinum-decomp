@@ -1,3 +1,7 @@
+## Latest exact script batch: Verity Cavern Mesprit encounter
+
+Verity Cavern script member 353 now matches all 111 target bytes. The event starts a stationary level-60 Mesprit battle, handles loss and non-capture paths, removes Mesprit after capture, and sets target flag `0x0A30`. Full US Rev 0 ROM SHA-1 and audit evidence are in `VALIDATION_REPORT.md`. Changed-NARC identity is **6,400/6,492 (98.58%)**, with 92 valid mismatches and 32 unavailable target members excluded. Runtime and save compatibility remain untested.
+
 ## Latest exact script batch
 
 Route 222 script member 481 matches all 691 target bytes. The event uses the target’s separate policeman time-state branches, preserved duplicate dialogue block, distinct no-Honey/cancel cleanup, and shared Honey Tree species selector. `verify_honey_trees.py` reports 20/20 target values and built triggers match. Full US Rev 0 ROM SHA-1: `b144d1b5d20eccd155db8d70e2badb891864fe6f`. Changed-NARC identity: **6,397/6,492 (98.54%)**; 95 valid mismatches and 32 unavailable target entries are excluded. Runtime and save compatibility remain untested.

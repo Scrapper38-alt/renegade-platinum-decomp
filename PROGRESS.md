@@ -1,3 +1,9 @@
+## Latest batch: Verity Cavern Mesprit event exact reconstruction
+
+- Replaced the vanilla roaming-Mesprit/Rowan scene with the target’s stationary level-60 Mesprit encounter, including cry dialogue, win/loss and capture branches, removal after capture, and target flag `0x0A30`. Script NARC member 353 matches all **111/111 bytes**.
+- Full US Rev 0 ROM build succeeded; SHA-1 and fresh changed-NARC audit are recorded in the validation report. Byte identity increased to **6,400/6,492 (98.58%)**, with 92 valid mismatches and 32 unavailable target entries excluded.
+- Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-verity.json`.
+
 ## Latest batch: Hearthome Bebe Up-Grade event exact reconstruction
 
 - Replaced Bebe’s Eevee gift with the target Up-Grade item flow. The script checks the target gift flag `0x08A7`, calls the common item-quantity script for one Up-Grade, sets Bebe’s target flags, and uses the target already-received dialogue. Counterpart dialogue now checks the same target flag. Script NARC member 117 matches all **74/74 bytes**.

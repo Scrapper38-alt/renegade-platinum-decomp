@@ -2,8 +2,8 @@
 
 ## Current status
 
-- Latest US Rev 0 ROM after exact Grand Lake Valor Lakefront Dray event reconstruction: SHA-1 `deaf4f5920f43928bdaf0d9699b69d4f785778dd`. The full build succeeded. Fresh changed-NARC audit is 6,402/6,492 (**98.61%**); 90 valid members differ and 32 unavailable target entries are excluded. Dray script member 419 matches all 411 bytes; Twinleaf member 1053 matches all 197 bytes; Verity Cavern member 353 matches all 111 bytes; Bebe member 117 matches all 74 bytes; Hall of Origin member 238 matches all 404 bytes; Route 222 member 481 matches all 691 bytes.
-- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-dray.json` and `.toolchain/tmp/target-vs-current-fullrom-after-dray.json`.
+- Latest US Rev 0 build after Route 215 Honey Tree script work: SHA-1 `89d528d4bda610f0a2d2e6560870a0cc649dd5cf`. The full build succeeded. Fresh changed-NARC audit is 6,402/6,492 (**98.61%**); 90 valid members differ and 32 unavailable target entries are excluded. Route 215 script member 468 remains 680 bytes vs. 705 target bytes.
+- The Honey Tree verifier passes 20/20 target maps. This percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route215.json` and `.toolchain/tmp/target-vs-current-fullrom-after-route215.json`.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest implementation audit

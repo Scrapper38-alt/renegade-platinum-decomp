@@ -1004,3 +1004,7 @@ Script NARC member 285 matches all 548 target bytes. Buck's follow, departure, a
 ## Pokémon Mansion Maid’s Room
 
 Script NARC member 455 matches all 361 target bytes, including target handler order, duplicated freed-maid dialogue, party-healing bed flow, and Jigglypuff sound sequence. Event member 355 matches the target byte-for-byte. Runtime behavior remains untested. Latest ROM SHA-1: `a0eeab37efd3c4784742bba394a97dc0f06d5bdb`.
+
+## Route 215 Honey Tree script reconstruction
+
+The Route 215 Honey Tree species roll now uses a native helper call and preserves target weights: Aipom three rolls, Vigoroth two, Metapod two, Kakuna two, and Munchlax one. Jogger state handlers are ordered after the Honey Tree branches. The Honey Tree verifier passes 20/20 maps. Script NARC member 468 is not yet byte-exact (680 rebuilt bytes vs. 705 target bytes). Full US Rev 0 build SHA-1: `89d528d4bda610f0a2d2e6560870a0cc649dd5cf`. Changed-NARC identity remains 6,402/6,492 (**98.61%**), with 90 mismatches and 32 unavailable target entries excluded. This scoped metric is not overall implementation completion. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM7 matches while ARM9 and overlays differ, and the target is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route215.json` and `.toolchain/tmp/target-vs-current-fullrom-after-route215.json`.

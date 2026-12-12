@@ -1644,3 +1644,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Reordered the six script handlers so the emitted `ScriptEntry` relative pointers now match the target exactly: `0x18`, `0x21`, `0x6A`, `0xB5`, `0x06`, `0xBE`. Giratina's battle level is 70.
 - Full US Rev 0 build succeeded; SHA-1: `22f01088d781ca8a0664cbb41a9fd8aca200c00c`. Script member 291 is still non-identical (392 rebuilt bytes vs. 430 target bytes), so NARC identity remains **6,375/6,492 (98.20%)** with 117 mismatches and 32 unavailable target entries excluded. Remaining differences are in helper layout/content.
 - Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ and target is US Rev 1 while build is US Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-giratina-layout.json`, `.toolchain/tmp/target-vs-current-fullrom-after-giratina-layout.json`.
+
+## Latest batch: Route 215 Honey Tree script reconstruction
+
+- Replaced the inline ten-species roll with a native helper call, retaining target species weights (Aipom ×3, Vigoroth ×2, Metapod ×2, Kakuna ×2, Munchlax ×1). Reordered the Jogger state handlers to follow the target transition branches.
+- The Honey Tree verifier passes 20/20 target maps. Script NARC member 468 remains unresolved: rebuilt size 680 bytes vs. 705 target bytes; the member is still among the NARC mismatches.
+- Full US Rev 0 build succeeded; SHA-1: `89d528d4bda610f0a2d2e6560870a0cc649dd5cf`. Fresh changed-NARC identity remains **6,402/6,492 (98.61%)**, with 90 mismatches and 32 unavailable target entries excluded. This is a byte-identity metric for comparable changed NARC payloads, not overall implementation completion.
+- Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and the target header is US Rev 1 while the build is US Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route215.json`, `.toolchain/tmp/current-fullrom-after-route215.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-route215.json`.

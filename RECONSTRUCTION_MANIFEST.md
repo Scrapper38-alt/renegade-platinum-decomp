@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full US Rev 0 build after exact Jubilife TV 1F script reconstruction: SHA-1 `3ab0b92dfe747b0abd14941fed64ba5c8f5e5819`. Changed-NARC identity is 6,383/6,492 (**98.32%**); 109 comparable members differ and 32 invalid/unavailable target indices are excluded. Script member 11 matches all 778 target bytes. This scoped metric covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0, and runtime/save compatibility remain unverified. Reports: `.toolchain/tmp/narc-coverage-after-jubilife-tv1f-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-jubilife-tv1f-exact.json`.
+Latest full US Rev 0 build after exact Jubilife City Pokémon Center script reconstruction: SHA-1 `0b1843f903d37459e5935d0121407317bb2cb163`. Changed-NARC identity is 6,384/6,492 (**98.34%**); 108 comparable members differ and 32 invalid/unavailable target indices are excluded. Script member 5 matches all 1,196 target bytes. This scoped metric covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0, and runtime/save compatibility remain unverified. Reports: `.toolchain/tmp/narc-coverage-after-jubilife-pokecenter-starters-migration-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-jubilife-pokecenter-starters-migration-exact.json`.
 
 ## Fullmoon Island Latias/Latios event
 
@@ -32,7 +32,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | `fielddata/land_data/land_data.narc` | 16125840 | 16125838 | 0 / 666 | Not implemented; semantic comparison pending |
 | `fielddata/mapmatrix/map_matrix.narc` | 13052 | 13049 | 0 / 289 | Not implemented; semantic comparison pending |
 | `fielddata/pokemon_trade/fld_trade.narc` | 404 | 404 | 0 / 4 | Four Renegade trade records imported into native JSON and byte-exact |
-| `fielddata/script/scr_seq.narc` | 304476 | 363165 | 109 / 215 target-changed script members remain different in the latest member audit | Multiple native scripts reconstructed; broad script differences remain. Jubilife TV 1F member 11 now matches 778/778 bytes after aligning event entry ordering, lottery branches, and Facade gift behavior. |
+| `fielddata/script/scr_seq.narc` | 304476 | 363165 | 108 / 215 target-changed script members remain different in the latest member audit | Multiple native scripts reconstructed; broad script differences remain. Jubilife City Pokémon Center member 5 now matches 1196/1196 bytes; Jubilife TV 1F member 11 also matches 778/778 bytes. |
 | `itemtool/itemdata/item_icon.narc` | 399952 | 399752 | 20 / 711 | Ten replaced icon pixels and palettes match; NARC headers/padding differ |
 | `itemtool/itemdata/pl_item_data.narc` | 19676 | 19676 | 0 / 446 | All item records match target byte-for-byte |
 | `msgdata/pl_msg.narc` | 4351320 | 4616426 | 224 / 724 | Not implemented; semantic comparison pending |

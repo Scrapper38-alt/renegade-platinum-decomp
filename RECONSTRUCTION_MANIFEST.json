@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "3bc331c70adbbb0a1c9f1168ed90ef116b4f72d6",
-      "build": "Latest full US Rev 0 build after exact Route 206 Honey Tree script reconstruction; script member 435 matches the target."
+      "sha1": "0b1843f903d37459e5935d0121407317bb2cb163",
+      "build": "Latest full US Rev 0 build after exact Jubilife City Pokémon Center script reconstruction; script member 5 matches the target."
     }
   },
   "categories": [
@@ -522,55 +522,55 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "3ab0b92dfe747b0abd14941fed64ba5c8f5e5819",
+    "rom_sha1": "0b1843f903d37459e5935d0121407317bb2cb163",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-jubilife-tv1f-exact.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-jubilife-pokecenter-starters-migration-exact.json",
     "compared_members": 6492,
-    "matched_members": 6383,
-    "mismatched_members": 109,
+    "matched_members": 6384,
+    "mismatched_members": 108,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 98.32,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-jubilife-tv1f-exact.json",
-    "note": "Fresh full US Rev 0 build and three-way NARC audit after exact Jubilife TV 1F script reconstruction. 6,383/6,492 comparable changed NARC payloads match byte-for-byte (98.32%); 109 differ and 32 invalid/unavailable target indices are excluded. Script member 11 matches all 778 bytes. This scoped metric is not whole-ROM identity or total game completion. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0, and runtime/save compatibility remain unverified."
+    "percent": 98.34,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-jubilife-pokecenter-starters-migration-exact.json",
+    "note": "Fresh full US Rev 0 build and three-way NARC audit after exact Jubilife City Pokémon Center script reconstruction. 6,384/6,492 comparable changed NARC payloads match byte-for-byte (98.34%); 108 differ and 32 invalid/unavailable target indices are excluded. Script member 5 matches all 1,196 bytes. This scoped metric is not whole-ROM identity or total game completion. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0, and runtime/save compatibility remain unverified."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Jubilife TV 1F script reconstruction.",
-    "matched_members": 6383,
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Jubilife City Pokémon Center script reconstruction.",
+    "matched_members": 6384,
     "target_changed_members_compared": 6492,
-    "percent": 98.32,
-    "mismatched_members": 109,
+    "percent": 98.34,
+    "mismatched_members": 108,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 109 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 108 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Jubilife TV 1F lottery and Facade scripts exact reconstruction",
+    "name": "Jubilife City Pokémon Center starter reporter and save migration exact reconstruction",
     "source_files": [
-      "res/field/maps/jubilife_tv_1f/scripts.s"
+      "res/field/maps/jubilife_city_pokecenter_1f/scripts.s"
     ],
-    "script_archive_member": 11,
-    "target_member_bytes": 778,
-    "rebuilt_member_bytes": 778,
+    "script_archive_member": 5,
+    "target_member_bytes": 1196,
+    "rebuilt_member_bytes": 1196,
     "member_payload_byte_identical": true,
     "full_rom_build": true,
-    "full_rom_sha1": "3ab0b92dfe747b0abd14941fed64ba5c8f5e5819",
+    "full_rom_sha1": "0b1843f903d37459e5935d0121407317bb2cb163",
     "narc_identity": {
-      "matched_members": 6383,
+      "matched_members": 6384,
       "compared_members": 6492,
-      "percent": 98.32,
-      "mismatched_members": 109,
+      "percent": 98.34,
+      "mismatched_members": 108,
       "unavailable_target_indices_excluded": 32
     },
-    "audit": ".toolchain/tmp/narc-coverage-after-jubilife-tv1f-exact.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-jubilife-tv1f-exact.json",
+    "audit": ".toolchain/tmp/narc-coverage-after-jubilife-pokecenter-starters-migration-exact.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-jubilife-pokecenter-starters-migration-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Matched the target script layout and lottery flow exactly, including its no-match branch. The TM42 Facade gift now follows the target without a bag-capacity rejection and sets its event flag after the explanatory dialogue closes. Script member 11 matches all 778 target bytes.",
-      "The 98.32% score counts only valid comparable members in target-changed NARCs; it does not mean the complete ROM or game is 98.32% reconstructed. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ. Runtime and save compatibility remain untested."
+      "Matched the target script layout for the reporter quiz, the Squirtle/Charmander/Bulbasaur gift paths, and legacy save migration. Script member 5 matches all 1,196 target bytes.",
+      "The 98.34% score counts only valid comparable members in target-changed NARCs; it does not mean the complete ROM or game is 98.34% reconstructed. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ. Runtime and save compatibility remain untested."
     ]
   },
   "latest_trainer_tail_batch": {

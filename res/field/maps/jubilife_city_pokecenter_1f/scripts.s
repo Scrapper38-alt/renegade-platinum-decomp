@@ -45,165 +45,6 @@ JubilifeCityPokecenter1F_Interviewer:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, JubilifeCityPokecenter1F_InterviewAccepted
     Message JubilifeCityPokecenter1F_Text_InterviewDeclined
-    GoTo JubilifeCityPokecenter1F_InterviewEnd
-
-JubilifeCityPokecenter1F_InterviewAccepted:
-    PlayFanfare SEQ_SLOT_ATARI_sseq
-    Message JubilifeCityPokecenter1F_Text_InterviewAccepted
-    Message JubilifeCityPokecenter1F_Text_QuestionPikachu
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, JubilifeCityPokecenter1F_WrongAnswer
-    PlaySE SEQ_SE_DP_PINPON_sseq
-    WaitSE SEQ_SE_DP_PINPON_sseq
-    Message JubilifeCityPokecenter1F_Text_QuestionSaffron
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, JubilifeCityPokecenter1F_WrongAnswer
-    PlaySE SEQ_SE_DP_PINPON_sseq
-    WaitSE SEQ_SE_DP_PINPON_sseq
-    Message JubilifeCityPokecenter1F_Text_QuestionOak
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, JubilifeCityPokecenter1F_WrongAnswer
-    PlayFanfare SEQ_SLOT_OOATARI_sseq
-    Message JubilifeCityPokecenter1F_Text_QuestionTower
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, JubilifeCityPokecenter1F_WrongAnswer
-    PlaySE SEQ_SE_DP_PINPON_sseq
-    WaitSE SEQ_SE_DP_PINPON_sseq
-    Message JubilifeCityPokecenter1F_Text_QuestionBattle
-    ShowYesNoMenu VAR_RESULT
-    Message JubilifeCityPokecenter1F_Text_BattleStart
-    CloseMessage
-    WaitFanfare
-    StartTrainerBattle TRAINER_RENEGADE_1022_KAYLA
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, JubilifeCityPokecenter1F_InterviewBlackout
-    PlaySE SEQ_SE_DP_PINPON_sseq
-    WaitSE SEQ_SE_DP_PINPON_sseq
-    Message JubilifeCityPokecenter1F_Text_InterviewWon
-    WaitButton
-    CloseMessage
-    SetFlag 0x08C6
-    ReleaseAll
-    End
-
-JubilifeCityPokecenter1F_InterviewBlackout:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-JubilifeCityPokecenter1F_WrongAnswer:
-    WaitFanfare
-    PlaySE SEQ_SE_DP_BOX03_sseq
-    WaitSE SEQ_SE_DP_BOX03_sseq
-    Message JubilifeCityPokecenter1F_Text_WrongAnswer
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-JubilifeCityPokecenter1F_GiveBulbasaur:
-    Message JubilifeCityPokecenter1F_Text_GiftIntro
-    Message JubilifeCityPokecenter1F_Text_BulbasaurPokedex
-    GetPartyCount VAR_0x8000
-    GoToIfGe VAR_0x8000, 6, JubilifeCityPokecenter1F_PartyFull
-    BufferPlayerName 0
-    PlayFanfare SEQ_FANFA4_sseq
-    Message JubilifeCityPokecenter1F_Text_ReceivedBulbasaur
-    WaitFanfare
-    GivePokemon SPECIES_BULBASAUR, 5, ITEM_MIRACLE_SEED, VAR_RESULT
-    GoTo JubilifeCityPokecenter1F_AskNicknameBulbasaur
-
-JubilifeCityPokecenter1F_GiveCharmander:
-    GetPartyCount VAR_0x8000
-    Message JubilifeCityPokecenter1F_Text_CharmanderPokedex
-    GoToIfGe VAR_0x8000, 6, JubilifeCityPokecenter1F_PartyFull
-    BufferPlayerName 0
-    PlayFanfare SEQ_FANFA4_sseq
-    Message JubilifeCityPokecenter1F_Text_ReceivedCharmander
-    WaitFanfare
-    GivePokemon SPECIES_CHARMANDER, 5, ITEM_CHARCOAL, VAR_RESULT
-    GoTo JubilifeCityPokecenter1F_AskNicknameCharmander
-
-JubilifeCityPokecenter1F_GiveSquirtle:
-    GetPartyCount VAR_0x8000
-    Message JubilifeCityPokecenter1F_Text_SquirtlePokedex
-    GoToIfGe VAR_0x8000, 6, JubilifeCityPokecenter1F_PartyFull
-    BufferPlayerName 0
-    PlayFanfare SEQ_FANFA4_sseq
-    Message JubilifeCityPokecenter1F_Text_ReceivedSquirtle
-    WaitFanfare
-    GivePokemon SPECIES_SQUIRTLE, 5, ITEM_MYSTIC_WATER, VAR_RESULT
-    GoTo JubilifeCityPokecenter1F_AskNicknameSquirtle
-
-JubilifeCityPokecenter1F_AskNicknameBulbasaur:
-    Message JubilifeCityPokecenter1F_Text_AskNicknameBulbasaur
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, JubilifeCityPokecenter1F_NicknameBulbasaur
-    CloseMessage
-    GoTo JubilifeCityPokecenter1F_AfterNicknameBulbasaur
-JubilifeCityPokecenter1F_NicknameBulbasaur:
-    CloseMessage
-    Call JubilifeCityPokecenter1F_NicknamePokemon
-JubilifeCityPokecenter1F_AfterNicknameBulbasaur:
-    SetFlag 0x0903
-    GoTo JubilifeCityPokecenter1F_GiveCharmander
-
-JubilifeCityPokecenter1F_AskNicknameCharmander:
-    Message JubilifeCityPokecenter1F_Text_AskNicknameCharmander
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, JubilifeCityPokecenter1F_NicknameCharmander
-    CloseMessage
-    GoTo JubilifeCityPokecenter1F_AfterNicknameCharmander
-JubilifeCityPokecenter1F_NicknameCharmander:
-    CloseMessage
-    Call JubilifeCityPokecenter1F_NicknamePokemon
-JubilifeCityPokecenter1F_AfterNicknameCharmander:
-    SetFlag 0x0904
-    GoTo JubilifeCityPokecenter1F_GiveSquirtle
-
-JubilifeCityPokecenter1F_AskNicknameSquirtle:
-    Message JubilifeCityPokecenter1F_Text_AskNicknameSquirtle
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, JubilifeCityPokecenter1F_NicknameSquirtle
-    CloseMessage
-    GoTo JubilifeCityPokecenter1F_AfterNicknameSquirtle
-JubilifeCityPokecenter1F_NicknameSquirtle:
-    CloseMessage
-    Call JubilifeCityPokecenter1F_NicknamePokemon
-JubilifeCityPokecenter1F_AfterNicknameSquirtle:
-    GoTo JubilifeCityPokecenter1F_FinishStarterGifts
-
-JubilifeCityPokecenter1F_NicknamePokemon:
-    GetPartyCount VAR_0x8001
-    SubVar VAR_0x8001, 1
-    FadeScreenOut
-    WaitFadeScreen
-    OpenPokemonNamingScreen VAR_0x8001, VAR_RESULT
-    CallIfNe VAR_RESULT, 1, JubilifeCityPokecenter1F_RecordNickname
-    FadeScreenIn
-    WaitFadeScreen
-    Return
-
-JubilifeCityPokecenter1F_RecordNickname:
-    IncrementGameRecord RECORD_POKEMON_NICKNAMED
-    Return
-
-JubilifeCityPokecenter1F_FinishStarterGifts:
-    Message JubilifeCityPokecenter1F_Text_CameramanFarewell
-    CloseMessage
-    FadeScreenOut
-    WaitFadeScreen
-    SetFlag FLAG_UNK_0x0A16
-    RemoveObject LOCALID_JUBILIFE_REPORTER
-    RemoveObject LOCALID_JUBILIFE_CAMERAMAN
-    FadeScreenIn
-    WaitFadeScreen
-    ReleaseAll
-    End
-
-JubilifeCityPokecenter1F_PartyFull:
-    Message JubilifeCityPokecenter1F_Text_PartyFull
-JubilifeCityPokecenter1F_InterviewEnd:
     WaitButton
     CloseMessage
     ReleaseAll
@@ -231,6 +72,107 @@ JubilifeCityPokecenter1F_MigrateSave:
     WaitSE SEQ_SE_DP_KAIDAN2_sseq
     FadeScreenIn
     WaitFadeScreen
+    ReleaseAll
+    End
+
+JubilifeCityPokecenter1F_GiveSquirtle:
+    Message JubilifeCityPokecenter1F_Text_SquirtlePokedex
+    GetPartyCount VAR_RESULT
+    GoToIfGe VAR_RESULT, 6, JubilifeCityPokecenter1F_PartyFull
+    PlayFanfare SEQ_FANFA4_sseq
+    Message JubilifeCityPokecenter1F_Text_ReceivedSquirtle
+    WaitFanfare
+    GivePokemon SPECIES_SQUIRTLE, 5, ITEM_MYSTIC_WATER, VAR_RESULT
+    Message JubilifeCityPokecenter1F_Text_AskNicknameSquirtle
+    ShowYesNoMenu VAR_RESULT
+    CloseMessage
+    CompareVarToValue VAR_RESULT, MENU_YES
+    CallIf 1, JubilifeCityPokecenter1F_NicknamePokemon
+    Message JubilifeCityPokecenter1F_Text_CameramanFarewell
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    SetFlag FLAG_UNK_0x0A16
+    RemoveObject LOCALID_JUBILIFE_CAMERAMAN
+    RemoveObject LOCALID_JUBILIFE_REPORTER
+    WaitTime 10, VAR_0x800C
+    FadeScreenIn
+    WaitFadeScreen
+    ReleaseAll
+    End
+
+JubilifeCityPokecenter1F_GiveCharmander:
+    Message JubilifeCityPokecenter1F_Text_CharmanderPokedex
+    GetPartyCount VAR_RESULT
+    GoToIfGe VAR_RESULT, 6, JubilifeCityPokecenter1F_PartyFull
+    PlayFanfare SEQ_FANFA4_sseq
+    Message JubilifeCityPokecenter1F_Text_ReceivedCharmander
+    WaitFanfare
+    GivePokemon SPECIES_CHARMANDER, 5, ITEM_CHARCOAL, VAR_RESULT
+    Message JubilifeCityPokecenter1F_Text_AskNicknameCharmander
+    ShowYesNoMenu VAR_RESULT
+    CloseMessage
+    CompareVarToValue VAR_RESULT, MENU_YES
+    CallIf 1, JubilifeCityPokecenter1F_NicknamePokemon
+    SetFlag 0x0904
+    GoTo JubilifeCityPokecenter1F_GiveSquirtle
+
+JubilifeCityPokecenter1F_GiveBulbasaur:
+    Message JubilifeCityPokecenter1F_Text_GiftIntro
+    Message JubilifeCityPokecenter1F_Text_BulbasaurPokedex
+    GetPartyCount VAR_RESULT
+    GoToIfGe VAR_RESULT, 6, JubilifeCityPokecenter1F_PartyFull
+    BufferPlayerName 0
+    PlayFanfare SEQ_FANFA4_sseq
+    Message JubilifeCityPokecenter1F_Text_ReceivedBulbasaur
+    WaitFanfare
+    GivePokemon SPECIES_BULBASAUR, 5, ITEM_MIRACLE_SEED, VAR_RESULT
+    Message JubilifeCityPokecenter1F_Text_AskNicknameBulbasaur
+    ShowYesNoMenu VAR_RESULT
+    CloseMessage
+    CompareVarToValue VAR_RESULT, MENU_YES
+    CallIf 1, JubilifeCityPokecenter1F_NicknamePokemon
+    SetFlag 0x0903
+    GoTo JubilifeCityPokecenter1F_GiveCharmander
+
+JubilifeCityPokecenter1F_InterviewAccepted:
+    PlayFanfare SEQ_SLOT_ATARI_sseq
+    Message JubilifeCityPokecenter1F_Text_InterviewAccepted
+    Message JubilifeCityPokecenter1F_Text_QuestionPikachu
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, JubilifeCityPokecenter1F_WrongAnswer
+    PlaySE SEQ_SE_DP_PINPON_sseq
+    WaitSE SEQ_SE_DP_PINPON_sseq
+    Message JubilifeCityPokecenter1F_Text_QuestionSaffron
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, JubilifeCityPokecenter1F_WrongAnswer
+    PlaySE SEQ_SE_DP_PINPON_sseq
+    WaitSE SEQ_SE_DP_PINPON_sseq
+    Message JubilifeCityPokecenter1F_Text_QuestionOak
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, JubilifeCityPokecenter1F_WrongAnswer
+    PlaySE SEQ_SE_DP_PINPON_sseq
+    WaitSE SEQ_SE_DP_PINPON_sseq
+    PlayFanfare SEQ_SLOT_OOATARI_sseq
+    Message JubilifeCityPokecenter1F_Text_QuestionTower
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, JubilifeCityPokecenter1F_WrongAnswer
+    PlaySE SEQ_SE_DP_PINPON_sseq
+    WaitSE SEQ_SE_DP_PINPON_sseq
+    Message JubilifeCityPokecenter1F_Text_QuestionBattle
+    ShowYesNoMenu VAR_RESULT
+    Message JubilifeCityPokecenter1F_Text_BattleStart
+    CloseMessage
+    WaitFanfare
+    StartTrainerBattle TRAINER_RENEGADE_1022_KAYLA
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, JubilifeCityPokecenter1F_InterviewBlackout
+    PlaySE SEQ_SE_DP_PINPON_sseq
+    WaitSE SEQ_SE_DP_PINPON_sseq
+    Message JubilifeCityPokecenter1F_Text_InterviewWon
+    WaitButton
+    CloseMessage
+    SetFlag 0x08C6
     ReleaseAll
     End
 
@@ -268,6 +210,39 @@ JubilifeCityPokecenter1F_MigrationChecks:
     CheckFlag 0x0A3D
     CallIf 1, JubilifeCityPokecenter1F_Migration_049C
     Return
+
+JubilifeCityPokecenter1F_PartyFull:
+    Message JubilifeCityPokecenter1F_Text_PartyFull
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+JubilifeCityPokecenter1F_NicknamePokemon:
+    GetPartyCount 0x4000
+    SubVar 0x4000, 1
+    FadeScreenOut
+    WaitFadeScreen
+    OpenPokemonNamingScreen 0x4000, VAR_RESULT
+    CallIfNe VAR_RESULT, 1, JubilifeCityPokecenter1F_RecordNickname
+    FadeScreenIn
+    WaitFadeScreen
+    Return
+
+JubilifeCityPokecenter1F_WrongAnswer:
+    WaitFanfare
+    PlaySE SEQ_SE_DP_BOX03_sseq
+    WaitSE SEQ_SE_DP_BOX03_sseq
+    Message JubilifeCityPokecenter1F_Text_WrongAnswer
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+JubilifeCityPokecenter1F_InterviewBlackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
 
 JubilifeCityPokecenter1F_Migration_03F3:
     SetVar 0x40EC, 1
@@ -336,6 +311,10 @@ JubilifeCityPokecenter1F_Migration_0494:
 
 JubilifeCityPokecenter1F_Migration_049C:
     SetVar 0x4036, 6
+    Return
+
+JubilifeCityPokecenter1F_RecordNickname:
+    IncrementGameRecord RECORD_POKEMON_NICKNAMED
     Return
 
 JubilifeCityPokecenter1F_Migration_End:

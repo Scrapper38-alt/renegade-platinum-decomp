@@ -1,3 +1,8 @@
+## Latest batch: Jubilife City Pokémon Center starter reporter and save migration exact reconstruction
+
+- Reordered the script entry layout to the target, matched the Squirtle/Charmander/Bulbasaur reporter quiz and gift paths, corrected party-count and nickname variables, and aligned the legacy save migration handler. Script NARC member 5 matches the target byte-for-byte (**1196/1196 bytes**).
+- Full US Rev 0 build succeeded; SHA-1 `0b1843f903d37459e5935d0121407317bb2cb163`. Changed-NARC identity is **6,384/6,492 (98.34%)**; 108 comparable members differ and 32 unavailable target entries are excluded. This is only comparable changed NARC payload identity, not overall implementation completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-jubilife-pokecenter-starters-migration-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-jubilife-pokecenter-starters-migration-exact.json`.
+
 ## Latest batch: Jubilife TV 1F lottery and Facade scripts exact reconstruction
 
 - Reordered Jubilife TV’s native script handlers to the target entry layout, retained the target’s duplicate records NPC message block, removed the target-absent bag-capacity check from the Facade gift, matched the gift flag timing and corrected the lottery no-match branch. Script NARC member 11 now matches **778/778 bytes**.

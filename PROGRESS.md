@@ -1,3 +1,9 @@
+## Latest batch: Stark Mountain Room 2 exact script reconstruction
+
+- Reordered Buck's event handlers and movement routines, removed unused movement blocks and unreachable terminators, and matched all six entry pointers to target offsets. Script NARC member 285 now matches all **548/548 bytes**.
+- Full US Rev 0 ROM build succeeded; SHA-1: `6c52573d0aaf40167ed1601b19499866418bf24b`. Fresh changed-NARC identity is **6,388/6,492 (98.40%)**; 104 valid members differ and 32 unavailable target entries are excluded. This measures comparable target-changed NARC payloads only, not whole-ROM identity or total game completion.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target is US Rev 1 and build is US Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-stark-mountain-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-stark-mountain-exact.json`.
+
 ## Latest batch: Oreburgh City Pokémon Center Reporter exact reconstruction
 
 - Rebuilt the interviewer, quiz, Helen battle, starter gift sequence, and nickname helper to match target script NARC member 53 byte-for-byte (**1054/1054 bytes**).

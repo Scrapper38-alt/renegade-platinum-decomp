@@ -2,10 +2,10 @@
 
 ## Current status
 
-- Latest full US Rev 0 build after exact reconstruction of Oreburgh City Pokémon Center Reporter script member 53: SHA-1 `e0351d9987de15475885ca8dafea735c61bf561a`. Fresh changed-NARC audit: 6,387/6,492 (**98.38%**); 105 valid members differ and 32 unavailable target entries are excluded. Member 53 matches all 1,054 target bytes.
-- This percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still has 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-oreburgh-reporter-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-reporter-exact.json`.
+- Latest full US Rev 0 build after exact reconstruction of Stark Mountain Room 2 script member 285: SHA-1 `6c52573d0aaf40167ed1601b19499866418bf24b`. Fresh changed-NARC audit: 6,388/6,492 (**98.40%**); 104 valid members differ and 32 unavailable target entries are excluded. Stark Mountain member 285 matches all 548 target bytes; Oreburgh Reporter member 53 remains exact at 1,054 bytes.
+- This percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still has 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-stark-mountain-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-stark-mountain-exact.json`.
 
-- The current US Rev 0 ROM builds successfully; SHA-1: `e0351d9987de15475885ca8dafea735c61bf561a`. The Renegade reference is US Rev 1, SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain untested.
+- The current US Rev 0 ROM builds successfully; SHA-1: `6c52573d0aaf40167ed1601b19499866418bf24b`. The Renegade reference is US Rev 1, SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain untested.
 - Focused validation: `verify_honey_trees.py` reports 20/20 checked honey trees match reference values and built triggers.
 
 ## Latest implementation audit
@@ -1145,3 +1145,11 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Fresh changed-NARC identity: **6,387/6,492 (98.38%)**; 105 valid members differ and 32 unavailable target entries are excluded.
 - Oreburgh Reporter script member 53 matches all 1,054 target bytes. Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; runtime and save compatibility are untested.
 - Audits: `.toolchain/tmp/narc-coverage-after-oreburgh-reporter-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-reporter-exact.json`.
+
+
+## Latest full-ROM validation: Stark Mountain Room 2 exact script
+
+- Full US Rev 0 build succeeded; SHA-1: `6c52573d0aaf40167ed1601b19499866418bf24b`.
+- Fresh changed-NARC identity: **6,388/6,492 (98.40%)**; 104 valid members differ and 32 unavailable target entries are excluded.
+- Stark Mountain Room 2 script member 285 matches all 548 target bytes, including all six entry pointers and movement data. Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; runtime and save compatibility are untested.
+- Audits: `.toolchain/tmp/narc-coverage-after-stark-mountain-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-stark-mountain-exact.json`.

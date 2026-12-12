@@ -15,10 +15,6 @@ StarkMountainRoom2_OnTransition:
     GoToIfLt VAR_STARK_MOUNTAIN_ROOM_2_FOLLOWER_BUCK_STATE, 2, StarkMountainRoom2_ResetFollowerBuckState
     End
 
-StarkMountainRoom2_ResetFollowerBuckState:
-    SetVar VAR_STARK_MOUNTAIN_ROOM_2_FOLLOWER_BUCK_STATE, 0
-    End
-
 StarkMountainRoom2_CoordEvent_BuckStartFollowing:
     LockAll
     SetPlayerBike FALSE
@@ -39,8 +35,41 @@ StarkMountainRoom2_CoordEvent_BuckStartFollowing:
     ReleaseAll
     End
 
-StarkMountainRoom2_Unused:
-    Return
+StarkMountainRoom2_CoordEvent_PlayerLeaveBuck:
+    LockAll
+    ApplyMovement LOCALID_BUCK, StarkMountainRoom2_Movement_BuckWalkOnSpotSouth2
+    ApplyMovement LOCALID_PLAYER, StarkMountainRoom2_Movement_PlayerWalkOnSpotNorth
+    WaitMovement
+    Message StarkMountainRoom2_Text_IllStickAround
+    CloseMessage
+    SetVar VAR_STARK_MOUNTAIN_ROOM_2_FOLLOWER_BUCK_STATE, 0
+    ClearHasPartner
+    SetMovementType LOCALID_BUCK, MOVEMENT_TYPE_LOOK_SOUTH
+    ApplyMovement LOCALID_BUCK, StarkMountainRoom2_Movement_BuckWalkNorth
+    WaitMovement
+    ReleaseAll
+    End
+
+StarkMountainRoom2_CoordEvent_BuckLeavePlayer:
+    LockAll
+    ClearHasPartner
+    SetMovementType LOCALID_BUCK, MOVEMENT_TYPE_LOOK_SOUTH
+    GetPlayerDir VAR_RESULT
+    GoToIfEq VAR_RESULT, DIR_NORTH, StarkMountainRoom2_BuckWalkToRoom3EntranceNorth
+    GoTo StarkMountainRoom2_BuckWalkToRoom3Entrance
+    End
+
+StarkMountainRoom2_Dummy4:
+    NPCMessage StarkMountainRoom2_Text_Dummy6
+    End
+
+StarkMountainRoom2_Dummy5:
+    NPCMessage StarkMountainRoom2_Text_Dummy7
+    End
+
+StarkMountainRoom2_ResetFollowerBuckState:
+    SetVar VAR_STARK_MOUNTAIN_ROOM_2_FOLLOWER_BUCK_STATE, 0
+    End
 
 StarkMountainRoom2_BuckEnterStartFollowing:
     SetObjectEventPos LOCALID_BUCK, 42, 78
@@ -66,38 +95,43 @@ StarkMountainRoom2_BuckStartFollowing:
     Message StarkMountainRoom2_Text_LetsGoTogether
     Return
 
+StarkMountainRoom2_BuckWalkToRoom3EntranceNorth:
+    ApplyMovement LOCALID_BUCK, StarkMountainRoom2_Movement_BuckWalkNorthOnSpotWest
+    ApplyMovement LOCALID_PLAYER, StarkMountainRoom2_Movement_PlayerMoveAside
+    WaitMovement
+    GoTo StarkMountainRoom2_HereWeAre
+
+StarkMountainRoom2_BuckWalkToRoom3Entrance:
+    ApplyMovement LOCALID_BUCK, StarkMountainRoom2_Movement_BuckWalkWest
+    ApplyMovement LOCALID_PLAYER, StarkMountainRoom2_Movement_PlayerMoveAside
+    WaitMovement
+    GoTo StarkMountainRoom2_HereWeAre
+
+StarkMountainRoom2_HereWeAre:
+    ApplyMovement LOCALID_BUCK, StarkMountainRoom2_Movement_BuckWalkOnSpotNorthWest
+    WaitMovement
+    BufferPlayerName 0
+    Message StarkMountainRoom2_Text_HereWeAre
+    CloseMessage
+    ApplyMovement LOCALID_BUCK, StarkMountainRoom2_Movement_BuckEnterRoom3
+    WaitMovement
+    WaitSE SE_CONFIRM_sseq_3
+    PlaySE SEQ_SE_DP_KAIDAN2_sseq
+    RemoveObject LOCALID_BUCK
+    WaitSE SEQ_SE_DP_KAIDAN2_sseq
+    SetVar VAR_STARK_MOUNTAIN_ROOM_2_FOLLOWER_BUCK_STATE, 2
+    ReleaseAll
+    End
+
     .balign 4, 0
 StarkMountainRoom2_Movement_BuckEnter:
     WalkNormalNorth 8
-    EndMovement
-
-StarkMountainRoom2_Movement_Unused:
-    WalkNormalNorth
     EndMovement
 
     .balign 4, 0
 StarkMountainRoom2_Movement_PlayerWalkOnSpotSouth:
     WalkOnSpotNormalSouth
     EndMovement
-
-StarkMountainRoom2_Movement_Unused2:
-    WalkNormalNorth
-    EndMovement
-
-StarkMountainRoom2_CoordEvent_PlayerLeaveBuck:
-    LockAll
-    ApplyMovement LOCALID_BUCK, StarkMountainRoom2_Movement_BuckWalkOnSpotSouth2
-    ApplyMovement LOCALID_PLAYER, StarkMountainRoom2_Movement_PlayerWalkOnSpotNorth
-    WaitMovement
-    Message StarkMountainRoom2_Text_IllStickAround
-    CloseMessage
-    SetVar VAR_STARK_MOUNTAIN_ROOM_2_FOLLOWER_BUCK_STATE, 0
-    ClearHasPartner
-    SetMovementType LOCALID_BUCK, MOVEMENT_TYPE_LOOK_SOUTH
-    ApplyMovement LOCALID_BUCK, StarkMountainRoom2_Movement_BuckWalkNorth
-    WaitMovement
-    ReleaseAll
-    End
 
     .balign 4, 0
 StarkMountainRoom2_Movement_PlayerWalkOnSpotNorth:
@@ -118,45 +152,6 @@ StarkMountainRoom2_Movement_BuckWalkOnSpotSouth:
 StarkMountainRoom2_Movement_BuckWalkOnSpotSouth2:
     WalkOnSpotNormalSouth
     EndMovement
-
-StarkMountainRoom2_CoordEvent_BuckLeavePlayer:
-    LockAll
-    ClearHasPartner
-    SetMovementType LOCALID_BUCK, MOVEMENT_TYPE_LOOK_SOUTH
-    GetPlayerDir VAR_RESULT
-    GoToIfEq VAR_RESULT, DIR_NORTH, StarkMountainRoom2_BuckWalkToRoom3EntranceNorth
-    GoTo StarkMountainRoom2_BuckWalkToRoom3Entrance
-    End
-
-StarkMountainRoom2_BuckWalkToRoom3EntranceNorth:
-    ApplyMovement LOCALID_BUCK, StarkMountainRoom2_Movement_BuckWalkNorthOnSpotWest
-    ApplyMovement LOCALID_PLAYER, StarkMountainRoom2_Movement_PlayerMoveAside
-    WaitMovement
-    GoTo StarkMountainRoom2_HereWeAre
-    End
-
-StarkMountainRoom2_BuckWalkToRoom3Entrance:
-    ApplyMovement LOCALID_BUCK, StarkMountainRoom2_Movement_BuckWalkWest
-    ApplyMovement LOCALID_PLAYER, StarkMountainRoom2_Movement_PlayerMoveAside
-    WaitMovement
-    GoTo StarkMountainRoom2_HereWeAre
-    End
-
-StarkMountainRoom2_HereWeAre:
-    ApplyMovement LOCALID_BUCK, StarkMountainRoom2_Movement_BuckWalkOnSpotNorthWest
-    WaitMovement
-    BufferPlayerName 0
-    Message StarkMountainRoom2_Text_HereWeAre
-    CloseMessage
-    ApplyMovement LOCALID_BUCK, StarkMountainRoom2_Movement_BuckEnterRoom3
-    WaitMovement
-    WaitSE SE_CONFIRM_sseq_3
-    PlaySE SEQ_SE_DP_KAIDAN2_sseq
-    RemoveObject LOCALID_BUCK
-    WaitSE SEQ_SE_DP_KAIDAN2_sseq
-    SetVar VAR_STARK_MOUNTAIN_ROOM_2_FOLLOWER_BUCK_STATE, 2
-    ReleaseAll
-    End
 
     .balign 4, 0
 StarkMountainRoom2_Movement_PlayerMoveAside:
@@ -186,13 +181,5 @@ StarkMountainRoom2_Movement_BuckWalkOnSpotNorthWest:
 StarkMountainRoom2_Movement_BuckEnterRoom3:
     WalkNormalNorth
     EndMovement
-
-StarkMountainRoom2_Dummy4:
-    NPCMessage StarkMountainRoom2_Text_Dummy6
-    End
-
-StarkMountainRoom2_Dummy5:
-    NPCMessage StarkMountainRoom2_Text_Dummy7
-    End
 
     .balign 4, 0

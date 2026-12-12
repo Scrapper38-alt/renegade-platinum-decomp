@@ -940,3 +940,8 @@ Champion Room script NARC member 196 matches all 424 target bytes. The first Cyn
 - Scoped changed-NARC identity: **6,386/6,492 (98.37%)**; 106 valid target-changed members differ and 32 unavailable/invalid target entries are excluded. This is not a percentage of total game implementation or whole-ROM identity.
 - Whole-ROM comparison: 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility are untested.
 - Audits: `.toolchain/tmp/narc-coverage-after-route208-final.json` and `.toolchain/tmp/target-vs-current-fullrom-after-route208-current.json`.
+
+
+## Stark Mountain Room 2
+
+Script NARC member 285 matches all 548 target bytes. Buck's follow, departure, and room-transition handlers, entry pointers, and movement routines follow the target layout. Runtime behavior remains untested. Latest ROM SHA-1: `6c52573d0aaf40167ed1601b19499866418bf24b`.

@@ -7,6 +7,7 @@
     ScriptEntry NewmoonIslandForest_OnTransition
     ScriptEntry NewmoonIslandForest_OnLoad
     ScriptEntry NewmoonIslandForest_Darkrai
+    ScriptEntry NewmoonIslandForest_Empty
     ScriptEntryEnd
 
 NewmoonIslandForest_OnTransition:
@@ -14,24 +15,12 @@ NewmoonIslandForest_OnTransition:
     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, NewmoonIslandForest_HideDarkrai
     CheckItem ITEM_MEMBER_CARD, 1, VAR_MAP_LOCAL_0x00
     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, NewmoonIslandForest_HideDarkrai
-    CheckDistributionEvent DISTRIBUTION_EVENT_DARKRAI, VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, NewmoonIslandForest_HideDarkrai
     GoToIfSet FLAG_CAUGHT_DARKRAI, NewmoonIslandForest_HideDarkrai
     ClearFlag FLAG_HIDE_NEWMOON_ISLAND_FOREST_DARKRAI
     End
 
-NewmoonIslandForest_HideDarkrai:
-    SetFlag FLAG_HIDE_NEWMOON_ISLAND_FOREST_DARKRAI
-    End
-
 NewmoonIslandForest_OnLoad:
     GoToIfSet FLAG_MAP_LOCAL_REMOVE_OBJECT, NewmoonIslandForest_RemoveDarkrai
-    End
-
-NewmoonIslandForest_RemoveDarkrai:
-    SetFlag FLAG_HIDE_NEWMOON_ISLAND_FOREST_DARKRAI
-    RemoveObject LOCALID_DARKRAI
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     End
 
 NewmoonIslandForest_Darkrai:
@@ -41,19 +30,36 @@ NewmoonIslandForest_Darkrai:
     Message NewmoonIslandForest_Text_Ellipses
     CloseMessage
     SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_DARKRAI, 50
+    StartLegendaryBattle SPECIES_DARKRAI, 68
     ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, NewmoonIslandForest_BlackOut
     CheckDidNotCapture VAR_RESULT
     GoToIfEq VAR_RESULT, TRUE, NewmoonIslandForest_DidNotCatchDarkrai
     SetFlag FLAG_CAUGHT_DARKRAI
-NewmoonIslandForest_PostDarkraiBattle:
     SetFlag FLAG_HIDE_CANALAVE_CITY_HARBOR_INN_GYM_GUIDE
     GoToIfEq VAR_DARKRAI_EVENT_STATE, 2, NewmoonIslandForest_ReturnToHarborInn
     Message NewmoonIslandForest_Text_VoiceFromSomewhere2
     WaitButton
     CloseMessage
+    ReleaseAll
+    End
+
+NewmoonIslandForest_Empty:
+    End
+
+NewmoonIslandForest_HideDarkrai:
+    SetFlag FLAG_HIDE_NEWMOON_ISLAND_FOREST_DARKRAI
+    End
+
+NewmoonIslandForest_RemoveDarkrai:
+    SetFlag FLAG_HIDE_NEWMOON_ISLAND_FOREST_DARKRAI
+    RemoveObject LOCALID_DARKRAI
+    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
+    End
+
+NewmoonIslandForest_BlackOut:
+    BlackOutFromBattle
     ReleaseAll
     End
 
@@ -83,9 +89,11 @@ NewmoonIslandForest_ReturnToHarborInn:
     ReleaseAll
     End
 
-NewmoonIslandForest_BlackOut:
-    BlackOutFromBattle
+NewmoonIslandForest_PostDarkraiBattle:
+    SetFlag FLAG_HIDE_CANALAVE_CITY_HARBOR_INN_GYM_GUIDE
+    GoToIfEq VAR_DARKRAI_EVENT_STATE, 2, NewmoonIslandForest_ReturnToHarborInn
+    Message NewmoonIslandForest_Text_VoiceFromSomewhere2
+    WaitButton
+    CloseMessage
     ReleaseAll
     End
-
-    .balign 4, 0

@@ -520,46 +520,46 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "34211364299d11fa3488db039cdc72452c105139",
+    "rom_sha1": "fe21a6988db7e1f2d8328c17f30fb4e2ff3a5442",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-pastoria-north-house.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-newmoon-darkrai.json",
     "compared_members": 6492,
-    "matched_members": 6347,
-    "mismatched_members": 145,
+    "matched_members": 6348,
+    "mismatched_members": 144,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.77,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-pastoria-north-house.json",
-    "note": "Successful full US Rev 0 build after exact Pastoria City North House script reconstruction. Scoped changed-NARC identity is 6,347/6,492 (97.77%); whole ROM remains non-identical."
+    "percent": 97.78,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-newmoon-darkrai.json",
+    "note": "Successful full US Rev 0 build after exact Newmoon Island Forest Darkrai script reconstruction. Scoped changed-NARC identity is 6,348/6,492 (97.78%); whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Pastoria City North House script reconstruction.",
-    "matched_members": 6347,
+    "scope": "Fresh full-ROM extraction and three-way member audit after Newmoon Island Forest Darkrai script reconstruction.",
+    "matched_members": 6348,
     "target_changed_members_compared": 6492,
-    "percent": 97.77,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 145 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.78,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 144 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Pastoria City North House Lapras event exact script reconstruction",
+    "name": "Newmoon Island Forest Darkrai script exact reconstruction",
     "source_files": [
-      "res/field/maps/pastoria_city_north_house/scripts.s"
+      "res/field/maps/newmoon_island_forest/scripts.s"
     ],
-    "script_archive_member": 134,
-    "script_target_bytes": 362,
-    "script_rebuilt_bytes": 362,
+    "script_archive_member": 363,
+    "script_target_bytes": 354,
+    "script_rebuilt_bytes": 354,
     "script_member_exact": true,
-    "full_rom_build_sha1": "34211364299d11fa3488db039cdc72452c105139",
+    "full_rom_build_sha1": "fe21a6988db7e1f2d8328c17f30fb4e2ff3a5442",
     "narc_comparison": {
-      "matched_members": 6347,
+      "matched_members": 6348,
       "compared_members": 6492,
-      "percent": 97.77,
-      "mismatched_members": 145
+      "percent": 97.78,
+      "mismatched_members": 144
     },
     "runtime_verified": false,
-    "summary": "Matched the Lapras gift event flag branches, explicit decline/full-party response paths, target item/gift data, and the 0x4000 naming-screen party slot variable. Script member 134 is byte-identical; runtime remains untested."
+    "summary": "Matched the National Dex and Member Card gates, Darkrai level 68 battle, caught/Darkrai hide handling, blackout and harbor return paths. Script member 363 is byte-identical; runtime remains untested."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -2796,5 +2796,21 @@
     "runtime_tested": false,
     "narc_audit": ".toolchain/tmp/narc-coverage-after-pastoria-north-house.json",
     "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-pastoria-north-house.json"
+  },
+  "latest_newmoon_island_forest_darkrai_script_exact": {
+    "script_archive_member": 363,
+    "target_bytes": 354,
+    "rebuilt_bytes": 354,
+    "member_exact": true,
+    "full_rom_sha1": "fe21a6988db7e1f2d8328c17f30fb4e2ff3a5442",
+    "narc_identity": {
+      "matched": 6348,
+      "comparable": 6492,
+      "percent": 97.78,
+      "mismatches": 144
+    },
+    "runtime_tested": false,
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-newmoon-darkrai.json",
+    "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-newmoon-darkrai.json"
   }
 }

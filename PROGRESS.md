@@ -1,3 +1,8 @@
+## Latest batch: Newmoon Island Forest Darkrai script exact reconstruction
+
+- Matched script NARC member 363 (**354/354 bytes**). The event now follows the reference National Dex and Member Card gates, starts Darkrai at level 68, and reproduces the hide/remove, blackout, capture, and Canalave Harbor Inn return paths.
+- Full US Rev 0 ROM build succeeded; SHA-1 `fe21a6988db7e1f2d8328c17f30fb4e2ff3a5442`. Fresh changed-NARC identity is **6,348/6,492 (97.78%)**, with 144 valid mismatches and 32 unavailable/invalid target entries excluded. This remains a scoped NARC payload metric, not overall completion or whole-ROM identity. Whole-ROM comparison remains non-identical: 20 changed named paths and 304 FAT entries. Runtime remains untested. Audits: `.toolchain/tmp/narc-coverage-after-newmoon-darkrai.json` and `.toolchain/tmp/target-vs-current-fullrom-after-newmoon-darkrai.json`.
+
 ## Latest batch: Pastoria City North House Lapras event exact script reconstruction
 
 - Matched script NARC member 134 (**362/362 bytes**), including the Lapras gift flags, separate decline/full-party response paths, target gift parameters, and party naming slot variable.

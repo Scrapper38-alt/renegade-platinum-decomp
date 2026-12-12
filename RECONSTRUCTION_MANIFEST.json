@@ -522,55 +522,55 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "0146ecee9ce6b89c16724fbe9e73af8192e23d6a",
+    "rom_sha1": "ed739a1b7c68222a28712768a29745692228d40b",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-aaron-random-teams-exact.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-lucian-random-teams-solaceon.json",
     "compared_members": 6492,
-    "matched_members": 6381,
-    "mismatched_members": 111,
+    "matched_members": 6382,
+    "mismatched_members": 110,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 98.29,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-aaron-random-teams-exact.json",
-    "note": "Fresh full US Rev 0 build and three-way NARC audit after exact Aaron randomized-team script reconstruction. 6,381/6,492 comparable changed NARC payloads match byte-for-byte (98.29%); 111 differ and 32 invalid/unavailable target indices are excluded. Script member 188 matches all 308 bytes. This scoped metric is not whole-ROM identity or total game completion. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0, and runtime/save compatibility remain unverified."
+    "percent": 98.31,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-lucian-random-teams-solaceon.json",
+    "note": "Fresh full US Rev 0 build and three-way NARC audit after exact Lucian random-team and Solaceon-intro reconstruction. 6,382/6,492 comparable changed NARC payloads match byte-for-byte (98.31%); 110 differ and 32 invalid/unavailable target indices are excluded. Script member 194 matches all 340 bytes. This scoped metric is not whole-ROM identity or total game completion. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0, and runtime/save compatibility remain unverified."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Aaron randomized-team script reconstruction.",
-    "matched_members": 6381,
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Lucian random-team and Solaceon-intro reconstruction.",
+    "matched_members": 6382,
     "target_changed_members_compared": 6492,
-    "percent": 98.29,
-    "mismatched_members": 111,
+    "percent": 98.31,
+    "mismatched_members": 110,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 111 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 110 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Elite Four Aaron randomized team script exact reconstruction",
+    "name": "Elite Four Lucian random teams and Solaceon intro exact reconstruction",
     "source_files": [
-      "res/field/maps/pokemon_league_aaron_room/scripts.s"
+      "res/field/maps/pokemon_league_lucian_room/scripts.s"
     ],
-    "script_archive_member": 188,
-    "target_member_bytes": 308,
-    "rebuilt_member_bytes": 308,
+    "script_archive_member": 194,
+    "target_member_bytes": 340,
+    "rebuilt_member_bytes": 340,
     "member_payload_byte_identical": true,
     "full_rom_build": true,
-    "full_rom_sha1": "0146ecee9ce6b89c16724fbe9e73af8192e23d6a",
+    "full_rom_sha1": "ed739a1b7c68222a28712768a29745692228d40b",
     "narc_identity": {
-      "matched_members": 6381,
+      "matched_members": 6382,
       "compared_members": 6492,
-      "percent": 98.29,
-      "mismatched_members": 111,
+      "percent": 98.31,
+      "mismatched_members": 110,
       "unavailable_target_indices_excluded": 32
     },
-    "audit": ".toolchain/tmp/narc-coverage-after-aaron-random-teams-exact.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-aaron-random-teams-exact.json",
+    "audit": ".toolchain/tmp/narc-coverage-after-lucian-random-teams-solaceon.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-lucian-random-teams-solaceon.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Added Aaron’s target player-name intro and four-way team selection: standard Aaron and Renegade trainers 0981–0983. Preserved the Charon rematch path and aligned the room-entry, journal, helper, and movement order. Script member 188 matches all 308 target bytes.",
-      "The 98.29% score counts only valid comparable members in target-changed NARCs; it does not mean the complete ROM or game is 98.29% reconstructed. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ. Runtime and save compatibility remain untested."
+      "Added Lucian’s target introductory branch keyed by VAR_UNUSED_0x406F, set by his existing Solaceon Town meeting script, and randomized the standard battle among Lucian and Renegade trainers 0990–0992. The Charon rematch path remains and the room script layout matches. Script member 194 matches all 340 target bytes.",
+      "The 98.31% score counts only valid comparable members in target-changed NARCs; it does not mean the complete ROM or game is 98.31% reconstructed. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ. Runtime and save compatibility remain untested."
     ]
   },
   "latest_trainer_tail_batch": {

@@ -13,7 +13,10 @@ PokemonLeagueLucianRoom_Lucian:
     FacePlayer
     GoToIfSet FLAG_DEFEATED_LUCIAN, PokemonLeagueLucianRoom_LucianPostBattle
     PlayTrainerEncounterBGM TRAINER_ELITE_FOUR_LUCIAN
-    Message PokemonLeagueLucianRoom_Text_LucianIntro
+    CompareVarToValue VAR_UNUSED_0x406F, 1
+    CallIf 0, PokemonLeagueLucianRoom_LucianIntro
+    CompareVarToValue VAR_UNUSED_0x406F, 1
+    CallIf 1, PokemonLeagueLucianRoom_LucianMetInSolaceonIntro
     CloseMessage
     CallIfUnset FLAG_ARRESTED_CHARON_STARK_MOUNTAIN, PokemonLeagueLucianRoom_StartLucianBattle
     CallIfSet FLAG_ARRESTED_CHARON_STARK_MOUNTAIN, PokemonLeagueLucianRoom_StartLucianRematchBattle
@@ -30,34 +33,6 @@ PokemonLeagueLucianRoom_Lucian:
     ReleaseAll
     End
 
-PokemonLeagueLucianRoom_StartLucianBattle:
-    StartTrainerBattle TRAINER_ELITE_FOUR_LUCIAN
-    Return
-
-PokemonLeagueLucianRoom_StartLucianRematchBattle:
-    StartTrainerBattle TRAINER_ELITE_FOUR_LUCIAN_REMATCH
-    Return
-
-PokemonLeagueLucianRoom_CreateJournalEventDefeatedLucian:
-    CreateJournalEvent LOCATION_EVENT_BEAT_ELITE_FOUR_MEMBER, TRAINER_ELITE_FOUR_LUCIAN
-    Return
-
-PokemonLeagueLucianRoom_CreateJournalEventDefeatedRematchLucian:
-    CreateJournalEvent LOCATION_EVENT_BEAT_ELITE_FOUR_MEMBER, TRAINER_ELITE_FOUR_LUCIAN_REMATCH
-    Return
-
-PokemonLeagueLucianRoom_BlackOut:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-PokemonLeagueLucianRoom_LucianPostBattle:
-    Message PokemonLeagueLucianRoom_Text_LucianPostBattle
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 PokemonLeagueLucianRoom_OnFrame_EnterRoom:
     LockAll
     ApplyMovement LOCALID_PLAYER, PokemonLeagueLucianRoom_Movement_PlayerEnterRoom
@@ -68,6 +43,57 @@ PokemonLeagueLucianRoom_OnFrame_EnterRoom:
     SetVar VAR_MAP_LOCAL_0x01, 1
     ReleaseAll
     End
+
+PokemonLeagueLucianRoom_LucianPostBattle:
+    Message PokemonLeagueLucianRoom_Text_LucianPostBattle
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PokemonLeagueLucianRoom_StartLucianBattle:
+    Call PokemonLeagueLucianRoom_ChooseLucianTrainer
+    StartTrainerBattle VAR_0x8004
+    Return
+
+PokemonLeagueLucianRoom_StartLucianRematchBattle:
+    StartTrainerBattle TRAINER_ELITE_FOUR_LUCIAN_REMATCH
+    Return
+
+PokemonLeagueLucianRoom_BlackOut:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+PokemonLeagueLucianRoom_CreateJournalEventDefeatedLucian:
+    CreateJournalEvent LOCATION_EVENT_BEAT_ELITE_FOUR_MEMBER, TRAINER_ELITE_FOUR_LUCIAN
+    Return
+
+PokemonLeagueLucianRoom_CreateJournalEventDefeatedRematchLucian:
+    CreateJournalEvent LOCATION_EVENT_BEAT_ELITE_FOUR_MEMBER, TRAINER_ELITE_FOUR_LUCIAN_REMATCH
+    Return
+
+PokemonLeagueLucianRoom_ChooseLucianTrainer:
+    GetRandom VAR_RESULT, 4
+    SetVar VAR_0x8004, TRAINER_ELITE_FOUR_LUCIAN
+    GoToIfEq VAR_RESULT, 0, PokemonLeagueLucianRoom_ChooseLucianTrainerReturn
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0990_LUCIAN
+    GoToIfEq VAR_RESULT, 1, PokemonLeagueLucianRoom_ChooseLucianTrainerReturn
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0991_LUCIAN
+    GoToIfEq VAR_RESULT, 2, PokemonLeagueLucianRoom_ChooseLucianTrainerReturn
+    SetVar VAR_0x8004, TRAINER_RENEGADE_0992_LUCIAN
+    Return
+
+PokemonLeagueLucianRoom_ChooseLucianTrainerReturn:
+    Return
+
+PokemonLeagueLucianRoom_LucianIntro:
+    Message PokemonLeagueLucianRoom_Text_LucianIntro
+    Return
+
+PokemonLeagueLucianRoom_LucianMetInSolaceonIntro:
+    Message PokemonLeagueLucianRoom_Text_Imported_003
+    Return
 
     .balign 4, 0
 PokemonLeagueLucianRoom_Movement_PlayerEnterRoom:

@@ -1,3 +1,8 @@
+## Latest batch: Elite Four Lucian random teams and Solaceon intro exact reconstruction
+
+- Reconstructed Lucian’s conditional introduction using `VAR_UNUSED_0x406F`, which the Solaceon Town meeting already sets, plus the four-way standard battle selection (base Lucian or Renegade trainers 0990–0992). The rematch, room-entry, journal, helper, and movement layout match the target. Script NARC member 194 matches the target byte-for-byte (**340/340 bytes**).
+- Full US Rev 0 build succeeded; SHA-1 `ed739a1b7c68222a28712768a29745692228d40b`. Changed-NARC identity is **6,382/6,492 (98.31%)**; 110 comparable members differ and 32 malformed/unavailable target entries are excluded. This percentage covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header Rev 1 vs rebuilt Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-lucian-random-teams-solaceon.json` and `.toolchain/tmp/target-vs-current-fullrom-after-lucian-random-teams-solaceon.json`.
+
 ## Latest batch: Elite Four Aaron randomized teams exact reconstruction
 
 - Reconstructed Aaron’s target player-name intro and four-way standard battle selection (base team plus Renegade trainers 0981–0983), while preserving the Charon rematch path and matching the room-entry, journal, helper, and movement layout. Script NARC member 188 matches the target byte-for-byte (**308/308 bytes**).

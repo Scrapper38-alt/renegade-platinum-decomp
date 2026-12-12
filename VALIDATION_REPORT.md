@@ -2,9 +2,9 @@
 
 ## Current status
 
-- The latest full-ROM extraction and three-way changed-NARC audit report 6,368/6,492 comparable changed members byte-identical (**98.09%**); 124 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. All 124 remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Route 221 Honey Tree script member 478 matches all 496 target bytes.
-- The current US Rev 0 ROM builds successfully; SHA-1: `e72bb58075836a497958a636104e81fbbf063da2`. The Renegade reference is US Rev 1, SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain untested.
-- Focused validation: `verify_honey_trees.py` reports 20/20 checked honey trees match reference values and built triggers. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-route221-exact2.json` and `.toolchain/tmp/narc-coverage-after-route221-exact2.json`.
+- The latest full-ROM extraction and three-way changed-NARC audit report 6,369/6,492 comparable changed members byte-identical (**98.11%**); 123 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. All 123 remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Route 221 Honey Tree script member 478 matches all 496 target bytes; Grand Lake Route 213 Lobby script member 462 matches all 312 target bytes.
+- The current US Rev 0 ROM builds successfully; SHA-1: `fea40d77da90311f282f10a3c859391571b18c38`. The Renegade reference is US Rev 1, SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain untested.
+- Focused validation: `verify_honey_trees.py` reports 20/20 checked honey trees match reference values and built triggers. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-grand-lake-hotel-exact.json` and `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`.
 
 ## Latest implementation audit
 
@@ -1101,3 +1101,9 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Member 478 matches all 496 target bytes after matching the target's species helper, separate no-honey/cancel cleanup, and branch destinations.
 - The full US Rev 0 build succeeded with SHA-1 `e72bb58075836a497958a636104e81fbbf063da2`; changed-NARC identity is 6,368/6,492 (**98.09%**), with 124 script member mismatches remaining and 32 invalid/unavailable target entries excluded.
 - This audit measures comparable changed NARC payload bytes; it does not claim whole-ROM identity, runtime behavior, or save compatibility. Focused honey-tree verifier: 20/20.
+
+## Grand Lake Route 213 Lobby gift scripts
+
+- Script member 462 matches all 312 target bytes. It now contains both one-time evolution-item gifts and repeat-dialogue branches.
+- Full US Rev 0 build SHA-1: `fea40d77da90311f282f10a3c859391571b18c38`. Changed-NARC identity: 6,369/6,492 (**98.11%**); 123 script member mismatches remain and 32 invalid/unavailable target entries are excluded.
+- Whole-ROM identity, runtime behavior, and save compatibility remain unverified.

@@ -1398,3 +1398,11 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Full US Rev 0 build succeeded; SHA-1: `e72bb58075836a497958a636104e81fbbf063da2`.
 - Fresh changed-NARC identity is **6,368/6,492 (98.09%)**, with 124 mismatches and 32 invalid/unavailable target entries excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`.
 - `verify_honey_trees.py` reports 20/20 checked honey trees match reference values and built triggers. This is a focused check, not overall runtime validation. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-route221-exact2.json`; whole-ROM diff: `.toolchain/tmp/target-vs-current-fullrom-after-route221-exact2.json`.
+
+## Grand Lake Route 213 Lobby scripts
+
+- Restored the Electirizer and Magmarizer one-time gifts, their repeat dialogue, the target gift flags `0x08FF`/`0x0900`, and Looker's follow-up dialogue placement.
+- Script archive member 462 now matches all 312 target bytes.
+- Full US Rev 0 build succeeded; SHA-1: `fea40d77da90311f282f10a3c859391571b18c38`.
+- Fresh changed-NARC identity is **6,369/6,492 (98.11%)**, with 123 mismatches and 32 invalid/unavailable target entries excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`.
+- The percentage measures byte identity among comparable changed NARC payloads, not overall implementation completion or whole-ROM identity. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`; whole-ROM diff: `.toolchain/tmp/target-vs-current-fullrom-after-grand-lake-hotel-exact.json`.

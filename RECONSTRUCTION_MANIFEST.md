@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full US Rev 0 build SHA-1: `e72bb58075836a497958a636104e81fbbf063da2`. The fresh changed-NARC audit reports 6,368/6,492 comparable members byte-identical (**98.09%**); 124 differ and 32 invalid/unavailable target entries are excluded. This measures only NARC payload identity, not overall implementation completion or whole-ROM byte identity. All comparable changed `zone_event.narc` members match; remaining NARC mismatches are in `scr_seq.narc`. Route 221 Honey Tree script member 478 now matches all 496 target bytes. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain unverified. Reports: `.toolchain/tmp/target-vs-current-fullrom-after-route221-exact2.json` and `.toolchain/tmp/narc-coverage-after-route221-exact2.json`.
+Latest full US Rev 0 build SHA-1: `fea40d77da90311f282f10a3c859391571b18c38`. The fresh changed-NARC audit reports 6,369/6,492 comparable members byte-identical (**98.11%**); 123 differ and 32 invalid/unavailable target entries are excluded. This measures only NARC payload identity, not overall implementation completion or whole-ROM byte identity. All comparable changed `zone_event.narc` members match; remaining NARC mismatches are in `scr_seq.narc`. Route 221 Honey Tree script member 478 matches all 496 target bytes, and Route 213 Lobby script member 462 matches all 312. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain unverified. Reports: `.toolchain/tmp/target-vs-current-fullrom-after-grand-lake-hotel-exact.json` and `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`.
 
 ## Fullmoon Island Latias/Latios event
 
@@ -897,3 +897,9 @@ The newest successful US Rev 0 build is SHA-1 `976f8a2a10b7376a7176e38efc3310ac9
 - Rebuilt the target's `Call`-based species helper, separated the no-honey and cancel cleanup paths, and matched the helper return offsets and shared `End` target. Script member 478 now matches all 496 target bytes.
 - Full US Rev 0 build SHA-1: `e72bb58075836a497958a636104e81fbbf063da2`. Fresh changed-NARC identity is **6,368/6,492 (98.09%)**, with 124 mismatches and 32 invalid/unavailable target entries excluded. Every remaining comparable mismatch is in `fielddata/script/scr_seq.narc`.
 - This percentage is exact payload coverage among comparable target-changed NARC members; it is not overall game completion or whole-ROM identity. The whole ROM still differs from the US Rev 1 target. Runtime and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-route221-exact2.json`.
+
+## Grand Lake Route 213 Lobby gift scripts
+
+- Restored the target's one-time Electirizer and Magmarizer gifts, repeat dialogue, target flags `0x08FF`/`0x0900`, and Looker follow-up placement. Script member 462 matches all 312 target bytes.
+- Full US Rev 0 build SHA-1: `fea40d77da90311f282f10a3c859391571b18c38`. Changed-NARC identity is **6,369/6,492 (98.11%)**, with 123 mismatches and 32 invalid/unavailable target entries excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`.
+- This percentage is exact payload coverage among comparable target-changed NARC members; it is not overall game completion or whole-ROM identity. Runtime and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`.

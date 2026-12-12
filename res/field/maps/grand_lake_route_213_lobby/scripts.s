@@ -50,11 +50,41 @@ GrandLakeRoute213Lobby_Looker:
     End
 
 GrandLakeRoute213Lobby_BlackBelt:
-    NPCMessage GrandLakeRoute213Lobby_Text_Imported_010
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckFlag 0x08FF
+    GoToIf 1, GrandLakeRoute213Lobby_BlackBeltRepeat
+    Message GrandLakeRoute213Lobby_Text_Imported_006
+    CloseMessage
+    FacePlayer
+    Message GrandLakeRoute213Lobby_Text_Imported_007
+    SetVar VAR_0x8004, ITEM_ELECTIRIZER
+    SetVar VAR_0x8005, 1
+    CallCommonScript 2044
+    SetFlag 0x08FF
+    Message GrandLakeRoute213Lobby_Text_Imported_008
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 GrandLakeRoute213Lobby_Hiker:
-    NPCMessage GrandLakeRoute213Lobby_Text_Imported_006
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckFlag 0x0900
+    GoToIf 1, GrandLakeRoute213Lobby_HikerRepeat
+    Message GrandLakeRoute213Lobby_Text_Imported_010
+    CloseMessage
+    FacePlayer
+    Message GrandLakeRoute213Lobby_Text_Imported_011
+    SetVar VAR_0x8004, ITEM_MAGMARIZER
+    SetVar VAR_0x8005, 1
+    CallCommonScript 2044
+    SetFlag 0x0900
+    Message GrandLakeRoute213Lobby_Text_Imported_012
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 GrandLakeRoute213Lobby_IWillSearchInside:
@@ -63,6 +93,20 @@ GrandLakeRoute213Lobby_IWillSearchInside:
     Message GrandLakeRoute213Lobby_Text_BraggingIsNotNecessary
     FacePlayer
     Message GrandLakeRoute213Lobby_Text_IWillSearchInside
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+GrandLakeRoute213Lobby_BlackBeltRepeat:
+    Message GrandLakeRoute213Lobby_Text_Imported_009
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+GrandLakeRoute213Lobby_HikerRepeat:
+    Message GrandLakeRoute213Lobby_Text_Imported_013
     WaitButton
     CloseMessage
     ReleaseAll

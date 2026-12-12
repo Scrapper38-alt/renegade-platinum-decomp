@@ -1108,8 +1108,8 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Full US Rev 0 build SHA-1: `fea40d77da90311f282f10a3c859391571b18c38`. Changed-NARC identity: 6,369/6,492 (**98.11%**); 123 script member mismatches remain and 32 invalid/unavailable target entries are excluded.
 - Whole-ROM identity, runtime behavior, and save compatibility remain unverified.
 
-## Oreburgh Gate Mewtwo portal script (open)
+## Oreburgh Gate Mewtwo portal flow update
 
-- Target member 280 is 282 bytes; rebuilt member 280 is 192 bytes. No change was made in this audit, so the latest verified changed-NARC identity remains 6,369/6,492 (**98.11%**).
-- The target asks the rift yes/no question first, shows the Red Chain sequence, then checks item/flag ID 463 before opening the portal. The current source checks `ITEM_STORAGE_KEY` before the question and separately checks/removes `ITEM_RED_CHAIN`.
-- The target uses battle opcode `0x2BD` and capture-result opcode `0x2BC`; shared command-table alignment is unresolved. Runtime and save compatibility remain untested.
+- The native source now prompts first, fades the BGM, shows the invitation and Red Chain dialogue, then checks target item ID 463. Renegade Platinum renames the corresponding `ITEM_STORAGE_KEY` to Odd Invitation; the separate Red Chain check and consumption were removed. The successful path fades the portal before the Mewtwo cry and level-70 battle.
+- Full US Rev 0 ROM build succeeded with SHA-1 `ca936a5c29a84c069589248537a5f64b46c695d9`. Fresh extraction and NARC audit report 6,369/6,492 (**98.11%**); member 280 remains 192 bytes versus 282 target bytes, so exact script encoding is still open. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-flow.json`.
+- Source command indices confirm `0x2BD` is `SCRCMD_STARTLEGENDARYBATTLE` and `0x2BC` is `SCRCMD_CHECKDIDNOTCAPTURE`. Runtime and save compatibility remain untested.

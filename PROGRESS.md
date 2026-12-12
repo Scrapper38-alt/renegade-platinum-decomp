@@ -1407,9 +1407,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Fresh changed-NARC identity is **6,369/6,492 (98.11%)**, with 123 mismatches and 32 invalid/unavailable target entries excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`.
 - The percentage measures byte identity among comparable changed NARC payloads, not overall implementation completion or whole-ROM identity. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`; whole-ROM diff: `.toolchain/tmp/target-vs-current-fullrom-after-grand-lake-hotel-exact.json`.
 
-## Oreburgh Gate Mewtwo target-script audit (open)
+## Oreburgh Gate Mewtwo invitation flow
 
-- Current US Rev 0 build remains at 6,369/6,492 comparable changed NARC members (**98.11%**); this audit turn made no code change.
-- Script member 280 is 192 bytes in the build versus 282 bytes in the target. The target handler asks the rift yes/no question first, fades the BGM, shows the Red Chain sequence, waits, then checks item/flag ID 463; on success it runs the portal fade and Mewtwo sequence. The current source checks the Storage Key before the prompt and separately checks/removes the Red Chain.
-- The target battle command appears at opcode `0x2BD` and the following capture-result command at `0x2BC`; source command-index mapping must be reconciled with the target dispatch table before changing shared command IDs. This is the next source-level investigation.
-- Evidence: `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`, target and rebuilt `fielddata/script/scr_seq.narc` member 280, and the target Mewtwo script analysis recorded in this turn. Runtime and save compatibility remain untested.
+- Corrected the native event flow to ask for confirmation first, fade the BGM, play the invitation/Red Chain dialogue, and check target item ID 463 (`ITEM_STORAGE_KEY`, renamed to Odd Invitation in Renegade Platinum). Removed the incorrect separate Red Chain requirement and consumption. Added the portal fade sequence before the Mewtwo cry and battle.
+- Full US Rev 0 build succeeded; SHA-1: `ca936a5c29a84c069589248537a5f64b46c695d9`.
+- Fresh changed-NARC identity remains **6,369/6,492 (98.11%)**, with 123 mismatches and 32 unavailable target entries excluded. Script member 280 remains 192 bytes versus 282 target bytes, so exact script encoding is unresolved. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-flow.json`.
+- `0x2BD` maps to `SCRCMD_STARTLEGENDARYBATTLE` and `0x2BC` to `SCRCMD_CHECKDIDNOTCAPTURE` in the source command table; no shared opcode reassignment is needed. Runtime and save compatibility remain untested.

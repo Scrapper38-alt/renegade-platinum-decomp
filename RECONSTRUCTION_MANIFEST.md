@@ -903,3 +903,9 @@ The newest successful US Rev 0 build is SHA-1 `976f8a2a10b7376a7176e38efc3310ac9
 - Restored the target's one-time Electirizer and Magmarizer gifts, repeat dialogue, target flags `0x08FF`/`0x0900`, and Looker follow-up placement. Script member 462 matches all 312 target bytes.
 - Full US Rev 0 build SHA-1: `fea40d77da90311f282f10a3c859391571b18c38`. Changed-NARC identity is **6,369/6,492 (98.11%)**, with 123 mismatches and 32 invalid/unavailable target entries excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`.
 - This percentage is exact payload coverage among comparable target-changed NARC members; it is not overall game completion or whole-ROM identity. Runtime and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`.
+
+## Oreburgh Gate Mewtwo invitation flow
+
+- Reordered the portal event to ask first, fade the BGM, play the invitation/Red Chain dialogue, then check item ID 463 (the renamed Odd Invitation). Removed the incorrect separate Red Chain requirement and consumption; added the portal fade before the level-70 Mewtwo sequence.
+- Full US Rev 0 ROM SHA-1: `ca936a5c29a84c069589248537a5f64b46c695d9`. Changed-NARC identity remains **6,369/6,492 (98.11%)**, with 123 mismatches and 32 invalid/unavailable target entries excluded. Target script member 280 is 282 bytes; rebuilt member remains 192 bytes.
+- Opcode indices are confirmed by the source table: `0x2BD` is StartLegendaryBattle and `0x2BC` is CheckDidNotCapture. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-mewtwo-flow.json`.

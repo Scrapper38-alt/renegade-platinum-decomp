@@ -14,23 +14,24 @@ OreburghGateB1F_MewtwoPortal:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     BufferPlayerName 0
-    CheckItem ITEM_STORAGE_KEY, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, OreburghGateB1F_MewtwoPortalNoResponse
-    Message OreburghGateB1F_Text_Imported_006
-    WaitButton
     Message OreburghGateB1F_Text_Imported_001
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, OreburghGateB1F_MewtwoPortalEnd
-    CheckItem ITEM_RED_CHAIN, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, OreburghGateB1F_MewtwoPortalNoResponse
-    CloseMessage
+    FadeOutBGM 0, 10
+    Message OreburghGateB1F_Text_Imported_006
+    WaitButton
     Message OreburghGateB1F_Text_Imported_002
     WaitButton
-    RemoveItem ITEM_RED_CHAIN, 1, VAR_RESULT
+    CheckItem ITEM_STORAGE_KEY, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, OreburghGateB1F_MewtwoPortalNoResponse
     CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
     WaitTime 30, VAR_RESULT
     PlayCry SPECIES_MEWTWO
     WaitCry
+    FadeScreenIn
+    WaitFadeScreen
     Message OreburghGateB1F_Text_Imported_003
     WaitCry
     CloseMessage

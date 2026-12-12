@@ -1,3 +1,9 @@
+## Latest game-content batch: Veilstone City Northeast House
+
+- Script member 153 now matches all **178/178 target bytes**. The Porygon gift flow is replaced by the target one-time Dubious Disc gift; target offer, repeat, acceptance and decline text and the existing receipt flags match the reference.
+- Full US Rev 0 build succeeded; SHA-1: `8cd5cb520d80e20026ecb7dd5d6bf4ea6ab55373`. Overall changed-NARC identity is **6,406/6,492 (98.68%)**; 86 mismatches and 32 unavailable target entries remain excluded. Within the changed script archive, 129/215 members match (60.00%).
+- This percentage measures only byte identity among comparable changed NARC payloads, not whole-ROM identity or game completion. The full-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM9 and overlays differ, ARM7 matches, target is Rev 1 and build is Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-veilstone-disc.json`, `.toolchain/tmp/script-diagnostics-after-veilstone-disc.json`, `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-disc.json`.
+
 ## Latest script coverage diagnostic
 
 - Added `tools/renegade/audit_script_members.py` to map every target-changed script member to its source map and report differing byte counts plus common byte prefix/suffix. Its fresh script-archive report confirms 128/215 changed members exact (**59.53%** within the script archive) and 87 mismatches.

@@ -10,85 +10,51 @@ VeilstoneCityNortheastHouse_PokefanM:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfSet FLAG_RECEIVED_VEILSTONE_CITY_NORTHEAST_HOUSE_PORYGON, VeilstoneCityNortheastHouse_GalacticsBuildingBugsMe
-    GoToIfSet FLAG_TALKED_TO_VEILSTONE_CITY_NORTHEAST_HOUSE_POKEFAN_M, VeilstoneCityNortheastHouse_CanYouTakePoryon
+    GoToIfSet FLAG_RECEIVED_VEILSTONE_CITY_NORTHEAST_HOUSE_PORYGON, VeilstoneCityNortheastHouse_AfterGettingDisc
+    GoToIfSet FLAG_TALKED_TO_VEILSTONE_CITY_NORTHEAST_HOUSE_POKEFAN_M, VeilstoneCityNortheastHouse_OfferDisc
     SetFlag FLAG_TALKED_TO_VEILSTONE_CITY_NORTHEAST_HOUSE_POKEFAN_M
-    Message VeilstoneCityNortheastHouse_Text_ImNoTrainerTakePorygon
-    GoTo VeilstoneCityNortheastHouse_AcceptPorygonYesNo
-    End
+    Message VeilstoneCityNortheastHouse_Text_Imported_009
+    GoTo VeilstoneCityNortheastHouse_AskForDisc
 
-VeilstoneCityNortheastHouse_CanYouTakePoryon:
-    Message VeilstoneCityNortheastHouse_Text_CanYouTakePorygon
-    GoTo VeilstoneCityNortheastHouse_AcceptPorygonYesNo
-    End
-
-VeilstoneCityNortheastHouse_AcceptPorygonYesNo:
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, VeilstoneCityNortheastHouse_AcceptPorygon
-    GoTo VeilstoneCityNortheastHouse_DontAcceptPorygon
-    End
-
-VeilstoneCityNortheastHouse_AcceptPorygon:
-    GetPartyCount VAR_RESULT
-    GoToIfEq VAR_RESULT, 6, VeilstoneCityNortheastHouse_PartyIsFull
-    Message VeilstoneCityNortheastHouse_Text_Excellent
-    PlayFanfare SEQ_FANFA4_sseq
-    BufferPlayerName 0
-    Message VeilstoneCityNortheastHouse_Text_PlayerAcceptedThePorygon
-    WaitFanfare
-    GivePokemon SPECIES_PORYGON, 25, ITEM_NONE, VAR_RESULT
-    SetFlag FLAG_RECEIVED_VEILSTONE_CITY_NORTHEAST_HOUSE_PORYGON
-    Message VeilstoneCityNortheastHouse_Text_AskNicknamePorygon
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, VeilstoneCityNortheastHouse_NicknamePorygon
-    GoToIfEq VAR_RESULT, MENU_NO, VeilstoneCityNortheastHouse_DontNicknamePorygon
-    End
-
-VeilstoneCityNortheastHouse_NicknamePorygon:
-    CloseMessage
-    GetPartyCount VAR_MAP_LOCAL_0x00
-    SubVar VAR_MAP_LOCAL_0x00, 1
-    FadeScreenOut
-    WaitFadeScreen
-    OpenPokemonNamingScreen VAR_MAP_LOCAL_0x00, VAR_RESULT
-    CallIfNe VAR_RESULT, 1, VeilstoneCityNortheastHouse_IncrementRecordPokemonNicknamed
-    FadeScreenIn
-    WaitFadeScreen
-    ReleaseAll
-    End
-
-VeilstoneCityNortheastHouse_IncrementRecordPokemonNicknamed:
-    IncrementGameRecord RECORD_POKEMON_NICKNAMED
-    Return
-
-VeilstoneCityNortheastHouse_DontNicknamePorygon:
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneCityNortheastHouse_PartyIsFull:
-    Message VeilstoneCityNortheastHouse_Text_AlreadyWholeTeam
-    GoTo VeilstoneCityNortheastHouse_PokefanMEnd
-    End
-
-VeilstoneCityNortheastHouse_DontAcceptPorygon:
-    Message VeilstoneCityNortheastHouse_Text_IsThatSo
-    GoTo VeilstoneCityNortheastHouse_PokefanMEnd
-    End
-
-VeilstoneCityNortheastHouse_GalacticsBuildingBugsMe:
-    Message VeilstoneCityNortheastHouse_Text_GalacticsBuildingBugsMe
-    GoTo VeilstoneCityNortheastHouse_PokefanMEnd
-    End
-
-VeilstoneCityNortheastHouse_PokefanMEnd:
-    WaitButton
-    CloseMessage
-    ReleaseAll
+// This duplicate NPC block is present in the target member between the two
+// entry scripts and is not referenced by either event.
+VeilstoneCityNortheastHouse_LegacyNPCMessage:
+    NPCMessage VeilstoneCityNortheastHouse_Text_IDontUnderstandTheirIdea
     End
 
 VeilstoneCityNortheastHouse_PokefanF:
     NPCMessage VeilstoneCityNortheastHouse_Text_IDontUnderstandTheirIdea
     End
 
-    .balign 4, 0
+VeilstoneCityNortheastHouse_AfterGettingDisc:
+    Message VeilstoneCityNortheastHouse_Text_GalacticsBuildingBugsMe
+    GoTo VeilstoneCityNortheastHouse_EndInteraction
+
+VeilstoneCityNortheastHouse_OfferDisc:
+    Message VeilstoneCityNortheastHouse_Text_Imported_009
+    GoTo VeilstoneCityNortheastHouse_AskForDisc
+
+VeilstoneCityNortheastHouse_AskForDisc:
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, VeilstoneCityNortheastHouse_GiveDubiousDisc
+    GoTo VeilstoneCityNortheastHouse_DeclineDubiousDisc
+
+VeilstoneCityNortheastHouse_EndInteraction:
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneCityNortheastHouse_GiveDubiousDisc:
+    Message VeilstoneCityNortheastHouse_Text_Imported_010
+    SetVar VAR_0x8004, ITEM_DUBIOUS_DISC
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    CloseMessage
+    SetFlag FLAG_RECEIVED_VEILSTONE_CITY_NORTHEAST_HOUSE_PORYGON
+    ReleaseAll
+    End
+
+VeilstoneCityNortheastHouse_DeclineDubiousDisc:
+    Message VeilstoneCityNortheastHouse_Text_Imported_011
+    GoTo VeilstoneCityNortheastHouse_EndInteraction

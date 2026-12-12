@@ -1,3 +1,7 @@
+## Latest exact script batch: Veilstone City Northeast House
+
+Script member 153 now matches all 178 target bytes. The target gives a Dubious Disc once and uses the target offer, repeat, acceptance and decline messages. Full ROM SHA-1: `8cd5cb520d80e20026ecb7dd5d6bf4ea6ab55373`. Changed-NARC byte identity: 6,406/6,492 (98.68%), with 86 mismatches and 32 unavailable target entries excluded. This is NARC payload identity only, not whole-ROM identity or total game completion. Runtime and save compatibility remain untested.
+
 ## Latest script diagnostics
 
 `tools/renegade/audit_script_members.py` now reports changed script members by map name and byte-level difference shape. The current script archive has 128/215 comparable target-changed members exact (59.53%) and 87 mismatches. Across all audited changed NARCs the metric remains 6,405/6,492 (98.66%); this is payload identity only, not overall implementation completion or whole-ROM identity. Full report: `.toolchain/tmp/script-member-diagnostics.json`.

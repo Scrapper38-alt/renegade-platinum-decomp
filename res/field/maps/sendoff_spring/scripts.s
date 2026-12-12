@@ -13,10 +13,6 @@ SendoffSpring_OnTransition:
     CallIfSet FLAG_CAUGHT_GIRATINA, SendoffSpring_ShowTurnbackCaveItem
     End
 
-SendoffSpring_ShowTurnbackCaveItem:
-    ClearFlag FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_ITEM
-    Return
-
 SendoffSpring_OnFrame_Cynthia:
     LockAll
     SetPartyGiratinaForm GIRATINA_FORM_ALTERED
@@ -48,25 +44,6 @@ SendoffSpring_OnFrame_Cynthia:
     SetFlag FLAG_HIDE_MT_CORONET_1F_NORTH_ROOM_1_GRUNT_F
     ReleaseAll
     End
-
-    .balign 4, 0
-SendoffSpring_Movement_PlayerWalkOnSpotWest:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-SendoffSpring_Movement_CynthiaLookAround:
-    WalkOnSpotFastWest
-    Delay8
-    WalkOnSpotFastEast
-    Delay8 2
-    WalkOnSpotFastNorth
-    EndMovement
-
-    .balign 4, 0
-SendoffSpring_Movement_CynthiaWalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
 
 SendoffSpring_Cynthia:
     PlaySE SE_CONFIRM_sseq_3
@@ -158,5 +135,28 @@ SendoffSpring_DarkMasterLost:
     BlackOutFromBattle
     ReleaseAll
     End
+
+SendoffSpring_ShowTurnbackCaveItem:
+    ClearFlag FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_ITEM
+    Return
+
+    .balign 4, 0
+SendoffSpring_Movement_PlayerWalkOnSpotWest:
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
+SendoffSpring_Movement_CynthiaLookAround:
+    WalkOnSpotFastWest
+    Delay8
+    WalkOnSpotFastEast
+    Delay8 2
+    WalkOnSpotFastNorth
+    EndMovement
+
+    .balign 4, 0
+SendoffSpring_Movement_CynthiaWalkOnSpotEast:
+    WalkOnSpotNormalEast
+    EndMovement
 
     .balign 4, 0

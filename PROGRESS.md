@@ -1651,3 +1651,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Script NARC member 468 now matches all **705/705 bytes**. The Honey Tree verifier passes 20/20 target maps.
 - Full US Rev 0 build succeeded; SHA-1: `c7eae202081ae74f3065e5415319422b3423f204`. Fresh changed-NARC identity is **6,403/6,492 (98.63%)**, with 89 mismatches and 32 unavailable target entries excluded. This is a byte-identity metric for comparable changed NARC payloads, not overall implementation completion.
 - Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and the target header is US Rev 1 while the build is US Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route215-exact.json` and `.toolchain/tmp/current-fullrom-after-route215-exact.json`.
+
+## Sendoff Spring script layout alignment
+
+- Moved the caught-Giratina item helper and Cynthia movement routines after the scene handler so the built entry pointers for Cynthia's OnFrame and dialogue scripts now match the target (`0x1B`, `0x8B`, `0x06`).
+- The Dark Master entry still differs (`0xB6` built vs. `0xD4` target), and script NARC member 288 remains 484 bytes vs. 520 target bytes. Target bytecode contains additional handler blocks that still need source reconstruction.
+- Full US Rev 0 build succeeded; SHA-1: `d588614600f2e538152742db4d00135f031b519e`. Changed-NARC identity remains **6,403/6,492 (98.63%)**, with 89 mismatches and 32 unavailable target entries excluded. This remains a scoped byte-identity metric, not overall implementation completion.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM7 matches while ARM9 and overlays differ. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-sendoff-layout.json` and `.toolchain/tmp/current-fullrom-after-sendoff-layout.json`.

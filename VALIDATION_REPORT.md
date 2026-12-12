@@ -2,8 +2,8 @@
 
 ## Current status
 
-- Latest US Rev 0 build after Route 215 Honey Tree exact script reconstruction: SHA-1 `c7eae202081ae74f3065e5415319422b3423f204`. The full build succeeded. Fresh changed-NARC audit is 6,403/6,492 (**98.63%**); 89 valid members differ and 32 unavailable target entries are excluded. Route 215 script member 468 matches all 705 target bytes.
-- The Honey Tree verifier passes 20/20 target maps. This percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route215-exact.json` and `.toolchain/tmp/current-fullrom-after-route215-exact.json`.
+- Latest US Rev 0 build after Sendoff Spring layout alignment: SHA-1 `d588614600f2e538152742db4d00135f031b519e`. The full build succeeded. Fresh changed-NARC audit is 6,403/6,492 (**98.63%**); 89 valid members differ and 32 unavailable target entries are excluded. Route 215 script member 468 matches all 705 target bytes. Sendoff Spring member 288 remains 484 bytes vs. 520 target bytes; its first three entry pointers now match.
+- The Honey Tree verifier passes 20/20 target maps. This percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-sendoff-layout.json` and `.toolchain/tmp/current-fullrom-after-sendoff-layout.json`.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest implementation audit

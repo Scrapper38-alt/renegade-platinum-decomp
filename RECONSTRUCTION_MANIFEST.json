@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "0b1843f903d37459e5935d0121407317bb2cb163",
-      "build": "Latest full US Rev 0 build after exact Jubilife City Pokémon Center script reconstruction; script member 5 matches the target."
+      "sha1": "e5591c54a2b6be707c98a116d2ace14606683ee7",
+      "build": "Latest full US Rev 0 build after the Oreburgh Pokémon Center Reporter sound correction; script member 53 remains non-identical."
     }
   },
   "categories": [
@@ -522,23 +522,23 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "0b1843f903d37459e5935d0121407317bb2cb163",
+    "rom_sha1": "e5591c54a2b6be707c98a116d2ace14606683ee7",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-jubilife-pokecenter-starters-migration-exact.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-oreburgh-reporter-third-answer-sound.json",
     "compared_members": 6492,
     "matched_members": 6384,
     "mismatched_members": 108,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 98.34,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-jubilife-pokecenter-starters-migration-exact.json",
-    "note": "Fresh full US Rev 0 build and three-way NARC audit after exact Jubilife City Pokémon Center script reconstruction. 6,384/6,492 comparable changed NARC payloads match byte-for-byte (98.34%); 108 differ and 32 invalid/unavailable target indices are excluded. Script member 5 matches all 1,196 bytes. This scoped metric is not whole-ROM identity or total game completion. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0, and runtime/save compatibility remain unverified."
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-oreburgh-reporter-third-answer-sound.json",
+    "note": "Fresh full US Rev 0 build and three-way NARC audit after correcting the Oreburgh Pokémon Center reporter confirmation sound. 6,384/6,492 comparable changed NARC payloads match byte-for-byte (98.34%); 108 differ and 32 invalid/unavailable target indices are excluded. Oreburgh script member 53 remains 1,084 bytes versus 1,054 target bytes. This scoped metric is not whole-ROM identity or total game completion. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0, and runtime/save compatibility remain unverified."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Jubilife City Pokémon Center script reconstruction.",
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after the Oreburgh Pokémon Center reporter sound correction.",
     "matched_members": 6384,
     "target_changed_members_compared": 6492,
     "percent": 98.34,
@@ -547,16 +547,16 @@
     "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 108 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Jubilife City Pokémon Center starter reporter and save migration exact reconstruction",
+    "name": "Oreburgh City Pokémon Center Reporter third-answer confirmation sound",
     "source_files": [
-      "res/field/maps/jubilife_city_pokecenter_1f/scripts.s"
+      "res/field/maps/oreburgh_city_pokecenter_1f/scripts.s"
     ],
-    "script_archive_member": 5,
-    "target_member_bytes": 1196,
-    "rebuilt_member_bytes": 1196,
-    "member_payload_byte_identical": true,
+    "script_archive_member": 53,
+    "target_member_bytes": 1054,
+    "rebuilt_member_bytes": 1084,
+    "member_payload_byte_identical": false,
     "full_rom_build": true,
-    "full_rom_sha1": "0b1843f903d37459e5935d0121407317bb2cb163",
+    "full_rom_sha1": "e5591c54a2b6be707c98a116d2ace14606683ee7",
     "narc_identity": {
       "matched_members": 6384,
       "compared_members": 6492,
@@ -564,13 +564,13 @@
       "mismatched_members": 108,
       "unavailable_target_indices_excluded": 32
     },
-    "audit": ".toolchain/tmp/narc-coverage-after-jubilife-pokecenter-starters-migration-exact.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-jubilife-pokecenter-starters-migration-exact.json",
+    "audit": ".toolchain/tmp/narc-coverage-after-oreburgh-reporter-third-answer-sound.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-oreburgh-reporter-third-answer-sound.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Matched the target script layout for the reporter quiz, the Squirtle/Charmander/Bulbasaur gift paths, and legacy save migration. Script member 5 matches all 1,196 target bytes.",
-      "The 98.34% score counts only valid comparable members in target-changed NARCs; it does not mean the complete ROM or game is 98.34% reconstructed. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ. Runtime and save compatibility remain untested."
+      "Added the target confirmation sound and wait after the third correct interview answer and before the winning fanfare.",
+      "Script member 53 remains non-identical at 1,084 rebuilt bytes versus 1,054 target bytes. The 98.34% score counts only valid comparable members in target-changed NARCs; it does not mean the complete ROM or game is 98.34% reconstructed. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ. Runtime and save compatibility remain untested."
     ]
   },
   "latest_trainer_tail_batch": {

@@ -138,6 +138,8 @@ OreburghCityPokecenter1F_InterviewAccepted:
     Message OreburghCityPokecenter1F_Text_QuestionLisia
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, OreburghCityPokecenter1F_WrongAnswer
+    PlaySE SEQ_SE_DP_PINPON_sseq
+    WaitSE SEQ_SE_DP_PINPON_sseq
     PlayFanfare SEQ_SLOT_OOATARI_sseq
     Message OreburghCityPokecenter1F_Text_QuestionHome
     ShowYesNoMenu VAR_RESULT

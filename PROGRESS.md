@@ -1,7 +1,7 @@
-## Eterna Forest Outside script handler order
+## Latest batch: Eterna Forest Outside script exact reconstruction
 
-- Moved the Dummy2 and Dummy3 handler bodies before the Beedrill reporter and Bug Catcher bodies, matching the target member's handler order. The target breeder section is still 11 bytes shorter and its honey-tree section 11 bytes longer, so script member 218 remains non-identical (312 bytes in both).
-- Full US Rev 0 ROM build succeeded; SHA-1 `33a6a14378cc6fa39a6bc0a85ef0acfc9f97c409`. Fresh changed-NARC identity remains **6,343/6,492 (97.70%)**; 149 valid target-changed members differ and 32 unavailable/invalid target entries are excluded. This is scoped NARC payload identity, not overall completion or whole-ROM identity. Whole-ROM diff remains 20 named paths and 304 FAT entries. Runtime remains untested. Audits: `.toolchain/tmp/narc-coverage-after-eterna-script-order.json` and `.toolchain/tmp/target-vs-current-fullrom-after-eterna-script-order.json`.
+- Matched all seven entry offsets and handler bodies in script NARC member 218 (**312/312 bytes**). Moved the repeat accessory dialogue to the target shared position, used `SPECIES_BEEDRILL` directly for its cry and battle, and restored the separate no-Honey close/release/end sequence.
+- Full US Rev 0 ROM build succeeded; SHA-1 `7ade68103036a7308de461832a9f9c39ee737834`. Fresh changed-NARC identity is **6,344/6,492 (97.72%)**, with 148 valid mismatches and 32 unavailable/invalid target entries excluded. This remains a scoped NARC payload metric, not overall completion or whole-ROM identity. Whole-ROM diff remains 20 named paths and 304 FAT entries. Runtime remains untested. Audits: `.toolchain/tmp/narc-coverage-after-eterna-script-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-eterna-script-exact.json`.
 
 ## Latest batch: Route 206 North Gate reward and script
 

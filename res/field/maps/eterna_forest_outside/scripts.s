@@ -30,13 +30,6 @@ EternaForestOutside_PokemonBreederF:
     ReleaseAll
     End
 
-EternaForestOutside_ITradeBerriesForAccessories:
-    Message EternaForestOutside_Text_ITradeBerriesForAccessories
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 EternaForestOutside_Dummy2:
     ShowLandmarkSign EternaForestOutside_Text_Dummy2
     End
@@ -78,19 +71,27 @@ RenegadeHoneyTree_eterna_forest_outside:
     WaitButton
     CloseMessage
     WaitTime 30, VAR_RESULT
-    SetVar VAR_0x8004, SPECIES_BEEDRILL
 RenegadeHoneyTree_eterna_forest_outside_Battle:
-    PlayCry VAR_0x8004
+    PlayCry SPECIES_BEEDRILL
     WaitCry
-    StartLegendaryBattle VAR_0x8004, 15
+    StartLegendaryBattle SPECIES_BEEDRILL, 15
     ClearFlag 0x008E
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_eterna_forest_outside_Blackout
     ReleaseAll
     End
+EternaForestOutside_ITradeBerriesForAccessories:
+    Message EternaForestOutside_Text_ITradeBerriesForAccessories
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 RenegadeHoneyTree_eterna_forest_outside_NoHoney:
     Message EternaForestOutside_Text_Imported_009
     WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 RenegadeHoneyTree_eterna_forest_outside_Cancel:
     CloseMessage
     ReleaseAll

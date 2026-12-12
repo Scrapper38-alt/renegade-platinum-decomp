@@ -520,46 +520,46 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "33a6a14378cc6fa39a6bc0a85ef0acfc9f97c409",
+    "rom_sha1": "7ade68103036a7308de461832a9f9c39ee737834",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-eterna-script-order.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-eterna-script-exact.json",
     "compared_members": 6492,
-    "matched_members": 6343,
-    "mismatched_members": 149,
+    "matched_members": 6344,
+    "mismatched_members": 148,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.7,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-eterna-script-order.json",
-    "note": "Successful full US Rev 0 build after aligning Eterna Forest Outside script handler order. Scoped NARC byte identity remains 6,343/6,492 (97.70%); whole ROM remains non-identical."
+    "percent": 97.72,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-eterna-script-exact.json",
+    "note": "Successful full US Rev 0 build after exact Eterna Forest Outside script reconstruction. Scoped changed-NARC identity is 6,344/6,492 (97.72%); whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Eterna Forest Outside script handler reordering.",
-    "matched_members": 6343,
+    "scope": "Fresh full-ROM extraction and three-way member audit after exact Eterna Forest Outside script reconstruction.",
+    "matched_members": 6344,
     "target_changed_members_compared": 6492,
-    "percent": 97.7,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 149 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.72,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 148 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Eterna Forest Outside script handler order alignment",
+    "name": "Eterna Forest Outside script exact reconstruction",
     "source_files": [
       "res/field/maps/eterna_forest_outside/scripts.s"
     ],
     "script_archive_member": 218,
     "script_target_bytes": 312,
     "script_rebuilt_bytes": 312,
-    "script_member_exact": false,
-    "full_rom_build_sha1": "33a6a14378cc6fa39a6bc0a85ef0acfc9f97c409",
+    "script_member_exact": true,
+    "full_rom_build_sha1": "7ade68103036a7308de461832a9f9c39ee737834",
     "narc_comparison": {
-      "matched_members": 6343,
+      "matched_members": 6344,
       "compared_members": 6492,
-      "percent": 97.7,
-      "mismatched_members": 149
+      "percent": 97.72,
+      "mismatched_members": 148
     },
     "runtime_verified": false,
-    "summary": "Moved the Dummy2 and Dummy3 handlers before the Beedrill reporter handlers to match target member layout. Handler ordering now aligns; the target breeder section is 11 bytes shorter and the target honey-tree section 11 bytes longer, so member 218 still differs. Scoped NARC byte identity remains 97.70%."
+    "summary": "Matched all seven script entry offsets and handler bodies. Moved the repeat accessory dialogue to its shared target position, used SPECIES_BEEDRILL directly for cry/battle, and restored the separate no-Honey close/release/end sequence. Script member 218 is byte-identical; runtime remains untested."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -2732,5 +2732,21 @@
     "member_byte_identical_to_clean_and_target": true,
     "result": "Removed an extra ClearFlag FLAG_AWAKENED_REGIGIGAS from the postgame reset path; this restored upstream/target member parity. Renegade-specific changed-NARC coverage is unchanged because this NARC member is not changed by the target patch.",
     "audit_report_outside_git": ".toolchain/tmp/narc-coverage-after-hall-of-fame.json"
+  },
+  "latest_eterna_forest_outside_script_exact": {
+    "script_archive_member": 218,
+    "target_bytes": 312,
+    "rebuilt_bytes": 312,
+    "member_exact": true,
+    "full_rom_sha1": "7ade68103036a7308de461832a9f9c39ee737834",
+    "narc_identity": {
+      "matched": 6344,
+      "comparable": 6492,
+      "percent": 97.72,
+      "mismatches": 148
+    },
+    "runtime_tested": false,
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-eterna-script-exact.json",
+    "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-eterna-script-exact.json"
   }
 }

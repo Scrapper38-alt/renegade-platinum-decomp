@@ -1456,3 +1456,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Reordered the sleep/awaken handlers, Darkrai transition helpers, and movement data using the target's entry pointers and helper offsets. The two main entry pointers now match target values `0x17` and `0xB0`; helper and movement order also follow target layout evidence.
 - Full US Rev 0 build succeeded; SHA-1: `cfdfafd4b30752dabc47831d5c05c6b2e1e5448d`. The script member remains non-identical at 416 rebuilt bytes versus 404 target bytes, so changed-NARC identity is unchanged at **6,375/6,492 (98.20%)** with 117 mismatches and 32 unavailable target entries excluded.
 - Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ and the build is US Rev 0 versus target US Rev 1. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-canalave-inn-exact.json`, `.toolchain/tmp/target-vs-current-fullrom-after-canalave-inn-layout.json`.
+
+
+## Turnback Cave Giratina battle level
+
+- Compared the target and rebuilt `StartLegendaryBattle` command directly: target script member 291 specifies species 487 (Giratina) at level 70; the native source had level 47. Updated the native event to level 70.
+- Full US Rev 0 build succeeded; SHA-1: `786e16cb295d75579fef3a725b7f322a08d8bba8`. Member 291 remains non-identical (392 rebuilt bytes vs. 430 target bytes), so NARC identity is unchanged at **6,375/6,492 (98.20%)** with 117 mismatches and 32 unavailable target entries excluded. Other member layout/script differences still need reconstruction.
+- Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ and target is US Rev 1 while build is US Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-giratina-level70.json`, `.toolchain/tmp/target-vs-current-fullrom-after-giratina-level70.json`.

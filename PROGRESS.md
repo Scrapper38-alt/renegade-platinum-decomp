@@ -1,3 +1,8 @@
+## Latest batch: Turnback Cave Giratina exact script reconstruction
+
+- Rebuilt the special Reaper Cloth/Rare Bone reward helper and target control-flow order. Script NARC member 291 now matches all **430/430 bytes**; the level-70 Giratina encounter and six entry pointers already matched.
+- Full US Rev 0 build succeeded; SHA-1 `bb95c1edab83704dfb7c17e63388f58d72f29c54`. Changed-NARC identity is **6,376/6,492 (98.21%)**; 116 comparable members differ and 32 invalid/unavailable target indices are excluded. This percentage covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-giratina-helper-final.json` and `.toolchain/tmp/target-vs-current-fullrom-after-giratina-helper-final.json`.
+
 ## Latest batch: Champion Cynthia random team selection
 
 - Added the target random selection for Cynthia's first Champion battle: standard Cynthia (`0x010B`) or one of Renegade teams 993–995 (`0x03E1`–`0x03E3`). Script NARC member 196 matches all **424/424 bytes**. The target-changed trainer-data members also match: 759/759 `trdata` and 852/852 `trpoke` entries.

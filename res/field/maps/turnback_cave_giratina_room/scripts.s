@@ -88,13 +88,22 @@ TurnbackCaveGiratinaRoom_BlackOut:
     ReleaseAll
     End
 
+TurnbackCaveGiratinaRoom_GiveSpecialItem:
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, TurnbackCaveGiratinaRoom_BagIsFull
+    CallCommonScript CommonScript_AddItemQuantityNoLineFeed
+    CloseMessage
+    RemoveObject LOCALID_ITEM
+    ReleaseAll
+    End
+
 TurnbackCaveGiratinaRoom_SetItemReaperCloth:
     SetVar VAR_0x8004, ITEM_REAPER_CLOTH
-    GoTo TurnbackCaveGiratinaRoom_GiveItem
+    GoTo TurnbackCaveGiratinaRoom_GiveSpecialItem
 
 TurnbackCaveGiratinaRoom_SetItemRareBone:
     SetVar VAR_0x8004, ITEM_RARE_BONE
-    GoTo TurnbackCaveGiratinaRoom_GiveItem
+    GoTo TurnbackCaveGiratinaRoom_GiveSpecialItem
 
 TurnbackCaveGiratinaRoom_BagIsFull:
     CallCommonScript CommonScript_BagIsFull
@@ -119,5 +128,3 @@ TurnbackCaveGiratinaRoom_PortalEnd:
     CloseMessage
     ReleaseAll
     End
-
-    .balign 4, 0

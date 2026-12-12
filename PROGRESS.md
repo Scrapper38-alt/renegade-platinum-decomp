@@ -1,3 +1,8 @@
+## Latest batch: Pokémon League Rift and Flying Master exact scripts
+
+- Reconstructed the Rayquaza rift interaction: item gate, target white-screen transitions, level-70 battle, capture/result branches and event flags. Rebuilt the Flying Master flow with the target one-Pokémon Flying-type requirement, Thea battle, Sky Plate reward, repeat flag and loss recovery. Script NARC member 182 matches **566/566 bytes**.
+- Full US Rev 0 build succeeded; SHA-1 `0970d6ae4411d6fa2b75cfe4d4df58cdf20c2892`. Changed-NARC identity is **6,378/6,492 (98.24%)**; 114 comparable members differ and 32 invalid/unavailable target indices are excluded. This percentage covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-pokemon-league-script-layout.json` and `.toolchain/tmp/target-vs-current-fullrom-after-pokemon-league-script-layout.json`.
+
 ## Latest batch: Canalave Harbor Inn Darkrai script exact reconstruction
 
 - Matched the target flow after the Member Card check: the script now proceeds directly to the awakened-boy flag, without the extra distribution-event gate. Script NARC member 47 matches all **404/404 bytes**.

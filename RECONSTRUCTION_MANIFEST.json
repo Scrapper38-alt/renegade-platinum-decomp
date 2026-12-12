@@ -522,55 +522,55 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "0514f4a85207bec4e8e1117bd44c38fa9b8ccd01",
+    "rom_sha1": "0970d6ae4411d6fa2b75cfe4d4df58cdf20c2892",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-canalave-inn-target-flow.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-pokemon-league-script-layout.json",
     "compared_members": 6492,
-    "matched_members": 6377,
-    "mismatched_members": 115,
+    "matched_members": 6378,
+    "mismatched_members": 114,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 98.23,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-canalave-inn-target-flow.json",
-    "note": "Fresh full US Rev 0 build and three-way NARC audit after exact Canalave Harbor Inn script reconstruction. 6,377/6,492 comparable changed NARC payloads match byte-for-byte (98.23%); 115 differ and 32 invalid/unavailable target indices are excluded. Script member 47 now matches all 404 bytes. This scoped metric is not whole-ROM identity or total game completion. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and runtime/save compatibility remain unverified."
+    "percent": 98.24,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-pokemon-league-script-layout.json",
+    "note": "Fresh full US Rev 0 build and three-way NARC audit after exact Pokémon League script reconstruction. 6,378/6,492 comparable changed NARC payloads match byte-for-byte (98.24%); 114 differ and 32 invalid/unavailable target indices are excluded. Script member 182 now matches all 566 bytes. This scoped metric is not whole-ROM identity or total game completion. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0, and runtime/save compatibility remain unverified."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Canalave Harbor Inn script reconstruction.",
-    "matched_members": 6377,
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Pokémon League script reconstruction.",
+    "matched_members": 6378,
     "target_changed_members_compared": 6492,
-    "percent": 98.23,
-    "mismatched_members": 115,
+    "percent": 98.24,
+    "mismatched_members": 114,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 115 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 114 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Canalave Harbor Inn Darkrai script exact reconstruction",
+    "name": "Pokémon League Rift and Flying Master scripts exact reconstruction",
     "source_files": [
-      "res/field/maps/canalave_city_harbor_inn/scripts.s"
+      "res/field/maps/pokemon_league/scripts.s"
     ],
-    "script_archive_member": 47,
-    "target_member_bytes": 404,
-    "rebuilt_member_bytes": 404,
+    "script_archive_member": 182,
+    "target_member_bytes": 566,
+    "rebuilt_member_bytes": 566,
     "member_payload_byte_identical": true,
     "full_rom_build": true,
-    "full_rom_sha1": "0514f4a85207bec4e8e1117bd44c38fa9b8ccd01",
+    "full_rom_sha1": "0970d6ae4411d6fa2b75cfe4d4df58cdf20c2892",
     "narc_identity": {
-      "matched_members": 6377,
+      "matched_members": 6378,
       "compared_members": 6492,
-      "percent": 98.23,
-      "mismatched_members": 115,
+      "percent": 98.24,
+      "mismatched_members": 114,
       "unavailable_target_indices_excluded": 32
     },
-    "audit": ".toolchain/tmp/narc-coverage-after-canalave-inn-target-flow.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-canalave-inn-target-flow.json",
+    "audit": ".toolchain/tmp/narc-coverage-after-pokemon-league-script-layout.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-pokemon-league-script-layout.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Removed the extra CheckDistributionEvent gate; the target proceeds from the Member Card check to the awakened-boy flag. Script NARC member 47 matches all 404 target bytes.",
-      "The 98.23% score counts only valid comparable members in target-changed NARCs; it does not mean the complete ROM or game is 98.23% reconstructed. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ. Runtime and save compatibility remain untested."
+      "Reconstructed the target Rayquaza rift interaction, including its item check, white fade sequence, level-70 battle, post-battle flag handling, and response paths. Rebuilt the Flying Master interaction with the single Flying-type party gate, target Thea trainer, Sky Plate reward, repeat flag, and loss recovery. Script NARC member 182 matches all 566 target bytes.",
+      "The 98.24% score counts only valid comparable members in target-changed NARCs; it does not mean the complete ROM or game is 98.24% reconstructed. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ. Runtime and save compatibility remain untested."
     ]
   },
   "latest_trainer_tail_batch": {

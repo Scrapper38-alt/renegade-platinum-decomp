@@ -1,3 +1,8 @@
+## Latest batch: Jubilife TV Facade gift behavior
+
+- Removed the bag-capacity rejection path from the Jubilife TV 1F Idol’s TM42 gift. The target gives the reward directly; the extra full-bag dialogue and branch were vanilla behavior absent from the target.
+- Full US Rev 0 build succeeded; SHA-1 `5a5cac791219aae183c88ca8e73a5feb1cc3a1ee`. Changed-NARC identity remains **6,382/6,492 (98.31%)**; 110 comparable members differ and 32 malformed/unavailable target entries are excluded. Script NARC member 11 is still not byte-identical (**768 rebuilt bytes vs 778 target bytes**), so this is a behavioral correction, not a complete script reconstruction. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-jubilife-tv1f-facade-gift.json` and `.toolchain/tmp/target-vs-current-fullrom-after-jubilife-tv1f-facade-gift.json`.
+
 ## Latest batch: Elite Four Lucian random teams and Solaceon intro exact reconstruction
 
 - Reconstructed Lucian’s conditional introduction using `VAR_UNUSED_0x406F`, which the Solaceon Town meeting already sets, plus the four-way standard battle selection (base Lucian or Renegade trainers 0990–0992). The rematch, room-entry, journal, helper, and movement layout match the target. Script NARC member 194 matches the target byte-for-byte (**340/340 bytes**).

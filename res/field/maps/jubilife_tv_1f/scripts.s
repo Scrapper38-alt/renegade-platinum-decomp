@@ -201,7 +201,6 @@ JubilifeTV1F_Idol:
     Message JubilifeTV1F_Text_Imported_022
     SetVar VAR_0x8004, ITEM_TM42
     SetVar VAR_0x8005, 99
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, JubilifeTV1F_Idol_BagFull
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_DEFEATED_TRAINER_RIVAL_SURVIVAL_AREA_2_CHIMCHAR
     Message JubilifeTV1F_Text_Imported_023
@@ -213,12 +212,6 @@ JubilifeTV1F_Idol:
 JubilifeTV1F_Idol_Facade:
     Message JubilifeTV1F_Text_Imported_024
     WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-JubilifeTV1F_Idol_BagFull:
-    CallCommonScript CommonScript_BagIsFull
     CloseMessage
     ReleaseAll
     End

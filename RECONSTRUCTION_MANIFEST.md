@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full US Rev 0 build after exact Lucian random-team and Solaceon-intro reconstruction: SHA-1 `ed739a1b7c68222a28712768a29745692228d40b`. Changed-NARC identity is 6,382/6,492 (**98.31%**); 110 comparable members differ and 32 invalid/unavailable target indices are excluded. Script member 194 matches all 340 target bytes. This scoped metric covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0, and runtime/save compatibility remain unverified. Reports: `.toolchain/tmp/narc-coverage-after-lucian-random-teams-solaceon.json` and `.toolchain/tmp/target-vs-current-fullrom-after-lucian-random-teams-solaceon.json`.
+Latest full US Rev 0 build after the Jubilife TV 1F Facade gift correction: SHA-1 `5a5cac791219aae183c88ca8e73a5feb1cc3a1ee`. Changed-NARC identity remains 6,382/6,492 (**98.31%**); 110 comparable members differ and 32 invalid/unavailable target indices are excluded. Script member 11 remains different (768 rebuilt bytes vs 778 target bytes). This scoped metric covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0, and runtime/save compatibility remain unverified. Reports: `.toolchain/tmp/narc-coverage-after-jubilife-tv1f-facade-gift.json` and `.toolchain/tmp/target-vs-current-fullrom-after-jubilife-tv1f-facade-gift.json`.
 
 ## Fullmoon Island Latias/Latios event
 
@@ -32,7 +32,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | `fielddata/land_data/land_data.narc` | 16125840 | 16125838 | 0 / 666 | Not implemented; semantic comparison pending |
 | `fielddata/mapmatrix/map_matrix.narc` | 13052 | 13049 | 0 / 289 | Not implemented; semantic comparison pending |
 | `fielddata/pokemon_trade/fld_trade.narc` | 404 | 404 | 0 / 4 | Four Renegade trade records imported into native JSON and byte-exact |
-| `fielddata/script/scr_seq.narc` | 304476 | 363165 | unparsed: invalid NARC section size | Battleground invitation, nurse healing, and Marathon sequence added; broad script differences remain |
+| `fielddata/script/scr_seq.narc` | 304476 | 363165 | 110 / 215 target-changed script members remain different in the latest member audit | Multiple native scripts reconstructed; broad script differences remain. Jubilife TV 1F member 11 is 768 rebuilt bytes vs 778 target bytes after removing the non-target Facade gift bag-capacity branch. |
 | `itemtool/itemdata/item_icon.narc` | 399952 | 399752 | 20 / 711 | Ten replaced icon pixels and palettes match; NARC headers/padding differ |
 | `itemtool/itemdata/pl_item_data.narc` | 19676 | 19676 | 0 / 446 | All item records match target byte-for-byte |
 | `msgdata/pl_msg.narc` | 4351320 | 4616426 | 224 / 724 | Not implemented; semantic comparison pending |

@@ -37,6 +37,9 @@ RenegadeHoneyTree_fuego_ironworks_outside_Battle:
 RenegadeHoneyTree_fuego_ironworks_outside_NoHoney:
     Message FuegoIronworksOutside_Text_Imported_003
     WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 RenegadeHoneyTree_fuego_ironworks_outside_Cancel:
     CloseMessage
     ReleaseAll

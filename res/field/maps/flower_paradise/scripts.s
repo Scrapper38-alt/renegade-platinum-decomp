@@ -16,18 +16,8 @@ FlowerParadise_OnTransition:
     ClearFlag FLAG_HIDE_FLOWER_PARADISE_SHAYMIN
     End
 
-FlowerParadise_HideShaymin:
-    SetFlag FLAG_HIDE_FLOWER_PARADISE_SHAYMIN
-    End
-
 FlowerParadise_OnLoad:
     GoToIfSet FLAG_MAP_LOCAL_REMOVE_OBJECT, FlowerParadise_RemoveShaymin
-    End
-
-FlowerParadise_RemoveShaymin:
-    SetFlag FLAG_HIDE_FLOWER_PARADISE_SHAYMIN
-    RemoveObject LOCALID_SHAYMIN
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     End
 
 FlowerParadise_Shaymin:
@@ -48,12 +38,14 @@ FlowerParadise_Shaymin:
     ReleaseAll
     End
 
-FlowerParadise_ShayminDisappearedAmongFlowers:
-    Message FlowerParadise_Text_ShayminDisappearedAmongFlowers
-    WaitButton
-    CloseMessage
-    ClearFlag FLAG_HIDE_FLOWER_PARADISE_SHAYMIN
-    ReleaseAll
+FlowerParadise_HideShaymin:
+    SetFlag FLAG_HIDE_FLOWER_PARADISE_SHAYMIN
+    End
+
+FlowerParadise_RemoveShaymin:
+    SetFlag FLAG_HIDE_FLOWER_PARADISE_SHAYMIN
+    RemoveObject LOCALID_SHAYMIN
+    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     End
 
 FlowerParadise_BlackOut:
@@ -62,4 +54,10 @@ FlowerParadise_BlackOut:
     ReleaseAll
     End
 
-    .balign 4, 0
+FlowerParadise_ShayminDisappearedAmongFlowers:
+    Message FlowerParadise_Text_ShayminDisappearedAmongFlowers
+    WaitButton
+    CloseMessage
+    ClearFlag FLAG_HIDE_FLOWER_PARADISE_SHAYMIN
+    ReleaseAll
+    End

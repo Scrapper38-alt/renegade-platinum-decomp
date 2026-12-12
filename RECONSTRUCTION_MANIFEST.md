@@ -879,3 +879,7 @@ The latest successful US Rev 0 build is SHA-1 `f5e32aeb2da200796accf2556cae7ebe0
 ## Route 209 guard follow-up
 
 The newest validated US Rev 0 build is SHA-1 `6ea435df3fe8a498a0606007dc2033e7592ab6a6`. The Route 209 mansion-guard handler now appears before the Honey Tree handler and closes its dialogue before player movement. Member 441 is still 1,272/1,368 bytes. Changed-NARC identity remains 6,363/6,492 (**98.01%**), with 129 remaining script-member mismatches. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-route209-guard.json`.
+
+## Latest validated script batch
+
+The latest successful US Rev 0 build is SHA-1 `09c80617d267e03c4b4613b532013e63cb0f3258`. Acuity Cavern member 361 (107 bytes) and Flower Paradise member 310 (189 bytes) now match exactly. Route 218 member 474 and Fuego Ironworks Outside member 220 have target-sized payloads but remain byte-different; Route 221 member 478 is 478/496 bytes. The fresh changed-NARC audit is 6,365/6,492 (**98.04%**), with 127 remaining script mismatches and 32 invalid/unavailable target entries excluded. This does not measure overall gameplay completion or whole-ROM identity. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-script-batch-final.json`.

@@ -49,8 +49,6 @@ Route221_Nurse:
     ReleaseAll
     End
 
-    .balign 4, 0
-
 RenegadeHoneyTree_route_221:
     PlaySE SE_CONFIRM_sseq_3
     LockAll

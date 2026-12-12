@@ -23,6 +23,7 @@ AcuityCavern_Uxie:
     WaitCry
     CloseMessage
     StartLegendaryBattle SPECIES_UXIE, 60
+    ClearFlag 0x008E
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, AcuityCavern_LostBattle
     CheckDidNotCapture VAR_RESULT
@@ -40,5 +41,3 @@ AcuityCavern_LostBattle:
 AcuityCavern_UxieNotCaptured:
     ReleaseAll
     End
-
-    .balign 4, 0

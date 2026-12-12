@@ -93,6 +93,9 @@ RenegadeHoneyTree_route_218_Battle:
 RenegadeHoneyTree_route_218_NoHoney:
     Message Route218_Text_Imported_009
     WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 RenegadeHoneyTree_route_218_Cancel:
     CloseMessage
     ReleaseAll

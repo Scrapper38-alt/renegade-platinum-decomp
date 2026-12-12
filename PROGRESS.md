@@ -1370,3 +1370,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Moved the guard handler before the Honey Tree handler in emitted source order and added the missing `CloseMessage` after the guard dialogue, matching target bytes at the guard sequence.
 - Full US Rev 0 build succeeded; SHA-1: `6ea435df3fe8a498a0606007dc2033e7592ab6a6`. Fresh changed-NARC identity remains **6,363/6,492 (98.01%)**. Route 209 member 441 is 1,272/1,368 bytes and remains non-identical; 129 comparable mismatches remain, all in `fielddata/script/scr_seq.narc`. Audit: `.toolchain/tmp/narc-coverage-after-route209-guard.json`.
 - Runtime and save compatibility remain untested.
+
+## Acuity Cavern, Flower Paradise, and Honey Tree follow-up
+
+- Acuity Cavern now clears the capture state before checking the Uxie battle result and omits trailing alignment; member 361 matches the target's 107 bytes. Flower Paradise handlers were reordered to target offsets and trailing alignment removed; member 310 matches all 189 target bytes.
+- Added the `NoHoney` cleanup sequence to Route 218 and Fuego Ironworks. Removed Route 221's extra alignment before its Honey Tree handler. These three Honey Tree members remain non-identical: Route 218 528/528 bytes, Fuego 356/356 bytes, Route 221 478/496 bytes.
+- Full US Rev 0 build succeeded; SHA-1: `09c80617d267e03c4b4613b532013e63cb0f3258`. Fresh changed-NARC identity is **6,365/6,492 (98.04%)**, with 127 mismatches and 32 unavailable target entries excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Audit: `.toolchain/tmp/narc-coverage-after-script-batch-final.json`.
+- Runtime and save compatibility remain untested. This percentage is byte identity among comparable changed NARC members, not total game completion or whole-ROM identity.

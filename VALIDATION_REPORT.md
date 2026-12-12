@@ -1076,3 +1076,9 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Full US Rev 0 build succeeded. ROM SHA-1: `6ea435df3fe8a498a0606007dc2033e7592ab6a6`.
 - Fresh changed-NARC identity remains **6,363/6,492 (98.01%)**; 129 valid members differ and 32 unavailable target entries are excluded. All mismatches are in `fielddata/script/scr_seq.narc`.
 - Route 209's guard handler now precedes the Honey Tree handler and closes its dialogue before applying player movement. Member 441 remains 1,272 bytes vs. 1,368 target bytes. Runtime and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-route209-guard.json`.
+
+## Latest full-ROM validation: exact script batch and Honey Tree follow-ups
+
+- Full US Rev 0 build succeeded. ROM SHA-1: `09c80617d267e03c4b4613b532013e63cb0f3258`.
+- Fresh changed-NARC identity is **6,365/6,492 (98.04%)**; 127 valid members differ and 32 unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`.
+- Acuity Cavern member 361 now matches all 107 target bytes; Flower Paradise member 310 matches all 189. Route 218 (528/528), Fuego (356/356), and Route 221 (478/496) remain byte-different despite the Honey Tree layout corrections. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-script-batch-final.json`.

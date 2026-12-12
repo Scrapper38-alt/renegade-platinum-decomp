@@ -1,8 +1,8 @@
-## Poffin House reporter script and full ROM rebuild
+## Poffin House reporter script exact reconstruction
 
-- Reordered the reporter helpers after the Collector entry. A follow-up `ClearFlag` removal reduced the script member from the target's 365 bytes to 361, so it was reverted; the source now retains the target-sized block. Script member 118 remains different from the reference and exact NARC coverage did not increase.
-- Rebuilt the full US Rev 0 ROM successfully. SHA-1: `9b1851aec9a3ea50d6b1611723b8d9c68284ae12`. Fresh changed-NARC identity remains **6,339/6,492 (97.64%)**; 153 entries differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion.
-- The full-ROM comparison remains non-identical: 20 changed named paths and 304 changed FAT entries. The reference reports revision 1 while this build is US Rev 0. Reports: `.toolchain/tmp/narc-coverage-after-poffin-house-restored.json` and `.toolchain/tmp/target-vs-current-fullrom-after-poffin-house-restored.json`.
+- Placed `AddReporter` immediately before `CollectorFinish`, matching the reference's local branch target and trailing helper layout. Restored the two fade commands to the target's default black color. Script member 118 now matches all **365/365 bytes**.
+- Rebuilt the full US Rev 0 ROM successfully. SHA-1: `ee99b55089f0d232c0e10089659d4e5c3c48534f`. Fresh changed-NARC identity is **6,340/6,492 (97.66%)**; 152 entries differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion.
+- The full-ROM comparison remains non-identical: 20 changed named paths and 304 changed FAT entries. The reference reports revision 1 while this build is US Rev 0. Reports: `.toolchain/tmp/narc-coverage-after-poffin-house-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-poffin-house-exact.json`.
 
 ## Pastoria City Gym script exact reconstruction
 

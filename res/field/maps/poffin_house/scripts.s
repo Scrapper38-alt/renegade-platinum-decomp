@@ -61,11 +61,6 @@ PoffinHouse_ShowReporter:
     ClearFlag FLAG_HIDE_POFFIN_HOUSE_REPORTER
     End
 
-PoffinHouse_AddReporter:
-    ClearFlag FLAG_HIDE_POFFIN_HOUSE_REPORTER
-    AddObject LOCALID_REPORTER
-    End
-
 PoffinHouse_ExplainScald:
     Message PoffinHouse_Text_Imported_007
     GoTo PoffinHouse_CollectorFinish
@@ -77,11 +72,11 @@ PoffinHouse_CollectorCheckBurnHeal:
     RemoveItem ITEM_BURN_HEAL, 1, VAR_RESULT
     Message PoffinHouse_Text_Imported_008
     CloseMessage
-    FadeScreenOut FADE_SCREEN_SPEED_FAST, COLOR_WHITE
+    FadeScreenOut
     WaitFadeScreen
     PlayFanfare SEQ_ASA_sseq
     WaitFanfare
-    FadeScreenIn FADE_SCREEN_SPEED_FAST, COLOR_WHITE
+    FadeScreenIn
     WaitFadeScreen
     Message PoffinHouse_Text_Imported_006
     SetVar VAR_0x8004, ITEM_TM55
@@ -94,6 +89,11 @@ PoffinHouse_CollectorNoBurnHeal:
 PoffinHouse_CollectorDecline:
     Message PoffinHouse_Text_Imported_005
     GoTo PoffinHouse_CollectorFinish
+
+PoffinHouse_AddReporter:
+    ClearFlag FLAG_HIDE_POFFIN_HOUSE_REPORTER
+    AddObject LOCALID_REPORTER
+    End
 
 PoffinHouse_CollectorFinish:
     WaitButton

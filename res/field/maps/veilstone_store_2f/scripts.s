@@ -18,13 +18,13 @@ VeilstoneStore2F_Attendant:
     LockAll
     FacePlayer
     CheckIsDepartmentStoreRegular VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, VeilstoneStore2F_AttendantPersonalized
+    GoToIfEq VAR_RESULT, TRUE, VeilstoneStore2F_AttendantPersonalizedRepeat
     Message VeilstoneStore2F_Text_MayIHelpYou
     InitGlobalTextMenu 1, 1, 0, VAR_RESULT
     AddMenuEntryImm MenuEntries_Text_WhatIsRecommended, 1
     AddMenuEntryImm MenuEntries_Text_NothingThanks, 0
     ShowMenu
-    GoToIfEq VAR_RESULT, 1, VeilstoneStore2F_AttendantProtein
+    GoToIfEq VAR_RESULT, 1, VeilstoneStore2F_AttendantProteinRepeat
     GoTo VeilstoneStore2F_AttendantPleaseEnjoyYourself
 
 VeilstoneStore2F_AttendantPersonalized:
@@ -36,41 +36,13 @@ VeilstoneStore2F_AttendantPersonalized:
     ShowMenu
     GoToIfNe VAR_RESULT, 0, VeilstoneStore2F_AttendantPleaseEnjoyYourself
     GetRandom VAR_RESULT, 4
-    GoToIfEq VAR_RESULT, 0, VeilstoneStore2F_AttendantProtein
+    GoToIfEq VAR_RESULT, 0, VeilstoneStore2F_AttendantProteinRepeat
     GoToIfEq VAR_RESULT, 1, VeilstoneStore2F_AttendantCarbos
     GoToIfEq VAR_RESULT, 2, VeilstoneStore2F_AttendantDireHit
     GoTo VeilstoneStore2F_AttendantXAccuracy
 
-VeilstoneStore2F_AttendantPleaseEnjoyYourself:
+VeilstoneStore2F_AttendantPleaseEnjoyYourselfUnreferenced:
     Message VeilstoneStore2F_Text_PleaseEnjoyYourself
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneStore2F_AttendantProtein:
-    Message VeilstoneStore2F_Text_CareForAProtein
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneStore2F_AttendantCarbos:
-    Message VeilstoneStore2F_Text_SuggestACarbos
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneStore2F_AttendantDireHit:
-    Message VeilstoneStore2F_Text_DireHitIsForYou
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneStore2F_AttendantXAccuracy:
-    Message VeilstoneStore2F_Text_TreatItToXAccuracy
     WaitButton
     CloseMessage
     ReleaseAll
@@ -105,6 +77,67 @@ VeilstoneStore2F_PoketchVendor:
     ReleaseAll
     End
 
+VeilstoneStore2F_TopVendor:
+    PokeMartSpecialtiesWithGreeting MART_SPECIALTIES_ID_VEILSTONE_2F_UP
+    End
+
+VeilstoneStore2F_MiddleVendor:
+    PokeMartSpecialtiesWithGreeting MART_SPECIALTIES_ID_VEILSTONE_2F_MID
+    End
+
+VeilstoneStore2F_Directory:
+    EventMessage VeilstoneStore2F_Text_Directory
+    End
+
+VeilstoneStore2F_AttendantPersonalizedRepeat:
+    BufferPlayerName 0
+    Message VeilstoneStore2F_Text_PlayerMayIHelpYou
+    InitGlobalTextMenu 1, 1, 0, VAR_RESULT
+    AddMenuEntryImm MenuEntries_Text_WhatIsRecommended, 0
+    AddMenuEntryImm MenuEntries_Text_NothingThanks, 1
+    ShowMenu
+    GoToIfNe VAR_RESULT, 0, VeilstoneStore2F_AttendantPleaseEnjoyYourself
+    GetRandom VAR_RESULT, 4
+    GoToIfEq VAR_RESULT, 0, VeilstoneStore2F_AttendantProteinRepeat
+    GoToIfEq VAR_RESULT, 1, VeilstoneStore2F_AttendantCarbos
+    GoToIfEq VAR_RESULT, 2, VeilstoneStore2F_AttendantDireHit
+    GoTo VeilstoneStore2F_AttendantXAccuracy
+
+VeilstoneStore2F_AttendantPleaseEnjoyYourself:
+    Message VeilstoneStore2F_Text_PleaseEnjoyYourself
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneStore2F_AttendantProteinRepeat:
+    Message VeilstoneStore2F_Text_CareForAProtein
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneStore2F_AttendantCarbos:
+    Message VeilstoneStore2F_Text_SuggestACarbos
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneStore2F_AttendantDireHit:
+    Message VeilstoneStore2F_Text_DireHitIsForYou
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneStore2F_AttendantXAccuracy:
+    Message VeilstoneStore2F_Text_TreatItToXAccuracy
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 VeilstoneStore2F_PoketchVendorAfterAppGiven:
     Message VeilstoneStore2F_Text_IHopeCounterAppIsUseful
     WaitButton
@@ -118,21 +151,3 @@ VeilstoneStore2F_PoketchVendorDeclined:
     CloseMessage
     ReleaseAll
     End
-
-VeilstoneStore2F_Unused:
-    NPCMessage VeilstoneStore2F_Text_GivingCounterAppAsPromotion
-    End
-
-VeilstoneStore2F_TopVendor:
-    PokeMartSpecialtiesWithGreeting MART_SPECIALTIES_ID_VEILSTONE_2F_UP
-    End
-
-VeilstoneStore2F_MiddleVendor:
-    PokeMartSpecialtiesWithGreeting MART_SPECIALTIES_ID_VEILSTONE_2F_MID
-    End
-
-VeilstoneStore2F_Directory:
-    EventMessage VeilstoneStore2F_Text_Directory
-    End
-
-    .balign 4, 0

@@ -1,3 +1,9 @@
+## Latest batch: Veilstone Store 2F exact scripts
+
+- Matched the attendant's duplicated personalized recommendation routine and response layout, relocated the Pokétch vendor's repeat/decline handlers, and removed the unused helper. Script NARC member 143 matches all **549/549 bytes**.
+- Full US Rev 0 ROM SHA-1: `ed6ec8996b3d76d61ff604965e8a1f4b3fe95e45`. Fresh changed-NARC identity is **6,394/6,492 (98.49%)**; 98 valid members differ and 32 unavailable target entries are excluded. This measures comparable changed NARC payload identity only.
+- Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target is Rev 1 and build Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-veilstone-store-2f-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-store-2f-exact.json`.
+
 ## Latest batch: Veilstone Store 4F exact script reconstruction
 
 - Matched the attendant and personalized recommendation script layout, including the target's duplicated personalized routine and response block order. Script NARC member 145 matches all **455/455 bytes**.

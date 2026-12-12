@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "dfc93a39e6da1e95ae24854c70cd568dd266e6c6",
-      "build": "Full build after byte-exact reconstruction of Hall of Origin script member 238."
+      "sha1": "816d8f9135f4e110f08a5357b0cd61ce085caa12",
+      "build": "Full build after exact Hearthome Bebe Up-Grade script reconstruction."
     }
   },
   "categories": [
@@ -1058,13 +1058,13 @@
   },
   "latest_narc_audit": {
     "scope": "byte identity among comparable changed NARC payloads only",
-    "matched_members": 6398,
+    "matched_members": 6399,
     "compared_members": 6492,
-    "percent": 98.55,
-    "mismatched_members": 94,
+    "percent": 98.57,
+    "mismatched_members": 93,
     "unavailable_target_indices_excluded": 32,
-    "audit": ".toolchain/tmp/narc-coverage-after-hall-origin-exact.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-hall-origin-exact.json"
+    "audit": ".toolchain/tmp/narc-coverage-after-bebe-exact.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-bebe-exact.json"
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",
@@ -3382,6 +3382,34 @@
     },
     "audit": ".toolchain/tmp/narc-coverage-after-hall-origin-exact.json",
     "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-hall-origin-exact.json",
+    "runtime_tested": false,
+    "save_compatibility_tested": false
+  },
+  "latest_bebe_upgrade_reconstruction": {
+    "name": "Hearthome City Northwest House Bebe Up-Grade gift",
+    "source_files": [
+      "include/constants/renegade_platinum.h",
+      "res/field/maps/hearthome_city_northwest_house/scripts.s",
+      "res/field/scripts/counterpart_talk.s",
+      "tools/scripts/make_script_bin.sh"
+    ],
+    "script_archive_member": 117,
+    "target_member_bytes": 74,
+    "rebuilt_member_bytes": 74,
+    "member_payload_byte_identical": true,
+    "target_gift": "One Up-Grade through CommonScript_AddItemQuantity",
+    "target_gift_flag": "0x08A7",
+    "full_rom_build": true,
+    "full_rom_sha1": "816d8f9135f4e110f08a5357b0cd61ce085caa12",
+    "narc_identity": {
+      "matched_members": 6399,
+      "compared_members": 6492,
+      "percent": 98.57,
+      "mismatched_members": 93,
+      "unavailable_target_indices_excluded": 32
+    },
+    "audit": ".toolchain/tmp/narc-coverage-after-bebe-exact.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-bebe-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
   }

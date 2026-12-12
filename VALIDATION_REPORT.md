@@ -2,8 +2,8 @@
 
 ## Current status
 
-- Latest US Rev 0 ROM after exact Hall of Origin Arceus script reconstruction: SHA-1 `dfc93a39e6da1e95ae24854c70cd568dd266e6c6`. The full build succeeded. Fresh changed-NARC audit is 6,398/6,492 (**98.55%**); 94 valid members differ and 32 unavailable target entries are excluded. Hall of Origin script member 238 matches all 404 target bytes; Route 222 member 481 still matches all 691 target bytes and the Honey Tree verifier passes 20/20 maps.
-- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-hall-origin-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-hall-origin-exact.json`.
+- Latest US Rev 0 ROM after exact Hearthome Bebe Up-Grade event reconstruction: SHA-1 `816d8f9135f4e110f08a5357b0cd61ce085caa12`. The full build succeeded. Fresh changed-NARC audit is 6,399/6,492 (**98.57%**); 93 valid members differ and 32 unavailable target entries are excluded. Bebe script member 117 matches all 74 target bytes, Hall of Origin member 238 matches all 404 target bytes, and Route 222 member 481 matches all 691 target bytes.
+- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-bebe-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-bebe-exact.json`.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest implementation audit

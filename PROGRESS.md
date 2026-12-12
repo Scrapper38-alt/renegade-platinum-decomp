@@ -1,3 +1,10 @@
+## Latest batch: Hearthome Bebe Up-Grade event exact reconstruction
+
+- Replaced Bebe’s Eevee gift with the target Up-Grade item flow. The script checks the target gift flag `0x08A7`, calls the common item-quantity script for one Up-Grade, sets Bebe’s target flags, and uses the target already-received dialogue. Counterpart dialogue now checks the same target flag. Script NARC member 117 matches all **74/74 bytes**.
+- Added a source-level flag alias and an explicit script-tail-padding marker. The script builder removes only the two assembler alignment bytes for this marked script; other script members retain their existing padding.
+- Full US Rev 0 ROM build succeeded; SHA-1: `816d8f9135f4e110f08a5357b0cd61ce085caa12`. Fresh changed-NARC identity is **6,399/6,492 (98.57%)**: 93 valid mismatches, with 32 unavailable target entries excluded.
+- This percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM7 matches while ARM9/overlays differ. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-bebe-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-bebe-exact.json`.
+
 ## Latest batch: Hall of Origin Arceus exact script reconstruction
 
 - Matched script NARC member 238 byte-for-byte (404/404 bytes). The target has a separate Hide Arceus handler, a Remove Arceus handler, and a distinct script ordering; the three unreachable `End` commands were removed from the walking branches.

@@ -8,6 +8,10 @@ Oreburgh Gate B1F script member 280 matches all 282 target bytes. The event now 
 
 # Renegade Platinum Reconstruction Manifest
 
+## Latest exact script batch: Hearthome Bebe Up-Grade gift
+
+Hearthome City Northwest House script member 117 now matches all 74 target bytes. Bebe gives one Up-Grade through the target common item script, uses the target gift and meeting flags, and follows the target message flow. The counterpart script checks the same target gift flag. Full US Rev 0 ROM SHA-1: `816d8f9135f4e110f08a5357b0cd61ce085caa12`. Changed-NARC identity is **6,399/6,492 (98.57%)**, with 93 valid mismatches and 32 unavailable target members excluded. Runtime and save compatibility remain untested.
+
 ## Latest exact script batch: Hall of Origin Arceus event
 
 Hall of Origin script member 238 now matches all 404 target bytes. The event uses separate Hide Arceus and Remove Arceus handlers, the target handler order, and target walking-script layout. Full US Rev 0 ROM SHA-1: `dfc93a39e6da1e95ae24854c70cd568dd266e6c6`. Changed-NARC identity is **6,398/6,492 (98.55%)**, with 94 valid mismatches and 32 unavailable target members excluded. Runtime and save compatibility remain untested.

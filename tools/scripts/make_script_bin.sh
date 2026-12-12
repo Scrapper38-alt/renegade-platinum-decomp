@@ -117,6 +117,15 @@ for script_file in "${SCRIPT_FILES[@]}" ; do
 
     if [ "$COMPILE_ONLY" -eq 0 ]; then
         "$OBJCOPY" -O binary --file-alignment 4 "$script_obj" "$script_bin"
+        if grep -Eq '^[[:space:]]*//[[:space:]]*@script-tail-padding[[:space:]]+2$' "$script_file"; then
+            tail_bytes=$(tail -c 4 "$script_bin" | od -An -tx1 | tr -d ' \n')
+            if [ "$tail_bytes" != "02000000" ]; then
+                echo "error: expected two alignment bytes after the final script command in $script_file" >&2
+                exit 1
+            fi
+            script_size=$(wc -c < "$script_bin")
+            truncate -s $((script_size - 2)) "$script_bin"
+        fi
         "$LD" "$script_obj" -o "$script_obj.dummy"
         rm "$script_obj" "$script_obj.dummy"
     fi

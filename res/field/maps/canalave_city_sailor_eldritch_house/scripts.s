@@ -12,7 +12,21 @@ CanalaveCitySailorEldritchHouse_OnTransition:
     GoToIfEq VAR_LUNAR_WING_EVENT_STATE, 0, CanalaveCitySailorEldritchHouse_TryInitLunarWingEvent
     CallIfEq VAR_LUNAR_WING_EVENT_STATE, 3, CanalaveCitySailorEldritchHouse_ResetLunarWingEventState
     CallIfGe VAR_LUNAR_WING_EVENT_STATE, 1, CanalaveCitySailorEldritchHouse_SetLittleBoyPokefanFPositionsAtBed
-CanalaveCitySailorEldritchHouse_OnTransitionEnd:
+    End
+
+CanalaveCitySailorEldritchHouse_PokefanF:
+    SetVar VAR_0x8008, VAR_LUNAR_WING_EVENT_STATE
+    GoToIfEq VAR_0x8008, 1, CanalaveCitySailorEldritchHouse_WeFeelFrustrated
+    GoToIfEq VAR_0x8008, 2, CanalaveCitySailorEldritchHouse_WeFeelFrustrated
+    GoToIfEq VAR_0x8008, 3, CanalaveCitySailorEldritchHouse_CantThankYouEnough
+    NPCMessage CanalaveCitySailorEldritchHouse_Text_TooMuchEnergy
+    End
+
+CanalaveCitySailorEldritchHouse_LittleBoy:
+    GoToIfEq VAR_LUNAR_WING_EVENT_STATE, 1, CanalaveCitySailorEldritchHouse_BoyThrashingInSleep
+    GoToIfEq VAR_LUNAR_WING_EVENT_STATE, 2, CanalaveCitySailorEldritchHouse_BoyThrashingInSleep
+    GoToIfEq VAR_LUNAR_WING_EVENT_STATE, 3, CanalaveCitySailorEldritchHouse_ScaryDreamDarkPokemon
+    NPCMessage CanalaveCitySailorEldritchHouse_Text_GoingToBeSailor
     End
 
 CanalaveCitySailorEldritchHouse_TryInitLunarWingEvent:
@@ -37,35 +51,12 @@ CanalaveCitySailorEldritchHouse_SetLittleBoyPokefanFPositionsAtBed:
     SetObjectEventDir LOCALID_POKEFAN_F, DIR_WEST
     Return
 
-CanalaveCitySailorEldritchHouse_Unused:
-    SetFlag FLAG_HIDE_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_SAILOR_ELDRITCH
-    Return
-
-CanalaveCitySailorEldritchHouse_PokefanF:
-    SetVar VAR_0x8008, VAR_LUNAR_WING_EVENT_STATE
-    GoToIfEq VAR_0x8008, 1, CanalaveCitySailorEldritchHouse_WeFeelFrustrated
-    GoToIfEq VAR_0x8008, 2, CanalaveCitySailorEldritchHouse_WeFeelFrustrated
-    GoToIfEq VAR_0x8008, 3, CanalaveCitySailorEldritchHouse_CantThankYouEnough
-    NPCMessage CanalaveCitySailorEldritchHouse_Text_TooMuchEnergy
-    End
-
 CanalaveCitySailorEldritchHouse_WeFeelFrustrated:
     NPCMessage CanalaveCitySailorEldritchHouse_Text_WeFeelFrustrated
     End
 
 CanalaveCitySailorEldritchHouse_CantThankYouEnough:
     NPCMessage CanalaveCitySailorEldritchHouse_Text_CantThankYouEnough
-    End
-
-CanalaveCitySailorEldritchHouse_LittleBoy:
-    GoToIfEq VAR_LUNAR_WING_EVENT_STATE, 1, CanalaveCitySailorEldritchHouse_BoyThrashingInSleep
-    GoToIfEq VAR_LUNAR_WING_EVENT_STATE, 2, CanalaveCitySailorEldritchHouse_BoyThrashingInSleep
-    GoToIfEq VAR_LUNAR_WING_EVENT_STATE, 3, CanalaveCitySailorEldritchHouse_ScaryDreamDarkPokemon
-    NPCMessage CanalaveCitySailorEldritchHouse_Text_GoingToBeSailor
-    End
-
-CanalaveCitySailorEldritchHouse_ScaryDreamDarkPokemon:
-    NPCMessage CanalaveCitySailorEldritchHouse_Text_ScaryDreamDarkPokemon
     End
 
 CanalaveCitySailorEldritchHouse_BoyThrashingInSleep:
@@ -77,7 +68,6 @@ CanalaveCitySailorEldritchHouse_BoyThrashingInSleep:
     LockAll
     SetFlag FLAG_WOKE_UP_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_LITTLE_BOY
     SetVar VAR_LUNAR_WING_EVENT_STATE, 3
-    RemoveItem ITEM_LUNAR_WING, 1, VAR_RESULT
     BufferPlayerName 0
     Message CanalaveCitySailorEldritchHouse_Text_LunarWingGlows
     Message CanalaveCitySailorEldritchHouse_Text_LittleBoyWokeUp
@@ -96,14 +86,19 @@ CanalaveCitySailorEldritchHouse_BoyThrashingInSleep:
     ReleaseAll
     End
 
-CanalaveCitySailorEldritchHouse_ThrashingInSleep:
-    EventMessage CanalaveCitySailorEldritchHouse_Text_ThrashingInSleep
+CanalaveCitySailorEldritchHouse_ScaryDreamDarkPokemon:
+    NPCMessage CanalaveCitySailorEldritchHouse_Text_ScaryDreamDarkPokemon
+    End
+CanalaveCitySailorEldritchHouse_OnTransitionEnd:
     End
 
 CanalaveCitySailorEldritchHouse_FirstTimeBoyThrashingInSleep:
     SetFlag FLAG_TALKED_TO_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_LITTLE_BOY
     SetVar VAR_LUNAR_WING_EVENT_STATE, 2
     GoTo CanalaveCitySailorEldritchHouse_ThrashingInSleep
+
+CanalaveCitySailorEldritchHouse_ThrashingInSleep:
+    EventMessage CanalaveCitySailorEldritchHouse_Text_ThrashingInSleep
     End
 
 CanalaveCitySailorEldritchHouse_SailorEldritchEnter:
@@ -152,21 +147,6 @@ CanalaveCitySailorEldritchHouse_Movement_FaceWest:
     EndMovement
 
     .balign 4, 0
-CanalaveCitySailorEldritchHouse_Movement_PlayerFaceNorth:
-    FaceNorth
-    EndMovement
-
-    .balign 4, 0
-CanalaveCitySailorEldritchHouse_Movement_SailorEldritchFaceSouth:
-    FaceSouth
-    EndMovement
-
-    .balign 4, 0
-CanalaveCitySailorEldritchHouse_Movement_SailorEldritchFaceEast:
-    FaceEast
-    EndMovement
-
-    .balign 4, 0
 CanalaveCitySailorEldritchHouse_Movement_SailorEldritchEnter:
     WalkNormalNorth 2
     WalkNormalEast 2
@@ -183,6 +163,21 @@ CanalaveCitySailorEldritchHouse_Movement_PlayerMoveAside:
     .balign 4, 0
 CanalaveCitySailorEldritchHouse_Movement_SailorEldritchWalkToLittleBoy:
     WalkNormalEast
+    EndMovement
+
+    .balign 4, 0
+CanalaveCitySailorEldritchHouse_Movement_PlayerFaceNorth:
+    FaceNorth
+    EndMovement
+
+    .balign 4, 0
+CanalaveCitySailorEldritchHouse_Movement_SailorEldritchFaceSouth:
+    FaceSouth
+    EndMovement
+
+    .balign 4, 0
+CanalaveCitySailorEldritchHouse_Movement_SailorEldritchFaceEast:
+    FaceEast
     EndMovement
 
     .balign 4, 0

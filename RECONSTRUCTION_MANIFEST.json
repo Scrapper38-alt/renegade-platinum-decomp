@@ -520,38 +520,38 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "2f490ae7bc65ae96971a4212d60ccfe0792f415b",
+    "rom_sha1": "33a6a14378cc6fa39a6bc0a85ef0acfc9f97c409",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route206-north-gate.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-eterna-script-order.json",
     "compared_members": 6492,
     "matched_members": 6343,
     "mismatched_members": 149,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 97.7,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route206-north-gate.json",
-    "note": "Successful full US Rev 0 build after exact Cycle Shop, Mt. Coronet 2F, and Route 206 North Gate script reconstruction. The 97.70% metric counts only comparable, valid target-changed NARC members; whole ROM remains non-identical with 20 named-path differences and 304 changed FAT entries."
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-eterna-script-order.json",
+    "note": "Successful full US Rev 0 build after aligning Eterna Forest Outside script handler order. Scoped NARC byte identity remains 6,343/6,492 (97.70%); whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after exact Route 206 North Gate script reconstruction.",
+    "scope": "Fresh full-ROM extraction and three-way member audit after Eterna Forest Outside script handler reordering.",
     "matched_members": 6343,
     "target_changed_members_compared": 6492,
     "percent": 97.7,
     "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 149 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Route 206 North Gate reward and exact script reconstruction",
+    "name": "Eterna Forest Outside script handler order alignment",
     "source_files": [
-      "res/field/maps/route_206_cycling_road_north_gate/scripts.s"
+      "res/field/maps/eterna_forest_outside/scripts.s"
     ],
-    "script_archive_member": 88,
-    "script_target_bytes": 368,
-    "script_rebuilt_bytes": 368,
-    "script_member_exact": true,
-    "full_rom_build_sha1": "2f490ae7bc65ae96971a4212d60ccfe0792f415b",
+    "script_archive_member": 218,
+    "script_target_bytes": 312,
+    "script_rebuilt_bytes": 312,
+    "script_member_exact": false,
+    "full_rom_build_sha1": "33a6a14378cc6fa39a6bc0a85ef0acfc9f97c409",
     "narc_comparison": {
       "matched_members": 6343,
       "compared_members": 6492,
@@ -559,7 +559,7 @@
       "mismatched_members": 149
     },
     "runtime_verified": false,
-    "summary": "Reconstructed target helper layout, the 150-seen-Pokémon threshold, and the 99-copy TM54 reward. Script member 88 is byte-identical; emulator behavior remains untested."
+    "summary": "Moved the Dummy2 and Dummy3 handlers before the Beedrill reporter handlers to match target member layout. Handler ordering now aligns; the target breeder section is 11 bytes shorter and the target honey-tree section 11 bytes longer, so member 218 still differs. Scoped NARC byte identity remains 97.70%."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",

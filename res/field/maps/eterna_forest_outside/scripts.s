@@ -37,6 +37,14 @@ EternaForestOutside_ITradeBerriesForAccessories:
     ReleaseAll
     End
 
+EternaForestOutside_Dummy2:
+    ShowLandmarkSign EternaForestOutside_Text_Dummy2
+    End
+
+EternaForestOutside_Dummy3:
+    ShowScrollingSign EternaForestOutside_Text_Dummy3
+    End
+
 EternaForestOutside_BeedrillSwarmReporter:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -55,14 +63,6 @@ EternaForestOutside_BeedrillSwarmBugCatcher:
     WaitButton
     CloseMessage
     ReleaseAll
-    End
-
-EternaForestOutside_Dummy2:
-    ShowLandmarkSign EternaForestOutside_Text_Dummy2
-    End
-
-EternaForestOutside_Dummy3:
-    ShowScrollingSign EternaForestOutside_Text_Dummy3
     End
 
 RenegadeHoneyTree_eterna_forest_outside:

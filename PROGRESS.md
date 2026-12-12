@@ -1,3 +1,8 @@
+## Eterna Forest Outside script handler order
+
+- Moved the Dummy2 and Dummy3 handler bodies before the Beedrill reporter and Bug Catcher bodies, matching the target member's handler order. The target breeder section is still 11 bytes shorter and its honey-tree section 11 bytes longer, so script member 218 remains non-identical (312 bytes in both).
+- Full US Rev 0 ROM build succeeded; SHA-1 `33a6a14378cc6fa39a6bc0a85ef0acfc9f97c409`. Fresh changed-NARC identity remains **6,343/6,492 (97.70%)**; 149 valid target-changed members differ and 32 unavailable/invalid target entries are excluded. This is scoped NARC payload identity, not overall completion or whole-ROM identity. Whole-ROM diff remains 20 named paths and 304 FAT entries. Runtime remains untested. Audits: `.toolchain/tmp/narc-coverage-after-eterna-script-order.json` and `.toolchain/tmp/target-vs-current-fullrom-after-eterna-script-order.json`.
+
 ## Latest batch: Route 206 North Gate reward and script
 
 - Matched the target helper layout and bicycle gate flow. The scientist now requires 150 seen Pokémon and awards 99 TM54 (False Swipe); the movement and script control flow also match. Script NARC member 88 matches **368/368 bytes**.

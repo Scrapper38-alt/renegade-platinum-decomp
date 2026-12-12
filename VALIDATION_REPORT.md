@@ -2,8 +2,12 @@
 
 ## Current status
 
-- The latest `scr_seq.narc` rebuild and fresh ROM extraction report 6,343/6,492 comparable changed members byte-identical (**97.70%**); 149 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion or whole-ROM identity. Route 206 North Gate script member 88 matches all 368 target bytes; Mt. Coronet 2F member 224 matches 504, and Cycle Shop member 78 matches 218.
-- The current US Rev 0 ROM builds successfully with the task-local SDK environment. Its SHA-1 is `2f490ae7bc65ae96971a4212d60ccfe0792f415b`; the Renegade reference SHA-1 is `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries, so the rebuilt ROM is not byte-identical. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-route206-north-gate.json` and `.toolchain/tmp/narc-coverage-after-route206-north-gate.json`.
+- The latest `scr_seq.narc` rebuild and fresh ROM extraction report 6,343/6,492 comparable changed members byte-identical (**97.70%**); 149 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion or whole-ROM identity. Route 206 North Gate script member 88 matches all 368 target bytes; Mt. Coronet 2F member 224 matches 504, Cycle Shop member 78 matches 218, and the Eterna Forest Outside handler order now follows the reference while member 218 still differs.
+- The current US Rev 0 ROM builds successfully with the task-local SDK environment. Its SHA-1 is `33a6a14378cc6fa39a6bc0a85ef0acfc9f97c409`; the Renegade reference SHA-1 is `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries, so the rebuilt ROM is not byte-identical. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-eterna-script-order.json` and `.toolchain/tmp/narc-coverage-after-eterna-script-order.json`.
+
+## Latest implementation audit
+
+- Eterna Forest Outside script member 218 keeps its 7-entry table and handler order aligned with the reference. The Beedrill reporter and Bug Catcher bodies remain 19 bytes each and byte-identical; the Breeder and Honey Tree sections still differ by 11 bytes each in opposite directions. Full-ROM build succeeded; scoped NARC identity remains 6,343/6,492 (97.70%). Runtime remains untested.
 
 ## Completed
 

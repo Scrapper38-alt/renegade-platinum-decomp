@@ -2,8 +2,8 @@
 
 ## Current status
 
-- Latest US Rev 0 ROM after Oreburgh Gate Mewtwo event reconstruction: SHA-1 `c3e6f5628345a9859c45f6f4ce8e564312206a87`. Fresh changed-NARC audit is 6,396/6,492 (**98.52%**); 96 valid members differ and 32 unavailable target entries are excluded. Oreburgh Gate B1F script member 280 matches all 282 target bytes.
-- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-mewtwo-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-mewtwo-exact.json`.
+- Latest US Rev 0 ROM after Route 222 Honey Tree reconstruction: SHA-1 `b144d1b5d20eccd155db8d70e2badb891864fe6f`. Fresh changed-NARC audit is 6,397/6,492 (**98.54%**); 95 valid members differ and 32 unavailable target entries are excluded. Route 222 script member 481 matches all 691 target bytes; the Honey Tree verifier passes 20/20 maps.
+- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route222-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-route222-exact.json`.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest implementation audit

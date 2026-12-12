@@ -1,3 +1,9 @@
+## Latest batch: Route 222 Honey Tree exact reconstruction
+
+- Moved the policeman time-state handlers to the target offsets, kept the target’s duplicated Fisherman dialogue block, split the no-Honey and cancel cleanup paths, and changed the ten-species roll to the target Call/Return helper. Route 222 script member 481 matches all **691/691 bytes**.
+- Full US Rev 0 ROM build succeeded; SHA-1: `b144d1b5d20eccd155db8d70e2badb891864fe6f`. The Honey Tree verifier passes **20/20** maps. Fresh changed-NARC identity is **6,397/6,492 (98.54%)**; 95 valid members differ and 32 unavailable target entries are excluded. This percentage is byte identity among comparable changed NARC payloads only.
+- Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM7 matches, ARM9/overlays differ, and the target header is Rev 1 while this build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route222-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-route222-exact.json`.
+
 ## Latest batch: Oreburgh Gate Mewtwo event exact reconstruction
 
 - Rebuilt the target’s invitation flow, white portal fades, level-70 Mewtwo battle, post-battle win/capture checks, portal removal, and blackout/exit handlers in native script source. Oreburgh Gate B1F script member 280 matches all **282/282 bytes**.

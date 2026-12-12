@@ -19,16 +19,6 @@ Route222_OnTransition:
     GoToIfInRange VAR_MAP_LOCAL_0x00, TIMEOFDAY_NIGHT, TIMEOFDAY_LATE_NIGHT, Route222_SetPolicemanThomasBattle
     End
 
-Route222_SetPolicemanThomasNoBattle:
-    ClearFlag FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS_NO_BATTLE
-    SetFlag FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS
-    End
-
-Route222_SetPolicemanThomasBattle:
-    ClearFlag FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS
-    SetFlag FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS_NO_BATTLE
-    End
-
 Route222_RichBoy:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -42,17 +32,8 @@ Route222_RichBoy:
     SetFlag FLAG_RECEIVED_ROUTE_222_TM56
     GoTo Route222_ExplainFling
 
-Route222_ExplainFling:
-    Message Route222_Text_ExplainFling
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route222_BagIsFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
+Route222_UnusedFisherman:
+    NPCMessage Route222_Text_CatchingMadeMeHappy
     End
 
 Route222_Fisherman:
@@ -79,8 +60,6 @@ Route222_PolicemanThomas:
     NPCMessage Route222_Text_MoreAgitatedAtNight
     End
 
-    .balign 4, 0
-
 RenegadeHoneyTree_route_222:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -94,26 +73,7 @@ RenegadeHoneyTree_route_222:
     WaitButton
     CloseMessage
     WaitTime 30, VAR_RESULT
-    GetRandom VAR_RESULT, 10
-    SetVar VAR_0x8004, SPECIES_TANGELA
-    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_222_Battle
-    SetVar VAR_0x8004, SPECIES_TANGELA
-    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_222_Battle
-    SetVar VAR_0x8004, SPECIES_TANGELA
-    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_222_Battle
-    SetVar VAR_0x8004, SPECIES_HERACROSS
-    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_222_Battle
-    SetVar VAR_0x8004, SPECIES_HERACROSS
-    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_222_Battle
-    SetVar VAR_0x8004, SPECIES_HERACROSS
-    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_222_Battle
-    SetVar VAR_0x8004, SPECIES_FARFETCHD
-    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_222_Battle
-    SetVar VAR_0x8004, SPECIES_FARFETCHD
-    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_222_Battle
-    SetVar VAR_0x8004, SPECIES_FARFETCHD
-    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_222_Battle
-    SetVar VAR_0x8004, SPECIES_SNORLAX
+    Call Route222_HoneyTreeSpecies
 RenegadeHoneyTree_route_222_Battle:
     PlayCry VAR_0x8004
     WaitCry
@@ -123,13 +83,67 @@ RenegadeHoneyTree_route_222_Battle:
     GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_222_Blackout
     ReleaseAll
     End
+
+Route222_SetPolicemanThomasNoBattle:
+    ClearFlag FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS_NO_BATTLE
+    SetFlag FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS
+    End
+
+Route222_SetPolicemanThomasBattle:
+    ClearFlag FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS
+    SetFlag FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS_NO_BATTLE
+    End
+
+Route222_ExplainFling:
+    Message Route222_Text_ExplainFling
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route222_BagIsFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
 RenegadeHoneyTree_route_222_NoHoney:
     Message Route222_Text_Imported_010
     WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 RenegadeHoneyTree_route_222_Cancel:
     CloseMessage
     ReleaseAll
     End
+
+Route222_HoneyTreeSpecies:
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_TANGELA
+    GoToIfEq VAR_RESULT, 0, Route222_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_TANGELA
+    GoToIfEq VAR_RESULT, 1, Route222_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_TANGELA
+    GoToIfEq VAR_RESULT, 2, Route222_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_HERACROSS
+    GoToIfEq VAR_RESULT, 3, Route222_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_HERACROSS
+    GoToIfEq VAR_RESULT, 4, Route222_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_HERACROSS
+    GoToIfEq VAR_RESULT, 5, Route222_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_FARFETCHD
+    GoToIfEq VAR_RESULT, 6, Route222_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_FARFETCHD
+    GoToIfEq VAR_RESULT, 7, Route222_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_FARFETCHD
+    GoToIfEq VAR_RESULT, 8, Route222_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_SNORLAX
+Route222_HoneyTreeSpeciesReturn:
+    Return
+    Return
+
 RenegadeHoneyTree_route_222_Blackout:
     BlackOutFromBattle
     ReleaseAll

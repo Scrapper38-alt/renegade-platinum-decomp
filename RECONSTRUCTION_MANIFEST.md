@@ -1,5 +1,9 @@
 ## Latest exact script batch
 
+Route 222 script member 481 matches all 691 target bytes. The event uses the target’s separate policeman time-state branches, preserved duplicate dialogue block, distinct no-Honey/cancel cleanup, and shared Honey Tree species selector. `verify_honey_trees.py` reports 20/20 target values and built triggers match. Full US Rev 0 ROM SHA-1: `b144d1b5d20eccd155db8d70e2badb891864fe6f`. Changed-NARC identity: **6,397/6,492 (98.54%)**; 95 valid mismatches and 32 unavailable target entries are excluded. Runtime and save compatibility remain untested.
+
+## Latest exact script batch
+
 Oreburgh Gate B1F script member 280 matches all 282 target bytes. The event now follows the reference’s invitation check, portal fade sequence, level-70 Mewtwo battle, win/capture checks, captured-portal removal, and blackout behavior. Full US Rev 0 ROM SHA-1: `c3e6f5628345a9859c45f6f4ce8e564312206a87`. Changed-NARC identity: **6,396/6,492 (98.52%)**; 96 valid mismatches and 32 unavailable target members are excluded. Runtime and save compatibility remain untested.
 
 # Renegade Platinum Reconstruction Manifest

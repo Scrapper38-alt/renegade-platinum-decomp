@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "c3e6f5628345a9859c45f6f4ce8e564312206a87",
-      "build": "Full build after exact reconstruction of Oreburgh Gate B1F Mewtwo portal script member 280."
+      "sha1": "b144d1b5d20eccd155db8d70e2badb891864fe6f",
+      "build": "Full build after exact reconstruction of Route 222 Honey Tree script member 481."
     }
   },
   "categories": [
@@ -1058,13 +1058,13 @@
   },
   "latest_narc_audit": {
     "scope": "byte identity among comparable changed NARC payloads only",
-    "matched_members": 6396,
+    "matched_members": 6397,
     "compared_members": 6492,
-    "percent": 98.52,
-    "mismatched_members": 96,
+    "percent": 98.54,
+    "mismatched_members": 95,
     "unavailable_target_indices_excluded": 32,
-    "audit": ".toolchain/tmp/narc-coverage-after-mewtwo-exact.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-mewtwo-exact.json"
+    "audit": ".toolchain/tmp/narc-coverage-after-route222-exact.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route222-exact.json"
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",
@@ -3339,6 +3339,28 @@
     },
     "audit": ".toolchain/tmp/narc-coverage-after-mewtwo-exact.json",
     "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-mewtwo-exact.json",
+    "runtime_tested": false,
+    "save_compatibility_tested": false
+  },
+  "latest_route222_honey_tree_exact": {
+    "name": "Route 222 Honey Tree exact script reconstruction",
+    "source_file": "res/field/maps/route_222/scripts.s",
+    "script_archive_member": 481,
+    "target_member_bytes": 691,
+    "rebuilt_member_bytes": 691,
+    "member_payload_byte_identical": true,
+    "honey_tree_verification": "20/20 maps match target values and built triggers",
+    "full_rom_build": true,
+    "full_rom_sha1": "b144d1b5d20eccd155db8d70e2badb891864fe6f",
+    "narc_identity": {
+      "matched_members": 6397,
+      "compared_members": 6492,
+      "percent": 98.54,
+      "mismatched_members": 95,
+      "unavailable_target_indices_excluded": 32
+    },
+    "audit": ".toolchain/tmp/narc-coverage-after-route222-exact.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route222-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
   }

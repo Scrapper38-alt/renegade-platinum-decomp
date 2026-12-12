@@ -1,3 +1,8 @@
+## Latest batch: Pastoria City North House Lapras event exact script reconstruction
+
+- Matched script NARC member 134 (**362/362 bytes**), including the Lapras gift flags, separate decline/full-party response paths, target gift parameters, and party naming slot variable.
+- Full US Rev 0 ROM build succeeded; SHA-1 `34211364299d11fa3488db039cdc72452c105139`. Fresh changed-NARC identity is **6,347/6,492 (97.77%)**, with 145 valid mismatches and 32 unavailable/invalid target entries excluded. This remains a scoped NARC payload metric, not overall completion or whole-ROM identity. Whole-ROM diff remains 20 named paths and 304 FAT entries. Runtime remains untested. Audits: `.toolchain/tmp/narc-coverage-after-pastoria-north-house.json` and `.toolchain/tmp/target-vs-current-fullrom-after-pastoria-north-house.json`.
+
 ## Latest batch: Pastoria City East House Move Maniac script exact reconstruction
 
 - Matched script NARC member 133 (**281/281 bytes**), including the Heart Scale name buffer, repeated NPC message bodies, Move Maniac branch layout, player-name buffer, and target order of Egg/no-moves responses.

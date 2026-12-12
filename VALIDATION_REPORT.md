@@ -936,3 +936,10 @@ Der fehlende lokale Objektplatz 12 wurde mit Expert-M-Grafik, Standardbewegung u
 ## Survival Area Rival object removal
 
 The extra Barry object was removed from the Survival Area event list, matching the target's 11 object records. Event member 429 now matches exactly (468/468 bytes). Full US Rev 0 build SHA-1: `88f47e5c947f9fad900871a2dbbc22a25346f9d4`. Scoped changed-NARC identity: 6,311/6,492 (97.21%), with 181 mismatches and 32 unavailable target entries excluded. Runtime remains untested. Audit: `.toolchain/tmp/narc-coverage-after-survival-area-no-rival.json`.
+
+
+## Survival Area Rival script exact reconstruction
+
+- Reordered the Survival Area handlers and Buck movement data to the target layout, and removed unreachable `End` commands after unconditional `GoTo` branches. Script NARC member 1096 now matches all 716 target bytes.
+- Full US Rev 0 ROM build succeeded; SHA-1: `e28857aa0210997809a5056c2abd8a074ad4ff84`. Fresh changed-NARC identity is 6,350/6,492 (**97.81%**), with 142 valid mismatches and 32 invalid/unavailable target members excluded.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; reference is US Rev 1 while the rebuilt ROM is US Rev 0. ROM byte identity, emulator behavior, and save compatibility are not verified. Audit: `.toolchain/tmp/narc-coverage-after-survival-area.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-survival-area.json`.

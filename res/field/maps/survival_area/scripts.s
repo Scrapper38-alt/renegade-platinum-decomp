@@ -19,17 +19,8 @@ SurvivalArea_OnTransition:
     GoTo SurvivalArea_SetRivalMessageTryRemoveWarp
     End
 
-SurvivalArea_SetRivalMessageTryRemoveWarp:
-    GetRandom VAR_RANDOM_SURVIVAL_AREA_RIVAL_MESSAGE, 3
-    GoToIfUnset FLAG_ARRESTED_CHARON_STARK_MOUNTAIN, SurvivalArea_RemoveWarpBattleground
-    End
-
 SurvivalArea_OnLoad:
     GoToIfUnset FLAG_ARRESTED_CHARON_STARK_MOUNTAIN, SurvivalArea_RemoveWarpBattleground
-    End
-
-SurvivalArea_RemoveWarpBattleground:
-    SetWarpEventPos WARP_BATTLEGROUND, 652, 336
     End
 
 SurvivalArea_Youngster:
@@ -50,13 +41,6 @@ SurvivalArea_Cameraman:
     FacePlayer
     GoToIfSet FLAG_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN, SurvivalArea_AllSetToProduce
     Message SurvivalArea_Text_IFilmedRedGyarados
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SurvivalArea_AllSetToProduce:
-    Message SurvivalArea_Text_AllSetToProduce
     WaitButton
     CloseMessage
     ReleaseAll
@@ -87,17 +71,6 @@ SurvivalArea_Buck:
     ReleaseAll
     End
 
-    .balign 4, 0
-SurvivalArea_Movement_BuckWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-SurvivalArea_Movement_BuckEnterBattleground:
-    WalkNormalNorth
-    SetInvisible
-    EndMovement
-
 SurvivalArea_Door:
     EventMessage SurvivalArea_Text_DoorMembersOnly
     End
@@ -117,20 +90,33 @@ SurvivalArea_Rival:
     GoTo SurvivalArea_BestTrainersLovePokemon
     End
 
+SurvivalArea_SetRivalMessageTryRemoveWarp:
+    GetRandom VAR_RANDOM_SURVIVAL_AREA_RIVAL_MESSAGE, 3
+    GoToIfUnset FLAG_ARRESTED_CHARON_STARK_MOUNTAIN, SurvivalArea_RemoveWarpBattleground
+    End
+
+SurvivalArea_RemoveWarpBattleground:
+    SetWarpEventPos WARP_BATTLEGROUND, 652, 336
+    End
+
+SurvivalArea_AllSetToProduce:
+    Message SurvivalArea_Text_AllSetToProduce
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 SurvivalArea_PilingUpWins:
     Message SurvivalArea_Text_PilingUpWins
     GoTo SurvivalArea_RivalEnd
-    End
 
 SurvivalArea_DidYouBattleEveryone:
     Message SurvivalArea_Text_DidYouBattleEveryone
     GoTo SurvivalArea_RivalEnd
-    End
 
 SurvivalArea_BestTrainersLovePokemon:
     Message SurvivalArea_Text_BestTrainersLovePokemon
     GoTo SurvivalArea_RivalEnd
-    End
 
 SurvivalArea_RivalEnd:
     WaitButton
@@ -148,7 +134,6 @@ SurvivalArea_RivalBattle:
     GoToIfEq VAR_RESULT, SPECIES_TURTWIG, SurvivalArea_SetRivalTeamTurtwig
     GoToIfEq VAR_RESULT, SPECIES_CHIMCHAR, SurvivalArea_SetRivalTeamChimchar
     GoTo SurvivalArea_SetRivalTeamPiplup
-    End
 
 SurvivalArea_SetRivalTeamPiplup:
     GetLeagueVictories VAR_RESULT
@@ -159,12 +144,10 @@ SurvivalArea_SetRivalTeamPiplup:
 SurvivalArea_SetRivalTeamPiplup1:
     StartTrainerBattle TRAINER_RIVAL_SURVIVAL_AREA_1_PIPLUP
     GoTo SurvivalArea_CheckWonRivalBattle
-    End
 
 SurvivalArea_SetRivalTeamPiplup2:
     StartTrainerBattle TRAINER_RIVAL_SURVIVAL_AREA_2_PIPLUP
     GoTo SurvivalArea_CheckWonRivalBattle
-    End
 
 SurvivalArea_SetRivalTeamTurtwig:
     GetLeagueVictories VAR_RESULT
@@ -175,12 +158,10 @@ SurvivalArea_SetRivalTeamTurtwig:
 SurvivalArea_SetRivalTeamTurtwig1:
     StartTrainerBattle TRAINER_RIVAL_SURVIVAL_AREA_1_TURTWIG
     GoTo SurvivalArea_CheckWonRivalBattle
-    End
 
 SurvivalArea_SetRivalTeamTurtwig2:
     StartTrainerBattle TRAINER_RIVAL_SURVIVAL_AREA_2_TURTWIG
     GoTo SurvivalArea_CheckWonRivalBattle
-    End
 
 SurvivalArea_SetRivalTeamChimchar:
     GetLeagueVictories VAR_RESULT
@@ -191,19 +172,16 @@ SurvivalArea_SetRivalTeamChimchar:
 SurvivalArea_SetRivalTeamChimchar1:
     StartTrainerBattle TRAINER_RIVAL_SURVIVAL_AREA_1_CHIMCHAR
     GoTo SurvivalArea_CheckWonRivalBattle
-    End
 
 SurvivalArea_SetRivalTeamChimchar2:
     StartTrainerBattle TRAINER_RIVAL_SURVIVAL_AREA_2_CHIMCHAR
     GoTo SurvivalArea_CheckWonRivalBattle
-    End
 
 SurvivalArea_CheckWonRivalBattle:
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, SurvivalArea_LostRivalBattle
     SetFlag FLAG_DAILY_DEFEATED_SURVIVAL_AREA_RIVAL
     GoTo SurvivalArea_PostRivalBattle
-    End
 
 SurvivalArea_PostRivalBattle:
     BufferRivalName 0
@@ -218,5 +196,16 @@ SurvivalArea_LostRivalBattle:
     BlackOutFromBattle
     ReleaseAll
     End
+
+    .balign 4, 0
+SurvivalArea_Movement_BuckWalkOnSpotNorth:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
+SurvivalArea_Movement_BuckEnterBattleground:
+    WalkNormalNorth
+    SetInvisible
+    EndMovement
 
     .balign 4, 0

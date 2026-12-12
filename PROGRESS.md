@@ -1237,3 +1237,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Das unsichtbare Zielobjekt mit lokaler ID 12, Expert-M-Grafik, Standardbewegung und Position `(0,0)` wurde anhand des Referenzdatensatzes wiederhergestellt. Das Eventmitglied 421 wuchs von 628 auf 660 Bytes; es bleibt gegenüber den 680 Zielbytes abweichend, weil ein zusätzliches BG-Ereignis (Script-ID 13) noch nicht sicher einer nativen Skriptlogik zugeordnet werden konnte.
 - Vollständiger US-Rev-0-Build erfolgreich, SHA-1 `af3eaa950cbc4285c7baabcf55d7342b350c0b42`. Die NARC-Byte-Identität bleibt bei 6.310/6.492 (**97,20 %**), da Mitglied 421 weiterhin abweicht. Audit: `.toolchain/tmp/narc-coverage-after-celestic-placeholder.json`.
+
+
+## Survival Area Rival script exact reconstruction
+
+- Reordered the Survival Area handlers and Buck movement data to the target layout, and removed unreachable `End` commands after unconditional `GoTo` branches. Script NARC member 1096 now matches all 716 target bytes.
+- Full US Rev 0 ROM build succeeded; SHA-1: `e28857aa0210997809a5056c2abd8a074ad4ff84`. Fresh changed-NARC identity is 6,350/6,492 (**97.81%**), with 142 valid mismatches and 32 invalid/unavailable target members excluded.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; reference is US Rev 1 while the rebuilt ROM is US Rev 0. ROM byte identity, emulator behavior, and save compatibility are not verified. Audit: `.toolchain/tmp/narc-coverage-after-survival-area.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-survival-area.json`.

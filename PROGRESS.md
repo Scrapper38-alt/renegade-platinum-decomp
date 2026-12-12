@@ -1,3 +1,9 @@
+## Latest batch: Veilstone Store 4F exact script reconstruction
+
+- Matched the attendant and personalized recommendation script layout, including the target's duplicated personalized routine and response block order. Script NARC member 145 matches all **455/455 bytes**.
+- Full US Rev 0 ROM output SHA-1: `a2f86eb4469b0cd9659227295a4e3c60d48da062`. Fresh changed-NARC identity is **6,393/6,492 (98.48%)**; 99 valid members differ and 32 unavailable target entries are excluded. This percentage measures comparable changed NARC payload identity only.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. ROM generation completed, while upstream vanilla checksum checks fail as expected for a modified ROM. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-veilstone-store-4f-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-store-4f-exact.json`.
+
 ## Latest batch: Valor Cavern Azelf event exact reconstruction
 
 - Matched the Azelf/Saturn encounter handlers, level-60 Azelf battle, capture cleanup, shared loss handler, and event helper layout. Script NARC member 357 matches all **316/316 bytes**.

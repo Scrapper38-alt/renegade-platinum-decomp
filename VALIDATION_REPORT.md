@@ -2,8 +2,8 @@
 
 ## Current status
 
-- Latest US Rev 0 ROM output after exact reconstruction of Valor Cavern script member 357: SHA-1 `b62e1dbbe8231aeeab38d42102aa73ca89059832`. Fresh changed-NARC audit: 6,392/6,492 (**98.46%**); 100 valid members differ and 32 unavailable target entries are excluded. Valor Cavern member 357 matches all 316 target bytes; Floaroma member 1075 matches 292 bytes.
-- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-valor-cavern-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-valor-cavern-exact.json`.
+- Latest US Rev 0 ROM output after exact reconstruction of Veilstone Store 4F script member 145: SHA-1 `a2f86eb4469b0cd9659227295a4e3c60d48da062`. Fresh changed-NARC audit: 6,393/6,492 (**98.48%**); 99 valid members differ and 32 unavailable target entries are excluded. Veilstone Store 4F member 145 matches all 455 target bytes; Valor Cavern member 357 matches 316 bytes.
+- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-veilstone-store-4f-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-store-4f-exact.json`.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest implementation audit

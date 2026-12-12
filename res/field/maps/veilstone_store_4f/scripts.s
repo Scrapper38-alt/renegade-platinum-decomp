@@ -17,13 +17,13 @@ VeilstoneStore4F_Attendant:
     LockAll
     FacePlayer
     CheckIsDepartmentStoreRegular VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, VeilstoneStore4F_AttendantPersonalized
+    GoToIfEq VAR_RESULT, TRUE, VeilstoneStore4F_AttendantPersonalizedRepeat
     Message VeilstoneStore4F_Text_MayIHelpYou
     InitGlobalTextMenu 1, 1, 0, VAR_RESULT
     AddMenuEntryImm MenuEntries_Text_WhatIsRecommended, 1
     AddMenuEntryImm MenuEntries_Text_NothingThanks, 0
     ShowMenu
-    GoToIfEq VAR_RESULT, 1, VeilstoneStore4F_AttendantYellowCushion
+    GoToIfEq VAR_RESULT, 1, VeilstoneStore4F_AttendantYellowCushionRepeat
     GoTo VeilstoneStore4F_AttendantPleaseEnjoyYourself
 
 VeilstoneStore4F_AttendantPersonalized:
@@ -35,41 +35,13 @@ VeilstoneStore4F_AttendantPersonalized:
     ShowMenu
     GoToIfNe VAR_RESULT, 0, VeilstoneStore4F_AttendantPleaseEnjoyYourself
     GetRandom VAR_RESULT, 4
-    GoToIfEq VAR_RESULT, 0, VeilstoneStore4F_AttendantYellowCushion
+    GoToIfEq VAR_RESULT, 0, VeilstoneStore4F_AttendantYellowCushionRepeat
     GoToIfEq VAR_RESULT, 1, VeilstoneStore4F_AttendantCupboards
     GoToIfEq VAR_RESULT, 2, VeilstoneStore4F_AttendantBuizelDoll
     GoTo VeilstoneStore4F_AttendantMantykeDoll
 
-VeilstoneStore4F_AttendantPleaseEnjoyYourself:
+VeilstoneStore4F_AttendantPleaseEnjoyYourselfUnreferenced:
     Message VeilstoneStore4F_Text_PleaseEnjoyYourself
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneStore4F_AttendantYellowCushion:
-    Message VeilstoneStore4F_Text_YellowCushionIsPopular
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneStore4F_AttendantCupboards:
-    Message VeilstoneStore4F_Text_ManyBuyCupboards
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneStore4F_AttendantBuizelDoll:
-    Message VeilstoneStore4F_Text_BuizelDollVeryPopular
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneStore4F_AttendantMantykeDoll:
-    Message VeilstoneStore4F_Text_MantykeDollHotSeller
     WaitButton
     CloseMessage
     ReleaseAll
@@ -109,4 +81,53 @@ VeilstoneStore4F_BottomDecorVendor:
 
 VeilstoneStore4F_Directory:
     EventMessage VeilstoneStore4F_Text_Directory
+    End
+
+VeilstoneStore4F_AttendantPersonalizedRepeat:
+    BufferPlayerName 0
+    Message VeilstoneStore4F_Text_PlayerMayIHelpYou
+    InitGlobalTextMenu 1, 1, 0, VAR_RESULT
+    AddMenuEntryImm MenuEntries_Text_WhatIsRecommended, 0
+    AddMenuEntryImm MenuEntries_Text_NothingThanks, 1
+    ShowMenu
+    GoToIfNe VAR_RESULT, 0, VeilstoneStore4F_AttendantPleaseEnjoyYourself
+    GetRandom VAR_RESULT, 4
+    GoToIfEq VAR_RESULT, 0, VeilstoneStore4F_AttendantYellowCushionRepeat
+    GoToIfEq VAR_RESULT, 1, VeilstoneStore4F_AttendantCupboards
+    GoToIfEq VAR_RESULT, 2, VeilstoneStore4F_AttendantBuizelDoll
+    GoTo VeilstoneStore4F_AttendantMantykeDoll
+
+VeilstoneStore4F_AttendantPleaseEnjoyYourself:
+    Message VeilstoneStore4F_Text_PleaseEnjoyYourself
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneStore4F_AttendantYellowCushionRepeat:
+    Message VeilstoneStore4F_Text_YellowCushionIsPopular
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneStore4F_AttendantCupboards:
+    Message VeilstoneStore4F_Text_ManyBuyCupboards
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneStore4F_AttendantBuizelDoll:
+    Message VeilstoneStore4F_Text_BuizelDollVeryPopular
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneStore4F_AttendantMantykeDoll:
+    Message VeilstoneStore4F_Text_MantykeDollHotSeller
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End

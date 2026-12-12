@@ -1,8 +1,13 @@
 # Renegade Platinum Reconstruction Manifest
 
+## Latest exact script batch
+
+Veilstone Store 4F script member 145 now matches all 455 target bytes, including the duplicated personalized attendant routine and target response order. Fresh changed-NARC identity is 6,393/6,492 (98.48%). This measures comparable changed NARC payload identity only, not whole-ROM identity or total game completion; runtime behavior remains untested.
+
+
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, items, and scripts; remaining engine, event/presentation, runtime, and save validation are incomplete.
 
-Latest full US Rev 0 ROM output after the Valor Cavern Azelf script member 357 reconstruction: SHA-1 `b62e1dbbe8231aeeab38d42102aa73ca89059832`. Changed-NARC identity is 6,392/6,492 (**98.46%**); 100 comparable members differ and 32 invalid/unavailable target indices are excluded. Member 357 matches all 316 target bytes. This scoped metric covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header is Rev 1 while build is Rev 0, and runtime/save compatibility remain unverified. ROM generation completed; upstream vanilla checksum checks fail because the ROM is modified. Reports: `.toolchain/tmp/narc-coverage-after-valor-cavern-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-valor-cavern-exact.json`.
+Latest full US Rev 0 ROM output after exact reconstruction of Veilstone Store 4F script member 145: SHA-1 `a2f86eb4469b0cd9659227295a4e3c60d48da062`. Changed-NARC identity is 6,393/6,492 (**98.48%**); 99 comparable members differ and 32 invalid/unavailable target indices are excluded. Member 145 matches all 455 target bytes. This scoped metric covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header is Rev 1 while build is Rev 0, and runtime/save compatibility remain unverified. ROM generation completed; upstream vanilla checksum checks fail because the ROM is modified. Reports: `.toolchain/tmp/narc-coverage-after-veilstone-store-4f-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-store-4f-exact.json`.
 
 ## Fullmoon Island Latias/Latios event
 

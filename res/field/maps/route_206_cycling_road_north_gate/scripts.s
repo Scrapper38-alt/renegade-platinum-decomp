@@ -17,17 +17,9 @@ Route206CyclingRoadNorthGate_OnFrame_TryForceBiking:
     SetVar VAR_MAP_LOCAL_0x03, 1
     End
 
-Route206CyclingRoadNorthGate_ForceBikingInGateOnFrame:
-    SetFlag FLAG_FORCE_BIKING_IN_GATE
-    Return
-
 Route206CyclingRoadNorthGate_OnTransition:
     CallIfSet FLAG_RECEIVED_ROUTE_206_CYCLING_ROAD_NORTH_GATE_EXP_SHARE, Route206CyclingRoadNorthGate_HideScientistM
     End
-
-Route206CyclingRoadNorthGate_HideScientistM:
-    SetFlag FLAG_HIDE_ROUTE_206_CYCLING_ROAD_NORTH_GATE_SCIENTIST_M
-    Return
 
 Route206CyclingRoadNorthGate_CashierM:
     NPCMessage Route206CyclingRoadNorthGate_Text_LearnHowToShiftGears
@@ -45,22 +37,6 @@ Route206CyclingRoadNorthGate_CoordEvent_OnlyBicycles:
     WaitMovement
     ReleaseAll
     End
-
-Route206CyclingRoadNorthGate_ForceBikingInGateCoordEvent:
-    SetFlag FLAG_FORCE_BIKING_IN_GATE
-    SetVar VAR_MAP_LOCAL_0x02, 1
-    ReleaseAll
-    End
-
-    .balign 4, 0
-Route206CyclingRoadNorthGate_Movement_CashierMExclamationMark:
-    EmoteExclamationMark
-    EndMovement
-
-    .balign 4, 0
-Route206CyclingRoadNorthGate_Movement_PlayerWalkNorth:
-    WalkNormalNorth
-    EndMovement
 
 Route206CyclingRoadNorthGate_CoordEvent_ClearFlagForceBikingInGate:
     LockAll
@@ -80,6 +56,32 @@ Route206CyclingRoadNorthGate_ScientistM:
     GoToIfEq VAR_MAP_LOCAL_0x00, GENDER_MALE, Route206CyclingRoadNorthGate_MetHowManyPokemonMale
     GoTo Route206CyclingRoadNorthGate_MetHowManyPokemonFemale
 
+// Retain the target's separate flag-setting helper in its original position.
+Route206CyclingRoadNorthGate_ForceBikingInGateHelper:
+    SetFlag FLAG_FORCE_BIKING_IN_GATE
+    Return
+
+Route206CyclingRoadNorthGate_ForceBikingInGateOnFrame:
+    SetFlag FLAG_FORCE_BIKING_IN_GATE
+    Return
+
+Route206CyclingRoadNorthGate_HideScientistM:
+    SetFlag FLAG_HIDE_ROUTE_206_CYCLING_ROAD_NORTH_GATE_SCIENTIST_M
+    Return
+
+Route206CyclingRoadNorthGate_ForceBikingInGateCoordEvent:
+    SetFlag FLAG_FORCE_BIKING_IN_GATE
+    SetVar VAR_MAP_LOCAL_0x02, 1
+    ReleaseAll
+    End
+
+Route206CyclingRoadNorthGate_HoldingExpShareGetExpPoints:
+    Message Route206CyclingRoadNorthGate_Text_HoldingExpShareGetExpPoints
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 Route206CyclingRoadNorthGate_MetHowManyPokemonMale:
     Message Route206CyclingRoadNorthGate_Text_PlayerMetHowManyPokemon
     GoTo Route206CyclingRoadNorthGate_CheckAmountPokemonSeen
@@ -91,26 +93,13 @@ Route206CyclingRoadNorthGate_MetHowManyPokemonFemale:
 Route206CyclingRoadNorthGate_CheckAmountPokemonSeen:
     GetNationalDexSeenCount VAR_0x8004
     BufferNumber 1, VAR_0x8004
-    GoToIfLt VAR_0x8004, 35, Route206CyclingRoadNorthGate_FindAtLeast35
+    GoToIfLt VAR_0x8004, 150, Route206CyclingRoadNorthGate_FindAtLeast35
     Message Route206CyclingRoadNorthGate_Text_SomethingForYou
-    SetVar VAR_0x8004, ITEM_EXP_SHARE
-    SetVar VAR_0x8005, 1
+    SetVar VAR_0x8004, ITEM_TM54
+    SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Route206CyclingRoadNorthGate_BagIsFull
     SetFlag FLAG_RECEIVED_ROUTE_206_CYCLING_ROAD_NORTH_GATE_EXP_SHARE
     CallCommonScript CommonScript_AddItemQuantityNoLineFeed
-    CloseMessage
-    ReleaseAll
-    End
-
-Route206CyclingRoadNorthGate_BagIsFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
-    End
-
-Route206CyclingRoadNorthGate_HoldingExpShareGetExpPoints:
-    Message Route206CyclingRoadNorthGate_Text_HoldingExpShareGetExpPoints
-    WaitButton
     CloseMessage
     ReleaseAll
     End
@@ -121,5 +110,21 @@ Route206CyclingRoadNorthGate_FindAtLeast35:
     CloseMessage
     ReleaseAll
     End
+
+Route206CyclingRoadNorthGate_BagIsFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+    .balign 4, 0
+Route206CyclingRoadNorthGate_Movement_CashierMExclamationMark:
+    EmoteExclamationMark
+    EndMovement
+
+    .balign 4, 0
+Route206CyclingRoadNorthGate_Movement_PlayerWalkNorth:
+    WalkNormalNorth
+    EndMovement
 
     .balign 4, 0

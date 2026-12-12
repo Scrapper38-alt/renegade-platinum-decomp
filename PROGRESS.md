@@ -1,3 +1,8 @@
+## Latest batch: Route 206 North Gate reward and script
+
+- Matched the target helper layout and bicycle gate flow. The scientist now requires 150 seen Pokémon and awards 99 TM54 (False Swipe); the movement and script control flow also match. Script NARC member 88 matches **368/368 bytes**.
+- Full US Rev 0 ROM build succeeded; SHA-1 `2f490ae7bc65ae96971a4212d60ccfe0792f415b`. Fresh changed-NARC identity is **6,343/6,492 (97.70%)**, with 149 valid mismatches and 32 unavailable/invalid target entries excluded. This remains scoped NARC payload identity, not overall completion or whole-ROM identity. Whole-ROM diff remains 20 changed named paths and 304 FAT entries; runtime remains untested. Audits: `.toolchain/tmp/narc-coverage-after-route206-north-gate.json` and `.toolchain/tmp/target-vs-current-fullrom-after-route206-north-gate.json`.
+
 ## Latest batch: Mt. Coronet 2F Looker script
 
 - Reordered Looker's entry and the shared reward/dialogue helpers to match the target's relative branch layout. Script NARC member 224 now matches all **504/504 bytes**.
@@ -201,7 +206,7 @@ Ergänzt die vier in der Referenz fehlenden Figuren (befreite Maid, gestresste M
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `f6e4b4535f9dfa0111cdcc4e08fd259d1149bb9e`; latest changed-NARC identity is 6,342/6,492 (97.69%), a scoped byte-identity metric, not total completion. There are 150 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet2f.json`.
+- Current full US Rev 0 ROM build SHA-1: `2f490ae7bc65ae96971a4212d60ccfe0792f415b`; latest changed-NARC identity is 6,343/6,492 (97.70%), a scoped byte-identity metric, not total completion. There are 149 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-route206-north-gate.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 

@@ -2,8 +2,8 @@
 
 ## Current status
 
-- The latest `scr_seq.narc` rebuild and fresh ROM extraction report 6,342/6,492 comparable changed members byte-identical (**97.69%**); 150 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion or whole-ROM identity. Mt. Coronet 2F script member 224 matches all 504 target bytes; Cycle Shop member 78 matches all 218 target bytes.
-- The current US Rev 0 ROM builds successfully with the task-local SDK environment. Its SHA-1 is `f6e4b4535f9dfa0111cdcc4e08fd259d1149bb9e`; the Renegade reference SHA-1 is `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries, so the rebuilt ROM is not byte-identical. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-mt-coronet2f.json` and `.toolchain/tmp/narc-coverage-after-mt-coronet2f.json`.
+- The latest `scr_seq.narc` rebuild and fresh ROM extraction report 6,343/6,492 comparable changed members byte-identical (**97.70%**); 149 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion or whole-ROM identity. Route 206 North Gate script member 88 matches all 368 target bytes; Mt. Coronet 2F member 224 matches 504, and Cycle Shop member 78 matches 218.
+- The current US Rev 0 ROM builds successfully with the task-local SDK environment. Its SHA-1 is `2f490ae7bc65ae96971a4212d60ccfe0792f415b`; the Renegade reference SHA-1 is `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries, so the rebuilt ROM is not byte-identical. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-route206-north-gate.json` and `.toolchain/tmp/narc-coverage-after-route206-north-gate.json`.
 
 ## Completed
 

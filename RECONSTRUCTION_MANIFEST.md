@@ -194,7 +194,11 @@ Added the Idol with the target TM85 check/consumption, Clefairy learning scene, 
 
 ## Latest scoped NARC audit
 
-The current build matches 6,342 of 6,492 valid shared NARC member indices changed in the target (97.69%). 32 of 6,524 target-changed indices were unavailable or invalid and excluded. The 150 remaining comparable mismatches are all in `fielddata/script/scr_seq.narc`. This does not measure overall game completion and excludes binaries, overlays, non-NARC assets, semantic equivalence, and runtime behavior. Full US Rev 0 ROM SHA-1: `f6e4b4535f9dfa0111cdcc4e08fd259d1149bb9e`; whole-ROM diff remains 20 changed named paths and 304 changed FAT entries. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet2f.json`.
+The current build matches 6,343 of 6,492 valid shared NARC member indices changed in the target (97.70%). 32 of 6,524 target-changed indices were unavailable or invalid and excluded. The 149 remaining comparable mismatches are all in `fielddata/script/scr_seq.narc`. This does not measure overall game completion and excludes binaries, overlays, non-NARC assets, semantic equivalence, and runtime behavior. Full US Rev 0 ROM SHA-1: `2f490ae7bc65ae96971a4212d60ccfe0792f415b`; whole-ROM diff remains 20 changed named paths and 304 changed FAT entries. Audit: `.toolchain/tmp/narc-coverage-after-route206-north-gate.json`.
+
+## Route 206 North Gate reward and script
+
+Changed the Scientist reward to 99 TM54 after 150 seen Pokémon, matching the target. Reordered script entries and shared handlers; script member 88 matches the target byte-for-byte (368/368). The ROM builds; emulator behavior remains untested.
 
 ## Mt. Coronet 2F Looker script
 

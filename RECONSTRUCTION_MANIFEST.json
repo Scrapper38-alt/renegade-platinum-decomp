@@ -520,46 +520,46 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "f6e4b4535f9dfa0111cdcc4e08fd259d1149bb9e",
+    "rom_sha1": "2f490ae7bc65ae96971a4212d60ccfe0792f415b",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-mt-coronet2f.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route206-north-gate.json",
     "compared_members": 6492,
-    "matched_members": 6342,
-    "mismatched_members": 150,
+    "matched_members": 6343,
+    "mismatched_members": 149,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.69,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-mt-coronet2f.json",
-    "note": "Successful full US Rev 0 build after exact Cycle Shop and Mt. Coronet 2F script reconstruction. The 97.69% metric counts only comparable, valid target-changed NARC members; whole ROM remains non-identical with 20 named-path differences and 304 changed FAT entries."
+    "percent": 97.7,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route206-north-gate.json",
+    "note": "Successful full US Rev 0 build after exact Cycle Shop, Mt. Coronet 2F, and Route 206 North Gate script reconstruction. The 97.70% metric counts only comparable, valid target-changed NARC members; whole ROM remains non-identical with 20 named-path differences and 304 changed FAT entries."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after exact Mt. Coronet 2F Looker script reconstruction.",
-    "matched_members": 6342,
+    "scope": "Fresh full-ROM extraction and three-way member audit after exact Route 206 North Gate script reconstruction.",
+    "matched_members": 6343,
     "target_changed_members_compared": 6492,
-    "percent": 97.69,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 150 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.7,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 149 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Mt. Coronet 2F Looker script exact reconstruction",
+    "name": "Route 206 North Gate reward and exact script reconstruction",
     "source_files": [
-      "res/field/maps/mt_coronet_2f/scripts.s"
+      "res/field/maps/route_206_cycling_road_north_gate/scripts.s"
     ],
-    "script_archive_member": 224,
-    "script_target_bytes": 504,
-    "script_rebuilt_bytes": 504,
+    "script_archive_member": 88,
+    "script_target_bytes": 368,
+    "script_rebuilt_bytes": 368,
     "script_member_exact": true,
-    "full_rom_build_sha1": "f6e4b4535f9dfa0111cdcc4e08fd259d1149bb9e",
+    "full_rom_build_sha1": "2f490ae7bc65ae96971a4212d60ccfe0792f415b",
     "narc_comparison": {
-      "matched_members": 6342,
+      "matched_members": 6343,
       "compared_members": 6492,
-      "percent": 97.69,
-      "mismatched_members": 150
+      "percent": 97.7,
+      "mismatched_members": 149
     },
     "runtime_verified": false,
-    "summary": "Reordered the Looker entry and shared reward/dialogue helpers to match the target-relative offsets. Script member 224 is byte-identical; emulator behavior remains untested."
+    "summary": "Reconstructed target helper layout, the 150-seen-Pokémon threshold, and the 99-copy TM54 reward. Script member 88 is byte-identical; emulator behavior remains untested."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",

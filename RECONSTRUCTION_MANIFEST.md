@@ -1,3 +1,7 @@
+## Latest exact script batch: Twinleaf Rival's House event
+
+Twinleaf Town Rival's House 1F script member 1053 now matches all 197 target bytes. The event follows the target's dialogue order, sets the target flag `0x006E`, and matches both target script entry offsets. Full US Rev 0 ROM SHA-1: `c7f829a3add59f750918b047f84058f6bcce90ad`. Changed-NARC identity is **6,401/6,492 (98.60%)**, with 91 valid mismatches and 32 unavailable target members excluded. Runtime and save compatibility remain untested.
+
 ## Latest exact script batch: Verity Cavern Mesprit encounter
 
 Verity Cavern script member 353 now matches all 111 target bytes. The event starts a stationary level-60 Mesprit battle, handles loss and non-capture paths, removes Mesprit after capture, and sets target flag `0x0A30`. Full US Rev 0 ROM SHA-1 and audit evidence are in `VALIDATION_REPORT.md`. Changed-NARC identity is **6,400/6,492 (98.58%)**, with 92 valid mismatches and 32 unavailable target members excluded. Runtime and save compatibility remain untested.

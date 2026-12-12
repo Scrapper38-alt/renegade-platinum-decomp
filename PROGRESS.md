@@ -1,3 +1,9 @@
+## Latest batch: Twinleaf Rival's House event exact reconstruction
+
+- Rebuilt the Rival's mother dialogue flow to match the target's status checks, target flag identities, message order, and Palmer dialogue entry. Script NARC member 1053 now matches all **197/197 bytes**.
+- Full US Rev 0 ROM build succeeded; SHA-1: `c7f829a3add59f750918b047f84058f6bcce90ad`. Fresh changed-NARC identity is **6,401/6,492 (98.60%)**: 91 valid mismatches remain and 32 unavailable target entries are excluded.
+- This percentage measures only byte identity among comparable changed NARC payloads. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-twinleaf.json` and `.toolchain/tmp/target-vs-current-fullrom-after-twinleaf.json`.
+
 ## Latest batch: Verity Cavern Mesprit event exact reconstruction
 
 - Replaced the vanilla roaming-Mesprit/Rowan scene with the target’s stationary level-60 Mesprit encounter, including cry dialogue, win/loss and capture branches, removal after capture, and target flag `0x0A30`. Script NARC member 353 matches all **111/111 bytes**.

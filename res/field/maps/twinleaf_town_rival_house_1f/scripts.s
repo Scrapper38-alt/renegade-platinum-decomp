@@ -12,36 +12,40 @@ TwinleafTownRivalHouse1F_RivalsMom:
     FacePlayer
     GoToIfSet FLAG_HAS_POKEDEX, TwinleafTownRivalHouse1F_TookOffLikeUsual
     GoToIfGe VAR_VISITED_LAKE_VERITY_WITH_RIVAL, 1, TwinleafTownRivalHouse1F_FriendsWithPokemonToo
-    GoToIfUnset FLAG_RIVAL_LEFT_HOME, TwinleafTownRivalHouse1F_PalmerIsHome
     GoToIfSet FLAG_TALKED_TO_RIVAL_HOUSE_RIVAL_MOM_RIVAL_LEFT, TwinleafTownRivalHouse1F_HeShouldBeOnRoute201
     GoToIfSet FLAG_RIVAL_LEFT_HOME, TwinleafTownRivalHouse1F_RocketedOffLikeUsual
-    GetPlayerGender VAR_RESULT
-    GoToIfEq VAR_RESULT, GENDER_MALE, TwinleafTownRivalHouse1F_LookingForRival
-    GoToIfEq VAR_RESULT, GENDER_FEMALE, TwinleafTownRivalHouse1F_ComeCallingOnRival
-    End
-
-TwinleafTownRivalHouse1F_LookingForRival:
     BufferPlayerName 0
     BufferRivalName 1
-    Message TwinleafTownRivalHouse1F_Text_LookingForRival
+    Message TwinleafTownRivalHouse1F_Text_Imported_007
     GoTo TwinleafTownRivalHouse1F_Release
 
-TwinleafTownRivalHouse1F_ComeCallingOnRival:
+TwinleafTownRivalHouse1F_PalmerIsHome:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
     BufferPlayerName 0
     BufferRivalName 1
-    Message TwinleafTownRivalHouse1F_Text_ComeCallingOnRival
-    GoTo TwinleafTownRivalHouse1F_Release
-
-TwinleafTownRivalHouse1F_Release:
+    Message TwinleafTownRivalHouse1F_Text_Imported_006
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-TwinleafTownRivalHouse1F_PalmerIsHome:
+TwinleafTownRivalHouse1F_Palmer:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
     BufferPlayerName 0
     BufferRivalName 1
-    Message TwinleafTownRivalHouse1F_Text_Imported_007
+    Message TwinleafTownRivalHouse1F_Text_Imported_006
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+TwinleafTownRivalHouse1F_TookOffLikeUsual:
+    BufferRivalName 1
+    Message TwinleafTownRivalHouse1F_Text_TookOffLikeUsual
     WaitButton
     CloseMessage
     ReleaseAll
@@ -72,16 +76,8 @@ TwinleafTownRivalHouse1F_RocketedOffLikeUsual:
     ReleaseAll
     End
 
-TwinleafTownRivalHouse1F_TookOffLikeUsual:
-    BufferRivalName 1
-    Message TwinleafTownRivalHouse1F_Text_TookOffLikeUsual
+TwinleafTownRivalHouse1F_Release:
     WaitButton
     CloseMessage
     ReleaseAll
     End
-
-TwinleafTownRivalHouse1F_Palmer:
-    NPCMessage TwinleafTownRivalHouse1F_Text_Imported_006
-    End
-
-    .balign 4, 0

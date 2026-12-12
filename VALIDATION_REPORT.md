@@ -2,8 +2,8 @@
 
 ## Current status
 
-- Latest US Rev 0 ROM after exact Verity Cavern Mesprit event reconstruction: SHA-1 `c76b87d4437df26c869198738a62e90e5a29e51a`. The full build succeeded. Fresh changed-NARC audit is 6,400/6,492 (**98.58%**); 92 valid members differ and 32 unavailable target entries are excluded. Verity Cavern script member 353 matches all 111 target bytes; Bebe member 117 matches all 74 bytes, Hall of Origin member 238 matches all 404 bytes, and Route 222 member 481 matches all 691 bytes.
-- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-verity.json` and `.toolchain/tmp/target-vs-current-fullrom-after-verity.json`.
+- Latest US Rev 0 ROM after exact Twinleaf Rival's House event reconstruction: SHA-1 `c7f829a3add59f750918b047f84058f6bcce90ad`. The full build succeeded. Fresh changed-NARC audit is 6,401/6,492 (**98.60%**); 91 valid members differ and 32 unavailable target entries are excluded. Twinleaf script member 1053 matches all 197 bytes; Verity Cavern member 353 matches all 111 bytes; Bebe member 117 matches all 74 bytes; Hall of Origin member 238 matches all 404 bytes; Route 222 member 481 matches all 691 bytes.
+- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-twinleaf.json` and `.toolchain/tmp/target-vs-current-fullrom-after-twinleaf.json`.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest implementation audit

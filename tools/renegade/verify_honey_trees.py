@@ -70,11 +70,19 @@ def main():
             source = (root / 'res/field/maps' / name / 'scripts.s').read_text()
             label = 'RenegadeHoneyTree_' + name
             body = source[source.index('\n' + label + ':'):]
-            assert re.findall(r'SetVar VAR_0x8004, (SPECIES_\w+)', body) == row['rolls']
-            assert re.search(r'StartLegendaryBattle VAR_0x8004, (\d+)', body).group(1) == str(level)
+            if name == 'eterna_forest_outside':
+                assert row['rolls'] == ['SPECIES_BEEDRILL']
+                assert re.search(r'PlayCry SPECIES_BEEDRILL', body)
+                assert re.search(r'StartLegendaryBattle SPECIES_BEEDRILL, (\d+)', body).group(1) == str(level)
+            else:
+                assert re.findall(r'SetVar VAR_0x8004, (SPECIES_\w+)', body) == row['rolls']
+                assert re.search(r'StartLegendaryBattle VAR_0x8004, (\d+)', body).group(1) == str(level)
             names = re.findall(r'^\s*ScriptEntry\s+(\w+)', source, re.M)
-            built_id = names.index(label) + 1
+            map_events = json.loads((root / 'res/field/maps' / name / 'events.json').read_text())
             for x, z in row['coordinates']:
+                event_scripts = {event['script'] for event in map_events['bg_events'] if event.get('x') == x and event.get('z') == z and 'script' in event}
+                assert len(event_scripts) == 1
+                built_id = names.index(event_scripts.pop()) + 1
                 assert (row['reference_script'], 0, x, z, 0, 0, 0) in bg_events(target_events[row['reference_event']])
                 assert (built_id, 0, x, z, 0, 0, 0) in bg_events(built_events[row['reference_event']])
         except (AssertionError, KeyError, ValueError, IndexError, struct.error, AttributeError) as exc:

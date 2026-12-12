@@ -1342,3 +1342,8 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 - Moved the shared blackout handlers after the species-helper `Return` in Route 218 and Fuego Ironworks, matching their ordering in the target bytecode.
 - Full US Rev 0 build succeeded; SHA-1: `821180c3e8744c1b7400e326a038be624e23e572`. Fresh changed-NARC identity remains **6,360/6,492 (97.97%)**. Neither script member is byte-identical yet; Route 218 remains 520 vs. 528 bytes and Fuego Ironworks 352 vs. 356 bytes. Audit: `.toolchain/tmp/narc-coverage-after-honey-handler-order.json`.
+
+## Honey Tree verifier special cases
+
+- Updated `verify_honey_trees.py` to validate Eterna Forest's fixed Beedrill encounter and Route 209's event-script wrapper instead of treating them as generic random-roll scripts/direct script entries.
+- The verifier now reports **20/20** honey trees matching target species, levels, text references, and built background triggers. This validates those specific behaviors; it does not change the latest NARC byte-identity metric of **6,360/6,492 (97.97%)**. Latest full ROM remains SHA-1 `821180c3e8744c1b7400e326a038be624e23e572`.

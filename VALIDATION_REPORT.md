@@ -1046,3 +1046,9 @@ The extra Barry object was removed from the Survival Area event list, matching t
 
 - Moved the Route 218 and Fuego Ironworks blackout handlers after their species-helper `Return`, matching the target handler order. Full US Rev 0 build succeeded; SHA-1: `821180c3e8744c1b7400e326a038be624e23e572`.
 - Fresh changed-NARC identity remains 6,360/6,492 (**97.97%**), with 132 mismatches and 32 unavailable target entries excluded. Route 218 member 474 remains 520/528 bytes and Fuego Ironworks member 220 remains 352/356 bytes; neither is an exact hit. Audit: `.toolchain/tmp/narc-coverage-after-honey-handler-order.json`.
+
+
+## Honey Tree semantic and trigger validation
+
+- Corrected the honey-tree verifier for Eterna Forest's fixed Beedrill encounter and Route 209's wrapper script entry. It now confirms **20/20** target species distributions, levels, dialogue references, and built background-event triggers.
+- This check covers the listed honey-tree behavior and event triggers only. Latest byte-identity audit remains 6,360/6,492 (**97.97%**) comparable changed NARC members; it is not overall gameplay completion or whole-ROM identity.

@@ -1,3 +1,7 @@
+## Latest exact script batch: Grand Lake Valor Lakefront Dray battle
+
+Grand Lake Valor Lakefront West House script member 419 now matches all 411 target bytes. Dray's encounter uses the target game-completed gate, repeat flag `0x08FC`, invitation and trainer battle flow, and sets the repeat flag after the target victory message. Full US Rev 0 ROM SHA-1: `deaf4f5920f43928bdaf0d9699b69d4f785778dd`. Changed-NARC identity is **6,402/6,492 (98.61%)**, with 90 valid mismatches and 32 unavailable target members excluded. Runtime and save compatibility remain untested.
+
 ## Latest exact script batch: Twinleaf Rival's House event
 
 Twinleaf Town Rival's House 1F script member 1053 now matches all 197 target bytes. The event follows the target's dialogue order, sets the target flag `0x006E`, and matches both target script entry offsets. Full US Rev 0 ROM SHA-1: `c7f829a3add59f750918b047f84058f6bcce90ad`. Changed-NARC identity is **6,401/6,492 (98.60%)**, with 91 valid mismatches and 32 unavailable target members excluded. Runtime and save compatibility remain untested.

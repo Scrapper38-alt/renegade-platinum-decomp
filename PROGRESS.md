@@ -1,3 +1,9 @@
+## Latest batch: Grand Lake Valor Lakefront Dray battle exact reconstruction
+
+- Rebuilt both target Dray handler layouts, the game-completed gate, repeat-battle flag `0x08FC`, invitation prompt, trainer battle, and post-victory flag timing. Script NARC member 419 now matches all **411/411 bytes**.
+- Full US Rev 0 ROM build succeeded; SHA-1: `deaf4f5920f43928bdaf0d9699b69d4f785778dd`. Fresh changed-NARC identity is **6,402/6,492 (98.61%)**: 90 valid mismatches remain and 32 unavailable target entries are excluded.
+- This percentage measures only byte identity among comparable changed NARC payloads. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-dray.json` and `.toolchain/tmp/target-vs-current-fullrom-after-dray.json`.
+
 ## Latest batch: Twinleaf Rival's House event exact reconstruction
 
 - Rebuilt the Rival's mother dialogue flow to match the target's status checks, target flag identities, message order, and Palmer dialogue entry. Script NARC member 1053 now matches all **197/197 bytes**.

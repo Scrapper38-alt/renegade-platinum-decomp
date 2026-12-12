@@ -3,5 +3,6 @@
 
 // Renegade Platinum's Bebe gift flag uses a target-specific flag-table slot.
 #define FLAG_RP_RECEIVED_HEARTHOME_EEVEE 0x08A7
+#define FLAG_RP_DRAY_DEFEATED 0x08FC
 
 #endif // POKEPLATINUM_CONSTANTS_RENEGADE_PLATINUM_H

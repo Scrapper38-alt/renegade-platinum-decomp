@@ -1,5 +1,10 @@
 # Renegade Platinum Reconstruction Manifest
 
+## Latest script cleanup
+
+The Veilstone Store Elevator script member is now 1,032 bytes, matching the target size after removing unreachable end commands. Branch offsets and floor references still differ, so the member remains non-identical. Changed-NARC identity remains 6,395/6,492 (98.51%); runtime behavior remains untested.
+
+
 ## Latest exact script batch
 
 Veilstone Store 5F script member 146 now matches all 835 target bytes, including the duplicate Collector 2 and Bertha blocks and relocated vending-machine helpers. Fresh changed-NARC identity is 6,395/6,492 (98.51%). This measures comparable changed NARC payload identity only, not whole-ROM identity or total game completion; runtime behavior remains untested.
@@ -17,7 +22,7 @@ Veilstone Store 4F script member 145 now matches all 455 target bytes, including
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, items, and scripts; remaining engine, event/presentation, runtime, and save validation are incomplete.
 
-Latest full US Rev 0 ROM output after exact reconstruction of Veilstone Store 5F script member 146: SHA-1 `56fdf08d670cac53ff02a52d8c4bff26ab159bcd`. Changed-NARC identity is 6,395/6,492 (**98.51%**); 97 comparable members differ and 32 invalid/unavailable target indices are excluded. Member 146 matches all 835 target bytes. This scoped metric covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header is Rev 1 while build is Rev 0, and runtime/save compatibility remain unverified. Reports: `.toolchain/tmp/narc-coverage-after-veilstone-store-5f-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-store-5f-exact.json`.
+Latest full US Rev 0 ROM output after Veilstone Store Elevator script cleanup: SHA-1 `d75e1dd233ed522430e70c342f45d9ddd614ede3`. Changed-NARC identity remains 6,395/6,492 (**98.51%**); 97 comparable members differ and 32 invalid/unavailable target indices are excluded. Elevator script member is now 1,032 bytes, matching target size, but its branch offsets and floor references remain non-identical. This metric covers comparable changed NARC payloads only, not total game completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header is Rev 1 while build is Rev 0, and runtime/save compatibility remain unverified. Reports: `.toolchain/tmp/narc-coverage-after-veilstone-elevator-layout.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-elevator-layout.json`.
 
 ## Fullmoon Island Latias/Latios event
 

@@ -44,7 +44,6 @@ VeilstoneStoreElevator_CurrentFloor1:
 VeilstoneStoreElevator_CurrentFloorB1:
     BufferFloorNumber 0, 0
     GoTo VeilstoneStoreElevator_SelectFloor
-    End
 
 VeilstoneStoreElevator_SelectFloor:
     ShowCurrentFloor 20, 1, VAR_ELEVATOR_FLOORS_ABOVE
@@ -165,32 +164,26 @@ VeilstoneStoreElevator_ElevatorArrived:
 VeilstoneStoreElevator_ArrivedFloor5:
     Message VeilstoneStoreElevator_Text_Floor5
     GoTo VeilstoneStoreElevator_ElevatorDone
-    End
 
 VeilstoneStoreElevator_ArrivedFloor4:
     Message VeilstoneStoreElevator_Text_Floor4
     GoTo VeilstoneStoreElevator_ElevatorDone
-    End
 
 VeilstoneStoreElevator_ArrivedFloor3:
     Message VeilstoneStoreElevator_Text_Floor3
     GoTo VeilstoneStoreElevator_ElevatorDone
-    End
 
 VeilstoneStoreElevator_ArrivedFloor2:
     Message VeilstoneStoreElevator_Text_Floor2
     GoTo VeilstoneStoreElevator_ElevatorDone
-    End
 
 VeilstoneStoreElevator_ArrivedFloor1:
     Message VeilstoneStoreElevator_Text_Floor1
     GoTo VeilstoneStoreElevator_ElevatorDone
-    End
 
 VeilstoneStoreElevator_ArrivedFloorB1:
     Message VeilstoneStoreElevator_Text_FloorB1
     GoTo VeilstoneStoreElevator_ElevatorDone
-    End
 
 VeilstoneStoreElevator_ElevatorDone:
     WaitButton

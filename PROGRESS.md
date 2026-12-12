@@ -1,3 +1,9 @@
+## Latest batch: Veilstone Store Elevator script cleanup
+
+- Removed unreachable `End` commands after unconditional jumps in the current-floor and arrival handlers. The rebuilt script member is now 1,032 bytes, matching target size, but branch offsets and floor references still differ, so it is not byte-identical.
+- Full US Rev 0 ROM SHA-1: `d75e1dd233ed522430e70c342f45d9ddd614ede3`. Fresh changed-NARC identity remains **6,395/6,492 (98.51%)**; 97 valid members differ and 32 unavailable target entries are excluded.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target is Rev 1 and build Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-veilstone-elevator-layout.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-elevator-layout.json`.
+
 ## Latest batch: Veilstone Store 5F exact script reconstruction
 
 - Matched the duplicate Collector 2 and Bertha script blocks, moved the Sticky Barb repeat/bag helpers, and reordered the vending-machine menu, money checks, and dispense handlers. Script NARC member 146 matches all **835/835 bytes**.

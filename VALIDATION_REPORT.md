@@ -2,8 +2,8 @@
 
 ## Current status
 
-- Latest US Rev 0 ROM output after exact reconstruction of Veilstone Store 5F script member 146: SHA-1 `56fdf08d670cac53ff02a52d8c4bff26ab159bcd`. Fresh changed-NARC audit: 6,395/6,492 (**98.51%**); 97 valid members differ and 32 unavailable target entries are excluded. Store 5F member 146 matches all 835 target bytes; Store 2F member 143 matches 549 bytes and Store 4F member 145 matches 455 bytes.
-- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-veilstone-store-5f-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-store-5f-exact.json`.
+- Latest US Rev 0 ROM output after Veilstone Store Elevator script cleanup: SHA-1 `d75e1dd233ed522430e70c342f45d9ddd614ede3`. Fresh changed-NARC audit remains 6,395/6,492 (**98.51%**); 97 valid members differ and 32 unavailable target entries are excluded. The elevator script member is 1,032 bytes, matching target size, but remains non-identical.
+- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-veilstone-elevator-layout.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-elevator-layout.json`.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest implementation audit

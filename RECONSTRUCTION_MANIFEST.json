@@ -522,23 +522,23 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "5a5cac791219aae183c88ca8e73a5feb1cc3a1ee",
+    "rom_sha1": "f098cfabfa17c81c3bba1d4124944bb088e57287",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-jubilife-tv1f-facade-gift.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-jubilife-tv1f-flag-order.json",
     "compared_members": 6492,
     "matched_members": 6382,
     "mismatched_members": 110,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 98.31,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-jubilife-tv1f-facade-gift.json",
-    "note": "Fresh full US Rev 0 build and three-way NARC audit after removing the non-target bag-capacity rejection from the Jubilife TV 1F Facade gift. 6,382/6,492 comparable changed NARC payloads match byte-for-byte (98.31%); 110 differ and 32 invalid/unavailable target indices are excluded. Script member 11 remains 768 rebuilt bytes vs 778 target bytes. This scoped metric is not whole-ROM identity or total game completion. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0, and runtime/save compatibility remain unverified."
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-jubilife-tv1f-flag-order.json",
+    "note": "Fresh full US Rev 0 build and three-way NARC audit after aligning the Jubilife TV 1F Facade gift flag timing with the target. 6,382/6,492 comparable changed NARC payloads match byte-for-byte (98.31%); 110 differ and 32 invalid/unavailable target indices are excluded. Script member 11 remains 768 rebuilt bytes vs 778 target bytes after removing the non-target bag-capacity branch. This scoped metric is not whole-ROM identity or total game completion. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0, and runtime/save compatibility remain unverified."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after the Jubilife TV 1F Facade gift correction.",
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after the Jubilife TV 1F Facade gift flag timing correction.",
     "matched_members": 6382,
     "target_changed_members_compared": 6492,
     "percent": 98.31,
@@ -547,7 +547,7 @@
     "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 110 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Jubilife TV 1F Facade gift target behavior correction",
+    "name": "Jubilife TV 1F Facade gift flag timing correction",
     "source_files": [
       "res/field/maps/jubilife_tv_1f/scripts.s"
     ],
@@ -556,7 +556,7 @@
     "rebuilt_member_bytes": 768,
     "member_payload_byte_identical": false,
     "full_rom_build": true,
-    "full_rom_sha1": "5a5cac791219aae183c88ca8e73a5feb1cc3a1ee",
+    "full_rom_sha1": "f098cfabfa17c81c3bba1d4124944bb088e57287",
     "narc_identity": {
       "matched_members": 6382,
       "compared_members": 6492,
@@ -564,12 +564,12 @@
       "mismatched_members": 110,
       "unavailable_target_indices_excluded": 32
     },
-    "audit": ".toolchain/tmp/narc-coverage-after-jubilife-tv1f-facade-gift.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-jubilife-tv1f-facade-gift.json",
+    "audit": ".toolchain/tmp/narc-coverage-after-jubilife-tv1f-flag-order.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-jubilife-tv1f-flag-order.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Removed the bag-capacity rejection and full-bag handler from the Idol’s TM42 gift because the target gives the item directly. The semantic correction is implemented, but member 11 still differs from target by 10 bytes and remains in the mismatch count.",
+      "Moved the flag marking the Idol’s TM42 reward to after the explanation text closes, matching the target command sequence. The prior correction removed the target-absent bag-capacity rejection. Script member 11 remains different by 10 bytes (768 rebuilt vs 778 target).",
       "The 98.31% score counts only valid comparable members in target-changed NARCs; it does not mean the complete ROM or game is 98.31% reconstructed. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ. Runtime and save compatibility remain untested."
     ]
   },

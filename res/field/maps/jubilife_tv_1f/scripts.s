@@ -202,10 +202,10 @@ JubilifeTV1F_Idol:
     SetVar VAR_0x8004, ITEM_TM42
     SetVar VAR_0x8005, 99
     CallCommonScript CommonScript_AddItemQuantity
-    SetFlag FLAG_DEFEATED_TRAINER_RIVAL_SURVIVAL_AREA_2_CHIMCHAR
     Message JubilifeTV1F_Text_Imported_023
     WaitButton
     CloseMessage
+    SetFlag FLAG_DEFEATED_TRAINER_RIVAL_SURVIVAL_AREA_2_CHIMCHAR
     ReleaseAll
     End
 

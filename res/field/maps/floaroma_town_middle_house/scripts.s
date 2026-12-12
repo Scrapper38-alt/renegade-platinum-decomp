@@ -5,7 +5,14 @@
 
     ScriptEntry FloaromaTownMiddleHouse_ExpertM
     ScriptEntry FloaromaTownMiddleHouse_Trade
+    ScriptEntry FloaromaTownMiddleHouse_Empty0
+    ScriptEntry FloaromaTownMiddleHouse_Empty1
+    ScriptEntry FloaromaTownMiddleHouse_Empty2
+    ScriptEntry FloaromaTownMiddleHouse_Empty3
+    ScriptEntry FloaromaTownMiddleHouse_Empty4
+    ScriptEntry FloaromaTownMiddleHouse_Empty5
     ScriptEntryEnd
+
 
 FloaromaTownMiddleHouse_ExpertM:
     PlaySE SE_CONFIRM_sseq_3
@@ -15,18 +22,11 @@ FloaromaTownMiddleHouse_ExpertM:
     Message FloaromaTownMiddleHouse_Text_AerialAceTM
     SetVar VAR_0x8004, ITEM_TM40
     SetVar VAR_0x8005, 99
-    CallCommonScript CommonScript_AddItemQuantityNoLineFeed
+    CallCommonScript CommonScript_AddItemQuantity
     Message FloaromaTownMiddleHouse_Text_AerialAceDescription
     WaitButton
     CloseMessage
     SetFlag 0x08B6
-    ReleaseAll
-    End
-
-FloaromaTownMiddleHouse_ExpertMAlreadyGaveTM:
-    Message FloaromaTownMiddleHouse_Text_ExpertMRepeat
-    WaitButton
-    CloseMessage
     ReleaseAll
     End
 
@@ -39,6 +39,38 @@ FloaromaTownMiddleHouse_Trade:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, FloaromaTownMiddleHouse_TryTrade
     GoTo FloaromaTownMiddleHouse_DeclineTrade
+    End
+
+FloaromaTownMiddleHouse_Empty0:
+    End
+
+FloaromaTownMiddleHouse_Empty1:
+    End
+
+FloaromaTownMiddleHouse_Empty2:
+    End
+
+FloaromaTownMiddleHouse_Empty3:
+    End
+
+FloaromaTownMiddleHouse_Empty4:
+    End
+
+FloaromaTownMiddleHouse_Empty5:
+    End
+
+FloaromaTownMiddleHouse_ExpertMAlreadyGaveTM:
+    Message FloaromaTownMiddleHouse_Text_ExpertMRepeat
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+FloaromaTownMiddleHouse_WeGotToBeFriends:
+    Message FloaromaTownMiddleHouse_Text_WeGotToBeFriends
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 FloaromaTownMiddleHouse_TryTrade:
@@ -63,21 +95,16 @@ FloaromaTownMiddleHouse_TryTrade:
     ReleaseAll
     End
 
-FloaromaTownMiddleHouse_AskedForCherubi:
-    FinishNPCTrade
-    Message FloaromaTownMiddleHouse_Text_AskedForCherubi
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
 FloaromaTownMiddleHouse_DeclineTrade:
     Message FloaromaTownMiddleHouse_Text_DeclineTrade
     WaitButton
     CloseMessage
     ReleaseAll
     End
-FloaromaTownMiddleHouse_WeGotToBeFriends:
-    Message FloaromaTownMiddleHouse_Text_WeGotToBeFriends
+
+FloaromaTownMiddleHouse_AskedForCherubi:
+    FinishNPCTrade
+    Message FloaromaTownMiddleHouse_Text_AskedForCherubi
     WaitButton
     CloseMessage
     ReleaseAll

@@ -1,3 +1,9 @@
+## Latest batch: Floaroma Town Middle House exact script reconstruction
+
+- Added the six target script entry stubs, matched the expert and trade handler layout, and changed the TM gift to the target `CommonScript_AddItemQuantity` helper. Script NARC member 1075 matches all **292/292 bytes**.
+- Fresh US Rev 0 ROM SHA-1: `85d6ecdd8cd9b0149acd7fb1e04fa81165e04980`. The changed-NARC audit is **6,391/6,492 (98.44%)**; 101 valid members differ and 32 unavailable target entries are excluded. Member 144 at Veilstone Store 3F remains exact. This metric covers comparable changed NARC payloads only.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-floaroma-middle-house-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-floaroma-middle-house-exact.json`.
+
 ## Latest batch: Veilstone Store 3F exact script reconstruction
 
 - Reordered the attendant handlers and duplicated the personalized recommendation body to match the target layout. Script NARC member 144 matches all **455/455 bytes**.

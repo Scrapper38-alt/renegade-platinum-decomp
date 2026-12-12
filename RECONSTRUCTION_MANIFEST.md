@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, items, and scripts; remaining engine, event/presentation, runtime, and save validation are incomplete.
 
-Latest full US Rev 0 ROM output after the Veilstone Store 3F script member 144 reconstruction: SHA-1 `f238e417bad4c031852091ea1f96ca2e609574fe`. Changed-NARC identity is 6,390/6,492 (**98.43%**); 102 comparable members differ and 32 invalid/unavailable target indices are excluded. Member 144 matches 455/455 target bytes. This scoped metric covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header is Rev 1 while build is Rev 0, and runtime/save compatibility remain unverified. Reports: `.toolchain/tmp/narc-coverage-after-veilstone-store-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-store-exact.json`.
+Latest full US Rev 0 ROM output after the Floaroma Town Middle House script member 1075 reconstruction: SHA-1 `85d6ecdd8cd9b0149acd7fb1e04fa81165e04980`. Changed-NARC identity is 6,391/6,492 (**98.44%**); 101 comparable members differ and 32 invalid/unavailable target indices are excluded. Member 1075 matches 292/292 target bytes. This scoped metric covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header is Rev 1 while build is Rev 0, and runtime/save compatibility remain unverified. Reports: `.toolchain/tmp/narc-coverage-after-floaroma-middle-house-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-floaroma-middle-house-exact.json`.
 
 ## Fullmoon Island Latias/Latios event
 
@@ -10,7 +10,9 @@ Added the hidden mystery rock and two target off-map event objects. Its native h
 
 ## Latest exact script batch
 
-Veilstone Store 3F script member 144 now matches all 455 target bytes. Its entry pointers, attendant menu handler order, duplicated personalized menu bytecode, and relative branch targets match the reference. Fresh changed-NARC identity is 6,390/6,492 (98.43%). Runtime behavior is untested. See `.toolchain/tmp/narc-coverage-after-veilstone-store-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-store-exact.json`.
+Floaroma Town Middle House script member 1075 now matches all 292 target bytes. The target entry pointers, six empty entries, attendant trade handler order, and target item-gift helper match the reference. Fresh changed-NARC identity is 6,391/6,492 (98.44%). Runtime behavior is untested. See `.toolchain/tmp/narc-coverage-after-floaroma-middle-house-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-floaroma-middle-house-exact.json`.
+
+Veilstone Store 3F script member 144 now matches all 455 target bytes. Its entry pointers, attendant menu handler order, duplicated personalized menu bytecode, and relative branch targets match the reference. At that build, changed-NARC identity was 6,390/6,492 (98.43%). Runtime behavior is untested.
 
 ## Baseline and references
 
@@ -36,7 +38,7 @@ The normalized NitroFS path comparison reports 30 changed paths, ARM9 differs, A
 | `fielddata/land_data/land_data.narc` | 16125840 | 16125838 | 0 / 666 | Not implemented; semantic comparison pending |
 | `fielddata/mapmatrix/map_matrix.narc` | 13052 | 13049 | 0 / 289 | Not implemented; semantic comparison pending |
 | `fielddata/pokemon_trade/fld_trade.narc` | 404 | 404 | 0 / 4 | Four Renegade trade records imported into native JSON and byte-exact |
-| `fielddata/script/scr_seq.narc` | 304476 | 363165 | 102 / 215 target-changed script members remain different in the latest member audit | Multiple native scripts reconstructed; Veilstone Store 3F member 144, Pokémon Mansion Maid’s Room member 455, Stark Mountain Room 2 member 285, and Oreburgh Reporter member 53 are exact; broad script differences remain. Jubilife City Pokémon Center member 5 now matches 1196/1196 bytes; Jubilife TV 1F member 11 also matches 778/778 bytes. |
+| `fielddata/script/scr_seq.narc` | 304476 | 363165 | 101 / 215 target-changed script members remain different in the latest member audit | Multiple native scripts reconstructed; Floaroma Town Middle House member 1075, Veilstone Store 3F member 144, Pokémon Mansion Maid’s Room member 455, Stark Mountain Room 2 member 285, and Oreburgh Reporter member 53 are exact; broad script differences remain. Jubilife City Pokémon Center member 5 now matches 1196/1196 bytes; Jubilife TV 1F member 11 also matches 778/778 bytes. |
 | `itemtool/itemdata/item_icon.narc` | 399952 | 399752 | 20 / 711 | Ten replaced icon pixels and palettes match; NARC headers/padding differ |
 | `itemtool/itemdata/pl_item_data.narc` | 19676 | 19676 | 0 / 446 | All item records match target byte-for-byte |
 | `msgdata/pl_msg.narc` | 4351320 | 4616426 | 224 / 724 | Not implemented; semantic comparison pending |

@@ -887,3 +887,7 @@ The latest successful US Rev 0 build is SHA-1 `09c80617d267e03c4b4613b532013e63c
 ## Route 205 North follow-up
 
 The newest validated US Rev 0 build is SHA-1 `069b617858ac0340461810a26c7af5dba864d1bb`. Route 205 North member 434 is now 406 bytes, matching the target length, after reconstructing the handler offset, NoHoney cleanup, species helper, and trailing Return; it remains byte-different. Changed-NARC identity remains 6,365/6,492 (**98.04%**), with 127 script mismatches. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-route205.json`.
+
+## Latest validated Honey Tree scripts
+
+The newest successful US Rev 0 build is SHA-1 `976f8a2a10b7376a7176e38efc3310ac94f81b7b`. Fuego Ironworks Outside member 220 (356 bytes) and Route 205 North member 434 (406 bytes) now match exactly. The fresh changed-NARC audit is 6,367/6,492 (**98.07%**), with 125 remaining script mismatches and 32 malformed/unavailable target entries excluded. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-route205-return-target.json`.

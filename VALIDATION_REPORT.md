@@ -1088,3 +1088,9 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Full US Rev 0 build succeeded. ROM SHA-1: `069b617858ac0340461810a26c7af5dba864d1bb`.
 - Fresh changed-NARC identity remains **6,365/6,492 (98.04%)**; 127 valid members differ and 32 unavailable target entries are excluded. All mismatches are in `fielddata/script/scr_seq.narc`.
 - Route 205 North member 434 is now the target's 406-byte size after aligning the entry offset, NoHoney cleanup, randomizer helper, and trailing Return, but the bytes still differ. Runtime and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-route205.json`.
+
+## Latest full-ROM validation: exact Honey Tree branch targets
+
+- Full US Rev 0 build succeeded. ROM SHA-1: `976f8a2a10b7376a7176e38efc3310ac94f81b7b`.
+- Fresh changed-NARC identity is **6,367/6,492 (98.07%)**; 125 valid members differ and 32 unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`.
+- Fuego Ironworks Outside member 220 now matches all 356 target bytes. Route 205 North member 434 matches all 406 target bytes; its branches target the second helper `Return`, skipping the intervening blackout handler as in the target. Runtime and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-route205-return-target.json`.

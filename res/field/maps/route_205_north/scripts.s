@@ -58,23 +58,23 @@ RenegadeHoneyTree_route_205_north_Cancel:
 RenegadeHoneyTree_route_205_north_Species:
     GetRandom VAR_RESULT, 10
     SetVar VAR_0x8004, SPECIES_STARLY
-    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_205_north_Species_Return
+    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_205_north_Species_Return + 8
     SetVar VAR_0x8004, SPECIES_STARLY
-    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_205_north_Species_Return
+    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_205_north_Species_Return + 8
     SetVar VAR_0x8004, SPECIES_STARLY
-    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_205_north_Species_Return
+    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_205_north_Species_Return + 8
     SetVar VAR_0x8004, SPECIES_PIDGEY
-    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_205_north_Species_Return
+    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_205_north_Species_Return + 8
     SetVar VAR_0x8004, SPECIES_PIDGEY
-    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_205_north_Species_Return
+    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_205_north_Species_Return + 8
     SetVar VAR_0x8004, SPECIES_HOOTHOOT
-    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_205_north_Species_Return
+    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_205_north_Species_Return + 8
     SetVar VAR_0x8004, SPECIES_HOOTHOOT
-    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_205_north_Species_Return
+    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_205_north_Species_Return + 8
     SetVar VAR_0x8004, SPECIES_TAILLOW
-    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_205_north_Species_Return
+    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_205_north_Species_Return + 8
     SetVar VAR_0x8004, SPECIES_TAILLOW
-    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_205_north_Species_Return
+    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_205_north_Species_Return + 8
     SetVar VAR_0x8004, SPECIES_FARFETCHD
 RenegadeHoneyTree_route_205_north_Species_Return:
     Return

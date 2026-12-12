@@ -1383,3 +1383,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Removed the excess alignment before the handler, added the target's separate `NoHoney` cleanup path, moved the ten-way species roll into a `Call`/`Return` helper, and added the trailing `Return` after blackout. The encounter distribution and level remain unchanged.
 - Full US Rev 0 build succeeded; SHA-1: `069b617858ac0340461810a26c7af5dba864d1bb`. Route 205 North member 434 now matches the target size (406/406 bytes) but is not byte-identical. Fresh changed-NARC identity remains **6,365/6,492 (98.04%)**; 127 mismatches remain, all in `fielddata/script/scr_seq.narc`. Audit: `.toolchain/tmp/narc-coverage-after-route205.json`.
 - Runtime and save compatibility remain untested.
+
+## Exact Fuego Ironworks and Route 205 North Honey Tree scripts
+
+- Fuego Ironworks Outside's nine species-helper branches now encode the target offsets (`+8`) without changing handler order. Member 220 matches all 356 target bytes.
+- Route 205 North's nine species-helper branches now target the second `Return` after the blackout handler, exactly as the reference does. The first and second `Return` both return from the helper; member 434 matches all 406 target bytes.
+- Full US Rev 0 build succeeded; SHA-1: `976f8a2a10b7376a7176e38efc3310ac94f81b7b`. Fresh changed-NARC identity is **6,367/6,492 (98.07%)**, with 125 mismatches and 32 unavailable target entries excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Audit: `.toolchain/tmp/narc-coverage-after-route205-return-target.json`.
+- Runtime and save compatibility remain untested.

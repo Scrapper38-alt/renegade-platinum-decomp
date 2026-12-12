@@ -1058,3 +1058,9 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Full US Rev 0 build succeeded. ROM size: 134,217,728 bytes; SHA-1: `afc2ab0fa6e49c928c646245db5473a23d86f567`.
 - Fresh three-way NARC audit: 6,362/6,492 comparable target-changed members match byte-for-byte (**98.00%**); 130 valid members differ and 32 unavailable target indices are excluded. All 130 remaining comparable mismatches are in `fielddata/script/scr_seq.narc`.
 - The global `everywhere` script member 401 (902 bytes) and Canalave City Gym member 38 (470 bytes) now match exactly. Acuity Cavern, Flower Paradise, and Route 209 received target-evidence script corrections, but their members still require further comparison. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-batch.json`.
+
+## Latest full-ROM validation: Honey Tree script layout follow-up
+
+- Full US Rev 0 build succeeded. ROM SHA-1: `dbe72b8347d6c43d3b64b56a13f8ff67d4b374b4`.
+- Fresh changed-NARC identity remains **6,362/6,492 (98.00%)**: 130 valid members differ and 32 unavailable target entries are excluded. All mismatches are still in `fielddata/script/scr_seq.narc`.
+- Route 218 member 474 is 524 vs. 528 target bytes; Fuego Ironworks Outside member 220 is 350 vs. 356 target bytes. Both layout edits are confirmed in the new build, but neither member is byte-identical. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-honey-fix.json`.

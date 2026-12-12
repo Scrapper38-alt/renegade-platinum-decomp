@@ -1353,3 +1353,8 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Reconstructed the global `everywhere` script entries, including the roaming/legendary handlers, and aligned Canalave Gym's duplicated TM91 reward handler with the target. Script members 401 (902 bytes) and 38 (470 bytes) now match byte-for-byte. Also updated the Uxie encounter, Flower Paradise gates, and Route 209 mansion-guard scene from target script evidence.
 - Full US Rev 0 build succeeded; SHA-1: `afc2ab0fa6e49c928c646245db5473a23d86f567`. Fresh changed-NARC identity is **6,362/6,492 (98.00%)**, with 130 mismatches and 32 unavailable target entries excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Audit: `.toolchain/tmp/narc-coverage-after-batch.json`.
 - Runtime and save compatibility remain untested. This is a byte-identity score for comparable changed NARC members, not overall game completion or whole-ROM identity.
+
+## Route 218 and Fuego Ironworks Honey Tree script layout follow-up
+
+- Route 218 now has the target's additional `Return` after the species-helper return. Fuego Ironworks Outside no longer inserts alignment before the Honey Tree handler and now includes the target's trailing `Return` after the blackout `End`.
+- Full US Rev 0 build succeeded; SHA-1: `dbe72b8347d6c43d3b64b56a13f8ff67d4b374b4`. The fresh changed-NARC audit remains **6,362/6,492 (98.00%)**. Route 218 member 474 is 524/528 bytes and Fuego member 220 is 350/356 bytes; neither is exact yet. All 130 mismatches remain in `fielddata/script/scr_seq.narc`. Audit: `.toolchain/tmp/narc-coverage-after-honey-fix.json`.

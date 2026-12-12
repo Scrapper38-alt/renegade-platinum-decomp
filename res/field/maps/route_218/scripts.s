@@ -121,6 +121,7 @@ Route218_HoneyTreeSpecies:
     SetVar VAR_0x8004, SPECIES_HERACROSS
 Route218_HoneyTreeSpecies_Return:
     Return
+    Return
 
 RenegadeHoneyTree_route_218_Blackout:
     BlackOutFromBattle

@@ -10,8 +10,6 @@ FuegoIronworksOutside_Signboard:
     ShowLandmarkSign FuegoIronworksOutside_Text_SignFuegoIronworks
     End
 
-    .balign 4, 0
-
 RenegadeHoneyTree_fuego_ironworks_outside:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -72,3 +70,4 @@ RenegadeHoneyTree_fuego_ironworks_outside_Blackout:
     BlackOutFromBattle
     ReleaseAll
     End
+    Return

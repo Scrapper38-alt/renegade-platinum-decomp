@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "e76e05f7d3e671052ad649382f59a2bb47a8c75a",
-      "build": "Latest full US Rev 0 build succeeded after Floaroma Town script member 1068 was reconstructed; one opcode byte still differs from target."
+      "sha1": "dbe72b8347d6c43d3b64b56a13f8ff67d4b374b4",
+      "build": "Latest full US Rev 0 build after Route 218 and Fuego Ironworks Outside Honey Tree source-layout corrections; fresh NARC audit completed with no additional exact member hit."
     }
   },
   "categories": [
@@ -520,7 +520,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "afc2ab0fa6e49c928c646245db5473a23d86f567",
+    "rom_sha1": "dbe72b8347d6c43d3b64b56a13f8ff67d4b374b4",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -531,44 +531,41 @@
     "mismatched_members": 130,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 98.0,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-batch.json",
-    "note": "Successful full US Rev 0 build after exact reconstructions for everywhere and Canalave City Gym plus event-source corrections for Acuity Cavern, Flower Paradise, and Route 209. Fresh ROM extraction and NARC coverage audit completed. Scoped changed-NARC identity is 6362/6492 (98.00%); all 130 remaining comparable mismatches are in fielddata/script/scr_seq.narc. Whole ROM remains non-identical."
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-honey-fix.json",
+    "note": "Successful full US Rev 0 build after Route 218 and Fuego Ironworks Outside Honey Tree source-layout corrections. Fresh ROM extraction and NARC coverage audit completed. Scoped changed-NARC identity remains 6362/6492 (98.00%); all 130 remaining comparable mismatches are in fielddata/script/scr_seq.narc. Whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Everywhere and Canalave City Gym exact script reconstructions and related script follow-ups.",
+    "scope": "Fresh full-ROM extraction and three-way member audit after Route 218 and Fuego Ironworks Outside Honey Tree source-layout follow-up.",
     "matched_members": 6362,
     "target_changed_members_compared": 6492,
     "percent": 98.0,
     "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 130 valid target-changed members still differ, all in fielddata/script/scr_seq.narc; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Global encounters and gym/event script follow-up",
+    "name": "Route 218 and Fuego Ironworks Honey Tree script layout follow-up",
     "source_files": [
-      "res/field/maps/everywhere/scripts.s",
-      "res/field/maps/canalave_city_gym/scripts.s",
-      "res/field/maps/acuity_cavern/scripts.s",
-      "res/field/maps/flower_paradise/scripts.s",
-      "res/field/maps/route_209/scripts.s"
+      "res/field/maps/route_218/scripts.s",
+      "res/field/maps/fuego_ironworks_outside/scripts.s"
     ],
-    "exact_script_members": [
-      {
-        "map": "everywhere",
-        "member": 401,
-        "target_bytes": 902,
-        "rebuilt_bytes": 902,
-        "byte_identical": true
+    "scripts": {
+      "route_218": {
+        "member": 474,
+        "target_bytes": 528,
+        "rebuilt_bytes": 524,
+        "byte_identical": false,
+        "change": "Added target-matching Return after the species helper Return."
       },
-      {
-        "map": "canalave_city_gym",
-        "member": 38,
-        "target_bytes": 470,
-        "rebuilt_bytes": 470,
-        "byte_identical": true
+      "fuego_ironworks_outside": {
+        "member": 220,
+        "target_bytes": 356,
+        "rebuilt_bytes": 350,
+        "byte_identical": false,
+        "change": "Removed excess alignment before the handler and added target-matching trailing Return."
       }
-    ],
+    },
     "full_rom_build": true,
-    "full_rom_sha1": "afc2ab0fa6e49c928c646245db5473a23d86f567",
+    "full_rom_sha1": "dbe72b8347d6c43d3b64b56a13f8ff67d4b374b4",
     "narc_identity": {
       "matched_members": 6362,
       "compared_members": 6492,
@@ -576,10 +573,9 @@
       "mismatched_members": 130,
       "unavailable_target_indices_excluded": 32
     },
-    "remaining_mismatch_scope": "All remaining comparable mismatches are in fielddata/script/scr_seq.narc.",
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "audit": ".toolchain/tmp/narc-coverage-after-batch.json"
+    "audit": ".toolchain/tmp/narc-coverage-after-honey-fix.json"
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -3075,35 +3071,35 @@
     "audit": ".toolchain/tmp/narc-coverage-after-fuego-helper.json"
   },
   "latest_honey_tree_layout_followup": {
-    "name": "Route 218 and Fuego Ironworks blackout-handler ordering",
+    "name": "Route 218 and Fuego Ironworks Honey Tree source-layout follow-up",
     "source_files": [
       "res/field/maps/route_218/scripts.s",
       "res/field/maps/fuego_ironworks_outside/scripts.s"
     ],
     "full_rom_build": true,
-    "full_rom_sha1": "821180c3e8744c1b7400e326a038be624e23e572",
+    "full_rom_sha1": "dbe72b8347d6c43d3b64b56a13f8ff67d4b374b4",
     "scripts": {
       "route_218": {
         "member": 474,
         "target_bytes": 528,
-        "rebuilt_bytes": 520,
+        "rebuilt_bytes": 524,
         "byte_identical": false
       },
       "fuego_ironworks_outside": {
         "member": 220,
         "target_bytes": 356,
-        "rebuilt_bytes": 352,
+        "rebuilt_bytes": 350,
         "byte_identical": false
       }
     },
     "narc_identity": {
-      "matched_members": 6360,
+      "matched_members": 6362,
       "compared_members": 6492,
-      "percent": 97.97,
-      "mismatched_members": 132,
+      "percent": 98.0,
+      "mismatched_members": 130,
       "unavailable_target_indices_excluded": 32
     },
-    "audit": ".toolchain/tmp/narc-coverage-after-honey-handler-order.json"
+    "audit": ".toolchain/tmp/narc-coverage-after-honey-fix.json"
   },
   "honey_tree_validation": {
     "result": "20/20",

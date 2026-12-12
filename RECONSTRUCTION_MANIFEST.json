@@ -520,23 +520,23 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "ee99b55089f0d232c0e10089659d4e5c3c48534f",
+    "rom_sha1": "e769a4e06fdbebc20df1254e313f067cd086fd8a",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-poffin-house-exact.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-hall-of-fame.json",
     "compared_members": 6492,
     "matched_members": 6340,
     "mismatched_members": 152,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 97.66,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-poffin-house-exact.json",
-    "note": "Successful US Rev 0 build after exact Poffin House script reconstruction. NARC payload identity is separate from whole-ROM identity; the ROM remains non-identical with 20 named-path differences and 304 changed FAT entries."
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-hall-of-fame.json",
+    "note": "Successful US Rev 0 build after restoring Hall-of-Fame script parity with clean Platinum and Renegade. The 97.66% metric counts only target-changed NARC members; whole ROM remains non-identical with 20 named-path differences and 304 changed FAT entries."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after byte-exact reconstruction of Poffin House script member 118.",
+    "scope": "Fresh full-ROM extraction and three-way member audit after Hall-of-Fame baseline parity fix.",
     "matched_members": 6340,
     "target_changed_members_compared": 6492,
     "percent": 97.66,
@@ -2725,5 +2725,17 @@
     "member_byte_identical": true,
     "result": "Moved AddReporter immediately before CollectorFinish and restored default black fade commands. Script NARC member 118 matches the target byte-for-byte; changed-NARC match count is 6340/6492.",
     "audit_report_outside_git": ".toolchain/tmp/narc-coverage-after-poffin-house-exact.json"
+  },
+  "latest_hall_of_fame_script_batch": {
+    "script_source": "res/field/maps/pokemon_league_hall_of_fame/scripts.s",
+    "narc_member": 198,
+    "clean_target_rebuilt_member_bytes": [
+      708,
+      708,
+      708
+    ],
+    "member_byte_identical_to_clean_and_target": true,
+    "result": "Removed an extra ClearFlag FLAG_AWAKENED_REGIGIGAS from the postgame reset path; this restored upstream/target member parity. Renegade-specific changed-NARC coverage is unchanged because this NARC member is not changed by the target patch.",
+    "audit_report_outside_git": ".toolchain/tmp/narc-coverage-after-hall-of-fame.json"
   }
 }

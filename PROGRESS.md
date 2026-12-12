@@ -1,3 +1,9 @@
+## Hall-of-Fame script: restore target and clean-ROM parity
+
+- Removed the extra `ClearFlag FLAG_AWAKENED_REGIGIGAS` from the Hall-of-Fame reset path. The rebuilt member 198 now matches both the clean Platinum and Renegade target payloads at **708/708 bytes**.
+- Rebuilt the full US Rev 0 ROM successfully. SHA-1: `e769a4e06fdbebc20df1254e313f067cd086fd8a`. The Renegade-specific NARC coverage remains **6,340/6,492 (97.66%)** because member 198 is unchanged between the clean and target ROMs and therefore outside that metric's denominator. Full-ROM diff remains 20 named paths and 304 FAT entries.
+- Reports: `.toolchain/tmp/narc-coverage-after-hall-of-fame.json` and `.toolchain/tmp/target-vs-current-fullrom-after-hall-of-fame.json`.
+
 ## Poffin House reporter script exact reconstruction
 
 - Placed `AddReporter` immediately before `CollectorFinish`, matching the reference's local branch target and trailing helper layout. Restored the two fade commands to the target's default black color. Script member 118 now matches all **365/365 bytes**.

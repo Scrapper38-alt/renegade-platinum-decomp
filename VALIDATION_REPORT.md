@@ -3,7 +3,7 @@
 ## Current status
 
 - The latest `scr_seq.narc` rebuild and audit report 6,340/6,492 comparable changed members byte-identical (**97.66%**); 152 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion or whole-ROM identity. Poffin House script member 118 matches all 365 target bytes. Oreburgh City Middle House member 64, Oreburgh City Gym member 52, Veilstone City Gym member 137, and Pastoria City Gym member 125 also match all target bytes.
-- The current US Rev 0 ROM builds successfully with the task-local SDK environment. Its SHA-1 is `ee99b55089f0d232c0e10089659d4e5c3c48534f`; the Renegade reference SHA-1 is `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries, so the rebuilt ROM is not byte-identical. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-poffin-house-exact.json` and `.toolchain/tmp/narc-coverage-after-poffin-house-exact.json`.
+- The current US Rev 0 ROM builds successfully with the task-local SDK environment. Its SHA-1 is `e769a4e06fdbebc20df1254e313f067cd086fd8a`; the Renegade reference SHA-1 is `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries, so the rebuilt ROM is not byte-identical. Hall-of-Fame script member 198 matches the clean ROM and target at 708 bytes. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-hall-of-fame.json` and `.toolchain/tmp/narc-coverage-after-hall-of-fame.json`.
 
 ## Completed
 

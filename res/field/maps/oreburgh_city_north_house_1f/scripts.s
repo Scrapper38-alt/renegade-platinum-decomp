@@ -18,6 +18,26 @@ OreburghCityNorthHouse1F_SchoolKidF:
     GoToIfEq VAR_RESULT, MENU_YES, OreburghCityNorthHouse1F_TryTrade
     GoTo OreburghCityNorthHouse1F_IllBeWaiting
 
+// The target keeps this unreferenced dialogue copy before the ScriptEntry.
+OreburghCityNorthHouse1F_ExpertFDuplicate:
+    NPCMessage OreburghCityNorthHouse1F_Text_PokemonFromTradeGrowsQuickly
+    End
+
+OreburghCityNorthHouse1F_ExpertF:
+    NPCMessage OreburghCityNorthHouse1F_Text_PokemonFromTradeGrowsQuickly
+    End
+
+OreburghCityNorthHouse1F_PokemonBreederM:
+    NPCMessage OreburghCityNorthHouse1F_Text_ItemIsTradedAsWell
+    End
+
+OreburghCityNorthHouse1F_ThanksToPokemonWereFriends:
+    Message OreburghCityNorthHouse1F_Text_ThanksToPokemonWereFriends
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 OreburghCityNorthHouse1F_TryTrade:
     CloseMessage
     FadeScreenOut
@@ -40,14 +60,6 @@ OreburghCityNorthHouse1F_TryTrade:
     ReleaseAll
     End
 
-OreburghCityNorthHouse1F_AskedForPonyta:
-    FinishNPCTrade
-    Message OreburghCityNorthHouse1F_Text_AskedForPonyta
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 OreburghCityNorthHouse1F_IllBeWaiting:
     Message OreburghCityNorthHouse1F_Text_IllBeWaiting
     WaitButton
@@ -55,17 +67,10 @@ OreburghCityNorthHouse1F_IllBeWaiting:
     ReleaseAll
     End
 
-OreburghCityNorthHouse1F_ThanksToPokemonWereFriends:
-    Message OreburghCityNorthHouse1F_Text_ThanksToPokemonWereFriends
+OreburghCityNorthHouse1F_AskedForPonyta:
+    FinishNPCTrade
+    Message OreburghCityNorthHouse1F_Text_AskedForPonyta
     WaitButton
     CloseMessage
     ReleaseAll
-    End
-
-OreburghCityNorthHouse1F_ExpertF:
-    NPCMessage OreburghCityNorthHouse1F_Text_PokemonFromTradeGrowsQuickly
-    End
-
-OreburghCityNorthHouse1F_PokemonBreederM:
-    NPCMessage OreburghCityNorthHouse1F_Text_ItemIsTradedAsWell
     End

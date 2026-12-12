@@ -971,3 +971,10 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Script NARC member 154 is byte-identical to the 563-byte target after reconstructing the duplicate dialogue helper, script-entry offsets, Fighting Master branches, and fade timing. Runtime behavior is untested.
 - Full US Rev 0 build succeeded; ROM SHA-1: `2619a615779b98068c70e73e80166804cdf84093`. Changed-NARC identity is 6,353/6,492 (**97.86%**), with 139 mismatches and 32 unavailable target entries excluded.
 - Target-vs-rebuilt whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries. The reference is US Rev 1; the rebuilt ROM is US Rev 0. Emulator behavior and save compatibility are unverified. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-southwest-exact.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-southwest-exact.json`.
+
+
+## Oreburgh City North House 1F
+
+- Reordered the trade script to match the target's three ScriptEntry offsets and duplicated Expert dialogue block. Script NARC member 60 is byte-identical to the target (251/251 bytes), including in the freshly extracted final ROM.
+- Full US Rev 0 build succeeded; ROM SHA-1: `8638a075e14357d67d3e1b6ad0e0e6c6480b12b0`. Changed-NARC identity is 6,355/6,492 (**97.89%**), with 137 valid mismatches and 32 unavailable target members excluded.
+- Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries. Reference is US Rev 1; rebuilt ROM is US Rev 0. Emulator and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-oreburgh-trade-final.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-trade-final.json`.

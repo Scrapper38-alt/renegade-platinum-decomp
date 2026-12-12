@@ -1272,3 +1272,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Reconstructed the duplicate dialogue helper, target script-entry offsets, all Fighting Master branches, and the target fade timing. Script archive member 154 now matches all 563 target bytes. The Fighting Master and massage flows remain untested in an emulator.
 - Full US Rev 0 ROM build succeeded; SHA-1: `2619a615779b98068c70e73e80166804cdf84093`. Changed-NARC identity is 6,353/6,492 (**97.86%**), with 139 mismatches and 32 unavailable target entries excluded.
 - Whole-ROM comparison against Renegade Platinum US Rev 1 still reports 20 changed named paths and 304 changed FAT entries; this build is US Rev 0. ROM byte identity, emulator behavior, and save compatibility are unverified. Audit: `.toolchain/tmp/narc-coverage-after-veilstone-southwest-exact.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-southwest-exact.json`.
+
+
+## Oreburgh City North House 1F trade script
+
+- Reordered the schoolgirl's trade branches around the three target ScriptEntry positions and restored the target's unreferenced duplicate Expert dialogue. Script member 60 now matches the complete 251-byte target member.
+- Full US Rev 0 ROM build succeeded; SHA-1: `8638a075e14357d67d3e1b6ad0e0e6c6480b12b0`. Changed-NARC identity is 6,355/6,492 (**97.89%**), with 137 valid mismatches and 32 unavailable target entries excluded.
+- Whole-ROM comparison against Renegade Platinum US Rev 1 remains 20 changed named paths and 304 changed FAT entries; emulator and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-oreburgh-trade-final.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-trade-final.json`.

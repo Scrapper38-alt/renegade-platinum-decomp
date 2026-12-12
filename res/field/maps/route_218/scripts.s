@@ -79,26 +79,7 @@ RenegadeHoneyTree_route_218:
     WaitButton
     CloseMessage
     WaitTime 30, VAR_RESULT
-    GetRandom VAR_RESULT, 10
-    SetVar VAR_0x8004, SPECIES_COMBEE
-    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_218_Battle
-    SetVar VAR_0x8004, SPECIES_COMBEE
-    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_218_Battle
-    SetVar VAR_0x8004, SPECIES_VESPIQUEN
-    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_218_Battle
-    SetVar VAR_0x8004, SPECIES_BEAUTIFLY
-    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_218_Battle
-    SetVar VAR_0x8004, SPECIES_DUSTOX
-    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_218_Battle
-    SetVar VAR_0x8004, SPECIES_WORMADAM
-    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_218_Battle
-    SetVar VAR_0x8004, SPECIES_MOTHIM
-    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_218_Battle
-    SetVar VAR_0x8004, SPECIES_FORRETRESS
-    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_218_Battle
-    SetVar VAR_0x8004, SPECIES_FORRETRESS
-    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_218_Battle
-    SetVar VAR_0x8004, SPECIES_HERACROSS
+    Call Route218_HoneyTreeSpecies
 RenegadeHoneyTree_route_218_Battle:
     PlayCry VAR_0x8004
     WaitCry
@@ -108,6 +89,7 @@ RenegadeHoneyTree_route_218_Battle:
     GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_218_Blackout
     ReleaseAll
     End
+
 RenegadeHoneyTree_route_218_NoHoney:
     Message Route218_Text_Imported_009
     WaitButton
@@ -115,7 +97,32 @@ RenegadeHoneyTree_route_218_Cancel:
     CloseMessage
     ReleaseAll
     End
+
 RenegadeHoneyTree_route_218_Blackout:
     BlackOutFromBattle
     ReleaseAll
     End
+
+Route218_HoneyTreeSpecies:
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 0, Route218_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 1, Route218_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_VESPIQUEN
+    GoToIfEq VAR_RESULT, 2, Route218_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_BEAUTIFLY
+    GoToIfEq VAR_RESULT, 3, Route218_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_DUSTOX
+    GoToIfEq VAR_RESULT, 4, Route218_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_WORMADAM
+    GoToIfEq VAR_RESULT, 5, Route218_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_MOTHIM
+    GoToIfEq VAR_RESULT, 6, Route218_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_FORRETRESS
+    GoToIfEq VAR_RESULT, 7, Route218_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_FORRETRESS
+    GoToIfEq VAR_RESULT, 8, Route218_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_HERACROSS
+Route218_HoneyTreeSpecies_Return:
+    Return

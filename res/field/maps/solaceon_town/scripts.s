@@ -41,13 +41,6 @@ SolaceonTown_Cowgirl1:
     ReleaseAll
     End
 
-SolaceonTown_TakeATour:
-    Message SolaceonTown_Text_TakeATour
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 SolaceonTown_Twin:
     NPCMessage SolaceonTown_Text_ImTooLittle
     End
@@ -71,20 +64,6 @@ SolaceonTown_RuinManiac:
     Message SolaceonTown_Text_PoketchAppPokemonHistory
     SetVar VAR_0x8004, POKETCH_APPID_POKEMONHISTORY
     CallCommonScript CommonScript_ObtainPoketchApp
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SolaceonTown_IfCompetentMetFiftyPokemon:
-    Message SolaceonTown_Text_IfCompetentMetFiftyPokemon
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SolaceonTown_EachPokemonOwnHistory:
-    Message SolaceonTown_Text_EachPokemonOwnHistory
     WaitButton
     CloseMessage
     ReleaseAll
@@ -134,46 +113,6 @@ SolaceonTown_CoordEvent_Rival:
     ReleaseAll
     End
 
-    .balign 4, 0
-SolaceonTown_Movement_RivalWalkSouth:
-    WalkFastSouth 7
-    EndMovement
-
-    .balign 4, 0
-SolaceonTown_Movement_RivalLookAround:
-    WalkOnSpotFastWest
-    Delay8
-    WalkOnSpotFastEast
-    Delay8
-    WalkOnSpotFastSouth
-    EndMovement
-
-    .balign 4, 0
-SolaceonTown_Movement_RivalExclamationMark:
-    EmoteExclamationMark
-    EndMovement
-
-    .balign 4, 0
-SolaceonTown_Movement_RivalLeave:
-    WalkFastNorth 7
-    EndMovement
-
-    .balign 4, 0
-SolaceonTown_Movement_PlayerNoticeRival:
-    Delay8
-    EmoteExclamationMark
-    Delay8 3
-    EndMovement
-
-    .balign 4, 0
-SolaceonTown_Movement_PlayerFaceNorth:
-    FaceNorth
-    EndMovement
-
-SolaceonTown_SetDayCareManDirEast:
-    SetObjectEventDir LOCALID_DAY_CARE_MAN, DIR_EAST
-    End
-
 SolaceonTown_CoordEvent_Lucian:
     LockAll
     PlaySE SEQ_SE_DP_KAIDAN2_sseq
@@ -203,6 +142,30 @@ SolaceonTown_CoordEvent_Lucian:
     ReleaseAll
     End
 
+SolaceonTown_SetDayCareManDirEast:
+    SetObjectEventDir LOCALID_DAY_CARE_MAN, DIR_EAST
+    End
+
+SolaceonTown_TakeATour:
+    Message SolaceonTown_Text_TakeATour
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SolaceonTown_EachPokemonOwnHistory:
+    Message SolaceonTown_Text_EachPokemonOwnHistory
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+SolaceonTown_IfCompetentMetFiftyPokemon:
+    Message SolaceonTown_Text_IfCompetentMetFiftyPokemon
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 SolaceonTown_LucianWalkSouth4:
     ApplyMovement LOCALID_LUCIAN, SolaceonTown_Movement_LucianWalkSouth4
     WaitMovement
@@ -224,27 +187,50 @@ SolaceonTown_LucianWalkNorth5:
     Return
 
     .balign 4, 0
+SolaceonTown_Movement_PlayerNoticeRival:
+    Delay8
+    EmoteExclamationMark
+    Delay8 3
+    EndMovement
+    .balign 4, 0
+SolaceonTown_Movement_PlayerFaceNorth:
+    FaceNorth
+    EndMovement
+    .balign 4, 0
+SolaceonTown_Movement_RivalWalkSouth:
+    WalkFastSouth 7
+    EndMovement
+    .balign 4, 0
+SolaceonTown_Movement_RivalLookAround:
+    WalkOnSpotFastWest
+    Delay8
+    WalkOnSpotFastEast
+    Delay8
+    WalkOnSpotFastSouth
+    EndMovement
+    .balign 4, 0
 SolaceonTown_Movement_LucianNoticePlayer:
+SolaceonTown_Movement_RivalExclamationMark:
     EmoteExclamationMark
     EndMovement
-
+    .balign 4, 0
+SolaceonTown_Movement_RivalLeave:
+    WalkFastNorth 7
+    EndMovement
     .balign 4, 0
 SolaceonTown_Movement_LucianWalkSouth4:
     WalkNormalSouth 4
     WalkOnSpotNormalWest
     EndMovement
-
     .balign 4, 0
 SolaceonTown_Movement_LucianWalkSouth5:
     WalkNormalSouth 5
     WalkOnSpotNormalWest
     EndMovement
-
     .balign 4, 0
 SolaceonTown_Movement_LucianWalkNorth4:
     WalkNormalNorth 4
     EndMovement
-
     .balign 4, 0
 SolaceonTown_Movement_LucianWalkNorth5:
     WalkNormalNorth 5

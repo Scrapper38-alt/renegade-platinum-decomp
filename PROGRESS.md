@@ -1279,3 +1279,61 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Reordered the schoolgirl's trade branches around the three target ScriptEntry positions and restored the target's unreferenced duplicate Expert dialogue. Script member 60 now matches the complete 251-byte target member.
 - Full US Rev 0 ROM build succeeded; SHA-1: `8638a075e14357d67d3e1b6ad0e0e6c6480b12b0`. Changed-NARC identity is 6,355/6,492 (**97.89%**), with 137 valid mismatches and 32 unavailable target entries excluded.
 - Whole-ROM comparison against Renegade Platinum US Rev 1 remains 20 changed named paths and 304 changed FAT entries; emulator and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-oreburgh-trade-final.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-trade-final.json`.
+
+
+## Route 210 South script layout
+
+- The eight ScriptEntry offsets match the target. Opcode `0x2BD` is `StartLegendaryBattle` in the native command table. Its target handler pointer (`0x020422B9`) is also present unchanged in clean Platinum; the source command consumes species and level and starts the scripted encounter. The helper probabilities match the official wild-Pokémon documentation (Combee 30%, Pineco 20%, Silcoon/Cascoon/Wormadam/Mothim/Heracross 10% each). Remaining script-member differences are layout/control-flow differences; runtime equivalence is still untested.
+- The full target/build script member remains 1,264/1,268 bytes with matching entry pointers. This is a byte-coverage issue; current overall changed-NARC identity remains 6,357/6,492 (**97.92%**).
+
+- Moved the Jogger time-of-day flag handlers out of the opening block and placed the short Psyduck entry before the other map NPC scripts. All eight ScriptEntry offsets now match the target. Script member 447 remains different (target 1,264 bytes; rebuilt 1,268 bytes), with 570 bytes equal at the same positions. The Cafe Cabin sign alignment added the missing two bytes; the honey tree entry is intentionally unaligned in the target.
+- Full US Rev 0 build succeeded; ROM SHA-1: `ea4ef8876d00786ed5a991013f405a69981ba1c0`. Changed-NARC identity remains 6,355/6,492 (**97.89%**), with 137 valid mismatches and 32 unavailable target entries excluded. This percentage measures only byte identity for comparable changed NARC members; it is not overall game completion or whole-ROM identity.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; reference is US Rev 1 and rebuilt ROM is US Rev 0. Emulator behavior and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-route210-entry-align.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-route210-entry-align.json`.
+
+
+## Survival Area North House script exact reconstruction
+
+- Reordered the Psychic, Hiker, book, and Psyduck script entries and the move-tutor handlers to the target layout. Restored Psyduck's confirmation sound and cry sequence; removed six unreachable `End` commands after unconditional `GoTo`s. Script member 1103 now matches all 635 target bytes.
+- Full US Rev 0 build succeeded; ROM SHA-1: `1e99d509431ffd222af9e1ce6fbd251bbe5a4a5b`. Changed-NARC identity is now 6,356/6,492 (**97.91%**), with 136 valid mismatches and 32 unavailable target entries excluded. This percentage measures comparable changed NARC payloads only, not overall game completion or whole-ROM identity.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; reference is US Rev 1 and rebuilt ROM is US Rev 0. Emulator behavior and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-survival-north-house.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-survival-north-house.json`.
+
+
+## Solaceon Town script exact reconstruction
+
+- Moved Cowgirl and Ruin Maniac response handlers to the target offsets; aligned Lucian's branch handlers and daycare direction path; reordered movement data and shared Lucian's notice emote with the identical Rival exclamation movement. Script member 1076 now matches all 804 target bytes.
+- Full US Rev 0 build succeeded; ROM SHA-1: `b1819bb178a8eb081c1a4b487a3618b88ff1c2db`. Changed-NARC identity is now 6,357/6,492 (**97.92%**), with 135 valid mismatches and 32 unavailable target entries excluded. This percentage measures comparable changed NARC payloads only, not overall game completion or whole-ROM identity.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; reference is US Rev 1 and rebuilt ROM is US Rev 0. Emulator behavior and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-solaceon-town.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-solaceon-town.json`.
+
+## Route 217 Northeast House: Lunar Wing / Member Card event
+
+- Replaced the source's Spell Tag handout with the target's sleeping-woman event: checks for the Lunar Wing, plays the glow/wake dialogue and fanfare, awards the Member Card, and retains the one-time event flag. The target's movement and dialogue flow are reproduced. Script archive member 473 is 148 bytes in both target and rebuilt archive; only the two-byte flag operand differs at each of its two references because this source project maps the event flag to its existing one-time gift flag name.
+- Rebuilt the script NARC successfully. The full US Rev 0 ROM build succeeded; SHA-1 is `0c244eec2e2d26f9916ef8613864436fce39d260`. The new ROM was freshly extracted and compared. Runtime behavior remains untested.
+- NARC coverage remains 6,357/6,492 (**97.92%**); member 473 is still counted as a mismatch because of the flag ID difference. The coverage audit uses a fresh extraction of the new full ROM. Audit: `.toolchain/tmp/narc-coverage-after-route217-darkrai-script.json`.
+
+## Runtime-test environment check
+
+- Checked for `melonDS`, `DeSmuME`, `Mednafen`, and `RetroArch`; none is available in `PATH`. No emulator boot, gameplay, or save-load validation has run. The latest successful US Rev 0 ROM is `0c244eec2e2d26f9916ef8613864436fce39d260`; the latest changed-NARC audit is 6,357/6,492 (**97.92%**), with all 135 valid mismatches confined to the script archive and 32 unavailable target entries excluded.
+
+
+## Route 217 event flag and Route 210 Honey Tree follow-up
+
+- Route 217 script member 473 now matches all 148 target bytes. Both the repeat-event check and completion write use target flag `0x08D3`; this removes the prior four-byte discrepancy.
+- Refactored Route 210's Honey Tree species selection into a native `Call`/`Return` helper with the target 10-way distribution. Script member 447 remains different (1,276 rebuilt bytes vs. 1,264 target bytes); opcode `0x2BD` is `StartLegendaryBattle`; its handler address `0x020422B9` is unchanged from clean Platinum. The native source battle command matches species `VAR_0x8004` at level 29. Remaining byte differences are script layout/control flow; runtime behavior remains untested.
+- Full US Rev 0 build succeeded; SHA-1: `554bf9794c36db073b6dd8368ce1c37240961583`. Fresh changed-NARC identity is **6,358/6,492 (97.94%)**, with 134 mismatches and 32 unavailable target entries excluded. This is exact payload coverage for comparable changed NARC members, not overall game completion or byte identity of the complete ROM.
+- The full-ROM comparison remains 20 changed named paths and 304 changed FAT entries; the reference is US Rev 1 and this build is US Rev 0. Emulator boot/gameplay and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-route217-flag.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-route217-flag.json`.
+
+## Route 229 Gene battle and Nugget event
+
+- Rebuilt Route 229's Nugget and Gene events in native script source, including the repeated Nugget gift, sign block layout, Gene's yes/no battle prompt, post-battle dialogue, and target event flag. Script NARC member 495 now matches the target byte-for-byte.
+- Full US Rev 0 build succeeded; SHA-1: `2fa05e5e6f8160b020128d00670233222477cb85`. Fresh changed-NARC identity is **6,360/6,492 (97.97%)**, with 132 mismatches and 32 unavailable target entries excluded. This percentage measures comparable changed NARC payload identity only, not whole-ROM identity or total game completion.
+- The remaining 132 comparable mismatches are all in `fielddata/script/scr_seq.narc`. Runtime behavior and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-route229.json`.
+
+## Route 218 Honey Tree source helper
+
+- Replaced the inline ten-roll selection chain with a native `Call`/`Return` species helper matching the target's helper structure; the ten species outcomes and level 39 encounter remain unchanged.
+- Full US Rev 0 build succeeded; SHA-1: `8f5c143f3be2b985c56e45156980d7c9e1bfc5ab`. Fresh changed-NARC identity remains **6,360/6,492 (97.97%)**. Route 218 script member 474 still differs from target (520 rebuilt bytes vs. 528 target bytes); overall 132 comparable mismatches remain. Audit: `.toolchain/tmp/narc-coverage-after-route218.json`.
+
+## Fuego Ironworks Outside Honey Tree helper
+
+- Converted the fire-ironworks honey-tree species selection into a shared `Call`/`Return` helper without changing its ten target outcomes or level 40 encounter.
+- Full US Rev 0 build succeeded; SHA-1: `9554b93b37f4c77183f4453003132d5c025fe645`. Fresh changed-NARC identity remains **6,360/6,492 (97.97%)**. Fuego Ironworks script member 220 is closer in size (352 rebuilt bytes vs. 356 target bytes) but still differs; 132 comparable mismatches remain. Audit: `.toolchain/tmp/narc-coverage-after-fuego-helper.json`.

@@ -1,5 +1,6 @@
 #include "macros/scrcmd.inc"
 #include "res/text/bank/route_229.h"
+#include "res/field/maps/locals/route_229.h"
 
 
     ScriptEntry Route229_PokefanM
@@ -24,6 +25,41 @@ Route229_PokefanM:
     Message Route229_Text_TakeAnother
     CallCommonScript CommonScript_AddItemQuantity
     GoTo Route229_ThoseAreMyNuggets
+
+Route229_ArrowSignpostResortArea_Extra:
+    ShowArrowSign Route229_Text_SignResortArea
+    End
+
+Route229_ArrowSignpostResortArea:
+    ShowArrowSign Route229_Text_SignResortArea
+    End
+
+Route229_Gene:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckFlag 0x0909
+    GoToIf 1, Route229_GenePostBattle
+    Message Route229_Text_Imported_004
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route229_GeneNoBattle
+    Message Route229_Text_Imported_005
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1027_GENE
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route229_GeneLostBattle
+    LockObject LOCALID_GENE
+    FacePlayer
+    Message Route229_Text_Imported_008
+    BufferPlayerName 0
+    Message Route229_Text_Imported_007
+    PlayFanfare 0x0489
+    WaitFanfare
+    Message Route229_Text_Imported_006
+    WaitButton
+    CloseMessage
+    SetFlag 0x0909
+    ReleaseAll
     End
 
 Route229_ThoseAreMyNuggets:
@@ -39,39 +75,14 @@ Route229_BagIsFull:
     ReleaseAll
     End
 
-Route229_ArrowSignpostResortArea:
-    ShowArrowSign Route229_Text_SignResortArea
-    End
-
-Route229_Gene:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    CheckTrainerFlag TRAINER_RENEGADE_1024_WYVER
-    GoToIfDefeated TRAINER_RENEGADE_1024_WYVER, Route229_GenePostBattle
-    Message Route229_Text_Imported_004
-    WaitButton
-    CloseMessage
-    Message Route229_Text_Imported_005
-    CloseMessage
-    StartTrainerBattle TRAINER_RENEGADE_1024_WYVER
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Route229_GeneLostBattle
-    SetTrainerFlag TRAINER_RENEGADE_1024_WYVER
-    Message Route229_Text_Imported_006
-    WaitButton
-    BufferPlayerName 0
-    Message Route229_Text_Imported_007
-    WaitButton
-    Message Route229_Text_Imported_008
+Route229_GenePostBattle:
+    Message Route229_Text_Imported_009
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-Route229_GenePostBattle:
-    Message Route229_Text_Imported_009
-    WaitButton
+Route229_GeneNoBattle:
     CloseMessage
     ReleaseAll
     End

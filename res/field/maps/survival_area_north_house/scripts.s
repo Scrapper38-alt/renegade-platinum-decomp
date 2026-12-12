@@ -12,11 +12,6 @@
 SurvivalAreaNorthHouse_Psychic:
     NPCMessage SurvivalAreaNorthHouse_Text_LookingForwardToVisitors
     End
-
-SurvivalAreaNorthHouse_Psyduck:
-    NPCMessage SurvivalAreaNorthHouse_Text_Imported_019
-    End
-
 SurvivalAreaNorthHouse_Hiker:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -26,7 +21,21 @@ SurvivalAreaNorthHouse_Hiker:
     GoToIfEq VAR_RESULT, MENU_YES, SurvivalAreaNorthHouse_TryTeachMove
     GoToIfEq VAR_RESULT, MENU_NO, SurvivalAreaNorthHouse_SeeYouThen
     End
-
+SurvivalAreaNorthHouse_Book:
+    EventMessage SurvivalAreaNorthHouse_Text_ShardColorsEmphasize
+    End
+SurvivalAreaNorthHouse_Psyduck:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    WaitSE SE_CONFIRM_sseq_3
+    PlayCry SPECIES_PSYDUCK
+    Message SurvivalAreaNorthHouse_Text_Imported_019
+    WaitCry
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 SurvivalAreaNorthHouse_TryTeachMove:
     Message SurvivalAreaNorthHouse_Text_TeachWhichPokemon
     CloseMessage
@@ -53,8 +62,30 @@ SurvivalAreaNorthHouse_TryTeachMove:
     SetVar VAR_0x8002, VAR_RESULT
     GoToIfEq VAR_RESULT, LEARNED_MOVES_MAX, SurvivalAreaNorthHouse_TryReplaceMove
     GoTo SurvivalAreaNorthHouse_TeachMove
+SurvivalAreaNorthHouse_SeeYouThen:
+    Message SurvivalAreaNorthHouse_Text_SeeYouThen
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
-
+SurvivalAreaNorthHouse_CantTeachEgg:
+    Message SurvivalAreaNorthHouse_Text_CantTeachEgg
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+SurvivalAreaNorthHouse_NoMovesToTeach:
+    Message SurvivalAreaNorthHouse_Text_NoMovesToTeach
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+SurvivalAreaNorthHouse_NotEnoughShards:
+    Message SurvivalAreaNorthHouse_Text_NotEnoughShards
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 SurvivalAreaNorthHouse_TryReplaceMove:
     BufferPartyMonNickname 0, VAR_0x8000
     BufferMoveName 1, VAR_0x8003
@@ -90,24 +121,6 @@ SurvivalAreaNorthHouse_TryReplaceMove:
     WaitFanfare
     WaitTime 16, VAR_RESULT
     GoTo SurvivalAreaNorthHouse_PayShards
-    End
-
-SurvivalAreaNorthHouse_StopTryingToTeachMove:
-    BufferPartyMonNickname 0, VAR_0x8000
-    BufferMoveName 1, VAR_0x8003
-    Message SurvivalAreaNorthHouse_Text_StopTryingToTeachMove
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, SurvivalAreaNorthHouse_DidntLearnMove
-    GoTo SurvivalAreaNorthHouse_TryReplaceMove
-    End
-
-SurvivalAreaNorthHouse_DidntLearnMove:
-    BufferPartyMonNickname 0, VAR_0x8000
-    BufferMoveName 1, VAR_0x8003
-    Message SurvivalAreaNorthHouse_Text_PokemonDidntLearnMove
-    GoTo SurvivalAreaNorthHouse_SeeYouThen
-    End
-
 SurvivalAreaNorthHouse_TeachMove:
     BufferPartyMonNickname 0, VAR_0x8000
     BufferMoveName 1, VAR_0x8003
@@ -116,42 +129,19 @@ SurvivalAreaNorthHouse_TeachMove:
     WaitFanfare
     WaitTime 16, VAR_RESULT
     GoTo SurvivalAreaNorthHouse_PayShards
-    End
-
+SurvivalAreaNorthHouse_StopTryingToTeachMove:
+    BufferPartyMonNickname 0, VAR_0x8000
+    BufferMoveName 1, VAR_0x8003
+    Message SurvivalAreaNorthHouse_Text_StopTryingToTeachMove
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, SurvivalAreaNorthHouse_DidntLearnMove
+    GoTo SurvivalAreaNorthHouse_TryReplaceMove
 SurvivalAreaNorthHouse_PayShards:
     PayShardCost VAR_0x8003
     ResetMoveSlot VAR_0x8000, VAR_0x8002, VAR_0x8003
     GoTo SurvivalAreaNorthHouse_SeeYouThen
-    End
-
-SurvivalAreaNorthHouse_CantTeachEgg:
-    Message SurvivalAreaNorthHouse_Text_CantTeachEgg
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SurvivalAreaNorthHouse_SeeYouThen:
-    Message SurvivalAreaNorthHouse_Text_SeeYouThen
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SurvivalAreaNorthHouse_NoMovesToTeach:
-    Message SurvivalAreaNorthHouse_Text_NoMovesToTeach
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SurvivalAreaNorthHouse_NotEnoughShards:
-    Message SurvivalAreaNorthHouse_Text_NotEnoughShards
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SurvivalAreaNorthHouse_Book:
-    EventMessage SurvivalAreaNorthHouse_Text_ShardColorsEmphasize
-    End
+SurvivalAreaNorthHouse_DidntLearnMove:
+    BufferPartyMonNickname 0, VAR_0x8000
+    BufferMoveName 1, VAR_0x8003
+    Message SurvivalAreaNorthHouse_Text_PokemonDidntLearnMove
+    GoTo SurvivalAreaNorthHouse_SeeYouThen

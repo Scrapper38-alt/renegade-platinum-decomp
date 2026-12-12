@@ -19,16 +19,6 @@ Route210South_OnTransition:
     GoToIfInRange VAR_MAP_LOCAL_0x00, TIMEOFDAY_DAY, TIMEOFDAY_LATE_NIGHT, Route210South_SetJoggerNoBattle
     End
 
-Route210South_SetJoggerBattle:
-    ClearFlag FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT
-    SetFlag FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE
-    End
-
-Route210South_SetJoggerNoBattle:
-    ClearFlag FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE
-    SetFlag FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT
-    End
-
 Route210South_Psyduck:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -41,15 +31,132 @@ Route210South_Psyduck:
     ReleaseAll
     End
 
+Route210South_Dummy2:
+    NPCMessage Route210South_Text_Dummy6
+    End
+
+Route210South_AceTrainerF:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet FLAG_RECEIVED_ROUTE_210_SOUTH_TM51, Route210South_BirdPokemonWouldCrash
+    Message Route210South_Text_YouShouldRestToo
+    SetVar VAR_0x8004, ITEM_TM51
+    SetVar VAR_0x8005, 99
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Route210South_BagIsFull
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag FLAG_RECEIVED_ROUTE_210_SOUTH_TM51
+    GoTo Route210South_BirdPokemonWouldCrash
+
+Route210South_SignboardCafeCabin_Extra:
+    ShowLandmarkSign Route210South_Text_SignCafeCabin
+    End
+
+    .balign 4, 0
+Route210South_SignboardCafeCabin:
+    ShowLandmarkSign Route210South_Text_SignCafeCabin
+    End
+
+Route210South_ArrowSignpostSolaceonTown:
+    ShowArrowSign Route210South_Text_SignSolaceonTown
+    End
+
+Route210South_JoggerWyatt:
+    NPCMessage Route210South_Text_WellKeepOnRunning
+    End
+
+RenegadeHoneyTree_route_210_south:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckItem ITEM_HONEY, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_210_south_NoHoney
+    Message Route210South_Text_Imported_012
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route210South_DontUseSecretPotion
+    RemoveItem ITEM_HONEY, 1, VAR_RESULT
+    Message Route210South_Text_Imported_013
+    WaitButton
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    Call Route210South_HoneyTreeSpecies
+RenegadeHoneyTree_route_210_south_Battle:
+    PlayCry VAR_0x8004
+    WaitCry
+    StartLegendaryBattle VAR_0x8004, 29
+    ClearFlag 0x008E
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_210_south_Blackout
+    ReleaseAll
+    End
+
+Route210South_SetJoggerBattle:
+    ClearFlag FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT
+    SetFlag FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE
+    End
+
+Route210South_SetJoggerNoBattle:
+    ClearFlag FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE
+    SetFlag FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT
+    End
+
 Route210South_AskUseSecretPotion:
     Message Route210South_Text_AskUseSecretPotion
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, Route210South_UseSecretPotion
-    GoToIfEq VAR_RESULT, MENU_NO, Route210South_DontUseSecretPotion
+    GoToIfEq VAR_RESULT, MENU_NO, Route210South_AskPotionNo
+    End
+
+Route210South_BirdPokemonWouldCrash:
+    Message Route210South_Text_BirdPokemonWouldCrash
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route210South_BagIsFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+RenegadeHoneyTree_route_210_south_NoHoney:
+    Message Route210South_Text_Imported_014
+    WaitButton
+RenegadeHoneyTree_route_210_south_Cancel:
+    CloseMessage
+    ReleaseAll
     End
 
 Route210South_DontUseSecretPotion:
     CloseMessage
+    ReleaseAll
+    End
+
+Route210South_HoneyTreeSpecies:
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 0, Route210South_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 1, Route210South_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 2, Route210South_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_SILCOON
+    GoToIfEq VAR_RESULT, 3, Route210South_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_CASCOON
+    GoToIfEq VAR_RESULT, 4, Route210South_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_WORMADAM
+    GoToIfEq VAR_RESULT, 5, Route210South_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_MOTHIM
+    GoToIfEq VAR_RESULT, 6, Route210South_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_PINECO
+    GoToIfEq VAR_RESULT, 7, Route210South_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_PINECO
+    GoToIfEq VAR_RESULT, 8, Route210South_HoneyTreeSpecies_Return
+    SetVar VAR_0x8004, SPECIES_HERACROSS
+    Return
+
+RenegadeHoneyTree_route_210_south_Blackout:
+    BlackOutFromBattle
     ReleaseAll
     End
 
@@ -80,6 +187,13 @@ Route210South_UseSecretPotion:
     GoToIfEq VAR_0x8004, 561, Route210South_SetCynthiaPositionX561
     End
 
+Route210South_AskPotionNo:
+    CloseMessage
+    ReleaseAll
+    End
+Route210South_HoneyTreeSpecies_Return:
+    Return
+
 Route210South_SetCynthiaPositionX560:
     SetObjectEventPos LOCALID_CYNTHIA, 560, 596
     SetObjectEventMovementType LOCALID_CYNTHIA, MOVEMENT_TYPE_LOOK_NORTH
@@ -104,13 +218,6 @@ Route210South_CynthiaEnter:
     GoToIfEq VAR_RESULT, MENU_NO, Route210South_RefuseOldCharm
     End
 
-Route210South_RefuseOldCharm:
-    Message Route210South_Text_WillYouGoToCelestic
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Route210South_AcceptOldCharm
-    GoToIfEq VAR_RESULT, MENU_NO, Route210South_RefuseOldCharm
-    End
-
 Route210South_AcceptOldCharm:
     SetVar VAR_0x8004, ITEM_OLD_CHARM
     SetVar VAR_0x8005, 1
@@ -120,6 +227,13 @@ Route210South_AcceptOldCharm:
     GetPlayerMapPos VAR_0x8004, VAR_0x8005
     GoToIfEq VAR_0x8004, 560, Route210South_CynthiaLeaveX560
     GoToIfEq VAR_0x8004, 561, Route210South_CynthiaLeaveX561
+    End
+
+Route210South_RefuseOldCharm:
+    Message Route210South_Text_WillYouGoToCelestic
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, Route210South_AcceptOldCharm
+    GoToIfEq VAR_RESULT, MENU_NO, Route210South_RefuseOldCharm
     End
 
 Route210South_CynthiaLeaveX560:
@@ -189,6 +303,11 @@ Route210South_Movement_CynthiaEnter:
     EndMovement
 
     .balign 4, 0
+Route210South_Movement_PlayerWalkOnSpotSouth:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
 Route210South_Movement_CynthiaLeaveX560:
     WalkNormalSouth 9
     EndMovement
@@ -197,120 +316,3 @@ Route210South_Movement_CynthiaLeaveX560:
 Route210South_Movement_CynthiaLeaveX561:
     WalkNormalSouth 9
     EndMovement
-
-    .balign 4, 0
-Route210South_Movement_PlayerWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-Route210South_Movement_Unused:
-    Delay8
-    WalkOnSpotNormalEast
-    Delay8
-    WalkOnSpotNormalNorth
-    EndMovement
-
-Route210South_Movement_Unused2:
-    Delay8
-    WalkOnSpotNormalWest
-    Delay8
-    WalkOnSpotNormalNorth
-    EndMovement
-
-Route210South_Dummy2:
-    NPCMessage Route210South_Text_Dummy6
-    End
-
-Route210South_AceTrainerF:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfSet FLAG_RECEIVED_ROUTE_210_SOUTH_TM51, Route210South_BirdPokemonWouldCrash
-    Message Route210South_Text_YouShouldRestToo
-    SetVar VAR_0x8004, ITEM_TM51
-    SetVar VAR_0x8005, 99
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Route210South_BagIsFull
-    CallCommonScript CommonScript_AddItemQuantity
-    SetFlag FLAG_RECEIVED_ROUTE_210_SOUTH_TM51
-    GoTo Route210South_BirdPokemonWouldCrash
-
-Route210South_BirdPokemonWouldCrash:
-    Message Route210South_Text_BirdPokemonWouldCrash
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route210South_BagIsFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
-    End
-
-Route210South_SignboardCafeCabin:
-    ShowLandmarkSign Route210South_Text_SignCafeCabin
-    End
-
-Route210South_ArrowSignpostSolaceonTown:
-    ShowArrowSign Route210South_Text_SignSolaceonTown
-    End
-
-Route210South_JoggerWyatt:
-    NPCMessage Route210South_Text_WellKeepOnRunning
-    End
-
-    .balign 4, 0
-
-RenegadeHoneyTree_route_210_south:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckItem ITEM_HONEY, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_210_south_NoHoney
-    Message Route210South_Text_Imported_012
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, RenegadeHoneyTree_route_210_south_Cancel
-    RemoveItem ITEM_HONEY, 1, VAR_RESULT
-    Message Route210South_Text_Imported_013
-    WaitButton
-    CloseMessage
-    WaitTime 30, VAR_RESULT
-    GetRandom VAR_RESULT, 10
-    SetVar VAR_0x8004, SPECIES_COMBEE
-    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_210_south_Battle
-    SetVar VAR_0x8004, SPECIES_COMBEE
-    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_210_south_Battle
-    SetVar VAR_0x8004, SPECIES_COMBEE
-    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_210_south_Battle
-    SetVar VAR_0x8004, SPECIES_SILCOON
-    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_210_south_Battle
-    SetVar VAR_0x8004, SPECIES_CASCOON
-    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_210_south_Battle
-    SetVar VAR_0x8004, SPECIES_WORMADAM
-    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_210_south_Battle
-    SetVar VAR_0x8004, SPECIES_MOTHIM
-    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_210_south_Battle
-    SetVar VAR_0x8004, SPECIES_PINECO
-    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_210_south_Battle
-    SetVar VAR_0x8004, SPECIES_PINECO
-    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_210_south_Battle
-    SetVar VAR_0x8004, SPECIES_HERACROSS
-RenegadeHoneyTree_route_210_south_Battle:
-    PlayCry VAR_0x8004
-    WaitCry
-    StartLegendaryBattle VAR_0x8004, 29
-    ClearFlag 0x008E
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_210_south_Blackout
-    ReleaseAll
-    End
-RenegadeHoneyTree_route_210_south_NoHoney:
-    Message Route210South_Text_Imported_014
-    WaitButton
-RenegadeHoneyTree_route_210_south_Cancel:
-    CloseMessage
-    ReleaseAll
-    End
-RenegadeHoneyTree_route_210_south_Blackout:
-    BlackOutFromBattle
-    ReleaseAll
-    End

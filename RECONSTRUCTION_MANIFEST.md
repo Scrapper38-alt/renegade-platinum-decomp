@@ -2,6 +2,11 @@
 
 ## Latest exact script batch
 
+Veilstone Store 5F script member 146 now matches all 835 target bytes, including the duplicate Collector 2 and Bertha blocks and relocated vending-machine helpers. Fresh changed-NARC identity is 6,395/6,492 (98.51%). This measures comparable changed NARC payload identity only, not whole-ROM identity or total game completion; runtime behavior remains untested.
+
+
+## Latest exact script batch
+
 Veilstone Store 2F script member 143 now matches all 549 target bytes, including the attendant's duplicated recommendation routine and relocated Pokétch repeat/decline responses. Fresh changed-NARC identity is 6,394/6,492 (98.49%). This measures comparable changed NARC payload identity only, not whole-ROM identity or total game completion; runtime behavior remains untested.
 
 
@@ -12,7 +17,7 @@ Veilstone Store 4F script member 145 now matches all 455 target bytes, including
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, items, and scripts; remaining engine, event/presentation, runtime, and save validation are incomplete.
 
-Latest full US Rev 0 ROM output after exact reconstruction of Veilstone Store 2F script member 143: SHA-1 `ed6ec8996b3d76d61ff604965e8a1f4b3fe95e45`. Changed-NARC identity is 6,394/6,492 (**98.49%**); 98 comparable members differ and 32 invalid/unavailable target indices are excluded. Member 143 matches all 549 target bytes. This scoped metric covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header is Rev 1 while build is Rev 0, and runtime/save compatibility remain unverified. Reports: `.toolchain/tmp/narc-coverage-after-veilstone-store-2f-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-store-2f-exact.json`.
+Latest full US Rev 0 ROM output after exact reconstruction of Veilstone Store 5F script member 146: SHA-1 `56fdf08d670cac53ff02a52d8c4bff26ab159bcd`. Changed-NARC identity is 6,395/6,492 (**98.51%**); 97 comparable members differ and 32 invalid/unavailable target indices are excluded. Member 146 matches all 835 target bytes. This scoped metric covers only comparable changed NARC payloads, not total game completion or whole-ROM identity. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header is Rev 1 while build is Rev 0, and runtime/save compatibility remain unverified. Reports: `.toolchain/tmp/narc-coverage-after-veilstone-store-5f-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-veilstone-store-5f-exact.json`.
 
 ## Fullmoon Island Latias/Latios event
 

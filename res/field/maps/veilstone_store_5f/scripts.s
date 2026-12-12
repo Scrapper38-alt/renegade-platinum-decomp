@@ -19,6 +19,7 @@
     ScriptEntry VeilstoneStore5F_Bertha
     ScriptEntryEnd
 
+
 VeilstoneStore5F_BugCatcher:
     NPCMessage VeilstoneStore5F_Text_GrabADrinkAndUnwind
     End
@@ -39,19 +40,9 @@ VeilstoneStore5F_Collector1:
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_VEILSTONE_STORE_5F_STICKY_BARB
     GoTo VeilstoneStore5F_Collector1AfterItemGiven
-    End
 
-VeilstoneStore5F_Collector1AfterItemGiven:
-    Message VeilstoneStore5F_Text_SticksToFoeInflictsDamage
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneStore5F_Collector1BagIsFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
+VeilstoneStore5F_Collector2Duplicate:
+    NPCMessage VeilstoneStore5F_Text_TwoBuffGuysSideBySide
     End
 
 VeilstoneStore5F_Collector2:
@@ -68,6 +59,62 @@ VeilstoneStore5F_VendingMachine:
     Message VeilstoneStore5F_Text_WhichDrinkWouldYouLike
     ShowMoney 20, 2
     GoTo VeilstoneStore5F_VendingMachineMenu
+
+VeilstoneStore5F_BerthaDuplicate:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message VeilstoneStore5F_Text_Imported_011
+    SetVar VAR_0x8004, ITEM_TM26
+    SetVar VAR_0x8005, 99
+    CallCommonScript CommonScript_AddItemQuantity
+    Message VeilstoneStore5F_Text_Imported_012
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    PlaySE SEQ_SE_DP_KAIDAN2_sseq
+    RemoveObject LOCALID_BERTHA
+    SetFlag FLAG_UNK_0x0A0A
+    WaitSE SEQ_SE_DP_KAIDAN2_sseq
+    FadeScreenIn
+    WaitFadeScreen
+    ReleaseAll
+    End
+
+
+VeilstoneStore5F_Bertha:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message VeilstoneStore5F_Text_Imported_011
+    SetVar VAR_0x8004, ITEM_TM26
+    SetVar VAR_0x8005, 99
+    CallCommonScript CommonScript_AddItemQuantity
+    Message VeilstoneStore5F_Text_Imported_012
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    PlaySE SEQ_SE_DP_KAIDAN2_sseq
+    RemoveObject LOCALID_BERTHA
+    SetFlag FLAG_UNK_0x0A0A
+    WaitSE SEQ_SE_DP_KAIDAN2_sseq
+    FadeScreenIn
+    WaitFadeScreen
+    ReleaseAll
+    End
+
+VeilstoneStore5F_Collector1AfterItemGiven:
+    Message VeilstoneStore5F_Text_SticksToFoeInflictsDamage
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneStore5F_Collector1BagIsFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
+    End
 
 VeilstoneStore5F_VendingMachineMenu:
     InitGlobalTextMenu 1, 1, 0, LOCAL_VAR_DRINK_CHOICE
@@ -95,32 +142,12 @@ VeilstoneStore5F_VendingMachineChooseLemonade:
     SetVar LOCAL_VAR_DRINK_ID, ITEM_LEMONADE
     GoTo VeilstoneStore5F_VendingMachineDispenseDrink
 
-VeilstoneStore5F_VendingMachineCheckFreshWaterMoney:
-    CheckMoney VAR_RESULT, 200
-    Return
-
-VeilstoneStore5F_VendingMachineCheckSodaPopMoney:
-    CheckMoney VAR_RESULT, 300
-    Return
-
-VeilstoneStore5F_VendingMachineCheckLemonadeMoney:
-    CheckMoney VAR_RESULT, 350
-    Return
-
-VeilstoneStore5F_VendingMachineBuyFreshWater:
-    AddToGameRecord RECORD_MONEY_SPENT, 200
-    RemoveMoney 200
-    Return
-
-VeilstoneStore5F_VendingMachineBuySodaPop:
-    AddToGameRecord RECORD_MONEY_SPENT, 300
-    RemoveMoney 300
-    Return
-
-VeilstoneStore5F_VendingMachineBuyLemonade:
-    AddToGameRecord RECORD_MONEY_SPENT, 350
-    RemoveMoney 350
-    Return
+VeilstoneStore5F_VendingMachineClose:
+    WaitButton
+    CloseMessage
+    HideMoney
+    ReleaseAll
+    End
 
 VeilstoneStore5F_VendingMachineDispenseDrink:
     CallIfEq LOCAL_VAR_DRINK_CHOICE, 0, VeilstoneStore5F_VendingMachineCheckFreshWaterMoney
@@ -151,9 +178,17 @@ VeilstoneStore5F_VendingMachineDispenseDrink:
     CallCommonScript CommonScript_AddItemQuantity
     GoTo VeilstoneStore5F_VendingMachineBuyAnotherDrink
 
-VeilstoneStore5F_VendingMachineBuyAnotherDrink:
-    Message VeilstoneStore5F_Text_WhichDrinkWouldYouLike
-    GoTo VeilstoneStore5F_VendingMachineMenu
+VeilstoneStore5F_VendingMachineCheckFreshWaterMoney:
+    CheckMoney VAR_RESULT, 200
+    Return
+
+VeilstoneStore5F_VendingMachineCheckSodaPopMoney:
+    CheckMoney VAR_RESULT, 300
+    Return
+
+VeilstoneStore5F_VendingMachineCheckLemonadeMoney:
+    CheckMoney VAR_RESULT, 350
+    Return
 
 VeilstoneStore5F_VendingMachineNotEnoughMoney:
     Message VeilstoneStore5F_Text_NotEnoughMoney
@@ -166,32 +201,21 @@ VeilstoneStore5F_VendingMachineBagIsFull:
     ReleaseAll
     End
 
-VeilstoneStore5F_VendingMachineClose:
-    WaitButton
-    CloseMessage
-    HideMoney
-    ReleaseAll
-    End
+VeilstoneStore5F_VendingMachineBuyFreshWater:
+    AddToGameRecord RECORD_MONEY_SPENT, 200
+    RemoveMoney 200
+    Return
 
-VeilstoneStore5F_Bertha:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message VeilstoneStore5F_Text_Imported_011
-    SetVar VAR_0x8004, ITEM_TM26
-    SetVar VAR_0x8005, 99
-    CallCommonScript CommonScript_AddItemQuantity
-    Message VeilstoneStore5F_Text_Imported_012
-    CloseMessage
-    FadeScreenOut
-    WaitFadeScreen
-    PlaySE SEQ_SE_DP_KAIDAN2_sseq
-    RemoveObject LOCALID_BERTHA
-    SetFlag FLAG_UNK_0x0A0A
-    WaitSE SEQ_SE_DP_KAIDAN2_sseq
-    FadeScreenIn
-    WaitFadeScreen
-    ReleaseAll
-    End
+VeilstoneStore5F_VendingMachineBuySodaPop:
+    AddToGameRecord RECORD_MONEY_SPENT, 300
+    RemoveMoney 300
+    Return
 
-    .balign 4, 0
+VeilstoneStore5F_VendingMachineBuyLemonade:
+    AddToGameRecord RECORD_MONEY_SPENT, 350
+    RemoveMoney 350
+    Return
+
+VeilstoneStore5F_VendingMachineBuyAnotherDrink:
+    Message VeilstoneStore5F_Text_WhichDrinkWouldYouLike
+    GoTo VeilstoneStore5F_VendingMachineMenu

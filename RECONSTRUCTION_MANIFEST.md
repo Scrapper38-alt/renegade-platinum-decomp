@@ -1,3 +1,7 @@
+## Latest exact script batch: Celestic Town Northwest House glasses
+
+Script member 1092 now matches all 181 target bytes. The target Gym Guide gives Wise Glasses, Choice Specs, and Black Glasses once and uses flag `0x090E`. Full ROM SHA-1: `c36bc684145c44a27d28e3f81a0d52aab0e7e71a`. Changed-NARC byte identity: 6,407/6,492 (98.69%), with 85 mismatches and 32 unavailable target entries excluded. This is NARC payload identity only, not whole-ROM identity or game completion. Runtime and save compatibility remain untested.
+
 ## Latest exact script batch: Veilstone City Northeast House
 
 Script member 153 now matches all 178 target bytes. The target gives a Dubious Disc once and uses the target offer, repeat, acceptance and decline messages. Full ROM SHA-1: `8cd5cb520d80e20026ecb7dd5d6bf4ea6ab55373`. Changed-NARC byte identity: 6,406/6,492 (98.68%), with 86 mismatches and 32 unavailable target entries excluded. This is NARC payload identity only, not whole-ROM identity or total game completion. Runtime and save compatibility remain untested.

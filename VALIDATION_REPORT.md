@@ -2,8 +2,8 @@
 
 ## Current status
 
-- Latest US Rev 0 build after the Veilstone City Northeast House script reconstruction: SHA-1 `8cd5cb520d80e20026ecb7dd5d6bf4ea6ab55373`. Full build succeeded. Fresh changed-NARC audit is 6,406/6,492 (**98.68%**); 86 valid members differ and 32 unavailable target entries are excluded. This measures only byte identity among comparable changed NARC members.
-- Veilstone script member 153 (178/178 bytes), Snowpoint event member 272 and script member 317 (568/568 bytes), and Sandgem script member 1065 (147/147 bytes), match target byte-for-byte. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested.
+- Latest US Rev 0 build after the Celestic Town Northwest House script reconstruction: SHA-1 `c36bc684145c44a27d28e3f81a0d52aab0e7e71a`. Full build succeeded. Fresh changed-NARC audit is 6,407/6,492 (**98.69%**); 85 valid members differ and 32 unavailable target entries are excluded. This measures only byte identity among comparable changed NARC members.
+- Celestic script member 1092 (181/181 bytes), Veilstone member 153 (178/178 bytes), Snowpoint event member 272 and script member 317 (568/568 bytes), and Sandgem script member 1065 (147/147 bytes), match target byte-for-byte. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest implementation audit

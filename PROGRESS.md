@@ -1,3 +1,9 @@
+## Latest game-content batch: Celestic Town Northwest House glasses
+
+- Script member 1092 now matches all **181/181 target bytes**. The Gym Guide gives Wise Glasses, Choice Specs, and Black Glasses together once; target repeat dialogue and flag `0x090E` are preserved.
+- Full US Rev 0 build succeeded; SHA-1: `c36bc684145c44a27d28e3f81a0d52aab0e7e71a`. Overall changed-NARC identity is **6,407/6,492 (98.69%)**; 85 mismatches and 32 unavailable target entries remain excluded. The changed script archive has 130/215 members exact (60.47%).
+- This is byte identity among comparable changed NARC payloads only, not overall game completion or whole-ROM identity. Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM9 and overlays differ, ARM7 matches, target is Rev 1 and build is Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-celestic-glasses.json`, `.toolchain/tmp/script-diagnostics-after-celestic-glasses.json`, `.toolchain/tmp/target-vs-current-fullrom-after-celestic-glasses.json`.
+
 ## Latest game-content batch: Veilstone City Northeast House
 
 - Script member 153 now matches all **178/178 target bytes**. The Porygon gift flow is replaced by the target one-time Dubious Disc gift; target offer, repeat, acceptance and decline text and the existing receipt flags match the reference.

@@ -4,6 +4,7 @@
 
     ScriptEntry Route214GateToVeilstoneCity_MiddleAgedMan
     ScriptEntry Route214GateToVeilstoneCity_OnTransition
+    ScriptEntry Route214GateToVeilstoneCity_ReporterDialogue
     ScriptEntryEnd
 
 Route214GateToVeilstoneCity_OnTransition:
@@ -19,10 +20,6 @@ Route214GateToVeilstoneCity_OnTransition:
     ClearFlag FLAG_HIDE_ROUTE_214_GATE_TO_VEILSTONE_CITY_REPORTER
     End
 
-Route214GateToVeilstoneCity_HideReporter:
-    SetFlag FLAG_HIDE_ROUTE_214_GATE_TO_VEILSTONE_CITY_REPORTER
-    End
-
 Route214GateToVeilstoneCity_MiddleAgedMan:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -35,11 +32,34 @@ Route214GateToVeilstoneCity_MiddleAgedMan:
     ReleaseAll
     End
 
+Route214GateToVeilstoneCity_ReporterDialogue:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    Message Route214GateToVeilstoneCity_Text_Imported_003
+    CloseMessage
+    FacePlayer
+    Message Route214GateToVeilstoneCity_Text_Imported_004
+    WaitButton
+    CloseMessage
+    ApplyMovement 2, Route214GateToVeilstoneCity_Movement_ReporterFaceSouth
+    WaitMovement
+    ReleaseAll
+    End
+
+Route214GateToVeilstoneCity_HideReporter:
+    SetFlag FLAG_HIDE_ROUTE_214_GATE_TO_VEILSTONE_CITY_REPORTER
+    End
+
 Route214GateToVeilstoneCity_ThatRuinManiac:
     Message Route214GateToVeilstoneCity_Text_ThatRuinManiac
     WaitButton
     CloseMessage
     ReleaseAll
     End
+
+    .balign 4, 0
+Route214GateToVeilstoneCity_Movement_ReporterFaceSouth:
+    FaceSouth
+    EndMovement
 
     .balign 4, 0

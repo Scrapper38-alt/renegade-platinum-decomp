@@ -943,3 +943,10 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Reordered the Survival Area handlers and Buck movement data to the target layout, and removed unreachable `End` commands after unconditional `GoTo` branches. Script NARC member 1096 now matches all 716 target bytes.
 - Full US Rev 0 ROM build succeeded; SHA-1: `e28857aa0210997809a5056c2abd8a074ad4ff84`. Fresh changed-NARC identity is 6,350/6,492 (**97.81%**), with 142 valid mismatches and 32 invalid/unavailable target members excluded.
 - Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; reference is US Rev 1 while the rebuilt ROM is US Rev 0. ROM byte identity, emulator behavior, and save compatibility are not verified. Audit: `.toolchain/tmp/narc-coverage-after-survival-area.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-survival-area.json`.
+
+
+## Route 214 Gate script reconstruction
+
+- Restored the third local script entry, its interview-gated reporter visibility path, the imported reporter dialogue, south-facing movement, and the Ruin Maniac dialogue branch. Script NARC member 467 now matches the complete 200-byte target member.
+- Full US Rev 0 ROM build succeeded; SHA-1: `be73d10e11f08850f16e7bfb9452119369fc41f0`. Fresh changed-NARC identity is 6,351/6,492 (**97.83%**), with 141 valid mismatches and 32 invalid/unavailable target members excluded.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; the reference is US Rev 1 and this build is US Rev 0. ROM byte identity, emulator behavior, and save compatibility remain unverified. Audit: `.toolchain/tmp/narc-coverage-after-route214-gate.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-route214-gate.json`.

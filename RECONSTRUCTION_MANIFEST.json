@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "e28857aa0210997809a5056c2abd8a074ad4ff84",
-      "build": "Latest full US Rev 0 build succeeded after Survival Area script member 1096 became byte-identical to target."
+      "sha1": "be73d10e11f08850f16e7bfb9452119369fc41f0",
+      "build": "Latest full US Rev 0 build succeeded after Route 214 Gate script member 467 became byte-identical to target."
     }
   },
   "categories": [
@@ -520,27 +520,27 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "e28857aa0210997809a5056c2abd8a074ad4ff84",
+    "rom_sha1": "be73d10e11f08850f16e7bfb9452119369fc41f0",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-survival-area.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route214-gate.json",
     "compared_members": 6492,
-    "matched_members": 6350,
-    "mismatched_members": 142,
+    "matched_members": 6351,
+    "mismatched_members": 141,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.81,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-survival-area.json",
-    "note": "Successful full US Rev 0 build after exact Survival Area Rival script reconstruction. Scoped changed-NARC identity is 6350/6492 (97.81%); whole ROM remains non-identical."
+    "percent": 97.83,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route214-gate.json",
+    "note": "Successful full US Rev 0 build after exact Route 214 Gate script reconstruction. Scoped changed-NARC identity is 6351/6492 (97.83%); whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Survival Area script reconstruction.",
-    "matched_members": 6350,
+    "scope": "Fresh full-ROM extraction and three-way member audit after Route 214 Gate script reconstruction.",
+    "matched_members": 6351,
     "target_changed_members_compared": 6492,
-    "percent": 97.81,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 142 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.83,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 141 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "Route 217 Ice Stone and Maylene script exact reconstruction",
@@ -2848,5 +2848,23 @@
     "save_compatibility_tested": false,
     "narc_audit": ".toolchain/tmp/narc-coverage-after-survival-area.json",
     "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-survival-area.json"
+  },
+  "latest_route214_gate_script_exact": {
+    "script_source": "res/field/maps/route_214_gate_to_veilstone_city/scripts.s",
+    "narc_member": 467,
+    "target_member_bytes": 200,
+    "rebuilt_member_bytes": 200,
+    "member_byte_identical": true,
+    "full_rom_sha1": "be73d10e11f08850f16e7bfb9452119369fc41f0",
+    "narc_identity": {
+      "matched": 6351,
+      "comparable": 6492,
+      "percent": 97.83,
+      "mismatches": 141
+    },
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-route214-gate.json",
+    "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route214-gate.json"
   }
 }

@@ -6,6 +6,10 @@
 - Veilstone elevator member 147 (1,032/1,032 bytes), Celestic member 1092 (181/181 bytes), Veilstone gift member 153 (178/178 bytes), Snowpoint event member 272 and script member 317 (568/568 bytes), and Sandgem script member 1065 (147/147 bytes), match target byte-for-byte. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
+## Latest diagnostic tooling
+
+The script-member audit now reports target and rebuilt `ScriptEntry` offsets alongside byte differences. Its fresh report still finds 131/215 changed script members exact (60.93%); the overall comparable changed-NARC payload metric remains 6,408/6,492 (98.71%). This tooling change did not alter or rebuild ROM content. For example, Victory Road 1F member 267 remains incomplete at 412 target bytes vs. 208 rebuilt bytes. Report: `.toolchain/tmp/script-diagnostics-entry-offsets.json`.
+
 ## Latest implementation audit
 
 - Champion Room script member 196 matches all 424 target bytes, including random selection among Cynthia and three Renegade teams. Changed trainer data is already exact across 759 `trdata` and 852 `trpoke` target-changed entries. Build SHA-1: `a838f387ca195b04068ac5811cc81bd59206efcc`; changed-NARC identity: **6,374/6,492 (98.18%)**. Whole-ROM comparison remains 20 changed paths and 304 changed FAT entries. Runtime and save compatibility remain untested.

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import struct
 from pathlib import Path
 
@@ -59,12 +60,35 @@ def read_member_names(path: Path) -> list[str]:
     return names
 
 
+def read_script_entry_offsets(name: str | None, member: bytes, source_root: Path) -> list[int] | None:
+    """Read the script-entry pointer table using the source's ScriptEntry count."""
+    if not name or not name.startswith("scripts_"):
+        return None
+
+    map_name = name.removeprefix("scripts_")
+    source_path = source_root / map_name / "scripts.s"
+    if not source_path.is_file():
+        return None
+
+    source = source_path.read_text(encoding="utf-8")
+    count = len(re.findall(r"^\s*ScriptEntry\s+[A-Za-z_][A-Za-z0-9_]*", source, re.M))
+    if count == 0 or count * 4 > len(member):
+        return None
+    return list(struct.unpack_from(f"<{count}I", member))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("clean", type=Path, help="clean Platinum scr_seq.narc")
     parser.add_argument("target", type=Path, help="target Renegade scr_seq.narc")
     parser.add_argument("rebuilt", type=Path, help="rebuilt scr_seq.narc")
     parser.add_argument("records", type=Path, help="build/res/field/maps/scr_seq.recs")
+    parser.add_argument(
+        "--source-root",
+        type=Path,
+        default=Path("res/field/maps"),
+        help="map source directory used to count ScriptEntry declarations",
+    )
     parser.add_argument("--output", type=Path, help="write JSON report to this path")
     args = parser.parse_args()
 
@@ -120,6 +144,16 @@ def main() -> None:
             "common_prefix_bytes": common_prefix,
             "common_suffix_bytes": common_suffix,
             "missing_member": False,
+            "target_entry_offsets": read_script_entry_offsets(
+                names[index] if index < len(names) else None,
+                target_member,
+                args.source_root,
+            ),
+            "rebuilt_entry_offsets": read_script_entry_offsets(
+                names[index] if index < len(names) else None,
+                rebuilt_member,
+                args.source_root,
+            ),
         })
 
     mismatches.sort(key=lambda row: (

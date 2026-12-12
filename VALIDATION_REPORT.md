@@ -1132,3 +1132,10 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Route 206 script member 435 matches all 556 target bytes after aligning the entry/helper order, the Honey Tree species `Call`, split no-Honey/cancel cleanup, and the two return targets around the blackout handler.
 - `verify_honey_trees.py` reports 20/20 checked trees match target species, levels, text references, and built triggers.
 - Full US Rev 0 build SHA-1: `3bc331c70adbbb0a1c9f1168ed90ef116b4f72d6`. Fresh changed-NARC identity is 6,370/6,492 (**98.12%**), with 122 remaining script-member mismatches and 32 unavailable target entries excluded. This remains a NARC payload metric, not overall completion or whole-ROM identity. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-route206-final.json`.
+
+
+## Route 208 honey-tree and Raikou scripts
+
+- Script NARC member 439 matches all 695 target bytes after aligning the honey-tree species helper, Route 208 interaction handlers, Raikou encounter paths, and handler branch targets.
+- Full US Rev 0 build SHA-1: `ba04c7d56955730df0eaff1b5dc43b8a3c18b0f3`. Fresh changed-NARC audit: 6,386/6,492 (**98.37%**) byte-identical comparable target-changed members; 106 differ and 32 unavailable target entries are excluded. This is a scoped archive metric, not overall implementation completion or whole-ROM identity.
+- Full-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and the target is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-route208-final.json` and `.toolchain/tmp/target-vs-current-fullrom-after-route208-current.json`.

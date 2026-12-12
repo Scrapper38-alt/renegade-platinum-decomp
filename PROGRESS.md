@@ -1,3 +1,9 @@
+## Latest batch: Route 208 honey and Raikou scripts byte-exact
+
+- Reordered the Route 208 script handlers to the target, moved the honey-tree species roll into the target helper layout, and aligned its branch destinations and duplicate cleanup blocks. Script NARC member 439 now matches all **695/695 bytes**.
+- Full US Rev 0 ROM build succeeded; SHA-1 `ba04c7d56955730df0eaff1b5dc43b8a3c18b0f3`. Scoped changed-NARC identity is **6,386/6,492 (98.37%)**; 106 valid members differ and 32 unavailable target entries are excluded. This metric is limited to comparable target-changed NARC payloads, not total game completion or whole-ROM identity.
+- The full-ROM byte comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route208-final.json` and `.toolchain/tmp/target-vs-current-fullrom-after-route208-current.json`.
+
 ## Latest batch: Jubilife City Pokémon Center starter reporter and save migration exact reconstruction
 
 - Reordered the script entry layout to the target, matched the Squirtle/Charmander/Bulbasaur reporter quiz and gift paths, corrected party-count and nickname variables, and aligned the legacy save migration handler. Script NARC member 5 matches the target byte-for-byte (**1196/1196 bytes**).
@@ -321,7 +327,7 @@ Ergänzt die vier in der Referenz fehlenden Figuren (befreite Maid, gestresste M
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `2f490ae7bc65ae96971a4212d60ccfe0792f415b`; latest changed-NARC identity is 6,343/6,492 (97.70%), a scoped byte-identity metric, not total completion. There are 149 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-route206-north-gate.json`.
+- Current full US Rev 0 ROM build SHA-1: `ba04c7d56955730df0eaff1b5dc43b8a3c18b0f3`; latest scoped changed-NARC identity is 6,386/6,492 (98.37%). There are 106 valid member mismatches; 32 unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion or whole-ROM identity. Audit: `.toolchain/tmp/narc-coverage-after-route208-final.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 

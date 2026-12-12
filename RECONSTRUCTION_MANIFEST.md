@@ -934,3 +934,10 @@ Script NARC member 442 matches all 349 target bytes. The Scientist's one-time Re
 # Champion Cynthia random team selection
 
 Champion Room script NARC member 196 matches all 424 target bytes. The first Cynthia battle now selects randomly among the base Champion team (`0x010B`) and Renegade Cynthia teams 993–995 (`0x03E1`–`0x03E3`); the rematch trainer remains `0x0366`. Target-changed trainer data is exact across 759 `trdata` and 852 `trpoke` entries. Full US Rev 0 build SHA-1: `a838f387ca195b04068ac5811cc81bd59206efcc`. Changed-NARC identity: 6,374/6,492 (**98.18%**), with 118 mismatches and 32 unavailable target entries excluded. Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-champion-randomizer.json`, `.toolchain/tmp/target-vs-current-fullrom-after-champion-randomizer.json`.
+# Latest validation snapshot
+
+- Route 208 script NARC member 439 matches the Renegade Platinum target exactly (**695/695 bytes**) after matching the honey-tree species selector and Raikou interaction handlers.
+- Current full US Rev 0 build SHA-1: `ba04c7d56955730df0eaff1b5dc43b8a3c18b0f3`.
+- Scoped changed-NARC identity: **6,386/6,492 (98.37%)**; 106 valid target-changed members differ and 32 unavailable/invalid target entries are excluded. This is not a percentage of total game implementation or whole-ROM identity.
+- Whole-ROM comparison: 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility are untested.
+- Audits: `.toolchain/tmp/narc-coverage-after-route208-final.json` and `.toolchain/tmp/target-vs-current-fullrom-after-route208-current.json`.

@@ -1,3 +1,9 @@
+## Latest game-content batch: Victory Road 1F Route 224 coordinator
+
+- Script member 267 now matches the target **412/412 bytes**. Restored the X-coordinate-dependent collector reactions, both target dialogue messages, player/collector movement and target branch layout.
+- Full US Rev 0 build succeeded; SHA-1: `f93ed42db0ebcc8a21a7c6c8efb6dd14b1452429`. Changed-NARC identity is **6,409/6,492 (98.72%)**; 83 valid members differ and 32 unavailable target entries are excluded. Script archive identity is 132/215 (61.40%).
+- This is byte identity among comparable changed NARC payloads only, not whole-ROM identity or game completion. Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM9/overlays differ, ARM7 matches, target is Rev 1 and build Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-victory-road-224-final.json`, `.toolchain/tmp/script-diagnostics-after-victory-road-224-final.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-victory-road-224-final.json.
+
 ## Latest audit-tool batch: script entry offsets
 
 - Extended `tools/renegade/audit_script_members.py` to include target and rebuilt `ScriptEntry` offsets for mismatched map scripts. The script archive remains 131/215 exact (**60.93%**); the overall changed-NARC payload metric remains **6,408/6,492 (98.71%)**. This changed diagnostics only; no ROM content changed.

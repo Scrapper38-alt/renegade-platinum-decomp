@@ -488,16 +488,16 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "matched_members": 6408,
+      "matched_members": 6409,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 84,
+      "mismatched_members": 83,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after exact Veilstone Store elevator script reconstruction; NARC payload identity only.",
+      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after exact Victory Road 1F Route 224 coordinator reconstruction; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "aab850d655c4f613e9a28c6aa55845bbe94a2418",
+    "rom_sha1": "f93ed42db0ebcc8a21a7c6c8efb6dd14b1452429",
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -517,62 +517,83 @@
       "rebuilt_container_sha256": "25e550e18a4aad76fe19e89b95423b0af9d564263f912068cb43dba2727e108f",
       "container_byte_identical": false
     },
-    "matched_members": 6408,
-    "mismatched_members": 84
+    "matched_members": 6409,
+    "mismatched_members": 83
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "aab850d655c4f613e9a28c6aa55845bbe94a2418",
+    "rom_sha1": "f93ed42db0ebcc8a21a7c6c8efb6dd14b1452429",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6408,
-    "mismatched_members": 84,
-    "percent": 98.71,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-elevator-exact.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-elevator-exact.json",
+    "matched_members": 6409,
+    "mismatched_members": 83,
+    "percent": 98.72,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-victory-road-224-final.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-victory-road-224-final.json",
     "note": "This percentage is scoped to valid target-changed NARC member payloads. Whole-ROM identity is false; ARM9/overlays differ and the target header is Rev 1 while the build is Rev 0."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Veilstone Store elevator script reconstruction.",
-    "matched_members": 6408,
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Victory Road 1F Route 224 coordinator reconstruction.",
+    "matched_members": 6409,
     "target_changed_members_compared": 6492,
-    "percent": 98.71,
-    "mismatched_members": 84,
+    "percent": 98.72,
+    "mismatched_members": 83,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 84 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify runtime behavior, save compatibility, or ARM9/overlay equality."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 83 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify runtime behavior, save compatibility, or ARM9/overlay equality."
   },
   "latest_source_batch": {
-    "name": "Veilstone Store elevator script exact reconstruction",
+    "name": "Victory Road 1F Route 224 coordinator exact reconstruction",
     "source_files": [
-      "res/field/maps/veilstone_store_elevator/scripts.s",
-      "tools/scripts/make_script_bin.sh"
+      "res/field/maps/victory_road_1f/scripts.s"
     ],
-    "script_archive_member": 147,
-    "target_member_bytes": 1032,
-    "rebuilt_member_bytes": 1032,
+    "script_archive_member": 267,
+    "target_member_bytes": 412,
+    "rebuilt_member_bytes": 412,
     "member_payload_byte_identical": true,
     "full_rom_build": true,
-    "full_rom_sha1": "aab850d655c4f613e9a28c6aa55845bbe94a2418",
-    "narc_identity": {
-      "matched_members": 6408,
-      "compared_members": 6492,
-      "percent": 98.71,
-      "mismatched_members": 84,
+    "full_rom_sha1": "f93ed42db0ebcc8a21a7c6c8efb6dd14b1452429",
+    "changed_narc_identity": {
+      "matched_members": 6409,
+      "comparable_members": 6492,
+      "percent": 98.72,
+      "mismatched_members": 83,
       "unavailable_target_indices_excluded": 32
     },
-    "audit": ".toolchain/tmp/narc-coverage-after-elevator-exact.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-elevator-exact.json",
+    "script_archive_identity": {
+      "matched_members": 132,
+      "comparable_target_changed_members": 215,
+      "percent": 61.4,
+      "mismatched_members": 83
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-victory-road-224-final.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-victory-road-224-final.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-victory-road-224-final.json",
+    "whole_rom_comparison": {
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm7_equal": true,
+      "arm9_equal": false,
+      "overlays_equal": false,
+      "target_revision": 1,
+      "rebuilt_revision": 0
+    },
     "runtime_tested": false,
     "save_compatibility_tested": false,
+    "reconstructed_behavior": [
+      "coordinate-dependent collector reactions using player X position 37 or 39",
+      "target Hold it and readiness dialogue messages",
+      "collector and player movement choreography",
+      "target collector end-dialogue branch placement"
+    ],
     "notes": [
-      "Reconstructed the target ordering of all six floor handlers and their helper routines.",
-      "Added the target BufferPlayerName call and removed two zero padding bytes after the movement data with a checked script-tail directive.",
-      "Member 147 is byte-identical to the target; the percentage is scoped to changed NARC payloads only."
+      "Script member 267 matches the target byte-for-byte (412/412 bytes).",
+      "Target and rebuilt entry pointers align at all five script entry points.",
+      "NARC percentage is byte identity among comparable changed NARC payloads only; it is not overall completion or whole-ROM identity."
     ]
   },
   "latest_trainer_tail_batch": {
@@ -1060,13 +1081,13 @@
   },
   "latest_narc_audit": {
     "scope": "byte identity among comparable changed NARC payloads only",
-    "matched_members": 6408,
+    "matched_members": 6409,
     "compared_members": 6492,
-    "percent": 98.71,
-    "mismatched_members": 84,
+    "percent": 98.72,
+    "mismatched_members": 83,
     "unavailable_target_indices_excluded": 32,
-    "audit": ".toolchain/tmp/narc-coverage-after-elevator-exact.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-elevator-exact.json"
+    "audit": ".toolchain/tmp/narc-coverage-after-victory-road-224-final.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-victory-road-224-final.json"
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",
@@ -2043,14 +2064,14 @@
     "script_member": 267,
     "target_script_bytes": 412,
     "rebuilt_script_bytes": 208,
-    "script_member_exact": false,
-    "full_rom_build_sha1": "5e62ca97aa9f44f358d5eecec0565936f0d7a788",
+    "script_member_exact": true,
+    "full_rom_build_sha1": "f93ed42db0ebcc8a21a7c6c8efb6dd14b1452429",
     "narc_comparison": {
-      "matched_members": 6315,
-      "compared_members": 6492,
-      "percent": 97.27,
-      "mismatched_members": 177,
-      "excluded_unavailable_target_members": 32
+      "matched_members": 6409,
+      "comparable_members": 6492,
+      "percent": 98.72,
+      "mismatched_members": 83,
+      "unavailable_target_indices_excluded": 32
     },
     "runtime_verified": false,
     "summary": "Matched Victory Road 1F event data and added the Route 224 Collector, coordinate trigger and two healing Nurses; the map script remains partially reconstructed.",
@@ -2069,9 +2090,24 @@
       "0x98"
     ],
     "script_followup_audit": {
-      "tool": "tools/renegade/audit_script_members.py",
-      "report": ".toolchain/tmp/script-diagnostics-entry-offsets.json",
-      "summary": "ScriptEntry relative displacements are resolved to absolute offsets in the member. Victory Road 1F remains 412 target bytes vs 208 rebuilt bytes; its coordinate-trigger movement handlers and helper layout are still incomplete."
+      "status": "complete",
+      "report": ".toolchain/tmp/script-diagnostics-after-victory-road-224-final.json",
+      "summary": "Reconstructed the coordinate-trigger reactions, dialogue and movement helpers; member 267 is byte-identical to target."
+    },
+    "script_target_bytes": 412,
+    "script_rebuilt_bytes": 412,
+    "script_entry_offsets": [
+      "0x16",
+      "0x3D",
+      "0x6C",
+      "0x7F",
+      "0xE7"
+    ],
+    "script_archive_identity": {
+      "matched_members": 132,
+      "comparable_target_changed_members": 215,
+      "percent": 61.4,
+      "mismatched_members": 83
     }
   },
   "latest_fullmoon_latias_latios_batch": {
@@ -3707,5 +3743,55 @@
         "0x98"
       ]
     }
+  },
+  "latest_victory_road_1f_exact_batch": {
+    "name": "Victory Road 1F Route 224 coordinator exact reconstruction",
+    "source_files": [
+      "res/field/maps/victory_road_1f/scripts.s"
+    ],
+    "script_archive_member": 267,
+    "target_member_bytes": 412,
+    "rebuilt_member_bytes": 412,
+    "member_payload_byte_identical": true,
+    "full_rom_build": true,
+    "full_rom_sha1": "f93ed42db0ebcc8a21a7c6c8efb6dd14b1452429",
+    "changed_narc_identity": {
+      "matched_members": 6409,
+      "comparable_members": 6492,
+      "percent": 98.72,
+      "mismatched_members": 83,
+      "unavailable_target_indices_excluded": 32
+    },
+    "script_archive_identity": {
+      "matched_members": 132,
+      "comparable_target_changed_members": 215,
+      "percent": 61.4,
+      "mismatched_members": 83
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-victory-road-224-final.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-victory-road-224-final.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-victory-road-224-final.json",
+    "whole_rom_comparison": {
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm7_equal": true,
+      "arm9_equal": false,
+      "overlays_equal": false,
+      "target_revision": 1,
+      "rebuilt_revision": 0
+    },
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "reconstructed_behavior": [
+      "coordinate-dependent collector reactions using player X position 37 or 39",
+      "target Hold it and readiness dialogue messages",
+      "collector and player movement choreography",
+      "target collector end-dialogue branch placement"
+    ],
+    "notes": [
+      "Script member 267 matches the target byte-for-byte (412/412 bytes).",
+      "Target and rebuilt entry pointers align at all five script entry points.",
+      "NARC percentage is byte identity among comparable changed NARC payloads only; it is not overall completion or whole-ROM identity."
+    ]
   }
 }

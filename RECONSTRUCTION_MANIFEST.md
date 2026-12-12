@@ -1,3 +1,7 @@
+## Latest exact script batch: Victory Road 1F Route 224 coordinator
+
+Script member 267 now matches all **412/412 target bytes**. The coordinate trigger now performs the target X-position-dependent collector reactions, dialogue and movement sequence. Full US Rev 0 ROM SHA-1: `f93ed42db0ebcc8a21a7c6c8efb6dd14b1452429`. Changed-NARC identity: **6,409/6,492 (98.72%)**, with 83 valid mismatches and 32 unavailable target entries excluded. This is NARC payload identity only, not whole-ROM identity or game completion. Runtime and save compatibility remain untested.
+
 ## Latest exact script batch: Veilstone Store elevator
 
 Script member 147 now matches all 1,032 target bytes. Its floor handlers and helper routines match target order, including the player-name buffer call and tail padding. Full ROM SHA-1: `aab850d655c4f613e9a28c6aa55845bbe94a2418`. Changed-NARC byte identity: 6,408/6,492 (98.71%), with 84 mismatches and 32 unavailable target entries excluded. This is NARC payload identity only, not whole-ROM identity or game completion. Runtime and save compatibility remain untested.

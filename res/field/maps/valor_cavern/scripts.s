@@ -9,18 +9,11 @@
     ScriptEntry ValorCavern_Saturn
     ScriptEntryEnd
 
+
 ValorCavern_OnTransition:
     SetFlag FLAG_FIRST_ARRIVAL_VALOR_CAVERN
     GoToIfUnset FLAG_GALACTIC_LEFT_LAKE_VALOR, ValorCavern_RemoveWarpLakeValorNormal
     GoToIfSet FLAG_GALACTIC_LEFT_LAKE_VALOR, ValorCavern_RemoveWarpLakeValorDrained
-    End
-
-ValorCavern_RemoveWarpLakeValorNormal:
-    SetWarpEventPos WARP_LAKE_VALOR, 10, 29
-    End
-
-ValorCavern_RemoveWarpLakeValorDrained:
-    SetWarpEventPos WARP_LAKE_VALOR_DRAINED, 10, 29
     End
 
 ValorCavern_OnLoad:
@@ -30,40 +23,21 @@ ValorCavern_OnLoad:
     GoToIfSet FLAG_GALACTIC_LEFT_LAKE_VALOR, ValorCavern_RemoveWarpLakeValorDrained
     End
 
-ValorCavern_RemoveAzelf:
-    SetFlag FLAG_HIDE_VALOR_CAVERN_AZELF
-    SetFlag FLAG_UNK_0x0A31
-    RemoveObject LOCALID_AZELF
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    Return
-
 ValorCavern_Azelf:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
-    FacePlayer
     PlayCry SPECIES_AZELF
     Message ValorCavern_Text_AzelfCry
+    WaitCry
     CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_AZELF, 50
+    StartLegendaryBattle SPECIES_AZELF, 60
     ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, ValorCavern_LostBattleAzelf
     CheckDidNotCapture VAR_RESULT
     GoToIfEq VAR_RESULT, TRUE, ValorCavern_AzelfDisappeared
-    SetFlag FLAG_CAUGHT_AZELF
-    ReleaseAll
-    End
-
-ValorCavern_AzelfDisappeared:
-    Message ValorCavern_Text_AzelfDisappeared
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-ValorCavern_LostBattleAzelf:
-    BlackOutFromBattle
+    RemoveObject LOCALID_AZELF
+    SetFlag FLAG_UNK_0x0A31
     ReleaseAll
     End
 
@@ -93,14 +67,34 @@ ValorCavern_Saturn:
     ReleaseAll
     End
 
-    .balign 4, 0
-ValorCavern_Movement_SaturnExclamationMark:
-    EmoteExclamationMark
-    EndMovement
+ValorCavern_RemoveWarpLakeValorNormal:
+    SetWarpEventPos WARP_LAKE_VALOR, 10, 29
+    End
 
+ValorCavern_RemoveWarpLakeValorDrained:
+    SetWarpEventPos WARP_LAKE_VALOR_DRAINED, 10, 29
+    End
+
+ValorCavern_RemoveAzelf:
+    SetFlag FLAG_HIDE_VALOR_CAVERN_AZELF
+    RemoveObject LOCALID_AZELF
+    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
+    Return
+
+ValorCavern_LostBattleAzelf:
 ValorCavern_LostBattleCommanderSaturn:
     BlackOutFromBattle
     ReleaseAll
     End
+
+ValorCavern_AzelfDisappeared:
+    ReleaseAll
+    End
+
+    .balign 4, 0
+
+ValorCavern_Movement_SaturnExclamationMark:
+    EmoteExclamationMark
+    EndMovement
 
     .balign 4, 0

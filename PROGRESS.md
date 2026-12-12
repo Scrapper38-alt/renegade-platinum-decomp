@@ -1,3 +1,9 @@
+## Latest batch: Valor Cavern Azelf event exact reconstruction
+
+- Matched the Azelf/Saturn encounter handlers, level-60 Azelf battle, capture cleanup, shared loss handler, and event helper layout. Script NARC member 357 matches all **316/316 bytes**.
+- Full US Rev 0 ROM output SHA-1: `b62e1dbbe8231aeeab38d42102aa73ca89059832`. Fresh changed-NARC identity is **6,392/6,492 (98.46%)**; 100 valid members differ and 32 unavailable target entries are excluded. This percentage measures comparable changed NARC payload identity only.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. ROM generation completed, while upstream vanilla checksum checks fail as expected for a modified ROM. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-valor-cavern-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-valor-cavern-exact.json`.
+
 ## Latest batch: Floaroma Town Middle House exact script reconstruction
 
 - Added the six target script entry stubs, matched the expert and trade handler layout, and changed the TM gift to the target `CommonScript_AddItemQuantity` helper. Script NARC member 1075 matches all **292/292 bytes**.

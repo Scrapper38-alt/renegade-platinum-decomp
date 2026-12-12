@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "ac32bb76d35c44fdf024fc5ec9b1b947906458d4",
-      "build": "Latest full US Rev 0 build after the Oreburgh Pokémon Center reporter sound and decline-flow corrections; script member 53 remains non-identical."
+      "sha1": "b62e1dbbe8231aeeab38d42102aa73ca89059832",
+      "build": "Latest full US Rev 0 ROM output after exact reconstruction of Valor Cavern script member 357; native build generated the ROM, while upstream vanilla checksum tests fail on the modified output."
     }
   },
   "categories": [
@@ -522,55 +522,55 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "85d6ecdd8cd9b0149acd7fb1e04fa81165e04980",
+    "rom_sha1": "b62e1dbbe8231aeeab38d42102aa73ca89059832",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-floaroma-middle-house-exact.json",
-    "compared_members": 6492,
-    "matched_members": 6391,
-    "mismatched_members": 101,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 98.44,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-floaroma-middle-house-exact.json",
-    "note": "Fresh US Rev 0 ROM build and three-way NARC audit after exact reconstruction of Floaroma Town Middle House script member 1075. 6,391/6,492 comparable changed NARC payloads match byte-for-byte (98.44%); 101 differ and 32 invalid/unavailable target indices are excluded. This scoped metric is not whole-ROM identity or total game completion. Full-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build revision is 0, and runtime/save compatibility remain unverified."
+    "compared_members": 6492,
+    "matched_members": 6392,
+    "mismatched_members": 100,
+    "percent": 98.46,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-valor-cavern-exact.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-valor-cavern-exact.json",
+    "note": "Fresh US Rev 0 ROM output and three-way NARC audit after exact reconstruction of Valor Cavern script member 357. 6,392/6,492 comparable changed NARC payloads match byte-for-byte (98.46%); 100 differ and 32 invalid/unavailable target indices are excluded. This scoped metric is not whole-ROM identity or total game completion. Full-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build revision is 0, and runtime/save compatibility remain unverified. ROM generation completed; upstream vanilla checksum tests fail because the ROM is modified."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after matching Floaroma Town Middle House script member 1075.",
-    "matched_members": 6391,
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after matching Valor Cavern script member 357.",
+    "matched_members": 6392,
     "target_changed_members_compared": 6492,
-    "percent": 98.44,
-    "mismatched_members": 101,
+    "percent": 98.46,
+    "mismatched_members": 100,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 101 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 100 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Floaroma Town Middle House exact script reconstruction",
+    "name": "Valor Cavern Azelf event exact reconstruction",
     "source_files": [
-      "res/field/maps/floaroma_town_middle_house/scripts.s"
+      "res/field/maps/valor_cavern/scripts.s"
     ],
-    "script_archive_member": 1075,
-    "target_member_bytes": 292,
-    "rebuilt_member_bytes": 292,
+    "script_archive_member": 357,
+    "target_member_bytes": 316,
+    "rebuilt_member_bytes": 316,
     "member_payload_byte_identical": true,
     "full_rom_build": true,
-    "full_rom_sha1": "85d6ecdd8cd9b0149acd7fb1e04fa81165e04980",
+    "full_rom_sha1": "b62e1dbbe8231aeeab38d42102aa73ca89059832",
     "narc_identity": {
-      "matched_members": 6391,
+      "matched_members": 6392,
       "compared_members": 6492,
-      "percent": 98.44,
-      "mismatched_members": 101,
+      "percent": 98.46,
+      "mismatched_members": 100,
       "unavailable_target_indices_excluded": 32
     },
-    "audit": ".toolchain/tmp/narc-coverage-after-floaroma-middle-house-exact.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-floaroma-middle-house-exact.json",
+    "audit": ".toolchain/tmp/narc-coverage-after-valor-cavern-exact.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-valor-cavern-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Matched eight script entry pointers, the six target End stubs, handler order, and the target AddItemQuantity common script call.",
-      "The percentage is comparable changed NARC payload identity only, not whole-ROM identity or overall game completion. Runtime behavior and save compatibility remain unverified."
+      "Matched the level-60 Azelf battle, capture cleanup, shared loss handler, and target helper layout.",
+      "The percentage measures comparable changed NARC payload identity only, not whole-ROM identity or overall game completion. Runtime behavior and save compatibility remain unverified."
     ]
   },
   "latest_trainer_tail_batch": {

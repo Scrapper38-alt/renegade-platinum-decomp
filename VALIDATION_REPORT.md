@@ -2,8 +2,8 @@
 
 ## Current status
 
-- Latest US Rev 0 ROM output after exact reconstruction of Floaroma Town Middle House script member 1075: SHA-1 `85d6ecdd8cd9b0149acd7fb1e04fa81165e04980`. Fresh changed-NARC audit: 6,391/6,492 (**98.44%**); 101 valid members differ and 32 unavailable target entries are excluded. Member 1075 matches all 292 target bytes; Veilstone Store 3F member 144 matches 455 bytes, Maid’s Room member 455 matches 361 bytes, Stark Mountain member 285 matches 548 bytes, and Oreburgh Reporter member 53 matches 1,054 bytes.
-- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-floaroma-middle-house-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-floaroma-middle-house-exact.json`.
+- Latest US Rev 0 ROM output after exact reconstruction of Valor Cavern script member 357: SHA-1 `b62e1dbbe8231aeeab38d42102aa73ca89059832`. Fresh changed-NARC audit: 6,392/6,492 (**98.46%**); 100 valid members differ and 32 unavailable target entries are excluded. Valor Cavern member 357 matches all 316 target bytes; Floaroma member 1075 matches 292 bytes.
+- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-valor-cavern-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-valor-cavern-exact.json`.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest implementation audit

@@ -2,7 +2,7 @@
 
 ## Current status
 
-- Latest full US Rev 0 build after the Lost Tower 1F script changes: SHA-1 `89c1c04fbeef08363c10eaabd204edf7e7956161`. Changed-NARC identity remains 6,372/6,492 (**98.15%**); 120 comparable members differ and 32 malformed/unavailable target entries are excluded. Route 209 Lost Tower 1F script member 442 is 362 bytes rebuilt versus 349 target bytes, so byte identity and complete control-flow equivalence are not established. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; runtime and save compatibility remain unverified.
+- Latest full US Rev 0 build after exact Route 209 Lost Tower reconstruction: SHA-1 `c9be3c0a26b03c681eb4a19613b64ab5285af21b`. Changed-NARC identity is 6,373/6,492 (**98.17%**); 119 comparable members differ and 32 malformed/unavailable target entries are excluded. Route 209 Lost Tower script member 442 matches all 349 target bytes. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, the ROM header is US Rev 0 versus target US Rev 1, and runtime/save compatibility remain unverified.
 - Latest full US Rev 0 build after the Route 218 script reconstruction: SHA-1 `6524c03ddf2cdf334b3ca194b30723b94d7ac422`. Changed-NARC identity is 6,372/6,492 (**98.15%**); 120 comparable members differ and 32 malformed/unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Route 218 script member 474 matches all 528 target bytes. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; runtime and save compatibility remain unverified.
 
 
@@ -10,6 +10,8 @@
 - Focused validation: `verify_honey_trees.py` reports 20/20 checked honey trees match reference values and built triggers. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-grand-lake-hotel-exact.json` and `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`.
 
 ## Latest implementation audit
+
+- Route 209 Lost Tower script member 442 matches all 349 target bytes, including the Scientist's Reaper Cloth gift and the Ghost Master's single-Ghost challenge, loss recovery, reward, and repeat flow. Build SHA-1: `c9be3c0a26b03c681eb4a19613b64ab5285af21b`; changed-NARC identity: **6,373/6,492 (98.17%)**. Whole-ROM comparison remains 20 changed paths and 304 changed FAT entries. Runtime and save compatibility remain untested.
 
 - Route 218 script member 474 matches all 528 target bytes. The target Guitarist flag, honey-tree script alignment, and shared species-helper return offset match byte-for-byte. Build SHA-1: `6524c03ddf2cdf334b3ca194b30723b94d7ac422`; changed-NARC identity: **6,372/6,492 (98.15%)**. Whole-ROM comparison remains 20 changed paths and 304 changed FAT entries. Runtime and save compatibility remain untested.
 

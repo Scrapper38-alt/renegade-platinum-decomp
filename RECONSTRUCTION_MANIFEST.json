@@ -522,55 +522,55 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "ba04c7d56955730df0eaff1b5dc43b8a3c18b0f3",
+    "rom_sha1": "e0351d9987de15475885ca8dafea735c61bf561a",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route208-current.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-oreburgh-reporter-exact.json",
     "compared_members": 6492,
-    "matched_members": 6386,
-    "mismatched_members": 106,
+    "matched_members": 6387,
+    "mismatched_members": 105,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 98.37,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route208-final.json",
-    "note": "Fresh full US Rev 0 build and three-way NARC audit after matching Route 208 script member 439. 6,386/6,492 comparable changed NARC payloads match byte-for-byte (98.37%); 106 differ and 32 invalid/unavailable target indices are excluded. This scoped metric is not whole-ROM identity or total game completion. Full-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build revision is 0, and runtime/save compatibility remain unverified."
+    "percent": 98.38,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-oreburgh-reporter-exact.json",
+    "note": "Fresh full US Rev 0 build and three-way NARC audit after exact reconstruction of Oreburgh Reporter script member 53. 6,387/6,492 comparable changed NARC payloads match byte-for-byte (98.38%); 105 differ and 32 invalid/unavailable target indices are excluded. This scoped metric is not whole-ROM identity or total game completion. Full-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build revision is 0, and runtime/save compatibility remain unverified."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after Route 208 script member 439 was matched.",
-    "matched_members": 6386,
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after matching Oreburgh Reporter script member 53.",
+    "matched_members": 6387,
     "target_changed_members_compared": 6492,
-    "percent": 98.37,
-    "mismatched_members": 106,
+    "percent": 98.38,
+    "mismatched_members": 105,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 106 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 105 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Route 208 honey-tree and Raikou scripts",
+    "name": "Oreburgh City Pokémon Center Reporter exact reconstruction",
     "source_files": [
-      "res/field/maps/route_208/scripts.s"
+      "res/field/maps/oreburgh_city_pokecenter_1f/scripts.s"
     ],
-    "script_archive_member": 439,
-    "target_member_bytes": 695,
-    "rebuilt_member_bytes": 695,
+    "script_archive_member": 53,
+    "target_member_bytes": 1054,
+    "rebuilt_member_bytes": 1054,
     "member_payload_byte_identical": true,
     "full_rom_build": true,
-    "full_rom_sha1": "ba04c7d56955730df0eaff1b5dc43b8a3c18b0f3",
+    "full_rom_sha1": "e0351d9987de15475885ca8dafea735c61bf561a",
     "narc_identity": {
-      "matched_members": 6386,
+      "matched_members": 6387,
       "compared_members": 6492,
-      "percent": 98.37,
-      "mismatched_members": 106,
+      "percent": 98.38,
+      "mismatched_members": 105,
       "unavailable_target_indices_excluded": 32
     },
-    "audit": ".toolchain/tmp/narc-coverage-after-route208-final.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route208-current.json",
+    "audit": ".toolchain/tmp/narc-coverage-after-oreburgh-reporter-exact.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-oreburgh-reporter-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Matched target script entry points, honey-tree species selection helper, cancel and blackout paths, and Raikou encounter handlers.",
-      "The coverage value counts only comparable target-changed NARC payloads and does not mean the complete ROM or game is 98.37% reconstructed. Whole-ROM identity, runtime behavior, and save compatibility remain unverified."
+      "Matched interviewer, quiz, battle, ordered starter gifts, party checks, and nickname helper to target script bytes.",
+      "The percentage is comparable changed NARC payload identity only, not whole-ROM identity or overall game completion. Runtime behavior and save compatibility remain unverified."
     ]
   },
   "latest_trainer_tail_batch": {

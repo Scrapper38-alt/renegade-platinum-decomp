@@ -2,12 +2,11 @@
 
 ## Current status
 
-- - Latest full US Rev 0 build after the Oreburgh Pokémon Center reporter sound and decline-flow corrections: SHA-1 `ac32bb76d35c44fdf024fc5ec9b1b947906458d4`. Changed-NARC identity remains 6,384/6,492 (**98.34%**); 108 comparable members differ and 32 malformed/unavailable target entries are excluded. Jubilife Pokémon Center script member 5 matches all 1,196 bytes; Floaroma member 1070 matches all 706 bytes. Oreburgh member 53 includes the target third-answer sound and direct decline flow but remains 1,084 bytes versus 1,054 target bytes. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target header revision is 1 while build is revision 0, and runtime/save compatibility remain unverified.
-- Latest full US Rev 0 build after the Route 218 script reconstruction: SHA-1 `6524c03ddf2cdf334b3ca194b30723b94d7ac422`. Changed-NARC identity is 6,372/6,492 (**98.15%**); 120 comparable members differ and 32 malformed/unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Route 218 script member 474 matches all 528 target bytes. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; runtime and save compatibility remain unverified.
+- Latest full US Rev 0 build after exact reconstruction of Oreburgh City Pokémon Center Reporter script member 53: SHA-1 `e0351d9987de15475885ca8dafea735c61bf561a`. Fresh changed-NARC audit: 6,387/6,492 (**98.38%**); 105 valid members differ and 32 unavailable target entries are excluded. Member 53 matches all 1,054 target bytes.
+- This percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still has 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-oreburgh-reporter-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-reporter-exact.json`.
 
-
-- The current US Rev 0 ROM builds successfully; SHA-1: `ac32bb76d35c44fdf024fc5ec9b1b947906458d4`. The Renegade reference is US Rev 1, SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain untested.
-- Focused validation: `verify_honey_trees.py` reports 20/20 checked honey trees match reference values and built triggers. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-grand-lake-hotel-exact.json` and `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`.
+- The current US Rev 0 ROM builds successfully; SHA-1: `e0351d9987de15475885ca8dafea735c61bf561a`. The Renegade reference is US Rev 1, SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain untested.
+- Focused validation: `verify_honey_trees.py` reports 20/20 checked honey trees match reference values and built triggers.
 
 ## Latest implementation audit
 
@@ -175,8 +174,7 @@ The Floaroma reporter nickname flow now increments `RECORD_POKEMON_NICKNAMED` wh
 
 ## Oreburgh Pokémon Center Reporter
 
-The reporter quiz and Helen battle give Treecko, Torchic, and Mudkip at level 10 with Miracle Seed, Charcoal, and Mystic Water. Target event member 47 (404 bytes) and text bank 68 (8,176 bytes) match byte-for-byte; script member 53 is 1,076 bytes in the build versus 1,054 in the target. Target event member 47 (404 bytes) and message bank 68 (8,176 bytes) match byte-for-byte. Script member 53 is 1,076 bytes in the build versus 1,054 target bytes; runtime and script equivalence remain unverified. Target message IDs 43–44 contain save-migration wording but are not referenced in the target script, and no migration NPC exists in the 11-object event roster. These are unused text entries, not missing event behavior. ROM SHA-1: `da75db83e5de46f00a9172cde6675f2d43eb363c`.
-
+The reporter quiz and Helen battle give Treecko, Torchic, and Mudkip at level 10 with Miracle Seed, Charcoal, and Mystic Water. Target event member 47 (404 bytes), text bank 68 (8,176 bytes), and script member 53 (1,054 bytes) match byte-for-byte. The script reproduces the interview quiz, battle, ordered gifts, party-capacity checks, and nickname flow. Target message IDs 43–44 contain unused migration wording and are not referenced by the target script or 11-object event roster. Full US Rev 0 ROM SHA-1: `e0351d9987de15475885ca8dafea735c61bf561a`. Runtime behavior remains untested.
 
 ## Jubilife Pokémon Center Reporter
 
@@ -1139,3 +1137,11 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Script NARC member 439 matches all 695 target bytes after aligning the honey-tree species helper, Route 208 interaction handlers, Raikou encounter paths, and handler branch targets.
 - Full US Rev 0 build SHA-1: `ba04c7d56955730df0eaff1b5dc43b8a3c18b0f3`. Fresh changed-NARC audit: 6,386/6,492 (**98.37%**) byte-identical comparable target-changed members; 106 differ and 32 unavailable target entries are excluded. This is a scoped archive metric, not overall implementation completion or whole-ROM identity.
 - Full-ROM comparison reports 20 changed named paths and 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and the target is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-route208-final.json` and `.toolchain/tmp/target-vs-current-fullrom-after-route208-current.json`.
+
+
+## Latest full-ROM validation: Oreburgh Reporter exact script
+
+- Full US Rev 0 build succeeded; SHA-1: `e0351d9987de15475885ca8dafea735c61bf561a`.
+- Fresh changed-NARC identity: **6,387/6,492 (98.38%)**; 105 valid members differ and 32 unavailable target entries are excluded.
+- Oreburgh Reporter script member 53 matches all 1,054 target bytes. Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; runtime and save compatibility are untested.
+- Audits: `.toolchain/tmp/narc-coverage-after-oreburgh-reporter-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-reporter-exact.json`.

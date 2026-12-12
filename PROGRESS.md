@@ -1,3 +1,9 @@
+## Latest batch: Oreburgh City Pokémon Center Reporter exact reconstruction
+
+- Rebuilt the interviewer, quiz, Helen battle, starter gift sequence, and nickname helper to match target script NARC member 53 byte-for-byte (**1054/1054 bytes**).
+- Full US Rev 0 ROM build succeeded; SHA-1: `e0351d9987de15475885ca8dafea735c61bf561a`. Fresh changed-NARC identity is **6,387/6,492 (98.38%)**; 105 valid members differ and 32 unavailable target entries are excluded. This percentage covers comparable target-changed NARC payloads only, not whole-ROM identity or total game completion.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target is US Rev 1 and build is US Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-oreburgh-reporter-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-reporter-exact.json`.
+
 ## Latest batch: Route 208 honey and Raikou scripts byte-exact
 
 - Reordered the Route 208 script handlers to the target, moved the honey-tree species roll into the target helper layout, and aligned its branch destinations and duplicate cleanup blocks. Script NARC member 439 now matches all **695/695 bytes**.

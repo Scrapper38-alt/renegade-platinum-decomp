@@ -3170,5 +3170,31 @@
     "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-grand-lake-hotel-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
+  },
+  "latest_mewtwo_script_audit": {
+    "name": "Oreburgh Gate B1F Mewtwo portal script audit",
+    "source_file": "res/field/maps/oreburgh_gate_b1f/scripts.s",
+    "script_archive_member": 280,
+    "target_member_bytes": 282,
+    "rebuilt_member_bytes": 192,
+    "member_payload_byte_identical": false,
+    "target_flow_observed": [
+      "Ask whether to link the rift with the Red Chain.",
+      "Fade BGM and present the Red Chain throwing sequence.",
+      "Wait, then check target item/flag ID 463.",
+      "On success, play the portal fades, Mewtwo cry, and level-70 encounter."
+    ],
+    "source_flow_difference": "Current source checks ITEM_STORAGE_KEY before the prompt, then separately checks and removes ITEM_RED_CHAIN.",
+    "target_battle_command_opcode": "0x2BD",
+    "target_capture_result_command_opcode": "0x2BC",
+    "open_question": "Reconcile the target command dispatch table with source command indices before changing shared opcode assignments.",
+    "latest_verified_narc_identity": {
+      "matched_members": 6369,
+      "compared_members": 6492,
+      "percent": 98.11,
+      "mismatched_members": 123
+    },
+    "runtime_tested": false,
+    "save_compatibility_tested": false
   }
 }

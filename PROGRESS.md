@@ -1406,3 +1406,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Full US Rev 0 build succeeded; SHA-1: `fea40d77da90311f282f10a3c859391571b18c38`.
 - Fresh changed-NARC identity is **6,369/6,492 (98.11%)**, with 123 mismatches and 32 invalid/unavailable target entries excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`.
 - The percentage measures byte identity among comparable changed NARC payloads, not overall implementation completion or whole-ROM identity. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`; whole-ROM diff: `.toolchain/tmp/target-vs-current-fullrom-after-grand-lake-hotel-exact.json`.
+
+## Oreburgh Gate Mewtwo target-script audit (open)
+
+- Current US Rev 0 build remains at 6,369/6,492 comparable changed NARC members (**98.11%**); this audit turn made no code change.
+- Script member 280 is 192 bytes in the build versus 282 bytes in the target. The target handler asks the rift yes/no question first, fades the BGM, shows the Red Chain sequence, waits, then checks item/flag ID 463; on success it runs the portal fade and Mewtwo sequence. The current source checks the Storage Key before the prompt and separately checks/removes the Red Chain.
+- The target battle command appears at opcode `0x2BD` and the following capture-result command at `0x2BC`; source command-index mapping must be reconciled with the target dispatch table before changing shared command IDs. This is the next source-level investigation.
+- Evidence: `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`, target and rebuilt `fielddata/script/scr_seq.narc` member 280, and the target Mewtwo script analysis recorded in this turn. Runtime and save compatibility remain untested.

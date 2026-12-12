@@ -1,3 +1,7 @@
+## Latest script diagnostics
+
+`tools/renegade/audit_script_members.py` now reports changed script members by map name and byte-level difference shape. The current script archive has 128/215 comparable target-changed members exact (59.53%) and 87 mismatches. Across all audited changed NARCs the metric remains 6,405/6,492 (98.66%); this is payload identity only, not overall implementation completion or whole-ROM identity. Full report: `.toolchain/tmp/script-member-diagnostics.json`.
+
 ## Latest Sandgem Town Counterpart House exact script reconstruction
 
 Script NARC member 1065 now matches all **147/147 target bytes**. The expert's dialogue follows the National Dex check; the counterpart twin uses the target gender-specific sibling dialogue. The unsupported swarm activation and repeat-outbreak dialogue branches have been removed. The Snowpoint Temple B5F script member 317 also matches all 568 target bytes. Full US Rev 0 ROM SHA-1: `c247b22a758d8b03aa766df59266a705c332bd08`. Changed-NARC identity is **6,405/6,492 (98.66%)**, with 87 valid mismatches and 32 unavailable target entries excluded. This is a scoped NARC payload metric, not overall implementation completion or whole-ROM identity. Full-ROM comparison reports 20 changed named paths and 304 changed FAT entries; runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-snowpoint-regigigas-layout.json` and `.toolchain/tmp/target-vs-current-fullrom-after-snowpoint-regigigas-layout.json`.

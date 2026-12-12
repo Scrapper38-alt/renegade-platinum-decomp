@@ -1,4 +1,14 @@
-## Latest batch: Snowpoint Temple B5F NPC script correction
+## Latest script coverage diagnostic
+
+- Added `tools/renegade/audit_script_members.py` to map every target-changed script member to its source map and report differing byte counts plus common byte prefix/suffix. Its fresh script-archive report confirms 128/215 changed members exact (**59.53%** within the script archive) and 87 mismatches.
+- Overall changed-NARC identity remains **6,405/6,492 (98.66%)**. That is a scoped byte identity metric, not total game completion or whole-ROM identity. The diagnostic ran against the clean, target, and rebuilt archives; Python compilation and `git diff --check` passed. No ROM rebuild was needed for this audit-tool-only change. Report: `.toolchain/tmp/script-member-diagnostics.json`.
+
+## Latest game-content batch: Sandgem Town Counterpart House
+
+- Script member 1065 now matches all 147 target bytes. The expert branches on National Dex ownership, the counterpart twin uses gender-specific dialogue, and absent swarm-repeat dialogue was removed.
+- Latest full US Rev 0 build SHA-1: `c247b22a758d8b03aa766df59266a705c332bd08`; overall changed-NARC identity: **6,405/6,492 (98.66%)**, with 87 mismatches and 32 unavailable target entries excluded. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; runtime and save compatibility are untested.
+
+## Latest batch before Sandgem: Snowpoint Temple B5F NPC script correction
 
 - The target's Maylene and Candice script entries each contain only `End`; removed the extra dialogue and HM08 retry interaction from those NPC handlers. The target's coordinate-event scene and movement choreography are still not reconstructed.
 - Full US Rev 0 ROM build succeeded; SHA-1: `fe6ac3c087ad4e90aabb074037c7a05e2345432c`. Fresh changed-NARC identity remains **6,403/6,492 (98.63%)**: 89 valid mismatches, with 32 unavailable target entries excluded. This percentage is byte identity among comparable changed NARC payloads only.

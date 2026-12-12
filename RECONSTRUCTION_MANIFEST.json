@@ -3501,5 +3501,36 @@
     "rom_sha1": "c247b22a758d8b03aa766df59266a705c332bd08",
     "narc_audit": ".toolchain/tmp/narc-coverage-after-snowpoint-regigigas-layout.json",
     "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-snowpoint-regigigas-layout.json"
+  },
+  "latest_script_member_diagnostics": {
+    "tool": "tools/renegade/audit_script_members.py",
+    "purpose": "List target-changed script NARC member mismatches by source map, byte counts, common prefix and common suffix.",
+    "inputs": [
+      "clean Platinum scr_seq.narc",
+      "target Renegade scr_seq.narc",
+      "rebuilt scr_seq.narc",
+      "build/res/field/maps/scr_seq.recs"
+    ],
+    "script_archive_scope": {
+      "matched_members": 128,
+      "comparable_target_changed_members": 215,
+      "percent": 59.53,
+      "mismatched_members": 87,
+      "unavailable_target_indices_excluded": 0
+    },
+    "overall_changed_narc_scope": {
+      "matched_members": 6405,
+      "comparable_members": 6492,
+      "percent": 98.66,
+      "mismatched_members": 87,
+      "unavailable_target_indices_excluded": 32
+    },
+    "report": ".toolchain/tmp/script-member-diagnostics.json",
+    "validation": [
+      "tool executed against current target and rebuilt script archives",
+      "python3 -m py_compile passed",
+      "git diff --check passed"
+    ],
+    "rom_rebuilt": false
   }
 }

@@ -957,3 +957,11 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Matched the Rotom-room wall script to the target: the Secret Key alone opens the passage, without distribution-event or post-Galactic flags. Moved the three Looker movement sequences into target order. Script NARC member 79 now matches all 400 target bytes.
 - Full US Rev 0 ROM build succeeded; SHA-1: `e0b72cbe574e33801a7459f24aedc0329948f2ab`. Fresh changed-NARC identity is 6,352/6,492 (**97.84%**), with 140 valid mismatches and 32 invalid/unavailable target members excluded.
 - Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; the reference is US Rev 1 and this build is US Rev 0. ROM byte identity, emulator behavior, and save compatibility remain unverified. Audit: `.toolchain/tmp/narc-coverage-after-eterna-galactic-1f.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-eterna-galactic-1f.json`.
+
+
+## Floaroma Town script reconstruction
+
+- Restored the target's twelfth script entry for the Flying Club dialogue, reordered the school-kid and Beauty helper paths, moved all movement data to the target tail order, and changed Shaymin's check to the target form-revert command. All twelve script entry offsets now match the target; member 1068 is 460 bytes in both builds.
+- One opcode byte still differs at member offset 292: target `0x031C`, rebuilt `0x031E`. The target ARM9 also differs from the upstream build, so this command-table difference needs runtime validation before claiming equivalent dispatch.
+- Full US Rev 0 ROM build succeeded; SHA-1: `e76e05f7d3e671052ad649382f59a2bb47a8c75a`. Fresh changed-NARC identity remains 6,352/6,492 (**97.84%**), with 140 valid mismatches and 32 invalid/unavailable target members excluded.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; the reference is US Rev 1 and this build is US Rev 0. Emulator behavior and save compatibility remain unverified. Audit: `.toolchain/tmp/narc-coverage-after-floaroma-town.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-floaroma-town.json`.

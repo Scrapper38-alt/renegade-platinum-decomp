@@ -13,6 +13,7 @@
     ScriptEntry FloaromaTown_SignboardFlowerShop
     ScriptEntry FloaromaTown_SignboardFloaromaMeadow
     ScriptEntry FloaromaTown_Beauty
+    ScriptEntry FloaromaTown_FlyingClub
     ScriptEntryEnd
 
 FloaromaTown_OnTransition:
@@ -33,16 +34,6 @@ FloaromaTown_Grunts:
     ReleaseAll
     End
 
-    .balign 4, 0
-FloaromaTown_Movement_WalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-FloaromaTown_Movement_WalkOnSpotWest:
-    WalkOnSpotNormalWest
-    EndMovement
-
 FloaromaTown_SchoolKidM:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -56,19 +47,6 @@ FloaromaTown_SchoolKidM:
     CloseMessage
     ReleaseAll
     End
-
-FloaromaTown_OddlyPleasantMood:
-    Message FloaromaTown_Text_OddlyPleasantMood
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-    .balign 4, 0
-FloaromaTown_Movement_SchoolKidMFaceNorth:
-    FaceNorth
-    Delay8 3
-    EndMovement
 
 FloaromaTown_LassWest:
     NPCMessage FloaromaTown_Text_ISimplyLoveItHere
@@ -102,7 +80,7 @@ FloaromaTown_Beauty:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    FindPartySlotWithFatefulEncounterSpecies VAR_RESULT, SPECIES_SHAYMIN
+    TryRevertPokemonForm VAR_RESULT, SPECIES_SHAYMIN
     GoToIfEq VAR_RESULT, 0xFF, FloaromaTown_DoYouKnowGracideaFlowers
     CheckPartyHasSpecies VAR_RESULT, SPECIES_SHAYMIN
     GoToIfEq VAR_RESULT, FALSE, FloaromaTown_DoYouKnowGracideaFlowers
@@ -116,20 +94,51 @@ FloaromaTown_Beauty:
     ReleaseAll
     End
 
+FloaromaTown_FlyingClub:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message FloaromaTown_Text_Imported_015
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+FloaromaTown_OddlyPleasantMood:
+    Message FloaromaTown_Text_OddlyPleasantMood
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 FloaromaTown_DoYouKnowGracideaFlowers:
     Message FloaromaTown_Text_DoYouKnowGracideaFlowers
     GoTo FloaromaTown_BeautyEnd
-    End
 
 FloaromaTown_GracideaFlowersBeenAroundLongTime:
     Message FloaromaTown_Text_GracideaFlowersBeenAroundLongTime
     GoTo FloaromaTown_BeautyEnd
-    End
 
 FloaromaTown_BeautyEnd:
     WaitButton
     CloseMessage
     ReleaseAll
     End
+
+    .balign 4, 0
+FloaromaTown_Movement_WalkOnSpotEast:
+    WalkOnSpotNormalEast
+    EndMovement
+
+    .balign 4, 0
+FloaromaTown_Movement_WalkOnSpotWest:
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
+FloaromaTown_Movement_SchoolKidMFaceNorth:
+    FaceNorth
+    Delay8 3
+    EndMovement
 
     .balign 4, 0

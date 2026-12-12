@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "e0b72cbe574e33801a7459f24aedc0329948f2ab",
-      "build": "Latest full US Rev 0 build succeeded after Team Galactic Eterna Building 1F script member 79 became byte-identical to target."
+      "sha1": "e76e05f7d3e671052ad649382f59a2bb47a8c75a",
+      "build": "Latest full US Rev 0 build succeeded after Floaroma Town script member 1068 was reconstructed; one opcode byte still differs from target."
     }
   },
   "categories": [
@@ -520,23 +520,23 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "e0b72cbe574e33801a7459f24aedc0329948f2ab",
+    "rom_sha1": "e76e05f7d3e671052ad649382f59a2bb47a8c75a",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-eterna-galactic-1f.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-floaroma-town.json",
     "compared_members": 6492,
     "matched_members": 6352,
     "mismatched_members": 140,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 97.84,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-eterna-galactic-1f.json",
-    "note": "Successful full US Rev 0 build after exact Team Galactic Eterna Building 1F script reconstruction. Scoped changed-NARC identity is 6352/6492 (97.84%); whole ROM remains non-identical."
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-floaroma-town.json",
+    "note": "Successful full US Rev 0 build after Floaroma Town script reconstruction. Scoped changed-NARC identity remains 6352/6492 (97.84%); member 1068 differs by one command opcode byte and whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Team Galactic Eterna Building 1F script reconstruction.",
+    "scope": "Fresh full-ROM extraction and three-way member audit after Floaroma Town script reconstruction.",
     "matched_members": 6352,
     "target_changed_members_compared": 6492,
     "percent": 97.84,
@@ -2884,5 +2884,27 @@
     "save_compatibility_tested": false,
     "narc_audit": ".toolchain/tmp/narc-coverage-after-eterna-galactic-1f.json",
     "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-eterna-galactic-1f.json"
+  },
+  "latest_floaroma_town_script_reconstruction": {
+    "script_source": "res/field/maps/floaroma_town/scripts.s",
+    "narc_member": 1068,
+    "target_member_bytes": 460,
+    "rebuilt_member_bytes": 460,
+    "member_byte_identical": false,
+    "entry_offsets_match": true,
+    "differing_offset": 292,
+    "target_opcode": "0x031C",
+    "rebuilt_opcode": "0x031E",
+    "full_rom_sha1": "e76e05f7d3e671052ad649382f59a2bb47a8c75a",
+    "narc_identity": {
+      "matched": 6352,
+      "comparable": 6492,
+      "percent": 97.84,
+      "mismatches": 140
+    },
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-floaroma-town.json",
+    "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-floaroma-town.json"
   }
 }

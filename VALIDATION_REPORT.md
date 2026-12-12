@@ -2,10 +2,10 @@
 
 ## Current status
 
-- Latest full US Rev 0 build after exact reconstruction of Stark Mountain Room 2 script member 285: SHA-1 `6c52573d0aaf40167ed1601b19499866418bf24b`. Fresh changed-NARC audit: 6,388/6,492 (**98.40%**); 104 valid members differ and 32 unavailable target entries are excluded. Stark Mountain member 285 matches all 548 target bytes; Oreburgh Reporter member 53 remains exact at 1,054 bytes.
-- This percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still has 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-stark-mountain-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-stark-mountain-exact.json`.
+- Latest full US Rev 0 build after exact reconstruction of Pokémon Mansion Maid’s Room script member 455: SHA-1 `a0eeab37efd3c4784742bba394a97dc0f06d5bdb`. Fresh changed-NARC audit: 6,389/6,492 (**98.41%**); 103 valid members differ and 32 unavailable target entries are excluded. Member 455 matches all 361 target bytes; Stark Mountain member 285 remains exact at 548 bytes; Oreburgh Reporter member 53 remains exact at 1,054 bytes.
+- This percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still has 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-maids-room-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-maids-room-exact.json`.
 
-- The current US Rev 0 ROM builds successfully; SHA-1: `6c52573d0aaf40167ed1601b19499866418bf24b`. The Renegade reference is US Rev 1, SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain untested.
+- The current US Rev 0 ROM builds successfully; SHA-1: `a0eeab37efd3c4784742bba394a97dc0f06d5bdb`. The Renegade reference is US Rev 1, SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain untested.
 - Focused validation: `verify_honey_trees.py` reports 20/20 checked honey trees match reference values and built triggers.
 
 ## Latest implementation audit
@@ -1153,3 +1153,16 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Fresh changed-NARC identity: **6,388/6,492 (98.40%)**; 104 valid members differ and 32 unavailable target entries are excluded.
 - Stark Mountain Room 2 script member 285 matches all 548 target bytes, including all six entry pointers and movement data. Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; runtime and save compatibility are untested.
 - Audits: `.toolchain/tmp/narc-coverage-after-stark-mountain-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-stark-mountain-exact.json`.
+
+
+## Latest full-ROM validation: Pokémon Mansion Maid’s Room exact script
+
+- Full US Rev 0 build succeeded; SHA-1: `a0eeab37efd3c4784742bba394a97dc0f06d5bdb`.
+- Fresh changed-NARC identity: **6,389/6,492 (98.41%)**; 103 valid members differ and 32 unavailable target entries are excluded.
+- Pokémon Mansion Maid’s Room script member 455 matches all 361 target bytes. Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; runtime and save compatibility are untested.
+- Audits: `.toolchain/tmp/narc-coverage-after-maids-room-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-maids-room-exact.json`.
+
+
+## Pokémon Mansion Maid’s Room
+
+Script NARC member 455 matches all 361 target bytes, including the eight entry pointers, duplicate freed-maid dialogue block, bed rest branch, target maid dialogue references, and Jigglypuff cry sequence. The event roster member 355 is unchanged and was already byte-identical. Runtime behavior remains untested. Latest ROM SHA-1: `a0eeab37efd3c4784742bba394a97dc0f06d5bdb`.

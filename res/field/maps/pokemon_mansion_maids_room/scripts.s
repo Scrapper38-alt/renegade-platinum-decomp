@@ -27,19 +27,6 @@ PokemonMansionMaidsRoom_MaidMiddle:
     ReleaseAll
     End
 
-PokemonMansionMaidsRoom_BagIsFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
-    End
-
-PokemonMansionMaidsRoom_TrainerThatPokemonLove:
-    Message PokemonMansionMaidsRoom_Text_TrainerThatPokemonLove
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 PokemonMansionMaidsRoom_MaidEast:
     NPCMessage PokemonMansionMaidsRoom_Text_ImNotLoafing
     End
@@ -51,6 +38,51 @@ PokemonMansionMaidsRoom_Bed:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, PokemonMansionMaidsRoom_Rest
     GoTo PokemonMansionMaidsRoom_BedEnd
+
+PokemonMansionMaidsRoom_FreedMaidDuplicate:
+    NPCMessage PokemonMansionMaidsRoom_Text_Imported_006
+    End
+
+PokemonMansionMaidsRoom_FreedMaid:
+    NPCMessage PokemonMansionMaidsRoom_Text_Imported_006
+    End
+
+PokemonMansionMaidsRoom_StressedMaid:
+    NPCMessage PokemonMansionMaidsRoom_Text_Imported_007
+    End
+
+PokemonMansionMaidsRoom_Dummy6:
+    NPCMessage PokemonMansionMaidsRoom_Text_Imported_007
+    End
+
+PokemonMansionMaidsRoom_Jigglypuff:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    WaitSE SE_CONFIRM_sseq_3
+    PlayCry SPECIES_JIGGLYPUFF
+    Message PokemonMansionMaidsRoom_Text_Imported_008
+    WaitCry
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PokemonMansionMaidsRoom_FreedLady:
+    NPCMessage PokemonMansionMaidsRoom_Text_Imported_009
+    End
+
+PokemonMansionMaidsRoom_TrainerThatPokemonLove:
+    Message PokemonMansionMaidsRoom_Text_TrainerThatPokemonLove
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PokemonMansionMaidsRoom_BagIsFull:
+    CallCommonScript CommonScript_BagIsFull
+    CloseMessage
+    ReleaseAll
     End
 
 PokemonMansionMaidsRoom_Rest:
@@ -75,31 +107,3 @@ PokemonMansionMaidsRoom_BedEnd:
     CloseMessage
     ReleaseAll
     End
-
-PokemonMansionMaidsRoom_FreedMaid:
-    NPCMessage PokemonMansionMaidsRoom_Text_Imported_007
-    End
-
-PokemonMansionMaidsRoom_StressedMaid:
-    NPCMessage PokemonMansionMaidsRoom_Text_Imported_009
-    End
-
-PokemonMansionMaidsRoom_Dummy6:
-    End
-
-PokemonMansionMaidsRoom_Jigglypuff:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    PlayCry SPECIES_JIGGLYPUFF
-    WaitCry
-    Message PokemonMansionMaidsRoom_Text_Imported_008
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-PokemonMansionMaidsRoom_FreedLady:
-    NPCMessage PokemonMansionMaidsRoom_Text_Imported_006
-    End
-
-    .balign 4, 0

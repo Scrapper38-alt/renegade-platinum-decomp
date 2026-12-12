@@ -945,3 +945,8 @@ Champion Room script NARC member 196 matches all 424 target bytes. The first Cyn
 ## Stark Mountain Room 2
 
 Script NARC member 285 matches all 548 target bytes. Buck's follow, departure, and room-transition handlers, entry pointers, and movement routines follow the target layout. Runtime behavior remains untested. Latest ROM SHA-1: `6c52573d0aaf40167ed1601b19499866418bf24b`.
+
+
+## Pokémon Mansion Maid’s Room
+
+Script NARC member 455 matches all 361 target bytes, including target handler order, duplicated freed-maid dialogue, party-healing bed flow, and Jigglypuff sound sequence. Event member 355 matches the target byte-for-byte. Runtime behavior remains untested. Latest ROM SHA-1: `a0eeab37efd3c4784742bba394a97dc0f06d5bdb`.

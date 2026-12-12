@@ -1,3 +1,9 @@
+## Latest batch: Pokémon Mansion Maid’s Room exact script reconstruction
+
+- Matched the eight entry pointers and script member 455 to the target, including the duplicated freed-maid dialogue, target dialogue IDs, bed helpers, bag-full helper, and Jigglypuff sound sequence. Member 455 matches all **361/361 bytes**.
+- Full US Rev 0 ROM build succeeded; SHA-1: `a0eeab37efd3c4784742bba394a97dc0f06d5bdb`. Fresh changed-NARC identity is **6,389/6,492 (98.41%)**; 103 valid members differ and 32 unavailable target entries are excluded. This measures comparable target-changed NARC payloads only, not whole-ROM identity or total game completion.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, target is US Rev 1 and build is US Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-maids-room-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-maids-room-exact.json`.
+
 ## Latest batch: Stark Mountain Room 2 exact script reconstruction
 
 - Reordered Buck's event handlers and movement routines, removed unused movement blocks and unreachable terminators, and matched all six entry pointers to target offsets. Script NARC member 285 now matches all **548/548 bytes**.

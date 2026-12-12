@@ -47,6 +47,27 @@ VeilstoneCitySouthwestHouse_Beauty:
     CallCommonScript CommonScript_ObtainAccessory
     GoTo VeilstoneCitySouthwestHouse_DropByAgainTomorrow
 
+VeilstoneCitySouthwestHouse_Youngster:
+    NPCMessage VeilstoneCitySouthwestHouse_Text_MyInLawIsScarfGuy
+    End
+
+VeilstoneCitySouthwestHouse_Pachirisu:
+    PokemonCryAndMessage SPECIES_PACHIRISU, VeilstoneCitySouthwestHouse_Text_PachirisuCry
+    End
+
+    .balign 4, 0
+
+VeilstoneCitySouthwestHouse_FightingMaster:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet 0x08E1, VeilstoneCitySouthwestHouse_FightingMasterPostBattle
+    Message VeilstoneCitySouthwestHouse_Text_Imported_011
+    GetPartyCount VAR_RESULT
+    CompareVarToValue VAR_RESULT, 1
+    GoToIfEq VAR_RESULT, 1, VeilstoneCitySouthwestHouse_FightingMasterCheckType
+    GoTo VeilstoneCitySouthwestHouse_FightingMasterInvalidTeam
+
 VeilstoneCitySouthwestHouse_ComeBackTomorrow:
     Message VeilstoneCitySouthwestHouse_Text_ComeBackTomorrow
     WaitButton
@@ -75,24 +96,14 @@ VeilstoneCitySouthwestHouse_DropByAgainTomorrow:
     ReleaseAll
     End
 
-VeilstoneCitySouthwestHouse_Youngster:
-    NPCMessage VeilstoneCitySouthwestHouse_Text_MyInLawIsScarfGuy
+VeilstoneCitySouthwestHouse_FightingMasterPostBattle:
+    Message VeilstoneCitySouthwestHouse_Text_Imported_017
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
-VeilstoneCitySouthwestHouse_Pachirisu:
-    PokemonCryAndMessage SPECIES_PACHIRISU, VeilstoneCitySouthwestHouse_Text_PachirisuCry
-    End
-
-    .balign 4, 0
-
-VeilstoneCitySouthwestHouse_FightingMaster:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfSet 0x08E1, VeilstoneCitySouthwestHouse_FightingMasterPostBattle
-    Message VeilstoneCitySouthwestHouse_Text_Imported_011
-    GetPartyCount VAR_RESULT
-    GoToIfNe VAR_RESULT, 1, VeilstoneCitySouthwestHouse_FightingMasterInvalidTeam
+VeilstoneCitySouthwestHouse_FightingMasterCheckType:
     GetPartyMonType VAR_0x8004, VAR_0x8005, 0
     GoToIfEq VAR_0x8004, TYPE_FIGHTING, VeilstoneCitySouthwestHouse_FightingMasterReady
     GoToIfEq VAR_0x8005, TYPE_FIGHTING, VeilstoneCitySouthwestHouse_FightingMasterReady
@@ -123,13 +134,6 @@ VeilstoneCitySouthwestHouse_FightingMasterReady:
 
 VeilstoneCitySouthwestHouse_FightingMasterDecline:
     Message VeilstoneCitySouthwestHouse_Text_Imported_018
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-VeilstoneCitySouthwestHouse_FightingMasterPostBattle:
-    Message VeilstoneCitySouthwestHouse_Text_Imported_017
     WaitButton
     CloseMessage
     ReleaseAll

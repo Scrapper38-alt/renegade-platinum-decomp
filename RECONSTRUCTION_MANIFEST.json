@@ -2906,5 +2906,23 @@
     "save_compatibility_tested": false,
     "narc_audit": ".toolchain/tmp/narc-coverage-after-floaroma-town.json",
     "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-floaroma-town.json"
+  },
+  "latest_veilstone_city_southwest_house_script_layout": {
+    "script_source": "res/field/maps/veilstone_city_southwest_house/scripts.s",
+    "narc_member": 154,
+    "target_member_bytes": 563,
+    "rebuilt_member_bytes": 536,
+    "member_byte_identical": false,
+    "full_rom_sha1": "6b0985add3d31d1a62dfffcecc1b981421089c2f",
+    "narc_identity": {
+      "matched": 6352,
+      "comparable": 6492,
+      "percent": 97.84,
+      "mismatches": 140
+    },
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-veilstone-southwest-black-belt.json",
+    "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-veilstone-southwest-black-belt.json"
   }
 }

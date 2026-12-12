@@ -8,7 +8,7 @@
 
 ## Latest diagnostic tooling
 
-The script-member audit now reports target and rebuilt `ScriptEntry` offsets alongside byte differences. Its fresh report still finds 131/215 changed script members exact (60.93%); the overall comparable changed-NARC payload metric remains 6,408/6,492 (98.71%). This tooling change did not alter or rebuild ROM content. For example, Victory Road 1F member 267 remains incomplete at 412 target bytes vs. 208 rebuilt bytes. Report: `.toolchain/tmp/script-diagnostics-entry-offsets.json`.
+The script-member audit now resolves the relative `ScriptEntry` pointers to target and rebuilt member offsets, alongside byte differences. Its fresh report still finds 131/215 changed script members exact (60.93%); the overall comparable changed-NARC payload metric remains 6,408/6,492 (98.71%). This tooling change did not alter or rebuild ROM content. For example, Victory Road 1F member 267 remains incomplete at 412 target bytes vs. 208 rebuilt bytes. Report: `.toolchain/tmp/script-diagnostics-entry-offsets.json`.
 
 ## Latest implementation audit
 

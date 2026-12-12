@@ -2055,23 +2055,23 @@
     "runtime_verified": false,
     "summary": "Matched Victory Road 1F event data and added the Route 224 Collector, coordinate trigger and two healing Nurses; the map script remains partially reconstructed.",
     "script_target_entry_offsets": [
-      "0x12",
-      "0x35",
-      "0x60",
-      "0x6F",
-      "0xD3"
+      "0x16",
+      "0x3D",
+      "0x6C",
+      "0x7F",
+      "0xE7"
     ],
     "script_rebuilt_entry_offsets": [
-      "0x12",
-      "0x35",
-      "0x62",
-      "0x71",
-      "0x84"
+      "0x16",
+      "0x3D",
+      "0x6E",
+      "0x81",
+      "0x98"
     ],
     "script_followup_audit": {
       "tool": "tools/renegade/audit_script_members.py",
       "report": ".toolchain/tmp/script-diagnostics-entry-offsets.json",
-      "summary": "Added target and rebuilt ScriptEntry offset arrays to mismatch diagnostics. Victory Road 1F remains 412 target bytes vs 208 rebuilt bytes; its coordinate-trigger movement handlers and helper layout are still incomplete."
+      "summary": "ScriptEntry relative displacements are resolved to absolute offsets in the member. Victory Road 1F remains 412 target bytes vs 208 rebuilt bytes; its coordinate-trigger movement handlers and helper layout are still incomplete."
     }
   },
   "latest_fullmoon_latias_latios_batch": {
@@ -3693,18 +3693,18 @@
       "target_bytes": 412,
       "rebuilt_bytes": 208,
       "target_entry_offsets": [
-        "0x12",
-        "0x35",
-        "0x60",
-        "0x6F",
-        "0xD3"
+        "0x16",
+        "0x3D",
+        "0x6C",
+        "0x7F",
+        "0xE7"
       ],
       "rebuilt_entry_offsets": [
-        "0x12",
-        "0x35",
-        "0x62",
-        "0x71",
-        "0x84"
+        "0x16",
+        "0x3D",
+        "0x6E",
+        "0x81",
+        "0x98"
       ]
     }
   }

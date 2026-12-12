@@ -74,7 +74,12 @@ def read_script_entry_offsets(name: str | None, member: bytes, source_root: Path
     count = len(re.findall(r"^\s*ScriptEntry\s+[A-Za-z_][A-Za-z0-9_]*", source, re.M))
     if count == 0 or count * 4 > len(member):
         return None
-    return list(struct.unpack_from(f"<{count}I", member))
+    offsets = []
+    for index in range(count):
+        pointer_position = index * 4
+        relative_offset = struct.unpack_from("<i", member, pointer_position)[0]
+        offsets.append(pointer_position + 4 + relative_offset)
+    return offsets
 
 
 def main() -> None:

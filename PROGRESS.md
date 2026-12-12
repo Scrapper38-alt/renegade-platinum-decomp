@@ -1,7 +1,7 @@
 ## Latest audit-tool batch: script entry offsets
 
 - Extended `tools/renegade/audit_script_members.py` to include target and rebuilt `ScriptEntry` offsets for mismatched map scripts. The script archive remains 131/215 exact (**60.93%**); the overall changed-NARC payload metric remains **6,408/6,492 (98.71%)**. This changed diagnostics only; no ROM content changed.
-- The report confirms Victory Road 1F member 267 is still 412 target bytes vs. 208 rebuilt bytes, with entry offsets `[0x12, 0x35, 0x60, 0x6F, 0xD3]` vs. `[0x12, 0x35, 0x62, 0x71, 0x84]`. Its coordinate-trigger movement flow is not yet reconstructed. Report: `.toolchain/tmp/script-diagnostics-entry-offsets.json`.
+- The report confirms Victory Road 1F member 267 is still 412 target bytes vs. 208 rebuilt bytes, with resolved entry offsets `[0x16, 0x3D, 0x6C, 0x7F, 0xE7]` vs. `[0x16, 0x3D, 0x6E, 0x81, 0x98]`. Its coordinate-trigger movement flow is not yet reconstructed. Offsets resolve the relative values written by `ScriptEntry`. Report: `.toolchain/tmp/script-diagnostics-entry-offsets.json`.
 
 ## Latest game-content batch: Veilstone Store elevator
 

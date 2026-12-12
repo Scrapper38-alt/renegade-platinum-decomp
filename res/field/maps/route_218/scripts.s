@@ -21,7 +21,13 @@ Route218_ArrowSignpostJubilifeCity:
     End
 
 Route218_Guitarist:
-    EventMessage Route218_Text_ClefairyCuterNow
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    SetFlag 0x2532
+    Message Route218_Text_ClefairyCuterNow
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 Route218_Fisherman:
@@ -63,8 +69,6 @@ Route218_Pikachu:
     CloseMessage
     ReleaseAll
     End
-
-    .balign 4, 0
 
 RenegadeHoneyTree_route_218:
     PlaySE SE_CONFIRM_sseq_3
@@ -122,8 +126,8 @@ Route218_HoneyTreeSpecies:
     SetVar VAR_0x8004, SPECIES_FORRETRESS
     GoToIfEq VAR_RESULT, 8, Route218_HoneyTreeSpecies_Return
     SetVar VAR_0x8004, SPECIES_HERACROSS
-Route218_HoneyTreeSpecies_Return:
     Return
+Route218_HoneyTreeSpecies_Return:
     Return
 
 RenegadeHoneyTree_route_218_Blackout:

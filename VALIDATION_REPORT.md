@@ -2,12 +2,15 @@
 
 ## Current status
 
-- Latest full US Rev 0 build after the Route 226 Wyver/Edmund script reconstruction: SHA-1 `6a685e7b4b1e6ff550a27b0b1508f9b92926c8a6`. Changed-NARC identity is 6,371/6,492 (**98.14%**); 121 comparable members differ and 32 malformed/unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Route 226 script member 1121 matches all 423 target bytes. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; runtime and save compatibility remain unverified.
+- Latest full US Rev 0 build after the Route 218 script reconstruction: SHA-1 `6524c03ddf2cdf334b3ca194b30723b94d7ac422`. Changed-NARC identity is 6,372/6,492 (**98.15%**); 120 comparable members differ and 32 malformed/unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Route 218 script member 474 matches all 528 target bytes. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; runtime and save compatibility remain unverified.
 
-- The current US Rev 0 ROM builds successfully; SHA-1: `6a685e7b4b1e6ff550a27b0b1508f9b92926c8a6`. The Renegade reference is US Rev 1, SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain untested.
+
+- The current US Rev 0 ROM builds successfully; SHA-1: `6524c03ddf2cdf334b3ca194b30723b94d7ac422`. The Renegade reference is US Rev 1, SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain untested.
 - Focused validation: `verify_honey_trees.py` reports 20/20 checked honey trees match reference values and built triggers. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-grand-lake-hotel-exact.json` and `.toolchain/tmp/narc-coverage-after-grand-lake-hotel-exact.json`.
 
 ## Latest implementation audit
+
+- Route 218 script member 474 matches all 528 target bytes. The target Guitarist flag, honey-tree script alignment, and shared species-helper return offset match byte-for-byte. Build SHA-1: `6524c03ddf2cdf334b3ca194b30723b94d7ac422`; changed-NARC identity: **6,372/6,492 (98.15%)**. Whole-ROM comparison remains 20 changed paths and 304 changed FAT entries. Runtime and save compatibility remain untested.
 
 - Route 226 script member 1121 matches all 423 target bytes. Wyver’s prompt, trainer flag `0x08CA`, post-battle badge sequence and Edmund’s party gate/reward/loss flow match the target script layout. Build SHA-1: `6a685e7b4b1e6ff550a27b0b1508f9b92926c8a6`; changed-NARC identity: **6,371/6,492 (98.14%)**. Whole-ROM comparison remains 20 changed paths and 304 changed FAT entries. Runtime and save compatibility remain untested.
 

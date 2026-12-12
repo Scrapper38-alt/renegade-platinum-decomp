@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Latest full US Rev 0 build after the Route 226 Wyver/Edmund script reconstruction: SHA-1 `6a685e7b4b1e6ff550a27b0b1508f9b92926c8a6`. Changed-NARC identity is 6,371/6,492 (**98.14%**); 121 comparable members differ and 32 malformed/unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Route 226 script member 1121 matches all 423 target bytes. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; runtime and save compatibility remain unverified. Reports: `.toolchain/tmp/narc-coverage-after-route226-final.json` and `.toolchain/tmp/target-vs-current-fullrom-after-route226-final.json`.
+Latest full US Rev 0 build after the Route 218 script reconstruction: SHA-1 `6524c03ddf2cdf334b3ca194b30723b94d7ac422`. Changed-NARC identity is 6,372/6,492 (**98.15%**); 120 comparable members differ and 32 malformed/unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Route 218 script member 474 matches all 528 target bytes. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; runtime and save compatibility remain unverified. Reports: `.toolchain/tmp/narc-coverage-after-route218-final.json` and `.toolchain/tmp/target-vs-current-fullrom-after-route218-final.json`.
 
 ## Fullmoon Island Latias/Latios event
 
@@ -922,3 +922,9 @@ The newest successful US Rev 0 build is SHA-1 `976f8a2a10b7376a7176e38efc3310ac9
 
 - Rebuilt the Wyver badge challenge and Edmund Fire-type challenge using the target’s direct flag checks, prompt and dialogue order, trainer setup, Flame Plate reward item ID, and post-loss behavior. Script member 1121 matches all **423/423 bytes**.
 - Full US Rev 0 build SHA-1: `6a685e7b4b1e6ff550a27b0b1508f9b92926c8a6`. Changed-NARC identity is **6,371/6,492 (98.14%)**, with 121 mismatches and 32 invalid/unavailable target entries excluded. Whole-ROM comparison still reports 20 changed paths and 304 changed FAT entries. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route226-final.json`, `.toolchain/tmp/target-vs-current-fullrom-after-route226-final.json`.
+
+
+## Route 218 Guitarist and Honey Tree exact script reconstruction
+
+- Added the target `0x2532` flag to the Guitarist dialogue, aligned the Honey Tree entry offset, and moved the shared species-helper return label to the target destination. Script member 474 matches all **528/528 bytes**.
+- Full US Rev 0 build SHA-1: `6524c03ddf2cdf334b3ca194b30723b94d7ac422`. Changed-NARC identity is **6,372/6,492 (98.15%)**, with 120 mismatches and 32 invalid/unavailable target entries excluded. Whole-ROM comparison still reports 20 changed paths and 304 changed FAT entries. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-route218-final.json`, `.toolchain/tmp/target-vs-current-fullrom-after-route218-final.json`.

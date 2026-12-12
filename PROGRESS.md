@@ -1,3 +1,8 @@
+## Latest batch: Route 218 Guitarist flag and Honey Tree script
+
+- Added the target `0x2532` flag to the Guitarist dialogue, aligned the Route 218 Honey Tree entry to its target byte position, and corrected the species-helper return destination. Script NARC member 474 now matches **528/528 bytes**.
+- Full US Rev 0 build SHA-1: `6524c03ddf2cdf334b3ca194b30723b94d7ac422`. Fresh changed-NARC identity is **6,372/6,492 (98.15%)**, with 120 mismatches and 32 invalid/unavailable target entries excluded. This remains a scoped NARC payload metric, not overall completion or whole-ROM identity. Whole-ROM comparison reports 20 changed paths and 304 changed FAT entries; runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-route218-final.json`, `.toolchain/tmp/target-vs-current-fullrom-after-route218-final.json`.
+
 ## Latest batch: Route 226 Wyver and Edmund scripts
 
 - Rebuilt both trainer encounters from the reference command flow: Wyver’s invitation, Fang Badge dialogue/fanfare and flag handling; Edmund’s Fire-type party gate, Flame Plate reward, repeat dialogue and loss recovery. Script NARC member 1121 matches all **423/423 bytes**.

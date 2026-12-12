@@ -1262,10 +1262,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 ## Floaroma Town script reconstruction
 
-- Restored the target's twelfth script entry for the Flying Club dialogue, reordered the school-kid and Beauty helper paths, moved all movement data to the target tail order, and changed Shaymin's check to the target form-revert command. All twelve script entry offsets now match the target; member 1068 is 460 bytes in both builds.
-- One opcode byte still differs at member offset 292: target `0x031C`, rebuilt `0x031E`. The target ARM9 also differs from the upstream build, so this command-table difference needs runtime validation before claiming equivalent dispatch.
-- Full US Rev 0 ROM build succeeded; SHA-1: `e76e05f7d3e671052ad649382f59a2bb47a8c75a`. Fresh changed-NARC identity remains 6,352/6,492 (**97.84%**), with 140 valid mismatches and 32 invalid/unavailable target members excluded.
-- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; the reference is US Rev 1 and this build is US Rev 0. Emulator behavior and save compatibility remain unverified. Audit: `.toolchain/tmp/narc-coverage-after-floaroma-town.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-floaroma-town.json`.
+- Restored the target's twelfth script entry for the Flying Club dialogue, reordered the school-kid and Beauty helper paths, moved all movement data to the target tail order, and changed Shaymin's test to `FindPartySlotWithFatefulEncounterSpecies`. The ARM9 command table and target bytecode confirm the test returns the party slot of a fateful Shaymin or `0xFF`. Script member 1068 now matches all 460 target bytes.
+- Full US Rev 0 ROM build succeeded; SHA-1: `0b462896ff3bc40a3f7e980140f79054f3f277f1`. Fresh changed-NARC identity is 6,354/6,492 (**97.87%**), with 138 valid mismatches and 32 invalid/unavailable target members excluded.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; the reference is US Rev 1 and this build is US Rev 0. Emulator behavior and save compatibility remain unverified. Audit: `.toolchain/tmp/narc-coverage-after-floaroma-dispatch-fix.json`; comparison: `.toolchain/tmp/target-vs-current-fullrom-after-floaroma-dispatch-fix.json`.
 
 
 ## Veilstone City Southwest House script layout

@@ -80,7 +80,7 @@ FloaromaTown_Beauty:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    TryRevertPokemonForm VAR_RESULT, SPECIES_SHAYMIN
+    FindPartySlotWithFatefulEncounterSpecies VAR_RESULT, SPECIES_SHAYMIN
     GoToIfEq VAR_RESULT, 0xFF, FloaromaTown_DoYouKnowGracideaFlowers
     CheckPartyHasSpecies VAR_RESULT, SPECIES_SHAYMIN
     GoToIfEq VAR_RESULT, FALSE, FloaromaTown_DoYouKnowGracideaFlowers

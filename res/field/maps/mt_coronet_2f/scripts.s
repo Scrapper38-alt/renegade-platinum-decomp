@@ -48,6 +48,17 @@ MtCoronet2F_CoordEvent_Looker:
     ReleaseAll
     End
 
+MtCoronet2F_Looker:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfUnset FLAG_RECEIVED_MT_CORONET_2F_BLACK_FLUTE, MtCoronet2F_TryAgainGiveBlackFlute
+    Message MtCoronet2F_Text_YouMustStopTeamGalactic
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 MtCoronet2F_YouMustStopTeamGalactic:
     SetFlag FLAG_RECEIVED_MT_CORONET_2F_BLACK_FLUTE
     Message MtCoronet2F_Text_YouMustStopTeamGalactic
@@ -84,6 +95,21 @@ MtCoronet2F_LookerWalkToPlayerZ26:
     ApplyMovement LOCALID_PLAYER, MtCoronet2F_Movement_PlayerFaceLooker
     WaitMovement
     Return
+
+MtCoronet2F_TryAgainGiveBlackFlute:
+    Message MtCoronet2F_Text_AllICanDoIsGiveThis
+    SetVar VAR_0x8004, ITEM_BLACK_FLUTE
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, MtCoronet2F_BagIsFullAgain
+    CallCommonScript CommonScript_AddItemQuantity
+    Call MtCoronet2F_YouMustStopTeamGalactic
+    ReleaseAll
+    End
+
+MtCoronet2F_BagIsFullAgain:
+    Call MtCoronet2F_YourBagItIsFull
+    ReleaseAll
+    End
 
     .balign 4, 0
 MtCoronet2F_Movement_LookerNoticePlayer:
@@ -127,31 +153,5 @@ MtCoronet2F_Movement_PlayerFaceLooker:
     Delay8 4
     WalkOnSpotNormalEast
     EndMovement
-
-MtCoronet2F_Looker:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfUnset FLAG_RECEIVED_MT_CORONET_2F_BLACK_FLUTE, MtCoronet2F_TryAgainGiveBlackFlute
-    Message MtCoronet2F_Text_YouMustStopTeamGalactic
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-MtCoronet2F_TryAgainGiveBlackFlute:
-    Message MtCoronet2F_Text_AllICanDoIsGiveThis
-    SetVar VAR_0x8004, ITEM_BLACK_FLUTE
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, MtCoronet2F_BagIsFullAgain
-    CallCommonScript CommonScript_AddItemQuantity
-    Call MtCoronet2F_YouMustStopTeamGalactic
-    ReleaseAll
-    End
-
-MtCoronet2F_BagIsFullAgain:
-    Call MtCoronet2F_YourBagItIsFull
-    ReleaseAll
-    End
 
     .balign 4, 0

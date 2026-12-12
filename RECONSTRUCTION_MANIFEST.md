@@ -194,7 +194,11 @@ Added the Idol with the target TM85 check/consumption, Clefairy learning scene, 
 
 ## Latest scoped NARC audit
 
-The current build matches 6,341 of 6,492 valid shared NARC member indices changed in the target (97.67%). 32 of 6,524 target-changed indices were unavailable or invalid and excluded. The 151 remaining comparable mismatches are all in `fielddata/script/scr_seq.narc`. This does not measure overall game completion and excludes binaries, overlays, non-NARC assets, semantic equivalence, and runtime behavior. Full US Rev 0 ROM SHA-1: `e29155b48a3a46022ba350916ef49e3bbcf9b640`; whole-ROM diff remains 20 changed named paths and 304 changed FAT entries. Audit: `.toolchain/tmp/narc-coverage-after-cycle-shop.json`.
+The current build matches 6,342 of 6,492 valid shared NARC member indices changed in the target (97.69%). 32 of 6,524 target-changed indices were unavailable or invalid and excluded. The 150 remaining comparable mismatches are all in `fielddata/script/scr_seq.narc`. This does not measure overall game completion and excludes binaries, overlays, non-NARC assets, semantic equivalence, and runtime behavior. Full US Rev 0 ROM SHA-1: `f6e4b4535f9dfa0111cdcc4e08fd259d1149bb9e`; whole-ROM diff remains 20 changed named paths and 304 changed FAT entries. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet2f.json`.
+
+## Mt. Coronet 2F Looker script
+
+Moved the Looker entry and retry reward block to the target-relative offsets. Script member 224 matches the target byte-for-byte (504/504). The full US Rev 0 ROM builds; emulator behavior remains untested.
 
 ## Cycle Shop Pokéfan script
 

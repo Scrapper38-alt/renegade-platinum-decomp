@@ -1,3 +1,8 @@
+## Latest batch: Mt. Coronet 2F Looker script
+
+- Reordered Looker's entry and the shared reward/dialogue helpers to match the target's relative branch layout. Script NARC member 224 now matches all **504/504 bytes**.
+- Full US Rev 0 ROM build succeeded; SHA-1 `f6e4b4535f9dfa0111cdcc4e08fd259d1149bb9e`. Fresh changed-NARC identity is **6,342/6,492 (97.69%)**, with 150 valid mismatches and 32 unavailable/invalid target entries excluded. This remains a scoped NARC payload metric, not overall completion or whole-ROM identity. The ROM diff remains 20 changed named paths and 304 FAT entries; runtime remains untested. Audits: `.toolchain/tmp/narc-coverage-after-mt-coronet2f.json` and `.toolchain/tmp/target-vs-current-fullrom-after-mt-coronet2f.json`.
+
 ## Latest batch: Cycle Shop reference script
 
 - Reconstructed the target Pokéfan scene: close the first message, play the exclamation movement, show imported message 7, and award one Dawn Stone. Moved the manual and Galactic-dialogue helpers after the five entry scripts to match target control flow. Script NARC member 78 now matches all **218/218 bytes**.
@@ -196,7 +201,7 @@ Ergänzt die vier in der Referenz fehlenden Figuren (befreite Maid, gestresste M
 - Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
 - Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
 - Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `e29155b48a3a46022ba350916ef49e3bbcf9b640`; latest changed-NARC identity is 6,341/6,492 (97.67%), a scoped byte-identity metric, not total completion. There are 151 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-cycle-shop.json`.
+- Current full US Rev 0 ROM build SHA-1: `f6e4b4535f9dfa0111cdcc4e08fd259d1149bb9e`; latest changed-NARC identity is 6,342/6,492 (97.69%), a scoped byte-identity metric, not total completion. There are 150 valid member mismatches; 32 unavailable target entries are excluded. Audit: `.toolchain/tmp/narc-coverage-after-mt-coronet2f.json`.
 - Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
 - Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
 

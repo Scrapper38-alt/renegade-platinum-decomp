@@ -103,36 +103,10 @@ SnowpointTempleB5F_BlackOut:
     End
 
 SnowpointTempleB5F_Maylene:
-    GoToIfEq 0x4054, 0, SnowpointTempleB5F_MayleneBeforeHelp
-    NPCMessage SnowpointTempleB5F_Text_Imported_004
-    End
-
-SnowpointTempleB5F_MayleneBeforeHelp:
-    NPCMessage SnowpointTempleB5F_Text_Imported_006
     End
 
 SnowpointTempleB5F_Candice:
-    GoToIfSet FLAG_CAUGHT_REGIGIGAS, SnowpointTempleB5F_RegigigasRewardRetry
-    GoToIfEq 0x4054, 0, SnowpointTempleB5F_CandiceBeforeHelp
-    NPCMessage SnowpointTempleB5F_Text_Imported_005
     End
-
-SnowpointTempleB5F_CandiceBeforeHelp:
-    NPCMessage SnowpointTempleB5F_Text_Imported_007
-    End
-
-SnowpointTempleB5F_RegigigasRewardRetry:
-    CheckItem ITEM_HM08, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, SnowpointTempleB5F_RegigigasRewardDone
-    SetVar VAR_0x8004, ITEM_HM08
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SnowpointTempleB5F_RegigigasBagFull
-    Message SnowpointTempleB5F_Text_Imported_013
-    CallCommonScript CommonScript_AddItemQuantity
-    Message SnowpointTempleB5F_Text_Imported_014
-    WaitButton
-    CloseMessage
-    GoTo SnowpointTempleB5F_RegigigasRewardDone
 
 SnowpointTempleB5F_CoordEvent:
     GoToIfEq 0x4054, 1, SnowpointTempleB5F_CoordEventEnd

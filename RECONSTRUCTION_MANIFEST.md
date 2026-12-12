@@ -1,3 +1,7 @@
+## Latest Snowpoint Temple B5F correction
+
+Event member 272 matches the target byte-for-byte. The Maylene and Candice script slots each target `End`, so the extra dialogue and Candice's HM08 retry handler have been removed from the native source. Script member 317 is 476 bytes vs. 568 target bytes, and its entry pointers still differ; the target's coordinate-event movement/cutscene flow remains outstanding. Full US Rev 0 ROM SHA-1: `fe6ac3c087ad4e90aabb074037c7a05e2345432c`. Changed-NARC identity remains **6,403/6,492 (98.63%)**, with 89 valid mismatches and 32 unavailable target entries excluded. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-silent-npcs.json`.
+
 ## Latest exact script batch: Grand Lake Valor Lakefront Dray battle
 
 Grand Lake Valor Lakefront West House script member 419 now matches all 411 target bytes. Dray's encounter uses the target game-completed gate, repeat flag `0x08FC`, invitation and trainer battle flow, and sets the repeat flag after the target victory message. Full US Rev 0 ROM SHA-1: `deaf4f5920f43928bdaf0d9699b69d4f785778dd`. Changed-NARC identity is **6,402/6,492 (98.61%)**, with 90 valid mismatches and 32 unavailable target members excluded. Runtime and save compatibility remain untested.

@@ -1154,18 +1154,36 @@
       "upstream_enum_alias": "VAR_UNDERGROUND_ITEMS_GIVEN_AWAY"
     },
     "implemented_script_paths": [
-      "before/after NPC dialogue",
-      "yes/no help prompt",
-      "Regigigas battle",
-      "post-battle text",
-      "conditional HM08 gift",
-      "HM08 bag-full retry through Candice",
-      "target text when Regigigas is not caught",
-      "hide uncaught Regigigas until Hall of Fame and reset its awakened state"
+      "Maylene script entry is End, matching target",
+      "Candice script entry is End, matching target",
+      "Regigigas encounter and post-battle handling remain source-implemented but unverified",
+      "coordinate event has not yet been reconstructed to target movement/cutscene flow"
     ],
     "runtime_tested": false,
-    "rom_sha1": "a2d0f89965ac02ab0c51137c8a9aa0a769262986",
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-regigigas-elite-four-reset.json"
+    "rom_sha1": "fe6ac3c087ad4e90aabb074037c7a05e2345432c",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-snowpoint-silent-npcs.json",
+    "script_member_current_bytes": 476,
+    "script_member_target_bytes": 568,
+    "target_entry_pointers": [
+      "0x12",
+      "0x1B",
+      "0x70",
+      "0x6E",
+      "0x6C"
+    ],
+    "current_entry_pointers": [
+      "0x12",
+      "0x29",
+      "0x149",
+      "0x147",
+      "0x145"
+    ],
+    "removed_non_target_paths": [
+      "before/after NPC dialogue",
+      "HM08 retry through Candice"
+    ],
+    "coordinate_cutscene_matches_target": false,
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-snowpoint-silent-npcs.json"
   },
   "latest_eterna_condominiums_tm04_batch": {
     "map": "Eterna City Condominiums 4F",

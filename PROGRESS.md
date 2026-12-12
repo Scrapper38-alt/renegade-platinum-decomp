@@ -1463,3 +1463,10 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Compared the target and rebuilt `StartLegendaryBattle` command directly: target script member 291 specifies species 487 (Giratina) at level 70; the native source had level 47. Updated the native event to level 70.
 - Full US Rev 0 build succeeded; SHA-1: `786e16cb295d75579fef3a725b7f322a08d8bba8`. Member 291 remains non-identical (392 rebuilt bytes vs. 430 target bytes), so NARC identity is unchanged at **6,375/6,492 (98.20%)** with 117 mismatches and 32 unavailable target entries excluded. Other member layout/script differences still need reconstruction.
 - Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ and target is US Rev 1 while build is US Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-giratina-level70.json`, `.toolchain/tmp/target-vs-current-fullrom-after-giratina-level70.json`.
+
+
+## Turnback Cave Giratina handler layout
+
+- Reordered the six script handlers so the emitted `ScriptEntry` relative pointers now match the target exactly: `0x18`, `0x21`, `0x6A`, `0xB5`, `0x06`, `0xBE`. Giratina's battle level is 70.
+- Full US Rev 0 build succeeded; SHA-1: `22f01088d781ca8a0664cbb41a9fd8aca200c00c`. Script member 291 is still non-identical (392 rebuilt bytes vs. 430 target bytes), so NARC identity remains **6,375/6,492 (98.20%)** with 117 mismatches and 32 unavailable target entries excluded. Remaining differences are in helper layout/content.
+- Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ and target is US Rev 1 while build is US Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-giratina-layout.json`, `.toolchain/tmp/target-vs-current-fullrom-after-giratina-layout.json`.

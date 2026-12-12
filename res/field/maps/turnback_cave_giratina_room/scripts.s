@@ -18,12 +18,6 @@ TurnbackCaveGiratinaRoom_OnLoad:
     GoToIfSet FLAG_MAP_LOCAL_REMOVE_OBJECT, TurnbackCaveGiratinaRoom_RemoveGiratina
     End
 
-TurnbackCaveGiratinaRoom_RemoveGiratina:
-    SetFlag FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA
-    RemoveObject LOCALID_GIRATINA
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    End
-
 TurnbackCaveGiratinaRoom_Giratina:
     LockAll
     PlaySE SE_CONFIRM_sseq_3
@@ -39,6 +33,40 @@ TurnbackCaveGiratinaRoom_Giratina:
     CheckDidNotCapture VAR_RESULT
     GoToIfEq VAR_RESULT, TRUE, TurnbackCaveGiratinaRoom_DefeatedGiratina
     GoTo TurnbackCaveGiratinaRoom_CaughtGiratina
+    End
+
+TurnbackCaveGiratinaRoom_Item:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    GoToIfEq VAR_TURNBACK_CAVE_ROOMS_VISITED, 3, TurnbackCaveGiratinaRoom_SetItemReaperCloth
+    GoToIfLt VAR_TURNBACK_CAVE_ROOMS_VISITED, 15, TurnbackCaveGiratinaRoom_SetItemRareBone
+    SetVar VAR_0x8004, ITEM_STARDUST
+TurnbackCaveGiratinaRoom_GiveItem:
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, TurnbackCaveGiratinaRoom_BagIsFull
+    CallCommonScript CommonScript_AddItemQuantityNoLineFeed
+    CloseMessage
+    RemoveObject LOCALID_ITEM
+    ReleaseAll
+    End
+
+TurnbackCaveGiratinaRoom_Inscription:
+    EventMessage TurnbackCaveGiratinaRoom_Text_PlaceWhereWorldsOverlap
+    End
+
+TurnbackCaveGiratinaRoom_Portal:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    Message TurnbackCaveGiratinaRoom_Text_GoToDistortionWorld
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, TurnbackCaveGiratinaRoom_GoToDistortionWorld
+    GoTo TurnbackCaveGiratinaRoom_PortalEnd
+    End
+
+TurnbackCaveGiratinaRoom_RemoveGiratina:
+    SetFlag FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA
+    RemoveObject LOCALID_GIRATINA
+    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     End
 
 TurnbackCaveGiratinaRoom_CaughtGiratina:
@@ -60,21 +88,6 @@ TurnbackCaveGiratinaRoom_BlackOut:
     ReleaseAll
     End
 
-TurnbackCaveGiratinaRoom_Item:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    GoToIfEq VAR_TURNBACK_CAVE_ROOMS_VISITED, 3, TurnbackCaveGiratinaRoom_SetItemReaperCloth
-    GoToIfLt VAR_TURNBACK_CAVE_ROOMS_VISITED, 15, TurnbackCaveGiratinaRoom_SetItemRareBone
-    SetVar VAR_0x8004, ITEM_STARDUST
-TurnbackCaveGiratinaRoom_GiveItem:
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, TurnbackCaveGiratinaRoom_BagIsFull
-    CallCommonScript CommonScript_AddItemQuantityNoLineFeed
-    CloseMessage
-    RemoveObject LOCALID_ITEM
-    ReleaseAll
-    End
-
 TurnbackCaveGiratinaRoom_SetItemReaperCloth:
     SetVar VAR_0x8004, ITEM_REAPER_CLOTH
     GoTo TurnbackCaveGiratinaRoom_GiveItem
@@ -87,19 +100,6 @@ TurnbackCaveGiratinaRoom_BagIsFull:
     CallCommonScript CommonScript_BagIsFull
     CloseMessage
     ReleaseAll
-    End
-
-TurnbackCaveGiratinaRoom_Inscription:
-    EventMessage TurnbackCaveGiratinaRoom_Text_PlaceWhereWorldsOverlap
-    End
-
-TurnbackCaveGiratinaRoom_Portal:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    Message TurnbackCaveGiratinaRoom_Text_GoToDistortionWorld
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, TurnbackCaveGiratinaRoom_GoToDistortionWorld
-    GoTo TurnbackCaveGiratinaRoom_PortalEnd
     End
 
 TurnbackCaveGiratinaRoom_GoToDistortionWorld:

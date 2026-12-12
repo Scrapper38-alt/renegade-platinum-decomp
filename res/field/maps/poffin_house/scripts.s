@@ -58,6 +58,7 @@ PoffinHouse_HideReporter:
 
 PoffinHouse_ShowReporter:
     GoToIfSet FLAG_HIDE_POFFIN_HOUSE_REPORTER, PoffinHouse_AddReporter
+    ClearFlag FLAG_HIDE_POFFIN_HOUSE_REPORTER
     End
 
 PoffinHouse_AddReporter:

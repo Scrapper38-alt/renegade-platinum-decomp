@@ -520,23 +520,23 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "266456c79d23d5169e9e5e90649f327ce8963e51",
+    "rom_sha1": "9b1851aec9a3ea50d6b1611723b8d9c68284ae12",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-poffin-house.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-poffin-house-restored.json",
     "compared_members": 6492,
     "matched_members": 6339,
     "mismatched_members": 153,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "percent": 97.64,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-poffin-house-final.json",
-    "note": "Successful US Rev 0 build after Poffin House reporter-helper edit. NARC payload identity is separate from whole-ROM identity; the ROM remains non-identical with 20 named-path differences and 304 changed FAT entries."
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-poffin-house-restored.json",
+    "note": "Successful US Rev 0 build after restoring the target-sized Poffin House reporter block. NARC payload identity is separate from whole-ROM identity; the ROM remains non-identical with 20 named-path differences and 304 changed FAT entries."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after the Poffin House reporter-helper edit.",
+    "scope": "Fresh full-ROM build and three-way member audit after restoring the target-sized Poffin House reporter block.",
     "matched_members": 6339,
     "target_changed_members_compared": 6492,
     "percent": 97.64,
@@ -2723,7 +2723,7 @@
     "target_member_bytes": 365,
     "rebuilt_member_bytes": 365,
     "member_byte_identical": false,
-    "result": "Reporter helpers were moved after the Collector entry; redundant ClearFlag removed from the already-visible path. The script still differs from the reference and the changed-NARC match count remains 6339/6492.",
-    "audit_report_outside_git": ".toolchain/tmp/narc-coverage-after-poffin-house-final.json"
+    "result": "Reporter helpers were moved after the Collector entry. A ClearFlag removal was reverted after it reduced the member to 361 bytes; target and rebuilt member sizes are now both 365 bytes but payloads still differ. Changed-NARC match count remains 6339/6492.",
+    "audit_report_outside_git": ".toolchain/tmp/narc-coverage-after-poffin-house-restored.json"
   }
 }

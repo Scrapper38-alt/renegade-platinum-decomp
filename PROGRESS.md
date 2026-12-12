@@ -1,8 +1,8 @@
 ## Poffin House reporter script and full ROM rebuild
 
-- Reordered the reporter helpers after the Collector entry and removed a redundant `ClearFlag` from the eligible, already-visible reporter path. This preserves the flag behavior because the set-flag path reaches `AddReporter`, which clears it before adding the object. Script member 118 still differs from the reference; this change did not increase exact NARC coverage.
-- Rebuilt the full US Rev 0 ROM successfully. SHA-1: `266456c79d23d5169e9e5e90649f327ce8963e51`. Fresh changed-NARC identity remains **6,339/6,492 (97.64%)**; 153 entries differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion.
-- The full-ROM comparison remains non-identical: 20 changed named paths and 304 changed FAT entries. The reference reports revision 1 while this build is US Rev 0. Reports: `.toolchain/tmp/narc-coverage-after-poffin-house-final.json` and `.toolchain/tmp/target-vs-current-fullrom-after-poffin-house.json`.
+- Reordered the reporter helpers after the Collector entry. A follow-up `ClearFlag` removal reduced the script member from the target's 365 bytes to 361, so it was reverted; the source now retains the target-sized block. Script member 118 remains different from the reference and exact NARC coverage did not increase.
+- Rebuilt the full US Rev 0 ROM successfully. SHA-1: `9b1851aec9a3ea50d6b1611723b8d9c68284ae12`. Fresh changed-NARC identity remains **6,339/6,492 (97.64%)**; 153 entries differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion.
+- The full-ROM comparison remains non-identical: 20 changed named paths and 304 changed FAT entries. The reference reports revision 1 while this build is US Rev 0. Reports: `.toolchain/tmp/narc-coverage-after-poffin-house-restored.json` and `.toolchain/tmp/target-vs-current-fullrom-after-poffin-house-restored.json`.
 
 ## Pastoria City Gym script exact reconstruction
 

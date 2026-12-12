@@ -875,3 +875,7 @@ The newest validated build is US Rev 0 SHA-1 `dbe72b8347d6c43d3b64b56a13f8ff67d4
 ## Snowpoint City Gym validation update
 
 The latest successful US Rev 0 build is SHA-1 `f5e32aeb2da200796accf2556cae7ebe0cb5a4a3`. Snowpoint City Gym script member 176 now matches all 431 target bytes. The fresh changed-NARC audit is 6,363/6,492 (**98.01%**), with 129 remaining script-member mismatches and 32 malformed/unavailable target entries excluded. This remains a member-level byte identity metric, not overall implementation completion or whole-ROM identity. Runtime and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint.json`.
+
+## Route 209 guard follow-up
+
+The newest validated US Rev 0 build is SHA-1 `6ea435df3fe8a498a0606007dc2033e7592ab6a6`. The Route 209 mansion-guard handler now appears before the Honey Tree handler and closes its dialogue before player movement. Member 441 is still 1,272/1,368 bytes. Changed-NARC identity remains 6,363/6,492 (**98.01%**), with 129 remaining script-member mismatches. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-route209-guard.json`.

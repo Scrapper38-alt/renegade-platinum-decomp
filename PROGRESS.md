@@ -1364,3 +1364,9 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Added `BufferPlayerName 0` before Candice's introductory dialogue, reproduced the duplicated pre-badge Gym Guide handler, and reordered handlers to target offsets. Script archive member 176 matches all 431 target bytes.
 - Full US Rev 0 build succeeded; SHA-1: `f5e32aeb2da200796accf2556cae7ebe0cb5a4a3`. Fresh changed-NARC identity is **6,363/6,492 (98.01%)**, with 129 mismatches and 32 unavailable target entries excluded. Remaining comparable mismatches are all in `fielddata/script/scr_seq.narc`. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint.json`.
 - Runtime and save compatibility remain untested; 98.01% is byte identity among comparable changed NARC members, not overall game completion or whole-ROM identity.
+
+## Route 209 mansion guard script correction
+
+- Moved the guard handler before the Honey Tree handler in emitted source order and added the missing `CloseMessage` after the guard dialogue, matching target bytes at the guard sequence.
+- Full US Rev 0 build succeeded; SHA-1: `6ea435df3fe8a498a0606007dc2033e7592ab6a6`. Fresh changed-NARC identity remains **6,363/6,492 (98.01%)**. Route 209 member 441 is 1,272/1,368 bytes and remains non-identical; 129 comparable mismatches remain, all in `fielddata/script/scr_seq.narc`. Audit: `.toolchain/tmp/narc-coverage-after-route209-guard.json`.
+- Runtime and save compatibility remain untested.

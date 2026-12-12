@@ -87,6 +87,19 @@ Route209_BlackOut:
     ReleaseAll
     End
 
+Route209_MansionGuard:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    BufferPlayerName 0
+    ApplyMovement LOCALID_HONEY_TREE_SKIER, Route209_MansionGuard_Movement_Guard
+    WaitMovement
+    Message Route209_Text_Imported_022
+    CloseMessage
+    ApplyMovement LOCALID_PLAYER, Route209_MansionGuard_Movement_Player
+    WaitMovement
+    ReleaseAll
+    End
+
 Route209_BuiltManyYearsAgo:
     Message Route209_Text_BuiltManyYearsAgo
     WaitButton
@@ -253,18 +266,6 @@ RenegadeHoneyTree_route_209_Cancel:
     End
 RenegadeHoneyTree_route_209_Blackout:
     BlackOutFromBattle
-    ReleaseAll
-    End
-
-Route209_MansionGuard:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    BufferPlayerName 0
-    ApplyMovement LOCALID_HONEY_TREE_SKIER, Route209_MansionGuard_Movement_Guard
-    WaitMovement
-    Message Route209_Text_Imported_022
-    ApplyMovement LOCALID_PLAYER, Route209_MansionGuard_Movement_Player
-    WaitMovement
     ReleaseAll
     End
 

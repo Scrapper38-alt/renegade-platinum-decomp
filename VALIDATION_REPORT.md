@@ -1070,3 +1070,9 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Full US Rev 0 build succeeded. ROM SHA-1: `f5e32aeb2da200796accf2556cae7ebe0cb5a4a3`.
 - Fresh changed-NARC identity: **6,363/6,492 (98.01%)**; 129 valid members differ and 32 unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`.
 - Snowpoint City Gym script member 176 now matches all 431 target bytes. Runtime and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint.json`.
+
+## Latest full-ROM validation: Route 209 mansion guard
+
+- Full US Rev 0 build succeeded. ROM SHA-1: `6ea435df3fe8a498a0606007dc2033e7592ab6a6`.
+- Fresh changed-NARC identity remains **6,363/6,492 (98.01%)**; 129 valid members differ and 32 unavailable target entries are excluded. All mismatches are in `fielddata/script/scr_seq.narc`.
+- Route 209's guard handler now precedes the Honey Tree handler and closes its dialogue before applying player movement. Member 441 remains 1,272 bytes vs. 1,368 target bytes. Runtime and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-route209-guard.json`.

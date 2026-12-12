@@ -520,46 +520,46 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "0f91bfcc19d8fba36d4ac9023aead3fab4cb4bac",
+    "rom_sha1": "34211364299d11fa3488db039cdc72452c105139",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-pastoria-east-house.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-pastoria-north-house.json",
     "compared_members": 6492,
-    "matched_members": 6346,
-    "mismatched_members": 146,
+    "matched_members": 6347,
+    "mismatched_members": 145,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 97.75,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-pastoria-east-house.json",
-    "note": "Successful full US Rev 0 build after exact Fullmoon Island and Pastoria City East House script reconstruction. Scoped changed-NARC identity is 6,346/6,492 (97.75%); whole ROM remains non-identical."
+    "percent": 97.77,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-pastoria-north-house.json",
+    "note": "Successful full US Rev 0 build after exact Pastoria City North House script reconstruction. Scoped changed-NARC identity is 6,347/6,492 (97.77%); whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after Pastoria City East House script reconstruction.",
-    "matched_members": 6346,
+    "scope": "Fresh full-ROM extraction and three-way member audit after Pastoria City North House script reconstruction.",
+    "matched_members": 6347,
     "target_changed_members_compared": 6492,
-    "percent": 97.75,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 146 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 97.77,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 145 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
-    "name": "Pastoria City East House move tutor script exact reconstruction",
+    "name": "Pastoria City North House Lapras event exact script reconstruction",
     "source_files": [
-      "res/field/maps/pastoria_city_east_house/scripts.s"
+      "res/field/maps/pastoria_city_north_house/scripts.s"
     ],
-    "script_archive_member": 133,
-    "script_target_bytes": 281,
-    "script_rebuilt_bytes": 281,
+    "script_archive_member": 134,
+    "script_target_bytes": 362,
+    "script_rebuilt_bytes": 362,
     "script_member_exact": true,
-    "full_rom_build_sha1": "0f91bfcc19d8fba36d4ac9023aead3fab4cb4bac",
+    "full_rom_build_sha1": "34211364299d11fa3488db039cdc72452c105139",
     "narc_comparison": {
-      "matched_members": 6346,
+      "matched_members": 6347,
       "compared_members": 6492,
-      "percent": 97.75,
-      "mismatched_members": 146
+      "percent": 97.77,
+      "mismatched_members": 145
     },
     "runtime_verified": false,
-    "summary": "Matched the Heart Scale name buffer, both repeated NPC message bodies, Move Maniac branch layout, player name buffer, and the target order of Egg/no-moves responses. Script member 133 is byte-identical; runtime remains untested."
+    "summary": "Matched the Lapras gift event flag branches, explicit decline/full-party response paths, target item/gift data, and the 0x4000 naming-screen party slot variable. Script member 134 is byte-identical; runtime remains untested."
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -2780,5 +2780,21 @@
     "runtime_tested": false,
     "narc_audit": ".toolchain/tmp/narc-coverage-after-pastoria-east-house.json",
     "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-pastoria-east-house.json"
+  },
+  "latest_pastoria_city_north_house_script_exact": {
+    "script_archive_member": 134,
+    "target_bytes": 362,
+    "rebuilt_bytes": 362,
+    "member_exact": true,
+    "full_rom_sha1": "34211364299d11fa3488db039cdc72452c105139",
+    "narc_identity": {
+      "matched": 6347,
+      "comparable": 6492,
+      "percent": 97.77,
+      "mismatches": 145
+    },
+    "runtime_tested": false,
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-pastoria-north-house.json",
+    "full_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-pastoria-north-house.json"
   }
 }

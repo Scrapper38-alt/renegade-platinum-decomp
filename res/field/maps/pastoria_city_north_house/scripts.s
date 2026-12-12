@@ -20,9 +20,6 @@ PastoriaCityNorthHouse_KidWithNDS:
     NPCMessage PastoriaCityNorthHouse_Text_QuickTramsAreSlow
     End
 
-    .balign 4, 0
-
-
 PastoriaCityNorthHouse_LaprasLady:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -34,12 +31,28 @@ PastoriaCityNorthHouse_LaprasLady:
     GoToIfEq VAR_RESULT, MENU_NO, PastoriaCityNorthHouse_DeclineTale
     Message PastoriaCityNorthHouse_Text_Tale
     SetFlag 0x08AF
+    GoTo PastoriaCityNorthHouse_OfferLapras
+
+PastoriaCityNorthHouse_UnusedAfterLapras:
+    Message PastoriaCityNorthHouse_Text_AfterLapras
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PastoriaCityNorthHouse_AfterLapras:
+    Message PastoriaCityNorthHouse_Text_AfterLapras
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 PastoriaCityNorthHouse_OfferLapras:
     Message PastoriaCityNorthHouse_Text_LaprasOffer
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, PastoriaCityNorthHouse_DeclineLapras
     GetPartyCount VAR_RESULT
-    GoToIfGe VAR_RESULT, 6, PastoriaCityNorthHouse_PartyFull
+    GoToIfEq VAR_RESULT, 6, PastoriaCityNorthHouse_PartyFull
     Message PastoriaCityNorthHouse_Text_LaprasAccepted
     PlayFanfare SEQ_FANFA4_sseq
     BufferPlayerName 0
@@ -49,34 +62,37 @@ PastoriaCityNorthHouse_OfferLapras:
     SetFlag 0x08B0
     Message PastoriaCityNorthHouse_Text_NicknameLapras
     ShowYesNoMenu VAR_RESULT
-    CloseMessage
     GoToIfEq VAR_RESULT, MENU_YES, PastoriaCityNorthHouse_NameLapras
+    CloseMessage
     ReleaseAll
     End
 
 PastoriaCityNorthHouse_DeclineTale:
     Message PastoriaCityNorthHouse_Text_TaleDeclined
-    GoTo PastoriaCityNorthHouse_CloseLaprasMessage
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 PastoriaCityNorthHouse_DeclineLapras:
     Message PastoriaCityNorthHouse_Text_LaprasDeclined
-    GoTo PastoriaCityNorthHouse_CloseLaprasMessage
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 PastoriaCityNorthHouse_PartyFull:
     Message PastoriaCityNorthHouse_Text_LaprasPartyFull
-    GoTo PastoriaCityNorthHouse_CloseLaprasMessage
-PastoriaCityNorthHouse_AfterLapras:
-    Message PastoriaCityNorthHouse_Text_AfterLapras
-PastoriaCityNorthHouse_CloseLaprasMessage:
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
 PastoriaCityNorthHouse_NameLapras:
-    GetPartyCount VAR_0x8001
-    SubVar VAR_0x8001, 1
+    CloseMessage
+    GetPartyCount 0x4000
+    SubVar 0x4000, 1
     FadeScreenOut
     WaitFadeScreen
-    OpenPokemonNamingScreen VAR_0x8001, VAR_RESULT
+    OpenPokemonNamingScreen 0x4000, VAR_RESULT
     CallIfNe VAR_RESULT, 1, PastoriaCityNorthHouse_RecordNickname
     FadeScreenIn
     WaitFadeScreen

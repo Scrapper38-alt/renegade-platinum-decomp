@@ -1,8 +1,8 @@
-## Latest batch: Hall of Origin Arceus event reconstruction in progress
+## Latest batch: Hall of Origin Arceus exact script reconstruction
 
-- Compared script NARC member 238 with the target and removed the extra distribution-event gate. The target transition checks the caught-Arceus flag; the load handler uses the map-local remove flag, and both share the removal handler.
-- The source script compiles and the full US Rev 0 ROM build succeeds (SHA-1: `913d419af4f66cc240450dae01a6735456da0ea4`). Member 238 is still 404 bytes on both sides but not byte-identical; this batch is not counted as an exact member match. Runtime behavior remains untested.
-- Fresh changed-NARC identity remains **6,397/6,492 (98.54%)**: 95 valid member mismatches, with 32 unavailable target entries excluded. This percentage measures only comparable changed NARC payloads. Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM7 matches while ARM9/overlays differ. Audits: `.toolchain/tmp/narc-coverage-after-hall-origin.json` and `.toolchain/tmp/target-vs-current-fullrom-after-hall-origin.json`.
+- Matched script NARC member 238 byte-for-byte (404/404 bytes). The target has a separate Hide Arceus handler, a Remove Arceus handler, and a distinct script ordering; the three unreachable `End` commands were removed from the walking branches.
+- Full US Rev 0 ROM build succeeded; SHA-1: `dfc93a39e6da1e95ae24854c70cd568dd266e6c6`. Fresh changed-NARC identity is **6,398/6,492 (98.55%)**: 94 valid mismatches, with 32 unavailable target entries excluded.
+- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 FAT entries; ARM7 matches while ARM9/overlays differ. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-hall-origin-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-hall-origin-exact.json`.
 
 ## Previous exact batch: Route 222 Honey Tree reconstruction
 

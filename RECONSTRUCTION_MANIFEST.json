@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "913d419af4f66cc240450dae01a6735456da0ea4",
-      "build": "Full build after Hall of Origin Arceus event source update; member 238 remains byte-different."
+      "sha1": "dfc93a39e6da1e95ae24854c70cd568dd266e6c6",
+      "build": "Full build after byte-exact reconstruction of Hall of Origin script member 238."
     }
   },
   "categories": [
@@ -1058,13 +1058,13 @@
   },
   "latest_narc_audit": {
     "scope": "byte identity among comparable changed NARC payloads only",
-    "matched_members": 6397,
+    "matched_members": 6398,
     "compared_members": 6492,
-    "percent": 98.54,
-    "mismatched_members": 95,
+    "percent": 98.55,
+    "mismatched_members": 94,
     "unavailable_target_indices_excluded": 32,
-    "audit": ".toolchain/tmp/narc-coverage-after-hall-origin.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-hall-origin.json"
+    "audit": ".toolchain/tmp/narc-coverage-after-hall-origin-exact.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-hall-origin-exact.json"
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",
@@ -3365,24 +3365,23 @@
     "save_compatibility_tested": false
   },
   "latest_hall_of_origin_arceus_update": {
-    "name": "Hall of Origin Arceus event reconstruction in progress",
+    "name": "Hall of Origin Arceus exact script reconstruction",
     "source_file": "res/field/maps/hall_of_origin/scripts.s",
     "script_archive_member": 238,
     "target_member_bytes": 404,
     "rebuilt_member_bytes": 404,
-    "member_payload_byte_identical": false,
-    "implemented": "Removed the extra distribution-event gate; aligned the transition and load handlers with the target caught-Arceus and map-local removal flags.",
+    "member_payload_byte_identical": true,
     "full_rom_build": true,
-    "full_rom_sha1": "913d419af4f66cc240450dae01a6735456da0ea4",
+    "full_rom_sha1": "dfc93a39e6da1e95ae24854c70cd568dd266e6c6",
     "narc_identity": {
-      "matched_members": 6397,
+      "matched_members": 6398,
       "compared_members": 6492,
-      "percent": 98.54,
-      "mismatched_members": 95,
+      "percent": 98.55,
+      "mismatched_members": 94,
       "unavailable_target_indices_excluded": 32
     },
-    "audit": ".toolchain/tmp/narc-coverage-after-hall-origin.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-hall-origin.json",
+    "audit": ".toolchain/tmp/narc-coverage-after-hall-origin-exact.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-hall-origin-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
   }

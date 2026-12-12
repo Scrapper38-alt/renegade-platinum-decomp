@@ -2,8 +2,8 @@
 
 ## Current status
 
-- Latest US Rev 0 ROM after Hall of Origin Arceus event changes: SHA-1 `913d419af4f66cc240450dae01a6735456da0ea4`. The full build succeeded. Fresh changed-NARC audit is 6,397/6,492 (**98.54%**); 95 valid members differ and 32 unavailable target entries are excluded. Hall of Origin script member 238 is 404 bytes on both sides but remains byte-different; Route 222 member 481 still matches all 691 target bytes and the Honey Tree verifier passes 20/20 maps.
-- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-hall-origin.json` and `.toolchain/tmp/target-vs-current-fullrom-after-hall-origin.json`.
+- Latest US Rev 0 ROM after exact Hall of Origin Arceus script reconstruction: SHA-1 `dfc93a39e6da1e95ae24854c70cd568dd266e6c6`. The full build succeeded. Fresh changed-NARC audit is 6,398/6,492 (**98.55%**); 94 valid members differ and 32 unavailable target entries are excluded. Hall of Origin script member 238 matches all 404 target bytes; Route 222 member 481 still matches all 691 target bytes and the Honey Tree verifier passes 20/20 maps.
+- The percentage measures only byte identity among comparable changed NARC payloads. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and target header is Rev 1 while build is Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-hall-origin-exact.json` and `.toolchain/tmp/target-vs-current-fullrom-after-hall-origin-exact.json`.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest implementation audit

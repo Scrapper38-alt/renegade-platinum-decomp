@@ -2,8 +2,9 @@
 
 ## Current status
 
-- The latest `scr_seq.narc` rebuild and fresh ROM extraction report 6,349/6,492 comparable changed members byte-identical (**97.80%**); 143 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion or whole-ROM identity. Route 206 North Gate script member 88 matches all 368 target bytes; Mt. Coronet 2F member 224 matches 504, Cycle Shop member 78 matches 218, Eterna Forest Outside script member 218 matches all 312 target bytes, Fullmoon Island member 281 matches all 338 target bytes, Pastoria City East House member 133 matches all 281 target bytes, and Pastoria City North House member 134 matches all 362 target bytes.
-- The current US Rev 0 ROM builds successfully with the task-local SDK environment. Its SHA-1 is `0cdc16922c64ec5cacc99694eb442d1d545c7b56`; the Renegade reference SHA-1 is `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries, so the rebuilt ROM is not byte-identical. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-route217-maylene.json` and `.toolchain/tmp/narc-coverage-after-route217-maylene.json`.
+- The latest full-ROM extraction and three-way changed-NARC audit report 6,368/6,492 comparable changed members byte-identical (**98.09%**); 124 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity only, not overall implementation completion or whole-ROM identity. All 124 remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Route 221 Honey Tree script member 478 matches all 496 target bytes.
+- The current US Rev 0 ROM builds successfully; SHA-1: `e72bb58075836a497958a636104e81fbbf063da2`. The Renegade reference is US Rev 1, SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`. Whole-ROM comparison reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain untested.
+- Focused validation: `verify_honey_trees.py` reports 20/20 checked honey trees match reference values and built triggers. Audits: `.toolchain/tmp/target-vs-current-fullrom-after-route221-exact2.json` and `.toolchain/tmp/narc-coverage-after-route221-exact2.json`.
 
 ## Latest implementation audit
 
@@ -1094,3 +1095,9 @@ The extra Barry object was removed from the Survival Area event list, matching t
 - Full US Rev 0 build succeeded. ROM SHA-1: `976f8a2a10b7376a7176e38efc3310ac94f81b7b`.
 - Fresh changed-NARC identity is **6,367/6,492 (98.07%)**; 125 valid members differ and 32 unavailable target entries are excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`.
 - Fuego Ironworks Outside member 220 now matches all 356 target bytes. Route 205 North member 434 matches all 406 target bytes; its branches target the second helper `Return`, skipping the intervening blackout handler as in the target. Runtime and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-route205-return-target.json`.
+
+## Route 221 Honey Tree exact script
+
+- Member 478 matches all 496 target bytes after matching the target's species helper, separate no-honey/cancel cleanup, and branch destinations.
+- The full US Rev 0 build succeeded with SHA-1 `e72bb58075836a497958a636104e81fbbf063da2`; changed-NARC identity is 6,368/6,492 (**98.09%**), with 124 script member mismatches remaining and 32 invalid/unavailable target entries excluded.
+- This audit measures comparable changed NARC payload bytes; it does not claim whole-ROM identity, runtime behavior, or save compatibility. Focused honey-tree verifier: 20/20.

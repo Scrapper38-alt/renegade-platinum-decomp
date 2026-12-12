@@ -1390,3 +1390,11 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 - Route 205 North's nine species-helper branches now target the second `Return` after the blackout handler, exactly as the reference does. The first and second `Return` both return from the helper; member 434 matches all 406 target bytes.
 - Full US Rev 0 build succeeded; SHA-1: `976f8a2a10b7376a7176e38efc3310ac94f81b7b`. Fresh changed-NARC identity is **6,367/6,492 (98.07%)**, with 125 mismatches and 32 unavailable target entries excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`. Audit: `.toolchain/tmp/narc-coverage-after-route205-return-target.json`.
 - Runtime and save compatibility remain untested.
+
+## Route 221 Honey Tree exact reconstruction
+
+- Rebuilt the target's `Call`-based species-selection helper, split the no-honey and cancel cleanup paths, and aligned the helper's return branches with the target.
+- Route 221 script archive member 478 matches all 496 target bytes.
+- Full US Rev 0 build succeeded; SHA-1: `e72bb58075836a497958a636104e81fbbf063da2`.
+- Fresh changed-NARC identity is **6,368/6,492 (98.09%)**, with 124 mismatches and 32 invalid/unavailable target entries excluded. All remaining comparable mismatches are in `fielddata/script/scr_seq.narc`.
+- `verify_honey_trees.py` reports 20/20 checked honey trees match reference values and built triggers. This is a focused check, not overall runtime validation. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-route221-exact2.json`; whole-ROM diff: `.toolchain/tmp/target-vs-current-fullrom-after-route221-exact2.json`.

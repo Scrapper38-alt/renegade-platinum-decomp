@@ -2,7 +2,7 @@
 
 Status: partial native reconstruction with exact data batches for species, learnsets/evolutions/moves, trainers, encounters, and item definitions; remaining event/presentation/battle-engine work and runtime/save validation are incomplete.
 
-Last successfully built full ROM: US Rev 0 SHA-1 `e769a4e06fdbebc20df1254e313f067cd086fd8a`. The latest changed-NARC audit reports 6,340/6,492 comparable members byte-identical (97.66%); 152 differ and 32 invalid/unavailable target entries are excluded. This is NARC payload identity only, not overall implementation completion or whole-ROM byte identity. All comparable changed `zone_event.narc` members now match the target; the remaining mismatches are in `scr_seq.narc`. Poffin House script member 118 matches all 365 target bytes; Hall-of-Fame script member 198 matches both the clean and target ROM at 708 bytes. The full-ROM diff still reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime remains unverified. Reports: `.toolchain/tmp/target-vs-current-fullrom-after-hall-of-fame.json` and `.toolchain/tmp/narc-coverage-after-hall-of-fame.json`.
+Latest full US Rev 0 build SHA-1: `e72bb58075836a497958a636104e81fbbf063da2`. The fresh changed-NARC audit reports 6,368/6,492 comparable members byte-identical (**98.09%**); 124 differ and 32 invalid/unavailable target entries are excluded. This measures only NARC payload identity, not overall implementation completion or whole-ROM byte identity. All comparable changed `zone_event.narc` members match; remaining NARC mismatches are in `scr_seq.narc`. Route 221 Honey Tree script member 478 now matches all 496 target bytes. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; the ROM is not byte-identical. Runtime and save compatibility remain unverified. Reports: `.toolchain/tmp/target-vs-current-fullrom-after-route221-exact2.json` and `.toolchain/tmp/narc-coverage-after-route221-exact2.json`.
 
 ## Fullmoon Island Latias/Latios event
 
@@ -891,3 +891,9 @@ The newest validated US Rev 0 build is SHA-1 `069b617858ac0340461810a26c7af5dba8
 ## Latest validated Honey Tree scripts
 
 The newest successful US Rev 0 build is SHA-1 `976f8a2a10b7376a7176e38efc3310ac94f81b7b`. Fuego Ironworks Outside member 220 (356 bytes) and Route 205 North member 434 (406 bytes) now match exactly. The fresh changed-NARC audit is 6,367/6,492 (**98.07%**), with 125 remaining script mismatches and 32 malformed/unavailable target entries excluded. Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/narc-coverage-after-route205-return-target.json`.
+
+## Route 221 Honey Tree exact script
+
+- Rebuilt the target's `Call`-based species helper, separated the no-honey and cancel cleanup paths, and matched the helper return offsets and shared `End` target. Script member 478 now matches all 496 target bytes.
+- Full US Rev 0 build SHA-1: `e72bb58075836a497958a636104e81fbbf063da2`. Fresh changed-NARC identity is **6,368/6,492 (98.09%)**, with 124 mismatches and 32 invalid/unavailable target entries excluded. Every remaining comparable mismatch is in `fielddata/script/scr_seq.narc`.
+- This percentage is exact payload coverage among comparable target-changed NARC members; it is not overall game completion or whole-ROM identity. The whole ROM still differs from the US Rev 1 target. Runtime and save compatibility are untested. Audit: `.toolchain/tmp/narc-coverage-after-route221-exact2.json`.

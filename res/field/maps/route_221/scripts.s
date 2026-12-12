@@ -15,7 +15,6 @@ Route221_OnTransition:
     GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, Route221_OnTransitionEnd
     SetFlag FLAG_HIDE_ROUTE_221_WORKER_WEST
     SetFlag FLAG_HIDE_ROUTE_221_WORKER_EAST
-Route221_OnTransitionEnd:
     End
 
 Route221_WorkerWest:
@@ -53,52 +52,63 @@ RenegadeHoneyTree_route_221:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     CheckItem ITEM_HONEY, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_221_NoHoney
+    GoToIfEq VAR_RESULT, FALSE, Route221_HoneyTreeNoHoney
     Message Route221_Text_Imported_005
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, RenegadeHoneyTree_route_221_Cancel
+    GoToIfEq VAR_RESULT, MENU_NO, Route221_HoneyTreeCancel
     RemoveItem ITEM_HONEY, 1, VAR_RESULT
     Message Route221_Text_Imported_006
     WaitButton
     CloseMessage
     WaitTime 30, VAR_RESULT
-    GetRandom VAR_RESULT, 10
-    SetVar VAR_0x8004, SPECIES_CHERRIM
-    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_221_Battle
-    SetVar VAR_0x8004, SPECIES_CHERRIM
-    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_221_Battle
-    SetVar VAR_0x8004, SPECIES_CHERRIM
-    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_221_Battle
-    SetVar VAR_0x8004, SPECIES_SHROOMISH
-    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_221_Battle
-    SetVar VAR_0x8004, SPECIES_SHROOMISH
-    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_221_Battle
-    SetVar VAR_0x8004, SPECIES_EXEGGCUTE
-    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_221_Battle
-    SetVar VAR_0x8004, SPECIES_EXEGGCUTE
-    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_221_Battle
-    SetVar VAR_0x8004, SPECIES_NUZLEAF
-    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_221_Battle
-    SetVar VAR_0x8004, SPECIES_NUZLEAF
-    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_221_Battle
-    SetVar VAR_0x8004, SPECIES_TANGELA
-RenegadeHoneyTree_route_221_Battle:
+    Call Route221_HoneyTreeSpecies
+Route221_HoneyTreeBattle:
     PlayCry VAR_0x8004
     WaitCry
     StartLegendaryBattle VAR_0x8004, 39
     ClearFlag 0x008E
     CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_221_Blackout
+    GoToIfEq VAR_RESULT, FALSE, Route221_HoneyTreeBlackout
     ReleaseAll
     End
-RenegadeHoneyTree_route_221_NoHoney:
+Route221_OnTransitionEnd:
+    End
+Route221_HoneyTreeNoHoney:
     Message Route221_Text_Imported_007
     WaitButton
-RenegadeHoneyTree_route_221_Cancel:
     CloseMessage
     ReleaseAll
     End
-RenegadeHoneyTree_route_221_Blackout:
+Route221_HoneyTreeCancel:
+    CloseMessage
+    ReleaseAll
+    End
+
+Route221_HoneyTreeSpecies:
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_CHERRIM
+    GoToIfEq VAR_RESULT, 0, Route221_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_CHERRIM
+    GoToIfEq VAR_RESULT, 1, Route221_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_CHERRIM
+    GoToIfEq VAR_RESULT, 2, Route221_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_SHROOMISH
+    GoToIfEq VAR_RESULT, 3, Route221_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_SHROOMISH
+    GoToIfEq VAR_RESULT, 4, Route221_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_EXEGGCUTE
+    GoToIfEq VAR_RESULT, 5, Route221_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_EXEGGCUTE
+    GoToIfEq VAR_RESULT, 6, Route221_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_NUZLEAF
+    GoToIfEq VAR_RESULT, 7, Route221_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_NUZLEAF
+    GoToIfEq VAR_RESULT, 8, Route221_HoneyTreeSpeciesReturn + 2
+    SetVar VAR_0x8004, SPECIES_TANGELA
+Route221_HoneyTreeSpeciesReturn:
+    Return
+    Return
+Route221_HoneyTreeBlackout:
     BlackOutFromBattle
     ReleaseAll
     End

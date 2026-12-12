@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "976f8a2a10b7376a7176e38efc3310ac94f81b7b",
-      "build": "Latest full US Rev 0 build after exact Fuego Ironworks Outside and Route 205 North Honey Tree scripts. Both script members match target payloads byte-for-byte."
+      "sha1": "e72bb58075836a497958a636104e81fbbf063da2",
+      "build": "Latest full US Rev 0 build after Route 221 Honey Tree script member 478 became byte-identical to the target."
     }
   },
   "categories": [
@@ -479,7 +479,7 @@
     "rebuilt_rom": "build/pokeplatinum.us.nds",
     "target_named_paths": 461,
     "rebuilt_named_paths": 462,
-    "changed_named_paths": 21,
+    "changed_named_paths": 20,
     "arm7_equal": true,
     "arm9_equal": false,
     "overlays_equal": false,
@@ -489,13 +489,15 @@
     },
     "narc_comparison": {
       "archives_parsed": 29,
-      "archives_with_member_changes": 2,
-      "matched_members": 6309,
+      "archives_with_member_changes": 1,
+      "matched_members": 6368,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 183,
+      "mismatched_members": 124,
       "excluded_invalid_target_indices": 32,
       "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison; NARC payload identity only."
     },
+    "changed_fat_entries": 304,
+    "rom_sha1": "e72bb58075836a497958a636104e81fbbf063da2",
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -506,8 +508,6 @@
         90
       ]
     },
-    "changed_fat_entries": 305,
-    "rom_sha1": "de6062871a246f7679521aa042694f121171c34e",
     "pokedex_encounters_archive": {
       "path": "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "target_members": 4954,
@@ -520,27 +520,27 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "976f8a2a10b7376a7176e38efc3310ac94f81b7b",
+    "rom_sha1": "e72bb58075836a497958a636104e81fbbf063da2",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route217-flag.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route221-exact2.json",
     "compared_members": 6492,
-    "matched_members": 6367,
-    "mismatched_members": 125,
+    "matched_members": 6368,
+    "mismatched_members": 124,
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "percent": 98.07,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route205-return-target.json",
-    "note": "Successful full US Rev 0 build after Fuego Ironworks Outside member 220 and Route 205 North member 434 became byte-identical. Fresh ROM extraction and NARC coverage audit completed. Scoped changed-NARC identity is 6367/6492 (98.07%); all 125 remaining comparable mismatches are in fielddata/script/scr_seq.narc. Whole ROM remains non-identical."
+    "percent": 98.09,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route221-exact2.json",
+    "note": "Successful full US Rev 0 build after Route 221 Honey Tree script member 478 became byte-identical. Fresh ROM extraction and NARC coverage audit completed. Scoped changed-NARC identity is 6368/6492 (98.09%); all 124 remaining comparable mismatches are in fielddata/script/scr_seq.narc. Whole ROM remains non-identical."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way member audit after exact Fuego Ironworks Outside and Route 205 North script reconstructions.",
-    "matched_members": 6367,
+    "scope": "Fresh full-ROM extraction and three-way member audit after exact Route 221 Honey Tree script reconstruction.",
+    "matched_members": 6368,
     "target_changed_members_compared": 6492,
-    "percent": 98.07,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 125 valid target-changed members still differ, all in fielddata/script/scr_seq.narc; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
+    "percent": 98.09,
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 124 valid target-changed members still differ, all in fielddata/script/scr_seq.narc; 32 invalid/unavailable target indices are excluded. Does not verify semantic equivalence, runtime behavior, or save compatibility."
   },
   "latest_source_batch": {
     "name": "Exact Fuego Ironworks and Route 205 North Honey Tree scripts",
@@ -1063,15 +1063,15 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "audit_path": ".toolchain/tmp/narc-coverage-after-solaceon-ruins-room1-script.json",
+    "audit_path": ".toolchain/tmp/narc-coverage-after-route221-exact2.json",
     "target_changed_members": 6524,
     "comparable_valid_members": 6492,
-    "matched_members": 6335,
-    "mismatched_members": 157,
+    "matched_members": 6368,
+    "mismatched_members": 124,
     "excluded_unavailable_target_members": 32,
-    "percent": 97.58,
+    "percent": 98.09,
     "scope": "Byte-identical payloads among comparable target-changed NARC members; not overall implementation completion.",
-    "build_sha1": null,
+    "build_sha1": "e72bb58075836a497958a636104e81fbbf063da2",
     "compared_members": 6492
   },
   "latest_veilstone_deoxys_batch": {
@@ -3118,5 +3118,31 @@
     "validator": "tools/renegade/verify_honey_trees.py",
     "latest_full_rom_sha1": "821180c3e8744c1b7400e326a038be624e23e572",
     "scope_note": "This check covers honey-tree behavior and event triggers only; it is not overall gameplay validation or whole-ROM identity."
+  },
+  "latest_route221_honey_tree_exact": {
+    "name": "Route 221 Honey Tree exact script reconstruction",
+    "source_file": "res/field/maps/route_221/scripts.s",
+    "script_archive_member": 478,
+    "target_member_bytes": 496,
+    "rebuilt_member_bytes": 496,
+    "member_payload_byte_identical": true,
+    "details": [
+      "Rebuilt the target Call-based species helper and matching species distribution.",
+      "Separated the no-honey and cancel cleanup paths.",
+      "Matched the target helper return offsets and shared End target."
+    ],
+    "full_rom_build": true,
+    "full_rom_sha1": "e72bb58075836a497958a636104e81fbbf063da2",
+    "narc_identity": {
+      "matched_members": 6368,
+      "compared_members": 6492,
+      "percent": 98.09,
+      "mismatched_members": 124,
+      "unavailable_target_indices_excluded": 32
+    },
+    "audit": ".toolchain/tmp/narc-coverage-after-route221-exact2.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route221-exact2.json",
+    "runtime_tested": false,
+    "save_compatibility_tested": false
   }
 }

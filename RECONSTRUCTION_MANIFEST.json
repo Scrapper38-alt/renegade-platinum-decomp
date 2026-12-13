@@ -34,8 +34,8 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "3aec3b4a5b6967c8189f683cef8d5f7d0e87e97e",
-      "build": "Full build after exact Vista Lighthouse Electric Master and Volkner script reconstruction."
+      "sha1": "44c0dd212c4084584d65681ead4df61ce7b0bda5",
+      "build": "Full build after exact Route 218 Gate to Canalave City script reconstruction."
     }
   },
   "categories": [
@@ -522,61 +522,61 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "3aec3b4a5b6967c8189f683cef8d5f7d0e87e97e",
+    "rom_sha1": "44c0dd212c4084584d65681ead4df61ce7b0bda5",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
-    "changed_named_paths": 20,
-    "changed_fat_entries": 304,
+    "changed_named_paths": 21,
+    "changed_fat_entries": 305,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
     "matched_members": 6416,
     "mismatched_members": 76,
     "percent": 98.83,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-vista-lighthouse-exact.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-vista-lighthouse-exact.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route218-gate-exact.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route218-gate-exact.json",
     "note": "This percentage is scoped to valid target-changed NARC member payloads. Whole-ROM identity is false; ARM9/overlays differ and the target header is Rev 1 while the build is Rev 0."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Vista Lighthouse script reconstruction.",
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Route 218 Gate to Canalave City script reconstruction.",
     "matched_members": 6416,
     "target_changed_members_compared": 6492,
     "percent": 98.83,
     "mismatched_members": 76,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 78 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify runtime behavior, save compatibility, or ARM9/overlay equality."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 76 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify runtime behavior, save compatibility, or ARM9/overlay equality."
   },
   "latest_source_batch": {
-    "name": "Pastoria Observatory Gate 2F Poison Master exact reconstruction",
+    "name": "Route 218 Gate to Canalave City exact script reconstruction",
     "source_files": [
-      "res/field/maps/pastoria_city_observatory_gate_2f/scripts.s"
+      "res/field/maps/route_218_gate_to_canalave_city/scripts.s"
     ],
-    "script_archive_member": 130,
-    "target_member_bytes": 467,
-    "rebuilt_member_bytes": 467,
+    "script_archive_member": 476,
+    "target_member_bytes": 708,
+    "rebuilt_member_bytes": 708,
     "member_payload_byte_identical": true,
-    "behavior": "Reconstructed Poison Master Donnie's single-Poison eligibility gate, trainer 1040 battle, Toxic Plate reward, repeat flag 0x08E3, decline/repeat/loss recovery, and target binocular handler layout.",
+    "behavior": "Reconstructed scientist approach/departure and gender-specific Pokédex form-detection upgrade, duplicate guard interactions and open-gate branch, and policeman S.S. Ticket check with target movements and dialogue.",
     "full_rom_build": true,
-    "full_rom_sha1": "9314eb35c0011d153b3fbfe57bdbe27f6523facb",
+    "full_rom_sha1": "44c0dd212c4084584d65681ead4df61ce7b0bda5",
     "changed_narc_identity": {
-      "matched_members": 6414,
+      "matched_members": 6416,
       "comparable_members": 6492,
-      "percent": 98.8,
-      "mismatched_members": 78,
+      "percent": 98.83,
+      "mismatched_members": 76,
       "unavailable_target_indices_excluded": 32
     },
     "script_archive_identity": {
-      "matched_members": 137,
+      "matched_members": 140,
       "comparable_target_changed_members": 215,
-      "percent": 63.72,
-      "mismatched_members": 78
+      "percent": 65.12,
+      "mismatched_members": 75
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-pastoria-poison-master-exact.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-pastoria-poison-master-exact.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-pastoria-poison-master-exact.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-route218-gate-exact.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-route218-gate-exact.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route218-gate-exact.json",
     "whole_rom_comparison": {
-      "changed_named_paths": 20,
-      "changed_fat_entries": 304,
+      "changed_named_paths": 21,
+      "changed_fat_entries": 305,
       "arm7_equal": true,
       "arm9_equal": false,
       "overlays_equal": false,
@@ -586,7 +586,8 @@
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Script member 130 matches all 467 target bytes.",
+      "Script member 476 matches all 708 target bytes.",
+      "Zone-event member 376 remains non-identical in its object and coordinate script-number fields.",
       "NARC percent is changed-member payload byte identity only, not full ROM identity or overall project completion."
     ]
   },

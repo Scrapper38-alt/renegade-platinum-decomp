@@ -1,3 +1,9 @@
+## Latest game-content batch: Oreburgh Gate 1F Hiker and Ground-Type Master
+
+- Reconstructed the Hiker's single Ground-type starter challenge, invalid-party and repeat flows, coordinate-event reward handler, and target routine layout. Script member 279 now matches the target byte-for-byte (**488/488 bytes**).
+- Full US Rev 0 build succeeded; SHA-1: `67c3756a9b4836b5fcca2f824f75412937bc6d87`. Changed-NARC payload identity is **6,412/6,492 (98.77%)**; 80 valid members differ and 32 unavailable target entries are excluded. Changed script archive identity is **135/215 (62.79%)**.
+- The percentage measures only byte identity among comparable changed NARC payloads; it is not overall game implementation progress or whole-ROM identity. The ROM comparison still shows 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while this build is Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-oreburgh-gate-exact.json`, `.toolchain/tmp/script-diagnostics-after-oreburgh-gate-exact.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-gate-exact.json`.
+
 ## Latest game-content batch: Sendoff Spring Dark Master script reconstruction
 
 - Reconstructed the target's party preflight block, shared ClearFlag helper, Cynthia dialogue branch, battle acceptance/reward flow, loss recovery, and movement-routine ordering. Script member 288 now matches the target byte-for-byte (**520/520 bytes**).

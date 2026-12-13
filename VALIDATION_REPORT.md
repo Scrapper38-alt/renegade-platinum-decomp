@@ -2,13 +2,13 @@
 
 ## Current status
 
-- Latest US Rev 0 build after exact Sendoff Spring reconstruction: SHA-1 `99ebc3f6c33fad67cec65441fbe3574e5314b074`. Full build succeeded. Fresh changed-NARC audit is 6,411/6,492 (**98.75%**); 81 valid members differ and 32 unavailable target entries are excluded. Sendoff Spring script member 288 matches all 520/520 target bytes. The changed script archive is 134/215 (**62.33%**). This measures only byte identity among comparable changed NARC members.
-- Victory Road 1F member 267 (412/412 bytes), Veilstone elevator member 147 (1,032/1,032 bytes), Celestic member 1092 (181/181 bytes), Veilstone gift member 153 (178/178 bytes), Snowpoint event member 272 and script member 317 (568/568 bytes), and Sandgem script member 1065 (147/147 bytes), match target byte-for-byte. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested.
+- Latest US Rev 0 build after exact Oreburgh Gate 1F reconstruction: SHA-1 `67c3756a9b4836b5fcca2f824f75412937bc6d87`. Full build succeeded. Fresh changed-NARC audit is 6,412/6,492 (**98.77%**); 80 valid members differ and 32 unavailable target entries are excluded. Oreburgh Gate script member 279 matches all 488/488 target bytes. The changed script archive is 135/215 (**62.79%**). This measures only byte identity among comparable changed NARC members; it is not whole-ROM identity or total game completion.
+- Sendoff Spring member 288 (520/520 bytes), Victory Road 1F member 267 (412/412 bytes), Veilstone elevator member 147 (1,032/1,032 bytes), Celestic member 1092 (181/181 bytes), Veilstone gift member 153 (178/178 bytes), Snowpoint event member 272 and script member 317 (568/568 bytes), and Sandgem script member 1065 (147/147 bytes), match target byte-for-byte. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest diagnostic tooling
 
-The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. It now confirms Sendoff Spring member 288 is exact at 520/520 bytes; the latest script archive has 134/215 changed members exact (62.33%). Detailed report: `.toolchain/tmp/script-diagnostics-after-sendoff-exact.json`.
+The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. The latest audit confirms Oreburgh Gate member 279 is exact at 488/488 bytes; the changed script archive has 135/215 members exact (62.79%). Detailed report: `.toolchain/tmp/script-diagnostics-after-oreburgh-gate-exact.json`.
 
 ## Latest implementation audit
 

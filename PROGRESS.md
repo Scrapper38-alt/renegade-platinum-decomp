@@ -1,8 +1,8 @@
-## Latest game-content batch: Sendoff Spring Dark Master requirements dialogue
+## Latest game-content batch: Sendoff Spring Dark Master script reconstruction
 
-- The Dark Master now explains the one-Pokémon/Dark-type requirement only after the party fails validation, matching the target dialogue flow. Loss recovery remains return-to-field, fade-in, party heal, and loss text.
-- Full US Rev 0 build succeeded; SHA-1: `c33734d47c10068950e04782c3669a3e64565e83`. Script member 288 is 496/520 bytes and remains non-identical. Changed-NARC identity stays **6,410/6,492 (98.74%)**; script archive identity stays 133/215 (**61.86%**).
-- This is byte identity among comparable changed NARC payloads only, not whole-ROM identity or game completion. Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM9/overlays differ, ARM7 matches, target is Rev 1 and build Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-sendoff-dialog-order.json`, `.toolchain/tmp/script-diagnostics-after-sendoff-dialog-order.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-sendoff-dialog-order.json`.
+- Reconstructed the target's party preflight block, shared ClearFlag helper, Cynthia dialogue branch, battle acceptance/reward flow, loss recovery, and movement-routine ordering. Script member 288 now matches the target byte-for-byte (**520/520 bytes**).
+- Full US Rev 0 build succeeded; SHA-1: `99ebc3f6c33fad67cec65441fbe3574e5314b074`. Changed-NARC identity is **6,411/6,492 (98.75%)**; 81 valid members differ and 32 unavailable target entries are excluded. Changed script archive identity is 134/215 (**62.33%**).
+- This percentage measures byte identity among comparable changed NARC payloads only. Whole-ROM identity is false: comparison remains 20 changed named paths and 304 FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-sendoff-exact.json`, `.toolchain/tmp/script-diagnostics-after-sendoff-exact.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-sendoff-exact.json`.
 
 ## Latest game-content batch: Iron Island House Byron progression
 

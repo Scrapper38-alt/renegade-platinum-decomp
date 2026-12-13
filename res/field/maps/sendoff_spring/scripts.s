@@ -52,18 +52,21 @@ SendoffSpring_Cynthia:
     GoToIfGe VAR_EXITED_DISTORTION_WORLD_STATE, 3, SendoffSpring_IWishIBattledGiratina
     Message SendoffSpring_Text_GoTellProfRowan
     GoTo SendoffSpring_CynthiaEnd
-    End
 
-SendoffSpring_IWishIBattledGiratina:
-    Message SendoffSpring_Text_IWishIBattledGiratina
-    GoTo SendoffSpring_CynthiaEnd
-    End
-
-SendoffSpring_CynthiaEnd:
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
+// Retained target preflight block; the Dark Master entry below repeats this
+// gate after the target's shared Cynthia dialogue block.
+SendoffSpring_DarkMasterPreflight:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckFlag 0x08EE
+    GoToIf 1, SendoffSpring_DarkMasterRepeat
+    Message SendoffSpring_Text_Imported_005
+    GetPartyCount VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, SendoffSpring_DarkMasterTypeCheck
+    GoTo SendoffSpring_DarkMasterInvalidParty
+    ClearFlag 0x0278
+    Return
 
 SendoffSpring_DarkMaster:
     PlaySE SE_CONFIRM_sseq_3
@@ -73,10 +76,36 @@ SendoffSpring_DarkMaster:
     GoToIf 1, SendoffSpring_DarkMasterRepeat
     Message SendoffSpring_Text_Imported_005
     GetPartyCount VAR_RESULT
-    GoToIfNe VAR_RESULT, 1, SendoffSpring_DarkMasterInvalidParty
+    GoToIfEq VAR_RESULT, 1, SendoffSpring_DarkMasterTypeCheck
+    GoTo SendoffSpring_DarkMasterInvalidParty
+    ClearFlag 0x0278
+    Return
+SendoffSpring_ShowTurnbackCaveItem:
+    ClearFlag 0x0278
+    Return
+
+SendoffSpring_IWishIBattledGiratina:
+    Message SendoffSpring_Text_IWishIBattledGiratina
+    GoTo SendoffSpring_CynthiaEnd
+
+SendoffSpring_CynthiaEnd:
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SendoffSpring_DarkMasterRepeat:
+    Message SendoffSpring_Text_Imported_011
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SendoffSpring_DarkMasterTypeCheck:
     GetPartyMonType VAR_0x8004, VAR_0x8005, 0
     GoToIfEq VAR_0x8004, TYPE_DARK, SendoffSpring_DarkMasterReady
     GoToIfEq VAR_0x8005, TYPE_DARK, SendoffSpring_DarkMasterReady
+    GoTo SendoffSpring_DarkMasterInvalidParty
 
 SendoffSpring_DarkMasterInvalidParty:
     Message SendoffSpring_Text_Imported_006
@@ -89,40 +118,20 @@ SendoffSpring_DarkMasterReady:
     Message SendoffSpring_Text_Imported_007
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, SendoffSpring_DarkMasterDeclined
-    CloseMessage
     Message SendoffSpring_Text_Imported_008
     CloseMessage
     StartTrainerBattle TRAINER_RENEGADE_1051_KIMBERLY
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, SendoffSpring_DarkMasterLost
     Message SendoffSpring_Text_Imported_009
-    WaitButton
     SetVar VAR_0x8004, ITEM_DREAD_PLATE
     SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SendoffSpring_DarkMasterBagFull
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag 0x08EE
-    Message SendoffSpring_Text_Imported_011
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SendoffSpring_DarkMasterBagFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
-    End
+    GoTo SendoffSpring_DarkMasterRepeat
 
 SendoffSpring_DarkMasterDeclined:
     Message SendoffSpring_Text_Imported_012
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SendoffSpring_DarkMasterRepeat:
-    Message SendoffSpring_Text_Imported_011
     WaitButton
     CloseMessage
     ReleaseAll
@@ -139,15 +148,6 @@ SendoffSpring_DarkMasterLost:
     ReleaseAll
     End
 
-SendoffSpring_ShowTurnbackCaveItem:
-    ClearFlag FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_ITEM
-    Return
-
-    .balign 4, 0
-SendoffSpring_Movement_PlayerWalkOnSpotWest:
-    WalkOnSpotNormalWest
-    EndMovement
-
     .balign 4, 0
 SendoffSpring_Movement_CynthiaLookAround:
     WalkOnSpotFastWest
@@ -155,6 +155,11 @@ SendoffSpring_Movement_CynthiaLookAround:
     WalkOnSpotFastEast
     Delay8 2
     WalkOnSpotFastNorth
+    EndMovement
+
+    .balign 4, 0
+SendoffSpring_Movement_PlayerWalkOnSpotWest:
+    WalkOnSpotNormalWest
     EndMovement
 
     .balign 4, 0

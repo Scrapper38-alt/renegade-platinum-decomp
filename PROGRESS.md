@@ -1,3 +1,9 @@
+## Latest game-content batch: Pastoria Observatory Poison-type Master
+
+- Added the target challenge to the Observatory Scientist: one party Pokémon, Poison type required, trainer 1040 Donnie, Toxic Plate reward, persistent repeat flag `0x08E3`, target decline/reward/repeat/loss recovery, and the retained binocular routine layout. Script member 130 now matches **467/467 target bytes**.
+- Full US Rev 0 build succeeded; SHA-1: `9314eb35c0011d153b3fbfe57bdbe27f6523facb`. Changed-NARC payload identity is **6,414/6,492 (98.80%)**; 78 valid members differ and 32 unavailable target entries are excluded. Changed script archive identity is **137/215 (63.72%)**.
+- The percentage measures only byte identity among comparable changed NARC payloads; it is not overall game implementation progress or whole-ROM identity. The ROM comparison still shows 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while this build is Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-pastoria-poison-master-exact.json`, `.toolchain/tmp/script-diagnostics-after-pastoria-poison-master-exact.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-pastoria-poison-master-exact.json`.
+
 ## Latest game-content batch: Route 228 Rock Peak Ruins gate and Shade challenge
 
 - Reconstructed Route 228's target Relicanth/Wailord/Lake Valor warp gate and the retained script layout. Shade now uses the target yes/no prompt, battle, victory fanfare and messages, decline/loss/repeat branches, and save-compatible completion flag `0x0908`. Script member 491 matches the target byte-for-byte (**446/446 bytes**).

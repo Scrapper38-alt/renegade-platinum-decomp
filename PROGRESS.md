@@ -1,3 +1,9 @@
+## Latest game-content batch: Old Chateau Dining Area ghosts
+
+- Restored the Old Man transition/departure and the Ghost Maid and two Ghost Old Men dialogue/movement handlers. The Maid checks for Old Gateau and gives one when the player has none. Script member 333 matches **468/468 target bytes**.
+- Full US Rev 0 build succeeded; SHA-1: `871573550ba0818955c95ffe247c2935f7413006`. Changed-NARC payload identity is **6,415/6,492 (98.81%)**; 77 valid members differ and 32 unavailable target entries are excluded. Changed script archive identity is **138/215 (64.19%)**.
+- These percentages measure only byte identity among comparable changed NARC payloads; they are not overall game implementation progress or whole-ROM identity. The ROM comparison still shows 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while this build is Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-old-chateau-exact.json`, `.toolchain/tmp/script-diagnostics-old-chateau-exact.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-old-chateau-exact.json`.
+
 ## Latest game-content batch: Pastoria Observatory Poison-type Master
 
 - Added the target challenge to the Observatory Scientist: one party Pokémon, Poison type required, trainer 1040 Donnie, Toxic Plate reward, persistent repeat flag `0x08E3`, target decline/reward/repeat/loss recovery, and the retained binocular routine layout. Script member 130 now matches **467/467 target bytes**.

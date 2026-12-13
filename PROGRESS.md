@@ -1,3 +1,9 @@
+## Latest game-content batch: Iron Island House Byron progression
+
+- Byron now gives the target Roark introduction, asks the player to explore Iron Island, and leaves for Canalave Gym after Riley’s completion flag. The separate Metal Coat slot and transition hide/show behavior remain in the map script.
+- Script member 331 now matches the target **396/396 bytes**; zone-event member 490 and all 163 changed zone-event entries match. Full US Rev 0 build succeeded; SHA-1: `548a76fc579a3ddf2351a41cfc2f2e48d32aac1f`. Changed-NARC identity is **6,410/6,492 (98.74%)**; script archive identity is 133/215 (**61.86%**).
+- This is byte identity among comparable changed NARC payloads only, not whole-ROM identity or game completion. Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM9/overlays differ, ARM7 matches, target is Rev 1 and build Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-iron-island-house-byron.json`, `.toolchain/tmp/script-diagnostics-after-iron-island-house-byron-final.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-iron-island-house-byron.json`.
+
 ## Latest game-content batch: Sendoff Spring Dark Master loss handling
 
 - Replaced the immediate blackout after losing the Dark-type challenge with the target recovery flow: return to field, fade in, heal the party, and show the loss dialogue.

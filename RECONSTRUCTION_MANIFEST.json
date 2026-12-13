@@ -488,16 +488,16 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "matched_members": 6409,
+      "matched_members": 6410,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 83,
+      "mismatched_members": 82,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after the Sendoff Spring Dark Master loss-path correction; NARC payload identity only.",
+      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after exact Iron Island House Byron progression reconstruction; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "50877ff56d0330a9370e3c701b87df1512d7b8ba",
+    "rom_sha1": "548a76fc579a3ddf2351a41cfc2f2e48d32aac1f",
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -517,63 +517,64 @@
       "rebuilt_container_sha256": "25e550e18a4aad76fe19e89b95423b0af9d564263f912068cb43dba2727e108f",
       "container_byte_identical": false
     },
-    "matched_members": 6409,
-    "mismatched_members": 83
+    "matched_members": 6410,
+    "mismatched_members": 82
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "50877ff56d0330a9370e3c701b87df1512d7b8ba",
+    "rom_sha1": "548a76fc579a3ddf2351a41cfc2f2e48d32aac1f",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6409,
-    "mismatched_members": 83,
-    "percent": 98.72,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-sendoff-loss-path.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-sendoff-loss-path.json",
+    "matched_members": 6410,
+    "mismatched_members": 82,
+    "percent": 98.74,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-iron-island-house-byron.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-iron-island-house-byron.json",
     "note": "This percentage is scoped to valid target-changed NARC member payloads. Whole-ROM identity is false; ARM9/overlays differ and the target header is Rev 1 while the build is Rev 0."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after Sendoff Spring Dark Master loss-path correction.",
-    "matched_members": 6409,
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Iron Island House Byron progression reconstruction.",
+    "matched_members": 6410,
     "target_changed_members_compared": 6492,
-    "percent": 98.72,
-    "mismatched_members": 83,
+    "percent": 98.74,
+    "mismatched_members": 82,
     "unavailable_target_indices_excluded": 32,
     "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 83 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify runtime behavior, save compatibility, or ARM9/overlay equality."
   },
   "latest_source_batch": {
-    "name": "Sendoff Spring Dark Master loss-path correction",
+    "name": "Iron Island House Byron progression exact reconstruction",
     "source_files": [
-      "res/field/maps/sendoff_spring/scripts.s"
+      "res/field/maps/iron_island_house/scripts.s",
+      "res/field/maps/iron_island_house/events.json"
     ],
-    "script_archive_member": 288,
-    "target_member_bytes": 520,
-    "rebuilt_member_bytes": 504,
-    "member_payload_byte_identical": false,
-    "behavior": "On battle loss, return to field, fade in, heal party, show the target loss dialogue, then release the player.",
+    "script_archive_member": 331,
+    "target_member_bytes": 396,
+    "rebuilt_member_bytes": 396,
+    "member_payload_byte_identical": true,
+    "behavior": "Byron gives his Roark introduction once, recommends exploring Iron Island until Riley completion flag 0x08B3, then says he is returning to Canalave Gym and exits using the target movement. The Metal Coat grant remains in local script slot 2; Byron is local script slot 3.",
     "full_rom_build": true,
-    "full_rom_sha1": "50877ff56d0330a9370e3c701b87df1512d7b8ba",
+    "full_rom_sha1": "548a76fc579a3ddf2351a41cfc2f2e48d32aac1f",
     "changed_narc_identity": {
-      "matched_members": 6409,
+      "matched_members": 6410,
       "comparable_members": 6492,
-      "percent": 98.72,
-      "mismatched_members": 83,
+      "percent": 98.74,
+      "mismatched_members": 82,
       "unavailable_target_indices_excluded": 32
     },
     "script_archive_identity": {
-      "matched_members": 132,
+      "matched_members": 133,
       "comparable_target_changed_members": 215,
-      "percent": 61.4,
-      "mismatched_members": 83
+      "percent": 61.86,
+      "mismatched_members": 82
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-sendoff-loss-path.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-sendoff-loss-path.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-sendoff-loss-path.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-iron-island-house-byron.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-iron-island-house-byron-final.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-iron-island-house-byron.json",
     "whole_rom_comparison": {
       "changed_named_paths": 20,
       "changed_fat_entries": 304,
@@ -583,11 +584,14 @@
       "target_revision": 1,
       "rebuilt_revision": 0
     },
+    "zone_event_member": 490,
+    "changed_zone_event_members_matched": 163,
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Script member 288 improved from 480 to 504 bytes, but does not yet match the 520-byte reference.",
-      "The change corrects the observed defeat recovery sequence; the scoped NARC byte-identity percentage therefore remains unchanged."
+      "Script member 331 matches 396/396 target bytes.",
+      "The target reuses flags 0x08B2 and 0x08B3 for the Byron introduction and Iron Island completion gate; source script uses the matching generated flag constants.",
+      "NARC percent is changed-member payload byte identity only, not full ROM identity or overall project completion."
     ]
   },
   "latest_trainer_tail_batch": {
@@ -3830,6 +3834,54 @@
     "notes": [
       "Script member 288 improved from 480 to 504 bytes, but does not yet match the 520-byte reference.",
       "The change corrects the observed defeat recovery sequence; the scoped NARC byte-identity percentage therefore remains unchanged."
+    ]
+  },
+  "latest_iron_island_house_byron_exact_batch": {
+    "name": "Iron Island House Byron progression exact reconstruction",
+    "source_files": [
+      "res/field/maps/iron_island_house/scripts.s",
+      "res/field/maps/iron_island_house/events.json"
+    ],
+    "script_archive_member": 331,
+    "target_member_bytes": 396,
+    "rebuilt_member_bytes": 396,
+    "member_payload_byte_identical": true,
+    "behavior": "Byron gives his Roark introduction once, recommends exploring Iron Island until Riley completion flag 0x08B3, then says he is returning to Canalave Gym and exits using the target movement. The Metal Coat grant remains in local script slot 2; Byron is local script slot 3.",
+    "full_rom_build": true,
+    "full_rom_sha1": "548a76fc579a3ddf2351a41cfc2f2e48d32aac1f",
+    "changed_narc_identity": {
+      "matched_members": 6410,
+      "comparable_members": 6492,
+      "percent": 98.74,
+      "mismatched_members": 82,
+      "unavailable_target_indices_excluded": 32
+    },
+    "script_archive_identity": {
+      "matched_members": 133,
+      "comparable_target_changed_members": 215,
+      "percent": 61.86,
+      "mismatched_members": 82
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-iron-island-house-byron.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-iron-island-house-byron-final.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-iron-island-house-byron.json",
+    "whole_rom_comparison": {
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm7_equal": true,
+      "arm9_equal": false,
+      "overlays_equal": false,
+      "target_revision": 1,
+      "rebuilt_revision": 0
+    },
+    "zone_event_member": 490,
+    "changed_zone_event_members_matched": 163,
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "notes": [
+      "Script member 331 matches 396/396 target bytes.",
+      "The target reuses flags 0x08B2 and 0x08B3 for the Byron introduction and Iron Island completion gate; source script uses the matching generated flag constants.",
+      "NARC percent is changed-member payload byte identity only, not full ROM identity or overall project completion."
     ]
   }
 }

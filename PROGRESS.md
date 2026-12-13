@@ -1,3 +1,9 @@
+## Latest game-content batch: Solaceon Ruins Jirachi activation
+
+- Restored the sign's three-condition gate for flags `0x08DA`–`0x08DC`, the reveal sequence that clears the hidden-object flag and adds Jirachi, and the post-capture `0x08DE` completion flag. The Jirachi event remains incomplete against target member 264 (**424/608 bytes**); the changed script archive is still 140/215 (**65.12%**).
+- Full US Rev 0 build succeeded; SHA-1: `7ebaa977be68bedf8c9b10a85369f778ea59d154`. Fresh changed-NARC identity remains **6,417/6,492 (98.84%)**, with 75 valid mismatches and 32 unavailable target entries excluded.
+- These percentages measure only byte identity among comparable changed NARC payloads; they are not overall game implementation progress or whole-ROM identity. Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while this build is Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-solaceon-jirachi-reveal.json`, `.toolchain/tmp/script-diagnostics-after-solaceon-jirachi-reveal.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-solaceon-jirachi-reveal.json`.
+
 ## Latest game-content batch: Route 218 gate event alignment
 
 - Corrected the Route 218 gate event's policeman script ID to match the Renegade map event. Zone-event member 376 now matches **88/88 bytes**; script member 476 remains exact at **708/708 bytes**. The changed script archive is **140/215 (65.12%)**.

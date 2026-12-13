@@ -72,9 +72,6 @@ SendoffSpring_DarkMaster:
     CheckFlag 0x08EE
     GoToIf 1, SendoffSpring_DarkMasterRepeat
     Message SendoffSpring_Text_Imported_005
-    WaitButton
-    Message SendoffSpring_Text_Imported_006
-    CloseMessage
     GetPartyCount VAR_RESULT
     GoToIfNe VAR_RESULT, 1, SendoffSpring_DarkMasterInvalidParty
     GetPartyMonType VAR_0x8004, VAR_0x8005, 0
@@ -82,7 +79,7 @@ SendoffSpring_DarkMaster:
     GoToIfEq VAR_0x8005, TYPE_DARK, SendoffSpring_DarkMasterReady
 
 SendoffSpring_DarkMasterInvalidParty:
-    Message SendoffSpring_Text_Imported_012
+    Message SendoffSpring_Text_Imported_006
     WaitButton
     CloseMessage
     ReleaseAll

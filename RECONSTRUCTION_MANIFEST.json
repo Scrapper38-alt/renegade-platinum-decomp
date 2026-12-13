@@ -492,12 +492,12 @@
       "comparable_valid_target_changed_members": 6492,
       "mismatched_members": 82,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after exact Iron Island House Byron progression reconstruction; NARC payload identity only.",
+      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after the Sendoff Spring Dark Master requirements dialogue correction; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "548a76fc579a3ddf2351a41cfc2f2e48d32aac1f",
+    "rom_sha1": "c33734d47c10068950e04782c3669a3e64565e83",
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -522,7 +522,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "548a76fc579a3ddf2351a41cfc2f2e48d32aac1f",
+    "rom_sha1": "c33734d47c10068950e04782c3669a3e64565e83",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -532,13 +532,13 @@
     "matched_members": 6410,
     "mismatched_members": 82,
     "percent": 98.74,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-iron-island-house-byron.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-iron-island-house-byron.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-sendoff-dialog-order.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-sendoff-dialog-order.json",
     "note": "This percentage is scoped to valid target-changed NARC member payloads. Whole-ROM identity is false; ARM9/overlays differ and the target header is Rev 1 while the build is Rev 0."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Iron Island House Byron progression reconstruction.",
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after Sendoff Spring Dark Master requirements dialogue correction.",
     "matched_members": 6410,
     "target_changed_members_compared": 6492,
     "percent": 98.74,
@@ -547,18 +547,17 @@
     "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 83 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify runtime behavior, save compatibility, or ARM9/overlay equality."
   },
   "latest_source_batch": {
-    "name": "Iron Island House Byron progression exact reconstruction",
+    "name": "Sendoff Spring Dark Master requirements dialogue correction",
     "source_files": [
-      "res/field/maps/iron_island_house/scripts.s",
-      "res/field/maps/iron_island_house/events.json"
+      "res/field/maps/sendoff_spring/scripts.s"
     ],
-    "script_archive_member": 331,
-    "target_member_bytes": 396,
-    "rebuilt_member_bytes": 396,
-    "member_payload_byte_identical": true,
-    "behavior": "Byron gives his Roark introduction once, recommends exploring Iron Island until Riley completion flag 0x08B3, then says he is returning to Canalave Gym and exits using the target movement. The Metal Coat grant remains in local script slot 2; Byron is local script slot 3.",
+    "script_archive_member": 288,
+    "target_member_bytes": 520,
+    "rebuilt_member_bytes": 496,
+    "member_payload_byte_identical": false,
+    "behavior": "The one-Pokémon/Dark-type requirements appear only on the invalid-party path; battle-loss recovery returns to field, fades in, heals the party, and displays target loss text.",
     "full_rom_build": true,
-    "full_rom_sha1": "548a76fc579a3ddf2351a41cfc2f2e48d32aac1f",
+    "full_rom_sha1": "c33734d47c10068950e04782c3669a3e64565e83",
     "changed_narc_identity": {
       "matched_members": 6410,
       "comparable_members": 6492,
@@ -572,9 +571,9 @@
       "percent": 61.86,
       "mismatched_members": 82
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-iron-island-house-byron.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-iron-island-house-byron-final.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-iron-island-house-byron.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-sendoff-dialog-order.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-sendoff-dialog-order.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-sendoff-dialog-order.json",
     "whole_rom_comparison": {
       "changed_named_paths": 20,
       "changed_fat_entries": 304,
@@ -584,13 +583,11 @@
       "target_revision": 1,
       "rebuilt_revision": 0
     },
-    "zone_event_member": 490,
-    "changed_zone_event_members_matched": 163,
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Script member 331 matches 396/396 target bytes.",
-      "The target reuses flags 0x08B2 and 0x08B3 for the Byron introduction and Iron Island completion gate; source script uses the matching generated flag constants.",
+      "Member 288 changed from 504 to 496 bytes; its target size is 520 bytes and it remains non-identical.",
+      "The source now places the target requirement dialogue after party validation.",
       "NARC percent is changed-member payload byte identity only, not full ROM identity or overall project completion."
     ]
   },
@@ -3881,6 +3878,51 @@
     "notes": [
       "Script member 331 matches 396/396 target bytes.",
       "The target reuses flags 0x08B2 and 0x08B3 for the Byron introduction and Iron Island completion gate; source script uses the matching generated flag constants.",
+      "NARC percent is changed-member payload byte identity only, not full ROM identity or overall project completion."
+    ]
+  },
+  "latest_sendoff_spring_dialogue_batch": {
+    "name": "Sendoff Spring Dark Master requirements dialogue correction",
+    "source_files": [
+      "res/field/maps/sendoff_spring/scripts.s"
+    ],
+    "script_archive_member": 288,
+    "target_member_bytes": 520,
+    "rebuilt_member_bytes": 496,
+    "member_payload_byte_identical": false,
+    "behavior": "The one-Pokémon/Dark-type requirements appear only on the invalid-party path; battle-loss recovery returns to field, fades in, heals the party, and displays target loss text.",
+    "full_rom_build": true,
+    "full_rom_sha1": "c33734d47c10068950e04782c3669a3e64565e83",
+    "changed_narc_identity": {
+      "matched_members": 6410,
+      "comparable_members": 6492,
+      "percent": 98.74,
+      "mismatched_members": 82,
+      "unavailable_target_indices_excluded": 32
+    },
+    "script_archive_identity": {
+      "matched_members": 133,
+      "comparable_target_changed_members": 215,
+      "percent": 61.86,
+      "mismatched_members": 82
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-sendoff-dialog-order.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-sendoff-dialog-order.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-sendoff-dialog-order.json",
+    "whole_rom_comparison": {
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm7_equal": true,
+      "arm9_equal": false,
+      "overlays_equal": false,
+      "target_revision": 1,
+      "rebuilt_revision": 0
+    },
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "notes": [
+      "Member 288 changed from 504 to 496 bytes; its target size is 520 bytes and it remains non-identical.",
+      "The source now places the target requirement dialogue after party validation.",
       "NARC percent is changed-member payload byte identity only, not full ROM identity or overall project completion."
     ]
   }

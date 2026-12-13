@@ -2,13 +2,13 @@
 
 ## Current status
 
-- Latest US Rev 0 build after the Iron Island House Byron progression reconstruction: SHA-1 `548a76fc579a3ddf2351a41cfc2f2e48d32aac1f`. Full build succeeded. Fresh changed-NARC audit is 6,410/6,492 (**98.74%**); 82 valid members differ and 32 unavailable target entries are excluded. Iron Island House script member 331 (396/396 bytes) and zone-event member 490 match the target. This measures only byte identity among comparable changed NARC members.
+- Latest US Rev 0 build after the Sendoff Spring Dark Master dialogue correction: SHA-1 `c33734d47c10068950e04782c3669a3e64565e83`. Full build succeeded. Fresh changed-NARC audit is 6,410/6,492 (**98.74%**); 82 valid members differ and 32 unavailable target entries are excluded. Sendoff Spring script member 288 is 496/520 bytes and still differs. This measures only byte identity among comparable changed NARC members.
 - Victory Road 1F member 267 (412/412 bytes), Veilstone elevator member 147 (1,032/1,032 bytes), Celestic member 1092 (181/181 bytes), Veilstone gift member 153 (178/178 bytes), Snowpoint event member 272 and script member 317 (568/568 bytes), and Sandgem script member 1065 (147/147 bytes), match target byte-for-byte. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest diagnostic tooling
 
-The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. It helped identify and reconstruct Victory Road 1F member 267, now exact at 412/412 bytes. The latest script archive has 133/215 changed members exact (61.86%). Detailed report: `.toolchain/tmp/script-diagnostics-after-iron-island-house-byron-final.json`.
+The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. It helped identify and reconstruct Victory Road 1F member 267, now exact at 412/412 bytes. The latest script archive has 133/215 changed members exact (61.86%). Detailed report: `.toolchain/tmp/script-diagnostics-after-sendoff-dialog-order.json`.
 
 ## Latest implementation audit
 

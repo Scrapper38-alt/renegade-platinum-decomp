@@ -43,6 +43,47 @@ VistaLighthouse_Volkner:
     GoToIfEq VAR_RESULT, DIR_EAST, VistaLighthouse_VolknerWalkToDoorEast
     End
 
+VistaLighthouse_Guitarist:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet 0x08EA, VistaLighthouse_ElectricMasterRepeat
+    Message VistaLighthouse_Text_Imported_014
+    GetPartyCount VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, VistaLighthouse_ElectricMasterCheckType
+    GoTo VistaLighthouse_ElectricMasterInvalidTeam
+
+VistaLighthouse_VolknerWalkToDoorNorth_Retained:
+    ApplyMovement LOCALID_VOLKNER, VistaLighthouse_Movement_VolknerWalkToDoorNorth
+    ApplyMovement LOCALID_PLAYER, VistaLighthouse_Movement_PlayerWatchVolknerWalkToDoorNorth
+    WaitMovement
+    GoTo VistaLighthouse_VolknerLeave
+
+VistaLighthouse_VolknerWalkToDoorWest_Retained:
+    ApplyMovement LOCALID_VOLKNER, VistaLighthouse_Movement_VolknerWalkToDoorWestEast
+    ApplyMovement LOCALID_PLAYER, VistaLighthouse_Movement_PlayerWatchVolknerWalkToDoorWest
+    WaitMovement
+    GoTo VistaLighthouse_VolknerLeave
+
+VistaLighthouse_VolknerWalkToDoorEast_Retained:
+    ApplyMovement LOCALID_VOLKNER, VistaLighthouse_Movement_VolknerWalkToDoorWestEast
+    WaitMovement
+    GoTo VistaLighthouse_VolknerLeave
+
+VistaLighthouse_VolknerLeave_Retained:
+    LoadDoorAnimation 0, 0, 6, 9, ANIMATION_TAG_DOOR_1
+    PlayDoorOpenAnimation ANIMATION_TAG_DOOR_1
+    WaitForAnimation ANIMATION_TAG_DOOR_1
+    ApplyMovement LOCALID_VOLKNER, VistaLighthouse_Movement_VolknerLeave
+    WaitMovement
+    PlayDoorCloseAnimation ANIMATION_TAG_DOOR_1
+    WaitForAnimation ANIMATION_TAG_DOOR_1
+    UnloadAnimation ANIMATION_TAG_DOOR_1
+    RemoveObject LOCALID_VOLKNER
+    SetFlag FLAG_VOLKNER_RETURNED_TO_GYM
+    ReleaseAll
+    End
+
 VistaLighthouse_VolknerWalkToDoorNorth:
     ApplyMovement LOCALID_VOLKNER, VistaLighthouse_Movement_VolknerWalkToDoorNorth
     ApplyMovement LOCALID_PLAYER, VistaLighthouse_Movement_PlayerWatchVolknerWalkToDoorNorth
@@ -74,20 +115,18 @@ VistaLighthouse_VolknerLeave:
     ReleaseAll
     End
 
-VistaLighthouse_Guitarist:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfSet 0x08EA, VistaLighthouse_ElectricMasterRepeat
-    Message VistaLighthouse_Text_Imported_014
+VistaLighthouse_ElectricMasterRepeat:
+    Message VistaLighthouse_Text_Imported_020
     WaitButton
-    Message VistaLighthouse_Text_Imported_015
     CloseMessage
-    GetPartyCount VAR_RESULT
-    GoToIfNe VAR_RESULT, 1, VistaLighthouse_ElectricMasterInvalidTeam
+    ReleaseAll
+    End
+
+VistaLighthouse_ElectricMasterCheckType:
     GetPartyMonType VAR_0x8004, VAR_0x8005, 0
     GoToIfEq VAR_0x8004, TYPE_ELECTRIC, VistaLighthouse_ElectricMasterReady
     GoToIfEq VAR_0x8005, TYPE_ELECTRIC, VistaLighthouse_ElectricMasterReady
+    GoTo VistaLighthouse_ElectricMasterInvalidTeam
 
 VistaLighthouse_ElectricMasterInvalidTeam:
     Message VistaLighthouse_Text_Imported_015
@@ -100,24 +139,17 @@ VistaLighthouse_ElectricMasterReady:
     Message VistaLighthouse_Text_Imported_016
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, VistaLighthouse_ElectricMasterDecline
-    CloseMessage
     Message VistaLighthouse_Text_Imported_017
     CloseMessage
     StartTrainerBattle TRAINER_RENEGADE_1047_ELTON
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, VistaLighthouse_ElectricMasterLostBattle
     Message VistaLighthouse_Text_Imported_018
-    WaitButton
     SetVar VAR_0x8004, ITEM_ZAP_PLATE
     SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, VistaLighthouse_ElectricMasterBagFull
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag 0x08EA
-    Message VistaLighthouse_Text_Imported_020
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
+    GoTo VistaLighthouse_ElectricMasterRepeat
 
 VistaLighthouse_ElectricMasterDecline:
     Message VistaLighthouse_Text_Imported_021
@@ -126,24 +158,14 @@ VistaLighthouse_ElectricMasterDecline:
     ReleaseAll
     End
 
-VistaLighthouse_ElectricMasterBagFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
-    End
-
-VistaLighthouse_ElectricMasterRepeat:
-    Message VistaLighthouse_Text_Imported_020
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 VistaLighthouse_ElectricMasterLostBattle:
-    Message VistaLighthouse_Text_Imported_021
+    ReturnToField
+    FadeScreen 6, 3, 1, 0
+    WaitFadeScreen
+    HealParty
+    Message VistaLighthouse_Text_Imported_019
     WaitButton
     CloseMessage
-    BlackOutFromBattle
     ReleaseAll
     End
 
@@ -156,6 +178,12 @@ VistaLighthouse_Movement_VolknerWalkToDoorNorth:
     EndMovement
 
     .balign 4, 0
+VistaLighthouse_Movement_PlayerWatchVolknerWalkToDoorNorth:
+    Delay8
+    WalkOnSpotNormalEast
+    EndMovement
+
+    .balign 4, 0
 VistaLighthouse_Movement_VolknerWalkToDoorWestEast:
     WalkNormalSouth
     WalkNormalEast 3
@@ -165,21 +193,15 @@ VistaLighthouse_Movement_VolknerWalkToDoorWestEast:
     EndMovement
 
     .balign 4, 0
-VistaLighthouse_Movement_VolknerLeave:
-    WalkNormalNorth
-    SetInvisible
-    EndMovement
-
-    .balign 4, 0
-VistaLighthouse_Movement_PlayerWatchVolknerWalkToDoorNorth:
-    Delay8
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
 VistaLighthouse_Movement_PlayerWatchVolknerWalkToDoorWest:
     Delay8
     WalkOnSpotNormalSouth
     Delay8
     WalkOnSpotNormalEast
+    EndMovement
+
+    .balign 4, 0
+VistaLighthouse_Movement_VolknerLeave:
+    WalkNormalNorth
+    SetInvisible
     EndMovement

@@ -1,3 +1,9 @@
+## Latest game-content batch: Vista Lighthouse Electric Master and Volkner scene
+
+- Matched script member 171 byte-for-byte (**684/684 bytes**). Restored the target handler order, duplicated Volkner movement blocks, Electric-type single-Pokémon check, trainer 1047 Elton, Zap Plate reward and repeat flag `0x08EA`, decline path, and the target party-healing loss path.
+- Full US Rev 0 build succeeded; SHA-1: `3aec3b4a5b6967c8189f683cef8d5f7d0e87e97e`. Changed-NARC payload identity is **6,416/6,492 (98.83%)**; 76 valid members differ and 32 unavailable target entries are excluded. Changed script archive identity is **139/215 (64.65%)**.
+- These percentages measure only byte identity among comparable changed NARC payloads; they are not overall game implementation progress or whole-ROM identity. The ROM comparison still shows 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while this build is Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-vista-lighthouse-exact.json`, `.toolchain/tmp/script-diagnostics-vista-lighthouse-exact.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-vista-lighthouse-exact.json`.
+
 ## Latest game-content batch: Old Chateau Dining Area ghosts
 
 - Restored the Old Man transition/departure and the Ghost Maid and two Ghost Old Men dialogue/movement handlers. The Maid checks for Old Gateau and gives one when the player has none. Script member 333 matches **468/468 target bytes**.

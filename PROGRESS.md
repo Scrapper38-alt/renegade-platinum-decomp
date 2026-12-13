@@ -1,8 +1,8 @@
-## Latest game-content batch: Route 218 gate to Canalave City
+## Latest game-content batch: Route 218 gate event alignment
 
-- Reconstructed the policeman's S.S. Ticket check, movement choreography, missing-ticket response and exit; restored the scientist's gender-specific Pokédex upgrade scene and both gate-guard branches. Script member 476 matches **708/708 target bytes**; the changed script archive is **140/215 (65.12%)**.
-- Full US Rev 0 build succeeded; SHA-1: `44c0dd212c4084584d65681ead4df61ce7b0bda5`. Changed-NARC payload identity remains **6,416/6,492 (98.83%)** (76 differing members, 32 unavailable target entries excluded). The route's zone-event member 376 still differs in its script-number fields, so it offsets the newly exact script in this aggregate count.
-- This percentage measures only byte identity among comparable changed NARC payloads; it is not overall game implementation progress or whole-ROM identity. Whole-ROM comparison reports 21 changed named paths and 305 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while this build is Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-route218-gate-exact.json`, `.toolchain/tmp/script-diagnostics-route218-gate-exact.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-route218-gate-exact.json`.
+- Corrected the Route 218 gate event's policeman script ID to match the Renegade map event. Zone-event member 376 now matches **88/88 bytes**; script member 476 remains exact at **708/708 bytes**. The changed script archive is **140/215 (65.12%)**.
+- Full US Rev 0 build succeeded; SHA-1: `0b66f3582f4c1b4127ed8601801ae3b718f99833`. Fresh changed-NARC identity is **6,417/6,492 (98.84%)**, with 75 valid mismatches and 32 unavailable target entries excluded.
+- This percentage measures only byte identity among comparable changed NARC payloads; it is not overall game implementation progress or whole-ROM identity. Whole-ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while this build is Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-route218-event-exact.json`, `.toolchain/tmp/script-diagnostics-after-route218-event-exact.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-route218-event-exact.json`.
 
 ## Latest game-content batch: Old Chateau Dining Area ghosts
 

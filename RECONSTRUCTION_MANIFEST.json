@@ -488,16 +488,16 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "matched_members": 6412,
+      "matched_members": 6413,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 80,
+      "mismatched_members": 79,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after exact Oreburgh Gate 1F script reconstruction; NARC payload identity only.",
+      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after exact Route 228 script reconstruction; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "67c3756a9b4836b5fcca2f824f75412937bc6d87",
+    "rom_sha1": "2c0aed5b8b13e4274fc7dcae3f014a2445432589",
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -517,63 +517,63 @@
       "rebuilt_container_sha256": "25e550e18a4aad76fe19e89b95423b0af9d564263f912068cb43dba2727e108f",
       "container_byte_identical": false
     },
-    "matched_members": 6412,
-    "mismatched_members": 80
+    "matched_members": 6413,
+    "mismatched_members": 79
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "67c3756a9b4836b5fcca2f824f75412937bc6d87",
+    "rom_sha1": "2c0aed5b8b13e4274fc7dcae3f014a2445432589",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6412,
-    "mismatched_members": 80,
-    "percent": 98.77,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-oreburgh-gate-exact.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-oreburgh-gate-exact.json",
+    "matched_members": 6413,
+    "mismatched_members": 79,
+    "percent": 98.78,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route228-exact.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route228-exact.json",
     "note": "This percentage is scoped to valid target-changed NARC member payloads. Whole-ROM identity is false; ARM9/overlays differ and the target header is Rev 1 while the build is Rev 0."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Oreburgh Gate 1F script reconstruction.",
-    "matched_members": 6412,
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Route 228 script reconstruction.",
+    "matched_members": 6413,
     "target_changed_members_compared": 6492,
-    "percent": 98.77,
-    "mismatched_members": 80,
+    "percent": 98.78,
+    "mismatched_members": 79,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 80 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify runtime behavior, save compatibility, or ARM9/overlay equality."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 79 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify runtime behavior, save compatibility, or ARM9/overlay equality."
   },
   "latest_source_batch": {
-    "name": "Oreburgh Gate 1F Hiker and Ground-Type Master exact script reconstruction",
+    "name": "Route 228 Rock Peak Ruins gate and Shade exact script reconstruction",
     "source_files": [
-      "res/field/maps/oreburgh_gate_1f/scripts.s"
+      "res/field/maps/route_228/scripts.s"
     ],
-    "script_archive_member": 279,
-    "target_member_bytes": 488,
-    "rebuilt_member_bytes": 488,
+    "script_archive_member": 491,
+    "target_member_bytes": 446,
+    "rebuilt_member_bytes": 446,
     "member_payload_byte_identical": true,
-    "behavior": "Reconstructed the target Hiker's Ground-type starter challenge, party validation, reward/repeat paths, coordinate-event handler, and helper ordering.",
+    "behavior": "Reconstructed the target Relicanth/Wailord/Lake Valor gate, retained script layout, Shade yes/no challenge, win/loss, repeat and postbattle branches, target fanfare, and save-compatible completion flag 0x0908.",
     "full_rom_build": true,
-    "full_rom_sha1": "67c3756a9b4836b5fcca2f824f75412937bc6d87",
+    "full_rom_sha1": "2c0aed5b8b13e4274fc7dcae3f014a2445432589",
     "changed_narc_identity": {
-      "matched_members": 6412,
+      "matched_members": 6413,
       "comparable_members": 6492,
-      "percent": 98.77,
-      "mismatched_members": 80,
+      "percent": 98.78,
+      "mismatched_members": 79,
       "unavailable_target_indices_excluded": 32
     },
     "script_archive_identity": {
-      "matched_members": 135,
+      "matched_members": 136,
       "comparable_target_changed_members": 215,
-      "percent": 62.79,
-      "mismatched_members": 80
+      "percent": 63.26,
+      "mismatched_members": 79
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-oreburgh-gate-exact.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-oreburgh-gate-exact.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-oreburgh-gate-exact.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-route228-exact.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-route228-exact.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route228-exact.json",
     "whole_rom_comparison": {
       "changed_named_paths": 20,
       "changed_fat_entries": 304,
@@ -586,7 +586,7 @@
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Script member 279 matches all 488 target bytes.",
+      "Script member 491 matches all 446 target bytes.",
       "NARC percent is changed-member payload byte identity only, not full ROM identity or overall project completion."
     ]
   },
@@ -3965,6 +3965,50 @@
     "save_compatibility_tested": false,
     "notes": [
       "Script member 279 matches all 488 target bytes.",
+      "NARC percent is changed-member payload byte identity only, not full ROM identity or overall project completion."
+    ]
+  },
+  "latest_route_228_shade_exact_batch": {
+    "name": "Route 228 Rock Peak Ruins gate and Shade exact script reconstruction",
+    "source_files": [
+      "res/field/maps/route_228/scripts.s"
+    ],
+    "script_archive_member": 491,
+    "target_member_bytes": 446,
+    "rebuilt_member_bytes": 446,
+    "member_payload_byte_identical": true,
+    "behavior": "Reconstructed the target Relicanth/Wailord/Lake Valor gate, retained script layout, Shade yes/no challenge, win/loss, repeat and postbattle branches, target fanfare, and save-compatible completion flag 0x0908.",
+    "full_rom_build": true,
+    "full_rom_sha1": "2c0aed5b8b13e4274fc7dcae3f014a2445432589",
+    "changed_narc_identity": {
+      "matched_members": 6413,
+      "comparable_members": 6492,
+      "percent": 98.78,
+      "mismatched_members": 79,
+      "unavailable_target_indices_excluded": 32
+    },
+    "script_archive_identity": {
+      "matched_members": 136,
+      "comparable_target_changed_members": 215,
+      "percent": 63.26,
+      "mismatched_members": 79
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-route228-exact.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-route228-exact.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route228-exact.json",
+    "whole_rom_comparison": {
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm7_equal": true,
+      "arm9_equal": false,
+      "overlays_equal": false,
+      "target_revision": 1,
+      "rebuilt_revision": 0
+    },
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "notes": [
+      "Script member 491 matches all 446 target bytes.",
       "NARC percent is changed-member payload byte identity only, not full ROM identity or overall project completion."
     ]
   }

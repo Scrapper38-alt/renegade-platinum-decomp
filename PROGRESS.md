@@ -1,3 +1,9 @@
+## Latest game-content batch: Route 228 Rock Peak Ruins gate and Shade challenge
+
+- Reconstructed Route 228's target Relicanth/Wailord/Lake Valor warp gate and the retained script layout. Shade now uses the target yes/no prompt, battle, victory fanfare and messages, decline/loss/repeat branches, and save-compatible completion flag `0x0908`. Script member 491 matches the target byte-for-byte (**446/446 bytes**).
+- Full US Rev 0 build succeeded; SHA-1: `2c0aed5b8b13e4274fc7dcae3f014a2445432589`. Changed-NARC payload identity is **6,413/6,492 (98.78%)**; 79 valid members differ and 32 unavailable target entries are excluded. Changed script archive identity is **136/215 (63.26%)**.
+- The percentage measures only byte identity among comparable changed NARC payloads; it is not overall game implementation progress or whole-ROM identity. The ROM comparison still shows 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while this build is Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/narc-coverage-after-route228-exact.json`, `.toolchain/tmp/script-diagnostics-after-route228-exact.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-route228-exact.json`.
+
 ## Latest game-content batch: Oreburgh Gate 1F Hiker and Ground-Type Master
 
 - Reconstructed the Hiker's single Ground-type starter challenge, invalid-party and repeat flows, coordinate-event reward handler, and target routine layout. Script member 279 now matches the target byte-for-byte (**488/488 bytes**).

@@ -2,13 +2,13 @@
 
 ## Current status
 
-- Latest US Rev 0 build after exact Oreburgh Gate 1F reconstruction: SHA-1 `67c3756a9b4836b5fcca2f824f75412937bc6d87`. Full build succeeded. Fresh changed-NARC audit is 6,412/6,492 (**98.77%**); 80 valid members differ and 32 unavailable target entries are excluded. Oreburgh Gate script member 279 matches all 488/488 target bytes. The changed script archive is 135/215 (**62.79%**). This measures only byte identity among comparable changed NARC members; it is not whole-ROM identity or total game completion.
-- Sendoff Spring member 288 (520/520 bytes), Victory Road 1F member 267 (412/412 bytes), Veilstone elevator member 147 (1,032/1,032 bytes), Celestic member 1092 (181/181 bytes), Veilstone gift member 153 (178/178 bytes), Snowpoint event member 272 and script member 317 (568/568 bytes), and Sandgem script member 1065 (147/147 bytes), match target byte-for-byte. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested.
+- Latest US Rev 0 build after exact Route 228 reconstruction: SHA-1 `2c0aed5b8b13e4274fc7dcae3f014a2445432589`. Full build succeeded. Fresh changed-NARC audit is 6,413/6,492 (**98.78%**); 79 valid members differ and 32 unavailable target entries are excluded. Route 228 script member 491 matches all 446/446 target bytes. The changed script archive is 136/215 (**63.26%**). This measures only byte identity among comparable changed NARC members; it is not whole-ROM identity or total game completion.
+- Oreburgh Gate member 279 (488/488 bytes), Sendoff Spring member 288 (520/520 bytes), Victory Road 1F member 267 (412/412 bytes), Veilstone elevator member 147 (1,032/1,032 bytes), Celestic member 1092 (181/181 bytes), Veilstone gift member 153 (178/178 bytes), Snowpoint event member 272 and script member 317 (568/568 bytes), and Sandgem script member 1065 (147/147 bytes), match target byte-for-byte. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest diagnostic tooling
 
-The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. The latest audit confirms Oreburgh Gate member 279 is exact at 488/488 bytes; the changed script archive has 135/215 members exact (62.79%). Detailed report: `.toolchain/tmp/script-diagnostics-after-oreburgh-gate-exact.json`.
+The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. The latest audit confirms Route 228 member 491 is exact at 446/446 bytes; the changed script archive has 136/215 members exact (63.26%). Detailed report: `.toolchain/tmp/script-diagnostics-after-route228-exact.json`.
 
 ## Latest implementation audit
 

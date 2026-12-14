@@ -1,3 +1,10 @@
+## Eterna-Galaktik-Gebäude 4F bytegenau rekonstruiert
+
+- Script-NARC-Member 82 entspricht dem Ziel exakt: **678/678 Byte**, alle sieben Einstiegsoffsets `[30, 34, 167, 198, 229, 259, 276]` stimmen. Enthalten sind Jupiter samt Richtungsbewegungen und Verlassensablauf, die Clefairy-/Buneary-Dialoge, der gerettete Pokéfan und das Porygon-Geschenk mit Ablehnung, vollem Team und Spitznamenpfad.
+- Die gemessene Byteidentität liegt jetzt bei **6.423/6.492 vergleichbaren geänderten NARC-Membern (98,94 %)** und **146/215 Script-Membern (67,91 %)**. Die Zähler messen Member-Byteidentität, keine Gesamtquote für die Umsetzung oder die ROM.
+- Script-NARC-Build erfolgreich. Ein aktueller vollständiger ROM-Build ist wegen der fehlenden 32-Bit-libc für `mwccarm` weiterhin blockiert. Die letzte vollständige ROM-Prüfsumme `fbe15f6c13ab2d28e5f724d5ece5dae963264438` ist älter und enthält diese Quellenänderung nicht. Emulator- und Speicherstandtests sind offen.
+- Audits: `.toolchain/tmp/script-diagnostics-after-eterna-galactic-4f-exact.json`, `.toolchain/tmp/narc-coverage-after-eterna-galactic-4f-exact.json`.
+
 ## Iron Island exterior: Riley und Stahlmeister bytegenau rekonstruiert
 
 - Script-NARC-Member 324 stimmt vollständig mit dem Ziel überein: **756/756 Byte**; alle vier Einstiegsoffsets `[18, 24, 173, 280]` stimmen. Die Quelle erhält die zwei nicht referenzierten Scriptkopien, die Schiffs-Hilfsroutinen, Rileys Kampf-/Heilungsablauf und die Stahlmeister-Prüfung samt Ziel-Flag `0x08E6` und Plate-Belohnung.

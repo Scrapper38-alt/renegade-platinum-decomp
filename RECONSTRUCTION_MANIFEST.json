@@ -40,42 +40,48 @@
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "iron_island_exterior_script_member_byte_exact; full_rom_rebuild_pending_32bit_mwccarm_runtime",
-    "source": "res/field/maps/iron_island/scripts.s",
+    "status": "eterna_galactic_building_4f_script_member_byte_exact; full_rom_rebuild_pending_32bit_mwccarm_runtime",
+    "source": "res/field/maps/team_galactic_eterna_building_4f/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build res/field/maps/scr_seq.narc",
-    "build_result": "Script NARC rebuilt successfully; target member 324 matches byte-for-byte. Full ROM rebuild remains blocked because mwccarm cannot load the required 32-bit libc in this container.",
+    "build_result": "Script NARC rebuilt successfully; target member 82 matches byte-for-byte. Full ROM rebuild remains blocked because mwccarm cannot load the required 32-bit libc in this container.",
     "last_assembled_snapshot": {
-      "script_member": 324,
-      "target_bytes": 756,
-      "assembled_bytes": 756,
+      "script_member": 82,
+      "target_bytes": 678,
+      "assembled_bytes": 678,
       "differing_bytes": 0,
       "target_entry_offsets": [
-        18,
-        24,
-        173,
-        280
+        30,
+        34,
+        167,
+        198,
+        229,
+        259,
+        276
       ],
       "assembled_entry_offsets": [
-        18,
-        24,
-        173,
-        280
+        30,
+        34,
+        167,
+        198,
+        229,
+        259,
+        276
       ],
-      "behavior": "Riley exterior battle/heal/departure and Steel-type Master challenge/reward are laid out byte-for-byte like the target, including the target’s unreferenced duplicate script copies and flag 0x08E6."
+      "behavior": "Jupiter battle and rescue movements, Clefairy/Buneary cry handlers, rescued Pokefan, Porygon gift and all refusal/full-party/nickname paths match the target script member byte-for-byte."
     },
     "latest_measured_payload_identity": {
-      "matched_changed_narc_members": 6422,
+      "matched_changed_narc_members": 6423,
       "comparable_changed_narc_members": 6492,
-      "percent": 98.92,
-      "matched_changed_script_members": 145,
+      "percent": 98.94,
+      "matched_changed_script_members": 146,
       "comparable_changed_script_members": 215,
-      "script_percent": 67.44,
-      "mismatched_changed_narc_members": 70,
+      "script_percent": 67.91,
+      "mismatched_changed_narc_members": 69,
       "note": "Changed-NARC payload identity only. Coverage uses the freshly assembled script NARC and other NitroFS files from the last successful full-ROM extraction."
     },
     "audits": [
-      ".toolchain/tmp/script-diagnostics-after-iron-island-exact.json",
-      ".toolchain/tmp/narc-coverage-after-iron-island-exact.json"
+      ".toolchain/tmp/script-diagnostics-after-eterna-galactic-4f-exact.json",
+      ".toolchain/tmp/narc-coverage-after-eterna-galactic-4f-exact.json"
     ],
     "last_successful_full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
     "full_rom_sha1_current_source": "not_built",
@@ -582,61 +588,67 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh three-way NARC audit using the rebuilt script archive and remaining NitroFS files from the last successful full-ROM extraction after Iron Island exterior script reconstruction.",
-    "matched_members": 6422,
+    "scope": "Three-way changed-NARC audit using the rebuilt script archive and remaining NitroFS files from the last successful full-ROM extraction after Eterna Galactic Building 4F script reconstruction.",
+    "matched_members": 6423,
     "target_changed_members_compared": 6492,
-    "percent": 98.92,
-    "mismatched_members": 70,
+    "percent": 98.94,
+    "mismatched_members": 69,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 70 valid target-changed members still differ; 32 unavailable target indices are excluded. This batch has no newly linked ROM; runtime and save compatibility are unverified."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 69 valid target-changed members still differ; 32 unavailable target indices are excluded. This batch has no newly linked ROM; runtime and save compatibility are unverified."
   },
   "latest_source_batch": {
-    "name": "Iron Island exterior Riley and Steel-type Master exact script reconstruction",
+    "name": "Eterna Galactic Building 4F exact script reconstruction",
     "source_files": [
-      "res/field/maps/iron_island/scripts.s"
+      "res/field/maps/team_galactic_eterna_building_4f/scripts.s"
     ],
-    "script_archive_member": 324,
-    "target_member_bytes": 756,
-    "rebuilt_member_bytes": 756,
+    "script_archive_member": 82,
+    "target_member_bytes": 678,
+    "rebuilt_member_bytes": 678,
     "differing_bytes": 0,
     "target_entry_offsets": [
-      18,
-      24,
-      173,
-      280
+      30,
+      34,
+      167,
+      198,
+      229,
+      259,
+      276
     ],
     "rebuilt_entry_offsets": [
-      18,
-      24,
-      173,
-      280
+      30,
+      34,
+      167,
+      198,
+      229,
+      259,
+      276
     ],
     "member_payload_byte_identical": true,
-    "behavior": "Reconstructed Riley’s exterior battle, party healing and cave departure plus the Steel-type Master challenge, target flag 0x08E6, Iron Plate reward and post-battle flow. Preserves target layout, duplicate unreferenced Riley/ship routines and exact ScriptEntry offsets.",
+    "behavior": "Restored target entry layout and Jupiter rescue flow, Pokefan/Clefairy/Buneary interactions, Porygon gift and decline/full-party/nickname handling. Target movement payload order, short EndMovement opcodes and 0x4000 naming-screen variable are preserved.",
     "full_rom_build": false,
     "full_rom_sha1": null,
     "last_successful_full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
     "full_rom_rebuild_blocker": "mwccarm is a 32-bit binary; required 32-bit libc is unavailable in the current container.",
     "changed_narc_identity": {
-      "matched_members": 6422,
+      "matched_members": 6423,
       "comparable_members": 6492,
-      "percent": 98.92,
-      "mismatched_members": 70,
+      "percent": 98.94,
+      "mismatched_members": 69,
       "unavailable_target_indices_excluded": 32
     },
     "script_archive_identity": {
-      "matched_members": 145,
+      "matched_members": 146,
       "comparable_target_changed_members": 215,
-      "percent": 67.44,
-      "mismatched_members": 70
+      "percent": 67.91,
+      "mismatched_members": 69
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-iron-island-exact.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-iron-island-exact.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-eterna-galactic-4f-exact.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-eterna-galactic-4f-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
       "The exact member comparison does not imply whole-ROM byte identity or overall game completion.",
-      "The NARC coverage report combines the new script NARC with other extracted NitroFS files from the last successful full-ROM build."
+      "The NARC audit combines the new script NARC with other extracted NitroFS files from the last successful full-ROM build."
     ]
   },
   "latest_trainer_tail_batch": {

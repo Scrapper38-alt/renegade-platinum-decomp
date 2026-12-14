@@ -5,6 +5,7 @@
 
     ScriptEntry StarkMountainOutside_OnTransition
     ScriptEntry StarkMountainOutside_OnFrame_TeamGalactic
+    ScriptEntry StarkMountainRoom1_RedChainRift
     ScriptEntryEnd
 
 StarkMountainOutside_OnTransition:
@@ -84,6 +85,71 @@ StarkMountainOutside_OnFrame_TeamGalactic:
     End
 
 StarkMountainRoom1_LostBattle:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+StarkMountainRoom1_RedChainRift:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    BufferPlayerName 0
+    Message StarkMountainRoom1_Text_Imported_010
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, StarkMountainRoom1_RedChainRiftDeclined
+    FadeOutBGM 0, 10
+    Message StarkMountainRoom1_Text_Imported_011
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    CheckItem ITEM_RED_CHAIN, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, StarkMountainRoom1_RedChainMissing
+    FadeScreenOut
+    WaitFadeScreen
+    FadeScreenIn
+    WaitFadeScreen
+    Message StarkMountainRoom1_Text_Imported_014
+    CloseMessage
+    PlayCry SPECIES_HEATRAN
+    Message StarkMountainRoom1_Text_Imported_012
+    WaitCry
+    CloseMessage
+    StartLegendaryBattle SPECIES_HEATRAN, 70
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, StarkMountainRoom1_RedChainLostBattle
+    CheckDidNotCapture VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, StarkMountainRoom1_RedChainHeatranEscaped
+    FadeScreenOut
+    WaitFadeScreen
+    RemoveObject LOCALID_RENEGADE_UNUSED_STARK_MOUNTAIN_OBJECT
+    SetFlag FLAG_UNK_0x0A36
+    FadeScreenIn
+    WaitFadeScreen
+    Message StarkMountainRoom1_Text_Imported_013
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+StarkMountainRoom1_RedChainRiftDeclined:
+    ReleaseAll
+    End
+
+StarkMountainRoom1_RedChainMissing:
+    FadeScreenOut
+    WaitFadeScreen
+    FadeScreenIn
+    WaitFadeScreen
+    Message StarkMountainRoom1_Text_Imported_015
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+StarkMountainRoom1_RedChainHeatranEscaped:
+    CloseMessage
+    ReleaseAll
+    End
+
+StarkMountainRoom1_RedChainLostBattle:
     BlackOutFromBattle
     ReleaseAll
     End

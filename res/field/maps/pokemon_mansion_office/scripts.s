@@ -20,229 +20,35 @@ PokemonMansionOffice_OnTransition:
     GoToIfLe VAR_MAP_LOCAL_0x00, 5, PokemonMansionOffice_SetDontBlockStatue
     GoTo PokemonMansionOffice_SetBlockStatue
 
-PokemonMansionOffice_SetBlockStatue:
-    ClearFlag FLAG_UNK_0x0A06
-    SetVar VAR_POKEMON_MANSION_OFFICE_BLOCK_STATUE_STATE, 0
-    End
-
-PokemonMansionOffice_SetDontBlockStatue:
-    SetFlag FLAG_UNK_0x0A06
-    SetVar VAR_POKEMON_MANSION_OFFICE_BLOCK_STATUE_STATE, 1
+PokemonMansionOffice_MrBacklotUnusedCopy:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet 0x2526, PokemonMansionOffice_BacklotDailyDialogue
+    Message PokemonMansionOffice_Text_Imported_028
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 PokemonMansionOffice_MrBacklot:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfSet FLAG_DAILY_ADDED_TROPHY_GARDEN_MON, PokemonMansionOffice_ThereAreCutePokemon
-    GoToIfEq VAR_MAP_LOCAL_0x0B, 1, PokemonMansionOffice_ThereAreCutePokemon
-    GetNationalDexEnabled VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, PokemonMansionOffice_YouAreEnviousYes
-    GoTo PokemonMansionOffice_WelcomeToMansion
-
-PokemonMansionOffice_WelcomeToMansion:
-    Message PokemonMansionOffice_Text_WelcomeToMansion
+    GoToIfSet 0x2526, PokemonMansionOffice_BacklotDailyDialogue
+    Message PokemonMansionOffice_Text_Imported_028
     WaitButton
     CloseMessage
     ReleaseAll
     End
-
-PokemonMansionOffice_YouAreEnviousYes:
-    Message PokemonMansionOffice_Text_YouAreEnviousYes
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, PokemonMansionOffice_YouAreEnviousYes2
-    GoToIfEq VAR_RESULT, MENU_NO, PokemonMansionOffice_IKnowYoureEnvious
-    End
-
-PokemonMansionOffice_IKnowYoureEnvious:
-    Message PokemonMansionOffice_Text_IKnowYoureEnvious
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-PokemonMansionOffice_YouAreEnviousYes2:
-    Message PokemonMansionOffice_Text_YouAreEnviousYes2
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, PokemonMansionOffice_AddThrophyGardenMon
-    GoToIfEq VAR_RESULT, MENU_NO, PokemonMansionOffice_IKnowYoureEnvious
-    End
-
-PokemonMansionOffice_AddThrophyGardenMon:
-    AddTrophyGardenMon
-    GetTrophyGardenSlot1Species VAR_0x8000
-    BufferSpeciesNameFromVar 0, VAR_0x8000, 0, 0
-    Message PokemonMansionOffice_Text_IBetYouAre
-    GetPlayerMapPos VAR_0x8001, VAR_0x8002
-    ApplyMovement LOCALID_OLD_MAN, PokemonMansionOffice_Movement_OldManExclamationMarkFaceEast
-    WaitMovement
-    Message PokemonMansionOffice_Text_ItDoesntExist
-    ApplyMovement LOCALID_MR_BACKLOT, PokemonMansionOffice_Movement_MrBacklotExclamationMarkWalkOnSpotWest
-    WaitMovement
-    Message PokemonMansionOffice_Text_WhatAreYouSaying
-    Message PokemonMansionOffice_Text_RightAwaySir
-    CloseMessage
-    ApplyMovement LOCALID_OLD_MAN, PokemonMansionOffice_Movement_OldManLeave
-    WaitMovement
-    RemoveObject LOCALID_OLD_MAN
-    SetVar VAR_MAP_LOCAL_0x0B, 1
-    Call PokemonMansionOffice_MrBacklotFacePlayer
-    SetFlag FLAG_DAILY_ADDED_TROPHY_GARDEN_MON
-    GoTo PokemonMansionOffice_ThereAreCutePokemon
-
-PokemonMansionOffice_ThereAreCutePokemon:
-    GetTrophyGardenSlot1Species VAR_0x8000
-    BufferSpeciesNameFromVar 0, VAR_0x8000, 0, 0
-    Message PokemonMansionOffice_Text_ThereAreCutePokemon
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-PokemonMansionOffice_MrBacklotFacePlayer:
-    GoToIfEq VAR_0x8001, 4, PokemonMansionOffice_MrBacklotWalkOnSpotWest
-    GoToIfEq VAR_0x8001, 6, PokemonMansionOffice_MrBacklotWalkOnSpotEast
-    GoToIfEq VAR_0x8002, 6, PokemonMansionOffice_MrBacklotWalkOnSpotNorth
-    GoTo PokemonMansionOffice_MrBacklotWalkOnSpotSouth
-
-PokemonMansionOffice_MrBacklotWalkOnSpotWest:
-    ApplyMovement LOCALID_MR_BACKLOT, PokemonMansionOffice_Movement_MrBacklotWalkOnSpotWest
-    WaitMovement
-    Return
-
-PokemonMansionOffice_MrBacklotWalkOnSpotEast:
-    ApplyMovement LOCALID_MR_BACKLOT, PokemonMansionOffice_Movement_MrBacklotWalkOnSpotEast
-    WaitMovement
-    Return
-
-PokemonMansionOffice_MrBacklotWalkOnSpotNorth:
-    ApplyMovement LOCALID_MR_BACKLOT, PokemonMansionOffice_Movement_MrBacklotWalkOnSpotNorth
-    WaitMovement
-    Return
-
-PokemonMansionOffice_MrBacklotWalkOnSpotSouth:
-    ApplyMovement LOCALID_MR_BACKLOT, PokemonMansionOffice_Movement_MrBacklotWalkOnSpotSouth
-    WaitMovement
-    Return
-
-    .balign 4, 0
-PokemonMansionOffice_Movement_OldManFaceSouth:
-    FaceSouth
-    EndMovement
-
-    .balign 4, 0
-PokemonMansionOffice_Movement_OldManExclamationMarkFaceEast:
-    EmoteExclamationMark
-    Delay16
-    FaceEast
-    EndMovement
-
-    .balign 4, 0
-PokemonMansionOffice_Movement_MrBacklotExclamationMarkWalkOnSpotWest:
-    EmoteExclamationMark
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-PokemonMansionOffice_Movement_OldManLeave:
-    WalkNormalSouth 2
-    WalkNormalEast
-    FaceSouth
-    SetInvisible
-    EndMovement
-
-    .balign 4, 0
-PokemonMansionOffice_Movement_MrBacklotWalkOnSpotWest:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-PokemonMansionOffice_Movement_MrBacklotWalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-PokemonMansionOffice_Movement_MrBacklotWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-PokemonMansionOffice_Movement_MrBacklotWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
 
 PokemonMansionOffice_OldMan:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GetNationalDexEnabled VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, PokemonMansionOffice_OldManNationalDexEnabled
-    GoTo PokemonMansionOffice_OldManMessage
-
-PokemonMansionOffice_OldManNationalDexEnabled:
-    GoToIfSet FLAG_TALKED_TO_POKEMON_MANSION_OFFICE_OLD_MAN_NATIONAL_DEX, PokemonMansionOffice_OldManMessage
-    GoTo PokemonMansionOffice_HowWasTrophyGarden
-    End
-
-PokemonMansionOffice_HowWasTrophyGarden:
-    Message PokemonMansionOffice_Text_HowWasTrophyGarden
-    SetFlag FLAG_TALKED_TO_POKEMON_MANSION_OFFICE_OLD_MAN_NATIONAL_DEX
-    WaitButton
-    CloseMessage
-    ApplyMovement LOCALID_OLD_MAN, PokemonMansionOffice_Movement_OldManFaceSouth
-    WaitMovement
-    ReleaseAll
-    End
-
-PokemonMansionOffice_OldManMessage:
-    GoToIfSet FLAG_DAILY_ADDED_TROPHY_GARDEN_MON, PokemonMansionOffice_ThereWereSomePokemon
-    CheckGameCompleted VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, PokemonMansionOffice_MessageGameCompleted
-    GetRandom VAR_RESULT, 2
-    CallIfEq VAR_RESULT, 0, PokemonMansionOffice_MasterIsWonderful
-    CallIfEq VAR_RESULT, 1, PokemonMansionOffice_MasterEnjoysShowingGarden
-    WaitButton
-    CloseMessage
-    ApplyMovement LOCALID_OLD_MAN, PokemonMansionOffice_Movement_OldManFaceSouth
-    WaitMovement
-    ReleaseAll
-    End
-
-PokemonMansionOffice_MasterIsWonderful:
     Message PokemonMansionOffice_Text_MasterIsWonderful
-    Return
-
-PokemonMansionOffice_MasterEnjoysShowingGarden:
-    Message PokemonMansionOffice_Text_MasterEnjoysShowingGarden
-    Return
-
-PokemonMansionOffice_MessageGameCompleted:
-    GetRandom VAR_RESULT, 2
-    CallIfEq VAR_RESULT, 0, PokemonMansionOffice_MasterIsWonderful2
-    CallIfEq VAR_RESULT, 1, PokemonMansionOffice_MasterTookStroll
     WaitButton
     CloseMessage
-    ApplyMovement LOCALID_OLD_MAN, PokemonMansionOffice_Movement_OldManFaceSouth
-    WaitMovement
-    ReleaseAll
-    End
-
-PokemonMansionOffice_MasterIsWonderful2:
-    Message PokemonMansionOffice_Text_MasterIsWonderful
-    Return
-
-PokemonMansionOffice_MasterTookStroll:
-    Message PokemonMansionOffice_Text_MasterTookStroll
-    Return
-
-PokemonMansionOffice_ThereWereSomePokemon:
-    GetTrophyGardenSlot1Species VAR_0x8000
-    BufferSpeciesNameFromVar 0, VAR_0x8000, 0, 0
-    Message PokemonMansionOffice_Text_ThereWereSomePokemon
-    WaitButton
-    CloseMessage
-    ApplyMovement LOCALID_OLD_MAN, PokemonMansionOffice_Movement_OldManFaceSouth
-    WaitMovement
     ReleaseAll
     End
 
@@ -258,16 +64,6 @@ PokemonMansionOffice_Policeman:
     ReleaseAll
     End
 
-    .balign 4, 0
-PokemonMansionOffice_Movement_PolicemanFaceSouth:
-    FaceSouth
-    EndMovement
-
-    .balign 4, 0
-PokemonMansionOffice_Movement_PolicemanFaceWest:
-    FaceWest
-    EndMovement
-
 PokemonMansionOffice_CoordEvent_BlockStatue:
     LockAll
     ApplyMovement LOCALID_MAID, PokemonMansionOffice_Movement_PolicemanFaceWest
@@ -280,14 +76,13 @@ PokemonMansionOffice_CoordEvent_BlockStatue:
     ReleaseAll
     End
 
-    .balign 4, 0
-PokemonMansionOffice_Movement_PlayerWalkBackFromStatue:
-    WalkNormalSouth
-    FaceNorth
-    EndMovement
-
 PokemonMansionOffice_Statue:
-    EventMessage PokemonMansionOffice_Text_ExpensivePokemonStatue
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    Message PokemonMansionOffice_Text_ExpensivePokemonStatue
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 PokemonMansionOffice_Book:
@@ -297,6 +92,50 @@ PokemonMansionOffice_Book:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, PokemonMansionOffice_ReadBook
     GoToIfEq VAR_RESULT, MENU_NO, PokemonMansionOffice_PutBookBack
+    End
+
+PokemonMansionOffice_Maid:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet FLAG_UNK_0x09F9, PokemonMansionOffice_MaidThanks
+    Message PokemonMansionOffice_Text_Imported_023
+    GetPartyCount VAR_RESULT
+    GoToIfGe VAR_RESULT, 6, PokemonMansionOffice_MaidPartyFull
+    BufferPlayerName 0
+    PlayFanfare 0x0486
+    Message PokemonMansionOffice_Text_Imported_024
+    WaitFanfare
+    GiveEgg SPECIES_MANAPHY, 6
+    Message PokemonMansionOffice_Text_Imported_025
+    CloseMessage
+    GetPlayerDir VAR_RESULT
+    CallIfEq VAR_RESULT, 0, PokemonMansionOffice_MaidMovement1
+    CallIfEq VAR_RESULT, 1, PokemonMansionOffice_MaidMovement2
+    CallIfEq VAR_RESULT, 2, PokemonMansionOffice_MaidMovement2
+    CallIfEq VAR_RESULT, 3, PokemonMansionOffice_MaidMovement2
+    SetFlag FLAG_UNK_0x0A06
+    PlaySE 0x0603
+    RemoveObject LOCALID_MAID
+    WaitSE 0x0603
+    ReleaseAll
+    End
+
+PokemonMansionOffice_SetBlockStatue:
+    ClearFlag FLAG_HIDE_POKEMON_MANSION_OFFICE_POLICEMAN
+    SetVar VAR_POKEMON_MANSION_OFFICE_BLOCK_STATUE_STATE, 0
+    End
+
+PokemonMansionOffice_SetDontBlockStatue:
+    SetFlag FLAG_HIDE_POKEMON_MANSION_OFFICE_POLICEMAN
+    SetVar VAR_POKEMON_MANSION_OFFICE_BLOCK_STATUE_STATE, 1
+    End
+
+PokemonMansionOffice_BacklotDailyDialogue:
+    Message PokemonMansionOffice_Text_Imported_029
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 PokemonMansionOffice_ReadBook:
@@ -310,45 +149,16 @@ PokemonMansionOffice_ReadBook:
     SetFlag FLAG_SKIP_POKEMON_MANSION_OFFICE_BOOK_SEEN_MANAPHY_CHECK
     Message PokemonMansionOffice_Text_ManaphyAddedToPokedex
     GoTo PokemonMansionOffice_BookEnd
-    End
-
-PokemonMansionOffice_AlreadySawManaphy:
-    SetFlag FLAG_SKIP_POKEMON_MANSION_OFFICE_BOOK_SEEN_MANAPHY_CHECK
-    GoTo PokemonMansionOffice_PutBookBack
-    End
 
 PokemonMansionOffice_PutBookBack:
     BufferPlayerName 0
     Message PokemonMansionOffice_Text_PlayerPutBookBack
     GoTo PokemonMansionOffice_BookEnd
-    End
 
-PokemonMansionOffice_BookEnd:
+PokemonMansionOffice_MaidThanks:
+    Message PokemonMansionOffice_Text_Imported_027
     WaitButton
     CloseMessage
-    ReleaseAll
-    End
-
-PokemonMansionOffice_Maid:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    CheckFlag FLAG_UNK_0x09F9
-    GoToIfEq VAR_RESULT, TRUE, PokemonMansionOffice_MaidThanks
-    Message PokemonMansionOffice_Text_Imported_023
-    GetPartyCount VAR_0x800C
-    GoToIfGe VAR_0x800C, 6, PokemonMansionOffice_MaidPartyFull
-    BufferPlayerName 0
-    PlayFanfare 0x0486
-    Message PokemonMansionOffice_Text_Imported_024
-    WaitFanfare
-    GiveEgg SPECIES_MANAPHY, 6
-    Message PokemonMansionOffice_Text_Imported_025
-    CloseMessage
-    SetFlag FLAG_UNK_0x0A06
-    PlaySE 0x0603
-    RemoveObject LOCALID_MAID
-    WaitSE 0x0603
     ReleaseAll
     End
 
@@ -359,11 +169,53 @@ PokemonMansionOffice_MaidPartyFull:
     ReleaseAll
     End
 
-PokemonMansionOffice_MaidThanks:
-    Message PokemonMansionOffice_Text_Imported_027
+PokemonMansionOffice_MaidMovement1:
+    ApplyMovement LOCALID_MAID, PokemonMansionOffice_Movement_MaidEggGift1
+    WaitMovement
+    Return
+
+PokemonMansionOffice_MaidMovement2:
+    ApplyMovement LOCALID_MAID, PokemonMansionOffice_Movement_MaidEggGift2
+    WaitMovement
+    Return
+
+PokemonMansionOffice_AlreadySawManaphy:
+    SetFlag FLAG_SKIP_POKEMON_MANSION_OFFICE_BOOK_SEEN_MANAPHY_CHECK
+    GoTo PokemonMansionOffice_PutBookBack
+
+PokemonMansionOffice_BookEnd:
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
     .balign 4, 0
+PokemonMansionOffice_Movement_PolicemanFaceSouth:
+    FaceSouth
+    EndMovement
+
+    .balign 4, 0
+PokemonMansionOffice_Movement_PolicemanFaceWest:
+    FaceWest
+    EndMovement
+
+    .balign 4, 0
+PokemonMansionOffice_Movement_PlayerWalkBackFromStatue:
+    WalkNormalSouth
+    FaceNorth
+    EndMovement
+
+    .balign 4, 0
+PokemonMansionOffice_Movement_MaidEggGift1:
+    WalkNormalEast
+    WalkNormalSouth 2
+    WalkNormalWest 2
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+PokemonMansionOffice_Movement_MaidEggGift2:
+    WalkNormalSouth
+    WalkNormalWest
+    WalkNormalSouth
+    EndMovement

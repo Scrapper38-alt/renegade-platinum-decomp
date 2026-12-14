@@ -1452,3 +1452,7 @@ Fresh comparable changed-NARC identity is **6,447/6,492 (99.31%)**; exact change
 ## Sandgem Town: Script-Member exakt (2026-12-15)
 
 Member 1059 ist **2.284/2.284 Byte** identisch, einschließlich aller zwölf Entry-Offsets. Der vollständige Build `build/pokeplatinum.us.nds` wurde erstellt (SHA-1 `05ba54ac86a2f14a52ecf6dbbc3286a112630c78`). Der Audit zählt **171/215 (79,53 %) Scripts** und **6.447/6.492 (99,31 %) vergleichbare geänderte NARC-Member** byteidentisch. Die ROM selbst ist nicht byteidentisch: Ziel Rev 1, Build Rev 0; 20 benannte Pfade/304 FAT-Einträge abweichend, ARM7 identisch, ARM9/Overlays abweichend. Laufzeit und Saves nicht getestet. Berichte: `.toolchain/tmp/script-audit-sandgem-v6.json`, `.toolchain/tmp/narc-coverage-sandgem-exact.json`, `.toolchain/tmp/current-vs-renegade-sandgem-exact.json`.
+
+## Pokémon Mansion Office: Script-Member exakt (2026-12-15)
+
+Member 456 ist **660/660 Byte** identisch, einschließlich aller acht Entry-Offsets. Der vollständige Build `build/pokeplatinum.us.nds` wurde erstellt (SHA-1 `3c9474b542af1cc0716b1e91cce0cd9c1c3a4c32`). Der Audit zählt **172/215 (80,00 %) Scripts** und **6.448/6.492 (99,32 %) vergleichbare geänderte NARC-Member** byteidentisch. Die ROM selbst ist nicht byteidentisch: Ziel Rev 1, Build Rev 0; 20 benannte Pfade/304 FAT-Einträge abweichend, ARM7 identisch, ARM9/Overlays abweichend. Laufzeit und Saves nicht getestet. Berichte: `.toolchain/tmp/script-audit-office-v5.json`, `.toolchain/tmp/narc-coverage-office-exact.json`, `.toolchain/tmp/current-vs-renegade-office-exact.json`.

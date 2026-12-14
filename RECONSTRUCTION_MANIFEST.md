@@ -1301,3 +1301,7 @@ Script NARC member 329 matches the target byte-for-byte (**1,352/1,352 bytes**) 
 ## Sandgem Town: Script-Member 1059 bytegenau
 
 Ziel und Build stimmen bei Member 1059 mit 2.284 Byte und zwölf identischen Einstiegsoffsets überein. Vollbuild SHA-1 `05ba54ac86a2f14a52ecf6dbbc3286a112630c78`; exakte Script-Member 171/215 (79,53 %), vergleichbare geänderte NARC-Member 6.447/6.492 (99,31 %). Gesamt-ROM nicht byteidentisch; Laufzeit- und Speicherstandtests offen. Siehe `.toolchain/tmp/script-audit-sandgem-v6.json`, `.toolchain/tmp/narc-coverage-sandgem-exact.json`, `.toolchain/tmp/current-vs-renegade-sandgem-exact.json`.
+
+## Pokémon Mansion Office: Script-Member 456 bytegenau
+
+Ziel und Build stimmen bei Member 456 mit 660 Byte und acht identischen Einstiegsoffsets überein. Vollbuild SHA-1 `3c9474b542af1cc0716b1e91cce0cd9c1c3a4c32`; exakte Script-Member 172/215 (80,00 %), vergleichbare geänderte NARC-Member 6.448/6.492 (99,32 %). Gesamt-ROM nicht byteidentisch; Laufzeit- und Speicherstandtests offen. Siehe `.toolchain/tmp/script-audit-office-v5.json`, `.toolchain/tmp/narc-coverage-office-exact.json`, `.toolchain/tmp/current-vs-renegade-office-exact.json`.

@@ -2156,3 +2156,10 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `05ba54ac86a2f14a52ecf6dbbc3286a112630c78`. Exakte geänderte Scripts: **171/215 (79,53 %)**; vergleichbare geänderte NARC-Member: **6.447/6.492 (99,31 %)**. Die Quoten messen Byteidentität der jeweiligen Payloads, keine Gesamtumsetzung.
 - Gesamt-ROM bleibt verschieden: 20 benannte Pfade und 304 FAT-Einträge weichen ab; ARM7 stimmt, ARM9 und Overlays weichen ab; Referenz US Rev 1, Build US Rev 0. Laufzeit- und Speicherstandtests offen.
 - Audits: `.toolchain/tmp/script-audit-sandgem-v6.json`, `.toolchain/tmp/narc-coverage-sandgem-exact.json`, `.toolchain/tmp/current-vs-renegade-sandgem-exact.json`.
+
+## Pokémon Mansion Office: Script-Member bytegenau rekonstruiert (2026-12-15)
+
+- Script-NARC-Member 456 stimmt **660/660 Byte** mit dem Ziel überein; alle acht Einstiegsoffsets `[34, 113, 143, 162, 191, 230, 247, 288]` sind identisch. Rekonstruiert sind die stundenabhängige Statue, Backlots Manaphy-Ei-Dialog, alte Mann-/Wach- und Buchabläufe, das Manaphy-Ei der Zofe sowie Bewegungsdaten.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `3c9474b542af1cc0716b1e91cce0cd9c1c3a4c32`. Exakte geänderte Scripts: **172/215 (80,00 %)**; vergleichbare geänderte NARC-Member: **6.448/6.492 (99,32 %)**. Die Werte zählen Byteidentität der Payloads, keine Gesamtumsetzung.
+- Gesamt-ROM bleibt verschieden: 20 benannte Pfade und 304 FAT-Einträge weichen ab; ARM7 stimmt, ARM9 und Overlays weichen ab; Referenz US Rev 1, Build US Rev 0. Laufzeit- und Speicherstandtests offen.
+- Audits: `.toolchain/tmp/script-audit-office-v5.json`, `.toolchain/tmp/narc-coverage-office-exact.json`, `.toolchain/tmp/current-vs-renegade-office-exact.json`.

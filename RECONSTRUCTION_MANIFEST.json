@@ -40,40 +40,40 @@
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "fullmoon_island_forest_script_member_byte_exact; full_rom_rebuild_pending_32bit_mwccarm_runtime",
-    "source": "res/field/maps/fullmoon_island_forest/scripts.s",
+    "status": "route_209_gate_script_member_byte_exact; full_rom_rebuild_pending_32bit_mwccarm_runtime",
+    "source": "res/field/maps/route_209_gate_to_hearthome_city/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build res/field/maps/scr_seq.narc",
-    "build_result": "Script NARC rebuilt successfully; target member 282 matches byte-for-byte. Full ROM rebuild remains blocked because mwccarm cannot load the required 32-bit libc in this container.",
+    "build_result": "Script NARC rebuilt successfully; target member 112 matches byte-for-byte. Full ROM rebuild remains blocked because mwccarm cannot load the required 32-bit libc in this container.",
     "last_assembled_snapshot": {
-      "script_member": 282,
-      "target_bytes": 712,
-      "assembled_bytes": 712,
+      "script_member": 112,
+      "target_bytes": 804,
+      "assembled_bytes": 804,
       "differing_bytes": 0,
       "target_entry_offsets": [
         14,
-        16,
-        153
+        33,
+        179
       ],
       "assembled_entry_offsets": [
         14,
-        16,
-        153
+        33,
+        179
       ],
-      "behavior": "Cresselia level-68 capture and Lunar Wing reward, Soul Dew rock event, and Latias/Latios level-68 battles, spawn animations and capture/escape cleanup paths match the target member byte-for-byte."
+      "behavior": "Position-specific rival challenge, starter-dependent battle branches, maid cutscene and rival departure paths match the target member byte-for-byte."
     },
     "latest_measured_payload_identity": {
-      "matched_changed_narc_members": 6424,
+      "matched_changed_narc_members": 6425,
       "comparable_changed_narc_members": 6492,
-      "percent": 98.95,
-      "matched_changed_script_members": 147,
+      "percent": 98.97,
+      "matched_changed_script_members": 148,
       "comparable_changed_script_members": 215,
-      "script_percent": 68.37,
-      "mismatched_changed_narc_members": 68,
+      "script_percent": 68.84,
+      "mismatched_changed_narc_members": 67,
       "note": "Changed-NARC payload identity only. Coverage uses the freshly assembled script NARC and other NitroFS files from the last successful full-ROM extraction."
     },
     "audits": [
-      ".toolchain/tmp/script-diagnostics-after-fullmoon-island-exact.json",
-      ".toolchain/tmp/narc-coverage-after-fullmoon-island-exact.json"
+      ".toolchain/tmp/script-diagnostics-after-route209-gate-exact.json",
+      ".toolchain/tmp/narc-coverage-after-route209-gate-exact.json"
     ],
     "last_successful_full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
     "full_rom_sha1_current_source": "not_built",
@@ -580,54 +580,54 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Three-way changed-NARC audit using the rebuilt script archive and remaining NitroFS files from the last successful full-ROM extraction after Fullmoon Island Forest script reconstruction.",
-    "matched_members": 6424,
+    "scope": "Three-way changed-NARC audit using the rebuilt script archive and remaining NitroFS files from the last successful full-ROM extraction after Route 209 Gate script reconstruction.",
+    "matched_members": 6425,
     "target_changed_members_compared": 6492,
-    "percent": 98.95,
-    "mismatched_members": 68,
+    "percent": 98.97,
+    "mismatched_members": 67,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 68 valid target-changed members still differ; 32 unavailable target indices are excluded. This batch has no newly linked ROM; runtime and save compatibility are unverified."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 67 valid target-changed members still differ; 32 unavailable target indices are excluded. This batch has no newly linked ROM; runtime and save compatibility are unverified."
   },
   "latest_source_batch": {
-    "name": "Fullmoon Island Forest legendary event exact script reconstruction",
+    "name": "Route 209 Gate to Hearthome rival and maid event exact script reconstruction",
     "source_files": [
-      "res/field/maps/fullmoon_island_forest/scripts.s"
+      "res/field/maps/route_209_gate_to_hearthome_city/scripts.s"
     ],
-    "script_archive_member": 282,
-    "target_member_bytes": 712,
-    "rebuilt_member_bytes": 712,
+    "script_archive_member": 112,
+    "target_member_bytes": 804,
+    "rebuilt_member_bytes": 804,
     "differing_bytes": 0,
     "target_entry_offsets": [
       14,
-      16,
-      153
+      33,
+      179
     ],
     "rebuilt_entry_offsets": [
       14,
-      16,
-      153
+      33,
+      179
     ],
     "member_payload_byte_identical": true,
-    "behavior": "Restored Cresselia’s level-68 capture and Lunar Wing reward, Soul Dew carving/menu, and target Latias/Latios level-68 encounter, appearance, capture, escape and cleanup flows. Preserves target custom menu opcode, raw fade parameters and movement payloads.",
+    "behavior": "Restored the Z-position-specific rival challenge, starter-dependent battle branches, post-battle maid cutscene and rival departure paths, and route completion flags byte-for-byte.",
     "full_rom_build": false,
     "full_rom_sha1": null,
     "last_successful_full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
     "full_rom_rebuild_blocker": "mwccarm is a 32-bit binary; required 32-bit libc is unavailable in the current container.",
     "changed_narc_identity": {
-      "matched_members": 6424,
+      "matched_members": 6425,
       "comparable_members": 6492,
-      "percent": 98.95,
-      "mismatched_members": 68,
+      "percent": 98.97,
+      "mismatched_members": 67,
       "unavailable_target_indices_excluded": 32
     },
     "script_archive_identity": {
-      "matched_members": 147,
+      "matched_members": 148,
       "comparable_target_changed_members": 215,
-      "percent": 68.37,
-      "mismatched_members": 68
+      "percent": 68.84,
+      "mismatched_members": 67
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-fullmoon-island-exact.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-fullmoon-island-exact.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-route209-gate-exact.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-route209-gate-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [

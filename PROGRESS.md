@@ -1,3 +1,10 @@
+## Route 209 Gate nach Herzhofen: Rivalen- und Maid-Szene bytegenau rekonstruiert
+
+- Script-NARC-Member 112 stimmt exakt mit dem Ziel überein: **804/804 Byte**, Entry-Offets `[14, 33, 179]`. Enthalten sind die positionsabhängige Rivalen-Herausforderung mit Starter-Teamzweigen, die Maid-Zwischenszene und die verschiedenen Abgangspfade samt gesetzten Routenflags.
+- Gemessene Byteidentität: **6.425/6.492 vergleichbare geänderte NARC-Member (98,97 %)** sowie **148/215 geänderte Script-Member (68,84 %)**. Das sind Archiv-Payload-Vergleiche, keine Gesamtquote für die Umsetzung und keine bytegenaue Gesamt-ROM.
+- Script-NARC-Build und Member-Audit erfolgreich. Die Werte kombinieren das neu gebaute Script-NARC mit den übrigen Dateien aus der letzten erfolgreichen ROM-Extraktion. Der vollständige ROM-Build ist weiterhin durch die fehlende 32-Bit-libc für `mwccarm` blockiert; Emulator- und Speicherstandtests sind offen.
+- Audits: `.toolchain/tmp/script-diagnostics-after-route209-gate-exact.json`, `.toolchain/tmp/narc-coverage-after-route209-gate-exact.json`.
+
 ## Fullmoon Island Forest: Cresselia, Lunar Wing, Latias und Latios bytegenau rekonstruiert
 
 - Script-NARC-Member 282 ist exakt: **712/712 Byte**, Entry-Offets `[14, 16, 153]`. Der Cresselia-Kampf auf Level 68, Fang-/Fluchtpfade, Lunar-Wing-Vergabe und Freischaltung des Soul-Dew-Felsens sowie die Latias-/Latios-Begegnungen entsprechen jetzt dem Zielscript. Beide Roaming-Kämpfe, Spawnbewegungen und Rücksetzpfade sind enthalten.

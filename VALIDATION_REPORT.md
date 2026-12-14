@@ -1326,6 +1326,16 @@ The field-script NARC build and byte audit succeeded. Full-ROM linking is still 
 
 Rebuilt the Wake scene as native scripts and movement data using the target event sequence: initial notice, four player-X-dependent movement callbacks for X=458–461, dialogue, exit movement, object removal, and target flag/variable updates. Moved the ten Honey Tree rolls into the target-shaped called helper and matched its cleanup flow. Script member 457 matches **828/828 bytes**, and all ten ScriptEntry offsets match, including Wake at 256 and the Honey Tree at 370. Changed-script identity is **152/215 (70.70%)** and comparable changed-NARC identity **6,429/6,492 (99.03%)**. These metrics measure changed archive members only. Audits: `.toolchain/tmp/script-diagnostics-after-route212-exact.json`, `.toolchain/tmp/narc-coverage-after-route212-exact.json`. Full-ROM build, runtime, and save compatibility remain unverified.
 
+## Direct full-ROM build and current byte-identity audit (2026-12-14)
+
+The current source builds successfully into `build/pokeplatinum.us.nds` (all 2,231 selected Ninja steps); SHA-1: `90633e0ddf8d3e34836d4dccc7c01a069e9a1e27`. Fresh NitroFS extraction and member audits report **6,429/6,492 (99.03%)** exact comparable changed-NARC members and **153/215 (71.16%)** exact changed field-script members. The remaining comparable NARC mismatches are 62 field scripts and zone-event member 170; 32 invalid/unavailable target NARC entries are excluded. These scoped percentages do not establish overall implementation completion or whole-ROM identity.
+
+The US Rev 0 build differs from the Renegade US Rev 1 reference in 21 named NitroFS paths and 305 FAT entries; ARM7 is byte-identical, while ARM9 and overlays differ. Compared with clean US Rev 0 Platinum, 29 named paths and 145 FAT entries differ. Runtime and save compatibility have not been tested. Evidence: `.toolchain/tmp/script-diagnostics-after-direct-rom-build.json`, `.toolchain/tmp/narc-coverage-after-direct-rom-build.json`, `.toolchain/tmp/target-vs-current-fullrom-after-direct-build.json`, `.toolchain/tmp/clean-vs-current-fullrom-after-direct-build.json`.
+
+## Snowpoint City East House event pointer (2026-12-14)
+
+Corrected the Hiker object's script pointer to the Super Rod gift handler. Zone-event member 170 is now byte-identical to the target. A successful incremental full-ROM build has SHA-1 `f6e7ce8d86cfaa1347286753b823d9fa0a3b7ccb`. Fresh coverage is **6,430/6,492 (99.04%)** for comparable changed-NARC members and **153/215 (71.16%)** for changed script members; 32 unavailable target NARC entries are excluded. These archive-byte percentages do not imply whole-ROM identity or total game completion. The ROM differs from the target in 20 named NitroFS paths and 304 FAT entries; ARM7 matches, ARM9 and overlays differ, and the US Rev 0 build is compared to a US Rev 1 target. Runtime and save compatibility remain untested. Evidence: `.toolchain/tmp/narc-coverage-after-snowpoint-east-event.json`, `.toolchain/tmp/script-diagnostics-after-snowpoint-east-event.json`, `.toolchain/tmp/target-vs-current-fullrom-after-snowpoint-east-event.json`.
+
 
 ## Route 203 Mew/Shroomish and rival event (exact member match, 2026-12-14)
 

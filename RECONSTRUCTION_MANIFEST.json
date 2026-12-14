@@ -538,7 +538,7 @@
       "rebuilt": 0
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "a01418f79eb97860bd87f2efeaf06a4f02518efe",
+    "rom_sha1": "63e7e73459f44b0be90085496c96b55292c5dce9",
     "matched_members": 6446,
     "mismatched_members": 46,
     "narc_comparison": {
@@ -552,15 +552,15 @@
       "percent": 99.29,
       "comparable_valid_target_changed_members": 6492,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh full-ROM extraction after Sandgem Town source update; NARC payload identity only.",
+      "note": "Fresh full-ROM extraction after Iron Island and Snowpoint script updates; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
-    "whole_rom_audit": ".toolchain/tmp/current-vs-renegade-sandgem-final.json"
+    "whole_rom_audit": ".toolchain/tmp/current-vs-renegade-iron-snowpoint-v2.json"
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "a01418f79eb97860bd87f2efeaf06a4f02518efe",
+    "rom_sha1": "63e7e73459f44b0be90085496c96b55292c5dce9",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -575,8 +575,8 @@
     "matched_members": 6446,
     "mismatched_members": 46,
     "percent": 99.29,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-sandgem-final.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-sandgem-final.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-iron-snowpoint-v2.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-iron-snowpoint-v2.json",
     "note": "Percent is byte identity among valid target-changed NARC payloads only; not overall implementation completion. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
@@ -589,50 +589,19 @@
     "script_percent": 78.6,
     "excluded_invalid_target_narc_members": 32,
     "remaining_comparable_narc_mismatches": 46,
-    "latest_narc_audit": ".toolchain/tmp/narc-coverage-sandgem-final.json",
-    "latest_script_audit": ".toolchain/tmp/script-audit-sandgem-final.json"
+    "latest_narc_audit": ".toolchain/tmp/narc-coverage-iron-snowpoint-v2.json",
+    "latest_script_audit": ".toolchain/tmp/script-audit-iron-snowpoint-v2.json"
   },
   "latest_source_batch": {
-    "name": "Sandgem Town opening script layout and Rowan gift flow",
-    "source_file": "res/field/maps/sandgem_town/scripts.s",
-    "script_archive_member": 1059,
-    "target_member_bytes": 2284,
-    "rebuilt_member_bytes": 2288,
-    "differing_bytes": 1019,
-    "member_payload_byte_identical": false,
-    "entry_offsets_match": true,
-    "target_entry_offsets": [
-      50,
-      95,
-      193,
-      360,
-      379,
-      398,
-      417,
-      436,
-      459,
-      482,
-      508,
-      531
+    "name": "Iron Island B2F and Snowpoint West House script updates",
+    "source_files": [
+      "res/field/maps/iron_island_b2f_left_room/scripts.s",
+      "res/field/maps/snowpoint_city_west_house/scripts.s"
     ],
-    "rebuilt_entry_offsets": [
-      50,
-      95,
-      193,
-      360,
-      379,
-      398,
-      417,
-      436,
-      459,
-      482,
-      508,
-      531
+    "script_archive_members": [
+      329,
+      180
     ],
-    "behavior": "Corrected Rowan gift flow to grant Poké Radar x1 and Repel x10 and use the target farewell text; aligned script entry offsets and reordered helper/cutscene blocks. Two unreferenced movement blocks were removed after comparison.",
-    "semantic_status": "Partial layout and gift-flow reconstruction; member remains byte-different and runtime equivalence is untested.",
-    "full_rom_build": true,
-    "full_rom_sha1": "a01418f79eb97860bd87f2efeaf06a4f02518efe",
     "changed_narc_identity": {
       "target_changed_members": 6524,
       "target_valid_changed_members": 6492,
@@ -646,6 +615,8 @@
     "exact_changed_script_members": 169,
     "comparable_changed_script_members": 215,
     "exact_changed_script_percent": 78.6,
+    "full_rom_build": true,
+    "full_rom_sha1": "63e7e73459f44b0be90085496c96b55292c5dce9",
     "whole_rom_comparison": {
       "left_file_count": 462,
       "right_file_count": 461,
@@ -667,9 +638,9 @@
         }
       }
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-sandgem-final.json",
-    "script_audit": ".toolchain/tmp/script-audit-sandgem-final.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-sandgem-final.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-iron-snowpoint-v2.json",
+    "script_audit": ".toolchain/tmp/script-audit-iron-snowpoint-v2.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-iron-snowpoint-v2.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
   },
@@ -4416,7 +4387,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0",
-    "sha1": "a01418f79eb97860bd87f2efeaf06a4f02518efe",
+    "sha1": "63e7e73459f44b0be90085496c96b55292c5dce9",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -4781,6 +4752,142 @@
     "narc_audit": ".toolchain/tmp/narc-coverage-sandgem-final.json",
     "script_audit": ".toolchain/tmp/script-audit-sandgem-final.json",
     "whole_rom_report": ".toolchain/tmp/current-vs-renegade-sandgem-final.json",
+    "runtime_tested": false,
+    "save_compatibility_tested": false
+  },
+  "latest_iron_island_b2f_left_room_layout_batch": {
+    "name": "Iron Island B2F left room script reordering and target gift/heal blocks",
+    "source_file": "res/field/maps/iron_island_b2f_left_room/scripts.s",
+    "script_archive_member": 329,
+    "target_member_bytes": 1352,
+    "rebuilt_member_bytes": 1480,
+    "differing_bytes": 610,
+    "member_payload_byte_identical": false,
+    "target_entry_offsets": [
+      42,
+      57,
+      61,
+      170,
+      245,
+      520,
+      522,
+      524,
+      247,
+      676
+    ],
+    "rebuilt_entry_offsets": [
+      42,
+      57,
+      61,
+      170,
+      245,
+      520,
+      522,
+      524,
+      247,
+      678
+    ],
+    "behavior": "Reordered existing scripts and movement helpers; inlined target Riley egg gift commands and placed target Nurse heal block before Nurse entry.",
+    "semantic_status": "Partial byte-layout reconstruction; nurse entry remains two bytes late and payload has additional differences.",
+    "full_rom_build": true,
+    "full_rom_sha1": "63e7e73459f44b0be90085496c96b55292c5dce9",
+    "changed_narc_identity": {
+      "target_changed_members": 6524,
+      "target_valid_changed_members": 6492,
+      "comparable_members": 6492,
+      "matched_members": 6446,
+      "mismatched_members": 46,
+      "excluded_unavailable_target_members": 32,
+      "excluded_unavailable_rebuilt_members": 0,
+      "percent": 99.29
+    },
+    "exact_changed_script_members": 169,
+    "comparable_changed_script_members": 215,
+    "exact_changed_script_percent": 78.6,
+    "whole_rom_comparison": {
+      "left_file_count": 462,
+      "right_file_count": 461,
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm9_equal": false,
+      "arm7_equal": true,
+      "overlays_equal": false,
+      "headers": {
+        "left": {
+          "title": "POKEMON PL",
+          "game_code": "CPUE",
+          "revision": 0
+        },
+        "right": {
+          "title": "POKEMON PL",
+          "game_code": "CPUE",
+          "revision": 1
+        }
+      }
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-iron-snowpoint-v2.json",
+    "script_audit": ".toolchain/tmp/script-audit-iron-snowpoint-v2.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-iron-snowpoint-v2.json",
+    "runtime_tested": false,
+    "save_compatibility_tested": false
+  },
+  "latest_snowpoint_city_west_house_entrypoint_batch": {
+    "name": "Snowpoint City West House second entrypoint stub",
+    "source_file": "res/field/maps/snowpoint_city_west_house/scripts.s",
+    "script_archive_member": 180,
+    "target_member_bytes": 473,
+    "rebuilt_member_bytes": 1380,
+    "differing_bytes": 1281,
+    "member_payload_byte_identical": false,
+    "target_entry_offsets": [
+      10,
+      29
+    ],
+    "rebuilt_entry_offsets": [
+      12,
+      10
+    ],
+    "behavior": "Added second source ScriptEntry and End stub; the 12-option evolution-item shop remains materially different from target.",
+    "semantic_status": "Entry count corrected only; byte layout and shop reconstruction remain incomplete.",
+    "full_rom_build": true,
+    "full_rom_sha1": "63e7e73459f44b0be90085496c96b55292c5dce9",
+    "changed_narc_identity": {
+      "target_changed_members": 6524,
+      "target_valid_changed_members": 6492,
+      "comparable_members": 6492,
+      "matched_members": 6446,
+      "mismatched_members": 46,
+      "excluded_unavailable_target_members": 32,
+      "excluded_unavailable_rebuilt_members": 0,
+      "percent": 99.29
+    },
+    "exact_changed_script_members": 169,
+    "comparable_changed_script_members": 215,
+    "exact_changed_script_percent": 78.6,
+    "whole_rom_comparison": {
+      "left_file_count": 462,
+      "right_file_count": 461,
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm9_equal": false,
+      "arm7_equal": true,
+      "overlays_equal": false,
+      "headers": {
+        "left": {
+          "title": "POKEMON PL",
+          "game_code": "CPUE",
+          "revision": 0
+        },
+        "right": {
+          "title": "POKEMON PL",
+          "game_code": "CPUE",
+          "revision": 1
+        }
+      }
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-iron-snowpoint-v2.json",
+    "script_audit": ".toolchain/tmp/script-audit-iron-snowpoint-v2.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-iron-snowpoint-v2.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
   }

@@ -3,7 +3,11 @@
 
 
     ScriptEntry SnowpointCityWestHouse_EvolutionItemSeller
+    ScriptEntry SnowpointCityWestHouse_Unused
     ScriptEntryEnd
+
+SnowpointCityWestHouse_Unused:
+    End
 
 SnowpointCityWestHouse_EvolutionItemSeller:
     PlaySE SE_CONFIRM_sseq_3

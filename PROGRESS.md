@@ -1,9 +1,9 @@
 ## Aktueller Stand (2026-12-14)
 
-- Route 208 Gate: Spielername und Ziel-Bestätigungsschleife sind umgesetzt. Der aktive Itempfad fügt TM81 über das gemeinsame Item-Script hinzu und enthält keinen zusätzlichen Taschen-voll-Abzweig. Script-Member 111 ist noch nicht bytegenau: **720/1.212 Byte**, 896 Byte abweichend, alle vier Einstiegsoffsets stimmen.
-- Letzter Vollbuild erfolgreich; SHA-1 `61c67f3f28e07e0c23b45fd258b7b09edc6ab5b5`. Aktuelle Byteidentität: **6.439/6.492 (99,18 %) geänderte NARC-Payloads** und **162/215 (75,35 %) geänderte Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
-- Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Laufzeit-, Hardware- und Speicherstandtests sind offen.
-- Audits: `.toolchain/tmp/script-audit-route208-item-target.json`, `.toolchain/tmp/narc-coverage-route208-item-target.json`, `.toolchain/tmp/current-vs-renegade-route208-item-target.json`.
+- Route 208 Gate: Script-Member 111 ist jetzt **1.212/1.212 Byte** exakt; alle vier Einstiegsoffsets `[18, 37, 56, 87]` stimmen. Der native Code enthält die Zielpassage, korrekte Abgangsverweise und ausgerichtete Bewegungsdaten. Laufzeitverhalten ist noch nicht im Emulator geprüft.
+- Vollbuild erfolgreich; SHA-1 `853dcdb314dec0fa49ce1a0ac7418259dbe2e79b`. Byteidentität: **6.440/6.492 (99,20 %) vergleichbare geänderte NARC-Payloads** und **163/215 (75,81 %) geänderte Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
+- Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Emulator-, Hardware- und Speicherstandtests sind offen.
+- Audits: `.toolchain/tmp/script-audit-route208-exact.json`, `.toolchain/tmp/narc-coverage-route208-exact.json`, `.toolchain/tmp/current-vs-renegade-route208-exact.json`.
 
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
@@ -2062,3 +2062,10 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Vollbuild erfolgreich; SHA-1 `61c67f3f28e07e0c23b45fd258b7b09edc6ab5b5`. Member 111: 720 Byte statt 1.212, 896 Byte-Differenzen, vier Einstiegsoffsets identisch. Die doppelte historische Scriptpassage der Zieldatei fehlt weiterhin im Build.
 - NARC-Byteidentität: **6.439/6.492 (99,18 %)**; Script-Byteidentität: **162/215 (75,35 %)**. Keine der beiden Quoten ist eine Gesamtumsetzungsquote. ROM- und Runtime-Differenzen siehe aktuellen Stand oben.
 - Audits: `.toolchain/tmp/script-audit-route208-item-target.json`, `.toolchain/tmp/narc-coverage-route208-item-target.json`, `.toolchain/tmp/current-vs-renegade-route208-item-target.json`.
+
+## Route 208 Gate Aaron-Script bytegenau rekonstruiert (2026-12-14)
+
+- Script-NARC-Member 111 stimmt **1.212/1.212 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[18, 37, 56, 87]` stimmen. Die Rekonstruktion nutzt native Scriptbefehle und Bewegungsdaten-Makros. Enthalten sind die historische Zielpassage, aktive positionabhängige Anmarsch-/Abgangswege, die Ziel-Bestätigungsschleife, Trainer 946 Aaron, Heilung und TM81 x99.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `853dcdb314dec0fa49ce1a0ac7418259dbe2e79b`. Frische NARC-Abdeckung: **6.440/6.492 (99,20 %)**; Script-Abdeckung: **163/215 (75,81 %)**. Die Werte messen Byteidentität vergleichbarer geänderter Payloads, keine Gesamtumsetzung.
+- ROM ist nicht byteidentisch: 20 benannte Dateipfade und 304 FAT-Einträge weichen ab; ARM7 stimmt, ARM9 und Overlays weichen ab. Ziel Rev 1 gegen Build Rev 0. Runtime, Hardware und Save-Kompatibilität bleiben offen.
+- Auditbelege: `.toolchain/tmp/script-audit-route208-exact.json`, `.toolchain/tmp/narc-coverage-route208-exact.json`, `.toolchain/tmp/current-vs-renegade-route208-exact.json`.

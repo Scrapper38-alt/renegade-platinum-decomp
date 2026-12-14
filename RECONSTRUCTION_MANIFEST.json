@@ -34,16 +34,16 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "2d58676b5ca47dbda1a41f898bb48f9c16585220",
-      "build": "Latest successful full US Rev 0 ROM build; Distortion World B7F member 388 matches the Renegade target byte-for-byte, as does Route 211 East member 452."
+      "sha1": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
+      "build": "Latest successful full US Rev 0 build; Route 208 Gate member 111, Distortion World B7F member 388, and Route 211 East member 452 match the target byte-for-byte."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "route_208_gate_prompt_and_item_flow_corrected; full_rom_build_success; runtime_and_save_validation_pending",
+    "status": "route_208_gate_script_exact; full_rom_build_success; runtime_and_save_validation_pending",
     "source": "res/field/maps/route_208_gate_to_hearthome_city/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full build succeeds. Route 208 Aaron now follows the target prompt loop and direct item-add path. Script member 111 remains byte-different; Distortion World B7F member 388 and Route 211 East member 452 remain exact.",
+    "build_result": "Full build succeeds. Route 208 Gate script member 111 is byte-identical with target entry offsets aligned. Distortion World B7F member 388 and Route 211 East member 452 remain exact.",
     "last_assembled_snapshot": {
       "script_member": 388,
       "target_bytes": 1032,
@@ -70,22 +70,22 @@
       "member_payload_byte_identical": true
     },
     "latest_measured_payload_identity": {
-      "matched_members": 6439,
+      "matched_members": 6440,
       "comparable_members": 6492,
-      "percent": 99.18,
-      "matched_script_members": 162,
+      "percent": 99.2,
+      "matched_script_members": 163,
       "comparable_script_members": 215,
-      "script_percent": 75.35,
-      "mismatched_changed_narc_members": 53,
+      "script_percent": 75.81,
+      "mismatched_changed_narc_members": 52,
       "note": "Byte identity among comparable changed NARC payloads only; not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-route208-item-target.json",
-      ".toolchain/tmp/narc-coverage-route208-item-target.json",
-      ".toolchain/tmp/current-vs-renegade-route208-item-target.json"
+      ".toolchain/tmp/script-audit-route208-exact.json",
+      ".toolchain/tmp/narc-coverage-route208-exact.json",
+      ".toolchain/tmp/current-vs-renegade-route208-exact.json"
     ],
-    "last_successful_full_rom_sha1": "61c67f3f28e07e0c23b45fd258b7b09edc6ab5b5",
-    "full_rom_sha1_current_source": "61c67f3f28e07e0c23b45fd258b7b09edc6ab5b5",
+    "last_successful_full_rom_sha1": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
+    "full_rom_sha1_current_source": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -538,16 +538,16 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "matched_members": 6439,
+      "matched_members": 6440,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 53,
+      "mismatched_members": 52,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh full-ROM extraction after Route 208 Gate prompt and item-flow corrections; NARC payload identity only.",
+      "note": "Fresh full-ROM extraction after exact Route 208 Gate script member 111 reconstruction; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "61c67f3f28e07e0c23b45fd258b7b09edc6ab5b5",
+    "rom_sha1": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
     "pok\u00e9dex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -567,13 +567,13 @@
       "rebuilt_container_sha256": "25e550e18a4aad76fe19e89b95423b0af9d564263f912068cb43dba2727e108f",
       "container_byte_identical": false
     },
-    "matched_members": 6439,
-    "mismatched_members": 53,
-    "whole_rom_audit": ".toolchain/tmp/current-vs-renegade-route208-item-target.json"
+    "matched_members": 6440,
+    "mismatched_members": 52,
+    "whole_rom_audit": ".toolchain/tmp/current-vs-renegade-route208-exact.json"
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "61c67f3f28e07e0c23b45fd258b7b09edc6ab5b5",
+    "rom_sha1": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -585,34 +585,34 @@
     "build_revision": "US Rev 0",
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6439,
-    "mismatched_members": 53,
-    "percent": 99.18,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-route208-item-target.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-route208-item-target.json",
+    "matched_members": 6440,
+    "mismatched_members": 52,
+    "percent": 99.2,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-route208-exact.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-route208-exact.json",
     "note": "Percent is byte identity among valid target-changed NARC payloads only. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full US Rev 0 audit after Route 208 Gate prompt and item-flow corrections.",
-    "matched_members": 6439,
+    "scope": "Fresh full US Rev 0 audit after exact Route 208 Gate script member 111 reconstruction.",
+    "matched_members": 6440,
     "target_changed_members_compared": 6492,
-    "percent": 99.18,
-    "mismatched_members": 53,
+    "percent": 99.2,
+    "mismatched_members": 52,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "Byte identity among comparable changed NARC payloads only, not overall implementation completion or whole-ROM identity. 53 valid target-changed members remain byte-different. Runtime and save compatibility are unverified.",
-    "audit_report_outside_git": ".toolchain/tmp/narc-coverage-route208-item-target.json"
+    "limitations": "Byte identity among comparable changed NARC payloads only, not overall implementation completion or whole-ROM identity. 52 valid target-changed members remain byte-different. Runtime and save compatibility are unverified.",
+    "audit_report_outside_git": ".toolchain/tmp/narc-coverage-route208-exact.json"
   },
   "latest_source_batch": {
-    "name": "Route 208 Gate Aaron prompt and item flow correction",
+    "name": "Route 208 Gate Aaron script byte-exact reconstruction",
     "source_files": [
       "res/field/maps/route_208_gate_to_hearthome_city/scripts.s"
     ],
     "script_archive_member": 111,
     "target_member_bytes": 1212,
-    "rebuilt_member_bytes": 720,
-    "differing_bytes": 896,
-    "common_prefix_bytes": 135,
+    "rebuilt_member_bytes": 1212,
+    "differing_bytes": 0,
+    "common_prefix_bytes": 1212,
     "target_entry_offsets": [
       18,
       37,
@@ -625,26 +625,26 @@
       56,
       87
     ],
-    "member_payload_byte_identical": false,
-    "behavior": "Added player-name buffering; matched the target no/confirm loop; removed the extra item-capacity branch so TM81 is passed directly to the shared item-add script.",
+    "member_payload_byte_identical": true,
+    "behavior": "Reconstructed the target legacy passage, live position-specific approach and departure handlers, confirmation loop, battle recovery and TM81 x99 reward using native script commands and movement records.",
     "full_rom_build": true,
-    "full_rom_sha1": "61c67f3f28e07e0c23b45fd258b7b09edc6ab5b5",
+    "full_rom_sha1": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
     "changed_narc_identity": {
-      "matched_members": 6439,
+      "matched_members": 6440,
       "comparable_members": 6492,
-      "percent": 99.18,
-      "mismatched_members": 53,
+      "percent": 99.2,
+      "mismatched_members": 52,
       "unavailable_target_indices_excluded": 32
     },
     "script_archive_identity": {
-      "matched_members": 162,
+      "matched_members": 163,
       "comparable_target_changed_members": 215,
-      "percent": 75.35,
-      "mismatched_members": 53
+      "percent": 75.81,
+      "mismatched_members": 52
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-route208-item-target.json",
-    "script_diagnostics": ".toolchain/tmp/script-audit-route208-item-target.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route208-item-target.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-route208-exact.json",
+    "script_diagnostics": ".toolchain/tmp/script-audit-route208-exact.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route208-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
   },
@@ -1133,13 +1133,13 @@
   },
   "latest_narc_audit": {
     "scope": "byte identity among comparable changed NARC payloads only",
-    "matched_members": 6439,
+    "matched_members": 6440,
     "compared_members": 6492,
-    "percent": 99.18,
-    "mismatched_members": 53,
+    "percent": 99.2,
+    "mismatched_members": 52,
     "unavailable_target_indices_excluded": 32,
-    "audit": ".toolchain/tmp/narc-coverage-route208-item-target.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route208-item-target.json"
+    "audit": ".toolchain/tmp/narc-coverage-route208-exact.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route208-exact.json"
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",
@@ -4211,9 +4211,9 @@
     "map": "route_208_gate_to_hearthome_city",
     "script_archive_member": 111,
     "target_bytes": 1212,
-    "rebuilt_bytes": 720,
-    "differing_bytes": 896,
-    "common_prefix_bytes": 135,
+    "rebuilt_bytes": 1212,
+    "differing_bytes": 0,
+    "common_prefix_bytes": 1212,
     "target_entry_offsets": [
       18,
       37,
@@ -4226,16 +4226,18 @@
       56,
       87
     ],
-    "prompt_flow": "Player-name buffer added; declining the first prompt opens the second prompt, and declining again repeats it until the battle is accepted.",
     "arrival_and_departure_paths": 5,
     "recovery_after_loss": true,
     "tm81_reward_and_repeat_trigger_preserved": true,
-    "member_exact": false,
+    "legacy_target_block_reconstructed": true,
+    "native_movement_alignment_and_two_byte_endmarkers": true,
+    "member_exact": true,
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "build_sha1": "61c67f3f28e07e0c23b45fd258b7b09edc6ab5b5",
-    "audit": ".toolchain/tmp/script-audit-route208-item-target.json",
-    "item_flow": "Direct call to the shared item-add script; the additional capacity check is removed to match the active target path."
+    "build_sha1": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
+    "audit": ".toolchain/tmp/script-audit-route208-exact.json",
+    "prompt_flow": "Player-name buffer and target no/confirm loop.",
+    "item_flow": "TM81 x99 uses the common add-item script, matching the target active path."
   },
   "latest_oreburgh_mine_b2f_entry_batch": {
     "script_member": 215,
@@ -4294,9 +4296,9 @@
     "map": "route_208_gate_to_hearthome_city",
     "script_archive_member": 111,
     "target_bytes": 1212,
-    "rebuilt_bytes": 720,
-    "differing_bytes": 896,
-    "common_prefix_bytes": 135,
+    "rebuilt_bytes": 1212,
+    "differing_bytes": 0,
+    "common_prefix_bytes": 1212,
     "target_entry_offsets": [
       18,
       37,
@@ -4309,24 +4311,26 @@
       56,
       87
     ],
-    "prompt_flow": "Player-name buffer added; declining the first prompt opens the second prompt, and declining again repeats it until the battle is accepted.",
     "arrival_and_departure_paths": 5,
     "recovery_after_loss": true,
     "tm81_reward_and_repeat_trigger_preserved": true,
-    "member_exact": false,
+    "legacy_target_block_reconstructed": true,
+    "native_movement_alignment_and_two_byte_endmarkers": true,
+    "member_exact": true,
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "build_sha1": "61c67f3f28e07e0c23b45fd258b7b09edc6ab5b5",
-    "audit": ".toolchain/tmp/script-audit-route208-item-target.json",
-    "item_flow": "Direct call to the shared item-add script; the additional capacity check is removed to match the active target path."
+    "build_sha1": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
+    "audit": ".toolchain/tmp/script-audit-route208-exact.json",
+    "prompt_flow": "Player-name buffer and target no/confirm loop.",
+    "item_flow": "TM81 x99 uses the common add-item script, matching the target active path."
   },
   "latest_route208_gate_item_flow_correction": {
     "map": "route_208_gate_to_hearthome_city",
     "script_archive_member": 111,
     "target_bytes": 1212,
-    "rebuilt_bytes": 720,
-    "differing_bytes": 896,
-    "common_prefix_bytes": 135,
+    "rebuilt_bytes": 1212,
+    "differing_bytes": 0,
+    "common_prefix_bytes": 1212,
     "target_entry_offsets": [
       18,
       37,
@@ -4339,16 +4343,49 @@
       56,
       87
     ],
-    "prompt_flow": "Player-name buffer added; declining the first prompt opens the second prompt, and declining again repeats it until the battle is accepted.",
     "arrival_and_departure_paths": 5,
     "recovery_after_loss": true,
     "tm81_reward_and_repeat_trigger_preserved": true,
-    "member_exact": false,
+    "legacy_target_block_reconstructed": true,
+    "native_movement_alignment_and_two_byte_endmarkers": true,
+    "member_exact": true,
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "build_sha1": "61c67f3f28e07e0c23b45fd258b7b09edc6ab5b5",
-    "audit": ".toolchain/tmp/script-audit-route208-item-target.json",
-    "item_flow": "Direct call to the shared item-add script; the additional capacity check is removed to match the active target path.",
-    "description": "Removed the extra bag-capacity check before the target item-add common script."
+    "build_sha1": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
+    "audit": ".toolchain/tmp/script-audit-route208-exact.json",
+    "prompt_flow": "Player-name buffer and target no/confirm loop.",
+    "item_flow": "TM81 x99 uses the common add-item script, matching the target active path."
+  },
+  "latest_route208_gate_script_exact": {
+    "map": "route_208_gate_to_hearthome_city",
+    "script_archive_member": 111,
+    "target_bytes": 1212,
+    "rebuilt_bytes": 1212,
+    "differing_bytes": 0,
+    "common_prefix_bytes": 1212,
+    "target_entry_offsets": [
+      18,
+      37,
+      56,
+      87
+    ],
+    "rebuilt_entry_offsets": [
+      18,
+      37,
+      56,
+      87
+    ],
+    "arrival_and_departure_paths": 5,
+    "recovery_after_loss": true,
+    "tm81_reward_and_repeat_trigger_preserved": true,
+    "legacy_target_block_reconstructed": true,
+    "native_movement_alignment_and_two_byte_endmarkers": true,
+    "member_exact": true,
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "build_sha1": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
+    "audit": ".toolchain/tmp/script-audit-route208-exact.json",
+    "prompt_flow": "Player-name buffer and target no/confirm loop.",
+    "item_flow": "TM81 x99 uses the common add-item script, matching the target active path."
   }
 }

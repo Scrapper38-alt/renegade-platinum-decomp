@@ -1,3 +1,9 @@
+## Pastoria Great Marsh: Safari-Abbruch und Pokétch-Belohnung rekonstruiert, Byteabgleich läuft
+
+- Im 1F-Script sind jetzt die Formrücksetzung beider Safari-Endpfade, ein eigener Kaufpfad bei freiem Platz im PC und die Zielparameter für den Matchup Checker ergänzt. Alle sieben Entry-Offets stimmen mit dem Ziel überein.
+- Das Script-NARC-Member 129 ist noch **nicht** bytegenau: **940 statt 898 Byte**, **209 Byte-Differenzen**. Gesamtwerte: **6.425/6.492 vergleichbare geänderte NARC-Member (98,97 %)** sowie **148/215 Script-Member (68,84 %)**. Die Quote zählt Member erst bei vollständiger Übereinstimmung; sie ist weder Gesamtfortschritt noch ROM-Gleichheit.
+- Script-NARC-Build erfolgreich. Audits: `.toolchain/tmp/script-diagnostics-after-pastoria-safari-wip.json`, `.toolchain/tmp/narc-coverage-after-pastoria-safari-wip.json`. Vollständiger ROM-Build weiter wegen fehlender 32-Bit-libc für `mwccarm` blockiert.
+
 ## Route 209 Gate nach Herzhofen: Rivalen- und Maid-Szene bytegenau rekonstruiert
 
 - Script-NARC-Member 112 stimmt exakt mit dem Ziel überein: **804/804 Byte**, Entry-Offets `[14, 33, 179]`. Enthalten sind die positionsabhängige Rivalen-Herausforderung mit Starter-Teamzweigen, die Maid-Zwischenszene und die verschiedenen Abgangspfade samt gesetzten Routenflags.

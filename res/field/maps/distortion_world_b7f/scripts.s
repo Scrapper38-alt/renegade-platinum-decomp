@@ -28,6 +28,7 @@ DistortionWorldB7F_OnFrame_FirstEntry:
     WaitMovement
     Message DistortionWorldB7F_Text_GiratinaIsUpAhead
     CloseMessage
+    BufferPlayerName 0
     ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA, DistortionWorldB7F_Movement_CynthiaWalkNorth
     WaitMovement
     SetVar VAR_DISTORTION_WORLD_PROGRESS, DIST_WORLD_PROGRESS_ENTERED_B7F
@@ -53,6 +54,15 @@ DistortionWorldB7F_Cyrus:
     FacePlayer
     Message DistortionWorldB7F_Text_IWontLose
     CloseMessage
+    GetPartyCount VAR_0x800C
+    GoToIfEq VAR_0x800C, 1, DistortionWorldB7F_OnlyOnePokemon
+    StartTrainerBattle TRAINER_RENEGADE_0972_CYRUS
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, DistortionWorldB7F_LostBattle
+    BufferPlayerName 0
+    HealParty
+    Message DistortionWorldB7F_Text_Imported_013
+    CloseMessage
     StartTrainerBattle TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, DistortionWorldB7F_LostBattle
@@ -63,6 +73,24 @@ DistortionWorldB7F_Cyrus:
     GoToIfEq VAR_0x8004, 86, DistortionWorldB7F_PlayerWatchCyrusLeave
     ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerMoveAside
     GoTo DistortionWorldB7F_CyrusLeave
+
+DistortionWorldB7F_Cynthia:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfGe VAR_DISTORTION_WORLD_PROGRESS, DIST_WORLD_PROGRESS_WON_CYRUS_BATTLE, DistortionWorldB7F_YourBondIsStrong
+    BufferPlayerName 0
+    Message DistortionWorldB7F_Text_ThatsNoJustice
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+DistortionWorldB7F_LostBattle:
+    SetVar VAR_DISTORTION_WORLD_PROGRESS, DIST_WORLD_PROGRESS_LISTENED_TO_CYNTHIA_CYRUS
+    BlackOutFromBattle
+    ReleaseAll
+    End
 
 DistortionWorldB7F_PlayerWatchCyrusLeave:
     ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerWatchCyrusLeave
@@ -77,6 +105,13 @@ DistortionWorldB7F_CyrusLeave:
     GoToIfEq VAR_0x8005, 74, DistortionWorldB7F_CynthiaPlayerFaceEachOtherAfterDelay
     ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerFaceCynthiaNorthAfterDelay
     GoTo DistortionWorldB7F_DontBelieveHisLies
+
+DistortionWorldB7F_YourBondIsStrong:
+    Message DistortionWorldB7F_Text_YourBondIsStrong
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 
 DistortionWorldB7F_CynthiaPlayerFaceEachOtherAfterDelay:
     ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA, DistortionWorldB7F_Movement_CynthiaFaceCynthiaEastAfterDelay
@@ -117,24 +152,10 @@ DistortionWorldB7F_GiratinaIsEnraged:
     CloseMessage
     End
 
-DistortionWorldB7F_LostBattle:
-    SetVar VAR_DISTORTION_WORLD_PROGRESS, DIST_WORLD_PROGRESS_LISTENED_TO_CYNTHIA_CYRUS
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-DistortionWorldB7F_Cynthia:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    GoToIfGe VAR_DISTORTION_WORLD_PROGRESS, DIST_WORLD_PROGRESS_WON_CYRUS_BATTLE, DistortionWorldB7F_YourBondIsStrong
-    Message DistortionWorldB7F_Text_ThatsNoJustice
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-DistortionWorldB7F_YourBondIsStrong:
-    Message DistortionWorldB7F_Text_YourBondIsStrong
+DistortionWorldB7F_OnlyOnePokemon:
+    ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYRUS, DistortionWorldB7F_Movement_CyrusStepBack
+    WaitMovement
+    Message DistortionWorldB7F_Text_Imported_014
     WaitButton
     CloseMessage
     ReleaseAll
@@ -270,4 +291,10 @@ DistortionWorldB7F_Movement_CyrusLeave:
     WalkNormalSouth 7
     JumpDistortionWorldSouth
     Delay16
+    EndMovement
+
+    .balign 4, 0
+DistortionWorldB7F_Movement_CyrusStepBack:
+    WalkNormalSouth
+    WalkOnSpotNormalNorth
     EndMovement

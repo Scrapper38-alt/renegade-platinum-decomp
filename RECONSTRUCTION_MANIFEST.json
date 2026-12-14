@@ -34,56 +34,72 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
-      "build": "Last successfully finalized full US Rev 0 ROM before Route 209 and Floaroma script-only batches; those later source changes have not been linked into a new full ROM."
+      "sha1": "8f2b92c1140c62c407a71c11628679dac31273f9",
+      "build": "Latest successful full US Rev 0 ROM build after the Route 211 East handler layout and dormant signpost batch."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "oreburgh_mine_b2f_script_entries_aligned; full_rom_build_success; runtime_validation_pending",
-    "source": "res/field/maps/oreburgh_mine_b2f/scripts.s",
+    "status": "route_211_east_and_distortion_world_b7f_scripts_in_progress; full_rom_build_success; runtime_validation_pending",
+    "source": "res/field/maps/route_211_east/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full US Rev 0 ROM build succeeded. Oreburgh Mine B2F script entry offsets now exactly match the target; the member has a 183-byte common prefix and still needs further byte-level reconstruction.",
+    "build_result": "Full build succeeds. Route 211 East script member 452 has all eight entry offsets aligned; payload differs by 508 bytes. Distortion World B7F member 388 has its six entry offsets aligned but remains partially reconstructed.",
     "last_assembled_snapshot": {
-      "script_member": 215,
-      "target_bytes": 800,
-      "assembled_bytes": 392,
-      "differing_bytes": 532,
-      "common_prefix_bytes": 183,
+      "script_member": 1086,
+      "target_bytes": 1068,
+      "assembled_bytes": 1068,
+      "differing_bytes": 0,
+      "common_prefix_bytes": 1068,
       "target_entry_offsets": [
-        22,
-        67,
-        98,
-        129,
-        160
+        54,
+        133,
+        103,
+        60,
+        162,
+        237,
+        256,
+        275,
+        294,
+        313,
+        336,
+        353,
+        370
       ],
       "assembled_entry_offsets": [
-        22,
-        67,
-        98,
-        129,
-        160
+        54,
+        133,
+        103,
+        60,
+        162,
+        237,
+        256,
+        275,
+        294,
+        313,
+        336,
+        353,
+        370
       ],
-      "behavior": "Reordered the five event entry handlers to match the target layout and restored the extra unused Machop cry/text routine. Roark Rock Smash scene still differs beyond the common prefix.",
-      "member_payload_byte_identical": false
+      "behavior": "Reconstructed the GS Ball and Seal Bag event, yes/no and repeat paths, Elder dialogue, flags, and movement routines.",
+      "member_payload_byte_identical": true
     },
     "latest_measured_payload_identity": {
-      "matched_changed_narc_members": 6430,
+      "matched_changed_narc_members": 6437,
       "comparable_changed_narc_members": 6492,
-      "percent": 99.04,
-      "matched_changed_script_members": 153,
+      "percent": 99.15,
+      "matched_changed_script_members": 160,
       "comparable_changed_script_members": 215,
-      "script_percent": 71.16,
-      "mismatched_changed_narc_members": 62,
-      "note": "Fresh full-ROM extraction. These are byte-identity rates for valid target-changed NARC members only, not overall implementation completion or whole-ROM identity."
+      "script_percent": 74.42,
+      "mismatched_changed_narc_members": 55,
+      "note": "Scoped byte identity only; not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-diagnostics-after-oreburgh-mine-entry-layout.json",
-      ".toolchain/tmp/narc-coverage-after-oreburgh-mine-entry-layout.json",
-      ".toolchain/tmp/target-vs-current-fullrom-after-oreburgh-mine-entry-layout.json"
+      ".toolchain/tmp/script-diagnostics-after-route211-dormant-sign.json",
+      ".toolchain/tmp/narc-coverage-after-route211-dormant-sign.json",
+      ".toolchain/tmp/current-vs-renegade-after-route211-dormant-sign.json"
     ],
-    "last_successful_full_rom_sha1": "7845a1adb7bdcc0221040d0017c17edad298ec6c",
-    "full_rom_sha1_current_source": "7845a1adb7bdcc0221040d0017c17edad298ec6c",
+    "last_successful_full_rom_sha1": "8f2b92c1140c62c407a71c11628679dac31273f9",
+    "full_rom_sha1_current_source": "8f2b92c1140c62c407a71c11628679dac31273f9",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -536,16 +552,16 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "matched_members": 6418,
+      "matched_members": 6437,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 74,
+      "mismatched_members": 55,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh three-way clean Platinum, target Renegade, and current full-ROM build comparison after exact Solaceon Room 7 Jirachi script reconstruction; NARC payload identity only.",
+      "note": "Fresh full-ROM extraction after Route 211 East handler layout reconstruction; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "4a6824a0babd6d03541d922c1b1e7da2cc235a61",
+    "rom_sha1": "8f2b92c1140c62c407a71c11628679dac31273f9",
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -567,83 +583,95 @@
     },
     "matched_members": 6417,
     "mismatched_members": 75,
-    "whole_rom_audit": ".toolchain/tmp/target-vs-current-fullrom-after-current-audit.json"
+    "whole_rom_audit": ".toolchain/tmp/current-vs-renegade-after-celestic-gs-ball.json"
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "7855dc901b919ae99b182ea9fffe535e42f8f681",
+    "rom_sha1": "8f2b92c1140c62c407a71c11628679dac31273f9",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
+    "arm7_equal": true,
+    "arm9_equal": false,
+    "overlays_equal": false,
+    "target_revision": "US Rev 1",
+    "build_revision": "US Rev 0",
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6432,
-    "mismatched_members": 60,
-    "percent": 99.08,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-eterna.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-eterna.json",
-    "note": "Percent is byte identity among valid target-changed NARC payloads only. Whole ROM is not byte-identical; target is US Rev 1 and build is US Rev 0. ARM7 matches; ARM9 and overlays differ. Runtime and save compatibility are untested."
+    "matched_members": 6437,
+    "mismatched_members": 55,
+    "percent": 99.15,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route211-dormant-sign.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-after-route211-dormant-sign.json",
+    "note": "Percent is byte identity among valid target-changed NARC payloads only. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full US Rev 0 ROM audit after exact reconstruction of Eterna City South House.",
-    "matched_members": 6432,
+    "scope": "Fresh full US Rev 0 ROM audit after Route 211 East handler-layout reconstruction.",
+    "matched_members": 6437,
     "target_changed_members_compared": 6492,
-    "percent": 99.08,
-    "mismatched_members": 60,
+    "percent": 99.15,
+    "mismatched_members": 55,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 60 valid target-changed members remain byte-different. Runtime and save compatibility are unverified."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 55 valid target-changed members remain byte-different. Runtime and save compatibility are unverified."
   },
   "latest_source_batch": {
-    "name": "Eterna City South House Oak menu and legendary quests",
+    "name": "Route 211 East handler layout and dormant signpost reconstruction (partial)",
     "source_files": [
-      "res/field/maps/eterna_city_south_house/scripts.s"
+      "res/field/maps/route_211_east/scripts.s"
     ],
-    "script_archive_member": 90,
-    "target_member_bytes": 676,
-    "rebuilt_member_bytes": 676,
-    "differing_bytes": 0,
-    "common_prefix_bytes": 676,
+    "script_archive_member": 452,
+    "target_member_bytes": 1192,
+    "rebuilt_member_bytes": 1140,
+    "differing_bytes": 508,
+    "common_prefix_bytes": 62,
+    "common_suffix_bytes": 7,
     "target_entry_offsets": [
-      18,
-      59,
-      61,
-      63
+      34,
+      141,
+      164,
+      185,
+      208,
+      284,
+      310,
+      423
     ],
     "rebuilt_entry_offsets": [
-      18,
-      59,
-      61,
-      63
+      34,
+      141,
+      164,
+      185,
+      208,
+      284,
+      310,
+      423
     ],
-    "member_payload_byte_identical": true,
-    "behavior": "Reconstructed the four script entries, Oak’s Letter gift, menu choices, Pokédex-rating callback, Kanto bird and Johto beast quests, rewards, flags, and shared Oak movement to match target bytes.",
+    "member_payload_byte_identical": false,
+    "behavior": "Aligned all eight registered script entry offsets, restored an unregistered target signpost block, moved helper scripts after the registered handlers, and routed the honey-tree species selection through a subroutine. Remaining bytes include movement/helper layout differences.",
     "full_rom_build": true,
-    "full_rom_sha1": "7855dc901b919ae99b182ea9fffe535e42f8f681",
-    "last_successful_full_rom_sha1": "7855dc901b919ae99b182ea9fffe535e42f8f681",
-    "full_rom_rebuild_blocker": null,
+    "full_rom_sha1": "8f2b92c1140c62c407a71c11628679dac31273f9",
     "changed_narc_identity": {
-      "matched_members": 6432,
+      "matched_members": 6437,
       "comparable_members": 6492,
-      "percent": 99.08,
-      "mismatched_members": 60,
+      "percent": 99.15,
+      "mismatched_members": 55,
       "unavailable_target_indices_excluded": 32
     },
     "script_archive_identity": {
-      "matched_members": 155,
+      "matched_members": 160,
       "comparable_target_changed_members": 215,
-      "percent": 72.09,
-      "mismatched_members": 60
+      "percent": 74.42,
+      "mismatched_members": 55
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-eterna.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-eterna-final.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-eterna.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-route211-dormant-sign.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-route211-dormant-sign.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-after-route211-dormant-sign.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Eterna City South House script member 90 matches all 676 target bytes.",
-      "Changed-NARC and script percentages are scoped byte-identity metrics, not overall completion or whole-ROM identity."
+      "All eight script entry offsets match the target; member 452 remains 1,140/1,192 bytes with 508 differing bytes.",
+      "Identity percentages are scoped payload metrics, not overall completion or whole-ROM identity."
     ]
   },
   "latest_trainer_tail_batch": {
@@ -1131,13 +1159,13 @@
   },
   "latest_narc_audit": {
     "scope": "byte identity among comparable changed NARC payloads only",
-    "matched_members": 6409,
+    "matched_members": 6436,
     "compared_members": 6492,
-    "percent": 98.72,
-    "mismatched_members": 83,
+    "percent": 99.14,
+    "mismatched_members": 56,
     "unavailable_target_indices_excluded": 32,
-    "audit": ".toolchain/tmp/narc-coverage-after-victory-road-224-final.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-victory-road-224-final.json"
+    "audit": ".toolchain/tmp/narc-coverage-after-victory-road-exact.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-after-victory-road-exact.json"
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",
@@ -3623,26 +3651,26 @@
       "build/res/field/maps/scr_seq.recs"
     ],
     "script_archive_scope": {
-      "matched_members": 128,
+      "matched_members": 160,
       "comparable_target_changed_members": 215,
-      "percent": 59.53,
-      "mismatched_members": 87,
+      "percent": 74.42,
+      "mismatched_members": 55,
       "unavailable_target_indices_excluded": 0
     },
     "overall_changed_narc_scope": {
-      "matched_members": 6405,
+      "matched_members": 6437,
       "comparable_members": 6492,
-      "percent": 98.66,
-      "mismatched_members": 87,
+      "percent": 99.15,
+      "mismatched_members": 55,
       "unavailable_target_indices_excluded": 32
     },
-    "report": ".toolchain/tmp/script-member-diagnostics.json",
+    "report": ".toolchain/tmp/script-diagnostics-after-route211-dormant-sign.json",
     "validation": [
       "tool executed against current target and rebuilt script archives",
       "python3 -m py_compile passed",
       "git diff --check passed"
     ],
-    "rom_rebuilt": false
+    "rom_rebuilt": true
   },
   "latest_veilstone_disc_batch": {
     "name": "Veilstone City Northeast House Dubious Disc gift exact reconstruction",
@@ -4253,5 +4281,35 @@
     ],
     "runtime_tested": false,
     "build_sha1": "7845a1adb7bdcc0221040d0017c17edad298ec6c"
+  },
+  "latest_foreign_building_script_batch": {
+    "script_member": 122,
+    "target_bytes": 868,
+    "rebuilt_bytes": 868,
+    "differing_bytes": 0,
+    "member_exact": true,
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "build_sha1": "9914f2b717ad45daf75c11378ec358b836f3f64b"
+  },
+  "latest_wayward_cave_1f_script_batch": {
+    "script_member": 318,
+    "target_bytes": 960,
+    "rebuilt_bytes": 960,
+    "differing_bytes": 0,
+    "member_exact": true,
+    "entry_offsets": [
+      34,
+      51,
+      155,
+      157,
+      267,
+      341,
+      404,
+      475
+    ],
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "build_sha1": "2281047b4f16c10ce866fba8e93d91246feb9920"
   }
 }

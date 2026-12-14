@@ -20,105 +20,34 @@ ForeignBuilding_OldWoman:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfUnset FLAG_GAME_COMPLETED, ForeignBuilding_OldWomanBeforeChampion
-    ClearFlag FLAG_UNK_0x0A27
-    CheckItem ITEM_FLAME_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_SPLASH_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_ZAP_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_MEADOW_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_ICICLE_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_FIST_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_TOXIC_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_EARTH_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_SKY_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_MIND_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_INSECT_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_STONE_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_SPOOKY_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_DRACO_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_DREAD_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    CheckItem ITEM_IRON_PLATE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlates
-    Message ForeignBuilding_Text_Imported_027
-    WaitButton
-    CheckNationalDexCompleted VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanNeedsDex
-    CheckItem ITEM_AZURE_FLUTE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, ForeignBuilding_OldWomanHasFlute
-    SetVar VAR_0x8004, ITEM_AZURE_FLUTE
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, ForeignBuilding_OldWomanBagFull
-    CallCommonScript CommonScript_AddItemQuantity
-    Message ForeignBuilding_Text_Imported_029
-    WaitButton
-    GoTo ForeignBuilding_OldWomanRelease
-
-ForeignBuilding_OldWomanBeforeChampion:
+    GoToIfSet 0x08F0, ForeignBuilding_OldWomanHasFlute
+    GoToIfSet 0x090A, ForeignBuilding_OldWomanNationalDex
+    GoToIfSet 0x08EF, ForeignBuilding_OldWomanCheckPlates
     Message ForeignBuilding_Text_Imported_024
     WaitButton
-    Message ForeignBuilding_Text_Imported_025
-    WaitButton
-    Message ForeignBuilding_Text_Imported_026
-    WaitButton
-    GoTo ForeignBuilding_OldWomanRelease
-
-ForeignBuilding_OldWomanMissingPlates:
-    Message ForeignBuilding_Text_Imported_026
-    WaitButton
-    GoTo ForeignBuilding_OldWomanRelease
-
-ForeignBuilding_OldWomanNeedsDex:
-    Message ForeignBuilding_Text_Imported_030
-    WaitButton
-    GoTo ForeignBuilding_OldWomanRelease
-
-ForeignBuilding_OldWomanHasFlute:
-    Message ForeignBuilding_Text_Imported_028
-    WaitButton
-    GoTo ForeignBuilding_OldWomanRelease
-
-ForeignBuilding_OldWomanBagFull:
-    CallCommonScript CommonScript_BagIsFull
-    GoTo ForeignBuilding_OldWomanRelease
-
-ForeignBuilding_OldWomanRelease:
     CloseMessage
+    GoToIfSet FLAG_GAME_COMPLETED, ForeignBuilding_OldWomanAlreadyActivated
     ReleaseAll
     End
 
 ForeignBuilding_OldMan:
-    NPCMessage ForeignBuilding_Text_CraftingFatiguesOnesSpirit
+    NPCMessage ForeignBuilding_Text_Imported_019
     End
 
 ForeignBuilding_AceTrainerM:
-    NPCMessage ForeignBuilding_Text_TheStrongMustShowRestraint
+    NPCMessage ForeignBuilding_Text_Imported_020
     End
 
 ForeignBuilding_BreederF:
-    NPCMessage ForeignBuilding_Text_WordsThatNotEveryoneCanDescribe
+    NPCMessage ForeignBuilding_Text_Imported_021
     End
 
 ForeignBuilding_BreederM:
-    NPCMessage ForeignBuilding_Text_OnlyNaturalWeAreDifferent
+    NPCMessage ForeignBuilding_Text_Imported_022
     End
 
 ForeignBuilding_NinjaBoy:
-    NPCMessage ForeignBuilding_Text_ItMakesEveryoneComeTogether
+    NPCMessage ForeignBuilding_Text_OnlyNaturalWeAreDifferent
     End
 
 ForeignBuilding_ExpertM:
@@ -134,15 +63,126 @@ ForeignBuilding_Lady:
     End
 
 ForeignBuilding_PokefanF:
-    NPCMessage ForeignBuilding_Text_OnlyNaturalWeAreDifferent
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet 0x08A8, ForeignBuilding_PokefanFAlreadyGaveTM
+    Message ForeignBuilding_Text_Imported_016
+    SetVar VAR_0x8004, ITEM_TM44
+    SetVar VAR_0x8005, 99
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag 0x08A8
+    Message ForeignBuilding_Text_Imported_017
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 ForeignBuilding_ScientistF:
-    NPCMessage ForeignBuilding_Text_Imported_021
+    NPCMessage ForeignBuilding_Text_Imported_023
     End
 
 ForeignBuilding_AceTrainerF:
-    NPCMessage ForeignBuilding_Text_Imported_020
+    NPCMessage ForeignBuilding_Text_Imported_010
+    End
+
+ForeignBuilding_OldWomanHasFlute:
+    Message ForeignBuilding_Text_Imported_028
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+ForeignBuilding_OldWomanCheckPlates:
+    Message ForeignBuilding_Text_Imported_026
+    WaitButton
+    CloseMessage
+    CheckItem ITEM_FLAME_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_SPLASH_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_ZAP_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_MEADOW_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_ICICLE_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_FIST_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_TOXIC_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_EARTH_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_SKY_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_MIND_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_INSECT_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_STONE_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_SPOOKY_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_DRACO_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_DREAD_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    CheckItem ITEM_IRON_PLATE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    ApplyMovement 0, ForeignBuilding_Movement_Exclamation
+    WaitMovement
+    Message ForeignBuilding_Text_Imported_027
+    Message ForeignBuilding_Text_Imported_030
+    WaitButton
+    CloseMessage
+    SetFlag 0x090A
+    ReleaseAll
+    End
+
+ForeignBuilding_OldWomanAlreadyActivated:
+    ApplyMovement 0, ForeignBuilding_Movement_Exclamation
+    WaitMovement
+    Message ForeignBuilding_Text_Imported_025
+    Message ForeignBuilding_Text_Imported_026
+    WaitButton
+    CloseMessage
+    SetFlag 0x08EF
+    ClearFlag FLAG_UNK_0x0A27
+    ReleaseAll
+    End
+
+ForeignBuilding_PokefanFAlreadyGaveTM:
+    Message ForeignBuilding_Text_Imported_017
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+ForeignBuilding_OldWomanMissingPlate:
+    ReleaseAll
+    End
+
+ForeignBuilding_OldWomanNationalDex:
+    Message ForeignBuilding_Text_Imported_030
+    WaitButton
+    CloseMessage
+    CheckNationalDexCompleted VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ForeignBuilding_OldWomanMissingPlate
+    ApplyMovement 0, ForeignBuilding_Movement_Exclamation
+    WaitMovement
+    Message ForeignBuilding_Text_Imported_029
+    SetVar VAR_0x8004, ITEM_AZURE_FLUTE
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    Message ForeignBuilding_Text_Imported_028
+    WaitButton
+    CloseMessage
+    SetFlag 0x08F0
+    ReleaseAll
     End
 
     .balign 4, 0
+ForeignBuilding_Movement_Exclamation:
+    EmoteExclamationMark
+    Delay8 1
+    EndMovement

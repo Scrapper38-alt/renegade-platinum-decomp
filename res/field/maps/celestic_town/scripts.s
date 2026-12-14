@@ -2,6 +2,9 @@
 #include "res/text/bank/celestic_town.h"
 #include "res/field/maps/locals/celestic_town.h"
 
+#define FLAG_CELESTIC_TOWN_GS_BALL_TAKEN 0x090D
+#define VAR_0x4035 0x4035
+
 
     ScriptEntry CelesticTown_OnTransition
     ScriptEntry CelesticTown_Elder
@@ -32,10 +35,101 @@ CelesticTown_GruntM:
     GoToIfEq VAR_RESULT, MENU_NO, CelesticTown_VerySmart
     End
 
-CelesticTown_VerySmart:
-    Message CelesticTown_Text_VerySmart
+CelesticTown_CoordEvent_Elder:
+    LockAll
+    ApplyMovement LOCALID_PLAYER, CelesticTown_Movement_PlayerFaceWest
+    ApplyMovement LOCALID_ELDER, CelesticTown_Movement_ElderWalkOnSpotEast
+    WaitMovement
+    Call CelesticTown_OddSpaceman
+    ReleaseAll
+    End
+
+CelesticTown_Elder:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet FLAG_DELIVERED_OLD_CHARM, CelesticTown_ExamineRuins
+    Call CelesticTown_OddSpaceman
+    ReleaseAll
+    End
+
+CelesticTown_OnFrame_Cynthia:
+    LockAll
+    ApplyMovement LOCALID_PLAYER, CelesticTown_Movement_PlayerWalkOnSpotEast
+    ApplyMovement LOCALID_CYNTHIA, CelesticTown_Movement_CynthiaNoticePlayer
+    WaitMovement
+    Message CelesticTown_Text_WasEverythingAllRight
+    ApplyMovement LOCALID_CYNTHIA, CelesticTown_Movement_CynthiaWalkOnSpotNorth
+    WaitMovement
+    Message CelesticTown_Text_ThoughtGalacticWasHarmless
+    CloseMessage
+    ApplyMovement LOCALID_CYNTHIA, CelesticTown_Movement_CynthiaWalkOnSpotWest
+    WaitMovement
+    SetVar VAR_CELESTIC_TOWN_STATE, 2
+    SetFlag FLAG_HIDE_ROUTE_218_BLOCKADE
+    WaitTime 12, VAR_RESULT
+    Message CelesticTown_Text_LibraryInCanalave
     WaitButton
     CloseMessage
+    ReleaseAll
+    End
+
+CelesticTown_Cynthia:
+    NPCMessage CelesticTown_Text_LibraryInCanalave
+    End
+
+CelesticTown_ExpertM:
+    NPCMessage CelesticTown_Text_StudyingLocalHistory
+    End
+
+CelesticTown_AceTrainerF:
+    NPCMessage CelesticTown_Text_NoPokemonMart
+    End
+
+CelesticTown_NinjaBoy:
+    NPCMessage CelesticTown_Text_APokemonCreatedSinnoh
+    End
+
+CelesticTown_MapSignpost:
+    ShowMapSign CelesticTown_Text_MapSign
+    End
+
+CelesticTown_EtchingDialga:
+    EventMessage CelesticTown_Text_EtchingDialga
+    End
+
+CelesticTown_EtchingPalkia:
+    EventMessage CelesticTown_Text_EtchingPalkia
+    End
+
+CelesticTown_RuinsInscription:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    GoToIfSet FLAG_CELESTIC_TOWN_GS_BALL_TAKEN, CelesticTown_GSBallAlreadyTaken
+    Message CelesticTown_Text_Imported_018
+    Message CelesticTown_Text_Imported_019
+    BufferPlayerName 0
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, CelesticTown_GSBallDeclined
+    Message CelesticTown_Text_Imported_020
+    SetVar VAR_0x8004, ITEM_SEAL_BAG
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    CloseMessage
+    RemoveObject LOCALID_UNUSED_12
+    SetObjectEventPos LOCALID_UNUSED_12, 466, 522
+    AddObject LOCALID_UNUSED_12
+    ApplyMovement LOCALID_UNUSED_12, CelesticTown_Movement_GSBallElderArrives
+    WaitMovement
+    ApplyMovement LOCALID_PLAYER, CelesticTown_Movement_GSBallPlayerReacts
+    WaitMovement
+    Message CelesticTown_Text_Imported_023
+    CloseMessage
+    ApplyMovement LOCALID_UNUSED_12, CelesticTown_Movement_GSBallElderLeaves
+    WaitMovement
+    RemoveObject LOCALID_UNUSED_12
+    SetFlag FLAG_CELESTIC_TOWN_GS_BALL_TAKEN
+    SetVar VAR_0x4035, 1
     ReleaseAll
     End
 
@@ -51,6 +145,46 @@ CelesticTown_GruntMBattle:
     GoToIfEq VAR_RESULT, DIR_NORTH, CelesticTown_GruntMLeaveElderEnterNorth
     GoToIfEq VAR_RESULT, DIR_WEST, CelesticTown_GruntMLeaveElderEnterWest
     GoToIfEq VAR_RESULT, DIR_EAST, CelesticTown_GruntMLeaveElderEnterEast
+    End
+
+CelesticTown_VerySmart:
+    Message CelesticTown_Text_VerySmart
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CelesticTown_OddSpaceman:
+    SetVar VAR_CELESTIC_TOWN_ELDER_STATE, 1
+    Message CelesticTown_Text_OddSpaceman
+    WaitButton
+    CloseMessage
+    Return
+
+CelesticTown_ExamineRuins:
+    Message CelesticTown_Text_ExamineRuins
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CelesticTown_GSBallAlreadyTaken:
+    Message CelesticTown_Text_Imported_022
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CelesticTown_GSBallDeclined:
+    Message CelesticTown_Text_Imported_021
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CelesticTown_BlackOut:
+    BlackOutFromBattle
+    ReleaseAll
     End
 
 CelesticTown_GruntMLeaveElderEnterNorth:
@@ -107,141 +241,15 @@ CelesticTown_GiveOldCharm:
     ReleaseAll
     End
 
-CelesticTown_BlackOut:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-    .balign 4, 0
-CelesticTown_Movement_GruntMLeaveNorthWest:
-    WalkFastWest 3
-    WalkFastSouth 9
-    EndMovement
-
-    .balign 4, 0
-CelesticTown_Movement_GruntMLeaveEast:
-    WalkFastSouth 2
-    WalkFastWest 3
-    WalkFastSouth 7
-    EndMovement
-
-    .balign 4, 0
-CelesticTown_Movement_ElderEnterNorth:
-    WalkNormalNorth 8
-    WalkNormalWest 2
-    EndMovement
-
-    .balign 4, 0
-CelesticTown_Movement_ElderEnterWest:
-    WalkNormalNorth 8
-    WalkNormalWest 2
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-CelesticTown_Movement_ElderEnterEast:
-    WalkNormalNorth 8
-    WalkNormalWest 4
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-CelesticTown_Movement_PlayerWatchGruntMLeaveNorth:
-    WalkOnSpotNormalWest
-    Delay8
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-CelesticTown_Movement_PlayerWatchGruntMLeaveWest:
-    Delay8 3
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-CelesticTown_Movement_PlayerWatchGruntMLeaveEast:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-CelesticTown_Movement_PlayerWatchElderEnterNorth:
-    Delay8 8
-    Delay4
-    WalkOnSpotNormalEast
-    EndMovement
-
-CelesticTown_Movement_Unused:
-    Delay8 8
-    WalkOnSpotNormalSouth
-    EndMovement
-
-CelesticTown_Movement_Unused2:
-    Delay8 9
-    WalkOnSpotNormalSouth
-    EndMovement
-
-CelesticTown_CoordEvent_Elder:
-    LockAll
-    ApplyMovement LOCALID_PLAYER, CelesticTown_Movement_PlayerFaceWest
-    ApplyMovement LOCALID_ELDER, CelesticTown_Movement_ElderWalkOnSpotEast
-    WaitMovement
-    Call CelesticTown_OddSpaceman
-    ReleaseAll
-    End
-
-CelesticTown_OddSpaceman:
-    SetVar VAR_CELESTIC_TOWN_ELDER_STATE, 1
-    Message CelesticTown_Text_OddSpaceman
-    WaitButton
-    CloseMessage
-    Return
-
-    .balign 4, 0
-CelesticTown_Movement_ElderWalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
-
     .balign 4, 0
 CelesticTown_Movement_PlayerFaceWest:
     FaceWest
     EndMovement
 
-CelesticTown_Elder:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfSet FLAG_DELIVERED_OLD_CHARM, CelesticTown_ExamineRuins
-    Call CelesticTown_OddSpaceman
-    ReleaseAll
-    End
-
-CelesticTown_ExamineRuins:
-    Message CelesticTown_Text_ExamineRuins
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-CelesticTown_OnFrame_Cynthia:
-    LockAll
-    ApplyMovement LOCALID_PLAYER, CelesticTown_Movement_PlayerWalkOnSpotEast
-    ApplyMovement LOCALID_CYNTHIA, CelesticTown_Movement_CynthiaNoticePlayer
-    WaitMovement
-    Message CelesticTown_Text_WasEverythingAllRight
-    ApplyMovement LOCALID_CYNTHIA, CelesticTown_Movement_CynthiaWalkOnSpotNorth
-    WaitMovement
-    Message CelesticTown_Text_ThoughtGalacticWasHarmless
-    CloseMessage
-    ApplyMovement LOCALID_CYNTHIA, CelesticTown_Movement_CynthiaWalkOnSpotWest
-    WaitMovement
-    SetVar VAR_CELESTIC_TOWN_STATE, 2
-    SetFlag FLAG_HIDE_ROUTE_218_BLOCKADE
-    WaitTime 12, VAR_RESULT
-    Message CelesticTown_Text_LibraryInCanalave
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
+    .balign 4, 0
+CelesticTown_Movement_ElderWalkOnSpotEast:
+    WalkOnSpotNormalEast
+    EndMovement
 
     .balign 4, 0
 CelesticTown_Movement_PlayerWalkOnSpotEast:
@@ -264,36 +272,75 @@ CelesticTown_Movement_CynthiaWalkOnSpotWest:
     WalkOnSpotNormalWest
     EndMovement
 
-CelesticTown_Cynthia:
-    NPCMessage CelesticTown_Text_LibraryInCanalave
-    End
+CelesticTown_Movement_GSBallElderArrives:
+    WalkNormalSouth 8
+    WalkNormalWest 2
+    EndMovement
 
-CelesticTown_ExpertM:
-    NPCMessage CelesticTown_Text_StudyingLocalHistory
-    End
+CelesticTown_Movement_GSBallPlayerReacts:
+    FaceEast
+    EndMovement
 
-CelesticTown_AceTrainerF:
-    NPCMessage CelesticTown_Text_NoPokemonMart
-    End
-
-CelesticTown_NinjaBoy:
-    NPCMessage CelesticTown_Text_APokemonCreatedSinnoh
-    End
-
-CelesticTown_MapSignpost:
-    ShowMapSign CelesticTown_Text_MapSign
-    End
-
-CelesticTown_EtchingDialga:
-    EventMessage CelesticTown_Text_EtchingDialga
-    End
-
-CelesticTown_EtchingPalkia:
-    EventMessage CelesticTown_Text_EtchingPalkia
-    End
-
-CelesticTown_RuinsInscription:
-    EventMessage CelesticTown_Text_ExamineRuins
-    End
+CelesticTown_Movement_GSBallElderLeaves:
+    WalkNormalEast 2
+    WalkNormalNorth 8
+    EndMovement
 
     .balign 4, 0
+    .balign 4, 0
+CelesticTown_Movement_GruntMLeaveNorthWest:
+    WalkFastWest 3
+    WalkFastSouth 9
+    EndMovement
+
+    .balign 4, 0
+CelesticTown_Movement_PlayerWatchGruntMLeaveNorth:
+    WalkOnSpotNormalWest
+    Delay8
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+CelesticTown_Movement_ElderEnterNorth:
+    WalkNormalNorth 8
+    WalkNormalWest 2
+    EndMovement
+
+    .balign 4, 0
+CelesticTown_Movement_PlayerWatchElderEnterNorth:
+    Delay8 8
+    Delay4
+    WalkOnSpotNormalEast
+    EndMovement
+
+    .balign 4, 0
+CelesticTown_Movement_PlayerWatchGruntMLeaveWest:
+    Delay8 3
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+CelesticTown_Movement_ElderEnterWest:
+    WalkNormalNorth 8
+    WalkNormalWest 2
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
+CelesticTown_Movement_GruntMLeaveEast:
+    WalkFastSouth 2
+    WalkFastWest 3
+    WalkFastSouth 7
+    EndMovement
+
+    .balign 4, 0
+CelesticTown_Movement_PlayerWatchGruntMLeaveEast:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+CelesticTown_Movement_ElderEnterEast:
+    WalkNormalNorth 8
+    WalkNormalWest 4
+    WalkOnSpotNormalNorth
+    EndMovement

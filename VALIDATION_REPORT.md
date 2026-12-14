@@ -1,14 +1,31 @@
+## Route 211 East: Script-Einstiege und Zielablauf angeglichen (2026-12-14)
+
+- Für Script-NARC-Member 452 stimmen jetzt alle acht registrierten Einstiegsoffsets mit dem Ziel überein: `[34, 141, 164, 185, 208, 284, 310, 423]`. Ergänzt wurden der unregistrierte Signpost-Block, der Ziel-Helper-Aufbau und die Honey-Tree-Artenauswahl als Subroutine. Der Member ist noch nicht bytegenau: **1.140/1.192 Byte**, 508 Abweichungen. Noch offen sind vor allem die genaue Bewegungs-/Helper-Layoutfolge und 52 Zielbytes.
+- Vollständiger US-Rev.-0-ROM-Build erfolgreich; SHA-1 `8f2b92c1140c62c407a71c11628679dac31273f9`. Byteidentität: **6.437/6.492 geänderte NARC-Member (99,15 %)** und **160/215 geänderte Scripts (74,42 %)**. Diese Werte betreffen ausschließlich geprüfte Member-Byteidentität.
+- ROM-Vergleich weiterhin 20 geänderte benannte Pfade/304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden. Laufzeit- und Speicherstandtests sind offen. Audits: `.toolchain/tmp/script-diagnostics-after-route211-dormant-sign.json`, `.toolchain/tmp/narc-coverage-after-route211-dormant-sign.json` und `.toolchain/tmp/current-vs-renegade-after-route211-dormant-sign.json`.
+
 # Validation Report
 
 ## Current status
 
-- Latest source batch: Eterna City South House now matches the complete target script. Member 90 is **676/676 bytes**, with entry offsets `[18, 59, 61, 63]`; Oak’s Letter, both legendary quest paths and their rewards match the reference bytes.
-- Fresh changed-payload audit: **6,432/6,492 NARC members (99.08%)** and **155/215 changed script members (72.09%)** exactly match. These percentages count only byte-identical members in the changed-NARC scope; they are not overall implementation completion or whole-ROM identity.
-- Full US Rev 0 ROM build succeeded; SHA-1 `7855dc901b919ae99b182ea9fffe535e42f8f681`. Target ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and target is US Rev 1 while the build is US Rev 0. Emulator/runtime and save-compatibility testing remain open. Audit files are `.toolchain/tmp/script-diagnostics-after-eterna-final.json`, `.toolchain/tmp/narc-coverage-after-eterna.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-eterna.json`.
+## Distortion World B7F: Cyrus-Kampfpfade und Cynthia-Interaktion erweitert (2026-12-14)
+
+- Rekonstruiert sind Cynthias Spielernamen-Puffer und Blick zum Spieler, die Teamgrößen-Prüfung vor Cyrus' Kampf, der zusätzliche Trainerkampf, Heilung, Cyrus' Anschlussdialog sowie der Ein-Pokémon-Hinweis. Alle sechs Script-Einstiegsadressen stimmen mit dem Ziel überein. Member 388 ist noch nicht bytegenau: **896/1.032 Byte**, 474 abweichende Bytes, gemeinsamer Präfix 74 Byte. Zielbewegungen und restliche Script-Bytefolge bleiben offen.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `5d296dcfccbf36b6311145c14b8a4ed90ccb96b7`. Byteidentität: **6.437/6.492 geänderte NARC-Member (99,15 %)** und **160/215 geänderte Scripts (74,42 %)**. Das sind eng begrenzte Byteidentitätswerte und kein Maß für die Gesamtumsetzung.
+- ROM-Vergleich weiterhin 20 geänderte benannte Pfade/304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden. Laufzeit- und Speicherstandtests sind offen. Audits: `.toolchain/tmp/script-diagnostics-after-b7f-cynthia-dialog-layout.json`, `.toolchain/tmp/narc-coverage-after-b7f-cynthia-dialog-layout.json` und `.toolchain/tmp/current-vs-renegade-after-b7f-cynthia-dialog-layout.json`.
+## Celestic Town: GS-Ball-Ereignis bytegenau rekonstruiert (2026-12-14)
+
+- Script-NARC-Member 1086 stimmt **1.068/1.068 Byte** mit dem Ziel überein; alle 13 Einstiegsoffsets stimmen. Das native Script bildet GS-Ball-/Seal-Bag-Geschenk, Ablehnungs- und Wiederholungswege, Ältesten-Dialoge sowie Zielbewegungen ab.
+- Vollständiger US-Rev.-0-ROM-Build erfolgreich; SHA-1 `c33a2a8754323f57d551f3107210a27a885b83b6`. Vergleichbare geänderte NARC-Member: **6.437/6.492 (99,15 %)**; geänderte Script-Member: **160/215 (74,42 %)**. Das sind Byteidentitätswerte im geprüften NARC-Umfang, kein Gesamtfortschrittswert und keine Gesamt-ROM-Gleichheit.
+- Der ROM-Vergleich weist weiterhin 20 geänderte benannte Pfade und 304 geänderte FAT-Einträge aus; ARM7 stimmt, ARM9 und Overlays weichen ab; Ziel ist Rev 1, Build Rev 0. Emulator-/Laufzeit- und Speicherstandtests sind offen. Audits: `.toolchain/tmp/script-diagnostics-after-celestic-gs-ball-movement.json`, `.toolchain/tmp/narc-coverage-after-celestic-gs-ball.json` und `.toolchain/tmp/current-vs-renegade-after-celestic-gs-ball.json`.
+
+- Latest source batch: Distortion World B7F member 388 has all six entry offsets aligned; it remains 896/1,032 bytes with 474 differences. Celestic Town member 1086 remains byte-exact at 1,068/1,068 bytes.
+- Fresh audit: **6,437/6,492 NARC members (99.15%)** and **160/215 changed scripts (74.42%)** byte-identical. These are scoped metrics, not overall implementation completion or whole-ROM identity.
+- Full US Rev 0 ROM build succeeded; SHA-1 `5d296dcfccbf36b6311145c14b8a4ed90ccb96b7`. Whole-ROM comparison still shows 20 changed named paths and 304 FAT entries; ARM7 matches, ARM9 and overlays differ. Runtime and save-compatibility testing remain open. Audits: `.toolchain/tmp/script-diagnostics-after-b7f-cynthia-dialog-layout.json`, `.toolchain/tmp/narc-coverage-after-b7f-cynthia-dialog-layout.json`, and `.toolchain/tmp/current-vs-renegade-after-b7f-cynthia-dialog-layout.json`.
 
 ## Latest diagnostic tooling
 
-The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. Latest report: `.toolchain/tmp/script-diagnostics-after-eterna-final.json`. Eterna City South House member 90 and Oreburgh Mine member 215 now match all bytes; the changed script archive has 155/215 exact members (72.09%).
+The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. Latest report: `.toolchain/tmp/script-diagnostics-after-victory-road-layout-v5.json`. Victory Road 1F Room 2 member 270, Oreburgh City South House member 70, Wayward Cave 1F member 318, Foreign Building member 122, Eterna City South House member 90, and Oreburgh Mine member 215 match all bytes; the changed script archive has 159/215 exact members (73.95%).
 
 ## Snowpoint City East House tutor and Super Rod event (exact member match)
 

@@ -1,3 +1,10 @@
+## Fullmoon Island Forest: Cresselia, Lunar Wing, Latias und Latios bytegenau rekonstruiert
+
+- Script-NARC-Member 282 ist exakt: **712/712 Byte**, Entry-Offets `[14, 16, 153]`. Der Cresselia-Kampf auf Level 68, Fang-/Fluchtpfade, Lunar-Wing-Vergabe und Freischaltung des Soul-Dew-Felsens sowie die Latias-/Latios-Begegnungen entsprechen jetzt dem Zielscript. Beide Roaming-Kämpfe, Spawnbewegungen und Rücksetzpfade sind enthalten.
+- Byteidentität: **6.424/6.492 vergleichbare geänderte NARC-Member (98,95 %)** und **147/215 Script-Member (68,37 %)**. Diese Werte messen nur die betreffenden Archiv-Payloads, nicht den Gesamtfortschritt oder ROM-Gleichheit.
+- Script-NARC-Build und Member-Audit erfolgreich. Ein neuer vollständiger ROM-Build bleibt durch die fehlende 32-Bit-libc für `mwccarm` blockiert. Die letzte vollständige ROM-Prüfsumme `fbe15f6c13ab2d28e5f724d5ece5dae963264438` ist älter und enthält diese Änderung nicht. Emulator- und Speicherstandtests sind offen.
+- Audits: `.toolchain/tmp/script-diagnostics-after-fullmoon-island-exact.json`, `.toolchain/tmp/narc-coverage-after-fullmoon-island-exact.json`.
+
 ## Eterna-Galaktik-Gebäude 4F bytegenau rekonstruiert
 
 - Script-NARC-Member 82 entspricht dem Ziel exakt: **678/678 Byte**, alle sieben Einstiegsoffsets `[30, 34, 167, 198, 229, 259, 276]` stimmen. Enthalten sind Jupiter samt Richtungsbewegungen und Verlassensablauf, die Clefairy-/Buneary-Dialoge, der gerettete Pokéfan und das Porygon-Geschenk mit Ablehnung, vollem Team und Spitznamenpfad.

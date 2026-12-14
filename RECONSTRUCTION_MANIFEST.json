@@ -1138,8 +1138,8 @@
     "percent": 99.2,
     "mismatched_members": 52,
     "unavailable_target_indices_excluded": 32,
-    "audit": ".toolchain/tmp/narc-coverage-route208-exact.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route208-exact.json"
+    "audit": ".toolchain/tmp/narc-coverage-eterna-pc-legacy.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-eterna-pc-legacy.json"
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",
@@ -4387,5 +4387,46 @@
     "audit": ".toolchain/tmp/script-audit-route208-exact.json",
     "prompt_flow": "Player-name buffer and target no/confirm loop.",
     "item_flow": "TM81 x99 uses the common add-item script, matching the target active path."
+  },
+  "current_build": {
+    "rom": "build/pokeplatinum.us.nds",
+    "revision": "US Rev 0",
+    "sha1": "4b0ae49ab23709cdc19bbd6fe45649c1a1a0bdbe",
+    "build_status": "successful_full_build"
+  },
+  "latest_eterna_pokecenter_script_batch": {
+    "map": "eterna_city_pokecenter_1f",
+    "script_archive_member": 75,
+    "target_bytes": 1152,
+    "rebuilt_bytes": 1152,
+    "differing_bytes": 538,
+    "target_entry_offsets": [
+      34,
+      46,
+      65,
+      95,
+      126,
+      382,
+      548,
+      579
+    ],
+    "rebuilt_entry_offsets": [
+      34,
+      46,
+      65,
+      95,
+      126,
+      382,
+      542,
+      569
+    ],
+    "legacy_idol_path_retained_as_unreferenced_native_script": true,
+    "friendship_and_dialogue_handlers_reordered_to_target_tail": true,
+    "member_exact": false,
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "build_sha1": "4b0ae49ab23709cdc19bbd6fe45649c1a1a0bdbe",
+    "script_audit": ".toolchain/tmp/script-audit-eterna-pc-legacy.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-eterna-pc-legacy.json"
   }
 }

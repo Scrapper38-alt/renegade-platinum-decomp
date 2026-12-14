@@ -1,10 +1,10 @@
 ## Aktueller Stand (2026-12-14)
 
-- Route 208 Gate: Script-Member 111 ist jetzt **1.212/1.212 Byte** exakt; alle vier Einstiegsoffsets `[18, 37, 56, 87]` stimmen. Der native Code enthält die Zielpassage, korrekte Abgangsverweise und ausgerichtete Bewegungsdaten. Laufzeitverhalten ist noch nicht im Emulator geprüft.
-- Vollbuild erfolgreich; SHA-1 `853dcdb314dec0fa49ce1a0ac7418259dbe2e79b`. Byteidentität: **6.440/6.492 (99,20 %) vergleichbare geänderte NARC-Payloads** und **163/215 (75,81 %) geänderte Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
+- Route 208 Gate: Script-Member 111 stimmt **1.212/1.212 Byte** mit dem Ziel überein.
+- Eterna City Pokécenter 1F: Script-Member 75 hat jetzt die Zielgröße von **1.152 Byte**. Die älteren Freundschafts-/Idolpfade sind in native Scriptmakros übertragen und neu angeordnet; noch **538 Bytewerte** weichen ab. Ziel-Entry-Offsets `[34, 46, 65, 95, 126, 382, 548, 579]`, Build `[34, 46, 65, 95, 126, 382, 542, 569]`.
+- Letzter Vollbuild erfolgreich; SHA-1 `4b0ae49ab23709cdc19bbd6fe45649c1a1a0bdbe`. Geprüfte Byteidentität: **6.440/6.492 (99,20 %) vergleichbare geänderte NARC-Member** und **163/215 (75,81 %) geänderte Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
 - Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Emulator-, Hardware- und Speicherstandtests sind offen.
-- Audits: `.toolchain/tmp/script-audit-route208-exact.json`, `.toolchain/tmp/narc-coverage-route208-exact.json`, `.toolchain/tmp/current-vs-renegade-route208-exact.json`.
-
+- Aktuelle Eterna-Audits: `.toolchain/tmp/script-audit-eterna-pc-legacy.json`, `.toolchain/tmp/narc-coverage-eterna-pc-legacy.json`, `.toolchain/tmp/current-vs-renegade-eterna-pc-legacy.json`.
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
 - Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
@@ -2069,3 +2069,10 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `853dcdb314dec0fa49ce1a0ac7418259dbe2e79b`. Frische NARC-Abdeckung: **6.440/6.492 (99,20 %)**; Script-Abdeckung: **163/215 (75,81 %)**. Die Werte messen Byteidentität vergleichbarer geänderter Payloads, keine Gesamtumsetzung.
 - ROM ist nicht byteidentisch: 20 benannte Dateipfade und 304 FAT-Einträge weichen ab; ARM7 stimmt, ARM9 und Overlays weichen ab. Ziel Rev 1 gegen Build Rev 0. Runtime, Hardware und Save-Kompatibilität bleiben offen.
 - Auditbelege: `.toolchain/tmp/script-audit-route208-exact.json`, `.toolchain/tmp/narc-coverage-route208-exact.json`, `.toolchain/tmp/current-vs-renegade-route208-exact.json`.
+
+## Eterna City Pokécenter 1F: Freundschafts-/Idolpfade umgeordnet (2026-12-14)
+
+- Native Script-Quellcode enthält nun auch den im Ziel archivierten, nicht direkt aufrufbaren früheren Idolpfad. Freundschafts- und Gesprächs-Endpfade wurden hinter den Game-Director-Hauptpfad verlagert; ein unerreichbares `End` nach einem bedingungslosen Sprung entfiel.
+- Vollbuild erfolgreich. Script-Member 75 ist jetzt 1.152 Byte wie das Ziel (vorher 980 Byte); die abweichenden Bytes sanken von 888 auf 538. Die ersten sechs Entry-Offsets stimmen, die letzten beiden liegen noch 6 bzw. 10 Byte vor dem Ziel. Member noch nicht exakt.
+- NARC-Byteidentität bleibt **6.440/6.492 (99,20 %)** und Script-Byteidentität **163/215 (75,81 %)**. Diese Zahlen sind ausschließlich Byteidentität vergleichbarer geänderter Archiveinträge und keine Gesamtumsetzungsquote.
+- Audit: `.toolchain/tmp/script-audit-eterna-pc-legacy.json`; Gesamt-ROM-Abgleich weiterhin 20 benannte Pfade/304 FAT-Einträge unterschiedlich, ARM7 identisch, ARM9/Overlays abweichend, Ziel Rev 1 gegen Build Rev 0. Laufzeit-/Speicherstandtests offen.

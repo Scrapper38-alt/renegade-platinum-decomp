@@ -33,13 +33,6 @@ EternaCityPokecenter1F_SchoolKidM:
     ReleaseAll
     End
 
-EternaCityPokecenter1F_IGotMyPokemonBack:
-    Message EternaCityPokecenter1F_Text_IGotMyPokemonBack
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 EternaCityPokecenter1F_Buneary:
     PokemonCryAndMessage SPECIES_BUNEARY, EternaCityPokecenter1F_Text_BunearyBunbun
     End
@@ -58,43 +51,45 @@ EternaCityPokecenter1F_PokemonBreederF:
     GoToIfGe VAR_RESULT, 120, EternaCityPokecenter1F_ItSeemsToLikeYou
     GoToIfGe VAR_RESULT, 70, EternaCityPokecenter1F_ItsBecomingComfortable
     GoTo EternaCityPokecenter1F_NeedsToGetUsedToYou
-    End
 
-EternaCityPokecenter1F_GivePoketchAppFriendshipChecker:
-    Message EternaCityPokecenter1F_Text_ShowHowClosePokemonFeel
-    SetVar VAR_MAP_LOCAL_0x02, 1
-    SetVar VAR_0x8004, POKETCH_APPID_FRIENDSHIPCHECKER
-    CallCommonScript CommonScript_ObtainPoketchApp
+// Renegade Platinum retains this retired Idol passage before its live one.
+// No entry point calls it; keeping it mirrors the reference script layout.
+EternaCityPokecenter1F_IdolLegacy:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet 0x08DA, EternaCityPokecenter1F_IdolRepeat
+    Message EternaCityPokecenter1F_Text_IdolIntro
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, EternaCityPokecenter1F_IdolDeclined
+    CheckItem ITEM_TM85, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, EternaCityPokecenter1F_IdolDeclined
+    RemoveItem ITEM_TM85, 1, VAR_RESULT
+    BufferPlayerName 0
+    Message EternaCityPokecenter1F_Text_IdolUsedTM
+    PlayFanfare 0x0483
+    Message EternaCityPokecenter1F_Text_ClefairyLearnedDazzlingGleam
+    WaitFanfare
+    CloseMessage
+    ApplyMovement LOCALID_ETERNA_CLEFAIRY, EternaCityPokecenter1F_Movement_ClefairyLegacyApproach
+    WaitMovement
+    PlayCry SPECIES_CLEFAIRY
+    Message EternaCityPokecenter1F_Text_ClefairyCryAfterLearning
+    WaitCry
+    CloseMessage
+    Message EternaCityPokecenter1F_Text_IdolDreamRealized
+    CloseMessage
+    WaitTime 10, VAR_0x800C
+    FadeScreen 6, 3, 0, 0x7FFF
+    WaitFadeScreen
+    PlayCry SPECIES_JIRACHI
+    WaitCry
+    FadeScreen 6, 3, 1, 0x7FFF
+    WaitFadeScreen
+    Message EternaCityPokecenter1F_Text_WishCameTrue
     WaitButton
     CloseMessage
-    ReleaseAll
-    End
-
-EternaCityPokecenter1F_PokemonWillOpenUp:
-    Message EternaCityPokecenter1F_Text_PokemonWillOpenUp
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityPokecenter1F_ItSeemsToLikeYou:
-    Message EternaCityPokecenter1F_Text_ItSeemsToLikeYou
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityPokecenter1F_ItsBecomingComfortable:
-    Message EternaCityPokecenter1F_Text_ItsBecomingComfortable
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityPokecenter1F_NeedsToGetUsedToYou:
-    Message EternaCityPokecenter1F_Text_NeedsToGetUsedToYou
-    WaitButton
-    CloseMessage
+    SetFlag 0x08DA
     ReleaseAll
     End
 
@@ -136,20 +131,6 @@ EternaCityPokecenter1F_Idol:
     ReleaseAll
     End
 
-EternaCityPokecenter1F_IdolRepeat:
-    Message EternaCityPokecenter1F_Text_IdolRepeatThanks
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityPokecenter1F_IdolDeclined:
-    Message EternaCityPokecenter1F_Text_IdolDeclined
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 EternaCityPokecenter1F_Clefairy:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -184,6 +165,65 @@ EternaCityPokecenter1F_GameDirector:
     WaitSE SEQ_SE_DP_KAIDAN2_sseq
     FadeScreenIn
     WaitFadeScreen
+    ReleaseAll
+    End
+
+EternaCityPokecenter1F_IGotMyPokemonBack:
+    Message EternaCityPokecenter1F_Text_IGotMyPokemonBack
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityPokecenter1F_PokemonWillOpenUp:
+    Message EternaCityPokecenter1F_Text_PokemonWillOpenUp
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityPokecenter1F_GivePoketchAppFriendshipChecker:
+    Message EternaCityPokecenter1F_Text_ShowHowClosePokemonFeel
+    SetVar VAR_MAP_LOCAL_0x02, 1
+    SetVar VAR_0x8004, POKETCH_APPID_FRIENDSHIPCHECKER
+    CallCommonScript CommonScript_ObtainPoketchApp
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityPokecenter1F_ItSeemsToLikeYou:
+    Message EternaCityPokecenter1F_Text_ItSeemsToLikeYou
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityPokecenter1F_ItsBecomingComfortable:
+    Message EternaCityPokecenter1F_Text_ItsBecomingComfortable
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityPokecenter1F_NeedsToGetUsedToYou:
+    Message EternaCityPokecenter1F_Text_NeedsToGetUsedToYou
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityPokecenter1F_IdolRepeat:
+    Message EternaCityPokecenter1F_Text_IdolRepeatThanks
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityPokecenter1F_IdolDeclined:
+    Message EternaCityPokecenter1F_Text_IdolDeclined
+    WaitButton
+    CloseMessage
     ReleaseAll
     End
 
@@ -296,5 +336,9 @@ EternaCityPokecenter1F_Migration_End:
 
     .balign 4, 0
 EternaCityPokecenter1F_Movement_ClefairyApproach:
+    WalkNormalWest
+    EndMovement
+
+EternaCityPokecenter1F_Movement_ClefairyLegacyApproach:
     WalkNormalWest
     EndMovement

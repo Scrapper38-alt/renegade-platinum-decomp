@@ -1,3 +1,10 @@
+## Eterna City South House: Oak menus and legendary quests exact match (2026-12-14)
+
+- Script-NARC member 90 matches all **676/676 target bytes**, including entry offsets `[18, 59, 61, 63]`. Native source reproduces Oak’s Letter, menu choices, Pokédex callback, Kanto bird and Johto beast quest branches, rewards and movement.
+- Full US Rev 0 ROM build succeeded; SHA-1 `7855dc901b919ae99b182ea9fffe535e42f8f681`. Exact changed-NARC identity is **6,432/6,492 (99.08%)** and exact changed-script identity is **155/215 (72.09%)**. These are scoped byte-identity metrics, not total game completion or whole-ROM identity.
+- Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM7 matches while ARM9 and overlays differ. Target is US Rev 1 and build is US Rev 0. Emulator/runtime and save compatibility are untested.
+- Audits: `.toolchain/tmp/script-diagnostics-after-eterna-final.json`, `.toolchain/tmp/narc-coverage-after-eterna.json`, `.toolchain/tmp/target-vs-current-fullrom-after-eterna.json`.
+
 ## Oreburgh Mine B2F: Roark Rock Smash and evolution-stone quiz exact match (2026-12-14)
 
 - Script-NARC member 215 now matches all **800/800 target bytes**, including entry offsets `[22, 67, 98, 129, 160]`. The native source implements the Rock Smash scene, menu answers, seven-stone random selection, item dialogue/reward and Roark's departure.

@@ -571,81 +571,78 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "433f2c47a1a56af71fe301e369144abe7506435d",
+    "rom_sha1": "7855dc901b919ae99b182ea9fffe535e42f8f681",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6431,
-    "mismatched_members": 61,
-    "percent": 99.06,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-oreburgh-quiz-v3.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-oreburgh-quiz-final.json",
+    "matched_members": 6432,
+    "mismatched_members": 60,
+    "percent": 99.08,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-eterna.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-eterna.json",
     "note": "Percent is byte identity among valid target-changed NARC payloads only. Whole ROM is not byte-identical; target is US Rev 1 and build is US Rev 0. ARM7 matches; ARM9 and overlays differ. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full US Rev 0 ROM audit after exact reconstruction of Oreburgh Mine B2F.",
-    "matched_members": 6431,
+    "scope": "Fresh full US Rev 0 ROM audit after exact reconstruction of Eterna City South House.",
+    "matched_members": 6432,
     "target_changed_members_compared": 6492,
-    "percent": 99.06,
-    "mismatched_members": 61,
+    "percent": 99.08,
+    "mismatched_members": 60,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. Script member 111 still differs, and 61 valid target-changed members remain byte-different. Runtime and save compatibility are unverified."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 60 valid target-changed members remain byte-different. Runtime and save compatibility are unverified."
   },
   "latest_source_batch": {
-    "name": "Oreburgh Mine B2F Roark Rock Smash and evolution-stone quiz",
+    "name": "Eterna City South House Oak menu and legendary quests",
     "source_files": [
-      "res/field/maps/oreburgh_mine_b2f/scripts.s",
-      "tools/renegade/disassemble_field_script.py"
+      "res/field/maps/eterna_city_south_house/scripts.s"
     ],
-    "script_archive_member": 215,
-    "target_member_bytes": 800,
-    "rebuilt_member_bytes": 800,
+    "script_archive_member": 90,
+    "target_member_bytes": 676,
+    "rebuilt_member_bytes": 676,
     "differing_bytes": 0,
-    "common_prefix_bytes": 800,
+    "common_prefix_bytes": 676,
     "target_entry_offsets": [
-      22,
-      67,
-      98,
-      129,
-      160
+      18,
+      59,
+      61,
+      63
     ],
     "rebuilt_entry_offsets": [
-      22,
-      67,
-      98,
-      129,
-      160
+      18,
+      59,
+      61,
+      63
     ],
     "member_payload_byte_identical": true,
-    "behavior": "Reconstructed Roark’s Rock Smash reaction and wait loop, the seven-stone quiz, reference random stone order, item dialogue and reward, and Roark’s departure. Corrected the field-script disassembler to recognize both case variants in SCRCMD identifiers.",
+    "behavior": "Reconstructed the four script entries, Oak’s Letter gift, menu choices, Pokédex-rating callback, Kanto bird and Johto beast quests, rewards, flags, and shared Oak movement to match target bytes.",
     "full_rom_build": true,
-    "full_rom_sha1": "433f2c47a1a56af71fe301e369144abe7506435d",
-    "last_successful_full_rom_sha1": "433f2c47a1a56af71fe301e369144abe7506435d",
+    "full_rom_sha1": "7855dc901b919ae99b182ea9fffe535e42f8f681",
+    "last_successful_full_rom_sha1": "7855dc901b919ae99b182ea9fffe535e42f8f681",
     "full_rom_rebuild_blocker": null,
     "changed_narc_identity": {
-      "matched_members": 6431,
+      "matched_members": 6432,
       "comparable_members": 6492,
-      "percent": 99.06,
-      "mismatched_members": 61,
+      "percent": 99.08,
+      "mismatched_members": 60,
       "unavailable_target_indices_excluded": 32
     },
     "script_archive_identity": {
-      "matched_members": 154,
+      "matched_members": 155,
       "comparable_target_changed_members": 215,
-      "percent": 71.63,
-      "mismatched_members": 61
+      "percent": 72.09,
+      "mismatched_members": 60
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-oreburgh-quiz-v3.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-oreburgh-quiz-v3.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-oreburgh-quiz-final.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-eterna.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-eterna-final.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-eterna.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Oreburgh Mine B2F script member 215 matches all 800 target bytes.",
+      "Eterna City South House script member 90 matches all 676 target bytes.",
       "Changed-NARC and script percentages are scoped byte-identity metrics, not overall completion or whole-ROM identity."
     ]
   },

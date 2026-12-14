@@ -2,13 +2,13 @@
 
 ## Current status
 
-- Latest source batch: Oreburgh Mine B2F is now byte-exact. Script member 215 matches **800/800 bytes**, including entry offsets `[22, 67, 98, 129, 160]`; the quiz, seven stone responses, random selection and reward/departure flow match.
-- Fresh changed-payload audit: **6,431/6,492 NARC members (99.06%)** and **154/215 changed script members (71.63%)** exactly match. These percentages count only byte-identical members in the changed-NARC scope; they are not overall implementation completion or whole-ROM identity.
-- Full US Rev 0 ROM build succeeded; SHA-1 `433f2c47a1a56af71fe301e369144abe7506435d`. Target ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and target is US Rev 1 while the build is US Rev 0. Emulator/runtime and save-compatibility testing remain open. Audit files are `.toolchain/tmp/script-diagnostics-after-oreburgh-quiz-v3.json`, `.toolchain/tmp/narc-coverage-after-oreburgh-quiz-v3.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-quiz-final.json`.
+- Latest source batch: Eterna City South House now matches the complete target script. Member 90 is **676/676 bytes**, with entry offsets `[18, 59, 61, 63]`; Oak’s Letter, both legendary quest paths and their rewards match the reference bytes.
+- Fresh changed-payload audit: **6,432/6,492 NARC members (99.08%)** and **155/215 changed script members (72.09%)** exactly match. These percentages count only byte-identical members in the changed-NARC scope; they are not overall implementation completion or whole-ROM identity.
+- Full US Rev 0 ROM build succeeded; SHA-1 `7855dc901b919ae99b182ea9fffe535e42f8f681`. Target ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and target is US Rev 1 while the build is US Rev 0. Emulator/runtime and save-compatibility testing remain open. Audit files are `.toolchain/tmp/script-diagnostics-after-eterna-final.json`, `.toolchain/tmp/narc-coverage-after-eterna.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-eterna.json`.
 
 ## Latest diagnostic tooling
 
-The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. Latest report: `.toolchain/tmp/script-diagnostics-after-oreburgh-quiz-v3.json`. Oreburgh Mine member 215 now matches all bytes; the changed script archive has 154/215 exact members (71.63%).
+The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. Latest report: `.toolchain/tmp/script-diagnostics-after-eterna-final.json`. Eterna City South House member 90 and Oreburgh Mine member 215 now match all bytes; the changed script archive has 155/215 exact members (72.09%).
 
 ## Snowpoint City East House tutor and Super Rod event (exact member match)
 

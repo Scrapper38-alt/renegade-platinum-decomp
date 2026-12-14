@@ -1,3 +1,10 @@
+## Eterna City South House: Oak-Menüs und Legendär-Quests bytegenau rekonstruiert (2026-12-14)
+
+- Das native Skript entspricht nun dem Zielablauf: vier ScriptEntry-Punkte, Oak’s Letter, die Menüpfade, beide Dreiergruppen legendärer Pokémon, die Einmalbelohnungen und Oak’s Bewegung. Script-NARC-Member 90 stimmt **676/676 Byte** überein; Entry-Offsets `[18, 59, 61, 63]` stimmen.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `7855dc901b919ae99b182ea9fffe535e42f8f681`. Vergleichbare geänderte NARC-Member: **6.432/6.492 (99,08 %)**; geänderte Script-Member: **155/215 (72,09 %)**. Das sind Byteidentitätswerte für NARC-Member, keine Gesamtfortschrittsquote oder ROM-Gleichheit.
+- Zielvergleich weiterhin 20 geänderte benannte Pfade und 304 FAT-Einträge; ARM7 stimmt, ARM9 und Overlays weichen ab; Ziel ist US Rev 1, Build US Rev 0. Emulator- und Speicherstandtests sind offen.
+- Audits: `.toolchain/tmp/script-diagnostics-after-eterna-final.json`, `.toolchain/tmp/narc-coverage-after-eterna.json` und `.toolchain/tmp/target-vs-current-fullrom-after-eterna.json`.
+
 ## Oreburgh Mine B2F: Roark-Rock-Smash-Quiz bytegenau rekonstruiert (2026-12-14)
 
 - Das vollständige Ereignis stimmt jetzt mit dem Ziel überein: Machop-Rufe und Text, Roarks Reaktion auf Rock Smash, Wartepfad, Evolutionsstein-Menü, Zufallsauswahl, Geschenk und Abgang. Die Zufallsauswahl und die X-Menüausrichtung folgen den Referenzbefehlen.

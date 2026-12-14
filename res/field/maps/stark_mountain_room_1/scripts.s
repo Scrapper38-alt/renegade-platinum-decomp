@@ -97,13 +97,18 @@ StarkMountainRoom1_RedChainRift:
     CloseMessage
     WaitTime 30, VAR_RESULT
     CheckItem 0x01CC, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, StarkMountainRoom1_RedChainMissing
+    GoToIfEq VAR_RESULT, FALSE, StarkMountainRoom1_RedChainGroudonEscaped
     FadeScreenOut FADE_SCREEN_SPEED_FAST, 0x7FFF
     WaitFadeScreen
+StarkMountainRoom1_RedChainRiftFadeIn:
     FadeScreenIn FADE_SCREEN_SPEED_FAST, 0x7FFF
     WaitFadeScreen
     Message StarkMountainRoom1_Text_Imported_014
     CloseMessage
+    FadeScreenOut FADE_SCREEN_SPEED_FAST, 0x7FFF
+    WaitFadeScreen
+    FadeScreenIn FADE_SCREEN_SPEED_FAST, 0x7FFF
+    WaitFadeScreen
     PlayCry SPECIES_GROUDON
     Message StarkMountainRoom1_Text_Imported_012
     WaitCry
@@ -113,12 +118,12 @@ StarkMountainRoom1_RedChainRift:
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, StarkMountainRoom1_LostBattle
     CheckDidNotCapture VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, StarkMountainRoom1_RedChainGroudonEscaped
-    FadeScreenOut FADE_SCREEN_SPEED_FAST, 0x7FFF
+    GoToIfEq VAR_RESULT, TRUE, StarkMountainRoom1_RedChainRiftEndUnused
+    FadeScreenOut FADE_SCREEN_SPEED_MEDIUM, 0x7FFF
     WaitFadeScreen
     RemoveObject LOCALID_RENEGADE_UNUSED_STARK_MOUNTAIN_OBJECT
     SetFlag FLAG_UNK_0x0A36
-    FadeScreenIn FADE_SCREEN_SPEED_FAST, 0x7FFF
+    FadeScreenIn FADE_SCREEN_SPEED_MEDIUM, 0x7FFF
     WaitFadeScreen
     Message StarkMountainRoom1_Text_Imported_013
     WaitButton
@@ -126,41 +131,40 @@ StarkMountainRoom1_RedChainRift:
     ReleaseAll
     End
 
-StarkMountainRoom1_RedChainRiftDeclined:
+StarkMountainRoom1_LostBattle:
+    BlackOutFromBattle
     ReleaseAll
     End
 
-StarkMountainRoom1_RedChainMissing:
-    FadeScreenOut
-    WaitFadeScreen
-    FadeScreenIn
-    WaitFadeScreen
+StarkMountainRoom1_RedChainRiftDeclined:
+    CloseMessage
+    ReleaseAll
+    End
+
+StarkMountainRoom1_RedChainGroudonEscaped:
+    FadeOutBGM 100, 10
     Message StarkMountainRoom1_Text_Imported_015
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-StarkMountainRoom1_RedChainGroudonEscaped:
-    CloseMessage
+StarkMountainRoom1_RedChainRiftEndUnused:
     ReleaseAll
     End
 
-
-StarkMountainRoom1_LostBattle:
-    BlackOutFromBattle
-    ReleaseAll
-    End
 
     .balign 4, 0
 StarkMountainRoom1_Movement_MarsWalkOnSpotSouth:
     WalkOnSpotNormalSouth
     EndMovement
 
+
     .balign 4, 0
 StarkMountainRoom1_Movement_MarsWalkSouth:
     WalkNormalSouth
     EndMovement
+
 
     .balign 4, 0
 StarkMountainRoom1_Movement_MarsWalkBack:
@@ -168,10 +172,39 @@ StarkMountainRoom1_Movement_MarsWalkBack:
     WalkOnSpotNormalSouth
     EndMovement
 
+
+    .balign 4, 0
+StarkMountainRoom1_Movement_JupiterWalkOnSpotWestSouth:
+    WalkOnSpotNormalWest
+    Delay8 2
+    WalkOnSpotNormalSouth
+    EndMovement
+
+
+    .balign 4, 0
+StarkMountainRoom1_Movement_JupiterWalkSouth:
+    WalkNormalSouth
+    EndMovement
+
+
     .balign 4, 0
 StarkMountainRoom1_Movement_MarsExclamationMark:
     EmoteExclamationMark
     EndMovement
+
+
+    .balign 4, 0
+StarkMountainRoom1_Movement_JupiterFaceMars:
+    Delay8
+    WalkOnSpotNormalNorth
+    EndMovement
+
+
+    .balign 4, 0
+StarkMountainRoom1_Movement_JupiterWalkOnSpotNorth:
+    WalkOnSpotNormalNorth
+    EndMovement
+
 
     .balign 4, 0
 StarkMountainRoom1_Movement_MarsWalkOnSpotNorthSouth:
@@ -181,6 +214,7 @@ StarkMountainRoom1_Movement_MarsWalkOnSpotNorthSouth:
     Delay8 2
     EndMovement
 
+
     .balign 4, 0
 StarkMountainRoom1_Movement_MarsLeave:
     WalkNormalSouth 2
@@ -189,6 +223,7 @@ StarkMountainRoom1_Movement_MarsLeave:
     SetInvisible
     EndMovement
 
+
     .balign 4, 0
 StarkMountainRoom1_Movement_PlayerMoveAside:
     Delay8 2
@@ -196,32 +231,12 @@ StarkMountainRoom1_Movement_PlayerMoveAside:
     WalkOnSpotNormalEast
     EndMovement
 
-    .balign 4, 0
-StarkMountainRoom1_Movement_PlayerWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-StarkMountainRoom1_Movement_JupiterWalkOnSpotWestSouth:
-    WalkOnSpotNormalWest
-    Delay8 2
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-StarkMountainRoom1_Movement_JupiterWalkSouth:
-    WalkNormalSouth
-    EndMovement
-
-    .balign 4, 0
-StarkMountainRoom1_Movement_JupiterWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
 
     .balign 4, 0
 StarkMountainRoom1_Movement_JupiterWalkOnSpotEast:
     WalkOnSpotNormalEast
     EndMovement
+
 
     .balign 4, 0
 StarkMountainRoom1_Movement_JupiterLeave:
@@ -230,27 +245,31 @@ StarkMountainRoom1_Movement_JupiterLeave:
     SetInvisible
     EndMovement
 
-    .balign 4, 0
-StarkMountainRoom1_Movement_JupiterFaceMars:
-    Delay8
-    WalkOnSpotNormalNorth
-    EndMovement
 
     .balign 4, 0
 StarkMountainRoom1_Movement_CharonWalkOnSpotSouth:
     WalkOnSpotNormalSouth
     EndMovement
 
+
+    .balign 4, 0
+StarkMountainRoom1_Movement_PlayerWalkOnSpotNorth:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+
     .balign 4, 0
 StarkMountainRoom1_Movement_CharonLeave:
     WalkNormalNorth 7
     EndMovement
+
 
     .balign 4, 0
 StarkMountainRoom1_Movement_GruntM1Leave:
     WalkNormalEast
     WalkNormalNorth 7
     EndMovement
+
 
     .balign 4, 0
 StarkMountainRoom1_Movement_GruntM2Leave:

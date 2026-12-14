@@ -34,16 +34,16 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "0caf0b591e062bb01cd0efd05af6f9aee54c6d61",
-      "build": "Latest successful full US Rev 0 ROM build; Route 211 East script member 452 now matches the target byte-for-byte."
+      "sha1": "5c46aece444438c3628d7b78fbf4d87cf2573200",
+      "build": "Latest successful full US Rev 0 ROM build; Route 211 East member 452 remains exact, and Distortion World B7F member 388 has expanded position-specific follow-up paths but remains byte-different."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "route_211_east_script_exact; distortion_world_b7f_partial; full_rom_build_success; runtime_validation_pending",
-    "source": "res/field/maps/route_211_east/scripts.s",
+    "status": "route_211_east_script_exact; distortion_world_b7f_position_paths_expanded_but_member_mismatch; full_rom_build_success; runtime_validation_pending",
+    "source": "res/field/maps/distortion_world_b7f/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full build succeeds. Route 211 East script member 452 is byte-identical with all eight entry offsets aligned. Distortion World B7F member 388 remains partially reconstructed.",
+    "build_result": "Full build succeeds. Route 211 East member 452 remains byte-identical. B7F member 388 retains all six entry offsets and now separates position-specific scenes; target byte identity is still pending.",
     "last_assembled_snapshot": {
       "script_member": 1086,
       "target_bytes": 1068,
@@ -94,12 +94,12 @@
       "note": "Scoped byte identity only; not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-diagnostics-after-route211-movement-order.json",
-      ".toolchain/tmp/narc-coverage-after-route211-movement-order.json",
-      ".toolchain/tmp/current-vs-renegade-after-route211-movement-order.json"
+      ".toolchain/tmp/script-diagnostics-b7f2.json",
+      ".toolchain/tmp/narc-coverage-b7f.json",
+      ".toolchain/tmp/current-vs-renegade-b7f2.json"
     ],
-    "last_successful_full_rom_sha1": "0caf0b591e062bb01cd0efd05af6f9aee54c6d61",
-    "full_rom_sha1_current_source": "0caf0b591e062bb01cd0efd05af6f9aee54c6d61",
+    "last_successful_full_rom_sha1": "5c46aece444438c3628d7b78fbf4d87cf2573200",
+    "full_rom_sha1_current_source": "5c46aece444438c3628d7b78fbf4d87cf2573200",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -587,7 +587,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "0caf0b591e062bb01cd0efd05af6f9aee54c6d61",
+    "rom_sha1": "5c46aece444438c3628d7b78fbf4d87cf2573200",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -602,13 +602,13 @@
     "matched_members": 6438,
     "mismatched_members": 54,
     "percent": 99.17,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route211-movement-order.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-after-route211-movement-order.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-b7f.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-b7f2.json",
     "note": "Percent is byte identity among valid target-changed NARC payloads only. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full US Rev 0 ROM audit after exact Route 211 East script member 452 reconstruction.",
+    "scope": "Fresh full US Rev 0 audit after expanding Distortion World B7F position-specific follow-up scenes.",
     "matched_members": 6438,
     "target_changed_members_compared": 6492,
     "percent": 99.17,
@@ -617,39 +617,35 @@
     "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 54 valid target-changed members remain byte-different. Runtime and save compatibility are unverified."
   },
   "latest_source_batch": {
-    "name": "Route 211 East script exact reconstruction",
+    "name": "Distortion World B7F position-specific scene reconstruction (partial; byte match pending)",
     "source_files": [
-      "res/field/maps/route_211_east/scripts.s"
+      "res/field/maps/distortion_world_b7f/scripts.s"
     ],
-    "script_archive_member": 452,
-    "target_member_bytes": 1192,
-    "rebuilt_member_bytes": 1192,
-    "differing_bytes": 0,
-    "common_prefix_bytes": 1192,
+    "script_archive_member": 388,
+    "target_member_bytes": 1032,
+    "rebuilt_member_bytes": 1196,
+    "differing_bytes": 315,
+    "common_prefix_bytes": 74,
     "target_entry_offsets": [
-      34,
-      141,
-      164,
-      185,
-      208,
-      284,
-      310,
-      423
+      26,
+      30,
+      68,
+      114,
+      153,
+      283
     ],
     "rebuilt_entry_offsets": [
-      34,
-      141,
-      164,
-      185,
-      208,
-      284,
-      310,
-      423
+      26,
+      30,
+      68,
+      114,
+      153,
+      283
     ],
-    "member_payload_byte_identical": true,
-    "behavior": "Restored the unregistered signpost, target entry and helper layout, species-selection subroutine, four position-specific Roadblock Collector scenes, shared battle exits, and movement script order.",
+    "member_payload_byte_identical": false,
+    "behavior": "Split Cyrus departure and Cynthia follow-up/healing flows by player position; added duplicated movement scripts. Full byte alignment and runtime behavior remain pending.",
     "full_rom_build": true,
-    "full_rom_sha1": "0caf0b591e062bb01cd0efd05af6f9aee54c6d61",
+    "full_rom_sha1": "5c46aece444438c3628d7b78fbf4d87cf2573200",
     "changed_narc_identity": {
       "matched_members": 6438,
       "comparable_members": 6492,
@@ -663,15 +659,11 @@
       "percent": 74.88,
       "mismatched_members": 54
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-route211-movement-order.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-route211-movement-order.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-after-route211-movement-order.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-b7f.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-b7f2.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-b7f2.json",
     "runtime_tested": false,
-    "save_compatibility_tested": false,
-    "notes": [
-      "Route 211 East script member 452 matches all 1,192 target bytes.",
-      "Identity percentages are scoped payload metrics, not overall completion or whole-ROM identity."
-    ]
+    "save_compatibility_tested": false
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",

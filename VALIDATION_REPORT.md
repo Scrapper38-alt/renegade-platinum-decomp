@@ -1,3 +1,9 @@
+## Distortion World B7F: positionsabhängige Szenen ergänzt (2026-12-14)
+
+- Die Nachspielabläufe sind nach Spielerposition getrennt und enthalten separate Bewegungen, Cynthia-Dialoge und Heil-/Giratina-Pfade. Alle sechs Einstiegsoffsets stimmen. Script-Member 388 bleibt abweichend: **1.196 Build-Bytes gegenüber 1.032 Ziel-Bytes**, 315 vom Audit gemeldete Byteunterschiede, Präfix 74 Byte.
+- Vollständiger Build erfolgreich; SHA-1 `5c46aece444438c3628d7b78fbf4d87cf2573200`. Byteidentität: **6.438/6.492 NARC-Member (99,17 %)** und **161/215 Script-Member (74,88 %)**. Das sind eingeschränkte Member-Metriken, keine Umsetzungsquote und keine Gesamt-ROM-Gleichheit.
+- Whole-ROM-Vergleich: 20 geänderte benannte Pfade/304 FAT-Einträge; ARM7 gleich, ARM9/Overlays abweichend; Ziel US Rev 1, Build US Rev 0. Laufzeit- und Speicherstandtests offen. Audits: `.toolchain/tmp/script-diagnostics-b7f2.json`, `.toolchain/tmp/narc-coverage-b7f.json`, `.toolchain/tmp/current-vs-renegade-b7f2.json`.
+
 ## Route 211 East: Script-Member bytegenau rekonstruiert (2026-12-14)
 
 - Script-NARC-Member 452 stimmt **1.192/1.192 Byte** mit dem Ziel überein; alle acht Einstiegsoffsets `[34, 141, 164, 185, 208, 284, 310, 423]` stimmen. Enthalten sind die Signpost-Daten, Honey-Tree-Artenauswahl, Entei-Portalpfade, vier positionsspezifische Collector-Szenen sowie die Zielbewegungsfolge.

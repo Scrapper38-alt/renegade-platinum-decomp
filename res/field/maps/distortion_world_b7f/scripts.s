@@ -72,7 +72,7 @@ DistortionWorldB7F_Cyrus:
     GetPlayerMapPos VAR_0x8004, VAR_0x8005
     GoToIfEq VAR_0x8004, 86, DistortionWorldB7F_PlayerWatchCyrusLeave
     ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerMoveAside
-    GoTo DistortionWorldB7F_CyrusLeave
+    GoTo DistortionWorldB7F_CyrusLeaveAlt
 
 DistortionWorldB7F_Cynthia:
     PlaySE SE_CONFIRM_sseq_3
@@ -94,7 +94,7 @@ DistortionWorldB7F_LostBattle:
 
 DistortionWorldB7F_PlayerWatchCyrusLeave:
     ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerWatchCyrusLeave
-DistortionWorldB7F_CyrusLeave:
+DistortionWorldB7F_CyrusLeaveAfterPlayerWatch:
     ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYRUS, DistortionWorldB7F_Movement_CyrusLeave
     ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA, DistortionWorldB7F_Movement_CynthiaWatchCyrusLeave
     WaitMovement
@@ -104,7 +104,19 @@ DistortionWorldB7F_CyrusLeave:
     GetPlayerMapPos VAR_0x8004, VAR_0x8005
     GoToIfEq VAR_0x8005, 74, DistortionWorldB7F_CynthiaPlayerFaceEachOtherAfterDelay
     ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerFaceCynthiaNorthAfterDelay
-    GoTo DistortionWorldB7F_DontBelieveHisLies
+    GoTo DistortionWorldB7F_DontBelieveHisLiesY75
+
+DistortionWorldB7F_CyrusLeaveAlt:
+    ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYRUS, DistortionWorldB7F_Movement_CyrusLeaveAlt
+    ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA, DistortionWorldB7F_Movement_CynthiaWatchCyrusLeaveAlt
+    WaitMovement
+    DeleteDistortionWorldMapObject DIST_WORLD_MAP_OBJECT_B7F_CYRUS
+    ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA, DistortionWorldB7F_Movement_CynthiaWalkToPlayerAlt
+    WaitMovement
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    GoToIfEq VAR_0x8005, 74, DistortionWorldB7F_CynthiaPlayerFaceEachOtherAfterDelay
+    ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerFaceCynthiaNorthAfterDelayAlt
+    GoTo DistortionWorldB7F_DontBelieveHisLiesY75
 
 DistortionWorldB7F_YourBondIsStrong:
     Message DistortionWorldB7F_Text_YourBondIsStrong
@@ -121,14 +133,23 @@ DistortionWorldB7F_DontBelieveHisLies:
     WaitMovement
     GetPlayerMapPos VAR_0x8004, VAR_0x8005
     GoToIfEq VAR_0x8005, 74, DistortionWorldB7F_CynthiaPlayerWalkOnSpotEastWest
-    ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA, DistortionWorldB7F_Movement_CynthiaWalkOnSpotSouth
-    ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerWalkOnSpotNorthAfterDelay
-    GoTo DistortionWorldB7F_MeetGiratina
-
-DistortionWorldB7F_CynthiaPlayerWalkOnSpotEastWest:
     ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA, DistortionWorldB7F_Movement_CynthiaWalkOnSpotEast
     ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerWalkOnSpotWestAfterDelay
-DistortionWorldB7F_MeetGiratina:
+    GoTo DistortionWorldB7F_MeetGiratinaY75
+
+DistortionWorldB7F_DontBelieveHisLiesY75:
+    Message DistortionWorldB7F_Text_DontBelieveHisLies
+    WaitMovement
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    GoToIfEq VAR_0x8005, 74, DistortionWorldB7F_CynthiaPlayerWalkOnSpotEastWest
+    ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA, DistortionWorldB7F_Movement_CynthiaWalkOnSpotSouth
+    ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerWalkOnSpotNorthAfterDelay
+    GoTo DistortionWorldB7F_MeetGiratinaY75
+
+DistortionWorldB7F_CynthiaPlayerWalkOnSpotEastWest:
+    ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA, DistortionWorldB7F_Movement_CynthiaWalkOnSpotEastAfterDialogue
+    ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerWalkOnSpotWestAfterDialogue
+DistortionWorldB7F_MeetGiratinaY74:
     BufferPlayerName 0
     Message DistortionWorldB7F_Text_CynthiaFullyHealedPokemon
     PlayFanfare SEQ_ASA_sseq
@@ -141,11 +162,33 @@ DistortionWorldB7F_MeetGiratina:
     GetPlayerMapPos VAR_0x8004, VAR_0x8005
     GoToIfEq VAR_0x8005, 74, DistortionWorldB7F_PlayerFollowCynthiaToGiratinaY74
     ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerFollowCynthiaToGiratinaY75
-    GoTo DistortionWorldB7F_GiratinaIsEnraged
+    GoTo DistortionWorldB7F_GiratinaIsEnragedY75
+
+DistortionWorldB7F_MeetGiratinaY75:
+    BufferPlayerName 0
+    Message DistortionWorldB7F_Text_CynthiaFullyHealedPokemon
+    PlayFanfare SEQ_ASA_sseq
+    WaitFanfare
+    HealParty
+    WaitMovement
+    Message DistortionWorldB7F_Text_LetsGoMeetGiratina
+    CloseMessage
+    ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA, DistortionWorldB7F_Movement_CynthiaWalkToGiratinaAlt
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    GoToIfEq VAR_0x8005, 74, DistortionWorldB7F_PlayerFollowCynthiaToGiratinaY74
+    ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerFollowCynthiaToGiratinaY75Alt
+    GoTo DistortionWorldB7F_GiratinaIsEnragedY75
 
 DistortionWorldB7F_PlayerFollowCynthiaToGiratinaY74:
     ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerFollowCynthiaToGiratinaY74
-DistortionWorldB7F_GiratinaIsEnraged:
+DistortionWorldB7F_GiratinaIsEnragedY74:
+    WaitMovement
+    Message DistortionWorldB7F_Text_GiratinaIsEnraged
+    WaitButton
+    CloseMessage
+    End
+
+DistortionWorldB7F_GiratinaIsEnragedY75:
     WaitMovement
     Message DistortionWorldB7F_Text_GiratinaIsEnraged
     WaitButton
@@ -183,6 +226,14 @@ DistortionWorldB7F_Movement_PlayerFollowCynthiaToGiratinaY75:
     EndMovement
 
     .balign 4, 0
+DistortionWorldB7F_Movement_PlayerFollowCynthiaToGiratinaY75Alt:
+    WalkNormalWest
+    WalkNormalNorth 7
+    WalkNormalEast 4
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
 DistortionWorldB7F_Movement_PlayerFollowCynthiaToGiratinaY74:
     WalkNormalWest
     WalkNormalNorth 6
@@ -204,6 +255,13 @@ DistortionWorldB7F_Movement_PlayerFaceCynthiaNorthAfterDelay:
     EndMovement
 
     .balign 4, 0
+DistortionWorldB7F_Movement_PlayerFaceCynthiaNorthAfterDelayAlt:
+    Delay32 2
+    Delay16
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
 DistortionWorldB7F_Movement_PlayerFaceCynthiaWestAfterDelay:
     Delay32 2
     Delay16
@@ -218,6 +276,12 @@ DistortionWorldB7F_Movement_PlayerWalkOnSpotNorthAfterDelay:
 
     .balign 4, 0
 DistortionWorldB7F_Movement_PlayerWalkOnSpotWestAfterDelay:
+    Delay4
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
+DistortionWorldB7F_Movement_PlayerWalkOnSpotWestAfterDialogue:
     Delay4
     WalkOnSpotNormalWest
     EndMovement
@@ -250,6 +314,12 @@ DistortionWorldB7F_Movement_CynthiaWalkToPlayer:
     EndMovement
 
     .balign 4, 0
+DistortionWorldB7F_Movement_CynthiaWalkToPlayerAlt:
+    WalkNormalEast
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
 DistortionWorldB7F_Movement_CynthiaWalkToGiratina:
     WalkNormalNorth 6
     WalkNormalEast 4
@@ -258,7 +328,21 @@ DistortionWorldB7F_Movement_CynthiaWalkToGiratina:
     EndMovement
 
     .balign 4, 0
+DistortionWorldB7F_Movement_CynthiaWalkToGiratinaAlt:
+    WalkNormalNorth 6
+    WalkNormalEast 4
+    WalkNormalSouth
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
 DistortionWorldB7F_Movement_CynthiaWatchCyrusLeave:
+    Delay16
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+DistortionWorldB7F_Movement_CynthiaWatchCyrusLeaveAlt:
     Delay16
     WalkOnSpotNormalSouth
     EndMovement
@@ -281,6 +365,11 @@ DistortionWorldB7F_Movement_CynthiaWalkOnSpotEast:
     EndMovement
 
     .balign 4, 0
+DistortionWorldB7F_Movement_CynthiaWalkOnSpotEastAfterDialogue:
+    WalkOnSpotNormalEast
+    EndMovement
+
+    .balign 4, 0
 DistortionWorldB7F_Movement_CyrusWalkToCynthia:
     WalkNormalSouth 4
     WalkOnSpotNormalWest
@@ -288,6 +377,13 @@ DistortionWorldB7F_Movement_CyrusWalkToCynthia:
 
     .balign 4, 0
 DistortionWorldB7F_Movement_CyrusLeave:
+    WalkNormalSouth 7
+    JumpDistortionWorldSouth
+    Delay16
+    EndMovement
+
+    .balign 4, 0
+DistortionWorldB7F_Movement_CyrusLeaveAlt:
     WalkNormalSouth 7
     JumpDistortionWorldSouth
     Delay16

@@ -40,153 +40,46 @@
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "floaroma_item_fanatic_script_member_byte_exact; full_rom_rebuild_pending_toolchain_runtime",
-    "source": "res/field/maps/floaroma_town_southeast_house/scripts.s",
-    "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build pokeplatinum.us.nds",
-    "build_result": "Field script archive rebuilt; member 1074 verified byte-identical. Full ROM rebuild remains blocked because mwccarm cannot load the required 32-bit libc in this container.",
+    "status": "iron_island_exterior_script_member_byte_exact; full_rom_rebuild_pending_32bit_mwccarm_runtime",
+    "source": "res/field/maps/iron_island/scripts.s",
+    "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build res/field/maps/scr_seq.narc",
+    "build_result": "Script NARC rebuilt successfully; target member 324 matches byte-for-byte. Full ROM rebuild remains blocked because mwccarm cannot load the required 32-bit libc in this container.",
     "last_assembled_snapshot": {
-      "script_member": 1074,
-      "target_bytes": 568,
-      "assembled_bytes": 568,
+      "script_member": 324,
+      "target_bytes": 756,
+      "assembled_bytes": 756,
       "differing_bytes": 0,
       "target_entry_offsets": [
-        14,
-        48,
-        67
+        18,
+        24,
+        173,
+        280
       ],
       "assembled_entry_offsets": [
-        14,
-        48,
-        67
+        18,
+        24,
+        173,
+        280
       ],
-      "behavior": "Item Fanatic first-meeting flag and repeat path, species checks, target item rewards, per-species flags, and shared item messages match the target member byte-for-byte.",
-      "note": "The target’s raw flags 0x08BB–0x08C1 and item command order are preserved. The unrelated trainer script entry at offset 67 is also retained."
+      "behavior": "Riley exterior battle/heal/departure and Steel-type Master challenge/reward are laid out byte-for-byte like the target, including the target’s unreferenced duplicate script copies and flag 0x08E6."
     },
     "latest_measured_payload_identity": {
-      "matched_changed_narc_members": 6421,
+      "matched_changed_narc_members": 6422,
       "comparable_changed_narc_members": 6492,
-      "percent": 98.91,
-      "matched_changed_script_members": 144,
+      "percent": 98.92,
+      "matched_changed_script_members": 145,
       "comparable_changed_script_members": 215,
-      "script_percent": 66.98,
-      "mismatched_changed_narc_members": 71,
-      "note": "Coverage measured against the freshly assembled script NARC with the other NitroFS files from the last successful full-ROM extraction. Scoped changed-NARC byte identity only."
+      "script_percent": 67.44,
+      "mismatched_changed_narc_members": 70,
+      "note": "Changed-NARC payload identity only. Coverage uses the freshly assembled script NARC and other NitroFS files from the last successful full-ROM extraction."
     },
     "audits": [
-      ".toolchain/tmp/script-diagnostics-after-floaroma-item-fanatic-reconstruction-v2.json",
-      ".toolchain/tmp/narc-coverage-after-floaroma-item-fanatic-reconstruction.json"
+      ".toolchain/tmp/script-diagnostics-after-iron-island-exact.json",
+      ".toolchain/tmp/narc-coverage-after-iron-island-exact.json"
     ],
-    "clean_rom_binary_comparison": {
-      "target_revision": 1,
-      "built_revision": 0,
-      "arm7_equal": true,
-      "arm9_overlay_count": 122,
-      "arm9_overlay_hashes_different_from_clean": 116,
-      "target_modified_overlay_ids": [
-        11,
-        16,
-        21,
-        73,
-        94
-      ],
-      "target_modified_overlays_byte_identical_in_build": [],
-      "target_unmodified_overlays_different_from_clean": 111,
-      "target_modified_overlay_source_groups": [
-        {
-          "overlay_id": 11,
-          "group": "overlay11",
-          "source_objects": 2,
-          "built_artifact": "build/overlay11.sbin"
-        },
-        {
-          "overlay_id": 16,
-          "group": "battle",
-          "source_objects": 16,
-          "built_artifact": "build/battle.sbin"
-        },
-        {
-          "overlay_id": 21,
-          "group": "pokedex",
-          "source_objects": 30,
-          "built_artifact": "build/pokedex.sbin"
-        },
-        {
-          "overlay_id": 73,
-          "group": "rowan_intro",
-          "source_objects": 2,
-          "built_artifact": "build/rowan_intro.sbin"
-        },
-        {
-          "overlay_id": 94,
-          "group": "gts_application",
-          "source_objects": 13,
-          "built_artifact": "build/gts_application.sbin"
-        }
-      ],
-      "note": "Hash differences require source-level and runtime reconciliation; they do not prove semantic differences by themselves.",
-      "audit": ".toolchain/tmp/overlay-source-map-audit.json",
-      "rom_comparison_audit": ".toolchain/tmp/clean-vs-current-fullrom-after-solaceon-jirachi-reveal.json"
-    },
-    "last_successful_build_focused_checks": {
-      "rom_sha1": "7ebaa977be68bedf8c9b10a85369f778ea59d154",
-      "species_records": {
-        "compared": 508,
-        "exact_outside_allowed_type_offsets": [
-          6,
-          7
-        ]
-      },
-      "hatch_cycles": {
-        "records": 508,
-        "target_value_zero_at_byte_offset": 17
-      },
-      "learnsets": {
-        "records": 508,
-        "different": 0
-      },
-      "evolutions": {
-        "records": 508,
-        "different": 0
-      },
-      "move_records": {
-        "records": 471,
-        "different": 0
-      },
-      "move_effect_scripts": {
-        "records": 501,
-        "different": 0
-      },
-      "move_animations": {
-        "records": 501,
-        "different": 0
-      },
-      "move_names": {
-        "records": 468,
-        "different": 0
-      },
-      "move_descriptions": {
-        "records": 468,
-        "different": 0
-      },
-      "encounter_members": {
-        "records": 183,
-        "different": 0
-      },
-      "honey_trees": {
-        "maps": 20,
-        "matching": 20
-      },
-      "pokemon_icons": {
-        "target_members_exact": 547
-      },
-      "title_logo": {
-        "palette_exact": true,
-        "pixel_payload_exact": true
-      },
-      "scope_note": "Focused checks against the last successful build/archive outputs; they do not validate the current unbuilt Solaceon source or runtime/save behavior."
-    },
-    "full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
-    "full_rom_rebuild_blocker": "The Metrowerks mwccarm binary is 32-bit and the current container lacks its required 32-bit libc; full-ROM SHA-1 and whole-ROM audit remain from the last successful full build."
+    "last_successful_full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
+    "full_rom_sha1_current_source": "not_built",
+    "full_rom_rebuild_blocker": "The Metrowerks mwccarm binary is 32-bit and the current container lacks its required 32-bit libc."
   },
   "categories": [
     {
@@ -689,56 +582,61 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Solaceon Ruins Room 7 Jirachi script reconstruction.",
-    "matched_members": 6418,
+    "scope": "Fresh three-way NARC audit using the rebuilt script archive and remaining NitroFS files from the last successful full-ROM extraction after Iron Island exterior script reconstruction.",
+    "matched_members": 6422,
     "target_changed_members_compared": 6492,
-    "percent": 98.86,
-    "mismatched_members": 74,
+    "percent": 98.92,
+    "mismatched_members": 70,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 74 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Runtime, save compatibility, and ARM9/overlay equality are not verified."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 70 valid target-changed members still differ; 32 unavailable target indices are excluded. This batch has no newly linked ROM; runtime and save compatibility are unverified."
   },
   "latest_source_batch": {
-    "name": "Solaceon Ruins Room 7 Jirachi activation update",
+    "name": "Iron Island exterior Riley and Steel-type Master exact script reconstruction",
     "source_files": [
-      "res/field/maps/solaceon_ruins_room_7/scripts.s"
+      "res/field/maps/iron_island/scripts.s"
     ],
-    "script_archive_member": 264,
-    "target_member_bytes": 608,
-    "rebuilt_member_bytes": 424,
-    "member_payload_byte_identical": false,
-    "behavior": "Restored the Jirachi sign prerequisite checks, reveal cutscene entry with hidden-flag clearing and object spawn, and capture-success-only sign completion flag. Jirachi dialogue, movement choreography, and battle handlers still differ from the target.",
-    "full_rom_build": true,
-    "full_rom_sha1": "7ebaa977be68bedf8c9b10a85369f778ea59d154",
+    "script_archive_member": 324,
+    "target_member_bytes": 756,
+    "rebuilt_member_bytes": 756,
+    "differing_bytes": 0,
+    "target_entry_offsets": [
+      18,
+      24,
+      173,
+      280
+    ],
+    "rebuilt_entry_offsets": [
+      18,
+      24,
+      173,
+      280
+    ],
+    "member_payload_byte_identical": true,
+    "behavior": "Reconstructed Riley’s exterior battle, party healing and cave departure plus the Steel-type Master challenge, target flag 0x08E6, Iron Plate reward and post-battle flow. Preserves target layout, duplicate unreferenced Riley/ship routines and exact ScriptEntry offsets.",
+    "full_rom_build": false,
+    "full_rom_sha1": null,
+    "last_successful_full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
+    "full_rom_rebuild_blocker": "mwccarm is a 32-bit binary; required 32-bit libc is unavailable in the current container.",
     "changed_narc_identity": {
-      "matched_members": 6417,
+      "matched_members": 6422,
       "comparable_members": 6492,
-      "percent": 98.84,
-      "mismatched_members": 75,
+      "percent": 98.92,
+      "mismatched_members": 70,
       "unavailable_target_indices_excluded": 32
     },
     "script_archive_identity": {
-      "matched_members": 140,
+      "matched_members": 145,
       "comparable_target_changed_members": 215,
-      "percent": 65.12,
-      "mismatched_members": 75
+      "percent": 67.44,
+      "mismatched_members": 70
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-solaceon-jirachi-reveal.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-solaceon-jirachi-reveal.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-solaceon-jirachi-reveal.json",
-    "whole_rom_comparison": {
-      "changed_named_paths": 20,
-      "changed_fat_entries": 304,
-      "arm7_equal": true,
-      "arm9_equal": false,
-      "overlays_equal": false,
-      "target_revision": 1,
-      "rebuilt_revision": 0
-    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-iron-island-exact.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-iron-island-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Script member 264 remains 424/608 bytes and is non-identical.",
-      "Changed-NARC percentage measures valid target-changed NARC payload identity only, not whole-ROM identity or overall game implementation completion."
+      "The exact member comparison does not imply whole-ROM byte identity or overall game completion.",
+      "The NARC coverage report combines the new script NARC with other extracted NitroFS files from the last successful full-ROM build."
     ]
   },
   "latest_trainer_tail_batch": {

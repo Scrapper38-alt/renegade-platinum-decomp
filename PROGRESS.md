@@ -1,3 +1,10 @@
+## Iron Island exterior: Riley und Stahlmeister bytegenau rekonstruiert
+
+- Script-NARC-Member 324 stimmt vollständig mit dem Ziel überein: **756/756 Byte**; alle vier Einstiegsoffsets `[18, 24, 173, 280]` stimmen. Die Quelle erhält die zwei nicht referenzierten Scriptkopien, die Schiffs-Hilfsroutinen, Rileys Kampf-/Heilungsablauf und die Stahlmeister-Prüfung samt Ziel-Flag `0x08E6` und Plate-Belohnung.
+- Nach dieser Änderung sind **6.422/6.492 vergleichbare geänderte NARC-Member (98,92 %)** und **145/215 geänderte Script-Member (67,44 %)** byteidentisch. Das sind eng abgegrenzte Archiv-Bytequoten, keine Gesamtfortschritts- oder Whole-ROM-Identitätsquote.
+- Das Script-NARC wurde neu gebaut. Der vollständige ROM-Build ist weiterhin durch die fehlende 32-Bit-libc für `mwccarm` blockiert. Die letzte vollständige ROM-Prüfsumme bleibt `fbe15f6c13ab2d28e5f724d5ece5dae963264438`; sie enthält diese aktuelle Änderung nicht. Laufzeit- und Speicherstandtests sind offen.
+- Audits: `.toolchain/tmp/script-diagnostics-after-iron-island-exact.json`, `.toolchain/tmp/narc-coverage-after-iron-island-exact.json`.
+
 ## Floaroma Town: Item-Fanatiker-Script bytegenau rekonstruiert
 
 - Script-NARC-Member 1074 stimmt jetzt vollständig mit dem Ziel überein: **568/568 Byte**; alle drei Einstiegsoffsets `[14, 48, 67]` stimmen. Der Item-Fanatiker nutzt den Ziel-Flag `0x08BB`, prüft die unterstützten Pokémon, vergibt die korrekten Items und verwendet die Ziel-Flags `0x08BC–0x08C1` für Wiederholungen. Die dritte, im Eventobjekt nicht referenzierte ScriptEntry bleibt erhalten.

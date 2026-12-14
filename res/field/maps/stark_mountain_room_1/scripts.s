@@ -24,6 +24,7 @@ StarkMountainOutside_OnFrame_TeamGalactic:
     StartTrainerBattle TRAINER_COMMANDER_MARS_STARK_MOUNTAIN
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, StarkMountainRoom1_LostBattle
+    HealParty
     Message StarkMountainRoom1_Text_PokemonLetMeDown
     CloseMessage
     ApplyMovement LOCALID_MARS, StarkMountainRoom1_Movement_MarsWalkBack
@@ -84,11 +85,6 @@ StarkMountainOutside_OnFrame_TeamGalactic:
     ReleaseAll
     End
 
-StarkMountainRoom1_LostBattle:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
 StarkMountainRoom1_RedChainRift:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -100,28 +96,29 @@ StarkMountainRoom1_RedChainRift:
     Message StarkMountainRoom1_Text_Imported_011
     CloseMessage
     WaitTime 30, VAR_RESULT
-    CheckItem ITEM_RED_CHAIN, 1, VAR_RESULT
+    CheckItem 0x01CC, 1, VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, StarkMountainRoom1_RedChainMissing
-    FadeScreenOut
+    FadeScreenOut FADE_SCREEN_SPEED_FAST, 0x7FFF
     WaitFadeScreen
-    FadeScreenIn
+    FadeScreenIn FADE_SCREEN_SPEED_FAST, 0x7FFF
     WaitFadeScreen
     Message StarkMountainRoom1_Text_Imported_014
     CloseMessage
-    PlayCry SPECIES_HEATRAN
+    PlayCry SPECIES_GROUDON
     Message StarkMountainRoom1_Text_Imported_012
     WaitCry
     CloseMessage
-    StartLegendaryBattle SPECIES_HEATRAN, 70
+    StartLegendaryBattle SPECIES_GROUDON, 70
+    ClearFlag 0x008E
     CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, StarkMountainRoom1_RedChainLostBattle
+    GoToIfEq VAR_RESULT, FALSE, StarkMountainRoom1_LostBattle
     CheckDidNotCapture VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, StarkMountainRoom1_RedChainHeatranEscaped
-    FadeScreenOut
+    GoToIfEq VAR_RESULT, TRUE, StarkMountainRoom1_RedChainGroudonEscaped
+    FadeScreenOut FADE_SCREEN_SPEED_FAST, 0x7FFF
     WaitFadeScreen
     RemoveObject LOCALID_RENEGADE_UNUSED_STARK_MOUNTAIN_OBJECT
     SetFlag FLAG_UNK_0x0A36
-    FadeScreenIn
+    FadeScreenIn FADE_SCREEN_SPEED_FAST, 0x7FFF
     WaitFadeScreen
     Message StarkMountainRoom1_Text_Imported_013
     WaitButton
@@ -144,12 +141,13 @@ StarkMountainRoom1_RedChainMissing:
     ReleaseAll
     End
 
-StarkMountainRoom1_RedChainHeatranEscaped:
+StarkMountainRoom1_RedChainGroudonEscaped:
     CloseMessage
     ReleaseAll
     End
 
-StarkMountainRoom1_RedChainLostBattle:
+
+StarkMountainRoom1_LostBattle:
     BlackOutFromBattle
     ReleaseAll
     End

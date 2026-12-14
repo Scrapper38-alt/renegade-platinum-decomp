@@ -40,15 +40,15 @@
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "stark_mountain_room_1_red_chain_heatran_script_reconstruction_in_progress; full_rom_rebuild_pending_32bit_mwccarm_runtime",
+    "status": "stark_mountain_room_1_red_chain_groudon_script_reconstruction_in_progress; full_rom_rebuild_pending_32bit_mwccarm_runtime",
     "source": "res/field/maps/stark_mountain_room_1/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build res/field/maps/scr_seq.narc",
-    "build_result": "Script NARC rebuilt successfully. Stark Mountain Room 1 now has the third Red Chain/Heatran script entry; member 284 is still being reconstructed: 804 rebuilt bytes versus 808 target bytes, 483 differing bytes. Full ROM rebuild remains blocked because mwccarm cannot load the required 32-bit libc in this container.",
+    "build_result": "Script NARC rebuilt successfully. Stark Mountain Room 1 now has the third Red Chain/Groudon script entry with a shared blackout path; member 284 remains in progress: 804 rebuilt bytes versus 808 target bytes, 238 differing bytes. Full ROM rebuild remains blocked because mwccarm cannot load the required 32-bit libc in this container.",
     "last_assembled_snapshot": {
       "script_member": 284,
       "target_bytes": 808,
       "assembled_bytes": 804,
-      "differing_bytes": 483,
+      "differing_bytes": 238,
       "target_entry_offsets": [
         14,
         24,
@@ -57,9 +57,9 @@
       "assembled_entry_offsets": [
         14,
         24,
-        346
+        342
       ],
-      "behavior": "Added the hidden Red Chain rift interaction and level-70 Heatran battle with capture, escape and blackout branches. Member is not yet byte-identical."
+      "behavior": "Added the hidden Red Chain rift interaction and level-70 Groudon battle with capture, escape and blackout branches. Member is not yet byte-identical."
     },
     "latest_measured_payload_identity": {
       "matched_changed_narc_members": 6425,
@@ -72,8 +72,8 @@
       "note": "Changed-NARC payload identity only. Coverage uses the freshly assembled script NARC and other NitroFS files from the last successful full-ROM extraction."
     },
     "audits": [
-      ".toolchain/tmp/script-diagnostics-after-stark-mountain-heatran-wip.json",
-      ".toolchain/tmp/narc-coverage-after-stark-mountain-heatran-wip.json"
+      ".toolchain/tmp/script-diagnostics-after-stark-mountain-groudon-wip.json",
+      ".toolchain/tmp/narc-coverage-after-stark-mountain-groudon-wip.json"
     ],
     "last_successful_full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
     "full_rom_sha1_current_source": "not_built",
@@ -580,23 +580,23 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Three-way changed-NARC audit using the rebuilt script archive including the in-progress Stark Mountain Room 1 Red Chain/Heatran event and remaining NitroFS files from the last successful full-ROM extraction.",
+    "scope": "Three-way changed-NARC audit using the rebuilt script archive including the in-progress Stark Mountain Room 1 Red Chain/Groudon event and remaining NitroFS files from the last successful full-ROM extraction.",
     "matched_members": 6425,
     "target_changed_members_compared": 6492,
     "percent": 98.97,
     "mismatched_members": 67,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 67 valid target-changed members still differ; 32 unavailable target indices are excluded. Stark Mountain Room 1 member 284 remains 483 bytes different. This batch has no newly linked ROM; runtime and save compatibility are unverified."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 67 valid target-changed members still differ; 32 unavailable target indices are excluded. Stark Mountain Room 1 member 284 remains 238 bytes different. This batch has no newly linked ROM; runtime and save compatibility are unverified."
   },
   "latest_source_batch": {
-    "name": "Stark Mountain Room 1 Red Chain rift and Heatran event reconstruction in progress",
+    "name": "Stark Mountain Room 1 Red Chain rift and Groudon event reconstruction in progress",
     "source_files": [
       "res/field/maps/stark_mountain_room_1/scripts.s"
     ],
     "script_archive_member": 284,
     "target_member_bytes": 808,
     "rebuilt_member_bytes": 804,
-    "differing_bytes": 483,
+    "differing_bytes": 238,
     "target_entry_offsets": [
       14,
       24,
@@ -605,10 +605,10 @@
     "rebuilt_entry_offsets": [
       14,
       24,
-      346
+      342
     ],
     "member_payload_byte_identical": false,
-    "behavior": "Added the hidden third event entry for the Red Chain rift, item check, level-70 Heatran encounter, capture/escape handling and object cleanup. Member reconstruction remains in progress.",
+    "behavior": "Added the third event entry for the Red Chain rift, target Red Chain item check, level-70 Groudon encounter, shared blackout path, capture/escape handling and object cleanup. Member reconstruction remains in progress.",
     "full_rom_build": false,
     "full_rom_sha1": null,
     "last_successful_full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
@@ -626,14 +626,14 @@
       "percent": 68.84,
       "mismatched_members": 67
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-stark-mountain-heatran-wip.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-stark-mountain-heatran-wip.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-stark-mountain-groudon-wip.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-stark-mountain-groudon-wip.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
       "The exact member comparison does not imply whole-ROM byte identity or overall game completion.",
       "The NARC audit combines the new script NARC with other extracted NitroFS files from the last successful full-ROM build.",
-      "Stark Mountain Room 1 member 284 is not exact yet: 483 differing bytes and a third entry offset four bytes later than target."
+      "Stark Mountain Room 1 member 284 remains 238 bytes different, although all entry offsets now match."
     ]
   },
   "latest_trainer_tail_batch": {

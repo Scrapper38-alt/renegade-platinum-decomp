@@ -1,9 +1,16 @@
+## Stark Mountain Raum 1: Red Chain und Groudon ergänzt, Byteabgleich läuft
+
+- Das versteckte dritte Script-Ereignis prüft die Red Chain und startet Groudon auf Level 70. Fang-, Flucht- und Blackout-Pfade sind enthalten; der Blackout-Pfad wird mit dem Galactic-Kampf geteilt.
+- Member 284 ist noch nicht bytegenau: **804 statt 808 Byte**, **238 Byte-Differenzen**. Alle Einstiegsoffsets stimmen exakt: `[14, 24, 342]`.
+- Gesamtwerte: **6.425/6.492 vergleichbare geänderte NARC-Member (98,97 %)** sowie **148/215 Script-Member (68,84 %)**. Diese Quoten zählen nur vollständig bytegleiche Archiv-Member, nicht Gesamtfortschritt oder ROM-Gleichheit.
+- Audits: `.toolchain/tmp/script-diagnostics-after-stark-mountain-groudon-wip.json`, `.toolchain/tmp/narc-coverage-after-stark-mountain-groudon-wip.json`. Vollständiger ROM-Build weiter wegen fehlender 32-Bit-libc für `mwccarm` blockiert.
+
 ## Stark Mountain Raum 1: Red Chain und Heatran ergänzt, Byteabgleich läuft
 
 - Das versteckte dritte Script-Ereignis ist jetzt im Quelltext: Red-Chain-Prüfung, Heatran auf Level 70 sowie Fang-, Flucht- und Blackout-Pfade. Das Script-NARC baut erfolgreich.
 - Member 284 ist noch nicht bytegenau: **804 statt 808 Byte**, **483 Byte-Differenzen**; die Einstiegsoffsets sind `[14, 24, 346]` statt `[14, 24, 342]`.
 - Gesamtwerte: **6.425/6.492 vergleichbare geänderte NARC-Member (98,97 %)** sowie **148/215 Script-Member (68,84 %)**. Diese Quoten zählen nur vollständig bytegleiche Archiv-Member, nicht Gesamtfortschritt oder ROM-Gleichheit.
-- Audits: `.toolchain/tmp/script-diagnostics-after-stark-mountain-heatran-wip.json`, `.toolchain/tmp/narc-coverage-after-stark-mountain-heatran-wip.json`. Vollständiger ROM-Build weiter wegen fehlender 32-Bit-libc für `mwccarm` blockiert.
+- Audits: `.toolchain/tmp/script-diagnostics-after-stark-mountain-groudon-wip.json`, `.toolchain/tmp/narc-coverage-after-stark-mountain-groudon-wip.json`. Vollständiger ROM-Build weiter wegen fehlender 32-Bit-libc für `mwccarm` blockiert.
 
 ## Pastoria Great Marsh: Safari-Abbruch und Pokétch-Belohnung rekonstruiert, Byteabgleich läuft
 

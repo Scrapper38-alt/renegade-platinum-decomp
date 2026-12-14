@@ -34,9 +34,159 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "7ebaa977be68bedf8c9b10a85369f778ea59d154",
-      "build": "Full build after the Solaceon Ruins Jirachi activation and capture-state update."
+      "sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
+      "build": "Full ROM build after aligning the documented Ho-Oh Rainbow Wing encounter flow."
     }
+  },
+  "current_worktree_checkpoint": {
+    "date": "2026-12-14",
+    "status": "route_209_lost_tower_5f_script_member_byte_exact; full_rom_rebuild_pending_toolchain_runtime",
+    "source": "res/field/maps/route_209_lost_tower_5f/scripts.s",
+    "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build pokeplatinum.us.nds",
+    "build_result": "script NARC rebuilt; member 446 verified byte-identical. Full ROM rebuild stopped when Metrowerks C compiler exited with code 287; direct compiler invocation cannot load the required 32-bit libc runtime.",
+    "last_assembled_snapshot": {
+      "script_member": 446,
+      "target_bytes": 596,
+      "assembled_bytes": 596,
+      "differing_bytes": 0,
+      "target_entry_offsets": [
+        14,
+        33,
+        322
+      ],
+      "assembled_entry_offsets": [
+        14,
+        33,
+        322
+      ],
+      "behavior": "Ho-Oh portal, Rainbow Wing check, level-70 battle, retry after non-capture, and all shared failure/repeat paths match target member bytes exactly.",
+      "note": "The target includes a byte-identical unreferenced Ho-Oh script copy before the third script entry; source preserves this archive layout."
+    },
+    "latest_measured_payload_identity": {
+      "matched_changed_narc_members": 6420,
+      "comparable_changed_narc_members": 6492,
+      "percent": 98.89,
+      "matched_changed_script_members": 143,
+      "comparable_changed_script_members": 215,
+      "script_percent": 66.51,
+      "mismatched_changed_narc_members": 72,
+      "note": "NARC coverage measured after replacing the script archive with the newly assembled archive; the full ROM was not finalized in this build attempt."
+    },
+    "audits": [
+      ".toolchain/tmp/script-diagnostics-after-route209-layout-reconstruction.json",
+      ".toolchain/tmp/narc-coverage-after-route209-layout-reconstruction.json"
+    ],
+    "clean_rom_binary_comparison": {
+      "target_revision": 1,
+      "built_revision": 0,
+      "arm7_equal": true,
+      "arm9_overlay_count": 122,
+      "arm9_overlay_hashes_different_from_clean": 116,
+      "target_modified_overlay_ids": [
+        11,
+        16,
+        21,
+        73,
+        94
+      ],
+      "target_modified_overlays_byte_identical_in_build": [],
+      "target_unmodified_overlays_different_from_clean": 111,
+      "target_modified_overlay_source_groups": [
+        {
+          "overlay_id": 11,
+          "group": "overlay11",
+          "source_objects": 2,
+          "built_artifact": "build/overlay11.sbin"
+        },
+        {
+          "overlay_id": 16,
+          "group": "battle",
+          "source_objects": 16,
+          "built_artifact": "build/battle.sbin"
+        },
+        {
+          "overlay_id": 21,
+          "group": "pokedex",
+          "source_objects": 30,
+          "built_artifact": "build/pokedex.sbin"
+        },
+        {
+          "overlay_id": 73,
+          "group": "rowan_intro",
+          "source_objects": 2,
+          "built_artifact": "build/rowan_intro.sbin"
+        },
+        {
+          "overlay_id": 94,
+          "group": "gts_application",
+          "source_objects": 13,
+          "built_artifact": "build/gts_application.sbin"
+        }
+      ],
+      "note": "Hash differences require source-level and runtime reconciliation; they do not prove semantic differences by themselves.",
+      "audit": ".toolchain/tmp/overlay-source-map-audit.json",
+      "rom_comparison_audit": ".toolchain/tmp/clean-vs-current-fullrom-after-solaceon-jirachi-reveal.json"
+    },
+    "last_successful_build_focused_checks": {
+      "rom_sha1": "7ebaa977be68bedf8c9b10a85369f778ea59d154",
+      "species_records": {
+        "compared": 508,
+        "exact_outside_allowed_type_offsets": [
+          6,
+          7
+        ]
+      },
+      "hatch_cycles": {
+        "records": 508,
+        "target_value_zero_at_byte_offset": 17
+      },
+      "learnsets": {
+        "records": 508,
+        "different": 0
+      },
+      "evolutions": {
+        "records": 508,
+        "different": 0
+      },
+      "move_records": {
+        "records": 471,
+        "different": 0
+      },
+      "move_effect_scripts": {
+        "records": 501,
+        "different": 0
+      },
+      "move_animations": {
+        "records": 501,
+        "different": 0
+      },
+      "move_names": {
+        "records": 468,
+        "different": 0
+      },
+      "move_descriptions": {
+        "records": 468,
+        "different": 0
+      },
+      "encounter_members": {
+        "records": 183,
+        "different": 0
+      },
+      "honey_trees": {
+        "maps": 20,
+        "matching": 20
+      },
+      "pokemon_icons": {
+        "target_members_exact": 547
+      },
+      "title_logo": {
+        "palette_exact": true,
+        "pixel_payload_exact": true
+      },
+      "scope_note": "Focused checks against the last successful build/archive outputs; they do not validate the current unbuilt Solaceon source or runtime/save behavior."
+    },
+    "full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
+    "full_rom_rebuild_blocker": "The Metrowerks mwccarm binary is 32-bit and the current container lacks its required 32-bit libc; full-ROM SHA-1 and whole-ROM audit are therefore unchanged from the last successful build."
   },
   "categories": [
     {
@@ -488,16 +638,16 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "matched_members": 6414,
+      "matched_members": 6418,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 78,
+      "mismatched_members": 74,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh three-way clean Platinum, target Renegade, and rebuilt ROM comparison after exact Pastoria Observatory Poison Master script reconstruction; NARC payload identity only.",
+      "note": "Fresh three-way clean Platinum, target Renegade, and current full-ROM build comparison after exact Solaceon Room 7 Jirachi script reconstruction; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "9314eb35c0011d153b3fbfe57bdbe27f6523facb",
+    "rom_sha1": "4a6824a0babd6d03541d922c1b1e7da2cc235a61",
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -517,34 +667,35 @@
       "rebuilt_container_sha256": "25e550e18a4aad76fe19e89b95423b0af9d564263f912068cb43dba2727e108f",
       "container_byte_identical": false
     },
-    "matched_members": 6414,
-    "mismatched_members": 78
+    "matched_members": 6417,
+    "mismatched_members": 75,
+    "whole_rom_audit": ".toolchain/tmp/target-vs-current-fullrom-after-current-audit.json"
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "7ebaa977be68bedf8c9b10a85369f778ea59d154",
+    "rom_sha1": "4a6824a0babd6d03541d922c1b1e7da2cc235a61",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6417,
-    "mismatched_members": 75,
-    "percent": 98.84,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-solaceon-jirachi-reveal.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-solaceon-jirachi-reveal.json",
-    "note": "This percentage is scoped to valid target-changed NARC member payloads. Whole-ROM identity is false; ARM9/overlays differ and the target header is Rev 1 while the build is Rev 0."
+    "matched_members": 6418,
+    "mismatched_members": 74,
+    "percent": 98.86,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-solaceon-flag-match.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-exact-solaceon.json",
+    "note": "Scoped to byte identity among valid target-changed NARC payloads; not whole-ROM identity or total game completion."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full-ROM extraction and three-way NARC audit after the Solaceon Ruins Jirachi activation update.",
-    "matched_members": 6417,
+    "scope": "Fresh full-ROM extraction and three-way NARC audit after exact Solaceon Ruins Room 7 Jirachi script reconstruction.",
+    "matched_members": 6418,
     "target_changed_members_compared": 6492,
-    "percent": 98.84,
-    "mismatched_members": 75,
+    "percent": 98.86,
+    "mismatched_members": 74,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 75 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Does not verify runtime behavior, save compatibility, or ARM9/overlay equality."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 74 valid target-changed members still differ; 32 invalid/unavailable target indices are excluded. Runtime, save compatibility, and ARM9/overlay equality are not verified."
   },
   "latest_source_batch": {
     "name": "Solaceon Ruins Room 7 Jirachi activation update",
@@ -2032,18 +2183,23 @@
     "event_member_exact": true,
     "script_member": 264,
     "target_script_bytes": 608,
-    "rebuilt_script_bytes": 353,
-    "script_member_exact": false,
-    "full_rom_build_sha1": "a9f566a1fa71759acbde45abb832d7d4e3664fd9",
+    "rebuilt_script_bytes": 608,
+    "script_member_exact": true,
+    "full_rom_build_sha1": "4a6824a0babd6d03541d922c1b1e7da2cc235a61",
     "narc_comparison": {
-      "matched_members": 6314,
+      "matched_members": 6418,
       "compared_members": 6492,
-      "percent": 97.26,
-      "mismatched_members": 178,
+      "percent": 98.86,
+      "mismatched_members": 74,
       "excluded_unavailable_target_members": 32
     },
     "runtime_verified": false,
-    "summary": "Restored target event objects and added the documented three-wish gate and Jigglypuff-assisted level-40 Jirachi encounter; the full target script remains partially reconstructed."
+    "summary": "Reconstructed the complete target Room 7 script including sign gate, reveal, Jigglypuff cutscene, level-40 Jirachi battle, flag clear/set behavior, capture removal, and target handler layout; script member 264 and event member 235 are byte-identical.",
+    "script_entry_offsets": [
+      14,
+      32,
+      177
+    ]
   },
   "latest_victory_road_1f_support_batch": {
     "name": "Victory Road 1F Route 224 support events",

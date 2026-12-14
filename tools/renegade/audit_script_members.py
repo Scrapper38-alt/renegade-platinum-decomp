@@ -61,25 +61,41 @@ def read_member_names(path: Path) -> list[str]:
 
 
 def read_script_entry_offsets(name: str | None, member: bytes, source_root: Path) -> list[int] | None:
-    """Read the script-entry pointer table using the source's ScriptEntry count."""
+    """Read a script member's own entry table, terminated by ScriptEntryEnd."""
     if not name or not name.startswith("scripts_"):
         return None
 
+    # ScriptEntry emits one 32-bit relative pointer; ScriptEntryEnd emits the
+    # 16-bit marker 0xFD13. The target and rebuilt files can have different
+    # entry counts, so the member itself is the authoritative source.
+    max_entries = min(len(member) // 4, 256)
+    for count in range(1, max_entries + 1):
+        marker_position = count * 4
+        if marker_position + 2 > len(member):
+            break
+        if struct.unpack_from("<H", member, marker_position)[0] != 0xFD13:
+            continue
+        offsets = []
+        for index in range(count):
+            pointer_position = index * 4
+            relative_offset = struct.unpack_from("<i", member, pointer_position)[0]
+            offset = pointer_position + 4 + relative_offset
+            if offset < marker_position + 2 or offset >= len(member):
+                break
+            offsets.append(offset)
+        if len(offsets) == count:
+            return offsets
+
+    # Keep useful diagnostics for legacy or malformed members without a
+    # readable ScriptEntryEnd marker.
     map_name = name.removeprefix("scripts_")
     source_path = source_root / map_name / "scripts.s"
     if not source_path.is_file():
         return None
-
-    source = source_path.read_text(encoding="utf-8")
-    count = len(re.findall(r"^\s*ScriptEntry\s+[A-Za-z_][A-Za-z0-9_]*", source, re.M))
+    count = len(re.findall(r"^\s*ScriptEntry\s+[A-Za-z_][A-Za-z0-9_]*", source_path.read_text(encoding="utf-8"), re.M))
     if count == 0 or count * 4 > len(member):
         return None
-    offsets = []
-    for index in range(count):
-        pointer_position = index * 4
-        relative_offset = struct.unpack_from("<i", member, pointer_position)[0]
-        offsets.append(pointer_position + 4 + relative_offset)
-    return offsets
+    return [index * 4 + 4 + struct.unpack_from("<i", member, index * 4)[0] for index in range(count)]
 
 
 def main() -> None:

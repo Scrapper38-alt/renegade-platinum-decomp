@@ -1,3 +1,52 @@
+## Route 209 Lost Tower 5F: Ho-Oh-Ablauf überarbeitet
+
+- Der Portalablauf folgt jetzt dem dokumentierten Ablauf: Zustimmung, Rainbow-Wing-Prüfung, Ho-Oh-Kampf auf Level 70 und erneuter Versuch, falls Ho-Oh nicht gefangen wird. Das Rainbow Wing wird nicht verbraucht.
+- Vollständiger US-Rev-0-Build erfolgreich; SHA-1: `fbe15f6c13ab2d28e5f724d5ece5dae963264438`. Member 446 ist weiterhin nicht bytegenau: **387/596 Byte**, 463 abweichende Bytes; der dritte Einstieg liegt bei 134 statt Zieloffset 322. Die fehlenden Zielhandler und das Layout werden weiter rekonstruiert.
+- Geänderte vergleichbare NARC-Member: **6.419/6.492 (98,88 %)**; geänderte Skript-Member **142/215 (66,05 %)**. Die Quote blieb unverändert und ist nur eine Byteidentitätsmessung, keine Gesamtfortschrittsquote. Gesamt-ROM-Vergleich weiterhin 20 geänderte Pfade/304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden; Ziel Rev 1, Build Rev 0. Laufzeit- und Speicherstandtests offen. Audits: `.toolchain/tmp/script-diagnostics-after-script-entry-parser.json`, `.toolchain/tmp/narc-coverage-after-route209-hooh-flow.json`, `.toolchain/tmp/target-vs-current-fullrom-after-route209-hooh-flow.json`.
+
+## Giratina-Skript vollständig bytegenau rekonstruiert
+
+- Skript-NARC-Member 389 stimmt jetzt vollständig mit dem Ziel überein: **716/716 Byte**, alle acht Einstiegsoffsets exakt. Ergänzt wurde der Sprung vom Fang-Dialog zum gemeinsamen Nachspiel; Cynthias Bewegung entspricht nun der Referenz und springt direkt nach Norden.
+- Vollständiger US-Rev-0-Build erfolgreich; SHA-1: `0ec74599dd36b0170a0da87a633ec7ac1b8f88dc`. Byteidentität der vergleichbaren geänderten NARC-Member: **6.419/6.492 (98,88 %)**; 73 Abweichungen und 32 nicht verfügbare Ziel-Member ausgeschlossen. Exakte geänderte Skript-Member: **142/215 (66,05 %)**. Diese Werte messen nur Byteidentität geänderter NARC-Daten, nicht den Gesamtfortschritt oder die Gesamt-ROM-Identität.
+- ROM-Vergleich weiterhin 20 geänderte benannte Pfade und 304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden; Ziel Rev 1, Build Rev 0. Laufzeit- und Speicherstandtests offen. Audits: `.toolchain/tmp/script-diagnostics-after-distortion-cynthia-walk-removed.json`, `.toolchain/tmp/narc-coverage-after-distortion-cynthia-walk-removed.json`, `.toolchain/tmp/target-vs-current-fullrom-after-distortion-cynthia-exact.json`.
+
+
+## Giratina-Nachspiel ergänzt: Red Chain und Dialga/Palkia
+
+- Das Referenzskript vergibt nach Cyrus' Rede die Red Chain (Item-ID 441), blendet die Szene für Dialga und Palkia aus und zeigt den Text „DIALGA and PALKIA fled...“. Diese Schritte sind jetzt im Eventskript enthalten. Die acht Einstiegsoffsets bleiben exakt gleich.
+- Vollständiger US-Rev-0-Build erfolgreich; SHA-1: `d4d1cdd29516c6a2d9af42f78be59f8bb341df71`. Skript-Member 389 ist noch unterschiedlich (732 statt 716 Byte, 168 abweichende Bytes). Gesamt-Byteidentität vergleichbarer geänderter NARC-Member: **6.418/6.492 (98,86 %)**; weiterhin 74 Abweichungen und 32 nicht verfügbare Ziel-Member ausgeschlossen. Exakte geänderte Skript-Member: 141/215 (65,58 %). Das ist kein Gesamtfortschrittswert des Spiels.
+- Gesamt-ROM bleibt verschieden: 20 geänderte benannte Pfade/304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden; Ziel Rev 1, Build Rev 0. Laufzeit- und Speicherstandtests sind offen. Audits: `.toolchain/tmp/script-diagnostics-after-distortion-redchain.json`, `.toolchain/tmp/narc-coverage-after-distortion-redchain.json`, `.toolchain/tmp/target-vs-current-fullrom-after-distortion-redchain.json`.
+
+## Giratina-Nachspiel ergänzt: Red Chain und Dialga/Palkia
+
+- Das Referenzskript vergibt nach Cyrus' Rede die Red Chain (Item-ID 441), blendet die Szene für Dialga und Palkia aus und zeigt den Text „DIALGA and PALKIA fled...“. Diese Schritte sind jetzt im Eventskript enthalten. Die acht Einstiegsoffsets bleiben exakt gleich.
+- Vollständiger US-Rev-0-Build erfolgreich; SHA-1: `d4d1cdd29516c6a2d9af42f78be59f8bb341df71`. Skript-Member 389 ist noch unterschiedlich (732 statt 716 Byte, 168 abweichende Bytes). Gesamt-Byteidentität vergleichbarer geänderter NARC-Member: **6.418/6.492 (98,86 %)**; weiterhin 74 Abweichungen und 32 nicht verfügbare Ziel-Member ausgeschlossen. Exakte geänderte Skript-Member: 141/215 (65,58 %). Das ist kein Gesamtfortschrittswert des Spiels.
+- Gesamt-ROM bleibt verschieden: 20 geänderte benannte Pfade/304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden; Ziel Rev 1, Build Rev 0. Laufzeit- und Speicherstandtests sind offen. Audits: `.toolchain/tmp/script-diagnostics-after-distortion-redchain.json`, `.toolchain/tmp/narc-coverage-after-distortion-redchain.json`, `.toolchain/tmp/target-vs-current-fullrom-after-distortion-redchain.json`.
+
+## Giratina-Kampfpfade an Referenz angenähert
+
+- Der Blackout-Pfad steht nun vor den Flucht- und Fangpfaden. Alle acht Einstiegsoffsets stimmen weiter überein. Skript-Member 389 ist noch nicht identisch (660/716 Byte, 189 abweichende Bytes); gemeinsamer Präfix: 242 Byte. Die Referenzdaten um den Level-70-Kampf und die ersten Resultatprüfungen stimmen jetzt bis zum Pfad-Layout überein.
+- Vollständiger US-Rev-0-Build erfolgreich; SHA-1: `dcdd67557625204dec12ece164ea811054e4c6a1`. Byteidentität der vergleichbaren geänderten NARC-Member bleibt **6.418/6.492 (98,86 %)**; 74 Abweichungen und 32 nicht verfügbare Ziel-Member ausgeschlossen. Exakte geänderte Skript-Member: 141/215 (65,58 %). Das misst nur NARC-Byteidentität, nicht Gesamtfortschritt.
+- Gesamt-ROM-Vergleich weiterhin 20 geänderte benannte Pfade/304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden; Ziel Rev 1, Build Rev 0. Laufzeit- und Speicherstandtests bleiben offen. Berichte: `.toolchain/tmp/script-diagnostics-after-distortion-blackout-order.json`, `.toolchain/tmp/narc-coverage-after-distortion-blackout-order.json`, `.toolchain/tmp/target-vs-current-fullrom-after-distortion-blackout-order.json`.
+
+## Giratina-Referenzkampf korrigiert
+
+- Referenzskript zeigt direkt vor Giratinas Kampf `BufferPlayerName 0` und einen Kampf auf Level 70. Beides ist nun im nativen Eventskript umgesetzt. Nachspielpfade bleiben ausgelagert; alle acht Einstiegsoffsets stimmen mit dem Ziel überein. Member 389 ist noch nicht byteidentisch: 660/716 Byte, 262 abweichende Bytes, gemeinsamer Präfix 174 Byte.
+- Vollständiger US-Rev-0-Build erfolgreich, SHA-1: `25eea7c946ecfd87701442848ed6fbc28191b4b3`. Vergleichbare geänderte NARC-Member: **6.418/6.492 (98,86 %)**; 74 Abweichungen und 32 nicht verfügbare Ziel-Member ausgeschlossen. Exakte geänderte Skript-Member: 141/215 (65,58 %). Diese Zahl misst NARC-Byteidentität, nicht den Gesamtfortschritt im Spiel.
+- Gesamt-ROM bleibt verschieden: 20 geänderte benannte Pfade, 304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden; Ziel Rev 1, Build Rev 0. Laufzeit- und Speicherstandtests sind offen. Berichte: `.toolchain/tmp/script-diagnostics-after-distortion-battlelevel.json`, `.toolchain/tmp/narc-coverage-after-distortion-battlelevel.json`, `.toolchain/tmp/target-vs-current-fullrom-after-distortion-battlelevel.json`.
+
+## Giratina-Einstiegslayout vollständig ausgerichtet
+
+- Ergebnis- und Nachspielpfade stehen jetzt hinter den acht Event-Einstiegen. Alle acht Einstiegsoffsets von Skript-Member 389 entsprechen der Referenz: `[34, 38, 51, 83, 121, 262, 281, 302]`. Der Member bleibt unterschiedlich (660 statt 716 Byte; 356 abweichende Bytes), der gemeinsame Byte-Präfix ist aber auf 144 Byte gewachsen.
+- Der vollständige US-Rev-0-ROM-Build war erfolgreich; SHA-1: `4abda50a6c2b23aff91ad0295bd1a0fd77647323`. Byteidentität der vergleichbaren geänderten NARC-Member: **6.418/6.492 (98,86 %)**; 74 Abweichungen, 32 nicht verfügbare Ziel-Member ausgeschlossen. Die Zahl der exakten geänderten Skript-Member bleibt 141/215 (65,58 %). Das ist eine begrenzte Byteidentitätsmessung, kein Gesamtfortschrittswert.
+- Der Gesamt-ROM-Vergleich weist weiterhin 20 geänderte benannte Pfade und 304 FAT-Einträge aus; ARM7 stimmt, ARM9 und Overlays weichen ab, Ziel ist US Rev 1 und Build US Rev 0. Laufzeit- und Speicherstand-Kompatibilität sind nicht getestet. Prüfberichte: `.toolchain/tmp/script-diagnostics-after-distortion-entry-align.json`, `.toolchain/tmp/narc-coverage-after-distortion-entry-align.json`, `.toolchain/tmp/target-vs-current-fullrom-after-distortion-entry-align.json`.
+
+## Latest layout batch: Distortion World Giratina room
+
+- Moved the Giratina removal and Sendoff Spring portal helpers after the registered event handlers. The first five built script entry offsets now match target exactly: `[34, 38, 51, 83, 121]`. The remaining three do not yet match (`[447, 466, 487]` built vs. `[262, 281, 302]` target), and member 389 is still non-identical (656 built bytes vs. 716 target bytes; 456 differing bytes).
+- Full US Rev 0 ROM build succeeded; SHA-1: `e74312de6013d71744e157a3fc49431f15d34737`. Changed-NARC byte identity remains **6,418/6,492 (98.86%)**, with 74 mismatches and 32 unavailable target members excluded. Changed script archive identity remains 141/215 (65.58%). These are byte-identity metrics for comparable changed NARC payloads only, not overall implementation completion.
+- Whole-ROM comparison still reports 20 changed named paths and 304 FAT entries; ARM7 matches while ARM9/overlays differ, and target is US Rev 1 vs. this build's US Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/script-diagnostics-after-distortion-layout.json`, `.toolchain/tmp/narc-coverage-after-distortion-layout.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-distortion-layout.json`.
+
 ## Latest game-content batch: Vista Lighthouse Electric Master and Volkner scene
 
 - Matched script member 171 byte-for-byte (**684/684 bytes**). Restored the target handler order, duplicated Volkner movement blocks, Electric-type single-Pokémon check, trainer 1047 Elton, Zap Plate reward and repeat flag `0x08EA`, decline path, and the target party-healing loss path.
@@ -1085,3 +1134,14 @@ Script NARC member 476 matches all 708 target bytes and zone-event member 376 ma
 ## Solaceon Ruins Jirachi activation update
 
 Script member 264 now checks the three Jirachi prerequisites before revealing the hidden object; the sign-complete flag is set after the reveal, and the final event-complete flag is moved to the successful capture path. The member remains non-identical at 424/608 bytes; Jirachi dialogue and choreography still need reconstruction. Full US Rev 0 build SHA-1: `7ebaa977be68bedf8c9b10a85369f778ea59d154`. Changed-NARC identity remains 6,417/6,492 (**98.84%**), and script archive identity is 140/215 (**65.12%**). This is a scoped NARC payload metric, not whole-ROM identity or overall game implementation completion. Whole-ROM comparison: 20 changed named paths, 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and target Rev 1 differs from build Rev 0. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-solaceon-jirachi-reveal.json`, `.toolchain/tmp/script-diagnostics-after-solaceon-jirachi-reveal.json`, `.toolchain/tmp/target-vs-current-fullrom-after-solaceon-jirachi-reveal.json`.
+
+## Current source checkpoint: Solaceon Ruins Jirachi event (2026-12-14)
+
+Script NARC member 264 now matches the target byte-for-byte (**608/608 bytes**), with target entry offsets `[14, 32, 177]`. The source reconstructs the sign prerequisite flags and reveal, Jigglypuff-assisted cutscene, activation flag `0x08D9`, level-40 Jirachi battle, clearing flag `0x008E`, capture removal and completion flags, no-op escape path, and the target handler order.
+
+The full ROM target built successfully using `PATH="$PWD/.toolchain/bin:$PATH" ninja -C build pokeplatinum.us.nds`. Current US Rev 0 ROM SHA-1 is `4a6824a0babd6d03541d922c1b1e7da2cc235a61`. Fresh changed-NARC identity is 6,418/6,492 (**98.86%**); changed script archive identity is 141/215 (**65.58%**), with 74 changed script members remaining. Whole-ROM comparison remains 20 named paths and 304 FAT entries; ARM7 matches, ARM9 and overlays differ, and target Rev 1 differs from build Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/script-diagnostics-after-solaceon-flag-match.json`, `.toolchain/tmp/narc-coverage-after-solaceon-flag-match.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-exact-solaceon.json`.
+
+
+## Route 209 Lost Tower 5F Ho-Oh script member
+
+Script-NARC member 446 now matches the target byte-for-byte (596/596 bytes; entry offsets `[14, 33, 322]`). The native source retains the target's unreferenced script copy and shared repeat/error handlers. Changed-NARC identity is 6,420/6,492 (**98.89%**) and changed script-member identity is 143/215 (**66.51%**); these are scoped archive byte-match ratios, not overall implementation completion. The script NARC was rebuilt and audited. Full-ROM rebuilding is pending because the 32-bit `mwccarm` compiler cannot load its missing 32-bit libc in the current container; the last complete ROM remains SHA-1 `fbe15f6c13ab2d28e5f724d5ece5dae963264438`. Runtime and save compatibility are untested. Evidence: `.toolchain/tmp/script-diagnostics-after-route209-layout-reconstruction.json` and `.toolchain/tmp/narc-coverage-after-route209-layout-reconstruction.json`.

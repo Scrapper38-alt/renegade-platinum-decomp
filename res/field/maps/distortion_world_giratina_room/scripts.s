@@ -2,6 +2,10 @@
 #include "generated/hidden_locations.h"
 #include "res/text/bank/distortion_world_giratina_room.h"
 
+    .macro EndMovementCompact
+    .short MOVEMENT_ACTION_END
+    .endm
+
     ScriptEntry DistortionWorldGiratinaRoom_OnTransition
     ScriptEntry DistortionWorldGiratinaRoom_OnLoad
     ScriptEntry DistortionWorldGiratinaRoom_Portal
@@ -20,12 +24,6 @@ DistortionWorldGiratinaRoom_OnLoad:
     GoToIfSet FLAG_MAP_LOCAL_REMOVE_OBJECT, DistortionWorldGiratinaRoom_RemoveGiratina
     End
 
-DistortionWorldGiratinaRoom_RemoveGiratina:
-    ResetDistortionWorldPersistedCameraAngles
-    SetVar VAR_DISTORTION_WORLD_PROGRESS, DIST_WORLD_PROGRESS_BATTLED_GIRATINA
-    RemoveObject DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_GIRATINA
-    End
-
 DistortionWorldGiratinaRoom_Portal:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -34,20 +32,6 @@ DistortionWorldGiratinaRoom_Portal:
     GoToIfEq VAR_RESULT, MENU_YES, DistortionWorldGiratinaRoom_GoToSendoffSpring
     CloseMessage
     ReleaseAll
-    End
-
-DistortionWorldGiratinaRoom_GoToSendoffSpring:
-    BufferPlayerName 0
-    Message DistortionWorldGiratinaRoom_Text_PlayerLeaptIntoPortal
-    CloseMessage
-    EnableHiddenLocation HIDDEN_LOCATION_SPRING_PATH
-    SetVar VAR_EXITED_DISTORTION_WORLD_STATE, 1
-    PlaySE SEQ_SE_PL_SYUWA_sseq
-    FadeScreenOut
-    WaitFadeScreen
-    Warp MAP_HEADER_SENDOFF_SPRING, 32, 17, DIR_SOUTH
-    FadeScreenIn
-    WaitFadeScreen
     End
 
 DistortionWorldGiratinaRoom_CoordEvent_WarpToB7F:
@@ -66,7 +50,8 @@ DistortionWorldGiratinaRoom_Giratina:
     WaitCry
     CloseMessage
     SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartGiratinaOriginBattle SPECIES_GIRATINA, 47
+    BufferPlayerName 0
+    StartGiratinaOriginBattle SPECIES_GIRATINA, 70
     ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     CheckWonBattle VAR_RESULT
     GetBattleResult VAR_RESULT
@@ -83,61 +68,6 @@ DistortionWorldGiratinaRoom_Giratina:
     CloseMessage
     Message DistortionWorldGiratinaRoom_Text_ThatPokemonWasDefeated
     GoTo DistortionWorldGiratinaRoom_PostBattle
-
-DistortionWorldGiratinaRoom_PlayerRan:
-    AddDistortionWorldMapObject DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYRUS
-    AddDistortionWorldMapObject DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA
-    ApplyMovement DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA, DistortionWorldGiratinaRoom_Movement_CynthiaJumpNorth
-    WaitMovement
-    Message DistortionWorldGiratinaRoom_Text_GiratinaUnderstoodUs
-    CloseMessage
-    Message DistortionWorldGiratinaRoom_Text_YouRefusedToBattle
-    GoTo DistortionWorldGiratinaRoom_PostBattle
-
-DistortionWorldGiratinaRoom_CaughtGiratina:
-    SetFlag FLAG_CAUGHT_GIRATINA
-    SetFlag FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA
-    ClearFlag FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_ITEM
-    AddDistortionWorldMapObject DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYRUS
-    AddDistortionWorldMapObject DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA
-    ApplyMovement DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA, DistortionWorldGiratinaRoom_Movement_CynthiaJumpNorth
-    WaitMovement
-    Message DistortionWorldGiratinaRoom_Text_GiratinaUnderstoodUs
-    CloseMessage
-    Message DistortionWorldGiratinaRoom_Text_ThatPokemonWasCaptured
-DistortionWorldGiratinaRoom_PostBattle:
-    CloseMessage
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    AddFreeCamera VAR_0x8004, VAR_0x8005
-    ApplyFreeCameraMovement DistortionWorldGiratinaRoom_Movement_CameraMoveSouth
-    ApplyMovement DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYRUS, DistortionWorldGiratinaRoom_Movement_CyrusEnter
-    ApplyMovement DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA, DistortionWorldGiratinaRoom_Movement_CynthiaNoticeCyrus
-    ApplyMovement LOCALID_PLAYER, DistortionWorldGiratinaRoom_Movement_PlayerNoticeCyrus
-    WaitMovement
-    Message DistortionWorldGiratinaRoom_Text_NewWorldCantBeMade
-    Message DistortionWorldGiratinaRoom_Text_PokemonUniteUs
-    Message DistortionWorldGiratinaRoom_Text_BigSilence
-    Message DistortionWorldGiratinaRoom_Text_EnoughBlathering
-    CloseMessage
-    ApplyMovement DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYRUS, DistortionWorldGiratinaRoom_Movement_CyrusLeave
-    WaitMovement
-    DeleteDistortionWorldMapObject DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYRUS
-    ApplyFreeCameraMovement DistortionWorldGiratinaRoom_Movement_CameraMoveNorth
-    WaitMovement
-    RestoreCamera
-    Message DistortionWorldGiratinaRoom_Text_WeCanFeelJoy
-    ApplyMovement DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA, DistortionWorldGiratinaRoom_Movement_CynthiaWalkOnSpotNorth
-    WaitMovement
-    Message DistortionWorldGiratinaRoom_Text_LetsGoBackHome
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-DistortionWorldGiratinaRoom_BlackOut:
-    BlackOutFromBattle
-    ReleaseAll
-    End
 
 DistortionWorldGiratinaRoom_Cynthia:
     NPCMessage DistortionWorldGiratinaRoom_Text_LetsGoBackHome
@@ -162,45 +92,129 @@ DistortionWorldGiratinaRoom_CoordEvent_GiratinaArrival:
     ReleaseAll
     End
 
-    .balign 4, 0
-DistortionWorldGiratinaRoom_Movement_PlayerNoticeCyrus:
-    WalkOnSpotNormalSouth
-    EmoteExclamationMark
-    EndMovement
+DistortionWorldGiratinaRoom_RemoveGiratina:
+    ResetDistortionWorldPersistedCameraAngles
+    SetVar VAR_DISTORTION_WORLD_PROGRESS, DIST_WORLD_PROGRESS_BATTLED_GIRATINA
+    RemoveObject DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_GIRATINA
+    End
+
+DistortionWorldGiratinaRoom_GoToSendoffSpring:
+    BufferPlayerName 0
+    Message DistortionWorldGiratinaRoom_Text_PlayerLeaptIntoPortal
+    CloseMessage
+    EnableHiddenLocation HIDDEN_LOCATION_SPRING_PATH
+    SetVar VAR_EXITED_DISTORTION_WORLD_STATE, 1
+    PlaySE SEQ_SE_PL_SYUWA_sseq
+    FadeScreenOut
+    WaitFadeScreen
+    Warp MAP_HEADER_SENDOFF_SPRING, 32, 17, DIR_SOUTH
+    FadeScreenIn
+    WaitFadeScreen
+    End
+
+DistortionWorldGiratinaRoom_BlackOut:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+DistortionWorldGiratinaRoom_PlayerRan:
+    AddDistortionWorldMapObject DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYRUS
+    AddDistortionWorldMapObject DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA
+    ApplyMovement DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA, DistortionWorldGiratinaRoom_Movement_CynthiaJumpNorth
+    WaitMovement
+    Message DistortionWorldGiratinaRoom_Text_GiratinaUnderstoodUs
+    CloseMessage
+    Message DistortionWorldGiratinaRoom_Text_YouRefusedToBattle
+    GoTo DistortionWorldGiratinaRoom_PostBattle
+
+DistortionWorldGiratinaRoom_CaughtGiratina:
+    SetFlag FLAG_CAUGHT_GIRATINA
+    SetFlag FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA
+    ClearFlag FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_ITEM
+    AddDistortionWorldMapObject DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYRUS
+    AddDistortionWorldMapObject DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA
+    ApplyMovement DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA, DistortionWorldGiratinaRoom_Movement_CynthiaJumpNorth
+    WaitMovement
+    Message DistortionWorldGiratinaRoom_Text_GiratinaUnderstoodUs
+    CloseMessage
+    Message DistortionWorldGiratinaRoom_Text_ThatPokemonWasCaptured
+    GoTo DistortionWorldGiratinaRoom_PostBattle
+DistortionWorldGiratinaRoom_PostBattle:
+    CloseMessage
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    AddFreeCamera VAR_0x8004, VAR_0x8005
+    ApplyFreeCameraMovement DistortionWorldGiratinaRoom_Movement_CameraMoveSouth
+    ApplyMovement DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYRUS, DistortionWorldGiratinaRoom_Movement_CyrusEnter
+    ApplyMovement DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA, DistortionWorldGiratinaRoom_Movement_CynthiaNoticeCyrus
+    ApplyMovement LOCALID_PLAYER, DistortionWorldGiratinaRoom_Movement_PlayerNoticeCyrus
+    WaitMovement
+    Message DistortionWorldGiratinaRoom_Text_NewWorldCantBeMade
+    SetVar VAR_0x8004, ITEM_RED_CHAIN
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    PlayCry SPECIES_DIALGA
+    WaitCry
+    PlayCry SPECIES_PALKIA
+    WaitCry
+    FadeScreenIn
+    WaitFadeScreen
+    Message DistortionWorldGiratinaRoom_Text_Imported_015
+    CloseMessage
+    WaitTime 10, VAR_0x800C
+    Message DistortionWorldGiratinaRoom_Text_PokemonUniteUs
+    Message DistortionWorldGiratinaRoom_Text_BigSilence
+    Message DistortionWorldGiratinaRoom_Text_EnoughBlathering
+    CloseMessage
+    ApplyMovement DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYRUS, DistortionWorldGiratinaRoom_Movement_CyrusLeave
+    WaitMovement
+    DeleteDistortionWorldMapObject DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYRUS
+    ApplyFreeCameraMovement DistortionWorldGiratinaRoom_Movement_CameraMoveNorth
+    WaitMovement
+    RestoreCamera
+    Message DistortionWorldGiratinaRoom_Text_WeCanFeelJoy
+    ApplyMovement DIST_WORLD_MAP_OBJECT_GIRATINA_ROOM_CYNTHIA, DistortionWorldGiratinaRoom_Movement_CynthiaWalkOnSpotNorth
+    WaitMovement
+    Message DistortionWorldGiratinaRoom_Text_LetsGoBackHome
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 
     .balign 4, 0
 DistortionWorldGiratinaRoom_Movement_CynthiaJumpNorth:
     JumpDistortionWorldNorth 2
-    EndMovement
+    EndMovementCompact
 
-    .balign 4, 0
+DistortionWorldGiratinaRoom_Movement_CameraMoveSouth:
+    WalkNormalSouth 5
+    EndMovementCompact
+
+DistortionWorldGiratinaRoom_Movement_CyrusEnter:
+    JumpDistortionWorldNorth
+    EndMovementCompact
+
 DistortionWorldGiratinaRoom_Movement_CynthiaNoticeCyrus:
     WalkOnSpotNormalSouth
     EmoteExclamationMark
-    EndMovement
+    EndMovementCompact
 
-    .balign 4, 0
-DistortionWorldGiratinaRoom_Movement_CynthiaWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
+DistortionWorldGiratinaRoom_Movement_PlayerNoticeCyrus:
+    WalkOnSpotNormalSouth
+    EmoteExclamationMark
+    EndMovementCompact
 
-    .balign 4, 0
-DistortionWorldGiratinaRoom_Movement_CyrusEnter:
-    JumpDistortionWorldNorth
-    EndMovement
-
-    .balign 4, 0
 DistortionWorldGiratinaRoom_Movement_CyrusLeave:
     JumpDistortionWorldSouth
     WalkNormalSouth 5
-    EndMovement
+    EndMovementCompact
 
-    .balign 4, 0
-DistortionWorldGiratinaRoom_Movement_CameraMoveSouth:
-    WalkNormalSouth 5
-    EndMovement
-
-    .balign 4, 0
 DistortionWorldGiratinaRoom_Movement_CameraMoveNorth:
     WalkNormalNorth 5
-    EndMovement
+    EndMovementCompact
+
+DistortionWorldGiratinaRoom_Movement_CynthiaWalkOnSpotNorth:
+    WalkOnSpotNormalNorth
+    EndMovementCompact

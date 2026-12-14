@@ -52,8 +52,8 @@ def read_narc_member(path: Path, index: int) -> bytes:
 
 
 def command_table(header: Path) -> list[str]:
-    pattern = re.compile(r"ScriptCommand\((SCRCMD_[A-Z0-9_]+),")
-    return [match.group(1).removeprefix("SCRCMD_") for match in pattern.finditer(header.read_text())]
+    pattern = re.compile(r"ScriptCommand\((?:SCRCMD|ScrCmd)_([A-Za-z0-9_]+),")
+    return [match.group(1) for match in pattern.finditer(header.read_text())]
 
 
 def command_widths(macros_path: Path, opcodes: list[str]) -> dict[int, tuple[str, int, str]]:

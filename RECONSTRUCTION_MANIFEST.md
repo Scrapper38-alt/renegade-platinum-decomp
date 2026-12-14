@@ -1,3 +1,10 @@
+## Oreburgh Mine B2F: Roark Rock Smash and evolution-stone quiz exact match (2026-12-14)
+
+- Script-NARC member 215 now matches all **800/800 target bytes**, including entry offsets `[22, 67, 98, 129, 160]`. The native source implements the Rock Smash scene, menu answers, seven-stone random selection, item dialogue/reward and Roark's departure.
+- Full US Rev 0 ROM build succeeded; SHA-1 `433f2c47a1a56af71fe301e369144abe7506435d`. Exact changed-NARC member identity is **6,431/6,492 (99.06%)** and exact changed-script identity is **154/215 (71.63%)**. These are scoped byte-identity metrics, not total game completion or whole-ROM identity.
+- Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM7 matches while ARM9 and overlays differ. Target is US Rev 1 and build is US Rev 0. Emulator/runtime and save compatibility are untested.
+- Audits: `.toolchain/tmp/script-diagnostics-after-oreburgh-quiz-v3.json`, `.toolchain/tmp/narc-coverage-after-oreburgh-quiz-v3.json`, `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-quiz-final.json`.
+
 ## Route 209 Lost Tower 5F: Ho-Oh-Ablauf überarbeitet
 
 - Der Portalablauf folgt jetzt dem dokumentierten Ablauf: Zustimmung, Rainbow-Wing-Prüfung, Ho-Oh-Kampf auf Level 70 und erneuter Versuch, falls Ho-Oh nicht gefangen wird. Das Rainbow Wing wird nicht verbraucht.

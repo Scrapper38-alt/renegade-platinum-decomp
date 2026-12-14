@@ -2,13 +2,13 @@
 
 ## Current status
 
-- Latest source batch: Oreburgh Mine B2F entry offsets now exactly match the target (`[22, 67, 98, 129, 160]`). The duplicate unused Machop script is restored. The full US Rev 0 ROM build succeeded; SHA-1 `7845a1adb7bdcc0221040d0017c17edad298ec6c`. Member 215 is still non-identical: 392 rebuilt bytes, 532 differing bytes, and a 183-byte common prefix.
-- Fresh changed-payload audit: **6,430/6,492 NARC members (99.04%)** and **153/215 changed script members (71.16%)** exactly match. These percentages count only byte-identical members in the changed-NARC scope; they are not overall implementation completion or whole-ROM identity.
-- Target ROM comparison: 20 changed named paths and 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and target is US Rev 1 while the build is US Rev 0. Emulator/runtime and save-compatibility testing remain open. Audit files are `.toolchain/tmp/script-diagnostics-after-oreburgh-mine-entry-layout.json`, `.toolchain/tmp/narc-coverage-after-oreburgh-mine-entry-layout.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-mine-entry-layout.json`.
+- Latest source batch: Oreburgh Mine B2F is now byte-exact. Script member 215 matches **800/800 bytes**, including entry offsets `[22, 67, 98, 129, 160]`; the quiz, seven stone responses, random selection and reward/departure flow match.
+- Fresh changed-payload audit: **6,431/6,492 NARC members (99.06%)** and **154/215 changed script members (71.63%)** exactly match. These percentages count only byte-identical members in the changed-NARC scope; they are not overall implementation completion or whole-ROM identity.
+- Full US Rev 0 ROM build succeeded; SHA-1 `433f2c47a1a56af71fe301e369144abe7506435d`. Target ROM comparison remains 20 changed named paths and 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and target is US Rev 1 while the build is US Rev 0. Emulator/runtime and save-compatibility testing remain open. Audit files are `.toolchain/tmp/script-diagnostics-after-oreburgh-quiz-v3.json`, `.toolchain/tmp/narc-coverage-after-oreburgh-quiz-v3.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-quiz-final.json`.
 
 ## Latest diagnostic tooling
 
-The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. Latest report: `.toolchain/tmp/script-diagnostics-after-oreburgh-mine-entry-layout.json`. Oreburgh Mine member 215 has matching entry offsets `[22, 67, 98, 129, 160]` but remains byte-different; the changed script archive has 153/215 exact members (71.16%).
+The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. Latest report: `.toolchain/tmp/script-diagnostics-after-oreburgh-quiz-v3.json`. Oreburgh Mine member 215 now matches all bytes; the changed script archive has 154/215 exact members (71.63%).
 
 ## Snowpoint City East House tutor and Super Rod event (exact member match)
 

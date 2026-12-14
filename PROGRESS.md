@@ -1,9 +1,10 @@
-## Oreburgh Mine B2F: Script-Einstiege angeglichen
+## Oreburgh Mine B2F: Roark-Rock-Smash-Quiz bytegenau rekonstruiert (2026-12-14)
 
-- Die fünf `ScriptEntry`-Offsets stimmen jetzt mit der Referenz überein: `[22, 67, 98, 129, 160]`. Das zusätzliche ungenutzte Machop-Ruf-/Textscript ist wieder enthalten.
-- Script-Member 215 ist noch nicht bytegenau: **392 Byte erzeugt**, **532 Byte weichen ab**, gemeinsamer Präfix **183 Byte**. Die weitere Roark-Rock-Smash-Szene muss noch rekonstruiert werden.
-- Vollständiger Build der US-Rev.-0-ROM erfolgreich; SHA-1: `7845a1adb7bdcc0221040d0017c17edad298ec6c`. Aktuelle Messung: **6.430/6.492 vergleichbare geänderte NARC-Member (99,04 %)** sowie **153/215 geänderte Script-Member (71,16 %)**. Die Werte zählen byteidentische Archiv-Member, nicht den Gesamtfortschritt oder ROM-Gleichheit. Emulator- und Speicherstandtests sind offen.
-- Audits: `.toolchain/tmp/script-diagnostics-after-oreburgh-mine-entry-layout.json`, `.toolchain/tmp/narc-coverage-after-oreburgh-mine-entry-layout.json` und `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-mine-entry-layout.json`.
+- Das vollständige Ereignis stimmt jetzt mit dem Ziel überein: Machop-Rufe und Text, Roarks Reaktion auf Rock Smash, Wartepfad, Evolutionsstein-Menü, Zufallsauswahl, Geschenk und Abgang. Die Zufallsauswahl und die X-Menüausrichtung folgen den Referenzbefehlen.
+- Script-NARC-Member 215 stimmt **800/800 Byte** überein, einschließlich Entry-Offsets `[22, 67, 98, 129, 160]`.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `433f2c47a1a56af71fe301e369144abe7506435d`. Vergleichbare geänderte NARC-Member: **6.431/6.492 (99,06 %)**; geänderte Script-Member: **154/215 (71,63 %)**. Das sind ausschließlich Byteidentitätswerte für NARC-Member, keine Gesamtfortschrittsquote und keine bytegenaue ROM.
+- Zielvergleich bleibt bei 20 geänderten benannten Pfaden und 304 FAT-Einträgen; ARM7 stimmt, ARM9 und Overlays weichen ab; Ziel ist US Rev 1, Build US Rev 0. Emulator- und Speicherstandtests sind offen.
+- Audits: `.toolchain/tmp/script-diagnostics-after-oreburgh-quiz-v3.json`, `.toolchain/tmp/narc-coverage-after-oreburgh-quiz-v3.json` und `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-quiz-final.json`.
 
 ## Route 208 Gate: Aaron-Begegnung ergänzt
 
@@ -1952,7 +1953,7 @@ Focused data verifiers on the last successful build passed: species records (508
 
 ## Script queue from latest assembled archive audit
 
-The fresh direct-ROM audit leaves **62 mismatching changed script members**; the only non-script mismatch from the preceding build was zone-event member 170, now exact. Solaceon Ruins member 264, Distortion World Giratina Room member 389, and Route 209 Lost Tower 5F member 446 all match in the fresh script audit. Current triage candidates include Eterna City South House member 90 (676 target bytes vs. 840 built; target entry offsets `[18, 59, 61, 63]`) and Oreburgh Mine B2F member 215 (800 target bytes vs. 364 built; target offsets `[22, 67, 98, 129, 160]`). Byte differences guide review but do not measure semantic progress. Evidence: `.toolchain/tmp/script-diagnostics-after-snowpoint-east-event.json`.
+The fresh direct-ROM audit leaves **61 mismatching changed script members**; changed-NARC members other than scripts now match. Oreburgh Mine B2F member 215 is exact. Next smallest script mismatch is Eterna City South House member 90 (676 target bytes vs. 840 built; target entry offsets `[18, 59, 61, 63]`), followed by Foreign Building member 122 (868 target bytes vs. 780 built). Byte differences guide review but do not measure semantic progress. Evidence: `.toolchain/tmp/script-diagnostics-after-oreburgh-quiz-v3.json`.
 
 ## Direct full-ROM build and fresh comparison (2026-12-14)
 

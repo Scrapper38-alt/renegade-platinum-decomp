@@ -35,46 +35,46 @@
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
       "sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
-      "build": "Full ROM build after aligning the documented Ho-Oh Rainbow Wing encounter flow."
+      "build": "Last successfully finalized full US Rev 0 ROM before Route 209 and Floaroma script-only batches; those later source changes have not been linked into a new full ROM."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "route_209_lost_tower_5f_script_member_byte_exact; full_rom_rebuild_pending_toolchain_runtime",
-    "source": "res/field/maps/route_209_lost_tower_5f/scripts.s",
+    "status": "floaroma_item_fanatic_script_member_byte_exact; full_rom_rebuild_pending_toolchain_runtime",
+    "source": "res/field/maps/floaroma_town_southeast_house/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build pokeplatinum.us.nds",
-    "build_result": "script NARC rebuilt; member 446 verified byte-identical. Full ROM rebuild stopped when Metrowerks C compiler exited with code 287; direct compiler invocation cannot load the required 32-bit libc runtime.",
+    "build_result": "Field script archive rebuilt; member 1074 verified byte-identical. Full ROM rebuild remains blocked because mwccarm cannot load the required 32-bit libc in this container.",
     "last_assembled_snapshot": {
-      "script_member": 446,
-      "target_bytes": 596,
-      "assembled_bytes": 596,
+      "script_member": 1074,
+      "target_bytes": 568,
+      "assembled_bytes": 568,
       "differing_bytes": 0,
       "target_entry_offsets": [
         14,
-        33,
-        322
+        48,
+        67
       ],
       "assembled_entry_offsets": [
         14,
-        33,
-        322
+        48,
+        67
       ],
-      "behavior": "Ho-Oh portal, Rainbow Wing check, level-70 battle, retry after non-capture, and all shared failure/repeat paths match target member bytes exactly.",
-      "note": "The target includes a byte-identical unreferenced Ho-Oh script copy before the third script entry; source preserves this archive layout."
+      "behavior": "Item Fanatic first-meeting flag and repeat path, species checks, target item rewards, per-species flags, and shared item messages match the target member byte-for-byte.",
+      "note": "The target’s raw flags 0x08BB–0x08C1 and item command order are preserved. The unrelated trainer script entry at offset 67 is also retained."
     },
     "latest_measured_payload_identity": {
-      "matched_changed_narc_members": 6420,
+      "matched_changed_narc_members": 6421,
       "comparable_changed_narc_members": 6492,
-      "percent": 98.89,
-      "matched_changed_script_members": 143,
+      "percent": 98.91,
+      "matched_changed_script_members": 144,
       "comparable_changed_script_members": 215,
-      "script_percent": 66.51,
-      "mismatched_changed_narc_members": 72,
-      "note": "NARC coverage measured after replacing the script archive with the newly assembled archive; the full ROM was not finalized in this build attempt."
+      "script_percent": 66.98,
+      "mismatched_changed_narc_members": 71,
+      "note": "Coverage measured against the freshly assembled script NARC with the other NitroFS files from the last successful full-ROM extraction. Scoped changed-NARC byte identity only."
     },
     "audits": [
-      ".toolchain/tmp/script-diagnostics-after-route209-layout-reconstruction.json",
-      ".toolchain/tmp/narc-coverage-after-route209-layout-reconstruction.json"
+      ".toolchain/tmp/script-diagnostics-after-floaroma-item-fanatic-reconstruction-v2.json",
+      ".toolchain/tmp/narc-coverage-after-floaroma-item-fanatic-reconstruction.json"
     ],
     "clean_rom_binary_comparison": {
       "target_revision": 1,
@@ -186,7 +186,7 @@
       "scope_note": "Focused checks against the last successful build/archive outputs; they do not validate the current unbuilt Solaceon source or runtime/save behavior."
     },
     "full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
-    "full_rom_rebuild_blocker": "The Metrowerks mwccarm binary is 32-bit and the current container lacks its required 32-bit libc; full-ROM SHA-1 and whole-ROM audit are therefore unchanged from the last successful build."
+    "full_rom_rebuild_blocker": "The Metrowerks mwccarm binary is 32-bit and the current container lacks its required 32-bit libc; full-ROM SHA-1 and whole-ROM audit remain from the last successful full build."
   },
   "categories": [
     {

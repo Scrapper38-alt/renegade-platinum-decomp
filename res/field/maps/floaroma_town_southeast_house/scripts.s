@@ -4,94 +4,110 @@
 
     ScriptEntry FloaromaTownSoutheastHouse_ItemFanatic
     ScriptEntry FloaromaTownSoutheastHouse_AceTrainerF
+    ScriptEntry FloaromaTownSoutheastHouse_ItemFanaticTrainer
     ScriptEntryEnd
 
 FloaromaTownSoutheastHouse_ItemFanatic:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
+    GoToIfSet 0x08BB, FloaromaTownSoutheastHouse_ItemFanaticPostIntro
     Message FloaromaTownSoutheastHouse_Text_ItemFanaticIntro
-    Message FloaromaTownSoutheastHouse_Text_ItemFanaticShowPokemon
+    WaitButton
     CloseMessage
-    FadeScreenOut
-    WaitFadeScreen
-    SelectMoveTutorPokemon
-    GetSelectedPartySlot VAR_0x8000
-    ReturnToField
-    FadeScreenIn
-    WaitFadeScreen
-    GoToIfEq VAR_0x8000, PARTY_SLOT_NONE, FloaromaTownSoutheastHouse_FanaticEnd
-    GetPartyMonSpecies VAR_0x8000, VAR_0x8001
-    BufferSpeciesNameFromVar 0, VAR_0x8001, 0, 0
-    GoToIfEq VAR_0x8001, SPECIES_PIKACHU, FloaromaTownSoutheastHouse_Pikachu
-    GoToIfEq VAR_0x8001, SPECIES_FARFETCHD, FloaromaTownSoutheastHouse_Farfetchd
-    GoToIfEq VAR_0x8001, SPECIES_CUBONE, FloaromaTownSoutheastHouse_Cubone
-    GoToIfEq VAR_0x8001, SPECIES_MAROWAK, FloaromaTownSoutheastHouse_Cubone
-    GoToIfEq VAR_0x8001, SPECIES_CHANSEY, FloaromaTownSoutheastHouse_Chansey
-    GoToIfEq VAR_0x8001, SPECIES_DITTO, FloaromaTownSoutheastHouse_Ditto
-    GoToIfEq VAR_0x8001, SPECIES_CLAMPERL, FloaromaTownSoutheastHouse_Clamperl
-    Message FloaromaTownSoutheastHouse_Text_ItemFanaticNoItem
-    GoTo FloaromaTownSoutheastHouse_FanaticEnd
+    SetFlag 0x08BB
+    ReleaseAll
     End
 
-FloaromaTownSoutheastHouse_Pikachu:
-    GoToIfSet FLAG_GAVE_ITEM_FANATIC_PIKACHU, FloaromaTownSoutheastHouse_FanaticAlreadyGiven
+FloaromaTownSoutheastHouse_AceTrainerF:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message FloaromaTownSoutheastHouse_Text_ItemFanaticMarowakRegionalForm
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+FloaromaTownSoutheastHouse_ItemFanaticTrainer:
+    StartTrainerBattle 404
+    ReleaseAll
+    End
+
+FloaromaTownSoutheastHouse_ItemFanaticPostIntro:
+    Message FloaromaTownSoutheastHouse_Text_ItemFanaticShowPokemon
+    SetVar VAR_0x8008, SPECIES_PIKACHU
+    CheckPartyHasSpecies VAR_0x800C, VAR_0x8008
+    GoToIfEq VAR_0x800C, TRUE, FloaromaTownSoutheastHouse_ItemFanaticPikachu
+    SetVar VAR_0x8008, SPECIES_FARFETCHD
+    CheckPartyHasSpecies VAR_0x800C, VAR_0x8008
+    GoToIfEq VAR_0x800C, TRUE, FloaromaTownSoutheastHouse_ItemFanaticFarfetchd
+    SetVar VAR_0x8008, SPECIES_CUBONE
+    CheckPartyHasSpecies VAR_0x800C, VAR_0x8008
+    GoToIfEq VAR_0x800C, TRUE, FloaromaTownSoutheastHouse_ItemFanaticCubone
+    SetVar VAR_0x8008, SPECIES_MAROWAK
+    CheckPartyHasSpecies VAR_0x800C, VAR_0x8008
+    GoToIfEq VAR_0x800C, TRUE, FloaromaTownSoutheastHouse_ItemFanaticCubone
+    SetVar VAR_0x8008, SPECIES_CHANSEY
+    CheckPartyHasSpecies VAR_0x800C, VAR_0x8008
+    GoToIfEq VAR_0x800C, TRUE, FloaromaTownSoutheastHouse_ItemFanaticChansey
+    SetVar VAR_0x8008, SPECIES_DITTO
+    CheckPartyHasSpecies VAR_0x800C, VAR_0x8008
+    GoToIfEq VAR_0x800C, TRUE, FloaromaTownSoutheastHouse_ItemFanaticDitto
+    SetVar VAR_0x8008, SPECIES_CLAMPERL
+    CheckPartyHasSpecies VAR_0x800C, VAR_0x8008
+    GoToIfEq VAR_0x800C, TRUE, FloaromaTownSoutheastHouse_ItemFanaticClamperl
+    Message FloaromaTownSoutheastHouse_Text_ItemFanaticNoEligiblePokemon
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+FloaromaTownSoutheastHouse_ItemFanaticPikachu:
+    GoToIfSet 0x08BC, FloaromaTownSoutheastHouse_ItemFanaticTwoItemsAlreadyGiven
     SetVar VAR_0x8004, ITEM_LIGHT_BALL
-    GoTo FloaromaTownSoutheastHouse_FanaticGiveSingle
-FloaromaTownSoutheastHouse_Farfetchd:
-    GoToIfSet FLAG_GAVE_ITEM_FANATIC_FARFETCHD, FloaromaTownSoutheastHouse_FanaticAlreadyGiven
-    SetVar VAR_0x8004, ITEM_STICK
-    GoTo FloaromaTownSoutheastHouse_FanaticGiveSingle
-FloaromaTownSoutheastHouse_Cubone:
-    GoToIfSet FLAG_GAVE_ITEM_FANATIC_CUBONE, FloaromaTownSoutheastHouse_FanaticAlreadyGiven
-    SetVar VAR_0x8004, ITEM_THICK_CLUB
-    GoTo FloaromaTownSoutheastHouse_FanaticGiveSingle
-FloaromaTownSoutheastHouse_Chansey:
-    GoToIfSet FLAG_GAVE_ITEM_FANATIC_CHANSEY, FloaromaTownSoutheastHouse_FanaticAlreadyGiven
-    SetVar VAR_0x8004, ITEM_LUCKY_PUNCH
-    GoTo FloaromaTownSoutheastHouse_FanaticGiveSingle
-FloaromaTownSoutheastHouse_FanaticGiveSingle:
-    GoToIfCannotFitItem VAR_0x8004, 1, VAR_RESULT, FloaromaTownSoutheastHouse_FanaticBagFull
-    BufferItemNameWithArticle 1, VAR_0x8004
-    Message FloaromaTownSoutheastHouse_Text_ItemFanaticFoundItem
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_AddItemQuantity
-    GoToIfEq VAR_0x8001, SPECIES_PIKACHU, FloaromaTownSoutheastHouse_FanaticSetPikachuFlag
-    GoToIfEq VAR_0x8001, SPECIES_FARFETCHD, FloaromaTownSoutheastHouse_FanaticSetFarfetchdFlag
-    GoToIfEq VAR_0x8001, SPECIES_CUBONE, FloaromaTownSoutheastHouse_FanaticSetCuboneFlag
-    GoTo FloaromaTownSoutheastHouse_FanaticSetChanseyFlag
-FloaromaTownSoutheastHouse_FanaticSetPikachuFlag:
-    SetFlag FLAG_GAVE_ITEM_FANATIC_PIKACHU
-    GoTo FloaromaTownSoutheastHouse_FanaticComeAgain
-FloaromaTownSoutheastHouse_FanaticSetFarfetchdFlag:
-    SetFlag FLAG_GAVE_ITEM_FANATIC_FARFETCHD
-    GoTo FloaromaTownSoutheastHouse_FanaticComeAgain
-FloaromaTownSoutheastHouse_FanaticSetCuboneFlag:
-    SetFlag FLAG_GAVE_ITEM_FANATIC_CUBONE
-    GoTo FloaromaTownSoutheastHouse_FanaticComeAgain
-FloaromaTownSoutheastHouse_FanaticSetChanseyFlag:
-    SetFlag FLAG_GAVE_ITEM_FANATIC_CHANSEY
-    GoTo FloaromaTownSoutheastHouse_FanaticComeAgain
-    End
+    SetFlag 0x08BC
+    GoTo FloaromaTownSoutheastHouse_ItemFanaticGiveSingle
 
-FloaromaTownSoutheastHouse_Ditto:
-    GoToIfSet FLAG_GAVE_ITEM_FANATIC_DITTO, FloaromaTownSoutheastHouse_FanaticTwoItemsAlreadyGiven
-    GoToIfCannotFitItem ITEM_QUICK_POWDER, 1, VAR_RESULT, FloaromaTownSoutheastHouse_FanaticBagFull
-    GoToIfCannotFitItem ITEM_METAL_POWDER, 1, VAR_RESULT, FloaromaTownSoutheastHouse_FanaticBagFull
+FloaromaTownSoutheastHouse_ItemFanaticFarfetchd:
+    GoToIfSet 0x08BD, FloaromaTownSoutheastHouse_ItemFanaticTwoItemsAlreadyGiven
+    SetVar VAR_0x8004, ITEM_STICK
+    SetFlag 0x08BD
+    GoTo FloaromaTownSoutheastHouse_ItemFanaticGiveSingle
+
+FloaromaTownSoutheastHouse_ItemFanaticCubone:
+    GoToIfSet 0x08BE, FloaromaTownSoutheastHouse_ItemFanaticTwoItemsAlreadyGiven
+    SetVar VAR_0x8004, ITEM_THICK_CLUB
+    SetFlag 0x08BE
+    GoTo FloaromaTownSoutheastHouse_ItemFanaticGiveSingle
+
+FloaromaTownSoutheastHouse_ItemFanaticChansey:
+    GoToIfSet 0x08BF, FloaromaTownSoutheastHouse_ItemFanaticTwoItemsAlreadyGiven
+    SetVar VAR_0x8004, ITEM_LUCKY_PUNCH
+    SetFlag 0x08BF
+    GoTo FloaromaTownSoutheastHouse_ItemFanaticGiveSingle
+
+FloaromaTownSoutheastHouse_ItemFanaticDitto:
+    GoToIfSet 0x08C0, FloaromaTownSoutheastHouse_ItemFanaticTwoItemsAlreadyGiven
+    SetFlag 0x08C0
+    BufferSpeciesNameFromVar 0, VAR_0x8008, 0, 0
     Message FloaromaTownSoutheastHouse_Text_ItemFanaticTwoItems
-    SetVar VAR_0x8004, ITEM_QUICK_POWDER
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_AddItemQuantity
     SetVar VAR_0x8004, ITEM_METAL_POWDER
     SetVar VAR_0x8005, 1
     CallCommonScript CommonScript_AddItemQuantity
-    SetFlag FLAG_GAVE_ITEM_FANATIC_DITTO
-    GoTo FloaromaTownSoutheastHouse_FanaticComeAgain
+    SetVar VAR_0x8004, ITEM_QUICK_POWDER
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    Message FloaromaTownSoutheastHouse_Text_ItemFanaticComeAgain
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
-FloaromaTownSoutheastHouse_Clamperl:
-    GoToIfSet FLAG_GAVE_ITEM_FANATIC_CLAMPERL, FloaromaTownSoutheastHouse_FanaticTwoItemsAlreadyGiven
-    GoToIfCannotFitItem ITEM_DEEPSEATOOTH, 1, VAR_RESULT, FloaromaTownSoutheastHouse_FanaticBagFull
-    GoToIfCannotFitItem ITEM_DEEPSEASCALE, 1, VAR_RESULT, FloaromaTownSoutheastHouse_FanaticBagFull
+
+FloaromaTownSoutheastHouse_ItemFanaticClamperl:
+    GoToIfSet 0x08C1, FloaromaTownSoutheastHouse_ItemFanaticTwoItemsAlreadyGiven
+    SetFlag 0x08C1
+    BufferSpeciesNameFromVar 0, VAR_0x8008, 0, 0
     Message FloaromaTownSoutheastHouse_Text_ItemFanaticTwoItems
     SetVar VAR_0x8004, ITEM_DEEPSEATOOTH
     SetVar VAR_0x8005, 1
@@ -99,27 +115,28 @@ FloaromaTownSoutheastHouse_Clamperl:
     SetVar VAR_0x8004, ITEM_DEEPSEASCALE
     SetVar VAR_0x8005, 1
     CallCommonScript CommonScript_AddItemQuantity
-    SetFlag FLAG_GAVE_ITEM_FANATIC_CLAMPERL
-    GoTo FloaromaTownSoutheastHouse_FanaticComeAgain
-    End
-
-FloaromaTownSoutheastHouse_FanaticAlreadyGiven:
-    Message FloaromaTownSoutheastHouse_Text_ItemFanaticAlreadyGiven
-    GoTo FloaromaTownSoutheastHouse_FanaticEnd
-FloaromaTownSoutheastHouse_FanaticTwoItemsAlreadyGiven:
-    Message FloaromaTownSoutheastHouse_Text_ItemFanaticTwoItemsAlreadyGiven
-    GoTo FloaromaTownSoutheastHouse_FanaticEnd
-FloaromaTownSoutheastHouse_FanaticBagFull:
-    CallCommonScript CommonScript_BagIsFull
-    GoTo FloaromaTownSoutheastHouse_FanaticEnd
-FloaromaTownSoutheastHouse_FanaticComeAgain:
     Message FloaromaTownSoutheastHouse_Text_ItemFanaticComeAgain
-FloaromaTownSoutheastHouse_FanaticEnd:
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-FloaromaTownSoutheastHouse_AceTrainerF:
-    NPCMessage FloaromaTownSoutheastHouse_Text_PokemonHaveAcuteSmell
+FloaromaTownSoutheastHouse_ItemFanaticTwoItemsAlreadyGiven:
+    BufferSpeciesNameFromVar 0, VAR_0x8008, 0, 0
+    Message FloaromaTownSoutheastHouse_Text_ItemFanaticTwoItemsAlreadyGiven
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+FloaromaTownSoutheastHouse_ItemFanaticGiveSingle:
+    BufferSpeciesNameFromVar 0, VAR_0x8008, 0, 0
+    BufferItemName 1, VAR_0x8004
+    Message FloaromaTownSoutheastHouse_Text_ItemFanaticFoundItem
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    Message FloaromaTownSoutheastHouse_Text_ItemFanaticComeAgain
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End

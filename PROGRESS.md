@@ -1,3 +1,10 @@
+## Floaroma Town: Item-Fanatiker-Script bytegenau rekonstruiert
+
+- Script-NARC-Member 1074 stimmt jetzt vollständig mit dem Ziel überein: **568/568 Byte**; alle drei Einstiegsoffsets `[14, 48, 67]` stimmen. Der Item-Fanatiker nutzt den Ziel-Flag `0x08BB`, prüft die unterstützten Pokémon, vergibt die korrekten Items und verwendet die Ziel-Flags `0x08BC–0x08C1` für Wiederholungen. Die dritte, im Eventobjekt nicht referenzierte ScriptEntry bleibt erhalten.
+- Die gemessene Byteidentität liegt jetzt bei **6.421/6.492 vergleichbaren geänderten NARC-Membern (98,91 %)** und **144/215 Script-Membern (66,98 %)**. Das sind Archiv-Bytevergleiche, keine Gesamtfortschrittsquote für Renegade Platinum.
+- Das Script-NARC wurde neu gebaut und geprüft. Ein neuer vollständiger ROM-Build ist weiterhin durch die fehlende 32-Bit-libc für `mwccarm` blockiert; daher bleibt die letzte vollständige ROM-Prüfsumme `fbe15f6c13ab2d28e5f724d5ece5dae963264438`.
+- Audits: `.toolchain/tmp/script-diagnostics-after-floaroma-item-fanatic-reconstruction-v2.json`, `.toolchain/tmp/narc-coverage-after-floaroma-item-fanatic-reconstruction.json`.
+
 ## Route 209 Lost Tower 5F: Script-Member bytegenau rekonstruiert
 
 - Member 446 stimmt nun vollständig mit dem Ziel überein: **596/596 Byte**, alle drei Einstiegsoffsets `[14, 33, 322]`. Die native Quelle bildet auch die im Ziel vorhandene, nicht in der Einstiegstabelle gelistete Ho-Oh-Scriptkopie und die gemeinsam genutzten Wiederholungs-/Fehlerpfade nach.

@@ -124,7 +124,6 @@ Route211East_EnteiPortal:
     Message Route211East_Text_Imported_016
     WaitButton
     CloseMessage
-Route211East_EnteiPortalEnd:
     ReleaseAll
     End
 
@@ -144,21 +143,7 @@ Route211East_BagIsFull:
 
     .balign 4, 0
 Route211East_Roadblock_Approach1:
-    SetVar VAR_0x8006, 1
     ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_MoveSouth1
-    GoTo Route211East_Roadblock_Confront
-Route211East_Roadblock_Approach2:
-    SetVar VAR_0x8006, 2
-    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_MoveSouth2
-    GoTo Route211East_Roadblock_Confront
-Route211East_Roadblock_Approach3:
-    SetVar VAR_0x8006, 3
-    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_MoveSouth3
-    GoTo Route211East_Roadblock_Confront
-Route211East_Roadblock_Approach4:
-    SetVar VAR_0x8006, 4
-    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_MoveSouth4
-Route211East_Roadblock_Confront:
     WaitMovement
     Message Route211East_Text_Imported_006
     ShowYesNoMenu VAR_RESULT
@@ -169,28 +154,65 @@ Route211East_Roadblock_Confront:
     WaitMovement
     Message Route211East_Text_Imported_008
     CloseMessage
-    GoToIfEq VAR_0x8006, 1, Route211East_Roadblock_Return1
-    GoToIfEq VAR_0x8006, 2, Route211East_Roadblock_Return2
-    GoToIfEq VAR_0x8006, 3, Route211East_Roadblock_Return3
-    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_Return4
-    GoTo Route211East_Roadblock_ReturnDone
-Route211East_Roadblock_Return1:
     ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_Return1Move
-    GoTo Route211East_Roadblock_ReturnDone
-Route211East_Roadblock_Return2:
+    WaitMovement
+    ReleaseAll
+    End
+Route211East_Roadblock_Approach2:
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_MoveSouth2
+    WaitMovement
+    Message Route211East_Text_Imported_006
+    ShowYesNoMenu VAR_RESULT
+    Message Route211East_Text_Imported_007
+    CloseMessage
+    ApplyMovement LOCALID_PLAYER, Route211East_Roadblock_PlayerBack
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_CollectorWest
+    WaitMovement
+    Message Route211East_Text_Imported_008
+    CloseMessage
     ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_Return2Move
-    GoTo Route211East_Roadblock_ReturnDone
-Route211East_Roadblock_Return3:
+    WaitMovement
+    ReleaseAll
+    End
+Route211East_Roadblock_Approach3:
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_MoveSouth3
+    WaitMovement
+    Message Route211East_Text_Imported_006
+    ShowYesNoMenu VAR_RESULT
+    Message Route211East_Text_Imported_007
+    CloseMessage
+    ApplyMovement LOCALID_PLAYER, Route211East_Roadblock_PlayerBack
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_CollectorWest
+    WaitMovement
+    Message Route211East_Text_Imported_008
+    CloseMessage
     ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_Return3Move
-Route211East_Roadblock_ReturnDone:
+    WaitMovement
+    ReleaseAll
+    End
+Route211East_Roadblock_Approach4:
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_MoveSouth4
+    WaitMovement
+    Message Route211East_Text_Imported_006
+    ShowYesNoMenu VAR_RESULT
+    Message Route211East_Text_Imported_007
+    CloseMessage
+    ApplyMovement LOCALID_PLAYER, Route211East_Roadblock_PlayerBack
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_CollectorWest
+    WaitMovement
+    Message Route211East_Text_Imported_008
+    CloseMessage
+    ApplyMovement LOCALID_ROADBLOCK_COLLECTOR, Route211East_Roadblock_Return4
     WaitMovement
     ReleaseAll
     End
 
-    .balign 4, 0
 RenegadeHoneyTree_route_211_east_NoHoney:
     Message Route211East_Text_Imported_012
     WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 RenegadeHoneyTree_route_211_east_Cancel:
     CloseMessage
     ReleaseAll
@@ -215,64 +237,86 @@ RenegadeHoneyTree_route_211_east_ChooseSpecies:
     SetVar VAR_0x8004, SPECIES_KAKUNA
     GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_211_east_ChooseSpeciesEnd
     SetVar VAR_0x8004, SPECIES_KAKUNA
-RenegadeHoneyTree_route_211_east_ChooseSpeciesEnd:
+    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_211_east_ChooseSpeciesEnd
+    SetVar VAR_0x8004, SPECIES_MUNCHLAX
     Return
 
 Route211East_Blackout:
     BlackOutFromBattle
     ReleaseAll
     End
+Route211East_EnteiPortalEnd:
+    ReleaseAll
+    End
+RenegadeHoneyTree_route_211_east_ChooseSpeciesEnd:
+    Return
+    .balign 4, 0
+Route211East_Movement_ExclamationMark:
 Route211East_Roadblock_Exclamation:
     EmoteExclamationMark
     EndMovement
+
+    .balign 4, 0
 Route211East_Roadblock_MoveSouth1:
     WalkFastEast
     WalkFastSouth 1
     WalkOnSpotFastWest
     EndMovement
-Route211East_Roadblock_MoveSouth2:
-    WalkFastEast
-    WalkFastSouth 2
-    WalkOnSpotFastWest
-    EndMovement
-Route211East_Roadblock_MoveSouth3:
-    WalkFastEast
-    WalkFastSouth 3
-    WalkOnSpotFastWest
-    EndMovement
-Route211East_Roadblock_MoveSouth4:
-    WalkFastEast
-    WalkFastSouth 4
-    WalkOnSpotFastWest
-    EndMovement
+
+    .balign 4, 0
 Route211East_Roadblock_PlayerBack:
     FaceEast
     LockDir
     WalkFastWest
     UnlockDir
     EndMovement
+
+    .balign 4, 0
 Route211East_Roadblock_CollectorWest:
     WalkFastWest
     EndMovement
+
+    .balign 4, 0
 Route211East_Roadblock_Return1Move:
     WalkFastNorth 1
     WalkOnSpotNormalSouth
     EndMovement
+
+    .balign 4, 0
+Route211East_Roadblock_MoveSouth2:
+    WalkFastEast
+    WalkFastSouth 2
+    WalkOnSpotFastWest
+    EndMovement
+
+    .balign 4, 0
 Route211East_Roadblock_Return2Move:
     WalkFastNorth 2
     WalkOnSpotNormalSouth
     EndMovement
+
+    .balign 4, 0
+Route211East_Roadblock_MoveSouth3:
+    WalkFastEast
+    WalkFastSouth 3
+    WalkOnSpotFastWest
+    EndMovement
+
+    .balign 4, 0
 Route211East_Roadblock_Return3Move:
     WalkFastNorth 3
     WalkOnSpotNormalSouth
     EndMovement
-Route211East_Roadblock_Return4:
-    WalkFastNorth 4
-    WalkOnSpotNormalSouth
+
+    .balign 4, 0
+Route211East_Roadblock_MoveSouth4:
+    WalkFastEast
+    WalkFastSouth 4
+    WalkOnSpotFastWest
     EndMovement
 
     .balign 4, 0
-
-Route211East_Movement_ExclamationMark:
-    EmoteExclamationMark
+Route211East_Roadblock_Return4:
+    WalkFastNorth 4
+    WalkOnSpotNormalSouth
     EndMovement

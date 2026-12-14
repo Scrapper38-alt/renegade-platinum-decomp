@@ -34,16 +34,16 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "8f2b92c1140c62c407a71c11628679dac31273f9",
-      "build": "Latest successful full US Rev 0 ROM build after the Route 211 East handler layout and dormant signpost batch."
+      "sha1": "0caf0b591e062bb01cd0efd05af6f9aee54c6d61",
+      "build": "Latest successful full US Rev 0 ROM build; Route 211 East script member 452 now matches the target byte-for-byte."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "route_211_east_and_distortion_world_b7f_scripts_in_progress; full_rom_build_success; runtime_validation_pending",
+    "status": "route_211_east_script_exact; distortion_world_b7f_partial; full_rom_build_success; runtime_validation_pending",
     "source": "res/field/maps/route_211_east/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full build succeeds. Route 211 East script member 452 has all eight entry offsets aligned; payload differs by 508 bytes. Distortion World B7F member 388 has its six entry offsets aligned but remains partially reconstructed.",
+    "build_result": "Full build succeeds. Route 211 East script member 452 is byte-identical with all eight entry offsets aligned. Distortion World B7F member 388 remains partially reconstructed.",
     "last_assembled_snapshot": {
       "script_member": 1086,
       "target_bytes": 1068,
@@ -84,22 +84,22 @@
       "member_payload_byte_identical": true
     },
     "latest_measured_payload_identity": {
-      "matched_changed_narc_members": 6437,
+      "matched_changed_narc_members": 6438,
       "comparable_changed_narc_members": 6492,
-      "percent": 99.15,
-      "matched_changed_script_members": 160,
+      "percent": 99.17,
+      "matched_changed_script_members": 161,
       "comparable_changed_script_members": 215,
-      "script_percent": 74.42,
-      "mismatched_changed_narc_members": 55,
+      "script_percent": 74.88,
+      "mismatched_changed_narc_members": 54,
       "note": "Scoped byte identity only; not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-diagnostics-after-route211-dormant-sign.json",
-      ".toolchain/tmp/narc-coverage-after-route211-dormant-sign.json",
-      ".toolchain/tmp/current-vs-renegade-after-route211-dormant-sign.json"
+      ".toolchain/tmp/script-diagnostics-after-route211-movement-order.json",
+      ".toolchain/tmp/narc-coverage-after-route211-movement-order.json",
+      ".toolchain/tmp/current-vs-renegade-after-route211-movement-order.json"
     ],
-    "last_successful_full_rom_sha1": "8f2b92c1140c62c407a71c11628679dac31273f9",
-    "full_rom_sha1_current_source": "8f2b92c1140c62c407a71c11628679dac31273f9",
+    "last_successful_full_rom_sha1": "0caf0b591e062bb01cd0efd05af6f9aee54c6d61",
+    "full_rom_sha1_current_source": "0caf0b591e062bb01cd0efd05af6f9aee54c6d61",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -552,16 +552,16 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "matched_members": 6437,
+      "matched_members": 6438,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 55,
+      "mismatched_members": 54,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh full-ROM extraction after Route 211 East handler layout reconstruction; NARC payload identity only.",
+      "note": "Fresh full-ROM extraction after exact Route 211 East script member 452 reconstruction; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "8f2b92c1140c62c407a71c11628679dac31273f9",
+    "rom_sha1": "0caf0b591e062bb01cd0efd05af6f9aee54c6d61",
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -587,7 +587,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "8f2b92c1140c62c407a71c11628679dac31273f9",
+    "rom_sha1": "0caf0b591e062bb01cd0efd05af6f9aee54c6d61",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -599,34 +599,33 @@
     "build_revision": "US Rev 0",
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6437,
-    "mismatched_members": 55,
-    "percent": 99.15,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route211-dormant-sign.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-after-route211-dormant-sign.json",
+    "matched_members": 6438,
+    "mismatched_members": 54,
+    "percent": 99.17,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route211-movement-order.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-after-route211-movement-order.json",
     "note": "Percent is byte identity among valid target-changed NARC payloads only. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full US Rev 0 ROM audit after Route 211 East handler-layout reconstruction.",
-    "matched_members": 6437,
+    "scope": "Fresh full US Rev 0 ROM audit after exact Route 211 East script member 452 reconstruction.",
+    "matched_members": 6438,
     "target_changed_members_compared": 6492,
-    "percent": 99.15,
-    "mismatched_members": 55,
+    "percent": 99.17,
+    "mismatched_members": 54,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 55 valid target-changed members remain byte-different. Runtime and save compatibility are unverified."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 54 valid target-changed members remain byte-different. Runtime and save compatibility are unverified."
   },
   "latest_source_batch": {
-    "name": "Route 211 East handler layout and dormant signpost reconstruction (partial)",
+    "name": "Route 211 East script exact reconstruction",
     "source_files": [
       "res/field/maps/route_211_east/scripts.s"
     ],
     "script_archive_member": 452,
     "target_member_bytes": 1192,
-    "rebuilt_member_bytes": 1140,
-    "differing_bytes": 508,
-    "common_prefix_bytes": 62,
-    "common_suffix_bytes": 7,
+    "rebuilt_member_bytes": 1192,
+    "differing_bytes": 0,
+    "common_prefix_bytes": 1192,
     "target_entry_offsets": [
       34,
       141,
@@ -647,30 +646,30 @@
       310,
       423
     ],
-    "member_payload_byte_identical": false,
-    "behavior": "Aligned all eight registered script entry offsets, restored an unregistered target signpost block, moved helper scripts after the registered handlers, and routed the honey-tree species selection through a subroutine. Remaining bytes include movement/helper layout differences.",
+    "member_payload_byte_identical": true,
+    "behavior": "Restored the unregistered signpost, target entry and helper layout, species-selection subroutine, four position-specific Roadblock Collector scenes, shared battle exits, and movement script order.",
     "full_rom_build": true,
-    "full_rom_sha1": "8f2b92c1140c62c407a71c11628679dac31273f9",
+    "full_rom_sha1": "0caf0b591e062bb01cd0efd05af6f9aee54c6d61",
     "changed_narc_identity": {
-      "matched_members": 6437,
+      "matched_members": 6438,
       "comparable_members": 6492,
-      "percent": 99.15,
-      "mismatched_members": 55,
+      "percent": 99.17,
+      "mismatched_members": 54,
       "unavailable_target_indices_excluded": 32
     },
     "script_archive_identity": {
-      "matched_members": 160,
+      "matched_members": 161,
       "comparable_target_changed_members": 215,
-      "percent": 74.42,
-      "mismatched_members": 55
+      "percent": 74.88,
+      "mismatched_members": 54
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-route211-dormant-sign.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-route211-dormant-sign.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-after-route211-dormant-sign.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-route211-movement-order.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-route211-movement-order.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-after-route211-movement-order.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "All eight script entry offsets match the target; member 452 remains 1,140/1,192 bytes with 508 differing bytes.",
+      "Route 211 East script member 452 matches all 1,192 target bytes.",
       "Identity percentages are scoped payload metrics, not overall completion or whole-ROM identity."
     ]
   },
@@ -3651,20 +3650,20 @@
       "build/res/field/maps/scr_seq.recs"
     ],
     "script_archive_scope": {
-      "matched_members": 160,
+      "matched_members": 161,
       "comparable_target_changed_members": 215,
-      "percent": 74.42,
-      "mismatched_members": 55,
+      "percent": 74.88,
+      "mismatched_members": 54,
       "unavailable_target_indices_excluded": 0
     },
     "overall_changed_narc_scope": {
-      "matched_members": 6437,
+      "matched_members": 6438,
       "comparable_members": 6492,
-      "percent": 99.15,
-      "mismatched_members": 55,
+      "percent": 99.17,
+      "mismatched_members": 54,
       "unavailable_target_indices_excluded": 32
     },
-    "report": ".toolchain/tmp/script-diagnostics-after-route211-dormant-sign.json",
+    "report": ".toolchain/tmp/script-diagnostics-after-route211-movement-order.json",
     "validation": [
       "tool executed against current target and rebuilt script archives",
       "python3 -m py_compile passed",

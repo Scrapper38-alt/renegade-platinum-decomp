@@ -44,7 +44,8 @@ PastoriaCityObservatoryGate1F_OnFrame_GameEnded:
     ApplyMovement LOCALID_PLAYER, PastoriaCityObservatoryGate1F_Movement_PlayerExitGreatMarsh
     WaitMovement
     SetVar VAR_SAFARI_GAME_STATE, 0
-    TryRevertPartyPokemonForms VAR_MAP_LOCAL_0x02
+    .short 0x031B
+    .short VAR_MAP_LOCAL_0x02
     GoToIfGe VAR_MAP_LOCAL_0x02, 5, PastoriaCityObservatoryGate1F_TryGiveMatchupchecker
     ReleaseAll
     End
@@ -109,7 +110,8 @@ PastoriaCityObservatoryGate1F_ExitGreatMarsh:
     WaitMovement
     SetVar VAR_SAFARI_GAME_STATE, 0
     EndSafariGame
-    TryRevertPartyPokemonForms VAR_MAP_LOCAL_0x02
+    .short 0x031B
+    .short VAR_MAP_LOCAL_0x02
     GoToIfGe VAR_MAP_LOCAL_0x02, 5, PastoriaCityObservatoryGate1F_TryGiveMatchupchecker
     ReleaseAll
     End
@@ -162,11 +164,6 @@ PastoriaCityObservatoryGate1F_CowgirlEnd:
     ReleaseAll
     End
 
-PastoriaCityObservatoryGate1F_DontGiveMatchupChecker:
-    ReleaseAll
-    End
-
-
 PastoriaCityObservatoryGate1F_TryStartSafariGameFromPCStorage:
     Message PastoriaCityObservatoryGate1F_Text_ThatWillBe500
     GoToIfNotEnoughMoney 500, PastoriaCityObservatoryGate1F_NotEnoughMoney
@@ -212,6 +209,11 @@ PastoriaCityObservatoryGate1F_EnterGreatMarshX5:
     WaitMovement
     GoTo PastoriaCityObservatoryGate1F_StartSafariGame
 
+PastoriaCityObservatoryGate1F_DontGiveMatchupChecker:
+    ReleaseAll
+    End
+
+
 PastoriaCityObservatoryGate1F_StartSafariGame:
     SetVar VAR_SAFARI_GAME_STATE, 1
     StartSafariGame
@@ -224,61 +226,50 @@ PastoriaCityObservatoryGate1F_StartSafariGame:
     WaitFadeScreen
     End
 
-    .balign 4, 0
-PastoriaCityObservatoryGate1F_Movement_PlayerWalkWest:
-    WalkNormalWest
-    EndMovement
-
-    .balign 4, 0
 PastoriaCityObservatoryGate1F_Movement_PlayerWalkOnSpotWest:
     WalkOnSpotNormalWest
-    EndMovement
+    .short 0x00FE
 
-    .balign 4, 0
+
+PastoriaCityObservatoryGate1F_Movement_PlayerExitGreatMarsh:
+    WalkNormalSouth 5
+    .short 0x00FE
+
+
+PastoriaCityObservatoryGate1F_Movement_PlayerWalkWest:
+    WalkNormalWest
+    .short 0x00FE
+
+
+PastoriaCityObservatoryGate1F_Movement_PlayerWalkSouth:
+    WalkNormalSouth
+    .short 0x00FE
+
+
+PastoriaCityObservatoryGate1F_Movement_PlayerReturnToGreatMarsh:
+    FaceNorth
+    WalkNormalNorth
+    SetInvisible
+    .short 0x00FE
+
+
+PastoriaCityObservatoryGate1F_Movement_CowgirlWalkToPlayer:
+    WalkNormalEast 4
+    WalkOnSpotNormalNorth
+    .short 0x00FE
+
+
 PastoriaCityObservatoryGate1F_Movement_PlayerEnterGreatMarshX4:
     WalkOnSpotNormalNorth
     WalkNormalNorth 3
     WalkNormalEast
     WalkNormalNorth
     SetInvisible
-    EndMovement
+    .short 0x00FE
 
-    .balign 4, 0
+
 PastoriaCityObservatoryGate1F_Movement_PlayerEnterGreatMarshX5:
     WalkOnSpotNormalNorth
     WalkNormalNorth 4
     SetInvisible
-    EndMovement
-
-    .balign 4, 0
-PastoriaCityObservatoryGate1F_Movement_PlayerWalkSouth:
-    WalkNormalSouth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCityObservatoryGate1F_Movement_PlayerExitGreatMarsh:
-    WalkNormalSouth 5
-    EndMovement
-
-    .balign 4, 0
-PastoriaCityObservatoryGate1F_Movement_PlayerReturnToGreatMarsh:
-    FaceNorth
-    WalkNormalNorth
-    SetInvisible
-    EndMovement
-
-    .balign 4, 0
-PastoriaCityObservatoryGate1F_Movement_CowgirlWalkToPlayer:
-    WalkNormalEast 4
-    WalkOnSpotNormalNorth
-    EndMovement
-
-PastoriaCityObservatoryGate1F_Movement_Unused:
-    WalkNormalWest
-    WalkOnSpotNormalEast
-    EndMovement
-
-PastoriaCityObservatoryGate1F_Movement_Unused2:
-    WalkNormalEast
-    WalkOnSpotNormalWest
-    EndMovement
+    .short 0x00FE

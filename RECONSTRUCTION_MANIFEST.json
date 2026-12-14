@@ -40,41 +40,49 @@
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "stark_mountain_room_1_red_chain_groudon_script_exact; full_rom_rebuild_pending_32bit_mwccarm_runtime",
-    "source": "res/field/maps/stark_mountain_room_1/scripts.s",
+    "status": "pastoria_great_marsh_safari_script_exact; full_rom_rebuild_pending_32bit_mwccarm_runtime",
+    "source": "res/field/maps/pastoria_city_observatory_gate_1f/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build res/field/maps/scr_seq.narc",
-    "build_result": "Script NARC rebuilt successfully. Stark Mountain Room 1 member 284 matches all 808 target bytes, with entry offsets [14, 24, 342]. Full ROM rebuild remains blocked because mwccarm cannot load the required 32-bit libc in this container.",
+    "build_result": "Script NARC rebuilt successfully. Pastoria Great Marsh script member 129 matches all 898 target bytes, with entry offsets [32, 34, 106, 143, 182, 225, 30]. Full ROM rebuild remains blocked because mwccarm cannot load the required 32-bit libc in this container.",
     "last_assembled_snapshot": {
-      "script_member": 284,
-      "target_bytes": 808,
-      "assembled_bytes": 808,
+      "script_member": 129,
+      "target_bytes": 898,
+      "assembled_bytes": 898,
       "differing_bytes": 0,
       "target_entry_offsets": [
-        14,
-        24,
-        342
+        32,
+        34,
+        106,
+        143,
+        182,
+        225,
+        30
       ],
       "assembled_entry_offsets": [
-        14,
-        24,
-        342
+        32,
+        34,
+        106,
+        143,
+        182,
+        225,
+        30
       ],
-      "behavior": "Reconstructed the hidden Red Chain rift interaction and level-70 Groudon encounter with target movement order, item check, capture/escape, blackout and cleanup branches. Member is byte-identical.",
+      "behavior": "Reconstructed Safari termination, party form reversion, PC storage start, Matchup Checker reward and movement data in target layout.",
       "member_payload_byte_identical": true
     },
     "latest_measured_payload_identity": {
-      "matched_changed_narc_members": 6426,
+      "matched_changed_narc_members": 6427,
       "comparable_changed_narc_members": 6492,
-      "percent": 98.98,
-      "matched_changed_script_members": 149,
+      "percent": 99.0,
+      "matched_changed_script_members": 150,
       "comparable_changed_script_members": 215,
-      "script_percent": 69.3,
-      "mismatched_changed_narc_members": 66,
+      "script_percent": 69.77,
+      "mismatched_changed_narc_members": 65,
       "note": "Changed-NARC payload identity only. Coverage uses the freshly assembled script NARC and other NitroFS files from the last successful full-ROM extraction."
     },
     "audits": [
-      ".toolchain/tmp/script-diagnostics-after-stark-mountain-room1-exact.json",
-      ".toolchain/tmp/narc-coverage-after-stark-mountain-room1-exact.json"
+      ".toolchain/tmp/script-diagnostics-after-pastoria-safari-exact.json",
+      ".toolchain/tmp/narc-coverage-after-pastoria-safari-exact.json"
     ],
     "last_successful_full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
     "full_rom_sha1_current_source": "not_built",
@@ -581,60 +589,68 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Three-way changed-NARC audit using the rebuilt script archive including the byte-identical Stark Mountain Room 1 Red Chain/Groudon event and remaining NitroFS files from the last successful full-ROM extraction.",
-    "matched_members": 6426,
+    "scope": "Three-way changed-NARC audit using the rebuilt script archive including the byte-identical Pastoria Great Marsh Safari event and remaining NitroFS files from the last successful full-ROM extraction.",
+    "matched_members": 6427,
     "target_changed_members_compared": 6492,
-    "percent": 98.98,
-    "mismatched_members": 66,
+    "percent": 99.0,
+    "mismatched_members": 65,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 66 valid target-changed members still differ; 32 unavailable target indices are excluded. This batch has no newly linked ROM; runtime and save compatibility are unverified."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 65 valid target-changed members still differ; 32 unavailable target indices are excluded. This batch has no newly linked ROM; runtime and save compatibility are unverified."
   },
   "latest_source_batch": {
-    "name": "Stark Mountain Room 1 Red Chain rift and Groudon event exact reconstruction",
+    "name": "Pastoria Great Marsh Safari exact script reconstruction",
     "source_files": [
-      "res/field/maps/stark_mountain_room_1/scripts.s"
+      "res/field/maps/pastoria_city_observatory_gate_1f/scripts.s"
     ],
-    "script_archive_member": 284,
-    "target_member_bytes": 808,
-    "rebuilt_member_bytes": 808,
+    "script_archive_member": 129,
+    "target_member_bytes": 898,
+    "rebuilt_member_bytes": 898,
     "differing_bytes": 0,
     "target_entry_offsets": [
-      14,
-      24,
-      342
+      32,
+      34,
+      106,
+      143,
+      182,
+      225,
+      30
     ],
     "rebuilt_entry_offsets": [
-      14,
-      24,
-      342
+      32,
+      34,
+      106,
+      143,
+      182,
+      225,
+      30
     ],
     "member_payload_byte_identical": true,
-    "behavior": "Reconstructed the third event entry for the Red Chain rift, target Red Chain item check, level-70 Groudon encounter, exact movement data order, capture/escape and blackout handling, and object cleanup.",
+    "behavior": "Reconstructed both Safari-end form reversion paths, PC-box start path, Matchup Checker reward, original script flow and movement data layout.",
     "full_rom_build": false,
     "full_rom_sha1": null,
     "last_successful_full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
     "full_rom_rebuild_blocker": "mwccarm is a 32-bit binary; required 32-bit libc is unavailable in the current container.",
     "changed_narc_identity": {
-      "matched_members": 6426,
+      "matched_members": 6427,
       "comparable_members": 6492,
-      "percent": 98.98,
-      "mismatched_members": 66,
+      "percent": 99.0,
+      "mismatched_members": 65,
       "unavailable_target_indices_excluded": 32
     },
     "script_archive_identity": {
-      "matched_members": 149,
+      "matched_members": 150,
       "comparable_target_changed_members": 215,
-      "percent": 69.3,
-      "mismatched_members": 66
+      "percent": 69.77,
+      "mismatched_members": 65
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-stark-mountain-room1-exact.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-stark-mountain-room1-exact.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-pastoria-safari-exact.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-pastoria-safari-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
       "The exact member comparison does not imply whole-ROM byte identity or overall game completion.",
       "The NARC audit combines the new script NARC with other extracted NitroFS files from the last successful full-ROM build.",
-      "Stark Mountain Room 1 member 284 matches all 808 target bytes."
+      "Pastoria Great Marsh script member 129 matches all 898 target bytes."
     ]
   },
   "latest_trainer_tail_batch": {

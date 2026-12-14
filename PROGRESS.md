@@ -1,3 +1,10 @@
+## Pastoria Great Marsh: Safari-Ereignis bytegenau rekonstruiert
+
+- Member 129 des Script-NARC stimmt vollständig: **898/898 Byte**, mit den Ziel-Entry-Offets `[32, 34, 106, 143, 182, 225, 30]`. Enthalten sind beide Formrücksetzungs-Pfade, PC-Box-Prüfung, Matchup-Checker-Vergabe und die originalen Bewegungsdaten.
+- Aktuelle Byteidentität: **6.427/6.492 vergleichbare geänderte NARC-Member (99,00 %)** und **150/215 geänderte Script-Member (69,77 %)**. Das sind vollständige Member-Treffer, keine Gesamtquote für die Umsetzung oder ROM-Gleichheit.
+- Script-NARC-Build und Member-Audits erfolgreich. Vollständiger ROM-Build weiter wegen fehlender 32-Bit-libc für `mwccarm` blockiert.
+- Audits: `.toolchain/tmp/script-diagnostics-after-pastoria-safari-exact.json`, `.toolchain/tmp/narc-coverage-after-pastoria-safari-exact.json`.
+
 ## Stark Mountain Raum 1: Red Chain und Groudon bytegenau rekonstruiert
 
 - Das dritte Script-Ereignis prüft die Red Chain und startet Groudon auf Level 70. Fang-, Flucht-, fehlender-Item- und Blackout-Pfade sowie Bewegungsdaten stimmen mit dem Ziel überein.

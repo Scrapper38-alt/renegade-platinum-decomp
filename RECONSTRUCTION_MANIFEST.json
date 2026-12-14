@@ -43,12 +43,12 @@
     "status": "route_208_aaron_scene_reconstructed; full_rom_build_success; runtime_validation_pending",
     "source": "res/field/maps/route_208_gate_to_hearthome_city/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full US Rev 0 ROM build succeeded. Added Aaron arrival/departure movements selected from player Z position and the target party recovery flow on loss.",
+    "build_result": "Full US Rev 0 ROM build succeeded. Aaron now uses the target AddObject sequence, early player-name buffer, five position-selected arrival/departure routes, and target party recovery after a loss.",
     "last_assembled_snapshot": {
       "script_member": 111,
       "target_bytes": 1212,
-      "assembled_bytes": 772,
-      "differing_bytes": 992,
+      "assembled_bytes": 768,
+      "differing_bytes": 903,
       "target_entry_offsets": [
         18,
         37,
@@ -75,12 +75,12 @@
       "note": "Freshly rebuilt ROM and extracted NitroFS. These are exact changed-NARC member payload rates, not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-diagnostics-after-route208-aaron-movement.json",
-      ".toolchain/tmp/narc-coverage-after-route208-aaron-movement.json",
-      ".toolchain/tmp/target-vs-current-fullrom-after-route208-aaron-movement.json"
+      ".toolchain/tmp/script-diagnostics-after-route208-aaron-command-align.json",
+      ".toolchain/tmp/narc-coverage-after-route208-aaron-command-align.json",
+      ".toolchain/tmp/target-vs-current-fullrom-after-route208-aaron-command-align.json"
     ],
-    "last_successful_full_rom_sha1": "5a441f0e8aa259f9a8f707e19f66c64ad7ef01eb",
-    "full_rom_sha1_current_source": "5a441f0e8aa259f9a8f707e19f66c64ad7ef01eb",
+    "last_successful_full_rom_sha1": "4df47eccee4b4060a6063e4f156dddc8918dfb64",
+    "full_rom_sha1_current_source": "4df47eccee4b4060a6063e4f156dddc8918dfb64",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -568,7 +568,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "5a441f0e8aa259f9a8f707e19f66c64ad7ef01eb",
+    "rom_sha1": "4df47eccee4b4060a6063e4f156dddc8918dfb64",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -578,13 +578,13 @@
     "matched_members": 6430,
     "mismatched_members": 62,
     "percent": 99.04,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route208-aaron-movement.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route208-aaron-movement.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route208-aaron-command-align.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route208-aaron-command-align.json",
     "note": "Percent is byte identity among valid target-changed NARC payloads only. Whole ROM is not byte-identical; target is US Rev 1 and build is US Rev 0. ARM7 matches; ARM9 and overlays differ. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh audit of the full US Rev 0 ROM after the Route 208 Aaron script changes.",
+    "scope": "Fresh full US Rev 0 ROM audit after aligning the Route 208 Aaron command sequence.",
     "matched_members": 6430,
     "target_changed_members_compared": 6492,
     "percent": 99.04,
@@ -599,8 +599,8 @@
     ],
     "script_archive_member": 111,
     "target_member_bytes": 1212,
-    "rebuilt_member_bytes": 772,
-    "differing_bytes": 992,
+    "rebuilt_member_bytes": 768,
+    "differing_bytes": 903,
     "target_entry_offsets": [
       18,
       37,
@@ -616,8 +616,8 @@
     "member_payload_byte_identical": false,
     "behavior": "Restored five position-dependent Aaron arrival routes and matching departure routes, the player facing movement, and party recovery after a lost battle. Existing trainer battle, TM81 reward, bag-full outcome, and trigger flags are preserved.",
     "full_rom_build": true,
-    "full_rom_sha1": "5a441f0e8aa259f9a8f707e19f66c64ad7ef01eb",
-    "last_successful_full_rom_sha1": "5a441f0e8aa259f9a8f707e19f66c64ad7ef01eb",
+    "full_rom_sha1": "4df47eccee4b4060a6063e4f156dddc8918dfb64",
+    "last_successful_full_rom_sha1": "4df47eccee4b4060a6063e4f156dddc8918dfb64",
     "full_rom_rebuild_blocker": null,
     "changed_narc_identity": {
       "matched_members": 6430,
@@ -632,13 +632,14 @@
       "percent": 71.16,
       "mismatched_members": 62
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-route208-aaron-movement.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-route208-aaron-movement.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route208-aaron-movement.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-route208-aaron-command-align.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-route208-aaron-command-align.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route208-aaron-command-align.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "The source reconstructs the target approach/departure movement branches and post-loss recovery, but script member 111 is not byte-identical.",
+      "Aligned Aaron script commands and position-dependent movement paths with the reference; entry offsets still match.",
+      "Script member 111 is still byte-different (768 rebuilt bytes, 903 differing bytes).",
       "Changed-NARC identity is not an overall game completion percentage or whole-ROM identity."
     ]
   },
@@ -4205,8 +4206,8 @@
     "map": "route_208_gate_to_hearthome_city",
     "script_archive_member": 111,
     "target_bytes": 1212,
-    "rebuilt_bytes": 772,
-    "differing_bytes": 992,
+    "rebuilt_bytes": 768,
+    "differing_bytes": 903,
     "target_entry_offsets": [
       18,
       37,
@@ -4225,6 +4226,6 @@
     "member_exact": false,
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "build_sha1": "5a441f0e8aa259f9a8f707e19f66c64ad7ef01eb"
+    "build_sha1": "4df47eccee4b4060a6063e4f156dddc8918dfb64"
   }
 }

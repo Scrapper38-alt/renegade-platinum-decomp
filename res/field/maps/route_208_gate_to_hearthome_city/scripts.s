@@ -22,12 +22,12 @@ Route208GateToHearthomeCity_Clefairy:
     End
 
 Route208GateToHearthomeCity_AaronCoordinate:
-    PlaySE SE_CONFIRM_sseq_3
     LockAll
+    BufferPlayerName 0
     RemoveObject LOCALID_AARON
     SetObjectEventPos LOCALID_AARON, 1, 7
     PlaySE 0x0603
-    ShowObject LOCALID_AARON
+    AddObject LOCALID_AARON
     WaitSE 0x0603
     LockObject LOCALID_AARON
     GetPlayerMapPos VAR_0x8004, VAR_0x8005
@@ -70,7 +70,6 @@ Route208GateToHearthomeCity_AaronApproachComplete:
     HealParty
     FadeScreen 6, 1, 1, 0
     WaitFadeScreen
-    BufferPlayerName 0
     Message Route208GateToHearthomeCity_Text_Imported_009
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, Route208GateToHearthomeCity_AaronBattle

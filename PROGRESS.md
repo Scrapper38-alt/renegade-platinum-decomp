@@ -2104,3 +2104,11 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Frischer geänderter-NARC-Audit: **6.443/6.492 (99,25 %)** exakt; 49 vergleichbare Member weichen ab, 32 ungültige Zielmember sind ausgeschlossen. Geänderte Scripts: **166/215 (77,21 %)** exakt. Das sind Byteidentitätsquoten der geprüften Archivdaten, keine Gesamtquote der Renegade-Umsetzung.
 - Gesamt-ROM ist nicht byteidentisch: 20 benannte Pfade und 304 FAT-Einträge weichen ab; ARM7 stimmt, ARM9/Overlays weichen ab, Ziel US Rev 1 gegen Build US Rev 0. Laufzeit- und Save-Tests bleiben offen.
 - Audits: `.toolchain/tmp/script-audit-route205-exact.json`, `.toolchain/tmp/narc-coverage-route205-exact.json`, `.toolchain/tmp/current-vs-renegade-route205-exact.json`.
+
+
+## Route 210 Nord: Rivale, Schwester und Honigbaum bytegenau rekonstruiert (2026-12-14)
+
+- Script-NARC-Member 449 stimmt **1.324/1.324 Byte** mit dem Ziel überein; alle sechs Entry-Offsets `[26, 45, 68, 91, 147, 333]` stimmen. Nativ rekonstruiert sind die Heilsequenz der Schwester, das Auftauchen und die positionabhängigen Bewegungen des Gegenparts, Dawn-/Lucas-Trainerteams 963–968 samt Starterauswahl, Rückzug/Progressionsflags und die zehnteilige Honigbaum-Verteilung.
+- Vollbuild US Rev 0 erfolgreich; SHA-1 `bc86ee7b18699db65bf49804da13adeb146d1736`. Geänderte NARC-Member: **6.444/6.492 (99,26 %)** byteidentisch. Geänderte Scripts: **167/215 (77,67 %)** byteidentisch. Das sind Payload-Byteidentitätsquoten, keine Gesamtquote der Renegade-Umsetzung.
+- 48 vergleichbare NARC-Member weichen noch ab; 32 ungültige Zielmember sind ausgeschlossen. Gesamt-ROM nicht byteidentisch: 20 benannte Pfade und 304 FAT-Einträge abweichend, ARM7 identisch, ARM9/Overlays abweichend; Ziel US Rev 1, Build US Rev 0. Laufzeit-, Hardware- und Save-Kompatibilitätstests bleiben offen.
+- Audits: `.toolchain/tmp/script-audit-route210-exact.json`, `.toolchain/tmp/narc-coverage-route210-exact.json`, `.toolchain/tmp/current-vs-renegade-route210-exact.json`.

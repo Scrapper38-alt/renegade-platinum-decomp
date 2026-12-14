@@ -40,52 +40,52 @@
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "route_208_gate_script_exact; full_rom_build_success; runtime_and_save_validation_pending",
-    "source": "res/field/maps/route_208_gate_to_hearthome_city/scripts.s",
+    "status": "route_210_north_script_exact; full_rom_build_success; runtime_and_save_validation_pending",
+    "source": "res/field/maps/route_210_north/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full build succeeds. Route 208 Gate script member 111 is byte-identical with target entry offsets aligned. Distortion World B7F member 388 and Route 211 East member 452 remain exact.",
+    "build_result": "Full build succeeds. Route 210 North script member 449 matches target byte-for-byte, including all six entry offsets. Runtime and save compatibility remain untested.",
     "last_assembled_snapshot": {
-      "script_member": 388,
-      "target_bytes": 1032,
-      "assembled_bytes": 1032,
+      "script_member": 449,
+      "target_bytes": 1324,
+      "assembled_bytes": 1324,
       "differing_bytes": 0,
-      "common_prefix_bytes": 1032,
+      "common_prefix_bytes": 1324,
       "target_entry_offsets": [
         26,
-        30,
+        45,
         68,
-        114,
-        153,
-        283
+        91,
+        147,
+        333
       ],
       "assembled_entry_offsets": [
         26,
-        30,
+        45,
         68,
-        114,
-        153,
-        283
+        91,
+        147,
+        333
       ],
-      "behavior": "Reconstructed Cyrus battle and departure, player-position-dependent Cynthia dialogue and movement, full-party healing, Giratina approach, and one-Pokémon refusal; aligned all shared movement routines and the target end marker.",
+      "behavior": "Reconstructed the nurse healing sequence, counterpart reveal, player-position-dependent approach and retreat, gender/starter-based rival teams, progression flags, and Honey Tree species distribution.",
       "member_payload_byte_identical": true
     },
     "latest_measured_payload_identity": {
-      "matched_members": 6440,
+      "matched_members": 6444,
       "comparable_members": 6492,
-      "percent": 99.2,
-      "matched_script_members": 163,
+      "percent": 99.26,
+      "matched_script_members": 167,
       "comparable_script_members": 215,
-      "script_percent": 75.81,
-      "mismatched_changed_narc_members": 52,
+      "script_percent": 77.67,
+      "mismatched_changed_narc_members": 48,
       "note": "Byte identity among comparable changed NARC payloads only; not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-route208-exact.json",
-      ".toolchain/tmp/narc-coverage-route208-exact.json",
-      ".toolchain/tmp/current-vs-renegade-route208-exact.json"
+      ".toolchain/tmp/script-audit-route210-exact.json",
+      ".toolchain/tmp/narc-coverage-route210-exact.json",
+      ".toolchain/tmp/current-vs-renegade-route210-exact.json"
     ],
-    "last_successful_full_rom_sha1": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
-    "full_rom_sha1_current_source": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
+    "last_successful_full_rom_sha1": "bc86ee7b18699db65bf49804da13adeb146d1736",
+    "full_rom_sha1_current_source": "bc86ee7b18699db65bf49804da13adeb146d1736",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -538,16 +538,16 @@
       "rebuilt": 0
     },
     "narc_comparison": {
-      "matched_members": 6440,
+      "matched_members": 6444,
       "comparable_valid_target_changed_members": 6492,
-      "mismatched_members": 52,
+      "mismatched_members": 48,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh full-ROM extraction after exact Route 208 Gate script member 111 reconstruction; NARC payload identity only.",
+      "note": "Fresh full-ROM extraction after exact Route 210 North script member 449 reconstruction; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
+    "rom_sha1": "bc86ee7b18699db65bf49804da13adeb146d1736",
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -567,13 +567,13 @@
       "rebuilt_container_sha256": "25e550e18a4aad76fe19e89b95423b0af9d564263f912068cb43dba2727e108f",
       "container_byte_identical": false
     },
-    "matched_members": 6440,
-    "mismatched_members": 52,
-    "whole_rom_audit": ".toolchain/tmp/current-vs-renegade-route208-exact.json"
+    "matched_members": 6444,
+    "mismatched_members": 48,
+    "whole_rom_audit": ".toolchain/tmp/current-vs-renegade-route210-exact.json"
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
+    "rom_sha1": "bc86ee7b18699db65bf49804da13adeb146d1736",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -585,68 +585,72 @@
     "build_revision": "US Rev 0",
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6440,
-    "mismatched_members": 52,
-    "percent": 99.2,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-route208-exact.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-route208-exact.json",
+    "matched_members": 6444,
+    "mismatched_members": 48,
+    "percent": 99.26,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-route210-exact.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-route210-exact.json",
     "note": "Percent is byte identity among valid target-changed NARC payloads only. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
     "definition": "Exact byte identity among comparable NARC members changed by the target patch; not overall implementation completion or whole-ROM identity.",
-    "matched_members": 6443,
+    "matched_members": 6444,
     "comparable_members": 6492,
-    "percent": 99.25,
-    "exact_changed_script_members": 166,
+    "percent": 99.26,
+    "exact_changed_script_members": 167,
     "comparable_changed_script_members": 215,
-    "script_percent": 77.21,
+    "script_percent": 77.67,
     "excluded_invalid_target_narc_members": 32,
-    "remaining_comparable_narc_mismatches": 49,
-    "latest_narc_audit": ".toolchain/tmp/narc-coverage-route205-exact.json",
-    "latest_script_audit": ".toolchain/tmp/script-audit-route205-exact.json"
+    "remaining_comparable_narc_mismatches": 48,
+    "latest_narc_audit": ".toolchain/tmp/narc-coverage-route210-exact.json",
+    "latest_script_audit": ".toolchain/tmp/script-audit-route210-exact.json"
   },
   "latest_source_batch": {
-    "name": "Route 208 Gate Aaron script byte-exact reconstruction",
+    "name": "Route 210 North rival, nurse, and Honey Tree scripts byte-exact reconstruction",
     "source_files": [
-      "res/field/maps/route_208_gate_to_hearthome_city/scripts.s"
+      "res/field/maps/route_210_north/scripts.s"
     ],
-    "script_archive_member": 111,
-    "target_member_bytes": 1212,
-    "rebuilt_member_bytes": 1212,
+    "script_archive_member": 449,
+    "target_member_bytes": 1324,
+    "rebuilt_member_bytes": 1324,
     "differing_bytes": 0,
-    "common_prefix_bytes": 1212,
+    "common_prefix_bytes": 1324,
     "target_entry_offsets": [
-      18,
-      37,
-      56,
-      87
+      26,
+      45,
+      68,
+      91,
+      147,
+      333
     ],
     "rebuilt_entry_offsets": [
-      18,
-      37,
-      56,
-      87
+      26,
+      45,
+      68,
+      91,
+      147,
+      333
     ],
     "member_payload_byte_identical": true,
-    "behavior": "Reconstructed the target legacy passage, live position-specific approach and departure handlers, confirmation loop, battle recovery and TM81 x99 reward using native script commands and movement records.",
+    "behavior": "Reconstructed target nurse healing presentation, counterpart reveal/position-dependent movement and Dawn/Lucas branches with trainer IDs 963-968, post-battle retreat and progression flags, plus the 10-roll Honey Tree encounter distribution using native scripts and movement macros.",
     "full_rom_build": true,
-    "full_rom_sha1": "853dcdb314dec0fa49ce1a0ac7418259dbe2e79b",
+    "full_rom_sha1": "bc86ee7b18699db65bf49804da13adeb146d1736",
     "changed_narc_identity": {
-      "matched_members": 6440,
+      "matched_members": 6444,
       "comparable_members": 6492,
-      "percent": 99.2,
-      "mismatched_members": 52,
+      "percent": 99.26,
+      "mismatched_members": 48,
       "unavailable_target_indices_excluded": 32
     },
     "script_archive_identity": {
-      "matched_members": 163,
+      "matched_members": 167,
       "comparable_target_changed_members": 215,
-      "percent": 75.81,
-      "mismatched_members": 52
+      "percent": 77.67,
+      "mismatched_members": 48
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-route208-exact.json",
-    "script_diagnostics": ".toolchain/tmp/script-audit-route208-exact.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route208-exact.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-route210-exact.json",
+    "script_diagnostics": ".toolchain/tmp/script-audit-route210-exact.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route210-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
   },
@@ -1135,13 +1139,13 @@
   },
   "latest_narc_audit": {
     "scope": "byte identity among comparable changed NARC payloads only",
-    "matched_members": 6442,
+    "matched_members": 6444,
     "compared_members": 6492,
-    "percent": 99.23,
-    "mismatched_members": 50,
+    "percent": 99.26,
+    "mismatched_members": 48,
     "unavailable_target_indices_excluded": 32,
-    "audit": ".toolchain/tmp/narc-coverage-pokecenter-shared.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-pokecenter-shared.json"
+    "audit": ".toolchain/tmp/narc-coverage-route210-exact.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route210-exact.json"
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",

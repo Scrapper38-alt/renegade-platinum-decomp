@@ -1448,3 +1448,7 @@ Fresh comparable changed-NARC identity remains **6,446/6,492 (99.29%)** and exac
 Script NARC member 329 now matches the target byte-for-byte (**1,352/1,352 bytes**) with all ten entry offsets aligned. Full US Rev 0 build succeeded (SHA-1 `756856528284f866f25cc33ae0dee535d31600f9`); runtime and save behavior remain untested.
 
 Fresh comparable changed-NARC identity is **6,447/6,492 (99.31%)**; exact changed-script identity is **170/215 (79.07%)**. Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM7 matches, ARM9 and overlays differ, and build revision is US Rev 0 versus target US Rev 1. Audits: `.toolchain/tmp/script-audit-iron-v5.json`, `.toolchain/tmp/narc-coverage-iron-exact.json`, `.toolchain/tmp/current-vs-renegade-iron-exact.json`.
+
+## Sandgem Town: Script-Member exakt (2026-12-15)
+
+Member 1059 ist **2.284/2.284 Byte** identisch, einschließlich aller zwölf Entry-Offsets. Der vollständige Build `build/pokeplatinum.us.nds` wurde erstellt (SHA-1 `05ba54ac86a2f14a52ecf6dbbc3286a112630c78`). Der Audit zählt **171/215 (79,53 %) Scripts** und **6.447/6.492 (99,31 %) vergleichbare geänderte NARC-Member** byteidentisch. Die ROM selbst ist nicht byteidentisch: Ziel Rev 1, Build Rev 0; 20 benannte Pfade/304 FAT-Einträge abweichend, ARM7 identisch, ARM9/Overlays abweichend. Laufzeit und Saves nicht getestet. Berichte: `.toolchain/tmp/script-audit-sandgem-v6.json`, `.toolchain/tmp/narc-coverage-sandgem-exact.json`, `.toolchain/tmp/current-vs-renegade-sandgem-exact.json`.

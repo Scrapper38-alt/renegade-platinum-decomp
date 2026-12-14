@@ -139,7 +139,6 @@ SandgemTown_CounterpartWalkToPlayerZ848:
     ApplyMovement LOCALID_PLAYER, SandgemTown_Movement_PlayerFaceCounterpartZ848
     WaitMovement
     GoTo SandgemTown_TheProfessorIsWaiting
-    End
 SandgemTown_DawnIDidntKnowProfessorHadTMs:
     GoTo SandgemTown_CounterpartWillShowYouAround
 SandgemTown_LucasWellIllBeProfessorHadTMs:
@@ -291,15 +290,6 @@ SandgemTown_RivalExitLab:
     GoToIfEq VAR_RESULT, GENDER_MALE, SandgemTown_DawnLetsGoInside
     GoToIfEq VAR_RESULT, GENDER_FEMALE, SandgemTown_LucasLetsGoIn
     End
-SandgemTown_DawnLetsGoInside:
-    BufferCounterpartName 0
-    Message SandgemTown_Text_DawnLetsGoInside
-    GoTo SandgemTown_EnterPokemonResearchLab
-    End
-SandgemTown_LucasLetsGoIn:
-    BufferCounterpartName 0
-    Message SandgemTown_Text_LucasLetsGoIn
-    GoTo SandgemTown_EnterPokemonResearchLab
 SandgemTown_LetYourFamilyKnow:
     CloseMessage
     ApplyMovement LOCALID_COUNTERPART, SandgemTown_Movement_CounterpartFacePlayerWest
@@ -311,6 +301,14 @@ SandgemTown_LetYourFamilyKnow:
     GoToIfEq VAR_RESULT, GENDER_MALE, SandgemTown_DawnLetYourFamilyKnow
     GoToIfEq VAR_RESULT, GENDER_FEMALE, SandgemTown_LucasLetYourFamilyKnow
     End
+SandgemTown_DawnLetsGoInside:
+    BufferCounterpartName 0
+    Message SandgemTown_Text_DawnLetsGoInside
+    GoTo SandgemTown_EnterPokemonResearchLab
+SandgemTown_LucasLetsGoIn:
+    BufferCounterpartName 0
+    Message SandgemTown_Text_LucasLetsGoIn
+    GoTo SandgemTown_EnterPokemonResearchLab
 SandgemTown_DawnLetYourFamilyKnow:
     BufferPlayerName 1
     Message SandgemTown_Text_DawnLetYourFamilyKnow

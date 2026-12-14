@@ -2149,3 +2149,10 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Neue Vergleichsquoten: geänderte NARC-Member **6.447/6.492 (99,31 %)**; geänderte Scripts **170/215 (79,07 %)**. Das sind gezählte Byte-Identitätsquoten, keine Gesamtumsetzungsquote.
 - Vollständiger US-Rev-0-Build erfolgreich; SHA-1 `756856528284f866f25cc33ae0dee535d31600f9`. ROM-Vergleich: 20 geänderte Pfade/304 FAT-Einträge; ARM7 gleich, ARM9 und Overlays verschieden. Laufzeit- und Speicherstandtests offen.
 - Audits: `.toolchain/tmp/script-audit-iron-v5.json`, `.toolchain/tmp/narc-coverage-iron-exact.json`, `.toolchain/tmp/current-vs-renegade-iron-exact.json`.
+
+## Sandgem Town: Script-Member bytegenau rekonstruiert (2026-12-15)
+
+- Script-NARC-Member 1059 stimmt jetzt **2.284/2.284 Byte** mit dem Ziel überein; alle zwölf Einstiegsoffsets `[50, 95, 193, 360, 379, 398, 417, 436, 459, 482, 508, 531]` passen. Der Ablauf vergibt Poké Radar ×1 und Repel ×10 und bildet die Dialog-, Helper- und Sprungzielreihenfolge des Ziels nach.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `05ba54ac86a2f14a52ecf6dbbc3286a112630c78`. Exakte geänderte Scripts: **171/215 (79,53 %)**; vergleichbare geänderte NARC-Member: **6.447/6.492 (99,31 %)**. Die Quoten messen Byteidentität der jeweiligen Payloads, keine Gesamtumsetzung.
+- Gesamt-ROM bleibt verschieden: 20 benannte Pfade und 304 FAT-Einträge weichen ab; ARM7 stimmt, ARM9 und Overlays weichen ab; Referenz US Rev 1, Build US Rev 0. Laufzeit- und Speicherstandtests offen.
+- Audits: `.toolchain/tmp/script-audit-sandgem-v6.json`, `.toolchain/tmp/narc-coverage-sandgem-exact.json`, `.toolchain/tmp/current-vs-renegade-sandgem-exact.json`.

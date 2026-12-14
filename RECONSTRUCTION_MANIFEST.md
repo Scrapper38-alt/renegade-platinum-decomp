@@ -1297,3 +1297,7 @@ Iron Island member 329 now places the Riley gift and nurse-heal blocks at the ta
 ## Iron Island B2F left room byte-exact follow-up
 
 Script NARC member 329 matches the target byte-for-byte (**1,352/1,352 bytes**) with all ten entry offsets aligned. The native source reproduces the Riley egg path, dialogue branches, nurse healing event, and target movement/helper layout. Runtime behavior remains untested. Latest comparable changed-NARC identity is **6,447/6,492 (99.31%)** and exact changed-script identity **170/215 (79.07%)**. See `.toolchain/tmp/script-audit-iron-v5.json`, `.toolchain/tmp/narc-coverage-iron-exact.json`, and `.toolchain/tmp/current-vs-renegade-iron-exact.json`.
+
+## Sandgem Town: Script-Member 1059 bytegenau
+
+Ziel und Build stimmen bei Member 1059 mit 2.284 Byte und zwölf identischen Einstiegsoffsets überein. Vollbuild SHA-1 `05ba54ac86a2f14a52ecf6dbbc3286a112630c78`; exakte Script-Member 171/215 (79,53 %), vergleichbare geänderte NARC-Member 6.447/6.492 (99,31 %). Gesamt-ROM nicht byteidentisch; Laufzeit- und Speicherstandtests offen. Siehe `.toolchain/tmp/script-audit-sandgem-v6.json`, `.toolchain/tmp/narc-coverage-sandgem-exact.json`, `.toolchain/tmp/current-vs-renegade-sandgem-exact.json`.

@@ -147,7 +147,6 @@ IronIslandB2FLeftRoom_Riley:
     BufferPlayerName 0
     Message IronIslandB2FLeftRoom_Text_IdAgree
     GoTo IronIslandB2FLeftRoom_RileyEnd
-    End
 
 IronIslandB2FLeftRoom_NurseUnused:
     PlaySE SE_CONFIRM_sseq_3
@@ -255,13 +254,6 @@ IronIslandB2FLeftRoom_TryGiveEgg:
     ReleaseAll
     End
 
-IronIslandB2FLeftRoom_WhatsGoingOnHere:
-    Message IronIslandB2FLeftRoom_Text_WhatsGoingOnHere
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 IronIslandB2FLeftRoom_LetsMeetAgain:
     Message IronIslandB2FLeftRoom_Text_LetsMeetAgain
     WaitButton
@@ -269,20 +261,24 @@ IronIslandB2FLeftRoom_LetsMeetAgain:
     ReleaseAll
     End
 
-IronIslandB2FLeftRoom_SteelOresPlayedOut:
-    Message IronIslandB2FLeftRoom_Text_SteelOresPlayedOut
-    GoTo IronIslandB2FLeftRoom_RileyEnd
-    End
-
-IronIslandB2FLeftRoom_HaveYouMetByron:
-    Message IronIslandB2FLeftRoom_Text_HaveYouMetByron
-    GoTo IronIslandB2FLeftRoom_RileyEnd
+IronIslandB2FLeftRoom_WhatsGoingOnHere:
+    Message IronIslandB2FLeftRoom_Text_WhatsGoingOnHere
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 IronIslandB2FLeftRoom_ImagineSteelVsSteel:
     Message IronIslandB2FLeftRoom_Text_ImagineSteelVsSteel
     GoTo IronIslandB2FLeftRoom_RileyEnd
-    End
+
+IronIslandB2FLeftRoom_HaveYouMetByron:
+    Message IronIslandB2FLeftRoom_Text_HaveYouMetByron
+    GoTo IronIslandB2FLeftRoom_RileyEnd
+
+IronIslandB2FLeftRoom_SteelOresPlayedOut:
+    Message IronIslandB2FLeftRoom_Text_SteelOresPlayedOut
+    GoTo IronIslandB2FLeftRoom_RileyEnd
 
 IronIslandB2FLeftRoom_RileyEnd:
     AddVar VAR_FOLLOWER_RILEY_TIMES_TALKED, 1
@@ -291,20 +287,18 @@ IronIslandB2FLeftRoom_RileyEnd:
     ReleaseAll
     End
 
+IronIslandB2FLeftRoom_SetRileyPositionAtExit:
+    SetObjectEventPos LOCALID_RILEY, 19, 41
+    SetObjectEventMovementType LOCALID_RILEY, MOVEMENT_TYPE_LOOK_EAST
+    SetObjectEventDir LOCALID_RILEY, DIR_EAST
+    End
+
 IronIslandB2FLeftRoom_WouldYouTakeEgg:
-    Message IronIslandB2FLeftRoom_Text_Imported_023
-    SetVar VAR_0x8004, ITEM_HM04
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_AddItemQuantity
-    SetFlag FLAG_HIDE_IRON_ISLAND_B2F_LEFT_ROOM_RILEY
-    SetFlag FLAG_RECEIVED_RIOLU_EGG_FROM_RILEY
-    SetFlag FLAG_DEFEATED_TRAINER_ELITE_FOUR_BERTHA_REMATCH
-    ClearFlag FLAG_COULD_NOT_RECEIVE_RIOLU_EGG
-    SetVar VAR_IRON_ISLAND_B2F_LEFT_ROOM_FOLLOWER_RILEY_STATE, 2
-    Message IronIslandB2FLeftRoom_Text_Imported_024
-    WaitButton
-    CloseMessage
-    Return
+    Message IronIslandB2FLeftRoom_Text_WouldYouTakeEgg
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, IronIslandB2FLeftRoom_AcceptedEgg
+    GoToIfEq VAR_RESULT, MENU_NO, IronIslandB2FLeftRoom_RefusedEgg
+    End
 
 IronIslandB2FLeftRoom_AcceptedEgg:
     GetPartyCount VAR_RESULT
@@ -321,6 +315,10 @@ IronIslandB2FLeftRoom_AcceptedEgg:
     CloseMessage
     Return
 
+IronIslandB2FLeftRoom_RefusedEgg:
+    Message IronIslandB2FLeftRoom_Text_AcceptItAsToken
+    GoTo IronIslandB2FLeftRoom_WouldYouTakeEgg
+
 IronIslandB2FLeftRoom_NoRoomToTakeEgg:
     SetFlag FLAG_COULD_NOT_RECEIVE_RIOLU_EGG
     SetVar VAR_IRON_ISLAND_B2F_LEFT_ROOM_FOLLOWER_RILEY_STATE, 2
@@ -329,30 +327,9 @@ IronIslandB2FLeftRoom_NoRoomToTakeEgg:
     CloseMessage
     Return
 
-IronIslandB2FLeftRoom_RefusedEgg:
-    Message IronIslandB2FLeftRoom_Text_AcceptItAsToken
-    GoTo IronIslandB2FLeftRoom_WouldYouTakeEgg
-    End
-
 IronIslandB2FLeftRoom_SetFlagReceivedEgg:
     SetFlag FLAG_RECEIVED_RIOLU_EGG_FROM_RILEY
     SetVar VAR_IRON_ISLAND_B2F_LEFT_ROOM_FOLLOWER_RILEY_STATE, 2
-    Return
-
-IronIslandB2FLeftRoom_SetRileyPositionAtExit:
-    SetObjectEventPos LOCALID_RILEY, 19, 41
-    SetObjectEventMovementType LOCALID_RILEY, MOVEMENT_TYPE_LOOK_EAST
-    SetObjectEventDir LOCALID_RILEY, DIR_EAST
-    End
-
-IronIslandB2FLeftRoom_Unused:
-    ApplyMovement LOCALID_RILEY, IronIslandB2FLeftRoom_Movement_Unused6
-    WaitMovement
-    Return
-
-IronIslandB2FLeftRoom_Unused2:
-    ApplyMovement LOCALID_RILEY, IronIslandB2FLeftRoom_Movement_Unused7
-    WaitMovement
     Return
 
     .balign 4, 0
@@ -365,8 +342,29 @@ IronIslandB2FLeftRoom_Movement_RileyFaceEast:
     FaceEast
     EndMovement
 
-IronIslandB2FLeftRoom_Movement_Unused:
-    WalkNormalWest
+    .balign 4, 0
+IronIslandB2FLeftRoom_Movement_GruntMWestWalkOnSpotEast:
+    WalkOnSpotNormalEast
+    EndMovement
+
+    .balign 4, 0
+IronIslandB2FLeftRoom_Movement_GruntMEastWalkOnSpotEast:
+    WalkOnSpotNormalEast
+    EndMovement
+
+    .balign 4, 0
+IronIslandB2FLeftRoom_Movement_RileyWalkOnSpotWest:
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
+IronIslandB2FLeftRoom_Movement_GruntMEastWalkOnSpotSouth:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+IronIslandB2FLeftRoom_Movement_GruntMEastWalkOnSpotNorth:
+    WalkOnSpotNormalNorth
     EndMovement
 
     .balign 4, 0
@@ -396,92 +394,10 @@ IronIslandB2FLeftRoom_Movement_RileyWalkBackZ3:
     EndMovement
 
     .balign 4, 0
-IronIslandB2FLeftRoom_Movement_GruntMWestWalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-IronIslandB2FLeftRoom_Movement_GruntMEastWalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-IronIslandB2FLeftRoom_Movement_GruntMEastWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-IronIslandB2FLeftRoom_Movement_GruntMEastWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-IronIslandB2FLeftRoom_Movement_Unused2:
-    WalkNormalWest
-    WalkOnSpotNormalEast
-    EndMovement
-
-IronIslandB2FLeftRoom_Movement_Unused3:
-    WalkNormalNorth
-    WalkOnSpotNormalWest
-    EndMovement
-
-IronIslandB2FLeftRoom_Movement_Unused4:
-    WalkOnSpotNormalNorth
-    Delay8 2
-    WalkOnSpotNormalWest
-    EndMovement
-
-IronIslandB2FLeftRoom_Movement_Unused5:
-    WalkNormalNorth
-    EndMovement
-
-    .balign 4, 0
 IronIslandB2FLeftRoom_Movement_RileyWalkToGruntMSouth:
     WalkOnSpotNormalWest
     WalkNormalSouth
     WalkNormalWest 2
-    EndMovement
-
-    .balign 4, 0
-IronIslandB2FLeftRoom_Movement_RileyWalkToGruntMNorth:
-    WalkOnSpotNormalWest
-    WalkNormalNorth
-    WalkNormalWest 2
-    EndMovement
-
-IronIslandB2FLeftRoom_Movement_Unused6:
-    WalkNormalSouth
-    WalkNormalWest
-    EndMovement
-
-IronIslandB2FLeftRoom_Movement_Unused7:
-    WalkNormalNorth
-    WalkNormalWest
-    EndMovement
-
-    .balign 4, 0
-IronIslandB2FLeftRoom_Movement_RileyWalkOnSpotWest:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-IronIslandB2FLeftRoom_Movement_RileyWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-IronIslandB2FLeftRoom_Movement_RileyWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-IronIslandB2FLeftRoom_Movement_PlayerWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-IronIslandB2FLeftRoom_Movement_PlayerWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
     EndMovement
 
     .balign 4, 0
@@ -494,12 +410,39 @@ IronIslandB2FLeftRoom_Movement_PlayerWalkToGruntMNorth:
     EndMovement
 
     .balign 4, 0
+IronIslandB2FLeftRoom_Movement_RileyWalkToGruntMNorth:
+    WalkOnSpotNormalWest
+    WalkNormalNorth
+    WalkNormalWest 2
+    EndMovement
+
+    .balign 4, 0
 IronIslandB2FLeftRoom_Movement_PlayerWalkToGruntMSouth:
     Delay8 2
     WalkOnSpotNormalNorth
     Delay8
     Delay2
     WalkNormalWest
+    EndMovement
+
+    .balign 4, 0
+IronIslandB2FLeftRoom_Movement_RileyWalkOnSpotNorth:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
+IronIslandB2FLeftRoom_Movement_PlayerWalkOnSpotSouth:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+IronIslandB2FLeftRoom_Movement_RileyWalkOnSpotSouth:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+IronIslandB2FLeftRoom_Movement_PlayerWalkOnSpotNorth:
+    WalkOnSpotNormalNorth
     EndMovement
 
     .balign 4, 0

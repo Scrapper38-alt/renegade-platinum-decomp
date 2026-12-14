@@ -2142,3 +2142,10 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Snowpoint City West House erhält den zweiten Ziel-Einstieg samt `End`-Stub. Der Shop-Inhalt ist weiterhin deutlich abweichend (473 Zielbyte gegenüber 1.380 Buildbyte); Member 180 ist nicht byteidentisch.
 - Gesamtquoten unverändert: geänderte NARC-Member **6.446/6.492 (99,29 %)**, geänderte Scripts **169/215 (78,60 %)**. Vollständiger Build erfolgreich; SHA-1 `63e7e73459f44b0be90085496c96b55292c5dce9`.
 - ROM-Vergleich weiterhin 20 geänderte Pfade/304 FAT-Einträge; ARM7 gleich, ARM9 und Overlays verschieden. Laufzeit- und Speicherstandtests offen. Audits: `.toolchain/tmp/script-audit-iron-snowpoint-v2.json`, `.toolchain/tmp/narc-coverage-iron-snowpoint-v2.json`, `.toolchain/tmp/current-vs-renegade-iron-snowpoint-v2.json`.
+
+## Iron Island B2F links bytegenau abgeschlossen (2026-12-14)
+
+- Script-NARC-Member 329 ist **1.352/1.352 Byte** byteidentisch; alle zehn Einstiegsoffsets stimmen. Riley-Ei-Geschenk, Gesprächsoptionen, Nurse-Heilung, Helper- und Bewegungsdaten entsprechen dem Zielmember.
+- Neue Vergleichsquoten: geänderte NARC-Member **6.447/6.492 (99,31 %)**; geänderte Scripts **170/215 (79,07 %)**. Das sind gezählte Byte-Identitätsquoten, keine Gesamtumsetzungsquote.
+- Vollständiger US-Rev-0-Build erfolgreich; SHA-1 `756856528284f866f25cc33ae0dee535d31600f9`. ROM-Vergleich: 20 geänderte Pfade/304 FAT-Einträge; ARM7 gleich, ARM9 und Overlays verschieden. Laufzeit- und Speicherstandtests offen.
+- Audits: `.toolchain/tmp/script-audit-iron-v5.json`, `.toolchain/tmp/narc-coverage-iron-exact.json`, `.toolchain/tmp/current-vs-renegade-iron-exact.json`.

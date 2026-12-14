@@ -1292,3 +1292,8 @@ Script member 1059 has all twelve target entry offsets. The source now grants Po
 ## Iron Island B2F left room and Snowpoint West House script updates
 
 Iron Island member 329 now places the Riley gift and nurse-heal blocks at the target positions. Nine of ten entry offsets match; Nurse is at 678 rather than 676. The member remains different (1,480 rebuilt bytes, 1,352 target bytes, 610 differing bytes). Snowpoint member 180 has a second entry with an `End` stub, but its rebuilt offsets `[12, 10]` do not match target `[10, 29]`, and the shop payload remains different (1,380 versus 473 bytes). Runtime behavior remains untested. Latest exact changed-script identity is **169/215 (78.60%)** and comparable changed-NARC identity is **6,446/6,492 (99.29%)**. See `.toolchain/tmp/script-audit-iron-snowpoint-v2.json`, `.toolchain/tmp/narc-coverage-iron-snowpoint-v2.json`, and `.toolchain/tmp/current-vs-renegade-iron-snowpoint-v2.json`.
+
+
+## Iron Island B2F left room byte-exact follow-up
+
+Script NARC member 329 matches the target byte-for-byte (**1,352/1,352 bytes**) with all ten entry offsets aligned. The native source reproduces the Riley egg path, dialogue branches, nurse healing event, and target movement/helper layout. Runtime behavior remains untested. Latest comparable changed-NARC identity is **6,447/6,492 (99.31%)** and exact changed-script identity **170/215 (79.07%)**. See `.toolchain/tmp/script-audit-iron-v5.json`, `.toolchain/tmp/narc-coverage-iron-exact.json`, and `.toolchain/tmp/current-vs-renegade-iron-exact.json`.

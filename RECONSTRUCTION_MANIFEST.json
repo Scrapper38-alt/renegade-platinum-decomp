@@ -538,29 +538,29 @@
       "rebuilt": 0
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "63e7e73459f44b0be90085496c96b55292c5dce9",
-    "matched_members": 6446,
-    "mismatched_members": 46,
+    "rom_sha1": "756856528284f866f25cc33ae0dee535d31600f9",
+    "matched_members": 6447,
+    "mismatched_members": 45,
     "narc_comparison": {
       "target_changed_members": 6524,
       "target_valid_changed_members": 6492,
       "comparable_members": 6492,
-      "matched_members": 6446,
-      "mismatched_members": 46,
+      "matched_members": 6447,
+      "mismatched_members": 45,
       "excluded_unavailable_target_members": 32,
       "excluded_unavailable_rebuilt_members": 0,
-      "percent": 99.29,
+      "percent": 99.31,
       "comparable_valid_target_changed_members": 6492,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh full-ROM extraction after Iron Island and Snowpoint script updates; NARC payload identity only.",
+      "note": "Fresh full-ROM extraction after byte-exact Iron Island B2F left room script member 329 reconstruction; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
-    "whole_rom_audit": ".toolchain/tmp/current-vs-renegade-iron-snowpoint-v2.json"
+    "whole_rom_audit": ".toolchain/tmp/current-vs-renegade-iron-exact.json"
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "63e7e73459f44b0be90085496c96b55292c5dce9",
+    "rom_sha1": "756856528284f866f25cc33ae0dee535d31600f9",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -572,51 +572,76 @@
     "build_revision": "US Rev 0",
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6446,
-    "mismatched_members": 46,
-    "percent": 99.29,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-iron-snowpoint-v2.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-iron-snowpoint-v2.json",
+    "matched_members": 6447,
+    "mismatched_members": 45,
+    "percent": 99.31,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-iron-exact.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-iron-exact.json",
     "note": "Percent is byte identity among valid target-changed NARC payloads only; not overall implementation completion. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
     "definition": "Exact byte identity among comparable NARC members changed by the target patch; not overall implementation completion or whole-ROM identity.",
-    "matched_members": 6446,
+    "matched_members": 6447,
     "comparable_members": 6492,
-    "percent": 99.29,
-    "exact_changed_script_members": 169,
+    "percent": 99.31,
+    "exact_changed_script_members": 170,
     "comparable_changed_script_members": 215,
-    "script_percent": 78.6,
+    "script_percent": 79.07,
     "excluded_invalid_target_narc_members": 32,
-    "remaining_comparable_narc_mismatches": 46,
-    "latest_narc_audit": ".toolchain/tmp/narc-coverage-iron-snowpoint-v2.json",
-    "latest_script_audit": ".toolchain/tmp/script-audit-iron-snowpoint-v2.json"
+    "remaining_comparable_narc_mismatches": 45,
+    "latest_narc_audit": ".toolchain/tmp/narc-coverage-iron-exact.json",
+    "latest_script_audit": ".toolchain/tmp/script-audit-iron-v5.json"
   },
   "latest_source_batch": {
-    "name": "Iron Island B2F and Snowpoint West House script updates",
-    "source_files": [
-      "res/field/maps/iron_island_b2f_left_room/scripts.s",
-      "res/field/maps/snowpoint_city_west_house/scripts.s"
+    "name": "Iron Island B2F left room byte-exact script reconstruction",
+    "source_file": "res/field/maps/iron_island_b2f_left_room/scripts.s",
+    "script_archive_member": 329,
+    "target_member_bytes": 1352,
+    "rebuilt_member_bytes": 1352,
+    "differing_bytes": 0,
+    "member_payload_byte_identical": true,
+    "entry_offsets_match": true,
+    "target_entry_offsets": [
+      42,
+      57,
+      61,
+      170,
+      245,
+      520,
+      522,
+      524,
+      247,
+      676
     ],
-    "script_archive_members": [
-      329,
-      180
+    "rebuilt_entry_offsets": [
+      42,
+      57,
+      61,
+      170,
+      245,
+      520,
+      522,
+      524,
+      247,
+      676
     ],
+    "behavior": "Reconstructed Riley egg-gift and dialogue flows, nurse healing, helper routines, and movement data in target layout.",
+    "semantic_status": "Byte-identical native script reconstruction; runtime equivalence remains untested.",
+    "full_rom_build": true,
+    "full_rom_sha1": "756856528284f866f25cc33ae0dee535d31600f9",
     "changed_narc_identity": {
       "target_changed_members": 6524,
       "target_valid_changed_members": 6492,
       "comparable_members": 6492,
-      "matched_members": 6446,
-      "mismatched_members": 46,
+      "matched_members": 6447,
+      "mismatched_members": 45,
       "excluded_unavailable_target_members": 32,
       "excluded_unavailable_rebuilt_members": 0,
-      "percent": 99.29
+      "percent": 99.31
     },
-    "exact_changed_script_members": 169,
+    "exact_changed_script_members": 170,
     "comparable_changed_script_members": 215,
-    "exact_changed_script_percent": 78.6,
-    "full_rom_build": true,
-    "full_rom_sha1": "63e7e73459f44b0be90085496c96b55292c5dce9",
+    "exact_changed_script_percent": 79.07,
     "whole_rom_comparison": {
       "left_file_count": 462,
       "right_file_count": 461,
@@ -638,9 +663,9 @@
         }
       }
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-iron-snowpoint-v2.json",
-    "script_audit": ".toolchain/tmp/script-audit-iron-snowpoint-v2.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-iron-snowpoint-v2.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-iron-exact.json",
+    "script_audit": ".toolchain/tmp/script-audit-iron-v5.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-iron-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
   },
@@ -4387,7 +4412,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0",
-    "sha1": "63e7e73459f44b0be90085496c96b55292c5dce9",
+    "sha1": "756856528284f866f25cc33ae0dee535d31600f9",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -4888,6 +4913,83 @@
     "narc_audit": ".toolchain/tmp/narc-coverage-iron-snowpoint-v2.json",
     "script_audit": ".toolchain/tmp/script-audit-iron-snowpoint-v2.json",
     "whole_rom_report": ".toolchain/tmp/current-vs-renegade-iron-snowpoint-v2.json",
+    "runtime_tested": false,
+    "save_compatibility_tested": false
+  },
+  "latest_iron_island_b2f_left_room_exact_batch": {
+    "name": "Iron Island B2F left room byte-exact script reconstruction",
+    "source_file": "res/field/maps/iron_island_b2f_left_room/scripts.s",
+    "script_archive_member": 329,
+    "target_member_bytes": 1352,
+    "rebuilt_member_bytes": 1352,
+    "differing_bytes": 0,
+    "member_payload_byte_identical": true,
+    "entry_offsets_match": true,
+    "target_entry_offsets": [
+      42,
+      57,
+      61,
+      170,
+      245,
+      520,
+      522,
+      524,
+      247,
+      676
+    ],
+    "rebuilt_entry_offsets": [
+      42,
+      57,
+      61,
+      170,
+      245,
+      520,
+      522,
+      524,
+      247,
+      676
+    ],
+    "behavior": "Reconstructed Riley egg-gift and dialogue flows, nurse healing, helper routines, and movement data in target layout.",
+    "semantic_status": "Byte-identical native script reconstruction; runtime equivalence remains untested.",
+    "full_rom_build": true,
+    "full_rom_sha1": "756856528284f866f25cc33ae0dee535d31600f9",
+    "changed_narc_identity": {
+      "target_changed_members": 6524,
+      "target_valid_changed_members": 6492,
+      "comparable_members": 6492,
+      "matched_members": 6447,
+      "mismatched_members": 45,
+      "excluded_unavailable_target_members": 32,
+      "excluded_unavailable_rebuilt_members": 0,
+      "percent": 99.31
+    },
+    "exact_changed_script_members": 170,
+    "comparable_changed_script_members": 215,
+    "exact_changed_script_percent": 79.07,
+    "whole_rom_comparison": {
+      "left_file_count": 462,
+      "right_file_count": 461,
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm9_equal": false,
+      "arm7_equal": true,
+      "overlays_equal": false,
+      "headers": {
+        "left": {
+          "title": "POKEMON PL",
+          "game_code": "CPUE",
+          "revision": 0
+        },
+        "right": {
+          "title": "POKEMON PL",
+          "game_code": "CPUE",
+          "revision": 1
+        }
+      }
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-iron-exact.json",
+    "script_audit": ".toolchain/tmp/script-audit-iron-v5.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-iron-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
   }

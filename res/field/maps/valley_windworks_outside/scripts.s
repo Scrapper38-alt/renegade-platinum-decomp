@@ -28,37 +28,18 @@ ValleyWindworksOutside_OnTransition:
     GoToIfNe VAR_MAP_LOCAL_0x00, DAY_OF_WEEK_FRIDAY, ValleyWindworksOutside_HideDrifloon
     GoTo ValleyWindworksOutside_ShowDrifloon
 
-ValleyWindworksOutside_ShowDrifloon:
-    ClearFlag FLAG_HIDE_VALLEY_WINDWORKS_OUTSIDE_DRIFLOON
+// The target script archive retains an unreferenced copy of this OnLoad block.
+ValleyWindworksOutside_UnusedOnLoadCopy:
+    CallIfSet FLAG_UNLOCKED_VALLEY_WINDWORKS_DOOR, ValleyWindworksOutside_RemoveBgEventDoor
+    CallIfUnset FLAG_UNLOCKED_VALLEY_WINDWORKS_DOOR, ValleyWindworksOutside_RemoveWarpValleyWindworksBuilding
+    GoToIfSet FLAG_MAP_LOCAL_REMOVE_OBJECT, ValleyWindworksOutside_RemoveDrifloon
     End
-
-ValleyWindworksOutside_HideDrifloon:
-    SetFlag FLAG_HIDE_VALLEY_WINDWORKS_OUTSIDE_DRIFLOON
-    End
-
-ValleyWindworksOutside_IncreaseTeamGalacticValleyWindworksState:
-    SetVar VAR_VALLEY_WINDWORKS_TEAM_GALACTIC_STATE, 3
-    Return
 
 ValleyWindworksOutside_OnLoad:
     CallIfSet FLAG_UNLOCKED_VALLEY_WINDWORKS_DOOR, ValleyWindworksOutside_RemoveBgEventDoor
     CallIfUnset FLAG_UNLOCKED_VALLEY_WINDWORKS_DOOR, ValleyWindworksOutside_RemoveWarpValleyWindworksBuilding
     GoToIfSet FLAG_MAP_LOCAL_REMOVE_OBJECT, ValleyWindworksOutside_RemoveDrifloon
     End
-
-ValleyWindworksOutside_RemoveDrifloon:
-    SetFlag FLAG_HIDE_VALLEY_WINDWORKS_OUTSIDE_DRIFLOON
-    RemoveObject LOCALID_DRIFLOON
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    End
-
-ValleyWindworksOutside_RemoveBgEventDoor:
-    SetBgEventPos 1, 243, 650
-    Return
-
-ValleyWindworksOutside_RemoveWarpValleyWindworksBuilding:
-    SetWarpEventPos WARP_VALLEY_WINDWORKS_BUILDING, 243, 650
-    Return
 
 ValleyWindworksOutside_GruntM:
     PlaySE SE_CONFIRM_sseq_3
@@ -87,47 +68,12 @@ ValleyWindworksOutside_GruntM:
     ReleaseAll
     End
 
-ValleyWindworksOutside_BlackOutGrunt:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-    .balign 4, 0
-ValleyWindworksOutside_Movement_GruntMWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-ValleyWindworksOutside_Movement_GruntMEnterBuilding:
-    WalkNormalNorth
-    SetInvisible
-    EndMovement
-
 ValleyWindworksOutside_Door:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     GoToIfSet FLAG_OBTAINED_FLOAROMA_MEADOW_WORKS_KEY, ValleyWindworksOutside_AskOpenDoor
     Message ValleyWindworksOutside_Text_ItsLockedFromInside
     WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-ValleyWindworksOutside_AskOpenDoor:
-    BufferItemName 0, ITEM_WORKS_KEY
-    Message ValleyWindworksOutside_Text_UseTheWorksKey
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, ValleyWindworksOutside_AskOpenDoorEnd
-    SetFlag FLAG_UNLOCKED_VALLEY_WINDWORKS_DOOR
-    Call ValleyWindworksOutside_RemoveBgEventDoor
-    SetWarpEventPos WARP_VALLEY_WINDWORKS_BUILDING, 243, 654
-    Message ValleyWindworksOutside_Text_KerchunkTheDoorOpened
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-ValleyWindworksOutside_AskOpenDoorEnd:
     CloseMessage
     ReleaseAll
     End
@@ -150,11 +96,6 @@ ValleyWindworksOutside_Drifloon:
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, ValleyWindworksOutside_BlackOutDrifloon
     SetFlag FLAG_DAILY_WON_AGAINST_VALLEY_WINDWORKS_OUTSIDE_DRIFLOON
-    ReleaseAll
-    End
-
-ValleyWindworksOutside_BlackOutDrifloon:
-    BlackOutFromBattle
     ReleaseAll
     End
 
@@ -197,68 +138,6 @@ ValleyWindworksOutside_OnFrame_Looker:
     ReleaseAll
     End
 
-    .balign 4, 0
-ValleyWindworksOutside_Movement_PlayerFaceLookerWest:
-    Delay8 5
-    Delay4
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-ValleyWindworksOutside_Movement_PlayerMoveAwayFromDoor:
-    WalkNormalSouth
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-ValleyWindworksOutside_Movement_PlayerWatchLookerLeave:
-    Delay8
-    WalkOnSpotNormalWest
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-ValleyWindworksOutside_Movement_LookerNoticeAndWalkToPlayer:
-    EmoteExclamationMark
-    Delay8
-    WalkFastNorth 4
-    WalkOnSpotFastEast
-    EndMovement
-
-    .balign 4, 0
-ValleyWindworksOutside_Movement_LookerWalkToDoor:
-    Delay8
-    Delay4
-    WalkNormalEast
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-ValleyWindworksOutside_Movement_LookerEnterBuilding:
-    WalkNormalNorth
-    SetInvisible
-    FaceSouth
-    EndMovement
-
-    .balign 4, 0
-ValleyWindworksOutside_Movement_LookerExitBuilding:
-    SetVisible
-    WalkFastSouth
-    EndMovement
-
-    .balign 4, 0
-ValleyWindworksOutside_Movement_LookerWalkOnSpotSouth:
-    WalkOnSpotFastSouth
-    EndMovement
-
-    .balign 4, 0
-ValleyWindworksOutside_Movement_LookerLeave:
-    WalkFastWest
-    WalkFastSouth
-    WalkFastSouth 6
-    WalkFastWest 9
-    EndMovement
-
 RenegadeHoneyTree_valley_windworks_outside:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -272,44 +151,13 @@ RenegadeHoneyTree_valley_windworks_outside:
     WaitButton
     CloseMessage
     WaitTime 30, VAR_RESULT
-    GetRandom VAR_RESULT, 10
-    SetVar VAR_0x8004, SPECIES_AIPOM
-    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_valley_windworks_outside_Battle
-    SetVar VAR_0x8004, SPECIES_AIPOM
-    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_valley_windworks_outside_Battle
-    SetVar VAR_0x8004, SPECIES_AIPOM
-    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_valley_windworks_outside_Battle
-    SetVar VAR_0x8004, SPECIES_SLAKOTH
-    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_valley_windworks_outside_Battle
-    SetVar VAR_0x8004, SPECIES_SLAKOTH
-    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_valley_windworks_outside_Battle
-    SetVar VAR_0x8004, SPECIES_CATERPIE
-    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_valley_windworks_outside_Battle
-    SetVar VAR_0x8004, SPECIES_CATERPIE
-    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_valley_windworks_outside_Battle
-    SetVar VAR_0x8004, SPECIES_WEEDLE
-    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_valley_windworks_outside_Battle
-    SetVar VAR_0x8004, SPECIES_WEEDLE
-    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_valley_windworks_outside_Battle
-    SetVar VAR_0x8004, SPECIES_MUNCHLAX
-RenegadeHoneyTree_valley_windworks_outside_Battle:
+    Call RenegadeHoneyTree_valley_windworks_outside_SelectSpecies
     PlayCry VAR_0x8004
     WaitCry
     StartLegendaryBattle VAR_0x8004, 12
     ClearFlag 0x008E
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_valley_windworks_outside_Blackout
-    ReleaseAll
-    End
-RenegadeHoneyTree_valley_windworks_outside_NoHoney:
-    Message ValleyWindworksOutside_Text_Imported_014
-    WaitButton
-RenegadeHoneyTree_valley_windworks_outside_Cancel:
-    CloseMessage
-    ReleaseAll
-    End
-RenegadeHoneyTree_valley_windworks_outside_Blackout:
-    BlackOutFromBattle
     ReleaseAll
     End
 
@@ -343,7 +191,95 @@ ValleyWindworksOutside_ZapdosPortal:
     Message ValleyWindworksOutside_Text_Imported_019
     WaitButton
     CloseMessage
-ValleyWindworksOutside_PortalEnd:
+    ReleaseAll
+    End
+ValleyWindworksOutside_IncreaseTeamGalacticValleyWindworksState:
+    SetVar VAR_VALLEY_WINDWORKS_TEAM_GALACTIC_STATE, 3
+    Return
+
+ValleyWindworksOutside_RemoveBgEventDoor:
+    SetBgEventPos 1, 243, 650
+    Return
+
+ValleyWindworksOutside_RemoveWarpValleyWindworksBuilding:
+    SetWarpEventPos WARP_VALLEY_WINDWORKS_BUILDING, 243, 650
+    Return
+
+ValleyWindworksOutside_HideDrifloon:
+    SetFlag FLAG_HIDE_VALLEY_WINDWORKS_OUTSIDE_DRIFLOON
+    End
+
+ValleyWindworksOutside_ShowDrifloon:
+    ClearFlag FLAG_HIDE_VALLEY_WINDWORKS_OUTSIDE_DRIFLOON
+    End
+
+ValleyWindworksOutside_RemoveDrifloon:
+    SetFlag FLAG_HIDE_VALLEY_WINDWORKS_OUTSIDE_DRIFLOON
+    RemoveObject LOCALID_DRIFLOON
+    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
+    End
+
+ValleyWindworksOutside_BlackOutGrunt:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+ValleyWindworksOutside_AskOpenDoor:
+    BufferItemName 0, ITEM_WORKS_KEY
+    Message ValleyWindworksOutside_Text_UseTheWorksKey
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, ValleyWindworksOutside_AskOpenDoorEnd
+    SetFlag FLAG_UNLOCKED_VALLEY_WINDWORKS_DOOR
+    Call ValleyWindworksOutside_RemoveBgEventDoor
+    SetWarpEventPos WARP_VALLEY_WINDWORKS_BUILDING, 243, 654
+    Message ValleyWindworksOutside_Text_KerchunkTheDoorOpened
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+ValleyWindworksOutside_BlackOutDrifloon:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+RenegadeHoneyTree_valley_windworks_outside_NoHoney:
+    Message ValleyWindworksOutside_Text_Imported_014
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+RenegadeHoneyTree_valley_windworks_outside_Cancel:
+    CloseMessage
+    ReleaseAll
+    End
+
+RenegadeHoneyTree_valley_windworks_outside_SelectSpecies:
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_AIPOM
+    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_valley_windworks_outside_SelectSpecies_Return
+    SetVar VAR_0x8004, SPECIES_AIPOM
+    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_valley_windworks_outside_SelectSpecies_Return
+    SetVar VAR_0x8004, SPECIES_AIPOM
+    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_valley_windworks_outside_SelectSpecies_Return
+    SetVar VAR_0x8004, SPECIES_SLAKOTH
+    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_valley_windworks_outside_SelectSpecies_Return
+    SetVar VAR_0x8004, SPECIES_SLAKOTH
+    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_valley_windworks_outside_SelectSpecies_Return
+    SetVar VAR_0x8004, SPECIES_CATERPIE
+    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_valley_windworks_outside_SelectSpecies_Return
+    SetVar VAR_0x8004, SPECIES_CATERPIE
+    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_valley_windworks_outside_SelectSpecies_Return
+    SetVar VAR_0x8004, SPECIES_WEEDLE
+    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_valley_windworks_outside_SelectSpecies_Return
+    SetVar VAR_0x8004, SPECIES_WEEDLE
+    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_valley_windworks_outside_SelectSpecies_Return
+    SetVar VAR_0x8004, SPECIES_MUNCHLAX
+    Return
+
+RenegadeHoneyTree_valley_windworks_outside_Blackout:
+    BlackOutFromBattle
     ReleaseAll
     End
 
@@ -356,3 +292,87 @@ ValleyWindworksOutside_PortalBlackout:
     BlackOutFromBattle
     ReleaseAll
     End
+ValleyWindworksOutside_PortalEnd:
+    ReleaseAll
+    End
+
+ValleyWindworksOutside_AskOpenDoorEnd:
+    CloseMessage
+    ReleaseAll
+    End
+
+RenegadeHoneyTree_valley_windworks_outside_SelectSpecies_Return:
+    Return
+
+    .balign 4, 0
+ValleyWindworksOutside_Movement_GruntMWalkOnSpotNorth:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
+ValleyWindworksOutside_Movement_GruntMEnterBuilding:
+    WalkNormalNorth
+    SetInvisible
+    EndMovement
+
+    .balign 4, 0
+ValleyWindworksOutside_Movement_LookerNoticeAndWalkToPlayer:
+    EmoteExclamationMark
+    Delay8
+    WalkFastNorth 4
+    WalkOnSpotFastEast
+    EndMovement
+
+    .balign 4, 0
+ValleyWindworksOutside_Movement_PlayerFaceLookerWest:
+    Delay8 5
+    Delay4
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
+ValleyWindworksOutside_Movement_PlayerMoveAwayFromDoor:
+    WalkNormalSouth
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
+ValleyWindworksOutside_Movement_LookerWalkToDoor:
+    Delay8
+    Delay4
+    WalkNormalEast
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
+ValleyWindworksOutside_Movement_LookerEnterBuilding:
+    WalkNormalNorth
+    SetInvisible
+    FaceSouth
+    EndMovement
+
+    .balign 4, 0
+ValleyWindworksOutside_Movement_LookerExitBuilding:
+    SetVisible
+    WalkFastSouth
+    EndMovement
+
+    .balign 4, 0
+ValleyWindworksOutside_Movement_LookerWalkOnSpotSouth:
+    WalkOnSpotFastSouth
+    EndMovement
+
+    .balign 4, 0
+ValleyWindworksOutside_Movement_PlayerWatchLookerLeave:
+    Delay8
+    WalkOnSpotNormalWest
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+ValleyWindworksOutside_Movement_LookerLeave:
+    WalkFastWest
+    WalkFastSouth
+    WalkFastSouth 6
+    WalkFastWest 9
+    EndMovement

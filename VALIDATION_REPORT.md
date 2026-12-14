@@ -1423,3 +1423,10 @@ Frische geänderte-NARC-Abdeckung: **6.444/6.492 (99,26 %)**; Script-Abdeckung: 
 Script NARC member 438 matches the target byte-for-byte: **1,316/1,316 bytes**, with all eleven entry offsets and movement sequences aligned. The native source implements the starter-dependent rival battle and reward, Psychic events, Honey Tree encounter distribution, and Rock Master challenge/reward flow. Full US Rev 0 build succeeded (SHA-1 `05cb90413416387eb2cf8fb696bfb19be85c5964`); runtime behavior remains untested.
 
 Fresh comparable changed-NARC identity is **6,445/6,492 (99.28%)**; exact changed-script identity is **168/215 (78.14%)**. These measure byte identity of comparable changed NARC payloads only, not total feature completion or ROM identity. Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM7 matches, ARM9 and overlays differ, and the build is US Rev 0 versus target US Rev 1. Save compatibility is untested. Audits: `.toolchain/tmp/script-audit-route207-final.json`, `.toolchain/tmp/narc-coverage-route207-final.json`, `.toolchain/tmp/current-vs-renegade-route207-final.json`.
+
+
+## Valley Windworks outside script reconstruction (2026-12-14)
+
+Script NARC member 216 matches all **1,348/1,348 target bytes**, including the ten entry offsets, state helpers, Honey Tree species selection, Looker scene, and movement sequences. Full US Rev 0 build succeeded (SHA-1 `8f3aa0dd0300f8fdc5ce21d39bc89e46bcb38a3f`). Runtime behavior remains untested.
+
+Fresh comparable changed-NARC identity is **6,446/6,492 (99.29%)**; exact changed-script identity is **169/215 (78.60%)**. These are byte-identity metrics only. Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM7 matches, ARM9 and overlays differ, and the build is US Rev 0 versus target US Rev 1. Save compatibility is untested. Audits: `.toolchain/tmp/script-audit-windworks-final.json`, `.toolchain/tmp/narc-coverage-windworks-final.json`, `.toolchain/tmp/current-vs-renegade-windworks-final.json`.

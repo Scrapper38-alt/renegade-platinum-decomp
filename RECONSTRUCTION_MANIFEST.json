@@ -538,25 +538,25 @@
       "rebuilt": 0
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "05cb90413416387eb2cf8fb696bfb19be85c5964",
-    "matched_members": 6445,
-    "mismatched_members": 47,
+    "rom_sha1": "8f3aa0dd0300f8fdc5ce21d39bc89e46bcb38a3f",
+    "matched_members": 6446,
+    "mismatched_members": 46,
     "narc_comparison": {
       "target_changed_members": 6524,
       "target_valid_changed_members": 6492,
       "comparable_members": 6492,
-      "matched_members": 6445,
-      "mismatched_members": 47,
+      "matched_members": 6446,
+      "mismatched_members": 46,
       "excluded_unavailable_target_members": 32,
       "excluded_unavailable_rebuilt_members": 0,
       "percent": 99.26,
       "comparable_valid_target_changed_members": 6492,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh full-ROM extraction after byte-exact Route 207 script member 438 reconstruction; NARC payload identity only.",
+      "note": "Fresh full-ROM extraction after byte-exact Valley Windworks outside script member 216 reconstruction; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
-    "whole_rom_audit": ".toolchain/tmp/current-vs-renegade-route207-final.json",
+    "whole_rom_audit": ".toolchain/tmp/current-vs-renegade-windworks-final.json",
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -579,7 +579,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "05cb90413416387eb2cf8fb696bfb19be85c5964",
+    "rom_sha1": "8f3aa0dd0300f8fdc5ce21d39bc89e46bcb38a3f",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -591,64 +591,64 @@
     "build_revision": "US Rev 0",
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6445,
-    "mismatched_members": 47,
-    "percent": 99.28,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-route207-final.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-route207-final.json",
+    "matched_members": 6446,
+    "mismatched_members": 46,
+    "percent": 99.29,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-windworks-final.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-windworks-final.json",
     "note": "Percent is byte identity among valid target-changed NARC payloads only. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
     "definition": "Exact byte identity among comparable NARC members changed by the target patch; not overall implementation completion or whole-ROM identity.",
-    "matched_members": 6445,
+    "matched_members": 6446,
     "comparable_members": 6492,
-    "percent": 99.28,
-    "exact_changed_script_members": 168,
+    "percent": 99.29,
+    "exact_changed_script_members": 169,
     "comparable_changed_script_members": 215,
-    "script_percent": 78.14,
+    "script_percent": 78.6,
     "excluded_invalid_target_narc_members": 32,
-    "remaining_comparable_narc_mismatches": 47,
-    "latest_narc_audit": ".toolchain/tmp/narc-coverage-route207-final.json",
-    "latest_script_audit": ".toolchain/tmp/script-audit-route207-final.json"
+    "remaining_comparable_narc_mismatches": 46,
+    "latest_narc_audit": ".toolchain/tmp/narc-coverage-windworks-final.json",
+    "latest_script_audit": ".toolchain/tmp/script-audit-windworks-final.json"
   },
   "latest_source_batch": {
-    "name": "Route 207 Psychic, rival, Honey Tree, and Rock Master scripts byte-exact reconstruction",
-    "source_file": "res/field/maps/route_207/scripts.s",
-    "script_archive_member": 438,
-    "target_member_bytes": 1316,
-    "rebuilt_member_bytes": 1316,
+    "name": "Valley Windworks outside scripts byte-exact reconstruction",
+    "source_file": "res/field/maps/valley_windworks_outside/scripts.s",
+    "script_archive_member": 216,
+    "target_member_bytes": 1348,
+    "rebuilt_member_bytes": 1348,
     "differing_bytes": 0,
+    "member_payload_byte_identical": true,
     "entry_offsets_match": true,
     "target_entry_offsets": [
-      46,
-      78,
-      159,
-      178,
-      197,
-      220,
-      243,
-      264,
-      294,
-      331,
-      444
+      44,
+      161,
+      196,
+      296,
+      324,
+      347,
+      42,
+      407,
+      575,
+      688
     ],
-    "behavior": "Reconstructed starter-dependent Dawn/Lucas battles and Vs. Seeker reward, Psychic dialogue and coordinate event, cyclist dialogue, 10-roll Honey Tree encounters, and Rock Master single Rock-type challenge with Stone Plate reward and loss path.",
+    "behavior": "Reconstructed transition/load state handling, Galactic Grunt battle and door interaction, Friday Drifloon encounter, Looker cutscene, target Honey Tree distribution, and Zapdos portal story flow, including exact movement and helper layout.",
     "semantic_status": "Byte-identical native script reconstruction; runtime equivalence remains untested.",
     "full_rom_build": true,
-    "full_rom_sha1": "05cb90413416387eb2cf8fb696bfb19be85c5964",
+    "full_rom_sha1": "8f3aa0dd0300f8fdc5ce21d39bc89e46bcb38a3f",
     "changed_narc_identity": {
       "target_changed_members": 6524,
       "target_valid_changed_members": 6492,
       "comparable_members": 6492,
-      "matched_members": 6445,
-      "mismatched_members": 47,
+      "matched_members": 6446,
+      "mismatched_members": 46,
       "excluded_unavailable_target_members": 32,
       "excluded_unavailable_rebuilt_members": 0,
-      "percent": 99.28
+      "percent": 99.29
     },
-    "exact_changed_script_members": 168,
+    "exact_changed_script_members": 169,
     "comparable_changed_script_members": 215,
-    "exact_changed_script_percent": 78.14,
+    "exact_changed_script_percent": 78.6,
     "whole_rom_comparison": {
       "left_file_count": 461,
       "right_file_count": 462,
@@ -670,12 +670,11 @@
         }
       }
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-route207-final.json",
-    "script_audit": ".toolchain/tmp/script-audit-route207-final.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route207-final.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-windworks-final.json",
+    "script_audit": ".toolchain/tmp/script-audit-windworks-final.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-windworks-final.json",
     "runtime_tested": false,
-    "save_compatibility_tested": false,
-    "member_payload_byte_identical": true
+    "save_compatibility_tested": false
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -4420,7 +4419,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0",
-    "sha1": "05cb90413416387eb2cf8fb696bfb19be85c5964",
+    "sha1": "8f3aa0dd0300f8fdc5ce21d39bc89e46bcb38a3f",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -4641,5 +4640,70 @@
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "member_payload_byte_identical": true
+  },
+  "latest_valley_windworks_script_batch": {
+    "name": "Valley Windworks outside scripts byte-exact reconstruction",
+    "source_file": "res/field/maps/valley_windworks_outside/scripts.s",
+    "script_archive_member": 216,
+    "target_member_bytes": 1348,
+    "rebuilt_member_bytes": 1348,
+    "differing_bytes": 0,
+    "member_payload_byte_identical": true,
+    "entry_offsets_match": true,
+    "target_entry_offsets": [
+      44,
+      161,
+      196,
+      296,
+      324,
+      347,
+      42,
+      407,
+      575,
+      688
+    ],
+    "behavior": "Reconstructed transition/load state handling, Galactic Grunt battle and door interaction, Friday Drifloon encounter, Looker cutscene, target Honey Tree distribution, and Zapdos portal story flow, including exact movement and helper layout.",
+    "semantic_status": "Byte-identical native script reconstruction; runtime equivalence remains untested.",
+    "full_rom_build": true,
+    "full_rom_sha1": "8f3aa0dd0300f8fdc5ce21d39bc89e46bcb38a3f",
+    "changed_narc_identity": {
+      "target_changed_members": 6524,
+      "target_valid_changed_members": 6492,
+      "comparable_members": 6492,
+      "matched_members": 6446,
+      "mismatched_members": 46,
+      "excluded_unavailable_target_members": 32,
+      "excluded_unavailable_rebuilt_members": 0,
+      "percent": 99.29
+    },
+    "exact_changed_script_members": 169,
+    "comparable_changed_script_members": 215,
+    "exact_changed_script_percent": 78.6,
+    "whole_rom_comparison": {
+      "left_file_count": 461,
+      "right_file_count": 462,
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm9_equal": false,
+      "arm7_equal": true,
+      "overlays_equal": false,
+      "headers": {
+        "left": {
+          "title": "POKEMON PL",
+          "game_code": "CPUE",
+          "revision": 1
+        },
+        "right": {
+          "title": "POKEMON PL",
+          "game_code": "CPUE",
+          "revision": 0
+        }
+      }
+    },
+    "narc_audit": ".toolchain/tmp/narc-coverage-windworks-final.json",
+    "script_audit": ".toolchain/tmp/script-audit-windworks-final.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-windworks-final.json",
+    "runtime_tested": false,
+    "save_compatibility_tested": false
   }
 }

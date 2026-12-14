@@ -2120,3 +2120,11 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Script NARC member 438 matches all **1,316/1,316 bytes**, including all eleven entry offsets and movement sequences. Full US Rev 0 build succeeded; SHA-1 `05cb90413416387eb2cf8fb696bfb19be85c5964`.
 - Comparable changed-NARC identity is now **6,445/6,492 (99.28%)**; exact changed-script identity is **168/215 (78.14%)**. These are byte-identity rates for comparable changed archive members, not overall implementation completion or whole-ROM identity.
 - Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM7 matches, ARM9 and overlays differ; target is US Rev 1 and build is US Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/script-audit-route207-final.json`, `.toolchain/tmp/narc-coverage-route207-final.json`, `.toolchain/tmp/current-vs-renegade-route207-final.json`.
+
+
+## Valley Windworks exterior: scripts byte-exact rekonstruieren (2026-12-14)
+
+- Script-NARC-Member 216 ist bytegenau: **1.348/1.348 Byte**, alle zehn Einstiegsoffsets stimmen. Rekonstruiert sind der Drifloon-Tagesablauf, der Team-Galactic-Kampf und Works-Key-Türpfad, Looker-Szene, Honigbaum-Auswahl sowie Zapdos-Portal einschließlich der referenzgleichen Hilfsblöcke und Bewegungsdaten.
+- Vollständiger US-Rev-0-Build erfolgreich; SHA-1 `8f3aa0dd0300f8fdc5ce21d39bc89e46bcb38a3f`.
+- Vergleichbare geänderte NARC-Member: **6.446/6.492 (99,29 %)** byteidentisch. Geänderte Script-Member: **169/215 (78,60 %)** byteidentisch; 46 vergleichbare NARC-Member weichen ab, 32 ungültige Zielmember sind ausgeschlossen. Dies sind Bytequoten, keine Gesamtumsetzungsquote und keine ROM-Identität.
+- ROM-Vergleich weiterhin 20 geänderte benannte Pfade/304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden, Ziel US Rev 1 gegen Build US Rev 0. Laufzeit- und Speicherstandtests offen. Audits: `.toolchain/tmp/script-audit-windworks-final.json`, `.toolchain/tmp/narc-coverage-windworks-final.json`, `.toolchain/tmp/current-vs-renegade-windworks-final.json`.

@@ -1277,3 +1277,8 @@ Script NARC member 449 matches **1,324/1,324 bytes**, including all six target e
 ## Route 207 Psychic, rival, Honey Tree, and Rock Master scripts
 
 Script NARC member 438 matches all **1,316/1,316 target bytes**, including eleven entry offsets and movement sequences. Native scripts reproduce the gender- and starter-dependent rival teams and Vs. Seeker reward, Psychic dialogue and coordinate event, cyclist message, target Honey Tree odds, and Rock Master single-Rock-type battle and Stone Plate reward. Runtime behavior remains untested. Latest comparable changed-NARC identity is **6,445/6,492 (99.28%)** and exact changed-script identity **168/215 (78.14%)**; these are scoped byte-identity measures rather than overall completion percentages. See `.toolchain/tmp/script-audit-route207-final.json`, `.toolchain/tmp/narc-coverage-route207-final.json`, and `.toolchain/tmp/current-vs-renegade-route207-final.json`.
+
+
+## Valley Windworks exterior story and encounter scripts
+
+Script NARC member 216 matches **1,348/1,348 target bytes**. The native source reproduces transition/load state handling, the Galactic Grunt and door scripts, Friday Drifloon encounter, Looker cutscene, target Honey Tree odds, and Zapdos portal sequence, with all ten entry offsets and movement data aligned. Runtime behavior remains untested. Latest comparable changed-NARC identity is **6,446/6,492 (99.29%)** and exact changed-script identity **169/215 (78.60%)**; these are byte-identity metrics, not overall completion percentages. See `.toolchain/tmp/script-audit-windworks-final.json`, `.toolchain/tmp/narc-coverage-windworks-final.json`, and `.toolchain/tmp/current-vs-renegade-windworks-final.json`.

@@ -351,20 +351,6 @@ Route207_RockMasterLost:
     End
 
     .balign 4, 0
-Route207_Movement_PlayerFaceCounterpart:
-    WalkOnSpotNormalWest
-    EndMovement
-
-Route207_Movement_Unused:
-    Delay8 8
-    WalkOnSpotNormalWest
-    EndMovement
-
-Route207_Movement_Unused2:
-    Delay8 1
-    WalkOnSpotNormalNorth
-    EndMovement
-
 Route207_Movement_CounterpartNoticePlayer:
     WalkNormalEast 3
     EmoteExclamationMark
@@ -374,14 +360,19 @@ Route207_Movement_CounterpartWalkToPlayer:
     WalkNormalEast 5
     EndMovement
 
-Route207_Movement_CounterpartLeave:
-    WalkNormalWest 8
+Route207_Movement_PlayerFaceCounterpart:
+    WalkOnSpotNormalWest
     EndMovement
 
 Route207_Movement_PsychicDistress:
-    WalkOnSpotNormalSouth
+    FaceSouth 1
+    EmoteExclamationMark
     EndMovement
 
 Route207_Movement_PsychicDistressPlayer:
-    WalkOnSpotNormalNorth
+    WalkNormalWest 1
+    EndMovement
+
+Route207_Movement_CounterpartLeave:
+    WalkNormalWest 8
     EndMovement

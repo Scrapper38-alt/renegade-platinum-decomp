@@ -538,25 +538,25 @@
       "rebuilt": 0
     },
     "changed_fat_entries": 304,
-    "rom_sha1": "d6feb8f8c95372b330ec232034f96fefb4a4cb1e",
-    "matched_members": 6444,
-    "mismatched_members": 48,
+    "rom_sha1": "05cb90413416387eb2cf8fb696bfb19be85c5964",
+    "matched_members": 6445,
+    "mismatched_members": 47,
     "narc_comparison": {
       "target_changed_members": 6524,
       "target_valid_changed_members": 6492,
       "comparable_members": 6492,
-      "matched_members": 6444,
-      "mismatched_members": 48,
+      "matched_members": 6445,
+      "mismatched_members": 47,
       "excluded_unavailable_target_members": 32,
       "excluded_unavailable_rebuilt_members": 0,
       "percent": 99.26,
       "comparable_valid_target_changed_members": 6492,
       "excluded_invalid_target_indices": 32,
-      "note": "Fresh full-ROM extraction after Route 207 script reconstruction; NARC payload identity only.",
+      "note": "Fresh full-ROM extraction after byte-exact Route 207 script member 438 reconstruction; NARC payload identity only.",
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
-    "whole_rom_audit": ".toolchain/tmp/current-vs-renegade-route207.json",
+    "whole_rom_audit": ".toolchain/tmp/current-vs-renegade-route207-final.json",
     "pokédex_archive": {
       "path": "resource/eng/zukan/zukan.narc",
       "target_members": 130,
@@ -579,7 +579,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "d6feb8f8c95372b330ec232034f96fefb4a4cb1e",
+    "rom_sha1": "05cb90413416387eb2cf8fb696bfb19be85c5964",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -591,74 +591,91 @@
     "build_revision": "US Rev 0",
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6444,
-    "mismatched_members": 48,
-    "percent": 99.26,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-route207.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-route207.json",
+    "matched_members": 6445,
+    "mismatched_members": 47,
+    "percent": 99.28,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-route207-final.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-route207-final.json",
     "note": "Percent is byte identity among valid target-changed NARC payloads only. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
     "definition": "Exact byte identity among comparable NARC members changed by the target patch; not overall implementation completion or whole-ROM identity.",
-    "matched_members": 6444,
+    "matched_members": 6445,
     "comparable_members": 6492,
-    "percent": 99.26,
-    "exact_changed_script_members": 167,
+    "percent": 99.28,
+    "exact_changed_script_members": 168,
     "comparable_changed_script_members": 215,
-    "script_percent": 77.67,
+    "script_percent": 78.14,
     "excluded_invalid_target_narc_members": 32,
-    "remaining_comparable_narc_mismatches": 48,
-    "latest_narc_audit": ".toolchain/tmp/narc-coverage-route207.json",
-    "latest_script_audit": ".toolchain/tmp/script-audit-route207-fifth.json"
+    "remaining_comparable_narc_mismatches": 47,
+    "latest_narc_audit": ".toolchain/tmp/narc-coverage-route207-final.json",
+    "latest_script_audit": ".toolchain/tmp/script-audit-route207-final.json"
   },
   "latest_source_batch": {
-    "name": "Route 210 North rival, nurse, and Honey Tree scripts byte-exact reconstruction",
-    "source_files": [
-      "res/field/maps/route_210_north/scripts.s"
-    ],
-    "script_archive_member": 449,
-    "target_member_bytes": 1324,
-    "rebuilt_member_bytes": 1324,
+    "name": "Route 207 Psychic, rival, Honey Tree, and Rock Master scripts byte-exact reconstruction",
+    "source_file": "res/field/maps/route_207/scripts.s",
+    "script_archive_member": 438,
+    "target_member_bytes": 1316,
+    "rebuilt_member_bytes": 1316,
     "differing_bytes": 0,
-    "common_prefix_bytes": 1324,
+    "entry_offsets_match": true,
     "target_entry_offsets": [
-      26,
-      45,
-      68,
-      91,
-      147,
-      333
+      46,
+      78,
+      159,
+      178,
+      197,
+      220,
+      243,
+      264,
+      294,
+      331,
+      444
     ],
-    "rebuilt_entry_offsets": [
-      26,
-      45,
-      68,
-      91,
-      147,
-      333
-    ],
-    "member_payload_byte_identical": true,
-    "behavior": "Reconstructed target nurse healing presentation, counterpart reveal/position-dependent movement and Dawn/Lucas branches with trainer IDs 963-968, post-battle retreat and progression flags, plus the 10-roll Honey Tree encounter distribution using native scripts and movement macros.",
+    "behavior": "Reconstructed starter-dependent Dawn/Lucas battles and Vs. Seeker reward, Psychic dialogue and coordinate event, cyclist dialogue, 10-roll Honey Tree encounters, and Rock Master single Rock-type challenge with Stone Plate reward and loss path.",
+    "semantic_status": "Byte-identical native script reconstruction; runtime equivalence remains untested.",
     "full_rom_build": true,
-    "full_rom_sha1": "bc86ee7b18699db65bf49804da13adeb146d1736",
+    "full_rom_sha1": "05cb90413416387eb2cf8fb696bfb19be85c5964",
     "changed_narc_identity": {
-      "matched_members": 6444,
+      "target_changed_members": 6524,
+      "target_valid_changed_members": 6492,
       "comparable_members": 6492,
-      "percent": 99.26,
-      "mismatched_members": 48,
-      "unavailable_target_indices_excluded": 32
+      "matched_members": 6445,
+      "mismatched_members": 47,
+      "excluded_unavailable_target_members": 32,
+      "excluded_unavailable_rebuilt_members": 0,
+      "percent": 99.28
     },
-    "script_archive_identity": {
-      "matched_members": 167,
-      "comparable_target_changed_members": 215,
-      "percent": 77.67,
-      "mismatched_members": 48
+    "exact_changed_script_members": 168,
+    "comparable_changed_script_members": 215,
+    "exact_changed_script_percent": 78.14,
+    "whole_rom_comparison": {
+      "left_file_count": 461,
+      "right_file_count": 462,
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm9_equal": false,
+      "arm7_equal": true,
+      "overlays_equal": false,
+      "headers": {
+        "left": {
+          "title": "POKEMON PL",
+          "game_code": "CPUE",
+          "revision": 1
+        },
+        "right": {
+          "title": "POKEMON PL",
+          "game_code": "CPUE",
+          "revision": 0
+        }
+      }
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-route210-exact.json",
-    "script_diagnostics": ".toolchain/tmp/script-audit-route210-exact.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route210-exact.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-route207-final.json",
+    "script_audit": ".toolchain/tmp/script-audit-route207-final.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route207-final.json",
     "runtime_tested": false,
-    "save_compatibility_tested": false
+    "save_compatibility_tested": false,
+    "member_payload_byte_identical": true
   },
   "latest_trainer_tail_batch": {
     "name": "trainer_party_inactive_tail_reconstruction",
@@ -4403,7 +4420,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0",
-    "sha1": "d6feb8f8c95372b330ec232034f96fefb4a4cb1e",
+    "sha1": "05cb90413416387eb2cf8fb696bfb19be85c5964",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -4560,12 +4577,12 @@
     }
   },
   "latest_route207_script_batch": {
-    "name": "Route 207 Psychic, rival, Honey Tree, and Rock Master script reconstruction",
+    "name": "Route 207 Psychic, rival, Honey Tree, and Rock Master scripts byte-exact reconstruction",
     "source_file": "res/field/maps/route_207/scripts.s",
     "script_archive_member": 438,
     "target_member_bytes": 1316,
-    "rebuilt_member_bytes": 1336,
-    "differing_bytes": 51,
+    "rebuilt_member_bytes": 1316,
+    "differing_bytes": 0,
     "entry_offsets_match": true,
     "target_entry_offsets": [
       46,
@@ -4580,23 +4597,23 @@
       331,
       444
     ],
-    "behavior": "Implements starter-dependent Dawn/Lucas battles and Vs. Seeker reward, Psychic dialogue and coordinate event, cyclist dialogue, 10-roll Honey Tree encounters, and Rock Master single Rock-type challenge with Stone Plate reward and loss path.",
-    "semantic_status": "Target flow substantially reconstructed; byte differences remain primarily in movement references and trailing data. Runtime equivalence is untested.",
+    "behavior": "Reconstructed starter-dependent Dawn/Lucas battles and Vs. Seeker reward, Psychic dialogue and coordinate event, cyclist dialogue, 10-roll Honey Tree encounters, and Rock Master single Rock-type challenge with Stone Plate reward and loss path.",
+    "semantic_status": "Byte-identical native script reconstruction; runtime equivalence remains untested.",
     "full_rom_build": true,
-    "full_rom_sha1": "d6feb8f8c95372b330ec232034f96fefb4a4cb1e",
+    "full_rom_sha1": "05cb90413416387eb2cf8fb696bfb19be85c5964",
     "changed_narc_identity": {
       "target_changed_members": 6524,
       "target_valid_changed_members": 6492,
       "comparable_members": 6492,
-      "matched_members": 6444,
-      "mismatched_members": 48,
+      "matched_members": 6445,
+      "mismatched_members": 47,
       "excluded_unavailable_target_members": 32,
       "excluded_unavailable_rebuilt_members": 0,
-      "percent": 99.26
+      "percent": 99.28
     },
-    "exact_changed_script_members": 167,
+    "exact_changed_script_members": 168,
     "comparable_changed_script_members": 215,
-    "exact_changed_script_percent": 77.67,
+    "exact_changed_script_percent": 78.14,
     "whole_rom_comparison": {
       "left_file_count": 461,
       "right_file_count": 462,
@@ -4618,10 +4635,11 @@
         }
       }
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-route207.json",
-    "script_audit": ".toolchain/tmp/script-audit-route207-fifth.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route207.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-route207-final.json",
+    "script_audit": ".toolchain/tmp/script-audit-route207-final.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route207-final.json",
     "runtime_tested": false,
-    "save_compatibility_tested": false
+    "save_compatibility_tested": false,
+    "member_payload_byte_identical": true
   }
 }

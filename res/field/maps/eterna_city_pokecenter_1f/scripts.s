@@ -338,9 +338,7 @@ EternaCityPokecenter1F_Migration_End:
 
     .balign 4, 0
 EternaCityPokecenter1F_Movement_ClefairyApproach:
-    WalkNormalWest
-    EndMovement
-
 EternaCityPokecenter1F_Movement_ClefairyLegacyApproach:
+    // Both target flows point to this shared hop-in-place movement.
     JumpOnSpotFastSouth 2
     EndMovement

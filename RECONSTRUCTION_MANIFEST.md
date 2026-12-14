@@ -1,10 +1,9 @@
 ## Aktueller Stand (2026-12-14)
 
-- Route 208 Gate (Member 111) und Eterna City Condominiums 1F (Member 84) sind bytegenau rekonstruiert.
-- Eterna City Pokécenter 1F (Member 75): alle acht Entry-Offsets stimmen; im nativen Script sind Warte-/Fade-Abläufe, Ziel-Text-IDs und Clefairy-Wartebefehl nachgezogen. Es bleiben **11 Byte-Differenzen**; Zielmember 1.152 Byte, Build 1.160 Byte.
-- Letzter Vollbuild erfolgreich; SHA-1 `274105f4479ad6b2de4e82424f27415cac8cf524`. Byteidentität: **6.441/6.492 (99,21 %) vergleichbarer geänderter NARC-Member** und **164/215 (76,28 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
-- Noch 51 vergleichbare geänderte NARC-Member weichen ab. Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Emulator-, Hardware- und Speicherstandtests sind offen.
-- Aktuelle Pokécenter-Audits: `.toolchain/tmp/script-audit-eterna-pc-current5.json`, `.toolchain/tmp/narc-coverage-pc-current5.json`, `.toolchain/tmp/current-vs-renegade-pc-current5.json`.
+- Route 208 Gate (Member 111), Eterna City Condominiums 1F (Member 84) und Eterna City Pokécenter 1F (Member 75) stimmen bytegenau mit ihren Ziel-Script-Membern überein. Pokécenter-Entry-Offsets `[34, 46, 65, 95, 126, 382, 548, 579]` stimmen ebenfalls.
+- Letzter Vollbuild erfolgreich; SHA-1 `06cc45b21011ba36ae87e2e0769499a94b880645`. Byteidentität: **6.442/6.492 (99,23 %) vergleichbarer geänderter NARC-Member** und **165/215 (76,74 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
+- Noch 50 vergleichbare geänderte NARC-Member weichen ab. Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Emulator-, Hardware- und Speicherstandtests sind offen.
+- Aktuelle Pokécenter-Audits: `.toolchain/tmp/script-audit-pokecenter-movement-shared.json`, `.toolchain/tmp/narc-coverage-pokecenter-shared.json`, `.toolchain/tmp/current-vs-renegade-pokecenter-shared.json`.
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
 - Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
@@ -1258,3 +1257,7 @@ Script-NARC-Member 84 stimmt **1.063/1.063 Byte** überein; alle drei Entry-Offs
 ## Eterna City Pokécenter 1F: Idol-/Clefairy-Ablauf weiter angeglichen
 
 Script-Member 75 hat nun alle acht passenden Entry-Offsets. Die Ziel-Wartezeiten, Fades, Text-IDs und der Clefairy-`WaitSE` sind im nativen Script nachgebildet. Noch **11 Byte-Differenzen**: Referenz 1.152 Byte, Build 1.160 Byte; ein Legacy-Bewegungszeiger und die Bewegungsdaten am Ende weichen ab. Build SHA-1 `274105f4479ad6b2de4e82424f27415cac8cf524`. Gesamtaudit: **6.441/6.492 (99,21 %) NARC-Member** und **164/215 (76,28 %) Scripts** exakt.
+
+## Eterna City Pokécenter 1F: Script-Member bytegenau rekonstruiert
+
+Script-NARC-Member 75 stimmt **1.152/1.152 Byte**; alle acht Entry-Offsets `[34, 46, 65, 95, 126, 382, 548, 579]` entsprechen dem Ziel. Beide Idol-Pfade nutzen nun die gemeinsame Ziel-Bewegungsroutine als natives Scriptmakro. Vollbuild SHA-1 `06cc45b21011ba36ae87e2e0769499a94b880645`. Gesamtaudit: **6.442/6.492 (99,23 %) vergleichbare geänderte NARC-Member** und **165/215 (76,74 %) geänderte Scripts** byteidentisch. 50 NARC-Abweichungen, Laufzeit- und Save-Tests offen.

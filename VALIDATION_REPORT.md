@@ -1,10 +1,9 @@
 ## Aktueller Stand (2026-12-14)
 
-- Route 208 Gate (Member 111) und Eterna City Condominiums 1F (Member 84) sind bytegenau rekonstruiert.
-- Eterna City Pokécenter 1F (Member 75): alle acht Entry-Offsets stimmen; im nativen Script sind Warte-/Fade-Abläufe, Ziel-Text-IDs und Clefairy-Wartebefehl nachgezogen. Es bleiben **11 Byte-Differenzen**; Zielmember 1.152 Byte, Build 1.160 Byte.
-- Letzter Vollbuild erfolgreich; SHA-1 `274105f4479ad6b2de4e82424f27415cac8cf524`. Byteidentität: **6.441/6.492 (99,21 %) vergleichbarer geänderter NARC-Member** und **164/215 (76,28 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
-- Noch 51 vergleichbare geänderte NARC-Member weichen ab. Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Emulator-, Hardware- und Speicherstandtests sind offen.
-- Aktuelle Pokécenter-Audits: `.toolchain/tmp/script-audit-eterna-pc-current5.json`, `.toolchain/tmp/narc-coverage-pc-current5.json`, `.toolchain/tmp/current-vs-renegade-pc-current5.json`.
+- Route 208 Gate (Member 111), Eterna City Condominiums 1F (Member 84) und Eterna City Pokécenter 1F (Member 75) stimmen bytegenau mit ihren Ziel-Script-Membern überein. Pokécenter-Entry-Offsets `[34, 46, 65, 95, 126, 382, 548, 579]` stimmen ebenfalls.
+- Letzter Vollbuild erfolgreich; SHA-1 `06cc45b21011ba36ae87e2e0769499a94b880645`. Byteidentität: **6.442/6.492 (99,23 %) vergleichbarer geänderter NARC-Member** und **165/215 (76,74 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
+- Noch 50 vergleichbare geänderte NARC-Member weichen ab. Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Emulator-, Hardware- und Speicherstandtests sind offen.
+- Aktuelle Pokécenter-Audits: `.toolchain/tmp/script-audit-pokecenter-movement-shared.json`, `.toolchain/tmp/narc-coverage-pokecenter-shared.json`, `.toolchain/tmp/current-vs-renegade-pokecenter-shared.json`.
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
 - Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
@@ -1400,3 +1399,7 @@ Script member 84 now matches all **1,063/1,063 bytes**, including entry offsets 
 ## Eterna City Pokécenter 1F (2026-12-14)
 
 The native Idol/Clefairy script now matches all eight target entry offsets and the reference wait, fade, text-ID, and cry timing. Member 75 still differs by 11 byte values and is 8 bytes longer (1,160 vs. 1,152 target bytes); the legacy movement pointer and terminal movement data remain mismatched. Full US Rev 0 build succeeded (SHA-1 `274105f4479ad6b2de4e82424f27415cac8cf524`). Exact coverage remains **6,441/6,492 (99.21%)** for comparable target-changed NARC members and **164/215 (76.28%)** for changed scripts. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/script-audit-eterna-pc-current5.json`, `.toolchain/tmp/narc-coverage-pc-current5.json`, `.toolchain/tmp/current-vs-renegade-pc-current5.json`.
+
+## Eterna City Pokécenter 1F (2026-12-14)
+
+Script member 75 now matches all **1,152/1,152 bytes**, including all eight entry offsets `[34, 46, 65, 95, 126, 382, 548, 579]`. Both Idol paths share the target's hop-in-place movement. Full US Rev 0 build succeeded (SHA-1 `06cc45b21011ba36ae87e2e0769499a94b880645`). Exact coverage is **6,442/6,492 (99.23%)** among comparable target-changed NARC members and **165/215 (76.74%)** among changed scripts. Fifty NARC member mismatches remain; this is not whole-ROM identity or total completion. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/script-audit-pokecenter-movement-shared.json`, `.toolchain/tmp/narc-coverage-pokecenter-shared.json`, `.toolchain/tmp/current-vs-renegade-pokecenter-shared.json`.

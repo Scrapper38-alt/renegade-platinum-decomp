@@ -1,9 +1,16 @@
-## Snowpoint City East House: Super-Rute-Geschenk und Script bytegenau rekonstruiert
+## Route 203: Mew/Shroomish-Szene und Rivalen-Geschenk bytegenau rekonstruiert
 
-- Script-NARC-Member 181 stimmt vollständig: **757/757 Byte**, Entry-Offets `[14, 104, 147]`. Enthalten sind der Trendwort-Dialog, der Move-Tutor-Ablauf mit Shard-Zahlung und die einmalige Super-Rute-Übergabe samt Flag.
-- Aktuelle Byteidentität: **6.428/6.492 vergleichbare geänderte NARC-Member (99,01 %)** und **151/215 geänderte Script-Member (70,23 %)**. Das sind vollständige Archiv-Member-Treffer, keine Gesamtquote für die Umsetzung oder ROM-Gleichheit.
-- Script-NARC-Build und beide Member-Audits erfolgreich. Vollständiger ROM-Build weiter wegen fehlender 32-Bit-libc für `mwccarm` blockiert.
-- Audits: `.toolchain/tmp/script-diagnostics-after-snowpoint-east-house-exact.json`, `.toolchain/tmp/narc-coverage-after-snowpoint-east-house-exact.json`.
+- Route-203-Script um die Zielabläufe erweitert: auf beide Shroomish-Rufe warten, hungrigen Dialog vor der Oranbeeren-Prüfung anzeigen, richtungsabhängige Shroomish-Bewegung, Spielerbewegungen und Fade-Sequenzen beim Mew-Auftritt sowie das Entfernen und Wiedereinblenden der Objekte.
+- Nach dem Rivalenkampf werden der Ziel-Dialog und der EP-Teiler (ITEM_EXP_SHARE) vergeben. Die Abgangsbewegung bei Spieler-Z=757 ist auf den Zielpfad korrigiert.
+- Script-NARC-Member 429 stimmt jetzt vollständig: **1.036/1.036 Byte**, alle Entry-Offsets `[30, 49, 72, 95, 116, 137, 213]` stimmen. Laufzeitverhalten ist noch nicht im Emulator geprüft.
+- Archiv-Byteidentität bleibt **6.430/6.492 vergleichbare geänderte NARC-Member (99,04 %)** und **153/215 geänderte Script-Member (71,16 %)**. Diese Werte sind keine Fertigstellungsquote des Spiels und keine Whole-ROM-Identität.
+- Script-NARC-Build erfolgreich. Audits: `.toolchain/tmp/script-diagnostics-after-route203-exact.json` und `.toolchain/tmp/narc-coverage-after-route203-exact.json`. Ein aktueller vollständiger ROM-Build ist nicht bestätigt.
+
+## Route 212 Süd: Crasher-Wake-Szene bytegenau rekonstruiert
+
+- Script-NARC-Member 457 stimmt vollständig: **828/828 Byte**, alle zehn Entry-Offsets `[113, 132, 151, 170, 193, 237, 42, 216, 256, 370]` entsprechen dem Ziel.
+- Die Rekonstruktion umfasst Wakes Hinweis, die vier positionsabhängigen Bewegungen, Dialog und Abgang sowie Honey-Tree-Entscheidung und Cleanup.
+- Audits: `.toolchain/tmp/script-diagnostics-after-route212-exact.json`, `.toolchain/tmp/narc-coverage-after-route212-exact.json`.
 
 ## Pastoria Great Marsh: Safari-Ereignis bytegenau rekonstruiert
 

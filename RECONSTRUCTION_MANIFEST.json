@@ -40,45 +40,53 @@
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "snowpoint_city_east_house_script_exact; full_rom_rebuild_pending_32bit_mwccarm_runtime",
-    "source": "res/field/maps/snowpoint_city_east_house/scripts.s",
+    "status": "route_203_script_member_exact; full_rom_build_unverified",
+    "source": "res/field/maps/route_203/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build res/field/maps/scr_seq.narc",
-    "build_result": "Script NARC rebuilt successfully. Snowpoint City East House member 181 matches all 757 target bytes with entry offsets [14, 104, 147]. Full ROM rebuild remains blocked because mwccarm cannot load the required 32-bit libc in this container.",
+    "build_result": "Script NARC rebuilt successfully. Route 203 script member 429 matches all 1,036 target bytes and all seven entry offsets. The full-ROM build is not confirmed; the latest attempt failed in ARM7 PCH jobs because GCC received Metrowerks-only flags.",
     "last_assembled_snapshot": {
-      "script_member": 181,
-      "target_bytes": 757,
-      "assembled_bytes": 757,
+      "script_member": 429,
+      "target_bytes": 1036,
+      "assembled_bytes": 1036,
       "differing_bytes": 0,
       "target_entry_offsets": [
-        14,
-        104,
-        147
+        30,
+        49,
+        72,
+        95,
+        116,
+        137,
+        213
       ],
       "assembled_entry_offsets": [
-        14,
-        104,
-        147
+        30,
+        49,
+        72,
+        95,
+        116,
+        137,
+        213
       ],
-      "behavior": "Reconstructed Expert Man trendy-saying dialogue, Hiker move tutor and shard payment, plus one-time Super Rod gift and repeat-visit dialogue.",
+      "behavior": "Reconstructed Shroomish/Mew cries, hungry dialogue, direction-specific movement, fade/reveal sequence, rival starter-dependent battle, Exp. Share gift and target departure movements.",
       "member_payload_byte_identical": true
     },
     "latest_measured_payload_identity": {
-      "matched_changed_narc_members": 6428,
+      "matched_changed_narc_members": 6430,
       "comparable_changed_narc_members": 6492,
-      "percent": 99.01,
-      "matched_changed_script_members": 151,
+      "percent": 99.04,
+      "matched_changed_script_members": 153,
       "comparable_changed_script_members": 215,
-      "script_percent": 70.23,
-      "mismatched_changed_narc_members": 64,
-      "note": "Changed-NARC payload identity only. Coverage uses the freshly assembled script NARC and other NitroFS files from the last successful full-ROM extraction."
+      "script_percent": 71.16,
+      "mismatched_changed_narc_members": 62,
+      "note": "Changed-NARC payload identity only. Coverage combines the freshly assembled script NARC with other NitroFS files from the last successful full-ROM extraction."
     },
     "audits": [
-      ".toolchain/tmp/script-diagnostics-after-snowpoint-east-house-exact.json",
-      ".toolchain/tmp/narc-coverage-after-snowpoint-east-house-exact.json"
+      ".toolchain/tmp/script-diagnostics-after-route203-exact.json",
+      ".toolchain/tmp/narc-coverage-after-route203-exact.json"
     ],
     "last_successful_full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
     "full_rom_sha1_current_source": "not_built",
-    "full_rom_rebuild_blocker": "The Metrowerks mwccarm binary is 32-bit and the current container lacks its required 32-bit libc."
+    "full_rom_rebuild_blocker": "Latest full-ROM attempt failed in ARM7 PCH jobs because GCC received Metrowerks-only flags."
   },
   "categories": [
     {
@@ -581,60 +589,68 @@
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Three-way changed-NARC audit using the rebuilt script archive including the byte-identical Snowpoint City East House Super Rod and move tutor event and remaining NitroFS files from the last successful full-ROM extraction.",
-    "matched_members": 6428,
+    "scope": "Three-way changed-NARC audit using the rebuilt script archive including the byte-identical Route 203 Mew/Shroomish scene and rival Exp. Share event and remaining NitroFS files from the last successful full-ROM extraction.",
+    "matched_members": 6430,
     "target_changed_members_compared": 6492,
-    "percent": 99.01,
-    "mismatched_members": 64,
+    "percent": 99.04,
+    "mismatched_members": 62,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 64 valid target-changed members still differ; 32 unavailable target indices are excluded. This batch has no newly linked ROM; runtime and save compatibility are unverified."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 62 valid target-changed members still differ; 32 unavailable target indices are excluded. No newly linked ROM is available; runtime and save compatibility are unverified."
   },
   "latest_source_batch": {
-    "name": "Snowpoint City East House Super Rod and move tutor exact script reconstruction",
+    "name": "Route 203 Mew/Shroomish and rival event exact script reconstruction",
     "source_files": [
-      "res/field/maps/snowpoint_city_east_house/scripts.s"
+      "res/field/maps/route_203/scripts.s"
     ],
-    "script_archive_member": 181,
-    "target_member_bytes": 757,
-    "rebuilt_member_bytes": 757,
+    "script_archive_member": 429,
+    "target_member_bytes": 1036,
+    "rebuilt_member_bytes": 1036,
     "differing_bytes": 0,
     "target_entry_offsets": [
-      14,
-      104,
-      147
+      30,
+      49,
+      72,
+      95,
+      116,
+      137,
+      213
     ],
     "rebuilt_entry_offsets": [
-      14,
-      104,
-      147
+      30,
+      49,
+      72,
+      95,
+      116,
+      137,
+      213
     ],
     "member_payload_byte_identical": true,
-    "behavior": "Reconstructed Expert Man trendy-saying dialogue, Hiker move tutor/shard payment flow, Super Rod item gift with one-time flag, and repeat-visit dialogue.",
+    "behavior": "Reconstructed Shroomish/Mew cries, hungry dialogue, direction-specific movement, fade/reveal sequence, rival starter-dependent battle, Exp. Share gift and target departure movements.",
     "full_rom_build": false,
     "full_rom_sha1": null,
     "last_successful_full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
-    "full_rom_rebuild_blocker": "mwccarm is a 32-bit binary; required 32-bit libc is unavailable in the current container.",
+    "full_rom_rebuild_blocker": "Latest full-ROM attempt failed in ARM7 PCH jobs because GCC received Metrowerks-only flags.",
     "changed_narc_identity": {
-      "matched_members": 6428,
+      "matched_members": 6430,
       "comparable_members": 6492,
-      "percent": 99.01,
-      "mismatched_members": 64,
+      "percent": 99.04,
+      "mismatched_members": 62,
       "unavailable_target_indices_excluded": 32
     },
     "script_archive_identity": {
-      "matched_members": 151,
+      "matched_members": 153,
       "comparable_target_changed_members": 215,
-      "percent": 70.23,
-      "mismatched_members": 64
+      "percent": 71.16,
+      "mismatched_members": 62
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-snowpoint-east-house-exact.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-snowpoint-east-house-exact.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-route203-exact.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-route203-exact.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "The exact member comparison does not imply whole-ROM byte identity or overall game completion.",
-      "The NARC audit combines the new script NARC with other extracted NitroFS files from the last successful full-ROM build.",
-      "Snowpoint City East House script member 181 matches all 757 target bytes."
+      "Route 203 script member 429 matches all 1,036 target bytes and all seven entry offsets.",
+      "Archive identity percentages count exact member payloads and do not estimate total game completion or whole-ROM identity.",
+      "Route 212 South member 457 remains an exact 828-byte target match."
     ]
   },
   "latest_trainer_tail_batch": {

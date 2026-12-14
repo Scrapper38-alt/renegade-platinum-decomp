@@ -44,6 +44,56 @@ Route203_CoordEvent_Rival:
     GoToIfEq VAR_0x8005, 760, Route203_RivalWalkToPlayerZ760
     End
 
+Route203_MewShroomish:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    PlayCry SPECIES_SHROOMISH
+    Message Route203_Text_Imported_009
+    WaitCry
+    Message Route203_Text_Imported_010
+    CheckItem ITEM_ORAN_BERRY, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route203_MewShroomish_NoBerry
+    Message Route203_Text_Imported_015
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route203_MewShroomish_Declined
+    RemoveItem ITEM_ORAN_BERRY, 1, VAR_RESULT
+    PlayCry SPECIES_SHROOMISH
+    Message Route203_Text_Imported_011
+    WaitCry
+    Message Route203_Text_Imported_012
+    CloseMessage
+    Call Route203_MewShroomish_FacePlayer
+    ApplyMovement LOCALID_PLAYER, Route203_Movement_PlayerWalkOnSpotSouth
+    WaitMovement
+    WaitTime 5, VAR_0x800C
+    FadeScreen FADE_SCREEN_CMD_STEPS, FADE_SCREEN_SPEED_FAST, FADE_TYPE_BRIGHTNESS_OUT, COLOR_WHITE
+    WaitFadeScreen
+    RemoveObject LOCALID_MEW_SHROOMISH
+    SetFlag 0x0A1A
+    RemoveObject LOCALID_MEW_ROUTE_203
+    SetObjectEventPos LOCALID_MEW_ROUTE_203, 212, 749
+    AddObject LOCALID_MEW_ROUTE_203
+    FadeScreen FADE_SCREEN_CMD_STEPS, FADE_SCREEN_SPEED_FAST, FADE_TYPE_BRIGHTNESS_IN, COLOR_WHITE
+    WaitFadeScreen
+    ApplyMovement LOCALID_PLAYER, Route203_Movement_PlayerEmoteExclamationMark
+    PlayCry SPECIES_MEW
+    Message Route203_Text_Imported_013
+    WaitCry
+    WaitMovement
+    CloseMessage
+    FadeScreen FADE_SCREEN_CMD_STEPS, FADE_SCREEN_SPEED_FAST, FADE_TYPE_BRIGHTNESS_OUT, COLOR_WHITE
+    WaitFadeScreen
+    RemoveObject LOCALID_MEW_ROUTE_203
+    FadeScreen FADE_SCREEN_CMD_STEPS, FADE_SCREEN_SPEED_FAST, FADE_TYPE_BRIGHTNESS_IN, COLOR_WHITE
+    WaitTime 15, VAR_0x800C
+    Message Route203_Text_Imported_014
+    WaitButton
+    CloseMessage
+    ClearFlag 0x0A1B
+    ReleaseAll
+    End
+
 Route203_RivalWalkToPlayerZ757:
     ApplyMovement LOCALID_RIVAL, Route203_Movement_RivalWalkToPlayerZ757
     WaitMovement
@@ -64,6 +114,20 @@ Route203_RivalWalkToPlayerZ760:
     WaitMovement
     GoTo Route203_RivalIntro
 
+Route203_MewShroomish_NoBerry:
+Route203_MewShroomish_Declined:
+    CloseMessage
+    ReleaseAll
+    End
+
+Route203_MewShroomish_FacePlayer:
+    GetPlayerDir VAR_RESULT
+    CallIfEq VAR_RESULT, DIR_NORTH, Route203_MewShroomish_FaceNorth
+    CallIfEq VAR_RESULT, DIR_SOUTH, Route203_MewShroomish_FaceOther
+    CallIfEq VAR_RESULT, DIR_WEST, Route203_MewShroomish_FaceOther
+    CallIfEq VAR_RESULT, DIR_EAST, Route203_MewShroomish_FaceOther
+    Return
+
 Route203_RivalIntro:
     BufferRivalName 0
     BufferPlayerName 1
@@ -74,58 +138,15 @@ Route203_RivalIntro:
     GoToIfEq VAR_RESULT, SPECIES_CHIMCHAR, Route203_StartRivalBattleChimchar
     GoTo Route203_StartRivalBattlePiplup
 
-Route203_MewShroomish:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    PlayCry SPECIES_SHROOMISH
-    Message Route203_Text_Imported_009
-    CheckItem ITEM_ORAN_BERRY, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Route203_MewShroomish_NoBerry
-    Message Route203_Text_Imported_010
-    Message Route203_Text_Imported_015
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, Route203_MewShroomish_Declined
-    RemoveItem ITEM_ORAN_BERRY, 1, VAR_RESULT
-    PlayCry SPECIES_SHROOMISH
-    Message Route203_Text_Imported_011
-    Message Route203_Text_Imported_012
-    WaitButton
-    CloseMessage
-    FadeScreenOut
-    WaitFadeScreen
-    RemoveObject LOCALID_MEW_SHROOMISH
-    SetFlag 0x0A1A
-    SetObjectEventPos LOCALID_MEW_ROUTE_203, 212, 749
-    AddObject LOCALID_MEW_ROUTE_203
-    FadeScreenIn
-    WaitFadeScreen
-    PlayCry SPECIES_MEW
-    Message Route203_Text_Imported_013
-    WaitCry
-    WaitButton
-    CloseMessage
-    RemoveObject LOCALID_MEW_ROUTE_203
-    Message Route203_Text_Imported_014
-    WaitButton
-    CloseMessage
-    ClearFlag 0x0A1B
-    ReleaseAll
-    End
+Route203_MewShroomish_FaceNorth:
+    ApplyMovement LOCALID_MEW_SHROOMISH, Route203_Movement_MewShroomish_FaceNorth
+    WaitMovement
+    Return
 
-Route203_MewShroomish_NoBerry:
-    CloseMessage
-    ReleaseAll
-    End
-
-Route203_MewShroomish_Declined:
-    CloseMessage
-    ReleaseAll
-    End
-
-Route203_StartRivalBattlePiplup:
-    StartTrainerBattle TRAINER_RIVAL_ROUTE_203_PIPLUP
-    GoTo Route203_RivalBattleEnd
+Route203_MewShroomish_FaceOther:
+    ApplyMovement LOCALID_MEW_SHROOMISH, Route203_Movement_MewShroomish_FaceOther
+    WaitMovement
+    Return
 
 Route203_StartRivalBattleTurtwig:
     StartTrainerBattle TRAINER_RIVAL_ROUTE_203_TURTWIG
@@ -135,17 +156,37 @@ Route203_StartRivalBattleChimchar:
     StartTrainerBattle TRAINER_RIVAL_ROUTE_203_CHIMCHAR
     GoTo Route203_RivalBattleEnd
 
+Route203_StartRivalBattlePiplup:
+    StartTrainerBattle TRAINER_RIVAL_ROUTE_203_PIPLUP
+    GoTo Route203_RivalBattleEnd
+
 Route203_RivalBattleEnd:
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, Route203_BlackOutRivalBattle
     BufferRivalName 0
     Message Route203_Text_WhatDoYouMeanILost
     CloseMessage
+    ApplyMovement LOCALID_RIVAL, Route203_Movement_RivalNoticePlayer
+    WaitMovement
+    BufferPlayerName 1
+    BufferRivalName 0
+    Message Route203_Text_Imported_007
+    SetVar VAR_0x8004, ITEM_EXP_SHARE
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    BufferRivalName 0
+    Message Route203_Text_Imported_008
+    CloseMessage
     GetPlayerMapPos VAR_0x8004, VAR_0x8005
     GoToIfEq VAR_0x8005, 757, Route203_RivalLeaveZ757
     GoToIfEq VAR_0x8005, 758, Route203_RivalLeaveZ758
     GoToIfEq VAR_0x8005, 759, Route203_RivalLeaveZ759
     GoToIfEq VAR_0x8005, 760, Route203_RivalLeaveZ760
+    End
+
+Route203_BlackOutRivalBattle:
+    BlackOutFromBattle
+    ReleaseAll
     End
 
 Route203_RivalLeaveZ757:
@@ -174,29 +215,21 @@ Route203_RemoveRival:
     ReleaseAll
     End
 
-Route203_BlackOutRivalBattle:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
     .balign 4, 0
-Route203_Movement_RivalLeaveZ757:
-    WalkFastEast 10
+Route203_Movement_RivalNoticePlayer:
+    Delay8
+    EmoteExclamationMark
+    Delay8
     EndMovement
 
     .balign 4, 0
-Route203_Movement_RivalLeaveZ758:
-    WalkFastEast 10
+Route203_Movement_PlayerWalkOnSpotSouth:
+    WalkOnSpotNormalSouth
     EndMovement
 
     .balign 4, 0
-Route203_Movement_RivalLeaveZ759:
-    WalkFastEast 10
-    EndMovement
-
-    .balign 4, 0
-Route203_Movement_RivalLeaveZ760:
-    WalkFastEast 10
+Route203_Movement_PlayerEmoteExclamationMark:
+    EmoteExclamationMark
     EndMovement
 
     .balign 4, 0
@@ -226,8 +259,34 @@ Route203_Movement_RivalWalkToPlayerZ760:
     EndMovement
 
     .balign 4, 0
-Route203_Movement_RivalNoticePlayer:
-    Delay8
-    EmoteExclamationMark
-    Delay8
+Route203_Movement_MewShroomish_FaceNorth:
+    WalkFastWest
+    WalkFastSouth 2
+    WalkFastEast
+    WalkFastSouth
+    EndMovement
+
+    .balign 4, 0
+Route203_Movement_MewShroomish_FaceOther:
+    WalkFastSouth 3
+    EndMovement
+
+    .balign 4, 0
+Route203_Movement_RivalLeaveZ757:
+    WalkFastEast 10
+    EndMovement
+
+    .balign 4, 0
+Route203_Movement_RivalLeaveZ758:
+    WalkFastEast 10
+    EndMovement
+
+    .balign 4, 0
+Route203_Movement_RivalLeaveZ759:
+    WalkFastEast 10
+    EndMovement
+
+    .balign 4, 0
+Route203_Movement_RivalLeaveZ760:
+    WalkFastEast 10
     EndMovement

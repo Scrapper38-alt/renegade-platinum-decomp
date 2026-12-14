@@ -2,14 +2,13 @@
 #include "generated/tutor_locations.h"
 #include "res/text/bank/snowpoint_city_east_house.h"
 
+// @script-tail-padding 3
+
 
     ScriptEntry SnowpointCityEastHouse_ExpertM
-    ScriptEntry SnowpointCityEastHouse_Reserved2
     ScriptEntry SnowpointCityEastHouse_Hiker
+    ScriptEntry SnowpointCityEastHouse_ImportedSuperRod
     ScriptEntryEnd
-
-SnowpointCityEastHouse_Reserved2:
-    End
 
 SnowpointCityEastHouse_ExpertM:
     PlaySE SE_CONFIRM_sseq_3
@@ -30,15 +29,37 @@ SnowpointCityEastHouse_ExpertM:
     ReleaseAll
     End
 
-SnowpointCityEastHouse_UseTrendySayings:
+SnowpointCityEastHouse_Hiker:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message SnowpointCityEastHouse_Text_WantMeToTeachMove
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, SnowpointCityEastHouse_TryTeachMove
+    GoToIfEq VAR_RESULT, MENU_NO, SnowpointCityEastHouse_BeSeeingYou
+    End
+
+SnowpointCityEastHouse_ImportedSuperRod:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet 0x08B4, SnowpointCityEastHouse_ImportedSuperRodThanks
+    Message SnowpointCityEastHouse_Text_Imported_024
+    SetVar VAR_0x8004, ITEM_SUPER_ROD
+    SetVar VAR_0x8005, 1
+    CallCommonScript 0x07FC
+    SetFlag 0x08B4
+    GoTo SnowpointCityEastHouse_ImportedSuperRodThanks
+
+SnowpointCityEastHouse_UnusedTrendyMessage:
     Message SnowpointCityEastHouse_Text_UseTrendySayings
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-SnowpointCityEastHouse_ComeOnNow:
-    Message SnowpointCityEastHouse_Text_ComeOnNow
+SnowpointCityEastHouse_UseTrendySayings:
+    Message SnowpointCityEastHouse_Text_UseTrendySayings
     WaitButton
     CloseMessage
     ReleaseAll
@@ -51,14 +72,11 @@ SnowpointCityEastHouse_AreYouUsingTrendySayings:
     ReleaseAll
     End
 
-SnowpointCityEastHouse_Hiker:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message SnowpointCityEastHouse_Text_WantMeToTeachMove
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, SnowpointCityEastHouse_TryTeachMove
-    GoToIfEq VAR_RESULT, MENU_NO, SnowpointCityEastHouse_BeSeeingYou
+SnowpointCityEastHouse_ComeOnNow:
+    Message SnowpointCityEastHouse_Text_ComeOnNow
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 SnowpointCityEastHouse_TryTeachMove:
@@ -87,6 +105,33 @@ SnowpointCityEastHouse_TryTeachMove:
     SetVar VAR_0x8002, VAR_RESULT
     GoToIfEq VAR_RESULT, LEARNED_MOVES_MAX, SnowpointCityEastHouse_TryReplaceMove
     GoTo SnowpointCityEastHouse_TeachMove
+
+SnowpointCityEastHouse_BeSeeingYou:
+    Message SnowpointCityEastHouse_Text_BeSeeingYou
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCityEastHouse_CantTeachEgg:
+    Message SnowpointCityEastHouse_Text_CantTeachEgg
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCityEastHouse_NoMovesToTeach:
+    Message SnowpointCityEastHouse_Text_NoMovesToTeach
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCityEastHouse_NotEnoughShards:
+    Message SnowpointCityEastHouse_Text_NotEnoughShards
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 SnowpointCityEastHouse_TryReplaceMove:
@@ -124,23 +169,6 @@ SnowpointCityEastHouse_TryReplaceMove:
     WaitFanfare
     WaitTime 16, VAR_RESULT
     GoTo SnowpointCityEastHouse_PayShards
-    End
-
-SnowpointCityEastHouse_StopTryingToTeachMove:
-    BufferPartyMonNickname 0, VAR_0x8000
-    BufferMoveName 1, VAR_0x8003
-    Message SnowpointCityEastHouse_Text_StopTryingToTeachMove
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, SnowpointCityEastHouse_DidntLearnMove
-    GoTo SnowpointCityEastHouse_TryReplaceMove
-    End
-
-SnowpointCityEastHouse_DidntLearnMove:
-    BufferPartyMonNickname 0, VAR_0x8000
-    BufferMoveName 1, VAR_0x8003
-    Message SnowpointCityEastHouse_Text_PokemonDidntLearnMove
-    GoTo SnowpointCityEastHouse_BeSeeingYou
-    End
 
 SnowpointCityEastHouse_TeachMove:
     BufferPartyMonNickname 0, VAR_0x8000
@@ -150,37 +178,34 @@ SnowpointCityEastHouse_TeachMove:
     WaitFanfare
     WaitTime 16, VAR_RESULT
     GoTo SnowpointCityEastHouse_PayShards
-    End
+
+SnowpointCityEastHouse_StopTryingToTeachMove:
+    BufferPartyMonNickname 0, VAR_0x8000
+    BufferMoveName 1, VAR_0x8003
+    Message SnowpointCityEastHouse_Text_StopTryingToTeachMove
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, SnowpointCityEastHouse_DidntLearnMove
+    GoTo SnowpointCityEastHouse_TryReplaceMove
 
 SnowpointCityEastHouse_PayShards:
     PayShardCost VAR_0x8003
     ResetMoveSlot VAR_0x8000, VAR_0x8002, VAR_0x8003
     GoTo SnowpointCityEastHouse_BeSeeingYou
-    End
 
-SnowpointCityEastHouse_CantTeachEgg:
-    Message SnowpointCityEastHouse_Text_CantTeachEgg
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
+SnowpointCityEastHouse_DidntLearnMove:
+    BufferPartyMonNickname 0, VAR_0x8000
+    BufferMoveName 1, VAR_0x8003
+    Message SnowpointCityEastHouse_Text_PokemonDidntLearnMove
+    GoTo SnowpointCityEastHouse_BeSeeingYou
 
-SnowpointCityEastHouse_BeSeeingYou:
-    Message SnowpointCityEastHouse_Text_BeSeeingYou
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
 
-SnowpointCityEastHouse_NoMovesToTeach:
-    Message SnowpointCityEastHouse_Text_NoMovesToTeach
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
 
-SnowpointCityEastHouse_NotEnoughShards:
-    Message SnowpointCityEastHouse_Text_NotEnoughShards
+
+
+
+
+SnowpointCityEastHouse_ImportedSuperRodThanks:
+    Message SnowpointCityEastHouse_Text_Imported_025
     WaitButton
     CloseMessage
     ReleaseAll

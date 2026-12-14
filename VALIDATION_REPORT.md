@@ -2,13 +2,17 @@
 
 ## Current status
 
-- Latest source batch: Pastoria Great Marsh Safari event is byte-identical. Script member 129 matches **898/898 bytes**, with entry offsets `[32, 34, 106, 143, 182, 225, 30]`. Fresh scoped coverage is 6,427/6,492 comparable changed NARC members (**99.00%**) and 150/215 changed script members (**69.77%**); 65 valid changed members still differ and 32 unavailable target entries are excluded. The extracted tree uses the latest script NARC with other NitroFS files from the last successful full-ROM build. This is not a whole-ROM identity or overall completion metric. The last finalized full-ROM SHA-1 remains `fbe15f6c13ab2d28e5f724d5ece5dae963264438` and predates this source-only batch. A new ROM build remains blocked because `mwccarm` requires 32-bit libc absent from this container. Runtime and save compatibility are untested.
+- Latest source batch: Snowpoint City East House is byte-identical. Script member 181 matches **757/757 bytes**, with entry offsets `[14, 104, 147]`. Fresh scoped coverage is 6,428/6,492 comparable changed NARC members (**99.01%**) and 151/215 changed script members (**70.23%**); 64 valid changed members still differ and 32 unavailable target entries are excluded. The extracted tree uses the latest script NARC with other NitroFS files from the last successful full-ROM build. This is not a whole-ROM identity or overall completion metric. The last finalized full-ROM SHA-1 remains `fbe15f6c13ab2d28e5f724d5ece5dae963264438` and predates this source-only batch. A new ROM build remains blocked because `mwccarm` requires 32-bit libc absent from this container. Runtime and save compatibility are untested.
 - Old Chateau Dining Area member 333 (468/468 bytes), Pastoria Observatory Gate 2F member 130 (467/467 bytes), Route 228 member 491 (446/446 bytes), Oreburgh Gate member 279 (488/488 bytes), Sendoff Spring member 288 (520/520 bytes), Victory Road 1F member 267 (412/412 bytes), Veilstone elevator member 147 (1,032/1,032 bytes), Celestic member 1092 (181/181 bytes), Veilstone gift member 153 (178/178 bytes), Snowpoint event member 272 and script member 317 (568/568 bytes), and Sandgem script member 1065 (147/147 bytes), match target byte-for-byte. Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM9/overlays differ, ARM7 matches, and the target header is Rev 1 while the build is Rev 0. Runtime and save compatibility remain untested.
 - The ROM-producing build completed; the repository’s post-build vanilla checksum checks report expected failures because the output is modified. Runtime playability has not been tested.
 
 ## Latest diagnostic tooling
 
-The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. Latest report: `.toolchain/tmp/script-diagnostics-after-pastoria-safari-exact.json`. Pastoria member 129 matches all 898 target bytes; the changed script archive has 150/215 exact members (69.77%).
+The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. Latest report: `.toolchain/tmp/script-diagnostics-after-snowpoint-east-house-exact.json`. Snowpoint member 181 matches all 757 target bytes; the changed script archive has 151/215 exact members (70.23%).
+
+## Snowpoint City East House tutor and Super Rod event (exact member match)
+
+Script member 181 matches all **757/757 target bytes**, including entry offsets `[14, 104, 147]`. Reconstructed the Expert Man trendy-saying dialogue, Hiker move-tutor and shard-payment paths, and the one-time Super Rod gift and repeat-visit dialogue. Current changed-NARC identity is **6,428/6,492 (99.01%)** and changed-script identity **151/215 (70.23%)**. These compare archive payloads only. Full ROM linking, runtime and save compatibility remain unverified. Audits: `.toolchain/tmp/script-diagnostics-after-snowpoint-east-house-exact.json` and `.toolchain/tmp/narc-coverage-after-snowpoint-east-house-exact.json`.
 
 ## Stark Mountain Room 1 Red Chain and Groudon event (exact member match)
 
@@ -16,7 +20,7 @@ Added the third script entry for the hidden Red Chain rift interaction, target R
 
 ## Pastoria Great Marsh Safari event (exact member match)
 
-Implemented both Safari-end party-form reversion paths, the PC storage route, Matchup Checker grant parameters, and the target movement data layout. Script member 129 matches all **898/898 target bytes**, with entry offsets `[32, 34, 106, 143, 182, 225, 30]`. Current changed-NARC identity is **6,427/6,492 (99.00%)** and changed-script identity **150/215 (69.77%)**. These compare archive payloads only. Full ROM linking, runtime and save compatibility remain unverified. Audits: `.toolchain/tmp/script-diagnostics-after-pastoria-safari-exact.json` and `.toolchain/tmp/narc-coverage-after-pastoria-safari-exact.json`.
+Implemented both Safari-end party-form reversion paths, the PC storage route, Matchup Checker grant parameters, and the target movement data layout. Script member 129 matches all **898/898 target bytes**, with entry offsets `[32, 34, 106, 143, 182, 225, 30]`. Current changed-NARC identity is **6,428/6,492 (99.01%)** and changed-script identity **151/215 (70.23%)**. These compare archive payloads only. Full ROM linking, runtime and save compatibility remain unverified. Audits: `.toolchain/tmp/script-diagnostics-after-pastoria-safari-exact.json` and `.toolchain/tmp/narc-coverage-after-pastoria-safari-exact.json`.
 
 ## Route 209 Gate to Hearthome rival and maid event
 

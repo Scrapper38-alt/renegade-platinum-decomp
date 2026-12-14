@@ -1,3 +1,10 @@
+## Snowpoint City East House: Super-Rute-Geschenk und Script bytegenau rekonstruiert
+
+- Script-NARC-Member 181 stimmt vollständig: **757/757 Byte**, Entry-Offets `[14, 104, 147]`. Enthalten sind der Trendwort-Dialog, der Move-Tutor-Ablauf mit Shard-Zahlung und die einmalige Super-Rute-Übergabe samt Flag.
+- Aktuelle Byteidentität: **6.428/6.492 vergleichbare geänderte NARC-Member (99,01 %)** und **151/215 geänderte Script-Member (70,23 %)**. Das sind vollständige Archiv-Member-Treffer, keine Gesamtquote für die Umsetzung oder ROM-Gleichheit.
+- Script-NARC-Build und beide Member-Audits erfolgreich. Vollständiger ROM-Build weiter wegen fehlender 32-Bit-libc für `mwccarm` blockiert.
+- Audits: `.toolchain/tmp/script-diagnostics-after-snowpoint-east-house-exact.json`, `.toolchain/tmp/narc-coverage-after-snowpoint-east-house-exact.json`.
+
 ## Pastoria Great Marsh: Safari-Ereignis bytegenau rekonstruiert
 
 - Member 129 des Script-NARC stimmt vollständig: **898/898 Byte**, mit den Ziel-Entry-Offets `[32, 34, 106, 143, 182, 225, 30]`. Enthalten sind beide Formrücksetzungs-Pfade, PC-Box-Prüfung, Matchup-Checker-Vergabe und die originalen Bewegungsdaten.

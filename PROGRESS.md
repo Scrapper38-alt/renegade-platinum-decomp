@@ -2112,3 +2112,11 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Vollbuild US Rev 0 erfolgreich; SHA-1 `bc86ee7b18699db65bf49804da13adeb146d1736`. Geänderte NARC-Member: **6.444/6.492 (99,26 %)** byteidentisch. Geänderte Scripts: **167/215 (77,67 %)** byteidentisch. Das sind Payload-Byteidentitätsquoten, keine Gesamtquote der Renegade-Umsetzung.
 - 48 vergleichbare NARC-Member weichen noch ab; 32 ungültige Zielmember sind ausgeschlossen. Gesamt-ROM nicht byteidentisch: 20 benannte Pfade und 304 FAT-Einträge abweichend, ARM7 identisch, ARM9/Overlays abweichend; Ziel US Rev 1, Build US Rev 0. Laufzeit-, Hardware- und Save-Kompatibilitätstests bleiben offen.
 - Audits: `.toolchain/tmp/script-audit-route210-exact.json`, `.toolchain/tmp/narc-coverage-route210-exact.json`, `.toolchain/tmp/current-vs-renegade-route210-exact.json`.
+
+
+## Route 207: Psychic, rival, Honey Tree, and Rock Master (2026-12-14)
+
+- Reworked the native script to follow the target flow: starter-dependent Dawn/Lucas battles and Vs. Seeker reward, Psychic dialogue and coordinate event, cyclist text, Honey Tree distribution, and the Rock Master’s single Rock-type challenge, Stone Plate reward, and loss path.
+- Full US Rev 0 build succeeded; SHA-1 `d6feb8f8c95372b330ec232034f96fefb4a4cb1e`. All eleven entry offsets in script member 438 match the target. The member is not byte-identical: 1,336 bytes vs. 1,316 target bytes, with 51 differing bytes, chiefly movement references and trailing data.
+- Comparable changed-NARC identity remains **6,444/6,492 (99.26%)**; exact changed-script identity remains **167/215 (77.67%)**. Route 207 moved semantically closer but did not increase byte-identical member counts. These figures measure byte identity only, not overall implementation completion or ROM identity.
+- Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM7 matches, ARM9 and overlays differ; target is US Rev 1 and build is US Rev 0. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/script-audit-route207-fifth.json`, `.toolchain/tmp/narc-coverage-route207.json`, `.toolchain/tmp/current-vs-renegade-route207.json`.

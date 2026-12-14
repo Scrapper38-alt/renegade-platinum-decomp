@@ -197,25 +197,25 @@ Route205South_HoneyTreeCancel:
 Route205South_HoneyTreeSelectSpecies:
     GetRandom VAR_RESULT, 10
     SetVar VAR_0x8004, SPECIES_COMBEE
-    GoToIfEq VAR_RESULT, 0, Route205South_HoneyTreeSelectSpeciesDone
+    GoToIfEq VAR_RESULT, 0, Route205South_UnusedReturn
     SetVar VAR_0x8004, SPECIES_COMBEE
-    GoToIfEq VAR_RESULT, 1, Route205South_HoneyTreeSelectSpeciesDone
+    GoToIfEq VAR_RESULT, 1, Route205South_UnusedReturn
     SetVar VAR_0x8004, SPECIES_COMBEE
-    GoToIfEq VAR_RESULT, 2, Route205South_HoneyTreeSelectSpeciesDone
+    GoToIfEq VAR_RESULT, 2, Route205South_UnusedReturn
     SetVar VAR_0x8004, SPECIES_WURMPLE
-    GoToIfEq VAR_RESULT, 3, Route205South_HoneyTreeSelectSpeciesDone
+    GoToIfEq VAR_RESULT, 3, Route205South_UnusedReturn
     SetVar VAR_0x8004, SPECIES_WURMPLE
-    GoToIfEq VAR_RESULT, 4, Route205South_HoneyTreeSelectSpeciesDone
+    GoToIfEq VAR_RESULT, 4, Route205South_UnusedReturn
     SetVar VAR_0x8004, SPECIES_BURMY
-    GoToIfEq VAR_RESULT, 5, Route205South_HoneyTreeSelectSpeciesDone
+    GoToIfEq VAR_RESULT, 5, Route205South_UnusedReturn
     SetVar VAR_0x8004, SPECIES_BURMY
-    GoToIfEq VAR_RESULT, 6, Route205South_HoneyTreeSelectSpeciesDone
+    GoToIfEq VAR_RESULT, 6, Route205South_UnusedReturn
     SetVar VAR_0x8004, SPECIES_PINECO
-    GoToIfEq VAR_RESULT, 7, Route205South_HoneyTreeSelectSpeciesDone
+    GoToIfEq VAR_RESULT, 7, Route205South_UnusedReturn
     SetVar VAR_0x8004, SPECIES_PINECO
-    GoToIfEq VAR_RESULT, 8, Route205South_HoneyTreeSelectSpeciesDone
+    GoToIfEq VAR_RESULT, 8, Route205South_UnusedReturn
     SetVar VAR_0x8004, SPECIES_HERACROSS
-Route205South_HoneyTreeSelectSpeciesDone:
+Route205South_HoneyTreeSelectSpeciesDefaultReturn:
     Return
 
 Route205South_HoneyTreeBlackout:
@@ -253,11 +253,11 @@ Route205South_MoveWestGruntForLeftPosition:
     Return
 
 Route205South_MoveWestGruntForMiddlePosition:
-    ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntMWestTurnSouth
+    ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntMWestPushBackPlayerForMiddlePosition
     Return
 
 Route205South_MoveEastGruntForRightPosition:
-    ApplyMovement LOCALID_GRUNT_M_EAST, Route205South_Movement_GruntMEastNoticeNorth
+    ApplyMovement LOCALID_GRUNT_M_EAST, Route205South_Movement_GruntMEastPushBackPlayerForRightPosition
     Return
 
 Route205South_MoveSecondGruntForPlayerPosition:
@@ -268,11 +268,11 @@ Route205South_MoveSecondGruntForPlayerPosition:
     Return
 
 Route205South_MoveEastGruntAfterPushback:
-    ApplyMovement LOCALID_GRUNT_M_EAST, Route205South_Movement_GruntMEastWalkEast
+    ApplyMovement LOCALID_GRUNT_M_EAST, Route205South_Movement_GruntAfterPushback
     Return
 
 Route205South_MoveWestGruntAfterPushback:
-    ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntMWestWalkEast
+    ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntAfterPushback
     Return
 
 
@@ -306,43 +306,14 @@ Route205South_Movement_GruntMWestPushBackPlayer:
     EndMovement
 
     .balign 4, 0
-Route205South_Movement_GruntMWestTurnSouth:
-    WalkNormalSouth
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_GruntMEastNoticeNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_GruntMEastWalkEast:
-    WalkNormalEast
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_GruntMWestWalkEast:
-    WalkNormalEast
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_GruntMEastTurnBackSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
 Route205South_Movement_PlayerGetPushedBack:
-    WalkOnSpotNormalNorth
+    WalkNormalSouth
+    WalkOnSpotFastNorth
     EndMovement
 
     .balign 4, 0
-Route205South_Movement_PlayerWalkOnSpotSouth:
+Route205South_Movement_GruntAfterPushback:
     WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_PlayerWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
     EndMovement
 
     .balign 4, 0
@@ -351,6 +322,11 @@ Route205South_Movement_TwinNoticePlayerZ659:
     EmoteExclamationMark
     Delay8
     WalkNormalNorth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_PlayerWalkOnSpotSouth:
+    WalkOnSpotNormalSouth
     EndMovement
 
     .balign 4, 0
@@ -368,9 +344,32 @@ Route205South_Movement_TwinNoticePlayerZ662:
     EndMovement
 
     .balign 4, 0
+Route205South_Movement_PlayerWalkOnSpotNorth:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
 Route205South_Movement_TwinNoticePlayerZ663:
     WalkOnSpotNormalSouth
     EmoteExclamationMark
     Delay8
     WalkNormalSouth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_GruntMWestPushBackPlayerForMiddlePosition:
+    WalkFastEast 2
+    WalkOnSpotFastSouth
+    Delay8 2
+    WalkNormalWest 2
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_GruntMEastPushBackPlayerForRightPosition:
+    WalkFastWest
+    WalkOnSpotFastSouth
+    Delay8 2
+    WalkNormalEast
+    WalkOnSpotNormalSouth
     EndMovement

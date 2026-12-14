@@ -594,16 +594,16 @@
   },
   "measured_coverage_metric": {
     "definition": "Exact byte identity among comparable NARC members changed by the target patch; not overall implementation completion or whole-ROM identity.",
-    "matched_members": 6442,
+    "matched_members": 6443,
     "comparable_members": 6492,
-    "percent": 99.23,
-    "exact_changed_script_members": 165,
+    "percent": 99.25,
+    "exact_changed_script_members": 166,
     "comparable_changed_script_members": 215,
-    "script_percent": 76.74,
+    "script_percent": 77.21,
     "excluded_invalid_target_narc_members": 32,
-    "remaining_comparable_narc_mismatches": 50,
-    "latest_narc_audit": ".toolchain/tmp/narc-coverage-route205-final.json",
-    "latest_script_audit": ".toolchain/tmp/script-audit-route205-final.json"
+    "remaining_comparable_narc_mismatches": 49,
+    "latest_narc_audit": ".toolchain/tmp/narc-coverage-route205-exact.json",
+    "latest_script_audit": ".toolchain/tmp/script-audit-route205-exact.json"
   },
   "latest_source_batch": {
     "name": "Route 208 Gate Aaron script byte-exact reconstruction",
@@ -4393,7 +4393,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0",
-    "sha1": "e536593f36cbbfe7db00a34662a5df242add6c0f",
+    "sha1": "c3dcdd994f51cd0b16a5448181f0e846a1ea6c75",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -4505,15 +4505,15 @@
     "position_specific_grunt_movement": true,
     "sets_dummy_flag_0x007f": true,
     "target_bytes": 1220,
-    "rebuilt_bytes": 1200,
-    "differing_bytes": 90,
-    "member_exact": false,
+    "rebuilt_bytes": 1220,
+    "differing_bytes": 0,
+    "member_exact": true,
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "build_sha1": "e536593f36cbbfe7db00a34662a5df242add6c0f",
-    "script_audit": ".toolchain/tmp/script-audit-route205-final.json",
-    "narc_audit": ".toolchain/tmp/narc-coverage-route205-final.json",
-    "rom_audit": ".toolchain/tmp/current-vs-renegade-route205-final.json",
+    "build_sha1": "c3dcdd994f51cd0b16a5448181f0e846a1ea6c75",
+    "script_audit": ".toolchain/tmp/script-audit-route205-exact.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-route205-exact.json",
+    "rom_audit": ".toolchain/tmp/current-vs-renegade-route205-exact.json",
     "target_entry_offsets": [
       46,
       164,

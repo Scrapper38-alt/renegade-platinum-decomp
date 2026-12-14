@@ -1282,3 +1282,8 @@ Script NARC member 438 matches all **1,316/1,316 target bytes**, including eleve
 ## Valley Windworks exterior story and encounter scripts
 
 Script NARC member 216 matches **1,348/1,348 target bytes**. The native source reproduces transition/load state handling, the Galactic Grunt and door scripts, Friday Drifloon encounter, Looker cutscene, target Honey Tree odds, and Zapdos portal sequence, with all ten entry offsets and movement data aligned. Runtime behavior remains untested. Latest comparable changed-NARC identity is **6,446/6,492 (99.29%)** and exact changed-script identity **169/215 (78.60%)**; these are byte-identity metrics, not overall completion percentages. See `.toolchain/tmp/script-audit-windworks-final.json`, `.toolchain/tmp/narc-coverage-windworks-final.json`, and `.toolchain/tmp/current-vs-renegade-windworks-final.json`.
+
+
+## Sandgem Town opening and Rowan gift flow
+
+Script member 1059 has all twelve target entry offsets. The source now grants Poké Radar ×1 and Repel ×10 and uses the target farewell text. It is **not byte-identical**: rebuilt size is 2,288 bytes versus 2,284 target bytes, with 1,019 differing bytes. Full-build SHA-1 is `a01418f79eb97860bd87f2efeaf06a4f02518efe`; runtime equivalence remains untested. The exact changed-script count remains **169/215 (78.60%)**, and comparable changed-NARC identity remains **6,446/6,492 (99.29%)**. See `.toolchain/tmp/script-audit-sandgem-final.json`, `.toolchain/tmp/narc-coverage-sandgem-final.json`, and `.toolchain/tmp/current-vs-renegade-sandgem-final.json`.

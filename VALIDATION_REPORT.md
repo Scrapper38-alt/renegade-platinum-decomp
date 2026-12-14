@@ -1430,3 +1430,9 @@ Fresh comparable changed-NARC identity is **6,445/6,492 (99.28%)**; exact change
 Script NARC member 216 matches all **1,348/1,348 target bytes**, including the ten entry offsets, state helpers, Honey Tree species selection, Looker scene, and movement sequences. Full US Rev 0 build succeeded (SHA-1 `8f3aa0dd0300f8fdc5ce21d39bc89e46bcb38a3f`). Runtime behavior remains untested.
 
 Fresh comparable changed-NARC identity is **6,446/6,492 (99.29%)**; exact changed-script identity is **169/215 (78.60%)**. These are byte-identity metrics only. Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM7 matches, ARM9 and overlays differ, and the build is US Rev 0 versus target US Rev 1. Save compatibility is untested. Audits: `.toolchain/tmp/script-audit-windworks-final.json`, `.toolchain/tmp/narc-coverage-windworks-final.json`, `.toolchain/tmp/current-vs-renegade-windworks-final.json`.
+
+## Sandgem Town opening and Rowan gift flow (2026-12-14)
+
+The Sandgem Town script layout now matches all twelve target entry offsets. Rowan's gift flow now grants Poké Radar ×1 and Repel ×10 and uses the target farewell text. Member 1059 remains different: **2,288 rebuilt bytes versus 2,284 target bytes**, with **1,019 differing bytes**. This batch therefore does not increase exact-member coverage. Full US Rev 0 build succeeded (SHA-1 `a01418f79eb97860bd87f2efeaf06a4f02518efe`); runtime behavior remains untested.
+
+Fresh comparable changed-NARC identity remains **6,446/6,492 (99.29%)** and exact changed-script identity remains **169/215 (78.60%)**. Whole-ROM comparison remains 20 changed named paths and 304 FAT entries; ARM7 matches, ARM9 and overlays differ, and the build is US Rev 0 versus target US Rev 1. Save compatibility is untested. Audits: `.toolchain/tmp/script-audit-sandgem-final.json`, `.toolchain/tmp/narc-coverage-sandgem-final.json`, `.toolchain/tmp/current-vs-renegade-sandgem-final.json`.

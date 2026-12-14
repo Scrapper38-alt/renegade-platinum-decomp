@@ -2128,3 +2128,10 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Vollständiger US-Rev-0-Build erfolgreich; SHA-1 `8f3aa0dd0300f8fdc5ce21d39bc89e46bcb38a3f`.
 - Vergleichbare geänderte NARC-Member: **6.446/6.492 (99,29 %)** byteidentisch. Geänderte Script-Member: **169/215 (78,60 %)** byteidentisch; 46 vergleichbare NARC-Member weichen ab, 32 ungültige Zielmember sind ausgeschlossen. Dies sind Bytequoten, keine Gesamtumsetzungsquote und keine ROM-Identität.
 - ROM-Vergleich weiterhin 20 geänderte benannte Pfade/304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden, Ziel US Rev 1 gegen Build US Rev 0. Laufzeit- und Speicherstandtests offen. Audits: `.toolchain/tmp/script-audit-windworks-final.json`, `.toolchain/tmp/narc-coverage-windworks-final.json`, `.toolchain/tmp/current-vs-renegade-windworks-final.json`.
+
+## Sandgem Town: Anfangsszene und Rowan-Geschenke korrigiert (2026-12-14)
+
+- Zielablauf für Rowans Geschenk umgesetzt: Poké Radar ×1 und Repel ×10; die Zieltext-ID für Rowans Abschied wird verwendet. Die zuvor falsche TM27-Menge wurde entfernt. Script-Einstiegsoffsets stimmen alle zwölf mit dem Ziel überein.
+- Member 1059 ist noch **nicht byteidentisch**: Ziel 2.284 Byte, Build 2.288 Byte; 1.019 Byte unterscheiden sich. Der Script-Audit bleibt 169/215 = **78,60 %** exakt; die geänderte-NARC-Abdeckung bleibt 6.446/6.492 = **99,29 %**. Keine Quote wird als Gesamtfortschritt interpretiert.
+- Vollständiger US-Rev-0-Build erfolgreich; SHA-1 `a01418f79eb97860bd87f2efeaf06a4f02518efe`. ROM-Audit bleibt bei 20 geänderten Pfaden und 304 FAT-Einträgen; ARM7 identisch, ARM9 und Overlays verschieden. Laufzeit- und Speicherstandtests offen.
+- Audits: `.toolchain/tmp/script-audit-sandgem-final.json`, `.toolchain/tmp/narc-coverage-sandgem-final.json`, `.toolchain/tmp/current-vs-renegade-sandgem-final.json`.

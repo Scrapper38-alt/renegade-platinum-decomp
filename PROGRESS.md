@@ -1,3 +1,10 @@
+## Aktueller Stand (2026-12-14)
+
+- Route 208 Gate: Spielername wird gepuffert; die Bestätigungsfragen folgen jetzt dem Zielscript. Member 111 ist noch nicht bytegenau: **752/1.212 Byte**, 925 Byte abweichend, alle vier Einstiegsoffsets stimmen.
+- Letzter Vollbuild erfolgreich; SHA-1 `678cef5107dec012168fff3a41efe79f3ea1b570`. Aktuelle Byteidentität: **6.439/6.492 (99,18 %) geänderte NARC-Payloads** und **162/215 (75,35 %) geänderte Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
+- Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Laufzeit-, Hardware- und Speicherstandtests sind offen.
+- Audits: `.toolchain/tmp/script-audit-route208-prompt-loop.json`, `.toolchain/tmp/narc-coverage-route208-prompt-loop.json`, `.toolchain/tmp/current-vs-renegade-route208-prompt-loop.json`.
+
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
 - Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
@@ -2028,3 +2035,23 @@ Against the Renegade US Rev 1 reference, the built US Rev 0 ROM has 21 changed n
 ## Snowpoint City East House event link (2026-12-14)
 
 Corrected the Hiker object's event pointer to the target Super Rod gift script. `zone_event.narc` member 170 now matches the target byte-for-byte; the script member itself was already exact. After a successful incremental full-ROM build (SHA-1 `f6e7ce8d86cfaa1347286753b823d9fa0a3b7ccb`), fresh audits report **6,430/6,492 (99.04%)** exact comparable changed-NARC members and **153/215 (71.16%)** exact changed script members; 32 unavailable target entries are excluded. This remains a scoped byte-identity measure, not overall completion or whole-ROM identity. The build differs from the target in 20 named NitroFS paths and 304 FAT entries; ARM7 matches, ARM9 and overlays differ, and the build is US Rev 0 while the target is Rev 1. Runtime/save compatibility remain untested. Audits: `.toolchain/tmp/narc-coverage-after-snowpoint-east-event.json`, `.toolchain/tmp/script-diagnostics-after-snowpoint-east-event.json`, `.toolchain/tmp/target-vs-current-fullrom-after-snowpoint-east-event.json`.
+
+## Route 208 Gate movement encoding checkpoint (2026-12-14)
+
+- Removed per-record alignment and encoded the movement terminators as the target's two-byte `MOVEMENT_ACTION_END`; the rebuilt Route 208 Gate script shrank from 768 to 748 bytes. Member 111 still differs from the 1,212-byte target (926 differing bytes) because the target contains an additional 444-byte duplicated event-flow block before its active flow.
+- The script archive was regenerated, but the full ROM build stopped in two unrelated Metrowerks C compilation jobs (`src_string_template.c.o` and `src_rtc.c.o`, exit code 287). Do not treat this source snapshot as a newly validated ROM.
+- The regenerated script audit remains 162/215 exact changed scripts (**75.35%**); this edit did not make another script member exact. Last successful full-ROM audit remains 6,430/6,492 exact comparable changed NARC members (**99.04%**), and describes the previous ROM build, not the current source. These are byte-identity metrics, not overall implementation completion or ROM identity.
+
+## Route 208 Gate build verification (2026-12-14)
+
+- The full US Rev 0 ROM build succeeded after allowing the local Metrowerks compiler to run outside the sandbox restriction. ROM SHA-1: `4b1a838bb88673bf62e88016eb19e7a13084c865`.
+- Fresh changed-NARC audit: **6,439/6,492 (99.18%)** exact comparable payloads; the script archive is **162/215 (75.35%)** exact changed scripts. The movement encoding edit did not make another script member exact.
+- Route 208 Gate member 111 is still 748 bytes vs. 1,212 target bytes, with 926 differing bytes; its four entry offsets match. The remaining major gap is the duplicated event-flow block present in the target.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM7 matches while ARM9 and overlays differ. This is US Rev 0 against a US Rev 1 target. These percentages measure archive-payload byte identity, not overall implementation completion or ROM identity. Audits: `.toolchain/tmp/script-audit-route208-build.json`, `.toolchain/tmp/narc-coverage-route208-build.json`, `.toolchain/tmp/current-vs-renegade-route208-build.json`.
+
+## Route 208 Gate Aaron prompt-flow correction (2026-12-14)
+
+- Added the missing player-name buffer and matched the target's confirmation flow: declining the first prompt opens the follow-up; declining the follow-up repeats it until the battle is accepted. The source now preserves this target behavior instead of allowing an early exit.
+- Full US Rev 0 build succeeded; SHA-1 `678cef5107dec012168fff3a41efe79f3ea1b570`. Script member 111 is 752 bytes vs. 1,212 target bytes, with 925 differing bytes and all four entry offsets matching.
+- Fresh changed-NARC identity remains **6,439/6,492 (99.18%)**; exact changed scripts remain **162/215 (75.35%)**. These are byte-identity metrics only. The prompt correction did not make another archive member exact.
+- Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM7 matches while ARM9/overlays differ, and the build is US Rev 0 vs. target Rev 1. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/script-audit-route208-prompt-loop.json`, `.toolchain/tmp/narc-coverage-route208-prompt-loop.json`, `.toolchain/tmp/current-vs-renegade-route208-prompt-loop.json`.

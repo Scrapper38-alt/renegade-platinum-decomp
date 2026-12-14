@@ -70,16 +70,17 @@ Route208GateToHearthomeCity_AaronApproachComplete:
     HealParty
     FadeScreen 6, 1, 1, 0
     WaitFadeScreen
+    BufferPlayerName 0
     Message Route208GateToHearthomeCity_Text_Imported_009
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Route208GateToHearthomeCity_AaronBattle
+    GoToIfEq VAR_RESULT, MENU_NO, Route208GateToHearthomeCity_AaronAskAgain
+    GoTo Route208GateToHearthomeCity_AaronBattle
+
+Route208GateToHearthomeCity_AaronAskAgain:
     Message Route208GateToHearthomeCity_Text_Imported_005
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Route208GateToHearthomeCity_AaronBattle
-    Message Route208GateToHearthomeCity_Text_Imported_010
-    CloseMessage
-    ReleaseAll
-    End
+    GoToIfEq VAR_RESULT, MENU_NO, Route208GateToHearthomeCity_AaronAskAgain
+    GoTo Route208GateToHearthomeCity_AaronBattle
 
 Route208GateToHearthomeCity_AaronBattle:
     Message Route208GateToHearthomeCity_Text_Imported_004
@@ -148,75 +149,64 @@ Route208GateToHearthomeCity_AaronBagFull:
     ReleaseAll
     End
 
-    .balign 4, 0
 Route208GateToHearthomeCity_Movement_AaronApproachFromWest:
     WalkNormalEast 1
     WalkNormalNorth 2
     WalkNormalEast 3
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
 Route208GateToHearthomeCity_Movement_AaronApproachFromMiddleWest:
     WalkNormalEast 1
     WalkNormalNorth 1
     WalkNormalEast 3
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
 Route208GateToHearthomeCity_Movement_AaronApproachFromMiddleEast:
     WalkNormalEast 1
     WalkNormalSouth 1
     WalkNormalEast 3
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
 Route208GateToHearthomeCity_Movement_AaronApproachFromEast:
     WalkNormalEast 1
     WalkNormalSouth 2
     WalkNormalEast 3
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
 Route208GateToHearthomeCity_Movement_AaronApproachStraight:
     WalkNormalEast 4
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
 Route208GateToHearthomeCity_Movement_PlayerFaceWest:
     WalkOnSpotNormalWest
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
 Route208GateToHearthomeCity_Movement_AaronLeaveFromWest:
     WalkNormalWest 1
     WalkNormalSouth 2
     WalkNormalWest 3
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
 Route208GateToHearthomeCity_Movement_AaronLeaveFromMiddleWest:
     WalkNormalWest 1
     WalkNormalSouth 1
     WalkNormalWest 3
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
 Route208GateToHearthomeCity_Movement_AaronLeaveFromMiddleEast:
     WalkNormalWest 1
     WalkNormalNorth 1
     WalkNormalWest 3
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
 Route208GateToHearthomeCity_Movement_AaronLeaveFromEast:
     WalkNormalWest 1
     WalkNormalNorth 2
     WalkNormalWest 3
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
 Route208GateToHearthomeCity_Movement_AaronLeaveStraight:
     WalkNormalWest 4
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
     .balign 4, 0

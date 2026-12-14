@@ -1,3 +1,10 @@
+## Aktueller Stand (2026-12-14)
+
+- Route 208 Gate: Spielername wird gepuffert; die Bestätigungsfragen folgen jetzt dem Zielscript. Member 111 ist noch nicht bytegenau: **752/1.212 Byte**, 925 Byte abweichend, alle vier Einstiegsoffsets stimmen.
+- Letzter Vollbuild erfolgreich; SHA-1 `678cef5107dec012168fff3a41efe79f3ea1b570`. Aktuelle Byteidentität: **6.439/6.492 (99,18 %) geänderte NARC-Payloads** und **162/215 (75,35 %) geänderte Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
+- Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Laufzeit-, Hardware- und Speicherstandtests sind offen.
+- Audits: `.toolchain/tmp/script-audit-route208-prompt-loop.json`, `.toolchain/tmp/narc-coverage-route208-prompt-loop.json`, `.toolchain/tmp/current-vs-renegade-route208-prompt-loop.json`.
+
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
 - Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
@@ -1219,3 +1226,9 @@ Script-NARC member 446 now matches the target byte-for-byte (596/596 bytes; entr
 ## Floaroma Town Item Fanatic
 
 Script-NARC member 1074 is byte-identical to the target (568/568 bytes; entry offsets `[14, 48, 67]`). Native source now matches the target introduction and repeat paths, item eligibility checks, item order, and flags `0x08BB–0x08C1`. Changed-NARC identity is 6,421/6,492 (**98.91%**); changed script-member identity is 144/215 (**66.98%**). These are scoped byte-match ratios, not overall implementation completion. Script archive rebuilding and member audits passed. Full-ROM linking remains pending because `mwccarm` cannot load 32-bit libc in the container; last complete ROM SHA-1 is `fbe15f6c13ab2d28e5f724d5ece5dae963264438`. Runtime/save compatibility remain untested. Evidence: `.toolchain/tmp/script-diagnostics-after-floaroma-item-fanatic-reconstruction-v2.json` and `.toolchain/tmp/narc-coverage-after-floaroma-item-fanatic-reconstruction.json`.
+
+## Route 208 Gate Aaron prompt-flow correction (2026-12-14)
+
+- Source: `res/field/maps/route_208_gate_to_hearthome_city/scripts.s`. Added the player-name buffer and matched the target's two-stage no/confirm loop.
+- Script member 111 is 752 bytes vs. 1,212 target bytes; 925 bytes differ, with all four entry offsets matching. It is not yet byte-exact and runtime is untested.
+- Latest full build SHA-1: `678cef5107dec012168fff3a41efe79f3ea1b570`. Changed-NARC identity remains **6,439/6,492 (99.18%)**, and script identity **162/215 (75.35%)**; these are payload byte-identity measures only. The full ROM still differs in 20 named paths and 304 FAT entries.

@@ -1,3 +1,10 @@
+## Oreburgh Mine B2F: Script-Einstiege angeglichen
+
+- Die fünf `ScriptEntry`-Offsets stimmen jetzt mit der Referenz überein: `[22, 67, 98, 129, 160]`. Das zusätzliche ungenutzte Machop-Ruf-/Textscript ist wieder enthalten.
+- Script-Member 215 ist noch nicht bytegenau: **392 Byte erzeugt**, **532 Byte weichen ab**, gemeinsamer Präfix **183 Byte**. Die weitere Roark-Rock-Smash-Szene muss noch rekonstruiert werden.
+- Vollständiger Build der US-Rev.-0-ROM erfolgreich; SHA-1: `7845a1adb7bdcc0221040d0017c17edad298ec6c`. Aktuelle Messung: **6.430/6.492 vergleichbare geänderte NARC-Member (99,04 %)** sowie **153/215 geänderte Script-Member (71,16 %)**. Die Werte zählen byteidentische Archiv-Member, nicht den Gesamtfortschritt oder ROM-Gleichheit. Emulator- und Speicherstandtests sind offen.
+- Audits: `.toolchain/tmp/script-diagnostics-after-oreburgh-mine-entry-layout.json`, `.toolchain/tmp/narc-coverage-after-oreburgh-mine-entry-layout.json` und `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-mine-entry-layout.json`.
+
 ## Route 208 Gate: Aaron-Begegnung ergänzt
 
 - Aarons fünf positionsabhängige Ankunfts- und Abgangswege, die Einblendung per `AddObject`, die Namenspufferung am Szenenanfang und die Wiederherstellung des Teams nach einer Niederlage sind jetzt am Referenzscript ausgerichtet. Trainerkampf, TM81-Belohnung und Triggerflags bleiben enthalten.

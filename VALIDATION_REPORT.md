@@ -2,13 +2,13 @@
 
 ## Current status
 
-- Latest source batch: Route 208 Aaron scene now follows the reference AddObject sequence, five target position-based arrival and departure paths, and recovery after a loss. The full US Rev 0 ROM build succeeded; SHA-1 `4df47eccee4b4060a6063e4f156dddc8918dfb64`. Script member 111 is still non-identical (768 rebuilt bytes; 903 differing bytes), with entry offsets `[18, 37, 56, 87]` matching.
+- Latest source batch: Oreburgh Mine B2F entry offsets now exactly match the target (`[22, 67, 98, 129, 160]`). The duplicate unused Machop script is restored. The full US Rev 0 ROM build succeeded; SHA-1 `7845a1adb7bdcc0221040d0017c17edad298ec6c`. Member 215 is still non-identical: 392 rebuilt bytes, 532 differing bytes, and a 183-byte common prefix.
 - Fresh changed-payload audit: **6,430/6,492 NARC members (99.04%)** and **153/215 changed script members (71.16%)** exactly match. These percentages count only byte-identical members in the changed-NARC scope; they are not overall implementation completion or whole-ROM identity.
-- Target ROM comparison: 20 changed named paths and 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and target is US Rev 1 while the build is US Rev 0. Emulator/runtime and save-compatibility testing remain open. Audit files are `.toolchain/tmp/script-diagnostics-after-route208-aaron-command-align.json`, `.toolchain/tmp/narc-coverage-after-route208-aaron-command-align.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-route208-aaron-command-align.json`.
+- Target ROM comparison: 20 changed named paths and 304 changed FAT entries; ARM7 matches, ARM9 and overlays differ, and target is US Rev 1 while the build is US Rev 0. Emulator/runtime and save-compatibility testing remain open. Audit files are `.toolchain/tmp/script-diagnostics-after-oreburgh-mine-entry-layout.json`, `.toolchain/tmp/narc-coverage-after-oreburgh-mine-entry-layout.json`, and `.toolchain/tmp/target-vs-current-fullrom-after-oreburgh-mine-entry-layout.json`.
 
 ## Latest diagnostic tooling
 
-The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. Latest report: `.toolchain/tmp/script-diagnostics-after-route208-aaron-command-align.json`. Route 208 member 111 has matching entry offsets `[18, 37, 56, 87]` but remains byte-different; the changed script archive has 153/215 exact members (71.16%).
+The script-member audit resolves relative `ScriptEntry` pointers to member offsets alongside byte differences. Latest report: `.toolchain/tmp/script-diagnostics-after-oreburgh-mine-entry-layout.json`. Oreburgh Mine member 215 has matching entry offsets `[22, 67, 98, 129, 160]` but remains byte-different; the changed script archive has 153/215 exact members (71.16%).
 
 ## Snowpoint City East House tutor and Super Rod event (exact member match)
 

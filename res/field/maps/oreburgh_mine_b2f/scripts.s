@@ -16,10 +16,25 @@ OreburghMineB2F_Roark:
     FacePlayer
     GoTo OreburghMineB2F_RoarkTurnBackEast
 
-OreburghMineB2F_Unused:
-    ApplyMovement LOCALID_ROARK, OreburghMineB2F_Movement_Unused2
-    WaitMovement
-    GoTo OreburghMineB2F_RoarkUseRockSmash
+OreburghMineB2F_UnusedMachop:
+    PokemonCryAndMessage SPECIES_MACHOP, OreburghMineB2F_Text_MachopCryMaaacho
+    End
+
+OreburghMineB2F_Machop1:
+    PokemonCryAndMessage SPECIES_MACHOP, OreburghMineB2F_Text_MachopCryMaaacho
+    End
+
+OreburghMineB2F_Machop3:
+    PokemonCryAndMessage SPECIES_MACHOP, OreburghMineB2F_Text_MachopCryChopChop
+    End
+
+OreburghMineB2F_Machop2:
+    PokemonCryAndMessage SPECIES_MACHOP, OreburghMineB2F_Text_MachopCryChopmacho
+    End
+
+OreburghMineB2F_Worker:
+    NPCMessage OreburghMineB2F_Text_IMetMachopOnRoute207
+    End
 
 OreburghMineB2F_RoarkTurnBackEast:
     ApplyMovement LOCALID_ROARK, OreburghMineB2F_Movement_RoarkTurnBackEast
@@ -58,6 +73,11 @@ OreburghMineB2F_RemoveRoark:
     ReleaseAll
     End
 
+OreburghMineB2F_Unused:
+    ApplyMovement LOCALID_ROARK, OreburghMineB2F_Movement_Unused2
+    WaitMovement
+    GoTo OreburghMineB2F_RoarkUseRockSmash
+
     .balign 4, 0
 OreburghMineB2F_Movement_Unused:
     WalkNormalNorth
@@ -88,19 +108,3 @@ OreburghMineB2F_Movement_Unused3:
     Delay8 2
     WalkOnSpotNormalEast
     EndMovement
-
-OreburghMineB2F_Machop1:
-    PokemonCryAndMessage SPECIES_MACHOP, OreburghMineB2F_Text_MachopCryMaaacho
-    End
-
-OreburghMineB2F_Machop3:
-    PokemonCryAndMessage SPECIES_MACHOP, OreburghMineB2F_Text_MachopCryChopChop
-    End
-
-OreburghMineB2F_Machop2:
-    PokemonCryAndMessage SPECIES_MACHOP, OreburghMineB2F_Text_MachopCryChopmacho
-    End
-
-OreburghMineB2F_Worker:
-    NPCMessage OreburghMineB2F_Text_IMetMachopOnRoute207
-    End

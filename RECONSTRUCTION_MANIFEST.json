@@ -40,28 +40,31 @@
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "route_208_aaron_scene_reconstructed; full_rom_build_success; runtime_validation_pending",
-    "source": "res/field/maps/route_208_gate_to_hearthome_city/scripts.s",
+    "status": "oreburgh_mine_b2f_script_entries_aligned; full_rom_build_success; runtime_validation_pending",
+    "source": "res/field/maps/oreburgh_mine_b2f/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full US Rev 0 ROM build succeeded. Aaron now uses the target AddObject sequence, early player-name buffer, five position-selected arrival/departure routes, and target party recovery after a loss.",
+    "build_result": "Full US Rev 0 ROM build succeeded. Oreburgh Mine B2F script entry offsets now exactly match the target; the member has a 183-byte common prefix and still needs further byte-level reconstruction.",
     "last_assembled_snapshot": {
-      "script_member": 111,
-      "target_bytes": 1212,
-      "assembled_bytes": 768,
-      "differing_bytes": 903,
+      "script_member": 215,
+      "target_bytes": 800,
+      "assembled_bytes": 392,
+      "differing_bytes": 532,
+      "common_prefix_bytes": 183,
       "target_entry_offsets": [
-        18,
-        37,
-        56,
-        87
+        22,
+        67,
+        98,
+        129,
+        160
       ],
       "assembled_entry_offsets": [
-        18,
-        37,
-        56,
-        87
+        22,
+        67,
+        98,
+        129,
+        160
       ],
-      "behavior": "Aaron enters from the correct side according to player Z, faces the player, recovers the party after a lost battle, gives the target TM81 reward, then leaves with the matching position-specific path.",
+      "behavior": "Reordered the five event entry handlers to match the target layout and restored the extra unused Machop cry/text routine. Roark Rock Smash scene still differs beyond the common prefix.",
       "member_payload_byte_identical": false
     },
     "latest_measured_payload_identity": {
@@ -72,15 +75,15 @@
       "comparable_changed_script_members": 215,
       "script_percent": 71.16,
       "mismatched_changed_narc_members": 62,
-      "note": "Freshly rebuilt ROM and extracted NitroFS. These are exact changed-NARC member payload rates, not overall implementation completion or whole-ROM identity."
+      "note": "Fresh full-ROM extraction. These are byte-identity rates for valid target-changed NARC members only, not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-diagnostics-after-route208-aaron-command-align.json",
-      ".toolchain/tmp/narc-coverage-after-route208-aaron-command-align.json",
-      ".toolchain/tmp/target-vs-current-fullrom-after-route208-aaron-command-align.json"
+      ".toolchain/tmp/script-diagnostics-after-oreburgh-mine-entry-layout.json",
+      ".toolchain/tmp/narc-coverage-after-oreburgh-mine-entry-layout.json",
+      ".toolchain/tmp/target-vs-current-fullrom-after-oreburgh-mine-entry-layout.json"
     ],
-    "last_successful_full_rom_sha1": "4df47eccee4b4060a6063e4f156dddc8918dfb64",
-    "full_rom_sha1_current_source": "4df47eccee4b4060a6063e4f156dddc8918dfb64",
+    "last_successful_full_rom_sha1": "7845a1adb7bdcc0221040d0017c17edad298ec6c",
+    "full_rom_sha1_current_source": "7845a1adb7bdcc0221040d0017c17edad298ec6c",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -568,7 +571,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "4df47eccee4b4060a6063e4f156dddc8918dfb64",
+    "rom_sha1": "7845a1adb7bdcc0221040d0017c17edad298ec6c",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -578,13 +581,13 @@
     "matched_members": 6430,
     "mismatched_members": 62,
     "percent": 99.04,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route208-aaron-command-align.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route208-aaron-command-align.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-oreburgh-mine-entry-layout.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-oreburgh-mine-entry-layout.json",
     "note": "Percent is byte identity among valid target-changed NARC payloads only. Whole ROM is not byte-identical; target is US Rev 1 and build is US Rev 0. ARM7 matches; ARM9 and overlays differ. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full US Rev 0 ROM audit after aligning the Route 208 Aaron command sequence.",
+    "scope": "Fresh full US Rev 0 ROM audit after aligning Oreburgh Mine B2F script entry offsets.",
     "matched_members": 6430,
     "target_changed_members_compared": 6492,
     "percent": 99.04,
@@ -593,31 +596,34 @@
     "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. Script member 111 still differs, and 62 valid target-changed members remain byte-different. Runtime and save compatibility are unverified."
   },
   "latest_source_batch": {
-    "name": "Route 208 Aaron gate scene movement and recovery flow",
+    "name": "Oreburgh Mine B2F event script entry layout",
     "source_files": [
-      "res/field/maps/route_208_gate_to_hearthome_city/scripts.s"
+      "res/field/maps/oreburgh_mine_b2f/scripts.s"
     ],
-    "script_archive_member": 111,
-    "target_member_bytes": 1212,
-    "rebuilt_member_bytes": 768,
-    "differing_bytes": 903,
+    "script_archive_member": 215,
+    "target_member_bytes": 800,
+    "rebuilt_member_bytes": 392,
+    "differing_bytes": 532,
+    "common_prefix_bytes": 183,
     "target_entry_offsets": [
-      18,
-      37,
-      56,
-      87
+      22,
+      67,
+      98,
+      129,
+      160
     ],
     "rebuilt_entry_offsets": [
-      18,
-      37,
-      56,
-      87
+      22,
+      67,
+      98,
+      129,
+      160
     ],
     "member_payload_byte_identical": false,
-    "behavior": "Restored five position-dependent Aaron arrival routes and matching departure routes, the player facing movement, and party recovery after a lost battle. Existing trainer battle, TM81 reward, bag-full outcome, and trigger flags are preserved.",
+    "behavior": "Aligned all five ScriptEntry offsets and restored the extra unused Machop cry/text routine. The Roark Rock Smash scene remains only partially reconstructed.",
     "full_rom_build": true,
-    "full_rom_sha1": "4df47eccee4b4060a6063e4f156dddc8918dfb64",
-    "last_successful_full_rom_sha1": "4df47eccee4b4060a6063e4f156dddc8918dfb64",
+    "full_rom_sha1": "7845a1adb7bdcc0221040d0017c17edad298ec6c",
+    "last_successful_full_rom_sha1": "7845a1adb7bdcc0221040d0017c17edad298ec6c",
     "full_rom_rebuild_blocker": null,
     "changed_narc_identity": {
       "matched_members": 6430,
@@ -632,15 +638,14 @@
       "percent": 71.16,
       "mismatched_members": 62
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-route208-aaron-command-align.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-route208-aaron-command-align.json",
-    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route208-aaron-command-align.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-oreburgh-mine-entry-layout.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-oreburgh-mine-entry-layout.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-oreburgh-mine-entry-layout.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Aligned Aaron script commands and position-dependent movement paths with the reference; entry offsets still match.",
-      "Script member 111 is still byte-different (768 rebuilt bytes, 903 differing bytes).",
-      "Changed-NARC identity is not an overall game completion percentage or whole-ROM identity."
+      "All five target entry offsets now match; target and rebuilt member payloads still differ.",
+      "Changed-NARC rates are not an overall game completion percentage or whole-ROM identity."
     ]
   },
   "latest_trainer_tail_batch": {
@@ -4227,5 +4232,28 @@
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "build_sha1": "4df47eccee4b4060a6063e4f156dddc8918dfb64"
+  },
+  "latest_oreburgh_mine_b2f_entry_batch": {
+    "script_member": 215,
+    "target_bytes": 800,
+    "rebuilt_bytes": 392,
+    "differing_bytes": 532,
+    "common_prefix_bytes": 183,
+    "target_entry_offsets": [
+      22,
+      67,
+      98,
+      129,
+      160
+    ],
+    "rebuilt_entry_offsets": [
+      22,
+      67,
+      98,
+      129,
+      160
+    ],
+    "runtime_tested": false,
+    "build_sha1": "7845a1adb7bdcc0221040d0017c17edad298ec6c"
   }
 }

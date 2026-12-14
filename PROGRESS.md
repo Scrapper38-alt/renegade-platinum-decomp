@@ -2096,3 +2096,10 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Vollbuild erfolgreich; SHA-1 `06cc45b21011ba36ae87e2e0769499a94b880645`. Gesamtaudit: **6.442/6.492 (99,23 %) NARC-Member** und **165/215 (76,74 %) geänderte Scripts** byteidentisch. 50 Member-Abweichungen bleiben; 32 unbrauchbare Zielmember ausgeschlossen.
 - Gesamt-ROM bleibt verschieden (20 Pfade/304 FAT-Einträge; ARM7 gleich, ARM9/Overlays abweichend; Ziel Rev 1, Build Rev 0). Laufzeit, Hardware und Saves nicht geprüft.
 - Audits: `.toolchain/tmp/script-audit-pokecenter-movement-shared.json`, `.toolchain/tmp/narc-coverage-pokecenter-shared.json`, `.toolchain/tmp/current-vs-renegade-pokecenter-shared.json`.
+
+## Route 205 South: Grunt-Koordination nach Spielerposition (2026-12-14)
+
+- Koordinatenereignis mit den Referenzpositionen `x=0xCF`, `0xD0` und `0xD1` rekonstruiert: Der westliche bzw. östliche Galactic-Grunt erhält abhängig von der Spielerposition seine jeweilige Bewegung; danach wird der Referenz-Flag `FLAG_DUMMY_0x007F` gesetzt. Spielerbewegung und Bewegungsdaten wurden anhand der Zielbytes korrigiert.
+- Vollbuild erfolgreich; SHA-1 `4e36c13f57b9f6638e71c514baa10799d710fb86`. Route-205-South-Script-Member 432 bleibt byteverschieden (1.120 Build-Byte / 1.220 Ziel-Byte, 904 Byte-Differenzen); die unveränderte Script-Gesamtquote beträgt **165/215 (76,74 %)**.
+- Frischer geänderter-NARC-Audit: **6.442/6.492 (99,23 %)** exakt; 50 vergleichbare Member weichen weiter ab, 32 ungültige Zielmember sind ausgeschlossen. Gesamt-ROM ist nicht byteidentisch: 20 benannte Pfade und 304 FAT-Einträge abweichend, ARM7 identisch, ARM9/Overlays abweichend; Build US Rev 0 gegen Ziel US Rev 1. Die Prozentwerte messen ausschließlich Byteidentität der geprüften NARC-Payloads, nicht den Gesamtfortschritt. Laufzeit- und Save-Tests bleiben offen.
+- Audits: `.toolchain/tmp/script-audit-route205-final.json`, `.toolchain/tmp/narc-coverage-route205-final.json`, `.toolchain/tmp/current-vs-renegade-route205-final.json`.

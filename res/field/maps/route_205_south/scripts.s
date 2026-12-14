@@ -29,7 +29,7 @@ Route205South_Grunts:
     CloseMessage
     ApplyMovement LOCALID_GRUNT_M_EAST, Route205South_Movement_GruntMEastWalkOnSpotSouth
     WaitMovement
-    Call _00B6
+    Call Route205South_SetDummyFlag
     Message Route205South_Text_ResearchInvolvesCatchingPokemon2
     WaitButton
     CloseMessage
@@ -56,17 +56,47 @@ Route205South_CoordEvent_Grunts:
     WaitMovement
     Message Route205South_Text_ResearchInvolvesCatchingPokemon1
     CloseMessage
-    ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntMWestPushBackPlayer
+    Call Route205South_MoveGruntForPlayerPosition
     ApplyMovement LOCALID_PLAYER, Route205South_Movement_PlayerGetPushedBack
     WaitMovement
-    ApplyMovement LOCALID_GRUNT_M_EAST, Route205South_Movement_GruntMEastTurnBackSouth
+    Call Route205South_MoveSecondGruntForPlayerPosition
     WaitMovement
-    Call _00B6
+    Call Route205South_SetDummyFlag
     ReleaseAll
     End
 
-_00B6:
-    SetFlag FLAG_DUMMY_0x007F
+Route205South_MoveGruntForPlayerPosition:
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    GoToIfEq VAR_0x8004, 0x00CF, Route205South_MoveWestGruntForLeftPosition
+    GoToIfEq VAR_0x8004, 0x00D0, Route205South_MoveWestGruntForMiddlePosition
+    GoToIfEq VAR_0x8004, 0x00D1, Route205South_MoveEastGruntForRightPosition
+    Return
+
+Route205South_MoveWestGruntForLeftPosition:
+    ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntMWestPushBackPlayer
+    Return
+
+Route205South_MoveWestGruntForMiddlePosition:
+    ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntMWestTurnSouth
+    Return
+
+Route205South_MoveEastGruntForRightPosition:
+    ApplyMovement LOCALID_GRUNT_M_EAST, Route205South_Movement_GruntMEastNoticeNorth
+    Return
+
+Route205South_MoveSecondGruntForPlayerPosition:
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    GoToIfEq VAR_0x8004, 0x00CF, Route205South_MoveEastGruntAfterPushback
+    GoToIfEq VAR_0x8004, 0x00D0, Route205South_MoveEastGruntAfterPushback
+    GoToIfEq VAR_0x8004, 0x00D1, Route205South_MoveWestGruntAfterPushback
+    Return
+
+Route205South_MoveEastGruntAfterPushback:
+    ApplyMovement LOCALID_GRUNT_M_EAST, Route205South_Movement_GruntMEastWalkEast
+    Return
+
+Route205South_MoveWestGruntAfterPushback:
+    ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntMWestWalkEast
     Return
 
     .balign 4, 0
@@ -89,14 +119,33 @@ Route205South_Movement_GruntMWestPushBackPlayer:
     EndMovement
 
     .balign 4, 0
+Route205South_Movement_GruntMWestTurnSouth:
+    WalkNormalSouth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_GruntMEastNoticeNorth:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_GruntMEastWalkEast:
+    WalkNormalEast
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_GruntMWestWalkEast:
+    WalkNormalEast
+    EndMovement
+
+    .balign 4, 0
 Route205South_Movement_GruntMEastTurnBackSouth:
     WalkOnSpotNormalSouth
     EndMovement
 
     .balign 4, 0
 Route205South_Movement_PlayerGetPushedBack:
-    WalkNormalSouth
-    WalkOnSpotFastNorth
+    WalkOnSpotNormalNorth
     EndMovement
 
 Route205South_BugCatcher:
@@ -130,6 +179,10 @@ Route205South_HideFloaromaTownGrunts:
     SetFlag FLAG_HIDE_FLOAROMA_TOWN_GRUNTS
     SetFlag FLAG_TALKED_TO_ROUTE_205_SOUTH_LITTLE_GIRL
     SetVar VAR_VALLEY_WINDWORKS_STATE, 1
+    Return
+
+Route205South_SetDummyFlag:
+    SetFlag FLAG_DUMMY_0x007F
     Return
 
 Route205South_CoordEvent_LittleGirl:

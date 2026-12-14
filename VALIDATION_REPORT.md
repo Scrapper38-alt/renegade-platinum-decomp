@@ -1,8 +1,8 @@
-## Distortion World B7F: positionsabhängige Szenen ergänzt (2026-12-14)
+## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
-- Die Nachspielabläufe sind nach Spielerposition getrennt und enthalten separate Bewegungen, Cynthia-Dialoge und Heil-/Giratina-Pfade. Alle sechs Einstiegsoffsets stimmen. Script-Member 388 bleibt abweichend: **1.196 Build-Bytes gegenüber 1.032 Ziel-Bytes**, 315 vom Audit gemeldete Byteunterschiede, Präfix 74 Byte.
-- Vollständiger Build erfolgreich; SHA-1 `5c46aece444438c3628d7b78fbf4d87cf2573200`. Byteidentität: **6.438/6.492 NARC-Member (99,17 %)** und **161/215 Script-Member (74,88 %)**. Das sind eingeschränkte Member-Metriken, keine Umsetzungsquote und keine Gesamt-ROM-Gleichheit.
-- Whole-ROM-Vergleich: 20 geänderte benannte Pfade/304 FAT-Einträge; ARM7 gleich, ARM9/Overlays abweichend; Ziel US Rev 1, Build US Rev 0. Laufzeit- und Speicherstandtests offen. Audits: `.toolchain/tmp/script-diagnostics-b7f2.json`, `.toolchain/tmp/narc-coverage-b7f.json`, `.toolchain/tmp/current-vs-renegade-b7f2.json`.
+- Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
+- Vollständiger US-Rev.-0-ROM-Build erfolgreich; SHA-1 `2d58676b5ca47dbda1a41f898bb48f9c16585220`. NARC-Byteidentität: **6.439/6.492 (99,18 %)**; Script-Member-Identität: **162/215 (75,35 %)**. Das sind geprüfte Member-Bytevergleiche, keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
+- Der ROM-Vergleich weist weiterhin 20 geänderte benannte Pfade und 304 geänderte FAT-Einträge aus; ARM7 stimmt, ARM9 und Overlays weichen ab. Ziel Rev 1, Build Rev 0. Laufzeit- und Speicherstandtests sind offen. Audits: `.toolchain/tmp/script-diagnostics-b7f-endmarker.json`, `.toolchain/tmp/narc-coverage-b7f-endmarker.json`, `.toolchain/tmp/current-vs-renegade-b7f-endmarker.json`.
 
 ## Route 211 East: Script-Member bytegenau rekonstruiert (2026-12-14)
 

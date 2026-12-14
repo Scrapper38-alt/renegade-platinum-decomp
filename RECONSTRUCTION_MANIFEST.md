@@ -1,3 +1,9 @@
+## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
+
+- Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
+- Vollständiger US-Rev.-0-ROM-Build erfolgreich; SHA-1 `2d58676b5ca47dbda1a41f898bb48f9c16585220`. NARC-Byteidentität: **6.439/6.492 (99,18 %)**; Script-Member-Identität: **162/215 (75,35 %)**. Das sind geprüfte Member-Bytevergleiche, keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
+- Der ROM-Vergleich weist weiterhin 20 geänderte benannte Pfade und 304 geänderte FAT-Einträge aus; ARM7 stimmt, ARM9 und Overlays weichen ab. Ziel Rev 1, Build Rev 0. Laufzeit- und Speicherstandtests sind offen. Audits: `.toolchain/tmp/script-diagnostics-b7f-endmarker.json`, `.toolchain/tmp/narc-coverage-b7f-endmarker.json`, `.toolchain/tmp/current-vs-renegade-b7f-endmarker.json`.
+
 ## Distortion World B7F: positionsabhängige Szenen ergänzt (2026-12-14)
 
 - Die Szenen nach Cyrus’ Kampf sind jetzt nach Spielerposition getrennt: Cyrus’ Abgang, Cynthias Dialog, die Bewegungen und die Heilung vor Giratina haben separate Zielpfade. Alle sechs Script-Einstiegsoffsets bleiben korrekt. Script-Member 388 ist weiterhin **nicht bytegenau**: Ziel 1.032 Byte, Build 1.196 Byte, Audit meldet 315 abweichende Bytes; gemeinsamer Präfix 74 Byte.

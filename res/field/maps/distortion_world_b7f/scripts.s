@@ -133,8 +133,8 @@ DistortionWorldB7F_DontBelieveHisLies:
     WaitMovement
     GetPlayerMapPos VAR_0x8004, VAR_0x8005
     GoToIfEq VAR_0x8005, 74, DistortionWorldB7F_CynthiaPlayerWalkOnSpotEastWest
-    ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA, DistortionWorldB7F_Movement_CynthiaWalkOnSpotEast
-    ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerWalkOnSpotWestAfterDelay
+    ApplyMovement DIST_WORLD_MAP_OBJECT_B7F_CYNTHIA, DistortionWorldB7F_Movement_CynthiaWalkOnSpotSouth
+    ApplyMovement LOCALID_PLAYER, DistortionWorldB7F_Movement_PlayerWalkOnSpotNorthAfterDelay
     GoTo DistortionWorldB7F_MeetGiratinaY75
 
 DistortionWorldB7F_DontBelieveHisLiesY75:
@@ -204,193 +204,126 @@ DistortionWorldB7F_OnlyOnePokemon:
     ReleaseAll
     End
 
-    .balign 4, 0
-DistortionWorldB7F_Movement_PlayerWalkOnSpotNorth:
-    Delay16 2
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_PlayerMoveAside:
-    WalkNormalEast
-    WalkOnSpotNormalWest
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_PlayerFollowCynthiaToGiratinaY75:
-    WalkNormalWest
-    WalkNormalNorth 7
-    WalkNormalEast 4
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_PlayerFollowCynthiaToGiratinaY75Alt:
-    WalkNormalWest
-    WalkNormalNorth 7
-    WalkNormalEast 4
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_PlayerFollowCynthiaToGiratinaY74:
-    WalkNormalWest
-    WalkNormalNorth 6
-    WalkNormalEast 4
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_PlayerWatchCyrusLeave:
-    Delay8
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_PlayerFaceCynthiaNorthAfterDelay:
-    Delay32 2
-    Delay16
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_PlayerFaceCynthiaNorthAfterDelayAlt:
-    Delay32 2
-    Delay16
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_PlayerFaceCynthiaWestAfterDelay:
-    Delay32 2
-    Delay16
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_PlayerWalkOnSpotNorthAfterDelay:
-    Delay4
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_PlayerWalkOnSpotWestAfterDelay:
-    Delay4
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_PlayerWalkOnSpotWestAfterDialogue:
-    Delay4
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
 DistortionWorldB7F_Movement_CynthiaWalkOnSpotNorth:
     Delay16 2
     WalkOnSpotNormalNorth
     Delay16 2
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
+DistortionWorldB7F_Movement_PlayerWalkOnSpotNorth:
+    Delay16 2
+    WalkOnSpotNormalNorth
+    .short MOVEMENT_ACTION_END
+
 DistortionWorldB7F_Movement_CynthiaWalkNorth:
     WalkNormalEast
     JumpDistortionWorldNorth
     WalkNormalNorth 7
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
+DistortionWorldB7F_Movement_CyrusWalkToCynthia:
+    WalkNormalSouth 4
+    WalkOnSpotNormalWest
+    .short MOVEMENT_ACTION_END
+
 DistortionWorldB7F_Movement_CynthiaMoveAside:
     Delay8 3
     WalkNormalWest
     WalkOnSpotNormalEast
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
-DistortionWorldB7F_Movement_CynthiaWalkToPlayer:
+DistortionWorldB7F_Movement_PlayerMoveAside:
     WalkNormalEast
+    WalkOnSpotNormalWest
     WalkOnSpotNormalSouth
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
+DistortionWorldB7F_Movement_PlayerWatchCyrusLeave:
+    Delay8
+    WalkOnSpotNormalSouth
+    .short MOVEMENT_ACTION_END
+
+DistortionWorldB7F_Movement_CyrusLeave:
+DistortionWorldB7F_Movement_CyrusLeaveAlt:
+    WalkNormalSouth 7
+    JumpDistortionWorldSouth
+    Delay16
+    .short MOVEMENT_ACTION_END
+
+DistortionWorldB7F_Movement_CynthiaWatchCyrusLeave:
+DistortionWorldB7F_Movement_CynthiaWatchCyrusLeaveAlt:
+    Delay16
+    WalkOnSpotNormalSouth
+    .short MOVEMENT_ACTION_END
+
+DistortionWorldB7F_Movement_CynthiaWalkToPlayer:
 DistortionWorldB7F_Movement_CynthiaWalkToPlayerAlt:
     WalkNormalEast
     WalkOnSpotNormalSouth
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
-DistortionWorldB7F_Movement_CynthiaWalkToGiratina:
-    WalkNormalNorth 6
-    WalkNormalEast 4
-    WalkNormalSouth
+DistortionWorldB7F_Movement_PlayerFaceCynthiaNorthAfterDelay:
+DistortionWorldB7F_Movement_PlayerFaceCynthiaNorthAfterDelayAlt:
+    Delay32 2
+    Delay16
     WalkOnSpotNormalNorth
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
+DistortionWorldB7F_Movement_CynthiaFaceCynthiaEastAfterDelay:
+    Delay32 2
+    Delay8
+    WalkOnSpotNormalEast
+    .short MOVEMENT_ACTION_END
+
+DistortionWorldB7F_Movement_PlayerFaceCynthiaWestAfterDelay:
+    Delay32 2
+    Delay16
+    WalkOnSpotNormalWest
+    .short MOVEMENT_ACTION_END
+
+DistortionWorldB7F_Movement_CynthiaWalkOnSpotSouth:
+    WalkOnSpotNormalSouth
+    .short MOVEMENT_ACTION_END
+
+DistortionWorldB7F_Movement_PlayerWalkOnSpotNorthAfterDelay:
+    Delay4
+    WalkOnSpotNormalNorth
+    .short MOVEMENT_ACTION_END
+
+DistortionWorldB7F_Movement_CynthiaWalkOnSpotEast:
+DistortionWorldB7F_Movement_CynthiaWalkOnSpotEastAfterDialogue:
+    WalkOnSpotNormalEast
+    .short MOVEMENT_ACTION_END
+
+DistortionWorldB7F_Movement_PlayerWalkOnSpotWestAfterDelay:
+DistortionWorldB7F_Movement_PlayerWalkOnSpotWestAfterDialogue:
+    Delay4
+    WalkOnSpotNormalWest
+    .short MOVEMENT_ACTION_END
+
+DistortionWorldB7F_Movement_CynthiaWalkToGiratina:
 DistortionWorldB7F_Movement_CynthiaWalkToGiratinaAlt:
     WalkNormalNorth 6
     WalkNormalEast 4
     WalkNormalSouth
     WalkOnSpotNormalNorth
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
-DistortionWorldB7F_Movement_CynthiaWatchCyrusLeave:
-    Delay16
+DistortionWorldB7F_Movement_PlayerFollowCynthiaToGiratinaY75:
+DistortionWorldB7F_Movement_PlayerFollowCynthiaToGiratinaY75Alt:
+    WalkNormalWest
+    WalkNormalNorth 7
+    WalkNormalEast 4
     WalkOnSpotNormalSouth
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
-DistortionWorldB7F_Movement_CynthiaWatchCyrusLeaveAlt:
-    Delay16
+DistortionWorldB7F_Movement_PlayerFollowCynthiaToGiratinaY74:
+    WalkNormalWest
+    WalkNormalNorth 6
+    WalkNormalEast 4
     WalkOnSpotNormalSouth
-    EndMovement
+    .short MOVEMENT_ACTION_END
 
-    .balign 4, 0
-DistortionWorldB7F_Movement_CynthiaFaceCynthiaEastAfterDelay:
-    Delay32 2
-    Delay8
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_CynthiaWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_CynthiaWalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_CynthiaWalkOnSpotEastAfterDialogue:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_CyrusWalkToCynthia:
-    WalkNormalSouth 4
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_CyrusLeave:
-    WalkNormalSouth 7
-    JumpDistortionWorldSouth
-    Delay16
-    EndMovement
-
-    .balign 4, 0
-DistortionWorldB7F_Movement_CyrusLeaveAlt:
-    WalkNormalSouth 7
-    JumpDistortionWorldSouth
-    Delay16
-    EndMovement
-
-    .balign 4, 0
 DistortionWorldB7F_Movement_CyrusStepBack:
-    WalkNormalSouth
-    WalkOnSpotNormalNorth
-    EndMovement
+    EmoteExclamationMark
+    .short MOVEMENT_ACTION_END

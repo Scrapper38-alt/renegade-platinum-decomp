@@ -34,72 +34,58 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "5c46aece444438c3628d7b78fbf4d87cf2573200",
-      "build": "Latest successful full US Rev 0 ROM build; Route 211 East member 452 remains exact, and Distortion World B7F member 388 has expanded position-specific follow-up paths but remains byte-different."
+      "sha1": "2d58676b5ca47dbda1a41f898bb48f9c16585220",
+      "build": "Latest successful full US Rev 0 ROM build; Distortion World B7F member 388 matches the Renegade target byte-for-byte, as does Route 211 East member 452."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "route_211_east_script_exact; distortion_world_b7f_position_paths_expanded_but_member_mismatch; full_rom_build_success; runtime_validation_pending",
+    "status": "route_211_east_and_distortion_world_b7f_scripts_exact; full_rom_build_success; runtime_validation_pending",
     "source": "res/field/maps/distortion_world_b7f/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full build succeeds. Route 211 East member 452 remains byte-identical. B7F member 388 retains all six entry offsets and now separates position-specific scenes; target byte identity is still pending.",
+    "build_result": "Full build succeeds. Route 211 East member 452 and Distortion World B7F member 388 are byte-identical with target entry offsets aligned.",
     "last_assembled_snapshot": {
-      "script_member": 1086,
-      "target_bytes": 1068,
-      "assembled_bytes": 1068,
+      "script_member": 388,
+      "target_bytes": 1032,
+      "assembled_bytes": 1032,
       "differing_bytes": 0,
-      "common_prefix_bytes": 1068,
+      "common_prefix_bytes": 1032,
       "target_entry_offsets": [
-        54,
-        133,
-        103,
-        60,
-        162,
-        237,
-        256,
-        275,
-        294,
-        313,
-        336,
-        353,
-        370
+        26,
+        30,
+        68,
+        114,
+        153,
+        283
       ],
       "assembled_entry_offsets": [
-        54,
-        133,
-        103,
-        60,
-        162,
-        237,
-        256,
-        275,
-        294,
-        313,
-        336,
-        353,
-        370
+        26,
+        30,
+        68,
+        114,
+        153,
+        283
       ],
-      "behavior": "Reconstructed the GS Ball and Seal Bag event, yes/no and repeat paths, Elder dialogue, flags, and movement routines.",
+      "behavior": "Reconstructed Cyrus battle and departure, player-position-dependent Cynthia dialogue and movement, full-party healing, Giratina approach, and one-Pokémon refusal; aligned all shared movement routines and the target end marker.",
       "member_payload_byte_identical": true
     },
     "latest_measured_payload_identity": {
-      "matched_changed_narc_members": 6438,
+      "matched_changed_narc_members": 6439,
       "comparable_changed_narc_members": 6492,
-      "percent": 99.17,
-      "matched_changed_script_members": 161,
+      "percent": 99.18,
+      "matched_changed_script_members": 162,
       "comparable_changed_script_members": 215,
-      "script_percent": 74.88,
-      "mismatched_changed_narc_members": 54,
+      "script_percent": 75.35,
+      "mismatched_changed_narc_members": 53,
       "note": "Scoped byte identity only; not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-diagnostics-b7f2.json",
-      ".toolchain/tmp/narc-coverage-b7f.json",
-      ".toolchain/tmp/current-vs-renegade-b7f2.json"
+      ".toolchain/tmp/script-diagnostics-b7f-endmarker.json",
+      ".toolchain/tmp/narc-coverage-b7f-endmarker.json",
+      ".toolchain/tmp/current-vs-renegade-b7f-endmarker.json"
     ],
-    "last_successful_full_rom_sha1": "5c46aece444438c3628d7b78fbf4d87cf2573200",
-    "full_rom_sha1_current_source": "5c46aece444438c3628d7b78fbf4d87cf2573200",
+    "last_successful_full_rom_sha1": "2d58676b5ca47dbda1a41f898bb48f9c16585220",
+    "full_rom_sha1_current_source": "2d58676b5ca47dbda1a41f898bb48f9c16585220",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -587,7 +573,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "5c46aece444438c3628d7b78fbf4d87cf2573200",
+    "rom_sha1": "2d58676b5ca47dbda1a41f898bb48f9c16585220",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -599,33 +585,33 @@
     "build_revision": "US Rev 0",
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6438,
-    "mismatched_members": 54,
-    "percent": 99.17,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-b7f.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-b7f2.json",
+    "matched_members": 6439,
+    "mismatched_members": 53,
+    "percent": 99.18,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-b7f-endmarker.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-b7f-endmarker.json",
     "note": "Percent is byte identity among valid target-changed NARC payloads only. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Fresh full US Rev 0 audit after expanding Distortion World B7F position-specific follow-up scenes.",
-    "matched_members": 6438,
+    "scope": "Fresh full US Rev 0 audit after byte-exact reconstruction of Distortion World B7F script member 388.",
+    "matched_members": 6439,
     "target_changed_members_compared": 6492,
-    "percent": 99.17,
-    "mismatched_members": 54,
+    "percent": 99.18,
+    "mismatched_members": 53,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 54 valid target-changed members remain byte-different. Runtime and save compatibility are unverified."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 53 valid target-changed members remain byte-different. Runtime and save compatibility are unverified."
   },
   "latest_source_batch": {
-    "name": "Distortion World B7F position-specific scene reconstruction (partial; byte match pending)",
+    "name": "Distortion World B7F script byte-exact reconstruction",
     "source_files": [
       "res/field/maps/distortion_world_b7f/scripts.s"
     ],
     "script_archive_member": 388,
     "target_member_bytes": 1032,
-    "rebuilt_member_bytes": 1196,
-    "differing_bytes": 315,
-    "common_prefix_bytes": 74,
+    "rebuilt_member_bytes": 1032,
+    "differing_bytes": 0,
+    "common_prefix_bytes": 1032,
     "target_entry_offsets": [
       26,
       30,
@@ -642,26 +628,26 @@
       153,
       283
     ],
-    "member_payload_byte_identical": false,
-    "behavior": "Split Cyrus departure and Cynthia follow-up/healing flows by player position; added duplicated movement scripts. Full byte alignment and runtime behavior remain pending.",
+    "member_payload_byte_identical": true,
+    "behavior": "Reconstructed position-specific post-Cyrus paths, shared target movement records, Cynthia healing and Giratina approach, and Cyrus step-back emote. Native movement end markers and offsets match target bytes.",
     "full_rom_build": true,
-    "full_rom_sha1": "5c46aece444438c3628d7b78fbf4d87cf2573200",
+    "full_rom_sha1": "2d58676b5ca47dbda1a41f898bb48f9c16585220",
     "changed_narc_identity": {
-      "matched_members": 6438,
+      "matched_members": 6439,
       "comparable_members": 6492,
-      "percent": 99.17,
-      "mismatched_members": 54,
+      "percent": 99.18,
+      "mismatched_members": 53,
       "unavailable_target_indices_excluded": 32
     },
     "script_archive_identity": {
-      "matched_members": 161,
+      "matched_members": 162,
       "comparable_target_changed_members": 215,
-      "percent": 74.88,
-      "mismatched_members": 54
+      "percent": 75.35,
+      "mismatched_members": 53
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-b7f.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-b7f2.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-b7f2.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-b7f-endmarker.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-b7f-endmarker.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-b7f-endmarker.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
   },

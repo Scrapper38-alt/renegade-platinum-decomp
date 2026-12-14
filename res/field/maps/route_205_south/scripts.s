@@ -36,15 +36,7 @@ Route205South_Grunts:
     ReleaseAll
     End
 
-    .balign 4, 0
-Route205South_Movement_GruntMWestWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
 
-    .balign 4, 0
-Route205South_Movement_GruntMEastWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
 
 Route205South_CoordEvent_Grunts:
     LockAll
@@ -65,88 +57,14 @@ Route205South_CoordEvent_Grunts:
     ReleaseAll
     End
 
-Route205South_MoveGruntForPlayerPosition:
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    GoToIfEq VAR_0x8004, 0x00CF, Route205South_MoveWestGruntForLeftPosition
-    GoToIfEq VAR_0x8004, 0x00D0, Route205South_MoveWestGruntForMiddlePosition
-    GoToIfEq VAR_0x8004, 0x00D1, Route205South_MoveEastGruntForRightPosition
-    Return
 
-Route205South_MoveWestGruntForLeftPosition:
-    ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntMWestPushBackPlayer
-    Return
 
-Route205South_MoveWestGruntForMiddlePosition:
-    ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntMWestTurnSouth
-    Return
 
-Route205South_MoveEastGruntForRightPosition:
-    ApplyMovement LOCALID_GRUNT_M_EAST, Route205South_Movement_GruntMEastNoticeNorth
-    Return
 
-Route205South_MoveSecondGruntForPlayerPosition:
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    GoToIfEq VAR_0x8004, 0x00CF, Route205South_MoveEastGruntAfterPushback
-    GoToIfEq VAR_0x8004, 0x00D0, Route205South_MoveEastGruntAfterPushback
-    GoToIfEq VAR_0x8004, 0x00D1, Route205South_MoveWestGruntAfterPushback
-    Return
 
-Route205South_MoveEastGruntAfterPushback:
-    ApplyMovement LOCALID_GRUNT_M_EAST, Route205South_Movement_GruntMEastWalkEast
-    Return
 
-Route205South_MoveWestGruntAfterPushback:
-    ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntMWestWalkEast
-    Return
 
-    .balign 4, 0
-Route205South_Movement_GruntMWestWalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
 
-    .balign 4, 0
-Route205South_Movement_GruntMEastWalkOnSpotWest:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_GruntMWestPushBackPlayer:
-    WalkFastEast
-    WalkOnSpotFastSouth
-    Delay8 2
-    WalkNormalWest
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_GruntMWestTurnSouth:
-    WalkNormalSouth
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_GruntMEastNoticeNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_GruntMEastWalkEast:
-    WalkNormalEast
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_GruntMWestWalkEast:
-    WalkNormalEast
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_GruntMEastTurnBackSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_PlayerGetPushedBack:
-    WalkOnSpotNormalNorth
-    EndMovement
 
 Route205South_BugCatcher:
     NPCMessage Route205South_Text_ManyPoisonTypePokemon
@@ -168,23 +86,6 @@ Route205South_LittleGirl:
     ReleaseAll
     End
 
-Route205South_IWantToSeeMyPapa:
-    Message Route205South_Text_IWantToSeeMyPapa
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route205South_HideFloaromaTownGrunts:
-    SetFlag FLAG_HIDE_FLOAROMA_TOWN_GRUNTS
-    SetFlag FLAG_TALKED_TO_ROUTE_205_SOUTH_LITTLE_GIRL
-    SetVar VAR_VALLEY_WINDWORKS_STATE, 1
-    Return
-
-Route205South_SetDummyFlag:
-    SetFlag FLAG_DUMMY_0x007F
-    Return
-
 Route205South_CoordEvent_LittleGirl:
     LockAll
     GetPlayerMapPos VAR_0x8004, VAR_0x8005
@@ -194,85 +95,6 @@ Route205South_CoordEvent_LittleGirl:
     GoToIfEq VAR_0x8005, 662, Route205South_LittleGirlNoticePlayerZ662
     GoToIfEq VAR_0x8005, 663, Route205South_LittleGirlNoticePlayerZ663
     End
-
-Route205South_LittleGirlNoticePlayerZ659:
-    ApplyMovement LOCALID_LITTLE_GIRL, Route205South_Movement_TwinNoticePlayerZ659
-    WaitMovement
-    ApplyMovement LOCALID_PLAYER, Route205South_Movement_PlayerWalkOnSpotSouth
-    WaitMovement
-    GoTo Route205South_HelpIWantToSeeMyPapa
-
-Route205South_LittleGirlNoticePlayerZ660:
-    ApplyMovement LOCALID_LITTLE_GIRL, Route205South_Movement_TwinNoticePlayerZ660
-    WaitMovement
-    ApplyMovement LOCALID_PLAYER, Route205South_Movement_PlayerWalkOnSpotSouth
-    WaitMovement
-    GoTo Route205South_HelpIWantToSeeMyPapa
-
-Route205South_DummyZ661:
-    GoTo Route205South_HelpIWantToSeeMyPapa
-
-Route205South_LittleGirlNoticePlayerZ662:
-    ApplyMovement LOCALID_LITTLE_GIRL, Route205South_Movement_TwinNoticePlayerZ662
-    WaitMovement
-    ApplyMovement LOCALID_PLAYER, Route205South_Movement_PlayerWalkOnSpotNorth
-    WaitMovement
-    GoTo Route205South_HelpIWantToSeeMyPapa
-
-Route205South_LittleGirlNoticePlayerZ663:
-    ApplyMovement LOCALID_LITTLE_GIRL, Route205South_Movement_TwinNoticePlayerZ663
-    WaitMovement
-    ApplyMovement LOCALID_PLAYER, Route205South_Movement_PlayerWalkOnSpotNorth
-    WaitMovement
-    GoTo Route205South_HelpIWantToSeeMyPapa
-
-Route205South_HelpIWantToSeeMyPapa:
-    Call Route205South_HideFloaromaTownGrunts
-    Message Route205South_Text_HelpIWantToSeeMyPapa
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-    .balign 4, 0
-Route205South_Movement_PlayerWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_PlayerWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_TwinNoticePlayerZ659:
-    WalkOnSpotNormalNorth
-    EmoteExclamationMark
-    Delay8
-    WalkNormalNorth
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_TwinNoticePlayerZ660:
-    WalkOnSpotNormalNorth
-    EmoteExclamationMark
-    Delay8
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_TwinNoticePlayerZ662:
-    WalkOnSpotNormalSouth
-    EmoteExclamationMark
-    Delay8
-    EndMovement
-
-    .balign 4, 0
-Route205South_Movement_TwinNoticePlayerZ663:
-    WalkOnSpotNormalSouth
-    EmoteExclamationMark
-    Delay8
-    WalkNormalSouth
-    EndMovement
 
 Route205South_ArrowSignpostFloaromaTown:
     ShowArrowSign Route205South_Text_SignFloaromaTown
@@ -339,3 +161,199 @@ Route205South_HoneyTreeBlackout:
     BlackOutFromBattle
     ReleaseAll
     End
+
+Route205South_IWantToSeeMyPapa:
+    Message Route205South_Text_IWantToSeeMyPapa
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route205South_HideFloaromaTownGrunts:
+    SetFlag FLAG_HIDE_FLOAROMA_TOWN_GRUNTS
+    SetFlag FLAG_TALKED_TO_ROUTE_205_SOUTH_LITTLE_GIRL
+    SetVar VAR_VALLEY_WINDWORKS_STATE, 1
+    Return
+
+Route205South_LittleGirlNoticePlayerZ659:
+    ApplyMovement LOCALID_LITTLE_GIRL, Route205South_Movement_TwinNoticePlayerZ659
+    WaitMovement
+    ApplyMovement LOCALID_PLAYER, Route205South_Movement_PlayerWalkOnSpotSouth
+    WaitMovement
+    GoTo Route205South_HelpIWantToSeeMyPapa
+
+Route205South_LittleGirlNoticePlayerZ660:
+    ApplyMovement LOCALID_LITTLE_GIRL, Route205South_Movement_TwinNoticePlayerZ660
+    WaitMovement
+    ApplyMovement LOCALID_PLAYER, Route205South_Movement_PlayerWalkOnSpotSouth
+    WaitMovement
+    GoTo Route205South_HelpIWantToSeeMyPapa
+
+Route205South_DummyZ661:
+    GoTo Route205South_HelpIWantToSeeMyPapa
+
+Route205South_LittleGirlNoticePlayerZ662:
+    ApplyMovement LOCALID_LITTLE_GIRL, Route205South_Movement_TwinNoticePlayerZ662
+    WaitMovement
+    ApplyMovement LOCALID_PLAYER, Route205South_Movement_PlayerWalkOnSpotNorth
+    WaitMovement
+    GoTo Route205South_HelpIWantToSeeMyPapa
+
+Route205South_LittleGirlNoticePlayerZ663:
+    ApplyMovement LOCALID_LITTLE_GIRL, Route205South_Movement_TwinNoticePlayerZ663
+    WaitMovement
+    ApplyMovement LOCALID_PLAYER, Route205South_Movement_PlayerWalkOnSpotNorth
+    WaitMovement
+    GoTo Route205South_HelpIWantToSeeMyPapa
+
+Route205South_HelpIWantToSeeMyPapa:
+    Call Route205South_HideFloaromaTownGrunts
+    Message Route205South_Text_HelpIWantToSeeMyPapa
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+
+
+
+
+
+
+
+Route205South_MoveGruntForPlayerPosition:
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    GoToIfEq VAR_0x8004, 0x00CF, Route205South_MoveWestGruntForLeftPosition
+    GoToIfEq VAR_0x8004, 0x00D0, Route205South_MoveWestGruntForMiddlePosition
+    GoToIfEq VAR_0x8004, 0x00D1, Route205South_MoveEastGruntForRightPosition
+    Return
+
+Route205South_MoveWestGruntForLeftPosition:
+    ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntMWestPushBackPlayer
+    Return
+
+Route205South_MoveWestGruntForMiddlePosition:
+    ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntMWestTurnSouth
+    Return
+
+Route205South_MoveEastGruntForRightPosition:
+    ApplyMovement LOCALID_GRUNT_M_EAST, Route205South_Movement_GruntMEastNoticeNorth
+    Return
+
+Route205South_MoveSecondGruntForPlayerPosition:
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    GoToIfEq VAR_0x8004, 0x00CF, Route205South_MoveEastGruntAfterPushback
+    GoToIfEq VAR_0x8004, 0x00D0, Route205South_MoveEastGruntAfterPushback
+    GoToIfEq VAR_0x8004, 0x00D1, Route205South_MoveWestGruntAfterPushback
+    Return
+
+Route205South_MoveEastGruntAfterPushback:
+    ApplyMovement LOCALID_GRUNT_M_EAST, Route205South_Movement_GruntMEastWalkEast
+    Return
+
+Route205South_MoveWestGruntAfterPushback:
+    ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntMWestWalkEast
+    Return
+
+Route205South_SetDummyFlag:
+    SetFlag FLAG_DUMMY_0x007F
+    Return
+
+    .balign 4, 0
+Route205South_Movement_GruntMWestWalkOnSpotSouth:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_GruntMEastWalkOnSpotSouth:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_GruntMWestWalkOnSpotEast:
+    WalkOnSpotNormalEast
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_GruntMEastWalkOnSpotWest:
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_GruntMWestPushBackPlayer:
+    WalkFastEast
+    WalkOnSpotFastSouth
+    Delay8 2
+    WalkNormalWest
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_GruntMWestTurnSouth:
+    WalkNormalSouth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_GruntMEastNoticeNorth:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_GruntMEastWalkEast:
+    WalkNormalEast
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_GruntMWestWalkEast:
+    WalkNormalEast
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_GruntMEastTurnBackSouth:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_PlayerGetPushedBack:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_PlayerWalkOnSpotSouth:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_PlayerWalkOnSpotNorth:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_TwinNoticePlayerZ659:
+    WalkOnSpotNormalNorth
+    EmoteExclamationMark
+    Delay8
+    WalkNormalNorth
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_TwinNoticePlayerZ660:
+    WalkOnSpotNormalNorth
+    EmoteExclamationMark
+    Delay8
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_TwinNoticePlayerZ662:
+    WalkOnSpotNormalSouth
+    EmoteExclamationMark
+    Delay8
+    EndMovement
+
+    .balign 4, 0
+Route205South_Movement_TwinNoticePlayerZ663:
+    WalkOnSpotNormalSouth
+    EmoteExclamationMark
+    Delay8
+    WalkNormalSouth
+    EndMovement

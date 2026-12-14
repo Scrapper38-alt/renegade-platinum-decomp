@@ -1267,3 +1267,17 @@ Script-NARC-Member 75 stimmt **1.152/1.152 Byte**; alle acht Entry-Offsets `[34,
 The coordinate-trigger handler checks player X coordinates `0xCF`, `0xD0`, and `0xD1`, applies the position-specific grunt movement and the target player animation, and sets `FLAG_DUMMY_0x007F`. Script archive member 432 remains byte-different (1,120 rebuilt bytes vs. 1,220 target bytes; 904 differing bytes). Its runtime behavior has not been tested. Full build SHA-1: `4e36c13f57b9f6638e71c514baa10799d710fb86`.
 
 Latest comparable changed-NARC payload identity: **6,442/6,492 (99.23%)**. Exact changed-script member identity: **165/215 (76.74%)**. These measurements do not represent total implementation completion or whole-ROM identity. Thirty-two invalid target NARC entries are excluded. ROM-level comparison: 20 named paths and 304 FAT entries differ; ARM7 matches, ARM9 and overlays differ; build Rev 0 vs. target Rev 1. Runtime and save tests remain outstanding. Evidence: `.toolchain/tmp/script-audit-route205-final.json`, `.toolchain/tmp/narc-coverage-route205-final.json`, `.toolchain/tmp/current-vs-renegade-route205-final.json`.
+
+
+## Route 205 South Galactic Grunt coordinate event
+
+The coordinate-trigger handler checks player X coordinates `0xCF`, `0xD0`, and `0xD1`, applies the position-specific grunt movement and the target player animation, and sets `FLAG_DUMMY_0x007F`. All eleven target entry offsets match. Script archive member 432 remains byte-different (1,112 rebuilt bytes vs. 1,220 target bytes; 569 differing bytes). Runtime behavior has not been tested. Full build SHA-1: `ffdf377939aabb3e0cb42bb9532e6ceb02597ff1`.
+
+Latest comparable changed-NARC payload identity: **6,442/6,492 (99.23%)**. Exact changed-script member identity: **165/215 (76.74%)**. These measurements do not represent total implementation completion or whole-ROM identity. Thirty-two invalid target NARC entries are excluded. ROM-level comparison: 20 named paths and 304 FAT entries differ; ARM7 matches, ARM9 and overlays differ; build Rev 0 vs. target Rev 1. Runtime and save tests remain outstanding. Evidence: `.toolchain/tmp/script-audit-route205-final.json`, `.toolchain/tmp/narc-coverage-route205-final.json`, `.toolchain/tmp/current-vs-renegade-route205-final.json`.
+
+
+## Route 205 South Galactic Grunt coordinate event
+
+The coordinate-trigger handler checks player X coordinates `0xCF`, `0xD0`, and `0xD1`, applies the position-specific grunt movement and the target player animation, and sets `FLAG_DUMMY_0x007F`. All eleven target entry offsets match. Script archive member 432 remains byte-different (1,112 rebuilt bytes vs. 1,220 target bytes; 569 differing bytes). Runtime behavior has not been tested. Full build SHA-1: `ffdf377939aabb3e0cb42bb9532e6ceb02597ff1`.
+
+Latest comparable changed-NARC payload identity: **6,442/6,492 (99.23%)**. Exact changed-script member identity: **165/215 (76.74%)**. These measurements do not represent total implementation completion or whole-ROM identity. Thirty-two invalid target NARC entries are excluded. ROM-level comparison: 20 named paths and 304 FAT entries differ; ARM7 matches, ARM9 and overlays differ; build Rev 0 vs. target Rev 1. Runtime and save tests remain outstanding. Evidence: `.toolchain/tmp/script-audit-route205-final.json`, `.toolchain/tmp/narc-coverage-route205-final.json`, `.toolchain/tmp/current-vs-renegade-route205-final.json`.

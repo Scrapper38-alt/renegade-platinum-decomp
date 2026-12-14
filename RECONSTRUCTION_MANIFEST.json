@@ -4393,7 +4393,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0",
-    "sha1": "4e36c13f57b9f6638e71c514baa10799d710fb86",
+    "sha1": "ffdf377939aabb3e0cb42bb9532e6ceb02597ff1",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -4505,14 +4505,41 @@
     "position_specific_grunt_movement": true,
     "sets_dummy_flag_0x007f": true,
     "target_bytes": 1220,
-    "rebuilt_bytes": 1120,
-    "differing_bytes": 904,
+    "rebuilt_bytes": 1112,
+    "differing_bytes": 569,
     "member_exact": false,
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "build_sha1": "4e36c13f57b9f6638e71c514baa10799d710fb86",
+    "build_sha1": "ffdf377939aabb3e0cb42bb9532e6ceb02597ff1",
     "script_audit": ".toolchain/tmp/script-audit-route205-final.json",
     "narc_audit": ".toolchain/tmp/narc-coverage-route205-final.json",
-    "rom_audit": ".toolchain/tmp/current-vs-renegade-route205-final.json"
+    "rom_audit": ".toolchain/tmp/current-vs-renegade-route205-final.json",
+    "target_entry_offsets": [
+      46,
+      164,
+      183,
+      48,
+      202,
+      238,
+      98,
+      313,
+      336,
+      359,
+      380
+    ],
+    "rebuilt_entry_offsets": [
+      46,
+      164,
+      183,
+      48,
+      202,
+      238,
+      98,
+      313,
+      336,
+      359,
+      380
+    ],
+    "entry_offsets_match": true
   }
 }

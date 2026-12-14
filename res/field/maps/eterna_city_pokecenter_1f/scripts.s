@@ -77,7 +77,7 @@ EternaCityPokecenter1F_IdolLegacy:
     Message EternaCityPokecenter1F_Text_ClefairyCryAfterLearning
     WaitCry
     CloseMessage
-    Message EternaCityPokecenter1F_Text_IdolDreamRealized
+    Message 0x1C
     CloseMessage
     WaitTime 10, VAR_0x800C
     FadeScreen 6, 3, 0, 0x7FFF
@@ -106,7 +106,7 @@ EternaCityPokecenter1F_Idol:
     RemoveItem ITEM_TM85, 1, VAR_RESULT
     BufferPlayerName 0
     Message EternaCityPokecenter1F_Text_IdolUsedTM
-    PlayFanfare SEQ_FANFA4_sseq
+    PlayFanfare 0x0483
     Message EternaCityPokecenter1F_Text_ClefairyLearnedDazzlingGleam
     WaitFanfare
     CloseMessage
@@ -116,13 +116,14 @@ EternaCityPokecenter1F_Idol:
     Message EternaCityPokecenter1F_Text_ClefairyCryAfterLearning
     WaitCry
     CloseMessage
-    Message EternaCityPokecenter1F_Text_IdolDreamRealized
-    WaitButton
+    Message 0x1C
     CloseMessage
-    FadeScreenOut
+    WaitTime 10, VAR_0x800C
+    FadeScreen 6, 3, 0, 0x7FFF
     WaitFadeScreen
     PlayCry SPECIES_JIRACHI
-    FadeScreenIn
+    WaitCry
+    FadeScreen 6, 3, 1, 0x7FFF
     WaitFadeScreen
     Message EternaCityPokecenter1F_Text_WishCameTrue
     WaitButton
@@ -135,6 +136,7 @@ EternaCityPokecenter1F_Clefairy:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
+    WaitSE SE_CONFIRM_sseq_3
     PlayCry SPECIES_CLEFAIRY
     Message EternaCityPokecenter1F_Text_ClefairyCry
     WaitCry
@@ -176,7 +178,7 @@ EternaCityPokecenter1F_IGotMyPokemonBack:
     End
 
 EternaCityPokecenter1F_PokemonWillOpenUp:
-    Message EternaCityPokecenter1F_Text_PokemonWillOpenUp
+    Message 0x05
     WaitButton
     CloseMessage
     ReleaseAll
@@ -214,7 +216,7 @@ EternaCityPokecenter1F_NeedsToGetUsedToYou:
     End
 
 EternaCityPokecenter1F_IdolRepeat:
-    Message EternaCityPokecenter1F_Text_IdolRepeatThanks
+    Message 0x17
     WaitButton
     CloseMessage
     ReleaseAll
@@ -340,5 +342,5 @@ EternaCityPokecenter1F_Movement_ClefairyApproach:
     EndMovement
 
 EternaCityPokecenter1F_Movement_ClefairyLegacyApproach:
-    WalkNormalWest
+    JumpOnSpotFastSouth 2
     EndMovement

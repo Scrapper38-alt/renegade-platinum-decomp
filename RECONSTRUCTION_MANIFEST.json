@@ -1138,8 +1138,8 @@
     "percent": 99.21,
     "mismatched_members": 51,
     "unavailable_target_indices_excluded": 32,
-    "audit": ".toolchain/tmp/narc-coverage-condo-exact.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-condo-exact.json"
+    "audit": ".toolchain/tmp/narc-coverage-pc-current5.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-pc-current5.json"
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",
@@ -4391,15 +4391,15 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0",
-    "sha1": "70106d1764d859931157671c39cc44c270f9d31a",
+    "sha1": "274105f4479ad6b2de4e82424f27415cac8cf524",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
     "map": "eterna_city_pokecenter_1f",
     "script_archive_member": 75,
     "target_bytes": 1152,
-    "rebuilt_bytes": 1152,
-    "differing_bytes": 538,
+    "rebuilt_bytes": 1160,
+    "differing_bytes": 11,
     "target_entry_offsets": [
       34,
       46,
@@ -4417,17 +4417,21 @@
       95,
       126,
       382,
-      542,
-      569
+      548,
+      579
     ],
-    "legacy_idol_path_retained_as_unreferenced_native_script": true,
-    "friendship_and_dialogue_handlers_reordered_to_target_tail": true,
+    "legacy_and_live_idol_flows_reconstructed": true,
+    "target_waits_fades_text_ids_and_clefairy_waitse_matched": true,
+    "remaining_differences": [
+      "legacy movement pointer is 0x34b vs target 0x343",
+      "movement data differs at target 0x478; rebuilt member has an additional 8 bytes"
+    ],
     "member_exact": false,
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "build_sha1": "4b0ae49ab23709cdc19bbd6fe45649c1a1a0bdbe",
-    "script_audit": ".toolchain/tmp/script-audit-eterna-pc-legacy.json",
-    "narc_audit": ".toolchain/tmp/narc-coverage-eterna-pc-legacy.json"
+    "build_sha1": "274105f4479ad6b2de4e82424f27415cac8cf524",
+    "script_audit": ".toolchain/tmp/script-audit-eterna-pc-current5.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-pc-current5.json"
   },
   "latest_eterna_condominiums_script_exact": {
     "map": "eterna_city_condominiums_1f",

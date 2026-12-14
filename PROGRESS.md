@@ -1,9 +1,10 @@
 ## Aktueller Stand (2026-12-14)
 
-- Route 208 Gate (Member 111), Eterna City Condominiums 1F (Member 84) und weitere Einzel-Scripts sind nativ rekonstruiert; Member 84 stimmt **1.063/1.063 Byte** exakt, Entry-Offsets `[14, 262, 476]`.
-- Letzter Vollbuild erfolgreich; SHA-1 `70106d1764d859931157671c39cc44c270f9d31a`. Byteidentität: **6.441/6.492 (99,21 %) vergleichbarer geänderter NARC-Member** und **164/215 (76,28 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
+- Route 208 Gate (Member 111) und Eterna City Condominiums 1F (Member 84) sind bytegenau rekonstruiert.
+- Eterna City Pokécenter 1F (Member 75): alle acht Entry-Offsets stimmen; im nativen Script sind Warte-/Fade-Abläufe, Ziel-Text-IDs und Clefairy-Wartebefehl nachgezogen. Es bleiben **11 Byte-Differenzen**; Zielmember 1.152 Byte, Build 1.160 Byte.
+- Letzter Vollbuild erfolgreich; SHA-1 `274105f4479ad6b2de4e82424f27415cac8cf524`. Byteidentität: **6.441/6.492 (99,21 %) vergleichbarer geänderter NARC-Member** und **164/215 (76,28 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
 - Noch 51 vergleichbare geänderte NARC-Member weichen ab. Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Emulator-, Hardware- und Speicherstandtests sind offen.
-- Aktuelle Audits: `.toolchain/tmp/script-audit-condo-reordered-v2.json`, `.toolchain/tmp/narc-coverage-condo-exact.json`, `.toolchain/tmp/current-vs-renegade-condo-exact.json`.
+- Aktuelle Pokécenter-Audits: `.toolchain/tmp/script-audit-eterna-pc-current5.json`, `.toolchain/tmp/narc-coverage-pc-current5.json`, `.toolchain/tmp/current-vs-renegade-pc-current5.json`.
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
 - Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
@@ -2082,3 +2083,10 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Member 84 stimmt **1.063/1.063 Byte** mit Renegade Platinum überein. Vollbuild erfolgreich; SHA-1 `70106d1764d859931157671c39cc44c270f9d31a`.
 - Frischer Gesamtaudit: **6.441/6.492 (99,21 %) NARC-Member** und **164/215 (76,28 %) geänderte Scripts** byteidentisch. 51 Member-Differenzen bleiben; 32 unbrauchbare Zielmember sind ausgeschlossen. Gesamt-ROM bleibt verschieden (20 Pfade/304 FAT-Einträge; ARM7 gleich, ARM9/Overlays abweichend; Ziel Rev 1, Build Rev 0).
 - Laufzeit und Saves ungetestet. Audits: `.toolchain/tmp/script-audit-condo-reordered-v2.json`, `.toolchain/tmp/narc-coverage-condo-exact.json`, `.toolchain/tmp/current-vs-renegade-condo-exact.json`.
+
+## Eterna City Pokécenter 1F: Ziel-Text- und Bewegungsabläufe nachgezogen (2026-12-14)
+
+- Legacypfad und aktiver Idolpfad behalten ihre Zielpositionen; alle acht Einstiegsoffsets stimmen. Ziel-Wartezeit vor der Jirachi-Sequenz, Cry-Wartezeit, Fade-Typen und -Farben, Clefairy-`WaitSE` sowie zwei abweichende Text-IDs sind abgeglichen.
+- Script-Member 75: 11 abweichende Bytewerte; Referenz 1.152 Byte, Build 1.160 Byte. Der Legacy-`ApplyMovement`-Offset weicht noch um 8 ab; außerdem sind Reihenfolge/Inhalt der Bewegungsdaten am Memberende noch nicht identisch.
+- Letzter Vollbuild SHA-1 `274105f4479ad6b2de4e82424f27415cac8cf524`. Gesamtidentität bleibt **6.441/6.492 (99,21 %) NARC-Member** und **164/215 (76,28 %) Scripts**. Gesamt-ROM, Runtime und Saves weiterhin nicht bytegenau/geprüft.
+- Audit: `.toolchain/tmp/script-audit-eterna-pc-current5.json`; NARC- und ROM-Abgleich: `.toolchain/tmp/narc-coverage-pc-current5.json`, `.toolchain/tmp/current-vs-renegade-pc-current5.json`.

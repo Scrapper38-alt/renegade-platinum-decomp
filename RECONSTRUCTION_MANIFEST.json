@@ -40,35 +40,29 @@
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-14",
-    "status": "route_203_script_member_exact; full_rom_build_unverified",
-    "source": "res/field/maps/route_203/scripts.s",
-    "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build res/field/maps/scr_seq.narc",
-    "build_result": "Script NARC rebuilt successfully. Route 203 script member 429 matches all 1,036 target bytes and all seven entry offsets. The full-ROM build is not confirmed; the latest attempt failed in ARM7 PCH jobs because GCC received Metrowerks-only flags.",
+    "status": "route_208_aaron_scene_reconstructed; full_rom_build_success; runtime_validation_pending",
+    "source": "res/field/maps/route_208_gate_to_hearthome_city/scripts.s",
+    "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
+    "build_result": "Full US Rev 0 ROM build succeeded. Added Aaron arrival/departure movements selected from player Z position and the target party recovery flow on loss.",
     "last_assembled_snapshot": {
-      "script_member": 429,
-      "target_bytes": 1036,
-      "assembled_bytes": 1036,
-      "differing_bytes": 0,
+      "script_member": 111,
+      "target_bytes": 1212,
+      "assembled_bytes": 772,
+      "differing_bytes": 992,
       "target_entry_offsets": [
-        30,
-        49,
-        72,
-        95,
-        116,
-        137,
-        213
+        18,
+        37,
+        56,
+        87
       ],
       "assembled_entry_offsets": [
-        30,
-        49,
-        72,
-        95,
-        116,
-        137,
-        213
+        18,
+        37,
+        56,
+        87
       ],
-      "behavior": "Reconstructed Shroomish/Mew cries, hungry dialogue, direction-specific movement, fade/reveal sequence, rival starter-dependent battle, Exp. Share gift and target departure movements.",
-      "member_payload_byte_identical": true
+      "behavior": "Aaron enters from the correct side according to player Z, faces the player, recovers the party after a lost battle, gives the target TM81 reward, then leaves with the matching position-specific path.",
+      "member_payload_byte_identical": false
     },
     "latest_measured_payload_identity": {
       "matched_changed_narc_members": 6430,
@@ -78,15 +72,16 @@
       "comparable_changed_script_members": 215,
       "script_percent": 71.16,
       "mismatched_changed_narc_members": 62,
-      "note": "Changed-NARC payload identity only. Coverage combines the freshly assembled script NARC with other NitroFS files from the last successful full-ROM extraction."
+      "note": "Freshly rebuilt ROM and extracted NitroFS. These are exact changed-NARC member payload rates, not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-diagnostics-after-route203-exact.json",
-      ".toolchain/tmp/narc-coverage-after-route203-exact.json"
+      ".toolchain/tmp/script-diagnostics-after-route208-aaron-movement.json",
+      ".toolchain/tmp/narc-coverage-after-route208-aaron-movement.json",
+      ".toolchain/tmp/target-vs-current-fullrom-after-route208-aaron-movement.json"
     ],
-    "last_successful_full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
-    "full_rom_sha1_current_source": "not_built",
-    "full_rom_rebuild_blocker": "Latest full-ROM attempt failed in ARM7 PCH jobs because GCC received Metrowerks-only flags."
+    "last_successful_full_rom_sha1": "5a441f0e8aa259f9a8f707e19f66c64ad7ef01eb",
+    "full_rom_sha1_current_source": "5a441f0e8aa259f9a8f707e19f66c64ad7ef01eb",
+    "full_rom_rebuild_blocker": null
   },
   "categories": [
     {
@@ -573,63 +568,57 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "4a6824a0babd6d03541d922c1b1e7da2cc235a61",
+    "rom_sha1": "5a441f0e8aa259f9a8f707e19f66c64ad7ef01eb",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
     "changed_fat_entries": 304,
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6418,
-    "mismatched_members": 74,
-    "percent": 98.86,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-solaceon-flag-match.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-exact-solaceon.json",
-    "note": "Scoped to byte identity among valid target-changed NARC payloads; not whole-ROM identity or total game completion."
+    "matched_members": 6430,
+    "mismatched_members": 62,
+    "percent": 99.04,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-after-route208-aaron-movement.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/target-vs-current-fullrom-after-route208-aaron-movement.json",
+    "note": "Percent is byte identity among valid target-changed NARC payloads only. Whole ROM is not byte-identical; target is US Rev 1 and build is US Rev 0. ARM7 matches; ARM9 and overlays differ. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
     "label": "Byte-identical coverage among shared, valid target-changed NARC member indices",
-    "scope": "Three-way changed-NARC audit using the rebuilt script archive including the byte-identical Route 203 Mew/Shroomish scene and rival Exp. Share event and remaining NitroFS files from the last successful full-ROM extraction.",
+    "scope": "Fresh audit of the full US Rev 0 ROM after the Route 208 Aaron script changes.",
     "matched_members": 6430,
     "target_changed_members_compared": 6492,
     "percent": 99.04,
     "mismatched_members": 62,
     "unavailable_target_indices_excluded": 32,
-    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. 62 valid target-changed members still differ; 32 unavailable target indices are excluded. No newly linked ROM is available; runtime and save compatibility are unverified."
+    "limitations": "NARC payload byte identity only, not overall implementation completion or whole-ROM identity. Script member 111 still differs, and 62 valid target-changed members remain byte-different. Runtime and save compatibility are unverified."
   },
   "latest_source_batch": {
-    "name": "Route 203 Mew/Shroomish and rival event exact script reconstruction",
+    "name": "Route 208 Aaron gate scene movement and recovery flow",
     "source_files": [
-      "res/field/maps/route_203/scripts.s"
+      "res/field/maps/route_208_gate_to_hearthome_city/scripts.s"
     ],
-    "script_archive_member": 429,
-    "target_member_bytes": 1036,
-    "rebuilt_member_bytes": 1036,
-    "differing_bytes": 0,
+    "script_archive_member": 111,
+    "target_member_bytes": 1212,
+    "rebuilt_member_bytes": 772,
+    "differing_bytes": 992,
     "target_entry_offsets": [
-      30,
-      49,
-      72,
-      95,
-      116,
-      137,
-      213
+      18,
+      37,
+      56,
+      87
     ],
     "rebuilt_entry_offsets": [
-      30,
-      49,
-      72,
-      95,
-      116,
-      137,
-      213
+      18,
+      37,
+      56,
+      87
     ],
-    "member_payload_byte_identical": true,
-    "behavior": "Reconstructed Shroomish/Mew cries, hungry dialogue, direction-specific movement, fade/reveal sequence, rival starter-dependent battle, Exp. Share gift and target departure movements.",
-    "full_rom_build": false,
-    "full_rom_sha1": null,
-    "last_successful_full_rom_sha1": "fbe15f6c13ab2d28e5f724d5ece5dae963264438",
-    "full_rom_rebuild_blocker": "Latest full-ROM attempt failed in ARM7 PCH jobs because GCC received Metrowerks-only flags.",
+    "member_payload_byte_identical": false,
+    "behavior": "Restored five position-dependent Aaron arrival routes and matching departure routes, the player facing movement, and party recovery after a lost battle. Existing trainer battle, TM81 reward, bag-full outcome, and trigger flags are preserved.",
+    "full_rom_build": true,
+    "full_rom_sha1": "5a441f0e8aa259f9a8f707e19f66c64ad7ef01eb",
+    "last_successful_full_rom_sha1": "5a441f0e8aa259f9a8f707e19f66c64ad7ef01eb",
+    "full_rom_rebuild_blocker": null,
     "changed_narc_identity": {
       "matched_members": 6430,
       "comparable_members": 6492,
@@ -643,14 +632,14 @@
       "percent": 71.16,
       "mismatched_members": 62
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-route203-exact.json",
-    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-route203-exact.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-after-route208-aaron-movement.json",
+    "script_diagnostics": ".toolchain/tmp/script-diagnostics-after-route208-aaron-movement.json",
+    "whole_rom_report": ".toolchain/tmp/target-vs-current-fullrom-after-route208-aaron-movement.json",
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "notes": [
-      "Route 203 script member 429 matches all 1,036 target bytes and all seven entry offsets.",
-      "Archive identity percentages count exact member payloads and do not estimate total game completion or whole-ROM identity.",
-      "Route 212 South member 457 remains an exact 828-byte target match."
+      "The source reconstructs the target approach/departure movement branches and post-loss recovery, but script member 111 is not byte-identical.",
+      "Changed-NARC identity is not an overall game completion percentage or whole-ROM identity."
     ]
   },
   "latest_trainer_tail_batch": {
@@ -4211,5 +4200,31 @@
       "Script member 171 matches all 684 target bytes.",
       "NARC percent is changed-member payload byte identity only, not full ROM identity or overall project completion."
     ]
+  },
+  "latest_route208_gate_aaron_event": {
+    "map": "route_208_gate_to_hearthome_city",
+    "script_archive_member": 111,
+    "target_bytes": 1212,
+    "rebuilt_bytes": 772,
+    "differing_bytes": 992,
+    "target_entry_offsets": [
+      18,
+      37,
+      56,
+      87
+    ],
+    "rebuilt_entry_offsets": [
+      18,
+      37,
+      56,
+      87
+    ],
+    "arrival_and_departure_paths": 5,
+    "recovery_after_loss": true,
+    "tm81_reward_and_repeat_trigger_preserved": true,
+    "member_exact": false,
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "build_sha1": "5a441f0e8aa259f9a8f707e19f66c64ad7ef01eb"
   }
 }

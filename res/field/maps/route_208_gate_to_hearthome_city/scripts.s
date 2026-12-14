@@ -24,8 +24,43 @@ Route208GateToHearthomeCity_Clefairy:
 Route208GateToHearthomeCity_AaronCoordinate:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
+    RemoveObject LOCALID_AARON
     SetObjectEventPos LOCALID_AARON, 1, 7
+    PlaySE 0x0603
     ShowObject LOCALID_AARON
+    WaitSE 0x0603
+    LockObject LOCALID_AARON
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    GoToIfEq VAR_0x8005, 5, Route208GateToHearthomeCity_AaronApproachFromWest
+    GoToIfEq VAR_0x8005, 6, Route208GateToHearthomeCity_AaronApproachFromMiddleWest
+    GoToIfEq VAR_0x8005, 8, Route208GateToHearthomeCity_AaronApproachFromMiddleEast
+    GoToIfEq VAR_0x8005, 9, Route208GateToHearthomeCity_AaronApproachFromEast
+    ApplyMovement LOCALID_AARON, Route208GateToHearthomeCity_Movement_AaronApproachStraight
+    WaitMovement
+    GoTo Route208GateToHearthomeCity_AaronApproachComplete
+
+Route208GateToHearthomeCity_AaronApproachFromWest:
+    ApplyMovement LOCALID_AARON, Route208GateToHearthomeCity_Movement_AaronApproachFromWest
+    WaitMovement
+    GoTo Route208GateToHearthomeCity_AaronApproachComplete
+
+Route208GateToHearthomeCity_AaronApproachFromMiddleWest:
+    ApplyMovement LOCALID_AARON, Route208GateToHearthomeCity_Movement_AaronApproachFromMiddleWest
+    WaitMovement
+    GoTo Route208GateToHearthomeCity_AaronApproachComplete
+
+Route208GateToHearthomeCity_AaronApproachFromMiddleEast:
+    ApplyMovement LOCALID_AARON, Route208GateToHearthomeCity_Movement_AaronApproachFromMiddleEast
+    WaitMovement
+    GoTo Route208GateToHearthomeCity_AaronApproachComplete
+
+Route208GateToHearthomeCity_AaronApproachFromEast:
+    ApplyMovement LOCALID_AARON, Route208GateToHearthomeCity_Movement_AaronApproachFromEast
+    WaitMovement
+
+Route208GateToHearthomeCity_AaronApproachComplete:
+    ApplyMovement LOCALID_PLAYER, Route208GateToHearthomeCity_Movement_PlayerFaceWest
+    WaitMovement
     Message Route208GateToHearthomeCity_Text_Imported_003
     CloseMessage
     FadeScreen 6, 1, 0, 0
@@ -53,6 +88,11 @@ Route208GateToHearthomeCity_AaronBattle:
     StartTrainerBattle TRAINER_RENEGADE_0946_AARON
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, TRUE, Route208GateToHearthomeCity_AaronWon
+    ReturnToField
+    LockAll
+    FadeScreen 6, 1, 3, 1
+    WaitFadeScreen
+    HealParty
     Message Route208GateToHearthomeCity_Text_Imported_006
     GoTo Route208GateToHearthomeCity_AaronReward
 
@@ -65,11 +105,41 @@ Route208GateToHearthomeCity_AaronReward:
     SetVar VAR_0x8005, 99
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Route208GateToHearthomeCity_AaronBagFull
     CallCommonScript CommonScript_AddItemQuantity
-    SetVar VAR_UNUSED_0x40B3, 1
-    RemoveObject LOCALID_AARON
     Message Route208GateToHearthomeCity_Text_Imported_010
-    WaitButton
     CloseMessage
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    GoToIfEq VAR_0x8005, 5, Route208GateToHearthomeCity_AaronLeaveWest
+    GoToIfEq VAR_0x8005, 6, Route208GateToHearthomeCity_AaronLeaveMiddleWest
+    GoToIfEq VAR_0x8005, 8, Route208GateToHearthomeCity_AaronLeaveMiddleEast
+    GoToIfEq VAR_0x8005, 9, Route208GateToHearthomeCity_AaronLeaveEast
+    ApplyMovement LOCALID_AARON, Route208GateToHearthomeCity_Movement_AaronLeaveStraight
+    WaitMovement
+    GoTo Route208GateToHearthomeCity_AaronLeaveComplete
+
+Route208GateToHearthomeCity_AaronLeaveWest:
+    ApplyMovement LOCALID_AARON, Route208GateToHearthomeCity_Movement_AaronLeaveFromWest
+    WaitMovement
+    GoTo Route208GateToHearthomeCity_AaronLeaveComplete
+
+Route208GateToHearthomeCity_AaronLeaveMiddleWest:
+    ApplyMovement LOCALID_AARON, Route208GateToHearthomeCity_Movement_AaronLeaveFromMiddleWest
+    WaitMovement
+    GoTo Route208GateToHearthomeCity_AaronLeaveComplete
+
+Route208GateToHearthomeCity_AaronLeaveMiddleEast:
+    ApplyMovement LOCALID_AARON, Route208GateToHearthomeCity_Movement_AaronLeaveFromMiddleEast
+    WaitMovement
+    GoTo Route208GateToHearthomeCity_AaronLeaveComplete
+
+Route208GateToHearthomeCity_AaronLeaveEast:
+    ApplyMovement LOCALID_AARON, Route208GateToHearthomeCity_Movement_AaronLeaveFromEast
+    WaitMovement
+
+Route208GateToHearthomeCity_AaronLeaveComplete:
+    PlaySE 0x0603
+    RemoveObject LOCALID_AARON
+    WaitSE 0x0603
+    SetVar VAR_UNUSED_0x40B3, 1
     ReleaseAll
     End
 
@@ -78,5 +148,76 @@ Route208GateToHearthomeCity_AaronBagFull:
     CloseMessage
     ReleaseAll
     End
+
+    .balign 4, 0
+Route208GateToHearthomeCity_Movement_AaronApproachFromWest:
+    WalkNormalEast 1
+    WalkNormalNorth 2
+    WalkNormalEast 3
+    EndMovement
+
+    .balign 4, 0
+Route208GateToHearthomeCity_Movement_AaronApproachFromMiddleWest:
+    WalkNormalEast 1
+    WalkNormalNorth 1
+    WalkNormalEast 3
+    EndMovement
+
+    .balign 4, 0
+Route208GateToHearthomeCity_Movement_AaronApproachFromMiddleEast:
+    WalkNormalEast 1
+    WalkNormalSouth 1
+    WalkNormalEast 3
+    EndMovement
+
+    .balign 4, 0
+Route208GateToHearthomeCity_Movement_AaronApproachFromEast:
+    WalkNormalEast 1
+    WalkNormalSouth 2
+    WalkNormalEast 3
+    EndMovement
+
+    .balign 4, 0
+Route208GateToHearthomeCity_Movement_AaronApproachStraight:
+    WalkNormalEast 4
+    EndMovement
+
+    .balign 4, 0
+Route208GateToHearthomeCity_Movement_PlayerFaceWest:
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
+Route208GateToHearthomeCity_Movement_AaronLeaveFromWest:
+    WalkNormalWest 1
+    WalkNormalSouth 2
+    WalkNormalWest 3
+    EndMovement
+
+    .balign 4, 0
+Route208GateToHearthomeCity_Movement_AaronLeaveFromMiddleWest:
+    WalkNormalWest 1
+    WalkNormalSouth 1
+    WalkNormalWest 3
+    EndMovement
+
+    .balign 4, 0
+Route208GateToHearthomeCity_Movement_AaronLeaveFromMiddleEast:
+    WalkNormalWest 1
+    WalkNormalNorth 1
+    WalkNormalWest 3
+    EndMovement
+
+    .balign 4, 0
+Route208GateToHearthomeCity_Movement_AaronLeaveFromEast:
+    WalkNormalWest 1
+    WalkNormalNorth 2
+    WalkNormalWest 3
+    EndMovement
+
+    .balign 4, 0
+Route208GateToHearthomeCity_Movement_AaronLeaveStraight:
+    WalkNormalWest 4
+    EndMovement
 
     .balign 4, 0

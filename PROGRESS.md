@@ -1,3 +1,10 @@
+## Route 208 Gate: Aaron-Begegnung ergänzt
+
+- Aarons fünf positionsabhängige Ankunfts- und Abgangswege sowie die Wiederherstellung des Teams nach einer Niederlage sind jetzt im nativen Script abgebildet. Der Trainerkampf, die TM81-Belohnung und die vorhandenen Triggerflags bleiben enthalten.
+- Vollständiger Build der US-Rev.-0-ROM erfolgreich; SHA-1: `5a441f0e8aa259f9a8f707e19f66c64ad7ef01eb`. Script-Member 111 ist noch nicht bytegenau (**772 Byte erzeugt**, 992 Byte weichen vom Ziel ab); die Einstiegsoffsets `[18, 37, 56, 87]` stimmen. Laufzeit- und Speicherstandtests sind offen.
+- Aktuelle Messung: **6.430/6.492 vergleichbare geänderte NARC-Member (99,04 %)** und **153/215 geänderte Script-Member (71,16 %)**. Das sind Byteidentitätswerte für Archiv-Member, keine Gesamtquote für die Umsetzung und keine bytegenaue ROM.
+- Frische Audits: `.toolchain/tmp/script-diagnostics-after-route208-aaron-movement.json`, `.toolchain/tmp/narc-coverage-after-route208-aaron-movement.json` und `.toolchain/tmp/target-vs-current-fullrom-after-route208-aaron-movement.json`.
+
 ## Route 203: Mew/Shroomish-Szene und Rivalen-Geschenk bytegenau rekonstruiert
 
 - Route-203-Script um die Zielabläufe erweitert: auf beide Shroomish-Rufe warten, hungrigen Dialog vor der Oranbeeren-Prüfung anzeigen, richtungsabhängige Shroomish-Bewegung, Spielerbewegungen und Fade-Sequenzen beim Mew-Auftritt sowie das Entfernen und Wiedereinblenden der Objekte.

@@ -103,7 +103,6 @@ Route208GateToHearthomeCity_AaronReward:
     Message Route208GateToHearthomeCity_Text_Imported_008
     SetVar VAR_0x8004, ITEM_TM81
     SetVar VAR_0x8005, 99
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Route208GateToHearthomeCity_AaronBagFull
     CallCommonScript CommonScript_AddItemQuantity
     Message Route208GateToHearthomeCity_Text_Imported_010
     CloseMessage
@@ -140,12 +139,6 @@ Route208GateToHearthomeCity_AaronLeaveComplete:
     RemoveObject LOCALID_AARON
     WaitSE 0x0603
     SetVar VAR_UNUSED_0x40B3, 1
-    ReleaseAll
-    End
-
-Route208GateToHearthomeCity_AaronBagFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
     ReleaseAll
     End
 

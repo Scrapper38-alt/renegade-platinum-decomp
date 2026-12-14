@@ -1,9 +1,9 @@
 ## Aktueller Stand (2026-12-14)
 
-- Route 208 Gate: Spielername wird gepuffert; die Bestätigungsfragen folgen jetzt dem Zielscript. Member 111 ist noch nicht bytegenau: **752/1.212 Byte**, 925 Byte abweichend, alle vier Einstiegsoffsets stimmen.
-- Letzter Vollbuild erfolgreich; SHA-1 `678cef5107dec012168fff3a41efe79f3ea1b570`. Aktuelle Byteidentität: **6.439/6.492 (99,18 %) geänderte NARC-Payloads** und **162/215 (75,35 %) geänderte Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
+- Route 208 Gate: Spielername und Ziel-Bestätigungsschleife sind umgesetzt. Der aktive Itempfad fügt TM81 über das gemeinsame Item-Script hinzu und enthält keinen zusätzlichen Taschen-voll-Abzweig. Script-Member 111 ist noch nicht bytegenau: **720/1.212 Byte**, 896 Byte abweichend, alle vier Einstiegsoffsets stimmen.
+- Letzter Vollbuild erfolgreich; SHA-1 `61c67f3f28e07e0c23b45fd258b7b09edc6ab5b5`. Aktuelle Byteidentität: **6.439/6.492 (99,18 %) geänderte NARC-Payloads** und **162/215 (75,35 %) geänderte Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
 - Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Laufzeit-, Hardware- und Speicherstandtests sind offen.
-- Audits: `.toolchain/tmp/script-audit-route208-prompt-loop.json`, `.toolchain/tmp/narc-coverage-route208-prompt-loop.json`, `.toolchain/tmp/current-vs-renegade-route208-prompt-loop.json`.
+- Audits: `.toolchain/tmp/script-audit-route208-item-target.json`, `.toolchain/tmp/narc-coverage-route208-item-target.json`, `.toolchain/tmp/current-vs-renegade-route208-item-target.json`.
 
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
@@ -2055,3 +2055,10 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Full US Rev 0 build succeeded; SHA-1 `678cef5107dec012168fff3a41efe79f3ea1b570`. Script member 111 is 752 bytes vs. 1,212 target bytes, with 925 differing bytes and all four entry offsets matching.
 - Fresh changed-NARC identity remains **6,439/6,492 (99.18%)**; exact changed scripts remain **162/215 (75.35%)**. These are byte-identity metrics only. The prompt correction did not make another archive member exact.
 - Whole-ROM comparison still reports 20 changed named paths and 304 changed FAT entries; ARM7 matches while ARM9/overlays differ, and the build is US Rev 0 vs. target Rev 1. Runtime and save compatibility remain untested. Audits: `.toolchain/tmp/script-audit-route208-prompt-loop.json`, `.toolchain/tmp/narc-coverage-route208-prompt-loop.json`, `.toolchain/tmp/current-vs-renegade-route208-prompt-loop.json`.
+
+## Route 208 Gate: aktiver Itempfad an die Referenz angeglichen (2026-12-14)
+
+- Entfernt wurde der zusätzliche Taschen-voll-Abzweig vor TM81; der aktive Zielpfad übergibt die Menge direkt an das gemeinsame Add-Item-Script. Das verändert das Quellverhalten zugunsten der Referenz.
+- Vollbuild erfolgreich; SHA-1 `61c67f3f28e07e0c23b45fd258b7b09edc6ab5b5`. Member 111: 720 Byte statt 1.212, 896 Byte-Differenzen, vier Einstiegsoffsets identisch. Die doppelte historische Scriptpassage der Zieldatei fehlt weiterhin im Build.
+- NARC-Byteidentität: **6.439/6.492 (99,18 %)**; Script-Byteidentität: **162/215 (75,35 %)**. Keine der beiden Quoten ist eine Gesamtumsetzungsquote. ROM- und Runtime-Differenzen siehe aktuellen Stand oben.
+- Audits: `.toolchain/tmp/script-audit-route208-item-target.json`, `.toolchain/tmp/narc-coverage-route208-item-target.json`, `.toolchain/tmp/current-vs-renegade-route208-item-target.json`.

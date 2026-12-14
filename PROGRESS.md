@@ -2170,3 +2170,10 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `18959c41ac01fbb5e2ae74e331d78bf37074844a`. Exakte geänderte Scripts: **173/215 (80,47 %)**; vergleichbare geänderte NARC-Member: **6.449/6.492 (99,34 %)**. Die Quoten zählen Payload-Byteidentität, keine Gesamtumsetzung.
 - Gesamt-ROM bleibt verschieden: 20 benannte Pfade und 304 FAT-Einträge weichen ab; ARM7 stimmt, ARM9 und Overlays weichen ab; Referenz US Rev 1, Build US Rev 0. Laufzeit- und Speicherstandtests offen.
 - Audits: `.toolchain/tmp/script-audit-twinleaf2f-v3.json`, `.toolchain/tmp/narc-coverage-twinleaf2f-exact.json`, `.toolchain/tmp/current-vs-renegade-twinleaf2f-exact.json`.
+
+## Route 209: Spiritomb-Kampf an das Zielverhalten angepasst (2026-12-15)
+
+- Spiritomb startet nun mit `StartLegendaryBattle` auf Level 27; das lokale Ereignisflag wird wie im Ziel vor der Siegesprüfung gelöscht. Script-Member 441 bleibt teilweise abweichend: Ziel 1.368 Byte, Build 1.276 Byte, 1.093 abweichende Bytes; die Einstiegsoffsets stimmen noch nicht.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `30959a5acd69b35dc548cc366a3db5c8dee75b26`. Exakte geänderte Scripts bleiben **173/215 (80,47 %)**. Vergleichbare geänderte NARC-Member: **6.450/6.492 (99,35 %)**.
+- Gesamt-ROM bleibt verschieden: 20 benannte Pfade/304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden; Referenz US Rev 1, Build US Rev 0. Laufzeit- und Speicherstandtests offen.
+- Audits: `.toolchain/tmp/script-audit-route209-v1.json`, `.toolchain/tmp/narc-coverage-route209-partial.json`, `.toolchain/tmp/current-vs-renegade-route209-partial.json`.

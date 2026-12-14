@@ -1309,3 +1309,7 @@ Ziel und Build stimmen bei Member 456 mit 660 Byte und acht identischen Einstieg
 ## Twinleaf Town Player House 2F: Script-Member 1056 bytegenau
 
 Ziel und Build stimmen bei Member 1056 mit 1.556 Byte und zehn identischen Einstiegsoffsets überein. Vollbuild SHA-1 `18959c41ac01fbb5e2ae74e331d78bf37074844a`; exakte Script-Member 173/215 (80,47 %), vergleichbare geänderte NARC-Member 6.449/6.492 (99,34 %). Gesamt-ROM nicht byteidentisch; Laufzeit- und Speicherstandtests offen. Siehe `.toolchain/tmp/script-audit-twinleaf2f-v3.json`, `.toolchain/tmp/narc-coverage-twinleaf2f-exact.json`, `.toolchain/tmp/current-vs-renegade-twinleaf2f-exact.json`.
+
+## Route 209: Spiritomb-Kampf-Verhaltenskorrektur
+
+Spiritomb wird auf Level 27 über `StartLegendaryBattle` gestartet; das lokale Eventflag wird vor der Siegesprüfung gelöscht. Member 441 ist noch nicht bytegleich (1.368 Byte Ziel, 1.276 Byte Build, 1.093 Differenzen; Einstiege verschieden). Vollbuild SHA-1 `30959a5acd69b35dc548cc366a3db5c8dee75b26`; exakte Scripts 173/215 (80,47 %), vergleichbare NARC-Member 6.450/6.492 (99,35 %). Gesamt-ROM nicht byteidentisch. Audits: `.toolchain/tmp/script-audit-route209-v1.json`, `.toolchain/tmp/narc-coverage-route209-partial.json`, `.toolchain/tmp/current-vs-renegade-route209-partial.json`.

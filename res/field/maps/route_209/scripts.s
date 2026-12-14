@@ -77,7 +77,8 @@ Route209_EncounterSpiritomb:
     Message Route209_Text_SpiritombCry
     WaitCry
     CloseMessage
-    StartWildBattle SPECIES_SPIRITOMB, 30
+    StartLegendaryBattle SPECIES_SPIRITOMB, 27
+    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, Route209_BlackOut
     End

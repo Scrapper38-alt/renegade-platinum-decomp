@@ -19,10 +19,6 @@ TwinleafTownPlayerHouse2F_OnTransition:
     GoToIfEq VAR_PLAYER_HOUSE_SPECIAL_PROGRAM_STATE, 0, TwinleafTownPlayerHouse2F_SetVolumeForTV
     End
 
-TwinleafTownPlayerHouse2F_SetVolumeForTV:
-    SetInitialVolumeForSequence SEQ_TV_HOUSOU_sseq, 50
-    End
-
 TwinleafTownPlayerHouse2F_OnFrame_ConcludeSpecialProgram:
     LockAll
     SetVar VAR_PLAYER_HOUSE_SPECIAL_PROGRAM_STATE, 1
@@ -60,35 +56,67 @@ TwinleafTownPlayerHouse2F_TV:
 TwinleafTownPlayerHouse2F_CoordEvent_RivalNorth:
     SetVar VAR_MAP_LOCAL_0x00, 0
     GoTo TwinleafTownPlayerHouse2F_Rival
+
+TwinleafTownPlayerHouse2F_RivalEntryCopyWest:
+    SetVar VAR_MAP_LOCAL_0x00, 1
+    GoTo TwinleafTownPlayerHouse2F_Rival
+
+TwinleafTownPlayerHouse2F_RivalEntryCopyEast:
+    SetVar VAR_MAP_LOCAL_0x00, 2
+    GoTo TwinleafTownPlayerHouse2F_Rival
+
+TwinleafTownPlayerHouse2F_RivalEntryCopySouth:
+    SetVar VAR_MAP_LOCAL_0x00, 3
+    GoTo TwinleafTownPlayerHouse2F_Rival
+
+TwinleafTownPlayerHouse2F_SetVolumeCopy0:
+    SetInitialVolumeForSequence SEQ_TV_HOUSOU_sseq, 50
     End
 
 TwinleafTownPlayerHouse2F_CoordEvent_RivalWest:
     SetVar VAR_MAP_LOCAL_0x00, 1
     GoTo TwinleafTownPlayerHouse2F_Rival
+
+TwinleafTownPlayerHouse2F_RivalEntryCopyEast2:
+    SetVar VAR_MAP_LOCAL_0x00, 2
+    GoTo TwinleafTownPlayerHouse2F_Rival
+
+TwinleafTownPlayerHouse2F_RivalEntryCopySouth2:
+    SetVar VAR_MAP_LOCAL_0x00, 3
+    GoTo TwinleafTownPlayerHouse2F_Rival
+
+TwinleafTownPlayerHouse2F_SetVolumeCopy1:
+    SetInitialVolumeForSequence SEQ_TV_HOUSOU_sseq, 50
     End
 
 TwinleafTownPlayerHouse2F_CoordEvent_RivalEast:
     SetVar VAR_MAP_LOCAL_0x00, 2
     GoTo TwinleafTownPlayerHouse2F_Rival
+
+TwinleafTownPlayerHouse2F_RivalEntryCopySouth3:
+    SetVar VAR_MAP_LOCAL_0x00, 3
+    GoTo TwinleafTownPlayerHouse2F_Rival
+
+TwinleafTownPlayerHouse2F_SetVolumeCopy2:
+    SetInitialVolumeForSequence SEQ_TV_HOUSOU_sseq, 50
     End
 
 TwinleafTownPlayerHouse2F_CoordEvent_RivalSouth:
     SetVar VAR_MAP_LOCAL_0x00, 3
     GoTo TwinleafTownPlayerHouse2F_Rival
+
+TwinleafTownPlayerHouse2F_SetVolumeCopy3:
+    SetInitialVolumeForSequence SEQ_TV_HOUSOU_sseq, 50
+    End
+
+TwinleafTownPlayerHouse2F_SetVolumeForTV:
+    SetInitialVolumeForSequence SEQ_TV_HOUSOU_sseq, 50
     End
 
 TwinleafTownPlayerHouse2F_Rival:
     LockAll
     ClearFlag FLAG_HIDE_TWINLEAF_TOWN_PLAYER_HOUSE_2F_RIVAL
-    SetFlag FLAG_UNK_0x0A29
-    SetFlag FLAG_UNK_0x0A2A
-    SetFlag FLAG_UNK_0x0A2B
-    SetFlag FLAG_UNK_0x0A2C
-    SetFlag FLAG_UNK_0x0A2D
-    SetFlag FLAG_UNK_0x0A2E
-    SetFlag FLAG_UNK_0x0A2F
-    SetFlag FLAG_UNK_0x0A30
-    SetFlag FLAG_UNK_0x0A31
+    Call TwinleafTownPlayerHouse2F_SetRivalObjectFlags
     AddObject LOCALID_RIVAL
     ApplyMovement LOCALID_RIVAL, TwinleafTownPlayerHouse2F_Movement_RivalEnterRoom
     WaitMovement
@@ -137,6 +165,41 @@ TwinleafTownPlayerHouse2F_Rival:
     SetVar VAR_PLAYER_HOUSE_RIVAL_STATE, 1
     ReleaseAll
     End
+
+TwinleafTownPlayerHouse2F_SetRivalObjectFlags:
+    SetFlag FLAG_UNK_0x0A1B
+    SetFlag FLAG_UNK_0x0A1C
+    SetFlag FLAG_UNK_0x0A1D
+    SetFlag FLAG_UNK_0x0A1E
+    SetFlag FLAG_UNK_0x0A1F
+    SetFlag FLAG_UNK_0x0A20
+    SetFlag FLAG_UNK_0x0A21
+    SetFlag FLAG_UNK_0x0A22
+    SetFlag FLAG_UNK_0x0A23
+    SetFlag FLAG_UNK_0x0A24
+    SetFlag FLAG_UNK_0x0A25
+    SetFlag FLAG_UNK_0x0A26
+    SetFlag FLAG_UNK_0x0A27
+    SetFlag FLAG_UNK_0x0A29
+    SetFlag FLAG_UNK_0x0A2A
+    SetFlag FLAG_UNK_0x0A2B
+    SetFlag FLAG_UNK_0x0A2C
+    SetFlag FLAG_UNK_0x0A2D
+    SetFlag FLAG_UNK_0x0A2E
+    SetFlag FLAG_UNK_0x0A2F
+    SetFlag FLAG_UNK_0x0A30
+    SetFlag FLAG_UNK_0x0A31
+    SetFlag FLAG_UNK_0x0A32
+    SetFlag FLAG_UNK_0x0A33
+    SetFlag FLAG_UNK_0x0A34
+    SetFlag FLAG_UNK_0x0A35
+    SetFlag FLAG_UNK_0x0A36
+    SetFlag FLAG_UNK_0x0A37
+    SetFlag FLAG_UNK_0x0A3A
+    SetFlag FLAG_UNK_0x0A3B
+    SetFlag FLAG_UNK_0x0A3C
+    SetFlag FLAG_UNK_0x0A3E
+    Return
 
 TwinleafTownPlayerHouse2F_RivalApproachPlayerNorth:
     ApplyMovement LOCALID_PLAYER, TwinleafTownPlayerHouse2F_Movement_PlayerFaceRivalLongDelay
@@ -257,10 +320,29 @@ TwinleafTownPlayerHouse2F_Movement_RivalEnterRoom:
     EndMovement
 
     .balign 4, 0
+TwinleafTownPlayerHouse2F_Movement_RivalExclamationMark:
+    EmoteExclamationMark
+    Delay8
+    EndMovement
+
+    .balign 4, 0
+TwinleafTownPlayerHouse2F_Movement_PlayerFaceRivalLongDelay:
+    Delay8
+    Delay4
+    WalkOnSpotNormalEast
+    EndMovement
+
+    .balign 4, 0
 TwinleafTownPlayerHouse2F_Movement_RivalApproachPlayerNorth:
     WalkFastWest
     WalkFastSouth
     WalkFastWest 2
+    EndMovement
+
+    .balign 4, 0
+TwinleafTownPlayerHouse2F_Movement_PlayerFaceRivalShortDelay:
+    Delay8 2
+    WalkOnSpotNormalEast
     EndMovement
 
     .balign 4, 0
@@ -284,9 +366,9 @@ TwinleafTownPlayerHouse2F_Movement_RivalApproachPlayerSouth:
     EndMovement
 
     .balign 4, 0
-TwinleafTownPlayerHouse2F_Movement_RivalExclamationMark:
-    EmoteExclamationMark
-    Delay8
+TwinleafTownPlayerHouse2F_Movement_PlayerWatchRivalApproachPCNorth:
+    Delay8 2
+    WalkOnSpotFastWest
     EndMovement
 
     .balign 4, 0
@@ -297,6 +379,12 @@ TwinleafTownPlayerHouse2F_Movement_RivalApproachPCNorth:
     EndMovement
 
     .balign 4, 0
+TwinleafTownPlayerHouse2F_Movement_PlayerWatchRivalApproachPCWest:
+    Delay8
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
 TwinleafTownPlayerHouse2F_Movement_RivalApproachPCWest:
     WalkFastNorth
     WalkFastWest 3
@@ -304,10 +392,22 @@ TwinleafTownPlayerHouse2F_Movement_RivalApproachPCWest:
     EndMovement
 
     .balign 4, 0
+TwinleafTownPlayerHouse2F_Movement_PlayerWatchRivalApproachPCEast:
+    Delay8
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
 TwinleafTownPlayerHouse2F_Movement_RivalApproachPCEast:
     WalkFastNorth
     WalkFastWest 5
     WalkOnSpotFastNorth
+    EndMovement
+
+    .balign 4, 0
+TwinleafTownPlayerHouse2F_Movement_PlayerWatchRivalApproachPCSouth:
+    Delay8
+    WalkOnSpotNormalWest
     EndMovement
 
     .balign 4, 0
@@ -364,6 +464,11 @@ TwinleafTownPlayerHouse2F_Movement_RivalWalkBackToPlayerSouth:
     EndMovement
 
     .balign 4, 0
+TwinleafTownPlayerHouse2F_Movement_PlayerWatchRivalLeave:
+    Delay8 2
+    WalkOnSpotNormalEast
+    EndMovement
+    .balign 4, 0
 TwinleafTownPlayerHouse2F_Movement_RivalLeaveNorth:
     WalkFastSouth
     WalkFastEast 3
@@ -393,47 +498,4 @@ TwinleafTownPlayerHouse2F_Movement_RivalLeaveSouth:
     WalkFastEast 3
     WalkFastNorth 2
     WalkFastEast 3
-    EndMovement
-
-    .balign 4, 0
-TwinleafTownPlayerHouse2F_Movement_PlayerFaceRivalLongDelay:
-    Delay8
-    Delay4
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-TwinleafTownPlayerHouse2F_Movement_PlayerFaceRivalShortDelay:
-    Delay8 2
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-TwinleafTownPlayerHouse2F_Movement_PlayerWatchRivalApproachPCNorth:
-    Delay8 2
-    WalkOnSpotFastWest
-    EndMovement
-
-    .balign 4, 0
-TwinleafTownPlayerHouse2F_Movement_PlayerWatchRivalApproachPCWest:
-    Delay8
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-TwinleafTownPlayerHouse2F_Movement_PlayerWatchRivalApproachPCEast:
-    Delay8
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-TwinleafTownPlayerHouse2F_Movement_PlayerWatchRivalApproachPCSouth:
-    Delay8
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-TwinleafTownPlayerHouse2F_Movement_PlayerWatchRivalLeave:
-    Delay8 2
-    WalkOnSpotNormalEast
     EndMovement

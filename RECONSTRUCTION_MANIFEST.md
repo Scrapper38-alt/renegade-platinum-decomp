@@ -1305,3 +1305,7 @@ Ziel und Build stimmen bei Member 1059 mit 2.284 Byte und zwölf identischen Ein
 ## Pokémon Mansion Office: Script-Member 456 bytegenau
 
 Ziel und Build stimmen bei Member 456 mit 660 Byte und acht identischen Einstiegsoffsets überein. Vollbuild SHA-1 `3c9474b542af1cc0716b1e91cce0cd9c1c3a4c32`; exakte Script-Member 172/215 (80,00 %), vergleichbare geänderte NARC-Member 6.448/6.492 (99,32 %). Gesamt-ROM nicht byteidentisch; Laufzeit- und Speicherstandtests offen. Siehe `.toolchain/tmp/script-audit-office-v5.json`, `.toolchain/tmp/narc-coverage-office-exact.json`, `.toolchain/tmp/current-vs-renegade-office-exact.json`.
+
+## Twinleaf Town Player House 2F: Script-Member 1056 bytegenau
+
+Ziel und Build stimmen bei Member 1056 mit 1.556 Byte und zehn identischen Einstiegsoffsets überein. Vollbuild SHA-1 `18959c41ac01fbb5e2ae74e331d78bf37074844a`; exakte Script-Member 173/215 (80,47 %), vergleichbare geänderte NARC-Member 6.449/6.492 (99,34 %). Gesamt-ROM nicht byteidentisch; Laufzeit- und Speicherstandtests offen. Siehe `.toolchain/tmp/script-audit-twinleaf2f-v3.json`, `.toolchain/tmp/narc-coverage-twinleaf2f-exact.json`, `.toolchain/tmp/current-vs-renegade-twinleaf2f-exact.json`.

@@ -2163,3 +2163,10 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `3c9474b542af1cc0716b1e91cce0cd9c1c3a4c32`. Exakte geänderte Scripts: **172/215 (80,00 %)**; vergleichbare geänderte NARC-Member: **6.448/6.492 (99,32 %)**. Die Werte zählen Byteidentität der Payloads, keine Gesamtumsetzung.
 - Gesamt-ROM bleibt verschieden: 20 benannte Pfade und 304 FAT-Einträge weichen ab; ARM7 stimmt, ARM9 und Overlays weichen ab; Referenz US Rev 1, Build US Rev 0. Laufzeit- und Speicherstandtests offen.
 - Audits: `.toolchain/tmp/script-audit-office-v5.json`, `.toolchain/tmp/narc-coverage-office-exact.json`, `.toolchain/tmp/current-vs-renegade-office-exact.json`.
+
+## Twinleaf Town Player House 2F: Script-Member bytegenau rekonstruiert (2026-12-15)
+
+- Script-NARC-Member 1056 stimmt **1.556/1.556 Byte** mit dem Ziel überein; alle zehn Einstiegsoffsets `[85, 102, 57, 122, 42, 143, 160, 216, 260, 292]` passen. Die Rekonstruktion umfasst den TV-Special-Program-Pfad, Rivalen-Koordinatenroutinen, die vollständige Objekt-Flagroutine sowie die Zielreihenfolge aller Bewegungsdaten.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `18959c41ac01fbb5e2ae74e331d78bf37074844a`. Exakte geänderte Scripts: **173/215 (80,47 %)**; vergleichbare geänderte NARC-Member: **6.449/6.492 (99,34 %)**. Die Quoten zählen Payload-Byteidentität, keine Gesamtumsetzung.
+- Gesamt-ROM bleibt verschieden: 20 benannte Pfade und 304 FAT-Einträge weichen ab; ARM7 stimmt, ARM9 und Overlays weichen ab; Referenz US Rev 1, Build US Rev 0. Laufzeit- und Speicherstandtests offen.
+- Audits: `.toolchain/tmp/script-audit-twinleaf2f-v3.json`, `.toolchain/tmp/narc-coverage-twinleaf2f-exact.json`, `.toolchain/tmp/current-vs-renegade-twinleaf2f-exact.json`.

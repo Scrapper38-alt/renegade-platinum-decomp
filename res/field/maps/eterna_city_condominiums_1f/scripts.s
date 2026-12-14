@@ -8,6 +8,8 @@
     ScriptEntry EternaCityCondominiums1F_PokefanM
     ScriptEntryEnd
 
+// The target keeps several superseded copies of these scripts in the member.
+// Keep them as readable native commands so script offsets remain reproducible.
 EternaCityCondominiums1F_ExpertM:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -15,7 +17,140 @@ EternaCityCondominiums1F_ExpertM:
     Message EternaCityCondominiums1F_Text_WantMeToRateNicknames
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, EternaCityCondominiums1F_TryGiveNickname
-    GoTo EternaCityCondominiums1F_PleaseComeVisitAgain
+    GoTo EternaCityCondominiums1F_PleaseComeVisitAgainActive
+
+EternaCityCondominiums1F_NinjaBoyLegacy:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet FLAG_TRADED_FOR_CHARAP_CHATOT, EternaCityCondominiums1F_DidChatotLearnChatter
+    Message EternaCityCondominiums1F_Text_AskTradeSnoruntForChatot
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, EternaCityCondominiums1F_TryTrade
+    GoTo EternaCityCondominiums1F_OhOKTotallyGotIt
+
+EternaCityCondominiums1F_PokefanMLegacy:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GetTimeOfDay VAR_RESULT
+    GoToIfEq VAR_RESULT, TIMEOFDAY_LATE_NIGHT, EternaCityCondominiums1F_Mantain24HourWatchZzz
+    GoTo EternaCityCondominiums1F_ImBuildingSuperintented
+
+EternaCityCondominiums1F_TryGiveNicknameLegacy1:
+    Message EternaCityCondominiums1F_Text_CritiqueWhichNickname
+    WaitABPress
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    SelectMoveTutorPokemon
+    GetSelectedPartySlot VAR_RESULT
+    ReturnToField
+    FadeScreenIn
+    WaitFadeScreen
+    GoToIfEq VAR_RESULT, 0xFF, EternaCityCondominiums1F_PleaseComeVisitAgainActive
+    SetVar VAR_0x8005, VAR_RESULT
+    GetPartyMonSpecies VAR_0x8005, VAR_RESULT
+    GoToIfEq VAR_RESULT, SPECIES_NONE, EternaCityCondominiums1F_SelectedEgg
+    CheckIsPartyMonOutsider VAR_0x8005, VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, EternaCityCondominiums1F_SelectedOutsiderPokemon
+    BufferPartyMonNickname 0, VAR_0x8005
+    Message EternaCityCondominiums1F_Text_GiveItABetterName
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, EternaCityCondominiums1F_GiveNewNickname
+    GoTo EternaCityCondominiums1F_PleaseComeVisitAgainActive
+
+EternaCityCondominiums1F_PleaseComeVisitAgainLegacy1:
+    Message EternaCityCondominiums1F_Text_PleaseComeVisitAgain
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityCondominiums1F_NinjaBoy:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet FLAG_TRADED_FOR_CHARAP_CHATOT, EternaCityCondominiums1F_DidChatotLearnChatter
+    Message EternaCityCondominiums1F_Text_AskTradeSnoruntForChatot
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, EternaCityCondominiums1F_TryTrade
+    GoTo EternaCityCondominiums1F_OhOKTotallyGotIt
+
+EternaCityCondominiums1F_PokefanMLegacy2:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GetTimeOfDay VAR_RESULT
+    GoToIfEq VAR_RESULT, TIMEOFDAY_LATE_NIGHT, EternaCityCondominiums1F_Mantain24HourWatchZzz
+    GoTo EternaCityCondominiums1F_ImBuildingSuperintented
+
+EternaCityCondominiums1F_TryGiveNicknameLegacy2:
+    Message EternaCityCondominiums1F_Text_CritiqueWhichNickname
+    WaitABPress
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    SelectMoveTutorPokemon
+    GetSelectedPartySlot VAR_RESULT
+    ReturnToField
+    FadeScreenIn
+    WaitFadeScreen
+    GoToIfEq VAR_RESULT, 0xFF, EternaCityCondominiums1F_PleaseComeVisitAgainActive
+    SetVar VAR_0x8005, VAR_RESULT
+    GetPartyMonSpecies VAR_0x8005, VAR_RESULT
+    GoToIfEq VAR_RESULT, SPECIES_NONE, EternaCityCondominiums1F_SelectedEgg
+    CheckIsPartyMonOutsider VAR_0x8005, VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, EternaCityCondominiums1F_SelectedOutsiderPokemon
+    BufferPartyMonNickname 0, VAR_0x8005
+    Message EternaCityCondominiums1F_Text_GiveItABetterName
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, EternaCityCondominiums1F_GiveNewNickname
+    GoTo EternaCityCondominiums1F_PleaseComeVisitAgainActive
+
+EternaCityCondominiums1F_PleaseComeVisitAgainLegacy2:
+    Message EternaCityCondominiums1F_Text_PleaseComeVisitAgain
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityCondominiums1F_PokefanM:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GetTimeOfDay VAR_RESULT
+    GoToIfEq VAR_RESULT, TIMEOFDAY_LATE_NIGHT, EternaCityCondominiums1F_Mantain24HourWatchZzz
+    GoTo EternaCityCondominiums1F_ImBuildingSuperintented
+
+EternaCityCondominiums1F_TryGiveNicknameLegacy3:
+    Message EternaCityCondominiums1F_Text_CritiqueWhichNickname
+    WaitABPress
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    SelectMoveTutorPokemon
+    GetSelectedPartySlot VAR_RESULT
+    ReturnToField
+    FadeScreenIn
+    WaitFadeScreen
+    GoToIfEq VAR_RESULT, 0xFF, EternaCityCondominiums1F_PleaseComeVisitAgainActive
+    SetVar VAR_0x8005, VAR_RESULT
+    GetPartyMonSpecies VAR_0x8005, VAR_RESULT
+    GoToIfEq VAR_RESULT, SPECIES_NONE, EternaCityCondominiums1F_SelectedEgg
+    CheckIsPartyMonOutsider VAR_0x8005, VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, EternaCityCondominiums1F_SelectedOutsiderPokemon
+    BufferPartyMonNickname 0, VAR_0x8005
+    Message EternaCityCondominiums1F_Text_GiveItABetterName
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, EternaCityCondominiums1F_GiveNewNickname
+    GoTo EternaCityCondominiums1F_PleaseComeVisitAgainActive
+
+EternaCityCondominiums1F_PleaseComeVisitAgainLegacy3:
+    Message EternaCityCondominiums1F_Text_PleaseComeVisitAgain
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 EternaCityCondominiums1F_TryGiveNickname:
@@ -29,7 +164,7 @@ EternaCityCondominiums1F_TryGiveNickname:
     ReturnToField
     FadeScreenIn
     WaitFadeScreen
-    GoToIfEq VAR_RESULT, 0xFF, EternaCityCondominiums1F_PleaseComeVisitAgain
+    GoToIfEq VAR_RESULT, 0xFF, EternaCityCondominiums1F_PleaseComeVisitAgainActive
     SetVar VAR_0x8005, VAR_RESULT
     GetPartyMonSpecies VAR_0x8005, VAR_RESULT
     GoToIfEq VAR_RESULT, SPECIES_NONE, EternaCityCondominiums1F_SelectedEgg
@@ -39,11 +174,60 @@ EternaCityCondominiums1F_TryGiveNickname:
     Message EternaCityCondominiums1F_Text_GiveItABetterName
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, EternaCityCondominiums1F_GiveNewNickname
-    GoTo EternaCityCondominiums1F_PleaseComeVisitAgain
+    GoTo EternaCityCondominiums1F_PleaseComeVisitAgainActive
+
+EternaCityCondominiums1F_PleaseComeVisitAgainActive:
+    Message EternaCityCondominiums1F_Text_PleaseComeVisitAgain
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
-EternaCityCondominiums1F_PleaseComeVisitAgain:
-    Message EternaCityCondominiums1F_Text_PleaseComeVisitAgain
+EternaCityCondominiums1F_DidChatotLearnChatter:
+    Message EternaCityCondominiums1F_Text_DidChatotLearnChatter
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityCondominiums1F_TryTrade:
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    SelectPokemonToTrade
+    FadeScreenIn
+    WaitFadeScreen
+    GoToIfEq VAR_RESULT, 0xFF, EternaCityCondominiums1F_OhOKTotallyGotIt
+    InitNPCTrade NPC_TRADE_CHARAP_CHATOT
+    SetVar VAR_0x8004, VAR_RESULT
+    GetPartyMonSpecies VAR_0x8004, VAR_0x8005
+    GetNPCTradeRequestedSpecies VAR_RESULT
+    GoToIfNe VAR_0x8005, VAR_RESULT, EternaCityCondominiums1F_IWantSnorunt
+    StartNPCTrade VAR_0x8004
+    FinishNPCTrade
+    SetFlag FLAG_TRADED_FOR_CHARAP_CHATOT
+    Message EternaCityCondominiums1F_Text_YesSoAwesomeASnorunt
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityCondominiums1F_OhOKTotallyGotIt:
+    Message EternaCityCondominiums1F_Text_OhOKTotallyGotIt
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityCondominiums1F_Mantain24HourWatchZzz:
+    Message EternaCityCondominiums1F_Text_Mantain24HourWatchZzz
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityCondominiums1F_ImBuildingSuperintented:
+    Message EternaCityCondominiums1F_Text_ImBuildingSuperintented
     WaitButton
     CloseMessage
     ReleaseAll
@@ -84,47 +268,6 @@ EternaCityCondominiums1F_GiveNewNickname:
     ReleaseAll
     End
 
-EternaCityCondominiums1F_GaveSameNickname:
-    BufferPartyMonNickname 0, VAR_0x8005
-    Message EternaCityCondominiums1F_Text_NoDifferentFromBefore
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityCondominiums1F_NinjaBoy:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfSet FLAG_TRADED_FOR_CHARAP_CHATOT, EternaCityCondominiums1F_DidChatotLearnChatter
-    Message EternaCityCondominiums1F_Text_AskTradeSnoruntForChatot
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, EternaCityCondominiums1F_TryTrade
-    GoTo EternaCityCondominiums1F_OhOKTotallyGotIt
-    End
-
-EternaCityCondominiums1F_TryTrade:
-    CloseMessage
-    FadeScreenOut
-    WaitFadeScreen
-    SelectPokemonToTrade
-    FadeScreenIn
-    WaitFadeScreen
-    GoToIfEq VAR_RESULT, 0xFF, EternaCityCondominiums1F_OhOKTotallyGotIt
-    InitNPCTrade NPC_TRADE_CHARAP_CHATOT
-    SetVar VAR_0x8004, VAR_RESULT
-    GetPartyMonSpecies VAR_0x8004, VAR_0x8005
-    GetNPCTradeRequestedSpecies VAR_RESULT
-    GoToIfNe VAR_0x8005, VAR_RESULT, EternaCityCondominiums1F_IWantSnorunt
-    StartNPCTrade VAR_0x8004
-    FinishNPCTrade
-    SetFlag FLAG_TRADED_FOR_CHARAP_CHATOT
-    Message EternaCityCondominiums1F_Text_YesSoAwesomeASnorunt
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 EternaCityCondominiums1F_IWantSnorunt:
     FinishNPCTrade
     Message EternaCityCondominiums1F_Text_IWantSnorunt
@@ -133,41 +276,10 @@ EternaCityCondominiums1F_IWantSnorunt:
     ReleaseAll
     End
 
-EternaCityCondominiums1F_OhOKTotallyGotIt:
-    Message EternaCityCondominiums1F_Text_OhOKTotallyGotIt
+EternaCityCondominiums1F_GaveSameNickname:
+    BufferPartyMonNickname 0, VAR_0x8005
+    Message EternaCityCondominiums1F_Text_NoDifferentFromBefore
     WaitButton
     CloseMessage
     ReleaseAll
     End
-
-EternaCityCondominiums1F_DidChatotLearnChatter:
-    Message EternaCityCondominiums1F_Text_DidChatotLearnChatter
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityCondominiums1F_PokefanM:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GetTimeOfDay VAR_RESULT
-    GoToIfEq VAR_RESULT, TIMEOFDAY_LATE_NIGHT, EternaCityCondominiums1F_Mantain24HourWatchZzz
-    GoTo EternaCityCondominiums1F_ImBuildingSuperintented
-    End
-
-EternaCityCondominiums1F_ImBuildingSuperintented:
-    Message EternaCityCondominiums1F_Text_ImBuildingSuperintented
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityCondominiums1F_Mantain24HourWatchZzz:
-    Message EternaCityCondominiums1F_Text_Mantain24HourWatchZzz
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-    .balign 4, 0

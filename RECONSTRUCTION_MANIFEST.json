@@ -1133,13 +1133,13 @@
   },
   "latest_narc_audit": {
     "scope": "byte identity among comparable changed NARC payloads only",
-    "matched_members": 6440,
+    "matched_members": 6441,
     "compared_members": 6492,
-    "percent": 99.2,
-    "mismatched_members": 52,
+    "percent": 99.21,
+    "mismatched_members": 51,
     "unavailable_target_indices_excluded": 32,
-    "audit": ".toolchain/tmp/narc-coverage-eterna-pc-legacy.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-eterna-pc-legacy.json"
+    "audit": ".toolchain/tmp/narc-coverage-condo-exact.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-condo-exact.json"
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",
@@ -4391,7 +4391,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0",
-    "sha1": "4b0ae49ab23709cdc19bbd6fe45649c1a1a0bdbe",
+    "sha1": "70106d1764d859931157671c39cc44c270f9d31a",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -4428,5 +4428,29 @@
     "build_sha1": "4b0ae49ab23709cdc19bbd6fe45649c1a1a0bdbe",
     "script_audit": ".toolchain/tmp/script-audit-eterna-pc-legacy.json",
     "narc_audit": ".toolchain/tmp/narc-coverage-eterna-pc-legacy.json"
+  },
+  "latest_eterna_condominiums_script_exact": {
+    "map": "eterna_city_condominiums_1f",
+    "script_archive_member": 84,
+    "target_bytes": 1063,
+    "rebuilt_bytes": 1063,
+    "differing_bytes": 0,
+    "target_entry_offsets": [
+      14,
+      262,
+      476
+    ],
+    "rebuilt_entry_offsets": [
+      14,
+      262,
+      476
+    ],
+    "historical_script_copies_reconstructed_as_native_macros": true,
+    "member_exact": true,
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "build_sha1": "70106d1764d859931157671c39cc44c270f9d31a",
+    "script_audit": ".toolchain/tmp/script-audit-condo-reordered-v2.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-condo-exact.json"
   }
 }

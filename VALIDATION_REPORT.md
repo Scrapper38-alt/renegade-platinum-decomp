@@ -1,10 +1,9 @@
 ## Aktueller Stand (2026-12-14)
 
-- Route 208 Gate: Script-Member 111 stimmt **1.212/1.212 Byte** mit dem Ziel überein.
-- Eterna City Pokécenter 1F: Script-Member 75 hat jetzt die Zielgröße von **1.152 Byte**. Die älteren Freundschafts-/Idolpfade sind in native Scriptmakros übertragen und neu angeordnet; noch **538 Bytewerte** weichen ab. Ziel-Entry-Offsets `[34, 46, 65, 95, 126, 382, 548, 579]`, Build `[34, 46, 65, 95, 126, 382, 542, 569]`.
-- Letzter Vollbuild erfolgreich; SHA-1 `4b0ae49ab23709cdc19bbd6fe45649c1a1a0bdbe`. Geprüfte Byteidentität: **6.440/6.492 (99,20 %) vergleichbare geänderte NARC-Member** und **163/215 (75,81 %) geänderte Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
-- Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Emulator-, Hardware- und Speicherstandtests sind offen.
-- Aktuelle Eterna-Audits: `.toolchain/tmp/script-audit-eterna-pc-legacy.json`, `.toolchain/tmp/narc-coverage-eterna-pc-legacy.json`, `.toolchain/tmp/current-vs-renegade-eterna-pc-legacy.json`.
+- Route 208 Gate (Member 111), Eterna City Condominiums 1F (Member 84) und weitere Einzel-Scripts sind nativ rekonstruiert; Member 84 stimmt **1.063/1.063 Byte** exakt, Entry-Offsets `[14, 262, 476]`.
+- Letzter Vollbuild erfolgreich; SHA-1 `70106d1764d859931157671c39cc44c270f9d31a`. Byteidentität: **6.441/6.492 (99,21 %) vergleichbarer geänderter NARC-Member** und **164/215 (76,28 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
+- Noch 51 vergleichbare geänderte NARC-Member weichen ab. Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Emulator-, Hardware- und Speicherstandtests sind offen.
+- Aktuelle Audits: `.toolchain/tmp/script-audit-condo-reordered-v2.json`, `.toolchain/tmp/narc-coverage-condo-exact.json`, `.toolchain/tmp/current-vs-renegade-condo-exact.json`.
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
 - Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
@@ -1392,3 +1391,7 @@ Reconstructed the target's Shroomish cry waits, hunger dialogue before the Oran 
 ## Eterna City Pokécenter 1F (2026-12-14)
 
 A native script-layout pass restored the retired Idol flow and reordered its branch handlers. Member 75 now has the target length (1,152 bytes), with the first six entry offsets matching; the last two remain 6 and 10 bytes early and 538 bytes differ. Changed-NARC byte identity remains **6,440/6,492 (99.20%)**; changed-script byte identity remains **163/215 (75.81%)**. These are scoped exact-member metrics, not overall completion or whole-ROM identity. Full US Rev 0 build succeeded (SHA-1 `4b0ae49ab23709cdc19bbd6fe45649c1a1a0bdbe`). Runtime and save compatibility are untested. Audits: `.toolchain/tmp/script-audit-eterna-pc-legacy.json`, `.toolchain/tmp/narc-coverage-eterna-pc-legacy.json`, `.toolchain/tmp/current-vs-renegade-eterna-pc-legacy.json`.
+
+## Eterna City Condominiums 1F (2026-12-14)
+
+Script member 84 now matches all **1,063/1,063 bytes**, including entry offsets `[14, 262, 476]`. Historical copies and active NPC paths are represented with native script macros. Full US Rev 0 build succeeded (SHA-1 `70106d1764d859931157671c39cc44c270f9d31a`). Fresh exact-member coverage is **6,441/6,492 (99.21%)** for comparable target-changed NARC members and **164/215 (76.28%)** for changed scripts. 51 NARC member mismatches remain; this is not whole-ROM identity or total completion. Runtime and save compatibility are untested. Audits: `.toolchain/tmp/script-audit-condo-reordered-v2.json`, `.toolchain/tmp/narc-coverage-condo-exact.json`, `.toolchain/tmp/current-vs-renegade-condo-exact.json`.

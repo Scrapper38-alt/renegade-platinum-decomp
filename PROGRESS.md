@@ -1,10 +1,9 @@
 ## Aktueller Stand (2026-12-14)
 
-- Route 208 Gate: Script-Member 111 stimmt **1.212/1.212 Byte** mit dem Ziel überein.
-- Eterna City Pokécenter 1F: Script-Member 75 hat jetzt die Zielgröße von **1.152 Byte**. Die älteren Freundschafts-/Idolpfade sind in native Scriptmakros übertragen und neu angeordnet; noch **538 Bytewerte** weichen ab. Ziel-Entry-Offsets `[34, 46, 65, 95, 126, 382, 548, 579]`, Build `[34, 46, 65, 95, 126, 382, 542, 569]`.
-- Letzter Vollbuild erfolgreich; SHA-1 `4b0ae49ab23709cdc19bbd6fe45649c1a1a0bdbe`. Geprüfte Byteidentität: **6.440/6.492 (99,20 %) vergleichbare geänderte NARC-Member** und **163/215 (75,81 %) geänderte Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
-- Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Emulator-, Hardware- und Speicherstandtests sind offen.
-- Aktuelle Eterna-Audits: `.toolchain/tmp/script-audit-eterna-pc-legacy.json`, `.toolchain/tmp/narc-coverage-eterna-pc-legacy.json`, `.toolchain/tmp/current-vs-renegade-eterna-pc-legacy.json`.
+- Route 208 Gate (Member 111), Eterna City Condominiums 1F (Member 84) und weitere Einzel-Scripts sind nativ rekonstruiert; Member 84 stimmt **1.063/1.063 Byte** exakt, Entry-Offsets `[14, 262, 476]`.
+- Letzter Vollbuild erfolgreich; SHA-1 `70106d1764d859931157671c39cc44c270f9d31a`. Byteidentität: **6.441/6.492 (99,21 %) vergleichbarer geänderter NARC-Member** und **164/215 (76,28 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
+- Noch 51 vergleichbare geänderte NARC-Member weichen ab. Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Emulator-, Hardware- und Speicherstandtests sind offen.
+- Aktuelle Audits: `.toolchain/tmp/script-audit-condo-reordered-v2.json`, `.toolchain/tmp/narc-coverage-condo-exact.json`, `.toolchain/tmp/current-vs-renegade-condo-exact.json`.
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
 - Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
@@ -2076,3 +2075,10 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Vollbuild erfolgreich. Script-Member 75 ist jetzt 1.152 Byte wie das Ziel (vorher 980 Byte); die abweichenden Bytes sanken von 888 auf 538. Die ersten sechs Entry-Offsets stimmen, die letzten beiden liegen noch 6 bzw. 10 Byte vor dem Ziel. Member noch nicht exakt.
 - NARC-Byteidentität bleibt **6.440/6.492 (99,20 %)** und Script-Byteidentität **163/215 (75,81 %)**. Diese Zahlen sind ausschließlich Byteidentität vergleichbarer geänderter Archiveinträge und keine Gesamtumsetzungsquote.
 - Audit: `.toolchain/tmp/script-audit-eterna-pc-legacy.json`; Gesamt-ROM-Abgleich weiterhin 20 benannte Pfade/304 FAT-Einträge unterschiedlich, ARM7 identisch, ARM9/Overlays abweichend, Ziel Rev 1 gegen Build Rev 0. Laufzeit-/Speicherstandtests offen.
+
+## Eterna City Condominiums 1F: Script-Member bytegenau rekonstruiert (2026-12-14)
+
+- Die drei Entry-Punkte `[14, 262, 476]` stimmen. Die im Ziel gespeicherten alten Script-Kopien und die aktiven NPC-Pfade sind jetzt in ihrer Zielreihenfolge mit nativen Scriptmakros nachgebildet.
+- Member 84 stimmt **1.063/1.063 Byte** mit Renegade Platinum überein. Vollbuild erfolgreich; SHA-1 `70106d1764d859931157671c39cc44c270f9d31a`.
+- Frischer Gesamtaudit: **6.441/6.492 (99,21 %) NARC-Member** und **164/215 (76,28 %) geänderte Scripts** byteidentisch. 51 Member-Differenzen bleiben; 32 unbrauchbare Zielmember sind ausgeschlossen. Gesamt-ROM bleibt verschieden (20 Pfade/304 FAT-Einträge; ARM7 gleich, ARM9/Overlays abweichend; Ziel Rev 1, Build Rev 0).
+- Laufzeit und Saves ungetestet. Audits: `.toolchain/tmp/script-audit-condo-reordered-v2.json`, `.toolchain/tmp/narc-coverage-condo-exact.json`, `.toolchain/tmp/current-vs-renegade-condo-exact.json`.

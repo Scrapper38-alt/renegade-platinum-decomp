@@ -123,24 +123,7 @@ Route205South_HoneyTree:
     WaitButton
     CloseMessage
     WaitTime 30, VAR_RESULT
-    GetRandom VAR_RESULT, 10
-    GoToIfLt VAR_RESULT, 3, Route205South_HoneyTreeCombee
-    GoToIfLt VAR_RESULT, 5, Route205South_HoneyTreeWurmple
-    GoToIfLt VAR_RESULT, 7, Route205South_HoneyTreeBurmy
-    GoToIfLt VAR_RESULT, 9, Route205South_HoneyTreePineco
-    SetVar VAR_0x8004, SPECIES_HERACROSS
-    GoTo Route205South_HoneyTreeBattle
-Route205South_HoneyTreeCombee:
-    SetVar VAR_0x8004, SPECIES_COMBEE
-    GoTo Route205South_HoneyTreeBattle
-Route205South_HoneyTreeWurmple:
-    SetVar VAR_0x8004, SPECIES_WURMPLE
-    GoTo Route205South_HoneyTreeBattle
-Route205South_HoneyTreeBurmy:
-    SetVar VAR_0x8004, SPECIES_BURMY
-    GoTo Route205South_HoneyTreeBattle
-Route205South_HoneyTreePineco:
-    SetVar VAR_0x8004, SPECIES_PINECO
+    Call Route205South_HoneyTreeSelectSpecies
 Route205South_HoneyTreeBattle:
     PlayCry VAR_0x8004
     WaitCry
@@ -150,17 +133,10 @@ Route205South_HoneyTreeBattle:
     GoToIfEq VAR_RESULT, FALSE, Route205South_HoneyTreeBlackout
     ReleaseAll
     End
-Route205South_HoneyTreeNoHoney:
-    Message Route205South_Text_Imported_017
-    WaitButton
-Route205South_HoneyTreeCancel:
-    CloseMessage
-    ReleaseAll
-    End
-Route205South_HoneyTreeBlackout:
-    BlackOutFromBattle
-    ReleaseAll
-    End
+
+Route205South_SetDummyFlag:
+    SetFlag FLAG_DUMMY_0x007F
+    Return
 
 Route205South_IWantToSeeMyPapa:
     Message Route205South_Text_IWantToSeeMyPapa
@@ -206,6 +182,46 @@ Route205South_LittleGirlNoticePlayerZ663:
     WaitMovement
     GoTo Route205South_HelpIWantToSeeMyPapa
 
+Route205South_HoneyTreeNoHoney:
+    Message Route205South_Text_Imported_017
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route205South_HoneyTreeCancel:
+    CloseMessage
+    ReleaseAll
+    End
+
+Route205South_HoneyTreeSelectSpecies:
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 0, Route205South_HoneyTreeSelectSpeciesDone
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 1, Route205South_HoneyTreeSelectSpeciesDone
+    SetVar VAR_0x8004, SPECIES_COMBEE
+    GoToIfEq VAR_RESULT, 2, Route205South_HoneyTreeSelectSpeciesDone
+    SetVar VAR_0x8004, SPECIES_WURMPLE
+    GoToIfEq VAR_RESULT, 3, Route205South_HoneyTreeSelectSpeciesDone
+    SetVar VAR_0x8004, SPECIES_WURMPLE
+    GoToIfEq VAR_RESULT, 4, Route205South_HoneyTreeSelectSpeciesDone
+    SetVar VAR_0x8004, SPECIES_BURMY
+    GoToIfEq VAR_RESULT, 5, Route205South_HoneyTreeSelectSpeciesDone
+    SetVar VAR_0x8004, SPECIES_BURMY
+    GoToIfEq VAR_RESULT, 6, Route205South_HoneyTreeSelectSpeciesDone
+    SetVar VAR_0x8004, SPECIES_PINECO
+    GoToIfEq VAR_RESULT, 7, Route205South_HoneyTreeSelectSpeciesDone
+    SetVar VAR_0x8004, SPECIES_PINECO
+    GoToIfEq VAR_RESULT, 8, Route205South_HoneyTreeSelectSpeciesDone
+    SetVar VAR_0x8004, SPECIES_HERACROSS
+Route205South_HoneyTreeSelectSpeciesDone:
+    Return
+
+Route205South_HoneyTreeBlackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
 Route205South_HelpIWantToSeeMyPapa:
     Call Route205South_HideFloaromaTownGrunts
     Message Route205South_Text_HelpIWantToSeeMyPapa
@@ -213,6 +229,10 @@ Route205South_HelpIWantToSeeMyPapa:
     CloseMessage
     ReleaseAll
     End
+
+Route205South_UnusedReturn:
+    Return
+
 
 
 
@@ -255,9 +275,6 @@ Route205South_MoveWestGruntAfterPushback:
     ApplyMovement LOCALID_GRUNT_M_WEST, Route205South_Movement_GruntMWestWalkEast
     Return
 
-Route205South_SetDummyFlag:
-    SetFlag FLAG_DUMMY_0x007F
-    Return
 
     .balign 4, 0
 Route205South_Movement_GruntMWestWalkOnSpotSouth:

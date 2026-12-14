@@ -4393,7 +4393,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0",
-    "sha1": "ffdf377939aabb3e0cb42bb9532e6ceb02597ff1",
+    "sha1": "e536593f36cbbfe7db00a34662a5df242add6c0f",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -4505,12 +4505,12 @@
     "position_specific_grunt_movement": true,
     "sets_dummy_flag_0x007f": true,
     "target_bytes": 1220,
-    "rebuilt_bytes": 1112,
-    "differing_bytes": 569,
+    "rebuilt_bytes": 1200,
+    "differing_bytes": 90,
     "member_exact": false,
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "build_sha1": "ffdf377939aabb3e0cb42bb9532e6ceb02597ff1",
+    "build_sha1": "e536593f36cbbfe7db00a34662a5df242add6c0f",
     "script_audit": ".toolchain/tmp/script-audit-route205-final.json",
     "narc_audit": ".toolchain/tmp/narc-coverage-route205-final.json",
     "rom_audit": ".toolchain/tmp/current-vs-renegade-route205-final.json",
@@ -4540,6 +4540,13 @@
       359,
       380
     ],
-    "entry_offsets_match": true
+    "entry_offsets_match": true,
+    "honey_tree_species_distribution": {
+      "Combee": 3,
+      "Wurmple": 2,
+      "Burmy": 2,
+      "Pineco": 2,
+      "Heracross": 1
+    }
   }
 }

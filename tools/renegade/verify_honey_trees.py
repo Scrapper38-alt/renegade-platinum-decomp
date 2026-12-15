@@ -24,6 +24,23 @@ def bg_events(data):
     return [struct.unpack_from('<HHIIIHH', data, 4 + 20 * i) for i in range(count)]
 
 
+def script_body(source, label):
+    start = re.search(rf'^{re.escape(label)}:\n', source, re.M)
+    if start is None:
+        raise ValueError(f'missing script label {label}')
+    end = re.search(r'^\w[\w]*:\n', source[start.end():], re.M)
+    return source[start.end():start.end() + end.start()] if end else source[start.end():]
+
+
+def script_family(source, prefix):
+    labels = re.findall(r'^(\w+):\n', source, re.M)
+    return '\n'.join(
+        script_body(source, label)
+        for label in labels
+        if label == prefix or label.startswith(prefix + '_')
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target_root', type=Path, help='extracted target NitroFS root')
@@ -68,15 +85,23 @@ def main():
             text = json.loads((root / 'res/text' / f'{name}.json').read_text())['messages']
             assert [text[i]['id'] for i in (h[29], h[57], script[no + 2])] == [row['prompt'], row['slather'], row['no_honey']]
             source = (root / 'res/field/maps' / name / 'scripts.s').read_text()
-            label = 'RenegadeHoneyTree_' + name
-            body = source[source.index('\n' + label + ':'):]
+            label = 'Route209_HoneyTreeBattle' if name == 'route_209' else 'RenegadeHoneyTree_' + name
+            if name == 'route_209':
+                body = script_body(source, label)
+                family = script_family(source, label)
+            else:
+                body = source[source.index('\n' + label + ':'):]
+                family = body
             if name == 'eterna_forest_outside':
                 assert row['rolls'] == ['SPECIES_BEEDRILL']
-                assert re.search(r'PlayCry SPECIES_BEEDRILL', body)
-                assert re.search(r'StartLegendaryBattle SPECIES_BEEDRILL, (\d+)', body).group(1) == str(level)
+                assert re.search(r'PlayCry SPECIES_BEEDRILL', family)
+                assert re.search(r'StartLegendaryBattle SPECIES_BEEDRILL, (\d+)', family).group(1) == str(level)
             else:
-                assert re.findall(r'SetVar VAR_0x8004, (SPECIES_\w+)', body) == row['rolls']
-                assert re.search(r'StartLegendaryBattle VAR_0x8004, (\d+)', body).group(1) == str(level)
+                species_body = script_body(source, label + '_SelectSpecies') if name == 'route_209' else family
+                assert re.findall(r'SetVar VAR_0x8004, (SPECIES_\w+)', species_body) == row['rolls']
+                assert re.search(r'StartLegendaryBattle VAR_0x8004, (\d+)', family).group(1) == str(level)
+            if name == 'route_209':
+                assert re.search(r'NPCMessage Route209_Text_WhenYouReelYouBattle', script_body(source, 'RenegadeHoneyTree_route_209'))
             names = re.findall(r'^\s*ScriptEntry\s+(\w+)', source, re.M)
             map_events = json.loads((root / 'res/field/maps' / name / 'events.json').read_text())
             for x, z in row['coordinates']:

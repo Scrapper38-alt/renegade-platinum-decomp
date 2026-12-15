@@ -24,20 +24,6 @@ Route209_OnTransition:
     GoToIfInRange VAR_MAP_LOCAL_0x00, TIMEOFDAY_DAY, TIMEOFDAY_LATE_NIGHT, Route209_SetJoggersNoBattle
     End
 
-Route209_SetJoggersBattle:
-    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD
-    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL
-    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD_NO_BATTLE
-    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL_NO_BATTLE
-    End
-
-Route209_SetJoggersNoBattle:
-    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD_NO_BATTLE
-    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL_NO_BATTLE
-    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD
-    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL
-    End
-
 Route209_PokefanM:
     NPCMessage Route209_Text_ThisIsTheLostTower
     End
@@ -50,95 +36,6 @@ Route209_HallowedTower:
     Message Route209_Text_UseTheOddKeystone
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, Route209_UseOddKeystone
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_UseOddKeystone:
-    BufferPlayerName 0
-    Message Route209_Text_PlayerUsedTheOddKeystone
-    CloseMessage
-    RemoveItem ITEM_ODD_KEYSTONE, 1, VAR_RESULT
-    WaitTime 30, VAR_RESULT
-    GoTo Route209_EncounterSpiritomb
-
-Route209_CheckSpiritombCounter:
-    GetSpiritombCounter VAR_RESULT
-    GoToIfGe VAR_RESULT, 32, Route209_EncounterSpiritomb
-    GoToIfGe VAR_RESULT, 29, Route209_SomeSortOfPresence
-    GoToIfGe VAR_RESULT, 22, Route209_IsThatTowerShaking
-    GoToIfGe VAR_RESULT, 15, Route209_CryingComingFromInside
-    GoToIfGe VAR_RESULT, 8, Route209_StonesAppearToHaveShifted
-    GoTo Route209_BuiltManyYearsAgo
-
-Route209_EncounterSpiritomb:
-    WaitSE SE_CONFIRM_sseq_3
-    PlayCry SPECIES_SPIRITOMB
-    Message Route209_Text_SpiritombCry
-    WaitCry
-    CloseMessage
-    StartLegendaryBattle SPECIES_SPIRITOMB, 27
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Route209_BlackOut
-    End
-
-Route209_BlackOut:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-Route209_MansionGuard:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    BufferPlayerName 0
-    ApplyMovement LOCALID_HONEY_TREE_SKIER, Route209_MansionGuard_Movement_Guard
-    WaitMovement
-    Message Route209_Text_Imported_022
-    CloseMessage
-    ApplyMovement LOCALID_PLAYER, Route209_MansionGuard_Movement_Player
-    WaitMovement
-    ReleaseAll
-    End
-
-Route209_BuiltManyYearsAgo:
-    Message Route209_Text_BuiltManyYearsAgo
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_StonesAppearToHaveShifted:
-    Message Route209_Text_StonesAppearToHaveShifted
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_CryingComingFromInside:
-    Message Route209_Text_CryingComingFromInside
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_IsThatTowerShaking:
-    Message Route209_Text_IsTheTowerShaking
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_SomeSortOfPresence:
-    Message Route209_Text_SomeSortOfPresence
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_ThereIsABrokenTower:
-    Message Route209_Text_ThereIsABrokenTower
-    WaitButton
     CloseMessage
     ReleaseAll
     End
@@ -156,43 +53,6 @@ Route209_Fisherman:
     GoToIfEq VAR_RESULT, MENU_YES, Route209_AcceptGoodRod
     GoToIfEq VAR_RESULT, MENU_NO, Route209_RefuseGoodRod
     End
-
-Route209_AskExplainHowToFish:
-    BufferItemName 0, VAR_0x8004
-    Message Route209_Text_DoINeedToExplain
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Route209_ExplainHowToFish
-    GoToIfEq VAR_RESULT, MENU_NO, Route209_WhenYouReelYouBattle
-    End
-
-Route209_ExplainHowToFish:
-    Message Route209_Text_ExplainHowToFish
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_WhenYouReelYouBattle:
-    Message Route209_Text_WhenYouReelYouBattle
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_RefuseGoodRod:
-    Message Route209_Text_YouDontLikeToFish
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_AcceptGoodRod:
-    BufferItemName 0, VAR_0x8004
-    Message Route209_Text_TakeThisGoodRod
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_AddItemQuantity
-    SetFlag FLAG_RECEIVED_GOOD_ROD
-    GoTo Route209_AskExplainHowToFish
 
 Route209_ArrowSignpostHearthomeCity:
     ShowArrowSign Route209_Text_SignHearthomeCity
@@ -214,64 +74,46 @@ Route209_JoggerRaul:
     NPCMessage Route209_Text_PokemonChasedAfterMe
     End
 
-    .balign 4, 0
 
 RenegadeHoneyTree_route_209:
+    NPCMessage Route209_Text_WhenYouReelYouBattle
+    End
+
+Route209_MansionGuard:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    BufferPlayerName 0
+    ApplyMovement LOCALID_HONEY_TREE_SKIER, Route209_MansionGuard_Movement_Guard
+    WaitMovement
+    Message Route209_Text_Imported_022
+    CloseMessage
+    ApplyMovement LOCALID_PLAYER, Route209_MansionGuard_Movement_Player
+    WaitMovement
+    ReleaseAll
+    End
+
+Route209_HoneyTreeBattle:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     CheckItem ITEM_HONEY, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_209_NoHoney
+    GoToIfEq VAR_RESULT, FALSE, Route209_HoneyTreeBattle_NoHoney
     Message Route209_Text_Imported_023
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, RenegadeHoneyTree_route_209_Cancel
+    GoToIfEq VAR_RESULT, MENU_NO, Route209_HoneyTreeBattle_Cancel
     RemoveItem ITEM_HONEY, 1, VAR_RESULT
     Message Route209_Text_Imported_024
     WaitButton
     CloseMessage
     WaitTime 30, VAR_RESULT
-    GetRandom VAR_RESULT, 10
-    SetVar VAR_0x8004, SPECIES_STARAVIA
-    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_209_Battle
-    SetVar VAR_0x8004, SPECIES_STARAVIA
-    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_209_Battle
-    SetVar VAR_0x8004, SPECIES_STARAVIA
-    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_209_Battle
-    SetVar VAR_0x8004, SPECIES_PIDGEOTTO
-    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_209_Battle
-    SetVar VAR_0x8004, SPECIES_PIDGEOTTO
-    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_209_Battle
-    SetVar VAR_0x8004, SPECIES_NOCTOWL
-    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_209_Battle
-    SetVar VAR_0x8004, SPECIES_NOCTOWL
-    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_209_Battle
-    SetVar VAR_0x8004, SPECIES_SWELLOW
-    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_209_Battle
-    SetVar VAR_0x8004, SPECIES_SWELLOW
-    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_209_Battle
-    SetVar VAR_0x8004, SPECIES_FARFETCHD
-RenegadeHoneyTree_route_209_Battle:
+    Call Route209_HoneyTreeBattle_SelectSpecies
     PlayCry VAR_0x8004
     WaitCry
     StartLegendaryBattle VAR_0x8004, 27
-    ClearFlag 0x008E
+    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_209_Blackout
+    GoToIfEq VAR_RESULT, FALSE, Route209_HoneyTreeBattle_Blackout
     ReleaseAll
     End
-RenegadeHoneyTree_route_209_NoHoney:
-    Message Route209_Text_Imported_025
-    WaitButton
-RenegadeHoneyTree_route_209_Cancel:
-    CloseMessage
-    ReleaseAll
-    End
-RenegadeHoneyTree_route_209_Blackout:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-Route209_HoneyTreeBattle:
-    GoTo RenegadeHoneyTree_route_209
 
 Route209_MewBuneary:
     PlaySE SE_CONFIRM_sseq_3
@@ -320,6 +162,171 @@ Route209_MewBuneary_Declined:
     CloseMessage
     ReleaseAll
     End
+
+Route209_HoneyTreeBattle_NoHoney:
+    Message Route209_Text_Imported_025
+    WaitButton
+Route209_HoneyTreeBattle_Cancel:
+    CloseMessage
+    ReleaseAll
+    End
+
+Route209_HoneyTreeBattle_SelectSpecies:
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_STARAVIA
+    GoToIfEq VAR_RESULT, 0, Route209_HoneyTreeBattle_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_STARAVIA
+    GoToIfEq VAR_RESULT, 1, Route209_HoneyTreeBattle_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_STARAVIA
+    GoToIfEq VAR_RESULT, 2, Route209_HoneyTreeBattle_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_PIDGEOTTO
+    GoToIfEq VAR_RESULT, 3, Route209_HoneyTreeBattle_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_PIDGEOTTO
+    GoToIfEq VAR_RESULT, 4, Route209_HoneyTreeBattle_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_NOCTOWL
+    GoToIfEq VAR_RESULT, 5, Route209_HoneyTreeBattle_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_NOCTOWL
+    GoToIfEq VAR_RESULT, 6, Route209_HoneyTreeBattle_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_SWELLOW
+    GoToIfEq VAR_RESULT, 7, Route209_HoneyTreeBattle_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_SWELLOW
+    GoToIfEq VAR_RESULT, 8, Route209_HoneyTreeBattle_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_FARFETCHD
+Route209_HoneyTreeBattle_SpeciesSelected:
+    Return
+
+Route209_HoneyTreeBattle_Blackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+Route209_SetJoggersBattle:
+    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD
+    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL
+    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD_NO_BATTLE
+    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL_NO_BATTLE
+    End
+
+Route209_SetJoggersNoBattle:
+    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD_NO_BATTLE
+    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL_NO_BATTLE
+    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD
+    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL
+    End
+
+Route209_UseOddKeystone:
+    BufferPlayerName 0
+    Message Route209_Text_PlayerUsedTheOddKeystone
+    CloseMessage
+    RemoveItem ITEM_ODD_KEYSTONE, 1, VAR_RESULT
+    WaitTime 30, VAR_RESULT
+    GoTo Route209_EncounterSpiritomb
+
+Route209_CheckSpiritombCounter:
+    GetSpiritombCounter VAR_RESULT
+    GoToIfGe VAR_RESULT, 32, Route209_EncounterSpiritomb
+    GoToIfGe VAR_RESULT, 29, Route209_SomeSortOfPresence
+    GoToIfGe VAR_RESULT, 22, Route209_IsThatTowerShaking
+    GoToIfGe VAR_RESULT, 15, Route209_CryingComingFromInside
+    GoToIfGe VAR_RESULT, 8, Route209_StonesAppearToHaveShifted
+    GoTo Route209_BuiltManyYearsAgo
+
+Route209_EncounterSpiritomb:
+    WaitSE SE_CONFIRM_sseq_3
+    PlayCry SPECIES_SPIRITOMB
+    Message Route209_Text_SpiritombCry
+    WaitCry
+    CloseMessage
+    StartLegendaryBattle SPECIES_SPIRITOMB, 27
+    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route209_BlackOut
+    End
+
+Route209_BlackOut:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+Route209_BuiltManyYearsAgo:
+    Message Route209_Text_BuiltManyYearsAgo
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route209_StonesAppearToHaveShifted:
+    Message Route209_Text_StonesAppearToHaveShifted
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route209_CryingComingFromInside:
+    Message Route209_Text_CryingComingFromInside
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route209_IsThatTowerShaking:
+    Message Route209_Text_IsTheTowerShaking
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route209_SomeSortOfPresence:
+    Message Route209_Text_SomeSortOfPresence
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route209_ThereIsABrokenTower:
+    Message Route209_Text_ThereIsABrokenTower
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route209_AskExplainHowToFish:
+    BufferItemName 0, VAR_0x8004
+    Message Route209_Text_DoINeedToExplain
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, Route209_ExplainHowToFish
+    GoToIfEq VAR_RESULT, MENU_NO, Route209_WhenYouReelYouBattle
+    End
+
+Route209_ExplainHowToFish:
+    Message Route209_Text_ExplainHowToFish
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route209_WhenYouReelYouBattle:
+    Message Route209_Text_WhenYouReelYouBattle
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route209_RefuseGoodRod:
+    Message Route209_Text_YouDontLikeToFish
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route209_AcceptGoodRod:
+    BufferItemName 0, VAR_0x8004
+    Message Route209_Text_TakeThisGoodRod
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag FLAG_RECEIVED_GOOD_ROD
+    GoTo Route209_AskExplainHowToFish
+
 
     .balign 4, 0
 Route209_MansionGuard_Movement_Guard:

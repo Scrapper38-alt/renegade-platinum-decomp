@@ -1,12 +1,12 @@
 ## Aktueller Stand (2026-12-15)
 
-Der neueste Batch rekonstruiert Route-209-Scriptmember 441 bytegenau und korrigiert die zuvor falsch gelesenen Angel-Menübranches anhand der Zieladressen.
+Der neueste Batch gleicht den Kampfablauf auf der Floaroma-Wiese an den Zielbytecode an: ein Kampf mit Grunt-Trainer-ID 0x0129, danach direkt die gemeinsame Siegesroutine.
 
-- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `eb1e9ec6b23bc6055303c05a6dff2c77d221b4e7`.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `c42ee7a60cf4e480d00a782a84a69ad6d33b3faa`.
 - Geänderte Script-Member byteidentisch: **175/215 (81,40 %)**. Vergleichbare geänderte NARC-Member byteidentisch: **6.452/6.492 (99,38 %)**. Das sind Payload-Bytequoten, keine Gesamtumsetzungsquote.
-- Noch 40 geänderte Script-Member sind byteverschieden. Zusätzlich 32 ungültige/nicht verfügbare Zielmember ausgeschlossen.
+- Noch 40 geänderte Script-Member sind byteverschieden. Floaroma-Wiesen-Member 277 ist 1.440 statt 1.424 Byte lang und bleibt abweichend; der Kampfablauf ist jetzt korrigiert, die vollständige Blockanordnung folgt. Zusätzlich 32 ungültige/nicht verfügbare Zielmember ausgeschlossen.
 - ROM ist nicht byteidentisch: 20 benannte Pfade und 304 FAT-Einträge weichen ab; ARM7 ist identisch, ARM9 und Overlays weichen ab; Ziel Rev 1, Build Rev 0. Laufzeit-, Hardware- und Save-Tests sind offen.
-- Honigbaumprüfung: 20/20. Audits: `.toolchain/tmp/script-audit-route209-exact.json`, `.toolchain/tmp/narc-coverage-route209-exact.json`, `.toolchain/tmp/current-vs-renegade-route209-exact.json`.
+- Honigbaumprüfung: 20/20. Audits: `.toolchain/tmp/script-audit-floaroma-grunt-flow.json`, `.toolchain/tmp/narc-coverage-floaroma-grunt-flow.json`, `.toolchain/tmp/current-vs-renegade-floaroma-grunt-flow.json`.
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
 - Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
@@ -2235,3 +2235,11 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `eb1e9ec6b23bc6055303c05a6dff2c77d221b4e7`. Geänderte Script-Member: **175/215 (81,40 %)**; vergleichbare geänderte NARC-Member: **6.452/6.492 (99,38 %)** byteidentisch. Das sind keine Gesamtumsetzungsquoten.
 - ROM nicht byteidentisch (20 benannte Pfade, 304 FAT-Einträge; ARM7 identisch, ARM9/Overlays abweichend; Ziel Rev 1, Build Rev 0). Laufzeit- und Save-Tests offen. Honigbaumprüfung 20/20.
 - Audits: `.toolchain/tmp/script-audit-route209-exact.json`, `.toolchain/tmp/narc-coverage-route209-exact.json`, `.toolchain/tmp/current-vs-renegade-route209-exact.json`.
+
+
+## Floaroma-Wiese: Grunt-Kampfablauf angeglichen (2026-12-15)
+
+- Der Zielbytecode startet einen Kampf mit Trainer-ID `0x0129` und ruft nach dem Sieg direkt `FloaromaMeadow_DefeatedGrunts` auf. Die native Quelle tat zuvor zwei getrennte Kämpfe; sie nutzt jetzt den einen Zielkampf und die gemeinsame Siegesroutine.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `c42ee7a60cf4e480d00a782a84a69ad6d33b3faa`. Member 277 hat 1.440 statt 1.424 Zielbyte und bleibt byteverschieden; die Script-Quote bleibt **175/215 (81,40 %)**, die NARC-Quote **6.452/6.492 (99,38 %)**. Beide messen nur vollständige Byteübereinstimmung innerhalb ihrer verglichenen Member.
+- ROM-Vergleich weiterhin 20 benannte Pfade/304 FAT-Einträge; Laufzeit- und Speicherstandtests sind offen. Honigbaumprüfung 20/20.
+- Audits: `.toolchain/tmp/script-audit-floaroma-grunt-flow.json`, `.toolchain/tmp/narc-coverage-floaroma-grunt-flow.json` und `.toolchain/tmp/current-vs-renegade-floaroma-grunt-flow.json`.

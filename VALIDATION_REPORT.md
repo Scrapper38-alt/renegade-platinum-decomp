@@ -1512,3 +1512,11 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `eb1e9ec6b23bc6055303c05a6dff2c77d221b4e7`. Geänderte Script-Member: **175/215 (81,40 %)**; vergleichbare geänderte NARC-Member: **6.452/6.492 (99,38 %)** byteidentisch. Das sind keine Gesamtumsetzungsquoten.
 - ROM nicht byteidentisch (20 benannte Pfade, 304 FAT-Einträge; ARM7 identisch, ARM9/Overlays abweichend; Ziel Rev 1, Build Rev 0). Laufzeit- und Save-Tests offen. Honigbaumprüfung 20/20.
 - Audits: `.toolchain/tmp/script-audit-route209-exact.json`, `.toolchain/tmp/narc-coverage-route209-exact.json`, `.toolchain/tmp/current-vs-renegade-route209-exact.json`.
+
+
+## Floaroma Meadow grunt battle flow aligned (2026-12-15)
+
+- The target bytecode starts one battle with trainer ID `0x0129` and calls `FloaromaMeadow_DefeatedGrunts` directly after victory. The native source previously started two separate battles; it now follows the target's single-battle flow.
+- Full US Rev 0 build succeeded (SHA-1 `c42ee7a60cf4e480d00a782a84a69ad6d33b3faa`). Member 277 is 1,440 bytes versus 1,424 target bytes and remains mismatched. Exact changed-script coverage remains **175/215 (81.40%)** and comparable changed-NARC identity remains **6,452/6,492 (99.38%)**. These measure complete byte matches within the compared members only.
+- Whole ROM comparison remains 20 named paths and 304 FAT entries; runtime and save compatibility are untested. Honey Tree verification remains 20/20.
+- Evidence: `.toolchain/tmp/script-audit-floaroma-grunt-flow.json`, `.toolchain/tmp/narc-coverage-floaroma-grunt-flow.json`, and `.toolchain/tmp/current-vs-renegade-floaroma-grunt-flow.json`.

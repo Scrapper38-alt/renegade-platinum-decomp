@@ -23,10 +23,6 @@ FloaromaMeadow_CoordEvent_Grunts:
     Call FloaromaMeadow_GruntsNoticePlayer
     GetPartyCount VAR_RESULT
     GoToIfEq VAR_RESULT, 1, FloaromaMeadow_OnePokemon
-    StartTrainerBattle TRAINER_GALACTIC_GRUNT_FLOAROMA_MEADOW_1
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, FloaromaMeadow_BlackOut
-    Call FloaromaMeadow_DefeatedGrunt1
     StartTrainerBattle TRAINER_GALACTIC_GRUNT_FLOAROMA_MEADOW_2
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, FloaromaMeadow_BlackOut

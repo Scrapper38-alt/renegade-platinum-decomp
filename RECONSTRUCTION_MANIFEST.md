@@ -1,9 +1,9 @@
-## Aktueller Stand (2026-12-14)
+## Aktueller Stand (2026-12-15)
 
-- Route 208 Gate (Member 111), Eterna City Condominiums 1F (Member 84) und Eterna City Pokécenter 1F (Member 75) stimmen bytegenau mit ihren Ziel-Script-Membern überein. Pokécenter-Entry-Offsets `[34, 46, 65, 95, 126, 382, 548, 579]` stimmen ebenfalls.
-- Letzter Vollbuild erfolgreich; SHA-1 `06cc45b21011ba36ae87e2e0769499a94b880645`. Byteidentität: **6.442/6.492 (99,23 %) vergleichbarer geänderter NARC-Member** und **165/215 (76,74 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
-- Noch 50 vergleichbare geänderte NARC-Member weichen ab. Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Emulator-, Hardware- und Speicherstandtests sind offen.
-- Aktuelle Pokécenter-Audits: `.toolchain/tmp/script-audit-pokecenter-movement-shared.json`, `.toolchain/tmp/narc-coverage-pokecenter-shared.json`, `.toolchain/tmp/current-vs-renegade-pokecenter-shared.json`.
+- Route 209 Scriptmember 441 stimmt bytegenau mit dem Ziel überein. Der Floaroma-Wiesen-Kampfablauf wurde auf einen Kampf mit Grunt-Trainer-ID `0x0129` und die gemeinsame Siegesroutine korrigiert; Member 277 braucht noch die Ziel-Blockanordnung.
+- Letzter Vollbuild erfolgreich; SHA-1 `c42ee7a60cf4e480d00a782a84a69ad6d33b3faa`. Byteidentität: **6.452/6.492 (99,38 %) vergleichbarer geänderter NARC-Member** und **175/215 (81,40 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquoten.
+- Noch 40 vergleichbare NARC-Member und 40 Scriptmember weichen ab. Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Laufzeit-, Hardware- und Speicherstandtests sind offen.
+- Aktuelle Audits: `.toolchain/tmp/script-audit-floaroma-grunt-flow.json`, `.toolchain/tmp/narc-coverage-floaroma-grunt-flow.json`, `.toolchain/tmp/current-vs-renegade-floaroma-grunt-flow.json`.
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
 - Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
@@ -1361,3 +1361,11 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `eb1e9ec6b23bc6055303c05a6dff2c77d221b4e7`. Geänderte Script-Member: **175/215 (81,40 %)**; vergleichbare geänderte NARC-Member: **6.452/6.492 (99,38 %)** byteidentisch. Das sind keine Gesamtumsetzungsquoten.
 - ROM nicht byteidentisch (20 benannte Pfade, 304 FAT-Einträge; ARM7 identisch, ARM9/Overlays abweichend; Ziel Rev 1, Build Rev 0). Laufzeit- und Save-Tests offen. Honigbaumprüfung 20/20.
 - Audits: `.toolchain/tmp/script-audit-route209-exact.json`, `.toolchain/tmp/narc-coverage-route209-exact.json`, `.toolchain/tmp/current-vs-renegade-route209-exact.json`.
+
+
+## Floaroma-Wiese: Grunt-Kampfablauf angeglichen (2026-12-15)
+
+- Der Zielbytecode startet einen Kampf mit Trainer-ID `0x0129` und ruft nach dem Sieg direkt `FloaromaMeadow_DefeatedGrunts` auf. Die native Quelle tat zuvor zwei getrennte Kämpfe; sie nutzt jetzt den einen Zielkampf und die gemeinsame Siegesroutine.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `c42ee7a60cf4e480d00a782a84a69ad6d33b3faa`. Member 277 hat 1.440 statt 1.424 Zielbyte und bleibt byteverschieden; die Script-Quote bleibt **175/215 (81,40 %)**, die NARC-Quote **6.452/6.492 (99,38 %)**. Beide messen nur vollständige Byteübereinstimmung innerhalb ihrer verglichenen Member.
+- ROM-Vergleich weiterhin 20 benannte Pfade/304 FAT-Einträge; Laufzeit- und Speicherstandtests sind offen. Honigbaumprüfung 20/20.
+- Audits: `.toolchain/tmp/script-audit-floaroma-grunt-flow.json`, `.toolchain/tmp/narc-coverage-floaroma-grunt-flow.json` und `.toolchain/tmp/current-vs-renegade-floaroma-grunt-flow.json`.

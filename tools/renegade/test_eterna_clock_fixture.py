@@ -1,6 +1,6 @@
 import unittest
 
-from make_eterna_clock_fixture import eterna_clock_inputs, eterna_entrance_inputs
+from make_eterna_clock_fixture import eterna_clock_inputs, eterna_entrance_inputs, eterna_route_inputs
 
 
 class EternaClockFixtureTests(unittest.TestCase):
@@ -14,6 +14,12 @@ class EternaClockFixtureTests(unittest.TestCase):
         self.assertTrue(all(a["end"] <= b["start"] for a, b in zip(events, events[1:])))
         self.assertEqual([e["buttons"][0] for e in events if 6500 <= e["start"] < 7000],
                          ["RIGHT", "LEFT", "UP", "RIGHT"])
+
+    def test_linked_routes_have_no_overlapping_inputs(self):
+        for state in (1, 2):
+            events = eterna_route_inputs(state)
+            self.assertTrue(all(a["end"] <= b["start"] for a, b in zip(events, events[1:])))
+            self.assertEqual(next(e for e in events if e["start"] == 32000)["buttons"], ["X"])
 
     def test_save_sequence_contains_menu_and_confirmation(self):
         events = eterna_clock_inputs()

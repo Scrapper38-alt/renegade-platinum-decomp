@@ -49,6 +49,35 @@ def eterna_entrance_inputs():
         events.append({"start": start, "end": end, "buttons": [key]})
     return events + [event for event in eterna_clock_inputs() if event["start"] >= 7000]
 
+
+def eterna_route_inputs(state):
+    """Continue from the previous trainer's saved position, for state 1 or 2."""
+    if state not in (1, 2):
+        raise ValueError("Route state must be 1 or 2")
+    if state == 1:
+        events = [{"start": f, "end": f + 6, "buttons": ["A"]} for f in range(4800, 6400, 120)]
+        moves = ((6500, 6548, "LEFT"), (6600, 6760, "UP"), (6820, 6964, "RIGHT"),
+                 (7030, 7110, "DOWN"), (7160, 7176, "LEFT"), (7210, 7242, "DOWN"),
+                 (7280, 7296, "RIGHT"), (7350, 7380, "UP"))
+        first_presses = range(7650, 12000, 100)
+    else:
+        events = [{"start": f, "end": f + 6, "buttons": ["A"]} for f in (4800, 4920, 5040, 5160)]
+        events += [{"start": f, "end": f + 5, "buttons": ["B"]} for f in range(5280, 6400, 20)]
+        moves = ((6500, 6516, "LEFT"), (6580, 6612, "UP"), (6650, 6666, "RIGHT"),
+                 (6720, 6768, "UP"), (6850, 7138, "LEFT"), (7250, 7330, "UP"),
+                 (7400, 7430, "UP"))
+        first_presses = range(7500, 12000, 100)
+    events += [{"start": a, "end": b, "buttons": [key]} for a, b, key in moves]
+    events += [{"start": 7450, "end": 7456, "buttons": ["A"]}]
+    events += [{"start": f, "end": f + 6, "buttons": ["A"]} for f in first_presses]
+    events += [{"start": f, "end": f + 5, "buttons": ["A" if (f // 20) % 2 else "B"]}
+               for f in range(12000, 29000, 20)]
+    events += [{"start": f, "end": f + 5, "buttons": ["B"]} for f in range(29000, 32000, 20)]
+    events += [{"start": 32000, "end": 32006, "buttons": ["X"]}]
+    events += [{"start": f, "end": f + 6, "buttons": ["DOWN"]} for f in (32100, 32200, 32300, 32400)]
+    events += [{"start": f, "end": f + 6, "buttons": ["A"]} for f in range(32600, 35000, 100)]
+    return events
+
 def eterna_clock_inputs():
     events = [{"start": f, "end": f + 6, "buttons": ["A"]} for f in range(4800, 6600, 120)]
     events += [{"start": 7000, "end": 7030, "buttons": ["UP"]},
@@ -66,16 +95,22 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("save", type=Path)
     parser.add_argument("inputs", type=Path)
-    parser.add_argument("--entrance", action="store_true", help="walk from the entrance to Caroline")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--route", action="store_true", help="continue from the previous trainer save (state 1 or 2)")
+    mode.add_argument("--entrance", action="store_true", help="walk from the entrance to Caroline")
     args = parser.parse_args()
     if args.entrance and args.state != 0:
         parser.error("--entrance requires state 0")
+    if args.route and args.state not in (1, 2):
+        parser.error("--route requires state 1 or 2")
     source = args.source.read_bytes()
-    fixture = eterna_entrance_fixture(source) if args.entrance else eterna_clock_fixture(source, args.state)
+    fixture = source if args.route else eterna_entrance_fixture(source) if args.entrance else eterna_clock_fixture(source, args.state)
     with args.save.open("xb") as output:
         output.write(fixture)
     with args.inputs.open("x") as output:
-        json.dump(eterna_entrance_inputs() if args.entrance else eterna_clock_inputs(), output)
+        events = (eterna_route_inputs(args.state) if args.route else
+                  eterna_entrance_inputs() if args.entrance else eterna_clock_inputs())
+        json.dump(events, output)
         output.write("\n")
 
 

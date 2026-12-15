@@ -1,3 +1,11 @@
+## Zusammenhängende Trainerwege der Ewigen-Arena (2026-12-15)
+
+Vom vorbereiteten Eingang aus wurden Caroline, Jenna und Angela in beiden ROMs über die Uhrwege erreicht und besiegt. Die jeweiligen Spielstände wurden zwischen den Abschnitten gespeichert und erneut geladen. Alle **3/3 Trainer-Uhr-Übergänge (100 %)** stimmen überein. Nach jedem Abschnitt stimmen **9/9 Spielstand-Kategorien** überein und die gefundenen Prüfsummen sind gültig.
+
+Die Eingaben verwenden nur reguläre Tasten. Der vorbereitete Startstand enthält ein auf Level 100 gesetztes Chelast. Es gab keine RAM-Schreibzugriffe. Der Build erreichte danach Gardenia über den Uhrweg, der Kampf war bei den bisherigen Speicherversuchen noch nicht abgeschlossen. Ein durchgehender Sieg ohne vorbereiteten Startstand ist damit weiterhin nicht belegt.
+
+`make_eterna_clock_fixture.py 0 QUELLE START EINGABEN --entrance` erzeugt den ersten Abschnitt. Für die nächsten Abschnitte erzeugt `make_eterna_clock_fixture.py 1 VORHER NEU EINGABEN --route` beziehungsweise derselbe Aufruf mit Zustand 2 die Eingaben und eine unveränderte Kopie des vorherigen Spielstands. `verify_eterna_clock_saves.py` vergleicht jeden Übergang. Die ROM selbst blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Weg vom Eingang zu Caroline in der Ewigen-Arena (2026-12-15)
 
 Mit einem vorbereiteten Startstand am Eingang (Karte 67, x 11, z 26) führten normale Tasten in beiden ROMs über x 14, z 26 und x 13, z 23 zu Caroline. Der Kampf und die Uhränderung von 0 auf 1 wurden ausgeführt und gespeichert. **1/3 der Trainer-Uhr-Übergänge (33,33 %) wurde damit vom Eingang aus durchgehend erreicht.** Alle 9/9 verglichenen Spielstand-Kategorien und alle gefundenen Prüfsummen stimmen überein.

@@ -2,7 +2,6 @@
 #include "res/text/bank/route_213.h"
 #include "res/field/maps/locals/route_213.h"
 
-
     ScriptEntry Route213_OnTransition
     ScriptEntry Route213_GruntM
     ScriptEntry Route213_Fisherman
@@ -20,26 +19,6 @@ Route213_OnTransition:
     GoToIfUnset FLAG_ROUTE_213_GRUNT_M_LEFT, Route213_CheckBadge
     End
 
-Route213_CheckBadge:
-    CheckBadgeAcquired BADGE_ID_FEN, VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, TRUE, Route213_CheckShowGruntM
-    End
-
-Route213_CheckShowGruntM:
-    GoToIfSet FLAG_TALKED_TO_PASTORIA_CITY_GRUNT_M, Route213_ShowGruntM
-    End
-
-Route213_ShowGruntM:
-    CallIfUnset FLAG_TALKED_TO_ROUTE_213_GRUNT_M, Route213_SetGruntMPositionNearPastoria
-    ClearFlag FLAG_HIDE_ROUTE_213_GRUNT_M
-    End
-
-Route213_SetGruntMPositionNearPastoria:
-    SetObjectEventPos LOCALID_GRUNT_M, 654, 812
-    SetObjectEventDir LOCALID_GRUNT_M, DIR_EAST
-    SetObjectEventMovementType LOCALID_GRUNT_M, MOVEMENT_TYPE_LOOK_EAST
-    Return
-
 Route213_GruntM:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -55,37 +34,109 @@ Route213_GruntM:
     GoToIfEq VAR_0x8004, DIR_WEST, Route213_GruntMLeaveWest
     GoToIfEq VAR_0x8004, DIR_EAST, Route213_GruntMLeaveEast
     GoTo Route213_GruntMLeaveNorthSouth
+
+Route213_GruntMUnreferencedDialogue:
+    NPCMessage Route213_Text_RatherPoolThanSea
     End
 
-Route213_GruntMLeaveNorthSouth:
-    ApplyMovement LOCALID_GRUNT_M, Route213_Movement_GruntMLeaveNorthSouthEast
-    ApplyMovement LOCALID_PLAYER, Route213_Movement_WatchGruntMLeave
-    WaitMovement
-    GoTo Route213_MoveGruntMEast
+Route213_Beauty:
+    NPCMessage Route213_Text_RatherPoolThanSea
     End
 
-Route213_GruntMLeaveEast:
-    ApplyMovement LOCALID_GRUNT_M, Route213_Movement_GruntMLeaveNorthSouthEast
-    WaitMovement
-    GoTo Route213_MoveGruntMEast
+Route213_Collector:
+    NPCMessage Route213_Text_SomethingOnBigCliff
     End
 
-Route213_GruntMLeaveWest:
-    ApplyMovement LOCALID_GRUNT_M, Route213_Movement_GruntMLeaveWest
-    ApplyMovement LOCALID_PLAYER, Route213_Movement_WatchGruntMLeave
-    WaitMovement
-    GoTo Route213_MoveGruntMEast
+Route213_Fisherman:
+    NPCMessage Route213_Text_TheresAFancyHotel
     End
 
-Route213_MoveGruntMEast:
-    SetFlag FLAG_TALKED_TO_ROUTE_213_GRUNT_M
-    RemoveObject LOCALID_GRUNT_M
-    SetObjectEventPos LOCALID_GRUNT_M, 683, 833
-    SetObjectEventDir LOCALID_GRUNT_M, DIR_EAST
-    SetObjectEventMovementType LOCALID_GRUNT_M, MOVEMENT_TYPE_LOOK_EAST
-    ClearFlag FLAG_HIDE_ROUTE_213_GRUNT_M
-    AddObject LOCALID_GRUNT_M
+Route213_ArrowSignpostPastoriaCity:
+    ShowArrowSign Route213_Text_SignPastoriaCity
+    End
+
+Route213_SignboardHotelGrandLake:
+    ShowLandmarkSign Route213_Text_SignHotelGrandLake
+    End
+
+Route213_SignboardDrFootstepsHouse:
+    ShowLandmarkSign Route213_Text_SignDrFootstepsHouse
+    End
+
+RenegadeHoneyTree_route_213:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckItem ITEM_HONEY, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Route213_HoneyTreeNoHoney
+    Message Route213_Text_Imported_013
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route213_CloseAndRelease
+    RemoveItem ITEM_HONEY, 1, VAR_RESULT
+    Message Route213_Text_Imported_014
+    WaitButton
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    Call Route213_HoneyTreeChooseSpecies
+    PlayCry VAR_0x8004
+    WaitCry
+    StartLegendaryBattle 0x8004, 33
+    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route213_BattleBlackout
     ReleaseAll
+    End
+
+Route213_SuicunePortal:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    BufferPlayerName 0
+    Message Route213_Text_Imported_017
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route213_CloseAndRelease
+    FadeOutBGM 0, 10
+    Message Route213_Text_Imported_018
+    CloseMessage
+    WaitTime 30, VAR_RESULT
+    PlayCry SPECIES_SUICUNE
+    Message Route213_Text_Imported_016
+    WaitCry
+    CloseMessage
+    StartLegendaryBattle SPECIES_SUICUNE, 60
+    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route213_BattleBlackout
+    CheckDidNotCapture VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, Route213_PortalEnd
+    FadeScreen 6, 3, 0, 0x7FFF
+    WaitFadeScreen
+    RemoveObject LOCALID_SUICUNE_PORTAL
+    SetFlag FLAG_UNK_0x0A2E
+    FadeScreen 6, 3, 1, 0x7FFF
+    WaitFadeScreen
+    Message Route213_Text_Imported_019
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route213_Fisherman2:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    Message Route213_Text_Imported_020
+    CloseMessage
+    WaitTime 15, VAR_RESULT
+    FacePlayer
+    Message Route213_Text_Imported_021
+    WaitButton
+    CloseMessage
+    ApplyMovement LOCALID_FISHERMAN_2, Route213_Movement_Fisherman2WalkOnSpotSouth
+    WaitMovement
+    ReleaseAll
+    End
+
+Route213_CheckBadge:
+    CheckBadgeAcquired BADGE_ID_FEN, VAR_MAP_LOCAL_0x00
+    GoToIfEq VAR_MAP_LOCAL_0x00, 1, Route213_ShowGruntM
     End
 
 Route213_GruntMEast:
@@ -100,13 +151,70 @@ Route213_GruntMEast:
     GetPlayerDir VAR_0x8004
     GoToIfEq VAR_0x8004, DIR_WEST, Route213_GruntMEastLeaveWest
     GoTo Route213_GruntMEastLeaveNorthSouthEast
+
+Route213_GruntMLeaveWest:
+    ApplyMovement LOCALID_GRUNT_M, Route213_Movement_GruntMLeaveWest
+    ApplyMovement LOCALID_PLAYER, Route213_Movement_WatchGruntMLeave
+    WaitMovement
+    GoTo Route213_MoveGruntMEast
+
+Route213_GruntMLeaveEast:
+    ApplyMovement LOCALID_GRUNT_M, Route213_Movement_GruntMLeaveNorthSouthEast
+    WaitMovement
+    GoTo Route213_MoveGruntMEast
+
+Route213_GruntMLeaveNorthSouth:
+    ApplyMovement LOCALID_GRUNT_M, Route213_Movement_GruntMLeaveNorthSouthEast
+    ApplyMovement LOCALID_PLAYER, Route213_Movement_WatchGruntMLeave
+    WaitMovement
+    GoTo Route213_MoveGruntMEast
+
+Route213_HoneyTreeNoHoney:
+    Message Route213_Text_Imported_015
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
-Route213_GruntMEastLeaveNorthSouthEast:
-    ApplyMovement LOCALID_PLAYER, Route213_Movement_PlayerWatchGruntMEastLeave
-    ApplyMovement LOCALID_GRUNT_M, Route213_Movement_GruntMEastLeaveNorthSouthEast
-    WaitMovement
-    GoTo Route213_Looker
+Route213_CloseAndRelease:
+    CloseMessage
+    ReleaseAll
+    End
+
+Route213_HoneyTreeChooseSpecies:
+    GetRandom VAR_RESULT, 10
+    SetVarFromValue VAR_0x8004, SPECIES_STARAVIA
+    GoToIfEq VAR_RESULT, 0, Route213_HoneyTreeSpeciesReady
+    SetVarFromValue VAR_0x8004, SPECIES_STARAVIA
+    GoToIfEq VAR_RESULT, 1, Route213_HoneyTreeSpeciesReady
+    SetVarFromValue VAR_0x8004, SPECIES_STARAVIA
+    GoToIfEq VAR_RESULT, 2, Route213_HoneyTreeSpeciesReady
+    SetVarFromValue VAR_0x8004, SPECIES_PIDGEOTTO
+    GoToIfEq VAR_RESULT, 3, Route213_HoneyTreeSpeciesReady
+    SetVarFromValue VAR_0x8004, SPECIES_PIDGEOTTO
+    GoToIfEq VAR_RESULT, 4, Route213_HoneyTreeSpeciesReady
+    SetVarFromValue VAR_0x8004, SPECIES_NOCTOWL
+    GoToIfEq VAR_RESULT, 5, Route213_HoneyTreeSpeciesReady
+    SetVarFromValue VAR_0x8004, SPECIES_NOCTOWL
+    GoToIfEq VAR_RESULT, 6, Route213_HoneyTreeSpeciesReady
+    SetVarFromValue VAR_0x8004, SPECIES_SWELLOW
+    GoToIfEq VAR_RESULT, 7, Route213_HoneyTreeSpeciesReady
+    SetVarFromValue VAR_0x8004, SPECIES_SWELLOW
+    GoToIfEq VAR_RESULT, 8, Route213_HoneyTreeSpeciesReady
+    SetVarFromValue VAR_0x8004, SPECIES_FARFETCHD
+    Return
+
+Route213_BattleBlackout:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+Route213_PortalEnd:
+    ReleaseAll
+    End
+
+Route213_ShowGruntM:
+    GoToIfSet FLAG_TALKED_TO_PASTORIA_CITY_GRUNT_M, Route213_CheckShowGruntM
     End
 
 Route213_GruntMEastLeaveWest:
@@ -114,6 +222,30 @@ Route213_GruntMEastLeaveWest:
     ApplyMovement LOCALID_GRUNT_M, Route213_Movement_GruntMEastLeaveWest
     WaitMovement
     GoTo Route213_Looker
+
+Route213_GruntMEastLeaveNorthSouthEast:
+    ApplyMovement LOCALID_PLAYER, Route213_Movement_PlayerWatchGruntMEastLeave
+    ApplyMovement LOCALID_GRUNT_M, Route213_Movement_GruntMEastLeaveNorthSouthEast
+    WaitMovement
+    GoTo Route213_Looker
+
+Route213_MoveGruntMEast:
+    SetFlag FLAG_TALKED_TO_ROUTE_213_GRUNT_M
+    RemoveObject LOCALID_GRUNT_M
+    SetObjectEventPos LOCALID_GRUNT_M, 0x02AB, 0x0341
+    SetObjectEventDir LOCALID_GRUNT_M, DIR_EAST
+    SetObjectEventMovementType LOCALID_GRUNT_M, MOVEMENT_TYPE_LOOK_EAST
+    ClearFlag FLAG_HIDE_ROUTE_213_GRUNT_M
+    AddObject LOCALID_GRUNT_M
+    ReleaseAll
+    End
+
+Route213_HoneyTreeSpeciesReady:
+    Return
+
+Route213_CheckShowGruntM:
+    CallIfUnset FLAG_TALKED_TO_ROUTE_213_GRUNT_M, Route213_SetGruntMPositionNearPastoria
+    ClearFlag FLAG_HIDE_ROUTE_213_GRUNT_M
     End
 
 Route213_Looker:
@@ -123,7 +255,7 @@ Route213_Looker:
     AddObject LOCALID_LOOKER
     CallCommonScript CommonScript_SetLookerBGM
     GetOverworldWeather VAR_RESULT
-    CallIfEq VAR_RESULT, OVERWORLD_WEATHER_RAINING, _0261
+    CallIfEq VAR_RESULT, 2, Route213_PlayRainSound
     CallIfEq VAR_0x8004, DIR_WEST, Route213_LookerEnterWest
     CallIfEq VAR_0x8004, DIR_EAST, Route213_LookerEnterEast
     CallIfEq VAR_0x8004, DIR_NORTH, Route213_LookerEnterNorth
@@ -141,13 +273,19 @@ Route213_Looker:
     RemoveObject LOCALID_LOOKER
     CallCommonScript CommonScript_FadeToDefaultMusic_4
     GetOverworldWeather VAR_RESULT
-    CallIfEq VAR_RESULT, OVERWORLD_WEATHER_RAINING, _0261
+    CallIfEq VAR_RESULT, 2, Route213_PlayRainSound
     ClearFlag FLAG_HIDE_GRAND_LAKE_ROUTE_213_LOBBY_LOOKER
     ClearFlag FLAG_HIDE_VALOR_LAKEFRONT_GRUNT_M
     ReleaseAll
     End
 
-_0261:
+Route213_SetGruntMPositionNearPastoria:
+    SetObjectEventPos LOCALID_GRUNT_M, 0x028E, 0x032C
+    SetObjectEventDir LOCALID_GRUNT_M, DIR_EAST
+    SetObjectEventMovementType LOCALID_GRUNT_M, MOVEMENT_TYPE_LOOK_EAST
+    Return
+
+Route213_PlayRainSound:
     PlaySE SEQ_SE_DP_T_AME_sseq
     Return
 
@@ -200,247 +338,106 @@ Route213_LookerLeaveSouth:
     Return
 
     .balign 4, 0
-Route213_Movement_LookerEnterEast:
-    WalkFastEast 10
-    WalkFastNorth 2
-    WalkOnSpotFastEast
-    EndMovement
 
-    .balign 4, 0
-Route213_Movement_LookerEnterWest:
-    WalkFastEast 10
-    WalkFastNorth 2
-    WalkFastEast 2
-    EndMovement
-
-    .balign 4, 0
-Route213_Movement_LookerEnterSouth:
-    WalkFastEast 10
-    WalkFastNorth 3
-    WalkFastEast
-    EndMovement
-
-    .balign 4, 0
-Route213_Movement_LookerEnterNorth:
-    WalkFastEast 10
-    WalkFastNorth
-    WalkFastEast
-    EndMovement
-
-    .balign 4, 0
-Route213_Movement_LookerWalkOnSpotSouth:
-    WalkOnSpotFastSouth
-    EndMovement
-
-    .balign 4, 0
-Route213_Movement_LookerLeaveEast:
-    WalkFastNorth
-    WalkFastEast 10
-    EndMovement
-
-    .balign 4, 0
-Route213_Movement_LookerLeaveWest:
-    WalkFastNorth
-    WalkFastEast 10
-    EndMovement
-
-    .balign 4, 0
-Route213_Movement_LookerLeaveSouth:
-    WalkFastSouth
-    WalkFastEast 4
-    WalkFastNorth
-    WalkFastEast 6
-    EndMovement
-
-    .balign 4, 0
-Route213_Movement_LookerLeaveNorth:
-    WalkFastNorth 2
-    WalkFastEast 10
-    EndMovement
-
-    .balign 4, 0
 Route213_Movement_GruntMExclamationMark:
     EmoteExclamationMark
     EndMovement
 
-    .balign 4, 0
-Route213_Movement_GruntMLeaveNorthSouthEast:
-    WalkFastEast 10
+Route213_Movement_Fisherman2WalkOnSpotSouth:
+    WalkOnSpotNormalSouth
     EndMovement
 
-    .balign 4, 0
 Route213_Movement_GruntMLeaveWest:
     WalkFastSouth 2
     WalkFastEast 9
     EndMovement
 
-    .balign 4, 0
+Route213_Movement_WatchGruntMLeave:
+    Delay8
+    WalkOnSpotNormalEast
+    EndMovement
+
+Route213_Movement_GruntMLeaveNorthSouthEast:
+    WalkFastEast 10
+    EndMovement
+
+Route213_Movement_PlayerWatchGruntMEastLeave:
+    Delay8
+    FaceEast
+    EndMovement
+
+Route213_Movement_GruntMEastLeaveWest:
+    WalkFastNorth
+    WalkFastEast 10
+    EndMovement
+
 Route213_Movement_GruntMEastLeaveNorthSouthEast:
     WalkFastEast 4
     WalkFastNorth
     WalkFastEast 6
     EndMovement
 
-    .balign 4, 0
-Route213_Movement_GruntMEastLeaveWest:
-    WalkFastNorth
+Route213_Movement_LookerWalkOnSpotSouth:
+    WalkOnSpotFastSouth
+    EndMovement
+
+Route213_Movement_LookerEnterWest:
     WalkFastEast 10
+    WalkFastNorth 2
+    WalkFastEast 2
     EndMovement
 
-    .balign 4, 0
-Route213_Movement_PlayerWatchGruntMEastLeave:
-    Delay8
-    FaceEast
-    EndMovement
-
-    .balign 4, 0
 Route213_Movement_PlayerWatchLookerEnterNorthWestEast:
     Delay4 10
     WalkOnSpotNormalWest
     EndMovement
 
-    .balign 4, 0
+Route213_Movement_LookerEnterEast:
+    WalkFastEast 10
+    WalkFastNorth 2
+    WalkOnSpotFastEast
+    EndMovement
+
+Route213_Movement_LookerEnterNorth:
+    WalkFastEast 10
+    WalkFastNorth
+    WalkFastEast
+    EndMovement
+
+Route213_Movement_LookerEnterSouth:
+    WalkFastEast 10
+    WalkFastNorth 3
+    WalkFastEast
+    EndMovement
+
 Route213_Movement_PlayerWatchLookerEnterSouth:
     Delay4 11
     WalkOnSpotNormalWest
     EndMovement
 
-    .balign 4, 0
+Route213_Movement_LookerLeaveWest:
+    WalkFastNorth
+    WalkFastEast 10
+    EndMovement
+
 Route213_Movement_PlayerWatchLookerLeave:
     Delay4 3
     WalkOnSpotNormalEast
     EndMovement
 
-    .balign 4, 0
-Route213_Movement_WatchGruntMLeave:
-    Delay8
-    WalkOnSpotNormalEast
+Route213_Movement_LookerLeaveEast:
+    WalkFastNorth
+    WalkFastEast 10
     EndMovement
 
-Route213_Beauty:
-    NPCMessage Route213_Text_RatherPoolThanSea
-    End
+Route213_Movement_LookerLeaveNorth:
+    WalkFastNorth 2
+    WalkFastEast 10
+    EndMovement
 
-Route213_Collector:
-    NPCMessage Route213_Text_SomethingOnBigCliff
-    End
-
-Route213_Fisherman:
-    NPCMessage Route213_Text_TheresAFancyHotel
-    End
-
-Route213_Fisherman2:
-    NPCMessage Route213_Text_TheresAFancyHotel
-    End
-
-Route213_ArrowSignpostPastoriaCity:
-    ShowArrowSign Route213_Text_SignPastoriaCity
-    End
-
-Route213_SignboardHotelGrandLake:
-    ShowLandmarkSign Route213_Text_SignHotelGrandLake
-    End
-
-Route213_SignboardDrFootstepsHouse:
-    ShowLandmarkSign Route213_Text_SignDrFootstepsHouse
-    End
-
-    .balign 4, 0
-
-RenegadeHoneyTree_route_213:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckItem ITEM_HONEY, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_213_NoHoney
-    Message Route213_Text_Imported_013
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, RenegadeHoneyTree_route_213_Cancel
-    RemoveItem ITEM_HONEY, 1, VAR_RESULT
-    Message Route213_Text_Imported_014
-    WaitButton
-    CloseMessage
-    WaitTime 30, VAR_RESULT
-    GetRandom VAR_RESULT, 10
-    SetVar VAR_0x8004, SPECIES_STARAVIA
-    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_route_213_Battle
-    SetVar VAR_0x8004, SPECIES_STARAVIA
-    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_route_213_Battle
-    SetVar VAR_0x8004, SPECIES_STARAVIA
-    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_route_213_Battle
-    SetVar VAR_0x8004, SPECIES_PIDGEOTTO
-    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_route_213_Battle
-    SetVar VAR_0x8004, SPECIES_PIDGEOTTO
-    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_route_213_Battle
-    SetVar VAR_0x8004, SPECIES_NOCTOWL
-    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_route_213_Battle
-    SetVar VAR_0x8004, SPECIES_NOCTOWL
-    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_route_213_Battle
-    SetVar VAR_0x8004, SPECIES_SWELLOW
-    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_route_213_Battle
-    SetVar VAR_0x8004, SPECIES_SWELLOW
-    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_route_213_Battle
-    SetVar VAR_0x8004, SPECIES_FARFETCHD
-RenegadeHoneyTree_route_213_Battle:
-    PlayCry VAR_0x8004
-    WaitCry
-    StartLegendaryBattle VAR_0x8004, 33
-    ClearFlag 0x008E
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_route_213_Blackout
-    ReleaseAll
-    End
-RenegadeHoneyTree_route_213_NoHoney:
-    Message Route213_Text_Imported_015
-    WaitButton
-RenegadeHoneyTree_route_213_Cancel:
-    CloseMessage
-    ReleaseAll
-    End
-RenegadeHoneyTree_route_213_Blackout:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-Route213_SuicunePortal:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    BufferPlayerName 0
-    Message Route213_Text_Imported_017
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, Route213_SuicunePortalCancel
-    FadeOutBGM 0, 10
-    Message Route213_Text_Imported_018
-    CloseMessage
-    WaitTime 30, VAR_RESULT
-    PlayCry SPECIES_SUICUNE
-    Message Route213_Text_Imported_016
-    WaitCry
-    CloseMessage
-    StartLegendaryBattle SPECIES_SUICUNE, 60
-    ClearFlag 0x008E
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Route213_SuicunePortalBlackout
-    CheckDidNotCapture VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, Route213_SuicunePortalEnd
-    FadeScreen 6, 3, 0, 32767
-    WaitFadeScreen
-    RemoveObject LOCALID_SUICUNE_PORTAL
-    SetFlag FLAG_UNK_0x0A2E
-    FadeScreen 6, 3, 1, 32767
-    WaitFadeScreen
-    Message Route213_Text_Imported_019
-    WaitButton
-    CloseMessage
-Route213_SuicunePortalEnd:
-    ReleaseAll
-    End
-
-Route213_SuicunePortalCancel:
-    CloseMessage
-    ReleaseAll
-    End
-
-Route213_SuicunePortalBlackout:
-    BlackOutFromBattle
-    ReleaseAll
-    End
+Route213_Movement_LookerLeaveSouth:
+    WalkFastSouth
+    WalkFastEast 4
+    WalkFastNorth
+    WalkFastEast 6
+    EndMovement

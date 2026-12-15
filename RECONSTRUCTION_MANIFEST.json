@@ -34,37 +34,34 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "6e9669d5e0d5b13b85d46feae40a1431c70597d7",
-      "build": "Last successful full ROM build predates the Lake Verity script-only batch; script NARC built successfully after it."
+      "sha1": "a208d38870305683c0a3cb8943ac9859c5c7e558",
+      "build": "Full ROM build succeeded using the Metrowerks SDK under QEMU."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
-    "status": "snowpoint_city_script_member_exact; script_archive_build_success; full_rom_rebuild_blocked_by_mwccarm_sigsys; runtime_and_save_validation_pending",
-    "source": "res/field/maps/snowpoint_city/scripts.s",
+    "status": "route213_script_member_exact; full_rom_build_success_with_qemu; runtime_and_save_validation_pending",
+    "source": "res/field/maps/route_213/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Script members 119 (Contest Hall Lobby), 174 (Snowpoint City), 277 (Floaroma Meadow), 352 (Lake Verity), 392, 394, and 396 (Regi ruins) match their target payloads byte-for-byte; the script NARC builds successfully. The full ROM build stops at mwccarm error 287/SIGSYS on src_rtc.c and src_string_template.c; runtime and save validation remain pending.",
+    "build_result": "Full ROM build succeeded with the Metrowerks SDK under QEMU. Route 213 script member 459 matches the reference byte for byte.",
     "latest_measured_payload_identity": {
-      "matched_members": 6459,
+      "matched_members": 6460,
       "comparable_members": 6492,
-      "percent": 99.49,
-      "matched_script_members": 182,
+      "percent": 99.51,
+      "matched_script_members": 183,
       "comparable_script_members": 215,
-      "script_percent": 84.65,
-      "mismatched_changed_narc_members": 33,
+      "script_percent": 85.12,
+      "mismatched_changed_narc_members": 32,
       "note": "Scoped byte identity among comparable changed NARC payloads and changed script members; not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-snowpoint-v11.json",
-      ".toolchain/tmp/narc-coverage-snowpoint-v11.json",
-      ".toolchain/tmp/script-audit-contest-final.json",
-      ".toolchain/tmp/script-audit-regi-expanded.json",
-      ".toolchain/tmp/script-audit-floaroma-movement-order.json",
-      ".toolchain/tmp/script-audit-lake-verity-order3.json"
+      ".toolchain/tmp/script-audit-route213-final.json",
+      ".toolchain/tmp/narc-coverage-route213-fullrom.json",
+      ".toolchain/tmp/target-vs-current-fullrom-route213.json"
     ],
-    "last_successful_full_rom_sha1": "6e9669d5e0d5b13b85d46feae40a1431c70597d7",
-    "full_rom_sha1_current_source": null,
-    "full_rom_rebuild_blocker": "Bundled CodeWarrior mwccarm exits with error code 287 / SIGSYS while compiling src_rtc.c and src_string_template.c."
+    "last_successful_full_rom_sha1": "a208d38870305683c0a3cb8943ac9859c5c7e558",
+    "full_rom_sha1_current_source": "a208d38870305683c0a3cb8943ac9859c5c7e558",
+    "full_rom_rebuild_blocker": null
   },
   "categories": [
     {
@@ -5940,6 +5937,34 @@
     "exact_changed_script_percent": 84.65,
     "script_audit": ".toolchain/tmp/script-audit-snowpoint-v11.json",
     "narc_audit": ".toolchain/tmp/narc-coverage-snowpoint-v11.json",
+    "runtime_tested": false,
+    "save_compatibility_tested": false
+  },
+  "latest_route213_batch": {
+    "date": "2026-12-15",
+    "source_file": "res/field/maps/route_213/scripts.s",
+    "script_archive_member": 459,
+    "target_member_bytes": 1684,
+    "rebuilt_member_bytes": 1684,
+    "differing_bytes": 0,
+    "member_payload_byte_identical": true,
+    "target_entry_offsets_match": true,
+    "script_archive_build": true,
+    "full_rom_build": true,
+    "full_rom_sha1": "a208d38870305683c0a3cb8943ac9859c5c7e558",
+    "build_tool": "Metrowerks SDK 2.0/sp2p2 under QEMU",
+    "changed_narc_identity": {
+      "comparable_members": 6492,
+      "matched_members": 6460,
+      "mismatched_members": 32,
+      "percent": 99.51
+    },
+    "exact_changed_script_members": 183,
+    "comparable_changed_script_members": 215,
+    "exact_changed_script_percent": 85.12,
+    "script_audit": ".toolchain/tmp/script-audit-route213-final.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-route213-fullrom.json",
+    "rom_audit": ".toolchain/tmp/target-vs-current-fullrom-route213.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
   }

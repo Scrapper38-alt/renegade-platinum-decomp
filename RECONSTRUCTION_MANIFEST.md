@@ -1436,3 +1436,9 @@ Der zuvor rekonstruierte Palmer-Kampfhandler gehörte nicht zum Ziel-Scriptmembe
 ## Snowpoint City: Scriptmember bytegenau rekonstruiert (2026-12-15)
 
 Member 174 stimmt **1.640/1.640 Byte** mit der Renegade-Referenz überein; alle 21 Einstiegsoffsets passen. Script-NARC-Build erfolgreich. Gemessene Byteidentität: **182/215 geänderte Scripts (84,65 %)** und **6.459/6.492 vergleichbare geänderte NARC-Payloads (99,49 %)**. Das sind Payload-Bytequoten, keine globale Umsetzungsquote oder ROM-Gleichheit. Kein Voll-ROM-Build oder Laufzeittest in diesem Batch; der dokumentierte `mwccarm`-SIGSYS-Fehler und die offenen Laufzeit-/Save-Tests bleiben bestehen. Audits: `.toolchain/tmp/script-audit-snowpoint-v11.json` und `.toolchain/tmp/narc-coverage-snowpoint-v11.json`.
+
+## Route 213 und Vollbuild (2026-12-15)
+
+Scriptmember 459 stimmt **1.684/1.684 Byte** mit der Referenz überein. Alle zehn Einstiegsoffsets passen. Ereignisse und Bewegungen liegen in nativen Makros vor. Der Script-Konverter wurde für diesen Member durch einen bytegenauen Rückbau geprüft.
+
+Der Voll-ROM-Build unter QEMU erzeugte ROM-SHA-1 `a208d38870305683c0a3cb8943ac9859c5c7e558`. Der Vergleich der gebauten ROM ergibt **183/215 geänderte Scripts (85,12 %)** und **6.460/6.492 vergleichbare geänderte NARC-Payloads (99,51 %)**. Die Quoten gelten für die geprüften Payloads. Laufzeit und Save-Kompatibilität bleiben offen. ARM9 und Overlays weichen weiterhin ab.

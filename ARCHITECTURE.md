@@ -19,3 +19,16 @@ This checkout is the `pret/pokeplatinum` decompilation at commit `79f40c44924565
 ## Build environment
 
 The repository build was verified against its published US Rev 1 checksum using a task-local Fedora toolchain unpacked under `.toolchain/` because system package installation is unavailable in this container. The clean Rev 0 input and patched reference must remain outside source control. For standard development environments, follow upstream `INSTALL.md`; build Rev 0 with `ROM_REVISION=0 make`.
+
+
+For environments that cannot execute the native i386 tools, `meson/cross_qemu.ini`
+uses `tools/renegade/mw_qemu.py` to run the same SDK compiler, assembler and
+linker under QEMU. The runner reads the SDK version mappings from
+`tools/metroskrew` and supplies the SDK include and library paths. Configure
+`MW_QEMU` and `MW_SYSROOT` as described in README.md.
+
+`tools/renegade/reconstruct_field_script.py` translates supported fixed width
+commands and movement actions into editable native macros. Build and compare
+the resulting archive member against the reference before accepting a
+reconstruction. Scripts with embedded data or unsupported commands require
+manual work.

@@ -2332,3 +2332,12 @@ Der zuvor rekonstruierte Palmer-Kampfhandler gehörte nicht zum Ziel-Scriptmembe
 - Script-NARC-Build erfolgreich. Die gemessene Byteidentität liegt jetzt bei **182/215 geänderten Scripts (84,65 %)** und **6.459/6.492 vergleichbaren geänderten NARC-Payloads (99,49 %)**. Das sind Payload-Bytequoten, keine Gesamtumsetzungsquote oder ROM-Gleichheit.
 - In diesem Batch kein Voll-ROM-Build und kein Laufzeittest. Der zuletzt dokumentierte Voll-ROM-Build scheitert weiterhin an `mwccarm`/SIGSYS in `src_rtc.c` und `src_string_template.c`; Laufzeit und Save-Kompatibilität sind offen.
 - Audits: `.toolchain/tmp/script-audit-snowpoint-v11.json` und `.toolchain/tmp/narc-coverage-snowpoint-v11.json`.
+
+## Route 213: Script und Vollbuild (2026-12-15)
+
+- Scriptmember 459 stimmt nach Übertragung der Ereignisse und Bewegungen in native Makros **1.684/1.684 Byte** mit der Referenz überein. Alle zehn Einstiegsoffsets passen. Die referenzseitig enthaltenen ungenutzten Blöcke bleiben erhalten.
+- Der Script-NARC-Build und der Voll-ROM-Build waren erfolgreich. Der Vollbuild lief mit dem SDK-Compiler unter QEMU, nachdem die native Ausführung mit SIGSYS abgebrochen war. ROM-SHA-1 ~BT~a208d38870305683c0a3cb8943ac9859c5c7e558~BT~.
+- Der Vergleich der gebauten ROM ergibt **183/215 geänderte Scripts (85,12 %)** und **6.460/6.492 vergleichbare geänderte NARC-Payloads (99,51 %)**. 32 ungültige Zielindizes sind ausgeschlossen. Die Quoten messen Byteidentität der geprüften Payloads.
+- Der ROM-Vergleich meldet weiterhin 20 geänderte benannte Pfade und 304 geänderte FAT-Einträge. ARM7 stimmt überein, ARM9 und Overlays weichen ab. Zielheader ist Rev 1, Buildheader Rev 0. Laufzeit und Save-Kompatibilität bleiben ungeprüft.
+- Der neue Script-Konverter wurde für Route 213 durch einen bytegenauen Rückbau geprüft. Er unterstützt zusammenhängende feste Befehle und Bewegungsaktionen. Der optionale QEMU-Cross-Build wurde eingerichtet und mit dem RTC-Objekt geprüft.
+- Audits liegen unter ~BT~.toolchain/tmp/script-audit-route213-final.json~BT~, ~BT~.toolchain/tmp/narc-coverage-route213-fullrom.json~BT~ und ~BT~.toolchain/tmp/target-vs-current-fullrom-route213.json~BT~.

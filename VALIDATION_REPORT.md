@@ -1592,3 +1592,11 @@ Der zuvor rekonstruierte Palmer-Kampfhandler gehörte nicht zum Ziel-Scriptmembe
 ## Snowpoint City: Scriptmember bytegenau rekonstruiert (2026-12-15)
 
 Member 174 stimmt **1.640/1.640 Byte** mit dem Ziel überein, und alle 21 Einstiegsoffsets stimmen. Der Script-NARC-Build war erfolgreich. Der aktuelle Audit zählt **182/215 geänderte Scripts (84,65 %)** sowie **6.459/6.492 vergleichbare geänderte NARC-Payloads (99,49 %)** als byteidentisch. Diese Kennzahlen beschreiben nur die geprüften Payloads, nicht die Gesamtumsetzung oder ROM-Gleichheit. Voll-ROM-Build, Laufzeit- und Save-Kompatibilität wurden in diesem Batch nicht ausgeführt. Audits: `.toolchain/tmp/script-audit-snowpoint-v11.json` und `.toolchain/tmp/narc-coverage-snowpoint-v11.json`.
+
+## Route 213 und Vollbuild (2026-12-15)
+
+Scriptmember 459 stimmt **1.684/1.684 Byte** mit dem Ziel überein. Alle zehn Einstiegsoffsets stimmen. Der Script-Konverter erzeugte beim Rückbau denselben Member. Der Vollbuild mit dem Metrowerks-SDK unter QEMU war erfolgreich. ROM-SHA-1 `a208d38870305683c0a3cb8943ac9859c5c7e558`.
+
+Der Audit der gebauten ROM zählt **183/215 geänderte Scripts (85,12 %)** und **6.460/6.492 vergleichbare geänderte NARC-Payloads (99,51 %)**. 32 ungültige Zielindizes sind ausgeschlossen. Der ROM-Vergleich meldet 20 geänderte benannte Pfade und 304 geänderte FAT-Einträge. ARM7 stimmt überein, ARM9 und Overlays weichen ab. Laufzeit- und Speicherstandtests fehlen.
+
+Audits liegen unter `.toolchain/tmp/script-audit-route213-final.json`, `.toolchain/tmp/narc-coverage-route213-fullrom.json` und `.toolchain/tmp/target-vs-current-fullrom-route213.json`.

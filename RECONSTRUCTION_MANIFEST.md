@@ -1,3 +1,9 @@
+## Weitere Helfer der Kampfroutinen (2026-12-15)
+
+Von den 22 weiteren Zielpaaren wurden **21/22 (95,45 %)** bis zu den Routinenkörpern verglichen. Sie umfassen 1.366 Bytes und 52 Aufrufstellen. Die Prüfung berücksichtigt verschobene Tabellenzeiger und vergleicht alle 195 NARC-Pfadzeichenfolgen sowie die Item-Archiv-ID-Tabelle. Beim Kommunikationszustand wird der verschobene RAM-Zeiger auf seinen gültigen Adressbereich geprüft.
+
+Offen bleibt die gesonderte Prüfung von `ErrorMessageReset_PrintErrorAndReset` mit seinen Konfigurationszeigern. Auch die tieferen Aufrufziele und die vollständige Kampflaufzeit sind nicht vollständig geprüft. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Direkte Helfer des Kampfbestands (2026-12-15)
 
 Der Vergleich verfolgt jetzt die **32/32 direkten externen Zielpaare (100 % dieses Bestands)** bis zu ihren Routinenkörpern. Dabei wurden 4.560 Bytes verglichen. Verschobene Zeiger auf die Typen-, Heilblock- und Schwerkrafttabellen sowie auf den Rückruf zur Typabfrage werden gesondert geprüft.

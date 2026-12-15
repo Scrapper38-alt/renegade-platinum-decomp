@@ -188,13 +188,78 @@ def verify(build_path, reference_path, elf, nm):
                 further[dest] = bc[pos]
         external_bytes += size
 
+    # Follow the next layer. The error-reset screen contains a separate
+    # pointer-rich configuration and is reported as unverified here.
+    nested_bytes = nested_calls = 0
+    unverified = []
+    next_pairs = {**all_pairs, **further}
+    for address, ref in further.items():
+        candidates = reverse.get(address, [])
+        require(bool(candidates), "nested symbol " + hex(address))
+        name, size = max(candidates, key=lambda pair: pair[1])
+        if name == "ErrorMessageReset_PrintErrorAndReset":
+            unverified.append(name)
+            continue
+        if build_base <= address < build_base + len(build_arm9):
+            x, y = address - build_base, ref - target_base
+            require(y >= 0 and x + size <= len(build_arm9) and y + size <= len(target_arm9),
+                    name + " ARM9 range")
+            a, b = bytearray(build_arm9[x:x + size]), bytearray(target_arm9[y:y + size])
+        else:
+            a, b = extract(build, address, size), extract(target, ref, size)
+        original_a, original_b = bytes(a), bytes(b)
+        narc_offsets = {"NARC_ReadFromMemberByIndexPair": 0x18,
+                        "NARC_GetMemberSizeByIndexPair": 0xc8, "NARC_ctor": 0x80}
+        if name in narc_offsets:
+            pos = narc_offsets[name]
+            ta, tb = struct.unpack_from("<I", a, pos)[0], struct.unpack_from("<I", b, pos)[0]
+            table, length = syms["sNarcPaths"]
+            require(ta == table and length % 4 == 0, "NARC path pointer")
+            xa, xb = ta - build_base, tb - target_base
+            require(xa >= 0 and xb >= 0 and xa + length <= len(build_arm9)
+                    and xb + length <= len(target_arm9), "NARC path table range")
+            for pa, pb in zip(struct.iter_unpack("<I", build_arm9[xa:xa + length]),
+                              struct.iter_unpack("<I", target_arm9[xb:xb + length])):
+                ia, ib = pa[0] - build_base, pb[0] - target_base
+                require(ia >= 0 and ib >= 0, "NARC path string range")
+                ea = build_arm9.find(b"\0", ia, ia + 512)
+                eb = target_arm9.find(b"\0", ib, ib + 512)
+                require(ea >= 0 and eb >= 0 and build_arm9[ia:ea] == target_arm9[ib:eb], "NARC path string")
+            a[pos:pos + 4] = b[pos:pos + 4] = bytes(4)
+        if name == "CommManager_IsInitialized":
+            pa, pb = struct.unpack_from("<I", a, 0x10)[0], struct.unpack_from("<I", b, 0x10)[0]
+            require(pa == syms["sCommMan"][0] and 0x02000000 <= pb < 0x02400000, "communication state pointer")
+            a[0x10:0x14] = b[0x10:0x14] = bytes(4)
+        if name == "Item_FileID":
+            table, length = syms["sItemArchiveIDs"]
+            table_ref = struct.unpack_from("<I", b, 0x7c)[0]
+            for pos, delta in ((0x7c, 0), (0x88, 2), (0x90, 4), (0x94, 6)):
+                require(struct.unpack_from("<I", a, pos)[0] == table + delta
+                        and struct.unpack_from("<I", b, pos)[0] == table_ref + delta, "item table pointer")
+                a[pos:pos + 4] = b[pos:pos + 4] = bytes(4)
+            x, y = table - build_base, table_ref - target_base
+            require(x >= 0 and y >= 0 and build_arm9[x:x + length] == target_arm9[y:y + length]
+                    and len(target_arm9[y:y + length]) == length, "item archive IDs")
+        require(normalize_thumb_calls(a) == normalize_thumb_calls(b), name + " nested instructions")
+        ac, bc = dict(thumb_call_targets(original_a, address)), dict(thumb_call_targets(original_b, ref))
+        require(ac.keys() == bc.keys(), name + " nested call sites")
+        for pos, destination in ac.items():
+            nested_calls += 1
+            if destination in next_pairs:
+                require(next_pairs[destination] == bc[pos], name + " nested target")
+            else:
+                next_pairs[destination] = bc[pos]
+        nested_bytes += size
+
     return {"routines": len(entries), "routine_bytes": sum(e[2] for e in entries.values()),
             "relocated_pointer_bytes": 4 * sum(e[5] for e in entries.values()),
             "call_sites": total_calls, "calls_to_inventory": mapped_calls,
             "external_target_pairs": len(external), "external_body_bytes": external_bytes,
-            "external_call_sites": external_sites, "further_target_pairs": len(further), "names": list(entries),
+            "external_call_sites": external_sites, "further_target_pairs": len(further),
+            "nested_helpers_compared": len(further) - len(unverified), "nested_helper_bytes": nested_bytes,
+            "nested_call_sites": nested_calls, "unverified_nested_helpers": unverified, "names": list(entries),
             "scope": "Selected battle routines and their direct external helper bodies. "
-                     "Further nested targets and runtime behavior are not fully verified."}
+                     "Selected nested helpers are compared; remaining targets and runtime behavior are unverified."}
 
 
 def main():

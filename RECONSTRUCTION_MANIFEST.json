@@ -6459,5 +6459,15 @@
     "player_info_checked": true,
     "pc_occupied_test": "diagnostic_fixture_loaded_and_normal_save_rewritten",
     "pc_block_rewrite_verified": false
+  },
+  "latest_gts_audit": {
+    "date": "2026-12-15",
+    "selected_engine_checks_passed": 53,
+    "selected_engine_checks_total": 53,
+    "routine_bytes": 112,
+    "call_targets_checked": 5,
+    "online_runtime_tested": false,
+    "rom_changed": false,
+    "report": ".toolchain/tmp/engine-gts-calls.json"
   }
 }

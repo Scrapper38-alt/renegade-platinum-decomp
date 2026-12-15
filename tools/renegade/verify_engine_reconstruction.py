@@ -210,7 +210,29 @@ def main():
         "rebuilt_intro_eevee_cry_immediate": bytes.fromhex("8520") in cry,
         "target_gts_level_arguments": level_arguments in target_gts,
         "rebuilt_gts_level_arguments": level_arguments in gts,
+        "gts_requirements_instructions_except_call_offsets": (
+            len(gts) == len(target_gts)
+            and normalize_thumb_calls(gts) == normalize_thumb_calls(target_gts)
+        ),
     }
+    # Resolve each call in the GTS requirements routine. The overlay has a
+    # different load address in the reconstruction.
+    gts_address = symbol("GTSSearchListing_DrawRequirementsInfo")[0]
+    gts_calls = dict(thumb_call_targets(gts, gts_address))
+    target_gts_calls = dict(thumb_call_targets(target_gts, target[94][0] + 0x3270))
+    gts_call_symbols = {
+        0x0e: ("Window_FillTilemap", False),
+        0x22: ("GTSDeposit_DrawSpeciesText", True),
+        0x3c: ("GTSDeposit_DrawGenderText", True),
+        0x4a: ("GTS_FindLevelMessageIndex", True),
+        0x64: ("GTSDeposit_DrawLevelText", True),
+    }
+    gts_edges_match = set(gts_calls) == set(target_gts_calls) == set(gts_call_symbols)
+    for offset, (name, in_overlay) in gts_call_symbols.items():
+        address = symbol(name)[0]
+        expected = (target[94][0] + address - rebuilt[94][0]) if in_overlay else address
+        gts_edges_match &= gts_calls.get(offset) == address and target_gts_calls.get(offset) == expected
+    checks["gts_requirements_all_five_call_targets"] = gts_edges_match
     for name, (offset, size) in encounter_routines.items():
         code = function(6, name)
         reference = target[6][3][offset:offset + size]

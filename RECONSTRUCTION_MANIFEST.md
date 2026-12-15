@@ -1687,3 +1687,9 @@ Bei den Zweiblatt-Spielständen stimmen in beiden Richtungen **9/9 geprüfte Kat
 Für den Test wurde Chelast aus dem Zweiblatt-Team zusätzlich auf Platz 1 in Box 1 abgelegt. Die Referenz lud die Testkopie und speicherte erneut. Anschließend lud der Build diesen Spielstand und speicherte ebenfalls. Die Zähler des normalen Speicherblocks stiegen jeweils. In beiden Schritten stimmen **9/9 geprüfte Kategorien (100 %)** einschließlich des belegten PC-Platzes überein. Der Zähler des Boxblocks blieb unverändert. Das erneute Schreiben des Boxblocks und die Anzeige des Pokémon im PC wurden nicht geprüft.
 
 Die Testkopie und Emulatorausgaben bleiben lokal unter `.toolchain/tmp`. Die ROM blieb unverändert. Die Gesamtumsetzungsquote ist weiterhin offen.
+
+## GTS-Anzeige und Aufrufziele (2026-12-15)
+
+Der Engine-Audit vergleicht nun die vollständige Routine zur Anzeige der Suchanforderungen im GTS. Alle 112 Byte stimmen nach Normalisierung der relativen Aufrufadressen überein. Zusätzlich werden alle fünf direkten Aufrufziele gegen die zugeordneten Symbole geprüft. Der Engine-Audit besteht **53/53 ausgewählte Kontrollen (100 %)**. **18/18 Werkzeugtests** bestehen.
+
+Die ROM blieb unverändert. Ein GTS-Lauf mit einer Online-Suche wurde nicht ausgeführt. Die Gesamtumsetzungsquote bleibt offen.

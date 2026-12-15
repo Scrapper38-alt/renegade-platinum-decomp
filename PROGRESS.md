@@ -2787,3 +2787,12 @@ Der aktuelle, maschinenlesbare Stand steht am Anfang von `RECONSTRUCTION_MANIFES
 Die Messung bestätigt **53.269/53.269 gültige NARC-Member (100 %)**, **6.492/6.492 geänderte gültige Member (100 %)**, **215/215 geänderte Script-Member (100 %)** und **58/58 ausgewählte Engine-Kontrollen (100 %)**. 32 ungültige Zieleinträge sind ausgeschlossen. Die Gesamtumsetzungsquote bleibt unbekannt. Die ROMs unterscheiden sich weiterhin in ARM9 und Overlays.
 
 `tools/renegade/summarize_reconstruction.py` fasst die lokalen JSON-Berichte zusammen. Die Berichte müssen aus demselben Build stammen. Das Werkzeug berechnet die Prüfsumme der angegebenen ROM, prüft die Herkunft der einzelnen Berichte jedoch nicht automatisch.
+
+
+## GTS-Overlay 94 und verschobene Adressen (2026-12-15)
+
+Der Vergleich der sauberen ROM mit der Referenz zeigte im GTS-Overlay viele Rohbyte-Unterschiede. Der neue Audit ordnet die bekannten Änderungen nach Layoutverschiebung und Adresskodierung ein. Zwei entfernte Thumb-Halbwörter liegen bei der Levelanzeige und der Ausrichtung. Der Build verwendet dort bereits das aktuelle Fenster für den Text.
+
+Von 47.488 Byte werden 38.046 als gleiche Halbwörter, 8.468 als passende oder verschobene Aufrufe, 964 als verschobene Wörter, 6 als verschobene Literal-Ladevorgänge und 4 als entfernte Halbwörter klassifiziert. **47.488/47.488 Byte (100 %)** sind damit im Layoutvergleich eingeordnet. Vier zusätzliche Ausrichtungsbyte am Ziel werden separat geprüft.
+
+Das Werkzeug `tools/renegade/audit_gts_overlay_relocation.py` untersucht die bekannten Layoutpositionen dieser US-Referenz. Die Klassifikation arbeitet mit Byte- und Instruktionsmustern in gemischten Code- und Datenbereichen. Sie beweist keine vollständige semantische Gleichheit. Die eigentliche GTS-Anzeigeroutine und ihre fünf Aufrufziele werden im Engine-Audit gesondert geprüft. Die ROM blieb unverändert.

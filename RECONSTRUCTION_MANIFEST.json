@@ -6821,5 +6821,16 @@
     "trainer_ai_damage_normalized_equal": true,
     "trainer_ai_call_targets_verified": false,
     "trainer_ai_runtime_tested": false
+  },
+  "latest_gts_overlay_layout_audit": {
+    "date": "2026-12-15",
+    "overlay": 94,
+    "clean_bytes": 47488,
+    "target_bytes": 47488,
+    "classified_clean_bytes": 47488,
+    "unexplained_halfwords": 0,
+    "target_padding_bytes_checked": 4,
+    "full_semantic_equivalence_verified": false,
+    "tool": "tools/renegade/audit_gts_overlay_relocation.py"
   }
 }

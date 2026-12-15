@@ -74,15 +74,41 @@ def main():
         actual = read(rebuilt, rebuilt_base, prizes + i * 4, "<HH")
         if expected != actual:
             prize_differences.append({"index": i, "target": expected, "rebuilt": actual})
+    common, common_size = symbol("PokeMartCommonItems")
+    if common_size % 4:
+        raise ValueError("Unexpected common item table size")
+    common_differences = []
+    for i in range(common_size // 4):
+        expected = read(target, target_base, target_base + 0xebafc + 4 * i, "<HH")
+        actual = read(rebuilt, rebuilt_base, common + 4 * i, "<HH")
+        if expected != actual:
+            common_differences.append({"index": i, "target": expected, "rebuilt": actual})
+    extra_stocks = {}
+    for name, count, target_offset in [
+        ("VeilstoneDeptStoreDecorationStocks", 2, 0x100af8),
+        ("SunyshoreMarketDailyStocks", 7, 0x100b00),
+    ]:
+        table, table_size = symbol(name)
+        if table_size != count * 4:
+            raise ValueError(f"Unexpected table size: {name}")
+        mismatches = []
+        for i in range(count):
+            expected = inventory(target, target_base, target_base + target_offset + 4 * i)
+            actual = inventory(rebuilt, rebuilt_base, table + 4 * i)
+            if expected != actual:
+                mismatches.append({"index": i, "target": expected, "rebuilt": actual})
+        extra_stocks[name] = {"total": count, "matching": count - len(mismatches),
+                              "mismatches": mismatches}
     report = {"shops": len(names), "matching_shops": len(names) - len(differences),
               "shop_mismatches": differences, "prizes": 19,
-              "matching_prizes": 19 - len(prize_differences), "prize_mismatches": prize_differences}
+              "matching_prizes": 19 - len(prize_differences), "prize_mismatches": prize_differences, "common_items": common_size // 4,
+              "common_item_mismatches": common_differences, "extra_stocks": extra_stocks}
     encoded = json.dumps(report, indent=2) + "\n"
     if args.output:
         args.output.write_text(encoded)
     else:
         print(encoded, end="")
-    if differences or prize_differences:
+    if differences or prize_differences or common_differences or any(x["mismatches"] for x in extra_stocks.values()):
         raise SystemExit(1)
 
 

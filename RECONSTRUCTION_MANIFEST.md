@@ -1511,3 +1511,8 @@ Die Eingabefolgen stehen in `tools/renegade/late_save_reference_inputs.json` und
 `verify_engine_reconstruction.py` bestätigt **8/8 ausgewählte Kontrollen (100 %)**. Die Prüfung umfasst die Feen-Attackenpalette, die Gehorsamsprüfung, Evoli in der Professor-Einleitung und die GTS-Levelanzeige. Ein Teil der Kontrollen prüft Referenzstellen, die übrigen prüfen die gebauten Symbole und Instruktionen. Daraus folgt keine vollständige Engine-Äquivalenz.
 
 Der zuvor beobachtete Unterschied im kleinen Kartenbereich stammt aus den wechselnden Bildern des Fernsehers. In zehn Aufnahmen zeigen Build und Referenz dieselben zwei beobachteten Bildzustände. Die Wechsel liegen teilweise zeitlich versetzt. `compare_frame_regions.py` vergleicht die Regionen anhand der PPM-Aufnahmen. Die Berichte liegen unter `.toolchain/tmp/engine-rebuilt-checks.json` und `.toolchain/tmp/tv-animation-comparison.json`.
+
+
+## Weitere Ladenprüfungen (2026-12-15)
+
+Der erweiterte Vergleich bestätigt **19/19 Standardartikel samt Abzeichenanforderung, 2/2 Deko-Sortimente und 7/7 Tageslisten**. Die Listen stimmen mit der Referenz überein. Das Prüfwerkzeug liest die Bestände über die jeweiligen Zeigertabellen. Der Bericht liegt unter `.toolchain/tmp/economy-extended.json`. Die Ladenabläufe wurden dabei nicht im Emulator ausgeführt.

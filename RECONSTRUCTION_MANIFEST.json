@@ -6207,7 +6207,10 @@
     "game_corner_prizes_exact": 19,
     "audit": "tools/renegade/verify_economy_tables.py",
     "rom_sha1": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
-    "runtime_verified": false
+    "runtime_verified": false,
+    "common_items_exact": 19,
+    "decoration_stocks_exact": 2,
+    "daily_stocks_exact": 7
   },
   "latest_save_roundtrip_test": {
     "date": "2026-12-15",

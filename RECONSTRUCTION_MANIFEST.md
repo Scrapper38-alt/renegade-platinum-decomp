@@ -1693,3 +1693,9 @@ Die Testkopie und Emulatorausgaben bleiben lokal unter `.toolchain/tmp`. Die ROM
 Der Engine-Audit vergleicht nun die vollständige Routine zur Anzeige der Suchanforderungen im GTS. Alle 112 Byte stimmen nach Normalisierung der relativen Aufrufadressen überein. Zusätzlich werden alle fünf direkten Aufrufziele gegen die zugeordneten Symbole geprüft. Der Engine-Audit besteht **53/53 ausgewählte Kontrollen (100 %)**. **18/18 Werkzeugtests** bestehen.
 
 Die ROM blieb unverändert. Ein GTS-Lauf mit einer Online-Suche wurde nicht ausgeführt. Die Gesamtumsetzungsquote bleibt offen.
+
+## Evoli-Argumente in der Professor-Einleitung (2026-12-15)
+
+Der Audit prüft jetzt die Übergabe der Art-ID 133 an den jeweiligen Sprite- und Ruf-Aufruf. In der Referenz wird die ID über PC-relative Thumb-Ladevorgänge gelesen. Der Build lädt sie als unmittelbaren Wert in dasselbe Argumentregister. Beide Stellen enthalten danach einen direkten Aufruf.
+
+**55/55 ausgewählte Engine-Kontrollen (100 %)** und **19/19 Werkzeugtests** bestehen. Die ROM blieb unverändert. Die vollständige Einleitung mit allen Animationen wurde in diesem Schritt nicht erneut ausgeführt. Eine Gesamtumsetzungsquote bleibt offen.

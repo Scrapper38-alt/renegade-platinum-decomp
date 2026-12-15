@@ -43,6 +43,15 @@ def thumb_call_targets(code, base):
             pos += 2
 
 
+def thumb_literal_load(image, offset):
+    """Return the destination register and value of a Thumb PC-relative load."""
+    instruction = struct.unpack_from("<H", image, offset)[0]
+    if instruction & 0xf800 != 0x4800:
+        raise ValueError("Expected Thumb literal load")
+    literal = ((offset + 4) & ~3) + (instruction & 0xff) * 4
+    return (instruction >> 8) & 7, struct.unpack_from("<I", image, literal)[0]
+
+
 def normalize_arm_calls(code):
     """Mask ARM BL displacements, retaining the condition and link bits."""
     if len(code) % 4:
@@ -208,6 +217,18 @@ def main():
                                           for o in (0xf54, 0x1588)),
         "rebuilt_intro_eevee_sprite_immediate": bytes.fromhex("8521") in sprite[:64],
         "rebuilt_intro_eevee_cry_immediate": bytes.fromhex("8520") in cry,
+        "intro_sprite_species_argument": (
+            thumb_literal_load(target[73][3], 0xe0c) == (1, 133)
+            and sprite[0x10:0x12] == bytes.fromhex("8521")
+            and 0 in dict(thumb_call_targets(sprite[0x14:0x18], symbol("RowanIntro_LoadEeveeSprite")[0] + 0x14))
+            and 0 in dict(thumb_call_targets(target[73][3][0xe14:0xe18], target[73][0] + 0xe14))
+        ),
+        "intro_cry_species_argument": (
+            thumb_literal_load(target[73][3], 0x1572) == (0, 133)
+            and cry[0x2e6:0x2e8] == bytes.fromhex("8520")
+            and 0 in dict(thumb_call_targets(cry[0x2ea:0x2ee], symbol("RowanIntro_AnimateEevee")[0] + 0x2ea))
+            and 0 in dict(thumb_call_targets(target[73][3][0x1576:0x157a], target[73][0] + 0x1576))
+        ),
         "target_gts_level_arguments": level_arguments in target_gts,
         "rebuilt_gts_level_arguments": level_arguments in gts,
         "gts_requirements_instructions_except_call_offsets": (

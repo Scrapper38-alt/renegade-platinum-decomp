@@ -6469,5 +6469,14 @@
     "online_runtime_tested": false,
     "rom_changed": false,
     "report": ".toolchain/tmp/engine-gts-calls.json"
+  },
+  "latest_intro_argument_audit": {
+    "date": "2026-12-15",
+    "selected_engine_checks_passed": 55,
+    "selected_engine_checks_total": 55,
+    "tool_tests_passed": 19,
+    "species": 133,
+    "rom_changed": false,
+    "report": ".toolchain/tmp/engine-intro-arguments.json"
   }
 }

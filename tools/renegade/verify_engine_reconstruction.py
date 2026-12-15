@@ -64,6 +64,14 @@ def normalize_arm_calls(code):
     return bytes(result)
 
 
+def table_pointer_offsets(data, address):
+    """Find aligned literal pointers to the three columns of a byte table."""
+    return [(offset, value - address)
+            for offset in range(0, len(data) - 3, 4)
+            for (value,) in [struct.unpack_from("<I", data, offset)]
+            if address <= value <= address + 2]
+
+
 def arm9_image(path):
     rom = path.read_bytes()
     offset, _, base, size = struct.unpack_from("<4I", rom, 0x20)
@@ -145,6 +153,12 @@ def main():
     cry = function(73, "RowanIntro_AnimateEevee")
     gts = function(94, "GTSSearchListing_DrawRequirementsInfo")
     target_gts = target[94][3][0x3270:0x32e0]
+    type_table = function(16, "sTypeMatchupMultipliers")
+    target_type_offset = 0x19200
+    target_type_address = target[21][0] + target_type_offset
+    rebuilt_type_address = symbol("sTypeMatchupMultipliers")[0]
+    target_type_pointers = table_pointer_offsets(target[16][3], target_type_address)
+    rebuilt_type_pointers = table_pointer_offsets(rebuilt[16][3], rebuilt_type_address)
     level_arguments = bytes.fromhex("08200390281c311c")
     # Overlay 6 offsets in the US Complete reference. These routines cover
     # encounter selection and generation. Relative call targets are masked.
@@ -157,6 +171,20 @@ def main():
         "GetGrassEncounterRate": (0x400c, 10),
     }
     checks = {
+        "battle_type_table_all_330_entries": (
+            len(type_table) == 990
+            and type_table == target[21][3][target_type_offset:target_type_offset + 990]
+        ),
+        "target_battle_type_table_ten_pointer_sites": (
+            target_type_pointers == list(zip(
+                (0x19e60, 0x19e64, 0x1a18c, 0x1a2b4, 0x1a300,
+                 0x1a304, 0x1a780, 0x1a784, 0x1a788, 0x1a7d4),
+                (1, 2, 0, 0, 1, 2, 0, 1, 2, 0)))
+        ),
+        "rebuilt_battle_type_table_ten_pointer_columns": (
+            [column for _, column in rebuilt_type_pointers]
+            == [column for _, column in target_type_pointers]
+        ),
         # The final literal points into gSystem and relocates with the data.
         "rng_init_except_relocated_system_literal": (
             len(rng_init) == len(target_rng_init) == 68

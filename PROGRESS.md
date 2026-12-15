@@ -2723,3 +2723,10 @@ Eevee wurde in beiden ROMs mit einem Feuerstein zu Flamara entwickelt. Der Stein
 Die Testkopie setzt Eevee auf die erste Teamposition und fügt einen Feuerstein hinzu. Der Ablauf prüft die Anwendung aus dem Beutel. Weitere Entwicklungssteine und andere Methoden bleiben gesondert zu prüfen.
 
 `python3 tools/renegade/make_stone_evolution_fixture.py quelle.sav test.sav eingaben.json` erzeugt die lokale Testkopie und Eingaben. `python3 tools/renegade/verify_stone_evolution_saves.py test.sav build.sav referenz.sav` prüft die gespeicherten Ergebnisse. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.
+
+
+## Kampftypentabelle und Zeiger im kompilierten Code (2026-12-15)
+
+Der Engine-Audit vergleicht die vollständigen 330 Einträge der gebauten Kampftypentabelle direkt mit den 990 Byte am Ende des Referenz-Overlays 21. Alle Einträge stimmen überein. Im Build liegt die Tabelle im Battle-Overlay 16. Die zehn ausgerichteten Tabellenzeiger im Referenz-Battle-Overlay und im Build haben dieselbe Folge von Spaltenversätzen. Vier zeigen auf Spalte 0, drei auf Spalte 1 und drei auf Spalte 2.
+
+Der Audit besteht **58/58 ausgewählte Kontrollen (100 %)**. Die Zeigerprüfung erfasst die gefundenen Literalwerte. Sie prüft keine vollständige Zuordnung aller aufrufenden Routinen. **37/37 Werkzeugtests** bestehen. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.

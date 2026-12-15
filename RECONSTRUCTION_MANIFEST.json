@@ -6680,5 +6680,19 @@
     "fixture": "tools/renegade/make_stone_evolution_fixture.py",
     "verifier": "tools/renegade/verify_stone_evolution_saves.py",
     "rom_changed": false
+  },
+  "latest_battle_type_table_pointer_audit": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "table_entries_matched": 330,
+    "table_entries_compared": 330,
+    "reference_table_overlay": 21,
+    "build_table_overlay": 16,
+    "literal_pointer_columns_matched": 10,
+    "literal_pointer_columns_compared": 10,
+    "engine_checks_passed": 58,
+    "engine_checks_total": 58,
+    "scope": "Aligned table literals and complete table data, without full caller mapping",
+    "rom_changed": false
   }
 }

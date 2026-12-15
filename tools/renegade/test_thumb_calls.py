@@ -1,9 +1,15 @@
 import unittest
 
-from verify_engine_reconstruction import thumb_call_targets, thumb_literal_load
+from verify_engine_reconstruction import table_pointer_offsets, thumb_call_targets, thumb_literal_load
 
 
 class ThumbCallTests(unittest.TestCase):
+    def test_table_pointer_columns_and_alignment(self):
+        data = bytes.fromhex("00204002 01204002 02204002 03204002")
+        self.assertEqual(table_pointer_offsets(data, 0x02402000),
+                         [(0, 0), (4, 1), (8, 2)])
+        self.assertEqual(table_pointer_offsets(b"\x00" + data, 0x02402000), [])
+
     def test_forward_and_backward_calls(self):
         code = bytes.fromhex("00f000f8 fff7feff")
         self.assertEqual(list(thumb_call_targets(code, 0x02000000)),

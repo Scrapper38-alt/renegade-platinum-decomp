@@ -25,6 +25,18 @@ def normalize_thumb_calls(code):
     return bytes(result)
 
 
+def normalize_arm_calls(code):
+    """Mask ARM BL displacements, retaining the condition and link bits."""
+    if len(code) % 4:
+        raise ValueError("ARM code must contain whole words")
+    result = bytearray(code)
+    for pos in range(0, len(result), 4):
+        instruction = struct.unpack_from("<I", result, pos)[0]
+        if instruction & 0x0F000000 == 0x0B000000 and instruction >> 28 != 0xF:
+            struct.pack_into("<I", result, pos, instruction & 0xFF000000)
+    return bytes(result)
+
+
 def arm9_image(path):
     rom = path.read_bytes()
     offset, _, base, size = struct.unpack_from("<4I", rom, 0x20)
@@ -92,6 +104,8 @@ def main():
     target_conversion = target[16][3][0x844c:0x85c8]
     hidden_power_battle = function(16, "BtlCmd_CalcHiddenPowerParams")
     hidden_power_field = function(5, "CalcHiddenPowerTypeAndPower")
+    ai_move_type = function(18, "TrainerAI_MoveType")
+    ai_damage = function(18, "TrainerAI_CalcDamage")
     palette = function(11, "sMovePaletteFairy")
     obedience = function(16, "BattleControllerPlayer_CheckObedience")
     sprite = function(73, "RowanIntro_LoadEeveeSprite")
@@ -100,6 +114,16 @@ def main():
     target_gts = target[94][3][0x3270:0x32e0]
     level_arguments = bytes.fromhex("08200390281c311c")
     checks = {
+        "trainer_ai_move_type_except_arm_call_offsets": (
+            len(ai_move_type) == 376
+            and normalize_arm_calls(ai_move_type)
+            == normalize_arm_calls(target[18][3][0x3a7c:0x3a7c + 376])
+        ),
+        "trainer_ai_damage_except_arm_call_offsets": (
+            len(ai_damage) == 1016
+            and normalize_arm_calls(ai_damage)
+            == normalize_arm_calls(target[18][3][0x3684:0x3684 + 1016])
+        ),
         "hidden_power_battle_except_call_offsets": (
             len(hidden_power_battle) == 236
             and normalize_thumb_calls(hidden_power_battle)

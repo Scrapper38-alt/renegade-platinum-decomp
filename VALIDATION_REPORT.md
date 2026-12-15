@@ -1749,3 +1749,7 @@ Der Engine-Audit prüft zusätzlich den Thumb-Vergleich für den Shiny-Grenzwert
 Der Engine-Audit vergleicht nun auch die vollständigen kompilierten Kraftreserve-Routinen im Kampf und im Feld mit der Referenz. Nach Normalisierung relativer Thumb-Aufrufadressen stimmen 236/236 und 234/234 Bytes überein. Die Aufrufziele selbst sind durch diese Normalisierung nicht geprüft. Die Normalisierung erhält jetzt die Unterscheidung zwischen BL und BLX. Der Audit besteht 16/16 ausgewählte Kontrollen. Die ROM wurde durch diese Prüfwerkzeugänderung nicht verändert.
 
 Ein wiederholter melonDS-Startvergleich erfasst 16 Bilder zwischen Frame 2380 und 4850 einschließlich des Abschlussbilds. Einzelne Vollbilder stimmen überein, darunter Frame 3590 und 4820. Andere Bilder weichen ab. Die Ursache ist noch nicht eindeutig bestimmt. Aus diesen Bildern folgt keine vollständige Gleichheit der Startsequenz. Berichte liegen unter `.toolchain/tmp/engine-hidden-power.json` und `.toolchain/tmp/boot-repeat-comparison.json`. Kraftreserve wurde in dieser Prüfung nicht im Spiel ausgeführt.
+
+## Trainer-KI und Schadensberechnung (2026-12-15)
+
+Der Engine-Audit vergleicht nun auch die vollständigen ARM-Routinen für die Attackentyp-Auswahl und Schadensberechnung der Trainer-KI. Nach Normalisierung der relativen BL-Adressen stimmen 376/376 und 1.016/1.016 Byte überein. Die Aufrufziele selbst und das Verhalten im Kampf sind dadurch noch nicht geprüft. Der Audit besteht 18/18 ausgewählte Kontrollen. Die ROM bleibt unverändert. Bericht `.toolchain/tmp/engine-ai.json`.

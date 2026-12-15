@@ -2,7 +2,6 @@
 #include "res/text/bank/restaurant.h"
 #include "res/field/maps/locals/restaurant.h"
 
-
     ScriptEntry Restaurant_Waiter
     ScriptEntry Restaurant_OnTransition
     ScriptEntry Restaurant_OnFrame_Closed
@@ -26,144 +25,10 @@
     ScriptEntry Restaurant_BreederKaylee
     ScriptEntry Restaurant_Waiter2
     ScriptEntryEnd
-    End
+
 
 Restaurant_OnTransition:
-    SetFlag FLAG_FIRST_ARRIVAL_VALOR_LAKEFRONT_RESTAURANT
-    GetHour VAR_MAP_LOCAL_0x00
-    GoToIfLt VAR_MAP_LOCAL_0x00, 9, Restaurant_SetClosed
-    GoToIfGe VAR_MAP_LOCAL_0x00, 23, Restaurant_SetClosed
-    GoToIfUnset FLAG_DAILY_SET_RESTAURANT_TRAINERS, Restaurant_ResetTrainers
     End
-
-Restaurant_SetClosed:
-    SetFlag FLAG_HIDE_RESTAURANT_ISMAEL_HARLEY
-    SetFlag FLAG_HIDE_RESTAURANT_ROMAN_KYLIE
-    SetFlag FLAG_HIDE_RESTAURANT_LEONARDO_REBECCA
-    SetFlag FLAG_HIDE_RESTAURANT_EUGENE_ALISON
-    SetFlag FLAG_HIDE_RESTAURANT_ESTEBAN_MEREDITH
-    SetFlag FLAG_HIDE_RESTAURANT_EMANUEL_BLYTHE
-    SetFlag FLAG_HIDE_RESTAURANT_DARRYL_VALERIE
-    SetFlag FLAG_HIDE_RESTAURANT_KENDRICK_GABRIELLA
-    SetFlag FLAG_HIDE_RESTAURANT_EMILIO_KAYLEE
-    SetVar VAR_RESTAURANT_STATE, 1
-    End
-
-Restaurant_ResetTrainers:
-    SetFlag FLAG_HIDE_RESTAURANT_ISMAEL_HARLEY
-    SetFlag FLAG_HIDE_RESTAURANT_ROMAN_KYLIE
-    SetFlag FLAG_HIDE_RESTAURANT_LEONARDO_REBECCA
-    SetFlag FLAG_HIDE_RESTAURANT_EUGENE_ALISON
-    SetFlag FLAG_HIDE_RESTAURANT_ESTEBAN_MEREDITH
-    SetFlag FLAG_HIDE_RESTAURANT_EMANUEL_BLYTHE
-    SetFlag FLAG_HIDE_RESTAURANT_DARRYL_VALERIE
-    SetFlag FLAG_HIDE_RESTAURANT_KENDRICK_GABRIELLA
-    SetFlag FLAG_HIDE_RESTAURANT_EMILIO_KAYLEE
-    ClearTrainerFlag TRAINER_ARTIST_ISMAEL
-    ClearTrainerFlag TRAINER_BEAUTY_HARLEY
-    ClearTrainerFlag TRAINER_RICH_BOY_ROMAN
-    ClearTrainerFlag TRAINER_LADY_KYLIE
-    ClearTrainerFlag TRAINER_GENTLEMAN_LEONARDO
-    ClearTrainerFlag TRAINER_SOCIALITE_REBECCA
-    ClearTrainerFlag TRAINER_COLLECTOR_EUGENE
-    ClearTrainerFlag TRAINER_AROMA_LADY_ALISON
-    ClearTrainerFlag TRAINER_SCHOOL_KID_ESTEBAN
-    ClearTrainerFlag TRAINER_POKEFAN_MEREDITH
-    ClearTrainerFlag TRAINER_VETERAN_EMANUEL
-    ClearTrainerFlag TRAINER_LASS_BLYTHE
-    ClearTrainerFlag TRAINER_CAMERAMAN_DARRYL
-    ClearTrainerFlag TRAINER_REPORTER_VALERIE
-    ClearTrainerFlag TRAINER_PI_KENDRICK
-    ClearTrainerFlag TRAINER_BEAUTY_GABRIELLA
-    ClearTrainerFlag TRAINER_SCIENTIST_EMILIO
-    ClearTrainerFlag TRAINER_BREEDER_KAYLEE
-    SetVar VAR_RESTAURANT_STATE, 0
-    GetRandom VAR_MAP_LOCAL_0x01, 1
-    SetVar VAR_MAP_LOCAL_0x00, 5
-    SetVar VAR_MAP_LOCAL_0x0A, 10000
-Restaurant_InitTrainers:
-    GetRandom2 VAR_MAP_LOCAL_0x01, 9
-    CallIfEq VAR_MAP_LOCAL_0x01, 0, Restaurant_InitTrainersIsmaelHarley
-    CallIfEq VAR_MAP_LOCAL_0x01, 1, Restaurant_InitTrainersRomanKylie
-    CallIfEq VAR_MAP_LOCAL_0x01, 2, Restaurant_InitTrainersLeonardoRebecca
-    CallIfEq VAR_MAP_LOCAL_0x01, 3, Restaurant_InitTrainersEugeneAlison
-    CallIfEq VAR_MAP_LOCAL_0x01, 4, Restaurant_InitTrainersEstebanMeredith
-    CallIfEq VAR_MAP_LOCAL_0x01, 5, Restaurant_InitTrainersEmanuelBlythe
-    CallIfEq VAR_MAP_LOCAL_0x01, 6, Restaurant_InitTrainersDarrylValerie
-    CallIfEq VAR_MAP_LOCAL_0x01, 7, Restaurant_InitTrainersKendrickGabriella
-    CallIfEq VAR_MAP_LOCAL_0x01, 8, Restaurant_InitTrainersEmilioKaylee
-    SubVar VAR_MAP_LOCAL_0x0A, 1
-    GoToIfEq VAR_MAP_LOCAL_0x0A, 0, Restaurant_FinishedInitTrainers
-    GoToIfNe VAR_MAP_LOCAL_0x00, 0, Restaurant_InitTrainers
-Restaurant_FinishedInitTrainers:
-    SetFlag FLAG_DAILY_SET_RESTAURANT_TRAINERS
-    End
-
-Restaurant_InitTrainersIsmaelHarley:
-    GoToIfUnset FLAG_HIDE_RESTAURANT_ISMAEL_HARLEY, Restaurant_InitTrainersReturn
-    ClearFlag FLAG_HIDE_RESTAURANT_ISMAEL_HARLEY
-    GetRandom2 VAR_RESTAURANT_RANDOM_MESSAGE_ISMAEL_HARLEY, 3
-    SubVar VAR_MAP_LOCAL_0x00, 1
-    Return
-
-Restaurant_InitTrainersRomanKylie:
-    GoToIfUnset FLAG_HIDE_RESTAURANT_ROMAN_KYLIE, Restaurant_InitTrainersReturn
-    ClearFlag FLAG_HIDE_RESTAURANT_ROMAN_KYLIE
-    GetRandom2 VAR_RESTAURANT_RANDOM_MESSAGE_ROMAN_KYLIE, 3
-    SubVar VAR_MAP_LOCAL_0x00, 1
-    Return
-
-Restaurant_InitTrainersLeonardoRebecca:
-    GoToIfUnset FLAG_HIDE_RESTAURANT_LEONARDO_REBECCA, Restaurant_InitTrainersReturn
-    ClearFlag FLAG_HIDE_RESTAURANT_LEONARDO_REBECCA
-    GetRandom2 VAR_RESTAURANT_RANDOM_MESSAGE_LEONARDO_REBECCA, 3
-    SubVar VAR_MAP_LOCAL_0x00, 1
-    Return
-
-Restaurant_InitTrainersEugeneAlison:
-    GoToIfUnset FLAG_HIDE_RESTAURANT_EUGENE_ALISON, Restaurant_InitTrainersReturn
-    ClearFlag FLAG_HIDE_RESTAURANT_EUGENE_ALISON
-    GetRandom2 VAR_RESTAURANT_RANDOM_MESSAGE_EUGENE_ALISON, 3
-    SubVar VAR_MAP_LOCAL_0x00, 1
-    Return
-
-Restaurant_InitTrainersEstebanMeredith:
-    GoToIfUnset FLAG_HIDE_RESTAURANT_ESTEBAN_MEREDITH, Restaurant_InitTrainersReturn
-    ClearFlag FLAG_HIDE_RESTAURANT_ESTEBAN_MEREDITH
-    GetRandom2 VAR_RESTAURANT_RANDOM_MESSAGE_ESTEBAN_MEREDITH, 3
-    SubVar VAR_MAP_LOCAL_0x00, 1
-    Return
-
-Restaurant_InitTrainersEmanuelBlythe:
-    GoToIfUnset FLAG_HIDE_RESTAURANT_EMANUEL_BLYTHE, Restaurant_InitTrainersReturn
-    ClearFlag FLAG_HIDE_RESTAURANT_EMANUEL_BLYTHE
-    GetRandom2 VAR_RESTAURANT_RANDOM_MESSAGE_EMANUEL_BLYTHE, 3
-    SubVar VAR_MAP_LOCAL_0x00, 1
-    Return
-
-Restaurant_InitTrainersDarrylValerie:
-    GoToIfUnset FLAG_HIDE_RESTAURANT_DARRYL_VALERIE, Restaurant_InitTrainersReturn
-    ClearFlag FLAG_HIDE_RESTAURANT_DARRYL_VALERIE
-    GetRandom2 VAR_RESTAURANT_RANDOM_MESSAGE_DARRYL_VALERIE, 3
-    SubVar VAR_MAP_LOCAL_0x00, 1
-    Return
-
-Restaurant_InitTrainersKendrickGabriella:
-    GoToIfUnset FLAG_HIDE_RESTAURANT_KENDRICK_GABRIELLA, Restaurant_InitTrainersReturn
-    ClearFlag FLAG_HIDE_RESTAURANT_KENDRICK_GABRIELLA
-    GetRandom2 VAR_RESTAURANT_RANDOM_MESSAGE_KENDRICK_GABRIELLA, 3
-    SubVar VAR_MAP_LOCAL_0x00, 1
-    Return
-
-Restaurant_InitTrainersEmilioKaylee:
-    GoToIfUnset FLAG_HIDE_RESTAURANT_EMILIO_KAYLEE, Restaurant_InitTrainersReturn
-    ClearFlag FLAG_HIDE_RESTAURANT_EMILIO_KAYLEE
-    GetRandom2 VAR_RESTAURANT_RANDOM_MESSAGE_EMILIO_KAYLEE, 3
-    SubVar VAR_MAP_LOCAL_0x00, 1
-    Return
-
-Restaurant_InitTrainersReturn:
-    Return
 
 Restaurant_OnFrame_Closed:
     LockAll
@@ -173,10 +38,10 @@ Restaurant_OnFrame_Closed:
     Message Restaurant_Text_WeAreNowClosed
     CloseMessage
     ReleaseAll
-    FadeScreenOut
+    FadeScreen 6, 1, 0, 0
     WaitFadeScreen
-    Warp MAP_HEADER_VALOR_LAKEFRONT, 706, 791, DIR_SOUTH
-    FadeScreenIn
+    Warp 0x0150, 0x02C2, 0x0317, 1
+    FadeScreen 6, 1, 1, 0
     WaitFadeScreen
     End
 
@@ -184,116 +49,285 @@ Restaurant_Waiter:
     NPCMessage Restaurant_Text_PartakeInBattles
     End
 
-Restaurant_Waiter2:
-    NPCMessage Restaurant_Text_PartakeInBattles
-    End
-
 Restaurant_ArtistIsmael:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
-    CheckTrainerFlag TRAINER_ARTIST_ISMAEL
-    GoToIfDefeated TRAINER_ARTIST_ISMAEL, Restaurant_IsmaelDefeated
+    CheckTrainerFlag 0x0218
+    CheckTrainerFlag 0x0218
+    GoToIf 1, Restaurant_Script_0703
     CountAliveMonsExcept VAR_RESULT, 6
     GoToIfEq VAR_RESULT, 1, Restaurant_IsmaelNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ISMAEL_HARLEY
+    SetVarFromVar VAR_0x8008, 0x40FB
     GoToIfEq VAR_0x8008, 0, Restaurant_IsmaelAskBattle0
     GoToIfEq VAR_0x8008, 1, Restaurant_IsmaelAskBattle1
     GoToIfEq VAR_0x8008, 2, Restaurant_IsmaelAskBattle2
     ReleaseAll
     End
 
-Restaurant_IsmaelAskBattle0:
-    Message Restaurant_Text_IsmaelIntro0
-    FacePlayer
-    Message Restaurant_Text_IsmaelAskBattle0
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_IsmaelBattle
-    GoTo Restaurant_IsmaelDeclineBattle
-
-Restaurant_IsmaelAskBattle1:
-    Message Restaurant_Text_IsmaelIntro1
-    FacePlayer
-    Message Restaurant_Text_IsmaelAskBattle1
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_IsmaelBattle
-    GoTo Restaurant_IsmaelDeclineBattle
-
-Restaurant_IsmaelAskBattle2:
-    Message Restaurant_Text_IsmaelIntro2
-    FacePlayer
-    Message Restaurant_Text_IsmaelAskBattle2
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_IsmaelBattle
-    GoTo Restaurant_IsmaelDeclineBattle
-
-Restaurant_IsmaelBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_ARTIST_ISMAEL, TRAINER_BEAUTY_HARLEY
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_ARTIST_ISMAEL
-    SetTrainerFlag TRAINER_BEAUTY_HARLEY
-    Call Restaurant_IsmaelFaceEast
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ISMAEL_HARLEY
-    GoToIfEq VAR_0x8008, 0, Restaurant_IsmaelPostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_IsmaelPostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_IsmaelPostBattle2
+Restaurant_BeautyHarley:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x0227
+    CheckTrainerFlag 0x0227
+    GoToIf 1, Restaurant_Script_07A2
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_HarleyNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x40FB
+    GoToIfEq VAR_0x8008, 0, Restaurant_HarleyAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_HarleyAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_HarleyAskBattle2
     ReleaseAll
     End
 
-Restaurant_IsmaelPostBattle0:
-    Message Restaurant_Text_IsmaelDefeated0
-    WaitButton
-    CloseMessage
+Restaurant_RichBoyRoman:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x0221
+    CheckTrainerFlag 0x0221
+    GoToIf 1, Restaurant_Script_0841
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_RomanNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x40FC
+    GoToIfEq VAR_0x8008, 0, Restaurant_RomanAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_RomanAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_RomanAskBattle2
     ReleaseAll
     End
 
-Restaurant_IsmaelPostBattle1:
-    Message Restaurant_Text_IsmaelDefeated1
-    WaitButton
-    CloseMessage
+Restaurant_LadyKylie:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x0222
+    CheckTrainerFlag 0x0222
+    GoToIf 1, Restaurant_Script_08E0
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_KylieNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x40FC
+    GoToIfEq VAR_0x8008, 0, Restaurant_KylieAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_KylieAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_KylieAskBattle2
     ReleaseAll
     End
 
-Restaurant_IsmaelPostBattle2:
-    Message Restaurant_Text_IsmaelDefeated2
-    WaitButton
-    CloseMessage
+Restaurant_GentlemanLeonardo:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x021E
+    CheckTrainerFlag 0x021E
+    GoToIf 1, Restaurant_Script_097F
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_LeonardoNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x40FD
+    GoToIfEq VAR_0x8008, 0, Restaurant_LeonardoAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_LeonardoAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_LeonardoAskBattle2
     ReleaseAll
     End
 
-Restaurant_IsmaelDeclineBattle:
-    CloseMessage
-    Call Restaurant_IsmaelFaceEast
+Restaurant_SocialiteRebecca:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x021F
+    CheckTrainerFlag 0x021F
+    GoToIf 1, Restaurant_Script_0A1E
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_RebeccaNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x40FD
+    GoToIfEq VAR_0x8008, 0, Restaurant_RebeccaAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_RebeccaAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_RebeccaAskBattle2
     ReleaseAll
     End
 
-Restaurant_IsmaelDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ISMAEL_HARLEY
-    GoToIfEq VAR_0x8008, 0, Restaurant_IsmaelDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_IsmaelDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_IsmaelDefeated2
-    End
-
-Restaurant_IsmaelDefeated0:
-    Message Restaurant_Text_IsmaelDefeated0
-    WaitButton
-    CloseMessage
+Restaurant_CollectorEugene:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x021B
+    CheckTrainerFlag 0x021B
+    GoToIf 1, Restaurant_Script_0ABD
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_EugeneNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x40FE
+    GoToIfEq VAR_0x8008, 0, Restaurant_EugeneAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_EugeneAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_EugeneAskBattle2
     ReleaseAll
     End
 
-Restaurant_IsmaelDefeated1:
-    Message Restaurant_Text_IsmaelDefeated1
-    WaitButton
-    CloseMessage
+Restaurant_AromaLadyAlison:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x0217
+    CheckTrainerFlag 0x0217
+    GoToIf 1, Restaurant_Script_0B5C
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_AlisonNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x40FE
+    GoToIfEq VAR_0x8008, 0, Restaurant_AlisonAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_AlisonAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_AlisonAskBattle2
     ReleaseAll
     End
 
-Restaurant_IsmaelDefeated2:
-    Message Restaurant_Text_IsmaelDefeated2
-    WaitButton
-    CloseMessage
+Restaurant_SchoolKidEsteban:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x0224
+    CheckTrainerFlag 0x0224
+    GoToIf 1, Restaurant_Script_0BFB
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_EstebanNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x40FF
+    GoToIfEq VAR_0x8008, 0, Restaurant_EstebanAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_EstebanAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_EstebanAskBattle2
     ReleaseAll
+    End
+
+Restaurant_PokefanMeredith:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x021C
+    CheckTrainerFlag 0x021C
+    GoToIf 1, Restaurant_Script_0C9A
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_MeredithNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x40FF
+    GoToIfEq VAR_0x8008, 0, Restaurant_MeredithAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_MeredithAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_MeredithAskBattle2
+    ReleaseAll
+    End
+
+Restaurant_VeteranEmanuel:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x0228
+    CheckTrainerFlag 0x0228
+    GoToIf 1, Restaurant_Script_0D39
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_EmanuelNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x4100
+    GoToIfEq VAR_0x8008, 0, Restaurant_EmanuelAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_EmanuelAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_EmanuelAskBattle2
+    ReleaseAll
+    End
+
+Restaurant_LassBlythe:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x0220
+    CheckTrainerFlag 0x0220
+    GoToIf 1, Restaurant_Script_0DD8
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_BlytheNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x4100
+    GoToIfEq VAR_0x8008, 0, Restaurant_BlytheAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_BlytheAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_BlytheAskBattle2
+    ReleaseAll
+    End
+
+Restaurant_CameramanDarryl:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x021A
+    CheckTrainerFlag 0x021A
+    GoToIf 1, Restaurant_Script_0E77
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_DarrylNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x4101
+    GoToIfEq VAR_0x8008, 0, Restaurant_DarrylAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_DarrylAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_DarrylAskBattle2
+    ReleaseAll
+    End
+
+Restaurant_ReporterValerie:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x0223
+    CheckTrainerFlag 0x0223
+    GoToIf 1, Restaurant_Script_0F16
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_ValerieNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x4101
+    GoToIfEq VAR_0x8008, 0, Restaurant_ValerieAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_ValerieAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_ValerieAskBattle2
+    ReleaseAll
+    End
+
+Restaurant_PIKendrick:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x021D
+    CheckTrainerFlag 0x021D
+    GoToIf 1, Restaurant_Script_0FB5
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_KendrickNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x4102
+    GoToIfEq VAR_0x8008, 0, Restaurant_KendrickAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_KendrickAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_KendrickAskBattle2
+    ReleaseAll
+    End
+
+Restaurant_BeautyGabriella:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x0226
+    CheckTrainerFlag 0x0226
+    GoToIf 1, Restaurant_Script_1054
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_GabriellaNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x4102
+    GoToIfEq VAR_0x8008, 0, Restaurant_GabriellaAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_GabriellaAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_GabriellaAskBattle2
+    ReleaseAll
+    End
+
+Restaurant_ScientistEmilio:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x0225
+    CheckTrainerFlag 0x0225
+    GoToIf 1, Restaurant_Script_10F3
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_EmilioNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x4103
+    GoToIfEq VAR_0x8008, 0, Restaurant_EmilioAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_EmilioAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_EmilioAskBattle2
+    ReleaseAll
+    End
+
+Restaurant_BreederKaylee:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    CheckTrainerFlag 0x0219
+    CheckTrainerFlag 0x0219
+    GoToIf 1, Restaurant_Script_1192
+    CountAliveMonsExcept VAR_RESULT, 6
+    GoToIfEq VAR_RESULT, 1, Restaurant_KayleeNeedMultiplePokemon
+    SetVarFromVar VAR_0x8008, 0x4103
+    GoToIfEq VAR_0x8008, 0, Restaurant_KayleeAskBattle0
+    GoToIfEq VAR_0x8008, 1, Restaurant_KayleeAskBattle1
+    GoToIfEq VAR_0x8008, 2, Restaurant_KayleeAskBattle2
+    ReleaseAll
+    End
+
+Restaurant_Waiter2:
+    NPCMessage Restaurant_Text_Imported_236
+    End
+
+Restaurant_Script_0703:
+    SetVarFromVar VAR_0x8008, 0x40FB
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1231
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_123C
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1247
     End
 
 Restaurant_IsmaelNeedMultiplePokemon:
@@ -305,117 +339,35 @@ Restaurant_IsmaelNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_IsmaelFaceEast:
-    ApplyMovement LOCALID_ARTIST_ISMAEL, Restaurant_Movement_FaceEast
-    WaitMovement
-    Return
-
-Restaurant_BeautyHarley:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_BEAUTY_HARLEY
-    GoToIfDefeated TRAINER_BEAUTY_HARLEY, Restaurant_HarleyDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_HarleyNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ISMAEL_HARLEY
-    GoToIfEq VAR_0x8008, 0, Restaurant_HarleyAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_HarleyAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_HarleyAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_HarleyAskBattle0:
-    Message Restaurant_Text_HarleyIntro0
+Restaurant_IsmaelAskBattle0:
+    Message Restaurant_Text_IsmaelIntro0
     FacePlayer
-    Message Restaurant_Text_HarleyAskBattle0
+    Message Restaurant_Text_IsmaelAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_HarleyBattle
-    GoTo Restaurant_HarleyDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_125E
+    GoTo Restaurant_Script_12B6
 
-Restaurant_HarleyAskBattle1:
-    Message Restaurant_Text_HarleyIntro1
+Restaurant_IsmaelAskBattle1:
+    Message Restaurant_Text_IsmaelIntro1
     FacePlayer
-    Message Restaurant_Text_HarleyAskBattle1
+    Message Restaurant_Text_IsmaelAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_HarleyBattle
-    GoTo Restaurant_HarleyDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_125E
+    GoTo Restaurant_Script_12B6
 
-Restaurant_HarleyAskBattle2:
-    Message Restaurant_Text_HarleyIntro2
+Restaurant_IsmaelAskBattle2:
+    Message Restaurant_Text_IsmaelIntro2
     FacePlayer
-    Message Restaurant_Text_HarleyAskBattle2
+    Message Restaurant_Text_IsmaelAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_HarleyBattle
-    GoTo Restaurant_HarleyDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_125E
+    GoTo Restaurant_Script_12B6
 
-Restaurant_HarleyBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_ARTIST_ISMAEL, TRAINER_BEAUTY_HARLEY
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_ARTIST_ISMAEL
-    SetTrainerFlag TRAINER_BEAUTY_HARLEY
-    Call Restaurant_HarleyFaceWest
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ISMAEL_HARLEY
-    GoToIfEq VAR_0x8008, 0, Restaurant_HarleyPostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_HarleyPostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_HarleyPostBattle2
-    ReleaseAll
-    End
-
-Restaurant_HarleyPostBattle0:
-    Message Restaurant_Text_HarleyDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_HarleyPostBattle1:
-    Message Restaurant_Text_HarleyDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_HarleyPostBattle2:
-    Message Restaurant_Text_HarleyDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_HarleyDeclineBattle:
-    CloseMessage
-    Call Restaurant_HarleyFaceWest
-    ReleaseAll
-    End
-
-Restaurant_HarleyDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ISMAEL_HARLEY
-    GoToIfEq VAR_0x8008, 0, Restaurant_HarleyDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_HarleyDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_HarleyDefeated2
-    End
-
-Restaurant_HarleyDefeated0:
-    Message Restaurant_Text_HarleyDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_HarleyDefeated1:
-    Message Restaurant_Text_HarleyDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_HarleyDefeated2:
-    Message Restaurant_Text_HarleyDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_07A2:
+    SetVarFromVar VAR_0x8008, 0x40FB
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_12C2
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_12CD
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_12D8
     End
 
 Restaurant_HarleyNeedMultiplePokemon:
@@ -427,117 +379,35 @@ Restaurant_HarleyNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_HarleyFaceWest:
-    ApplyMovement LOCALID_BEAUTY_HARLEY, Restaurant_Movement_FaceWest
-    WaitMovement
-    Return
-
-Restaurant_RichBoyRoman:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_RICH_BOY_ROMAN
-    GoToIfDefeated TRAINER_RICH_BOY_ROMAN, Restaurant_RomanDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_RomanNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ROMAN_KYLIE
-    GoToIfEq VAR_0x8008, 0, Restaurant_RomanAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_RomanAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_RomanAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_RomanAskBattle0:
-    Message Restaurant_Text_RomanIntro0
+Restaurant_HarleyAskBattle0:
+    Message Restaurant_Text_HarleyIntro0
     FacePlayer
-    Message Restaurant_Text_RomanAskBattle0
+    Message Restaurant_Text_HarleyAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_RomanBattle
-    GoTo Restaurant_RomanDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_12EF
+    GoTo Restaurant_Script_1347
 
-Restaurant_RomanAskBattle1:
-    Message Restaurant_Text_RomanIntro1
+Restaurant_HarleyAskBattle1:
+    Message Restaurant_Text_HarleyIntro1
     FacePlayer
-    Message Restaurant_Text_RomanAskBattle1
+    Message Restaurant_Text_HarleyAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_RomanBattle
-    GoTo Restaurant_RomanDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_12EF
+    GoTo Restaurant_Script_1347
 
-Restaurant_RomanAskBattle2:
-    Message Restaurant_Text_RomanIntro2
+Restaurant_HarleyAskBattle2:
+    Message Restaurant_Text_HarleyIntro2
     FacePlayer
-    Message Restaurant_Text_RomanAskBattle2
+    Message Restaurant_Text_HarleyAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_RomanBattle
-    GoTo Restaurant_RomanDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_12EF
+    GoTo Restaurant_Script_1347
 
-Restaurant_RomanBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_RICH_BOY_ROMAN, TRAINER_LADY_KYLIE
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_RICH_BOY_ROMAN
-    SetTrainerFlag TRAINER_LADY_KYLIE
-    Call Restaurant_RomanFaceEast
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ROMAN_KYLIE
-    GoToIfEq VAR_0x8008, 0, Restaurant_RomanPostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_RomanPostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_RomanPostBattle2
-    ReleaseAll
-    End
-
-Restaurant_RomanPostBattle0:
-    Message Restaurant_Text_RomanDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_RomanPostBattle1:
-    Message Restaurant_Text_RomanDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_RomanPostBattle2:
-    Message Restaurant_Text_RomanDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_RomanDeclineBattle:
-    CloseMessage
-    Call Restaurant_RomanFaceEast
-    ReleaseAll
-    End
-
-Restaurant_RomanDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ROMAN_KYLIE
-    GoToIfEq VAR_0x8008, 0, Restaurant_RomanDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_RomanDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_RomanDefeated2
-    End
-
-Restaurant_RomanDefeated0:
-    Message Restaurant_Text_RomanDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_RomanDefeated1:
-    Message Restaurant_Text_RomanDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_RomanDefeated2:
-    Message Restaurant_Text_RomanDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_0841:
+    SetVarFromVar VAR_0x8008, 0x40FC
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1353
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_135E
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1369
     End
 
 Restaurant_RomanNeedMultiplePokemon:
@@ -549,117 +419,35 @@ Restaurant_RomanNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_RomanFaceEast:
-    ApplyMovement LOCALID_RICH_BOY_ROMAN, Restaurant_Movement_FaceEast
-    WaitMovement
-    Return
-
-Restaurant_LadyKylie:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_LADY_KYLIE
-    GoToIfDefeated TRAINER_LADY_KYLIE, Restaurant_KylieDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_KylieNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ROMAN_KYLIE
-    GoToIfEq VAR_0x8008, 0, Restaurant_KylieAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_KylieAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_KylieAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_KylieAskBattle0:
-    Message Restaurant_Text_KylieIntro0
+Restaurant_RomanAskBattle0:
+    Message Restaurant_Text_RomanIntro0
     FacePlayer
-    Message Restaurant_Text_KylieAskBattle0
+    Message Restaurant_Text_RomanAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_KylieBattle
-    GoTo Restaurant_KylieDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1380
+    GoTo Restaurant_Script_13D8
 
-Restaurant_KylieAskBattle1:
-    Message Restaurant_Text_KylieIntro1
+Restaurant_RomanAskBattle1:
+    Message Restaurant_Text_RomanIntro1
     FacePlayer
-    Message Restaurant_Text_KylieAskBattle1
+    Message Restaurant_Text_RomanAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_KylieBattle
-    GoTo Restaurant_KylieDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1380
+    GoTo Restaurant_Script_13D8
 
-Restaurant_KylieAskBattle2:
-    Message Restaurant_Text_KylieIntro2
+Restaurant_RomanAskBattle2:
+    Message Restaurant_Text_RomanIntro2
     FacePlayer
-    Message Restaurant_Text_KylieAskBattle2
+    Message Restaurant_Text_RomanAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_KylieBattle
-    GoTo Restaurant_KylieDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1380
+    GoTo Restaurant_Script_13D8
 
-Restaurant_KylieBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_RICH_BOY_ROMAN, TRAINER_LADY_KYLIE
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_RICH_BOY_ROMAN
-    SetTrainerFlag TRAINER_LADY_KYLIE
-    Call Restaurant_KylieFaceWest
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ROMAN_KYLIE
-    GoToIfEq VAR_0x8008, 0, Restaurant_KyliePostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_KyliePostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_KyliePostBattle2
-    ReleaseAll
-    End
-
-Restaurant_KyliePostBattle0:
-    Message Restaurant_Text_KylieDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KyliePostBattle1:
-    Message Restaurant_Text_KylieDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KyliePostBattle2:
-    Message Restaurant_Text_KylieDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KylieDeclineBattle:
-    CloseMessage
-    Call Restaurant_KylieFaceWest
-    ReleaseAll
-    End
-
-Restaurant_KylieDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ROMAN_KYLIE
-    GoToIfEq VAR_0x8008, 0, Restaurant_KylieDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_KylieDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_KylieDefeated2
-    End
-
-Restaurant_KylieDefeated0:
-    Message Restaurant_Text_KylieDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KylieDefeated1:
-    Message Restaurant_Text_KylieDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KylieDefeated2:
-    Message Restaurant_Text_KylieDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_08E0:
+    SetVarFromVar VAR_0x8008, 0x40FC
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_13E4
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_13EF
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_13FA
     End
 
 Restaurant_KylieNeedMultiplePokemon:
@@ -671,117 +459,35 @@ Restaurant_KylieNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_KylieFaceWest:
-    ApplyMovement LOCALID_LADY_KYLIE, Restaurant_Movement_FaceWest
-    WaitMovement
-    Return
-
-Restaurant_GentlemanLeonardo:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_GENTLEMAN_LEONARDO
-    GoToIfDefeated TRAINER_GENTLEMAN_LEONARDO, Restaurant_LeonardoDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_LeonardoNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_LEONARDO_REBECCA
-    GoToIfEq VAR_0x8008, 0, Restaurant_LeonardoAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_LeonardoAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_LeonardoAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_LeonardoAskBattle0:
-    Message Restaurant_Text_LeonardoIntro0
+Restaurant_KylieAskBattle0:
+    Message Restaurant_Text_KylieIntro0
     FacePlayer
-    Message Restaurant_Text_LeonardoAskBattle0
+    Message Restaurant_Text_KylieAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_LeonardoBattle
-    GoTo Restaurant_LeonardoDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1411
+    GoTo Restaurant_Script_1469
 
-Restaurant_LeonardoAskBattle1:
-    Message Restaurant_Text_LeonardoIntro1
+Restaurant_KylieAskBattle1:
+    Message Restaurant_Text_KylieIntro1
     FacePlayer
-    Message Restaurant_Text_LeonardoAskBattle1
+    Message Restaurant_Text_KylieAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_LeonardoBattle
-    GoTo Restaurant_LeonardoDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1411
+    GoTo Restaurant_Script_1469
 
-Restaurant_LeonardoAskBattle2:
-    Message Restaurant_Text_LeonardoIntro2
+Restaurant_KylieAskBattle2:
+    Message Restaurant_Text_KylieIntro2
     FacePlayer
-    Message Restaurant_Text_LeonardoAskBattle2
+    Message Restaurant_Text_KylieAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_LeonardoBattle
-    GoTo Restaurant_LeonardoDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1411
+    GoTo Restaurant_Script_1469
 
-Restaurant_LeonardoBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_GENTLEMAN_LEONARDO, TRAINER_SOCIALITE_REBECCA
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_GENTLEMAN_LEONARDO
-    SetTrainerFlag TRAINER_SOCIALITE_REBECCA
-    Call Restaurant_LeonardoFaceEast
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_LEONARDO_REBECCA
-    GoToIfEq VAR_0x8008, 0, Restaurant_LeonardoPostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_LeonardoPostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_LeonardoPostBattle2
-    ReleaseAll
-    End
-
-Restaurant_LeonardoPostBattle0:
-    Message Restaurant_Text_LeonardoDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_LeonardoPostBattle1:
-    Message Restaurant_Text_LeonardoDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_LeonardoPostBattle2:
-    Message Restaurant_Text_LeonardoDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_LeonardoDeclineBattle:
-    CloseMessage
-    Call Restaurant_LeonardoFaceEast
-    ReleaseAll
-    End
-
-Restaurant_LeonardoDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_LEONARDO_REBECCA
-    GoToIfEq VAR_0x8008, 0, Restaurant_LeonardoDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_LeonardoDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_LeonardoDefeated2
-    End
-
-Restaurant_LeonardoDefeated0:
-    Message Restaurant_Text_LeonardoDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_LeonardoDefeated1:
-    Message Restaurant_Text_LeonardoDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_LeonardoDefeated2:
-    Message Restaurant_Text_LeonardoDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_097F:
+    SetVarFromVar VAR_0x8008, 0x40FD
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1475
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1480
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_148B
     End
 
 Restaurant_LeonardoNeedMultiplePokemon:
@@ -793,117 +499,35 @@ Restaurant_LeonardoNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_LeonardoFaceEast:
-    ApplyMovement LOCALID_GENTLEMAN_LEONARDO, Restaurant_Movement_FaceEast
-    WaitMovement
-    Return
-
-Restaurant_SocialiteRebecca:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_SOCIALITE_REBECCA
-    GoToIfDefeated TRAINER_SOCIALITE_REBECCA, Restaurant_RebeccaDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_RebeccaNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_LEONARDO_REBECCA
-    GoToIfEq VAR_0x8008, 0, Restaurant_RebeccaAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_RebeccaAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_RebeccaAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_RebeccaAskBattle0:
-    Message Restaurant_Text_RebeccaIntro0
+Restaurant_LeonardoAskBattle0:
+    Message Restaurant_Text_LeonardoIntro0
     FacePlayer
-    Message Restaurant_Text_RebeccaAskBattle0
+    Message Restaurant_Text_LeonardoAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_RebeccaBattle
-    GoTo Restaurant_RebeccaDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_14A2
+    GoTo Restaurant_Script_14FA
 
-Restaurant_RebeccaAskBattle1:
-    Message Restaurant_Text_RebeccaIntro1
+Restaurant_LeonardoAskBattle1:
+    Message Restaurant_Text_LeonardoIntro1
     FacePlayer
-    Message Restaurant_Text_RebeccaAskBattle1
+    Message Restaurant_Text_LeonardoAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_RebeccaBattle
-    GoTo Restaurant_RebeccaDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_14A2
+    GoTo Restaurant_Script_14FA
 
-Restaurant_RebeccaAskBattle2:
-    Message Restaurant_Text_RebeccaIntro2
+Restaurant_LeonardoAskBattle2:
+    Message Restaurant_Text_LeonardoIntro2
     FacePlayer
-    Message Restaurant_Text_RebeccaAskBattle2
+    Message Restaurant_Text_LeonardoAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_RebeccaBattle
-    GoTo Restaurant_RebeccaDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_14A2
+    GoTo Restaurant_Script_14FA
 
-Restaurant_RebeccaBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_GENTLEMAN_LEONARDO, TRAINER_SOCIALITE_REBECCA
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_GENTLEMAN_LEONARDO
-    SetTrainerFlag TRAINER_SOCIALITE_REBECCA
-    Call Restaurant_RebeccaFaceWest
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_LEONARDO_REBECCA
-    GoToIfEq VAR_0x8008, 0, Restaurant_RebeccaPostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_RebeccaPostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_RebeccaPostBattle2
-    ReleaseAll
-    End
-
-Restaurant_RebeccaPostBattle0:
-    Message Restaurant_Text_RebeccaDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_RebeccaPostBattle1:
-    Message Restaurant_Text_RebeccaDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_RebeccaPostBattle2:
-    Message Restaurant_Text_RebeccaDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_RebeccaDeclineBattle:
-    CloseMessage
-    Call Restaurant_RebeccaFaceWest
-    ReleaseAll
-    End
-
-Restaurant_RebeccaDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_LEONARDO_REBECCA
-    GoToIfEq VAR_0x8008, 0, Restaurant_RebeccaDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_RebeccaDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_RebeccaDefeated2
-    End
-
-Restaurant_RebeccaDefeated0:
-    Message Restaurant_Text_RebeccaDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_RebeccaDefeated1:
-    Message Restaurant_Text_RebeccaDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_RebeccaDefeated2:
-    Message Restaurant_Text_RebeccaDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_0A1E:
+    SetVarFromVar VAR_0x8008, 0x40FD
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1506
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1511
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_151C
     End
 
 Restaurant_RebeccaNeedMultiplePokemon:
@@ -915,117 +539,35 @@ Restaurant_RebeccaNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_RebeccaFaceWest:
-    ApplyMovement LOCALID_SOCIALITE_REBECCA, Restaurant_Movement_FaceWest
-    WaitMovement
-    Return
-
-Restaurant_CollectorEugene:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_COLLECTOR_EUGENE
-    GoToIfDefeated TRAINER_COLLECTOR_EUGENE, Restaurant_EugeneDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_EugeneNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EUGENE_ALISON
-    GoToIfEq VAR_0x8008, 0, Restaurant_EugeneAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_EugeneAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_EugeneAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_EugeneAskBattle0:
-    Message Restaurant_Text_EugeneIntro0
+Restaurant_RebeccaAskBattle0:
+    Message Restaurant_Text_RebeccaIntro0
     FacePlayer
-    Message Restaurant_Text_EugeneAskBattle0
+    Message Restaurant_Text_RebeccaAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_EugeneBattle
-    GoTo Restaurant_EugeneDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1533
+    GoTo Restaurant_Script_158B
 
-Restaurant_EugeneAskBattle1:
-    Message Restaurant_Text_EugeneIntro1
+Restaurant_RebeccaAskBattle1:
+    Message Restaurant_Text_RebeccaIntro1
     FacePlayer
-    Message Restaurant_Text_EugeneAskBattle1
+    Message Restaurant_Text_RebeccaAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_EugeneBattle
-    GoTo Restaurant_EugeneDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1533
+    GoTo Restaurant_Script_158B
 
-Restaurant_EugeneAskBattle2:
-    Message Restaurant_Text_EugeneIntro2
+Restaurant_RebeccaAskBattle2:
+    Message Restaurant_Text_RebeccaIntro2
     FacePlayer
-    Message Restaurant_Text_EugeneAskBattle2
+    Message Restaurant_Text_RebeccaAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_EugeneBattle
-    GoTo Restaurant_EugeneDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1533
+    GoTo Restaurant_Script_158B
 
-Restaurant_EugeneBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_COLLECTOR_EUGENE, TRAINER_AROMA_LADY_ALISON
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_COLLECTOR_EUGENE
-    SetTrainerFlag TRAINER_AROMA_LADY_ALISON
-    Call Restaurant_EugeneFaceEast
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EUGENE_ALISON
-    GoToIfEq VAR_0x8008, 0, Restaurant_EugenePostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_EugenePostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_EugenePostBattle2
-    ReleaseAll
-    End
-
-Restaurant_EugenePostBattle0:
-    Message Restaurant_Text_EugeneDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EugenePostBattle1:
-    Message Restaurant_Text_EugeneDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EugenePostBattle2:
-    Message Restaurant_Text_EugeneDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EugeneDeclineBattle:
-    CloseMessage
-    Call Restaurant_EugeneFaceEast
-    ReleaseAll
-    End
-
-Restaurant_EugeneDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EUGENE_ALISON
-    GoToIfEq VAR_0x8008, 0, Restaurant_EugeneDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_EugeneDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_EugeneDefeated2
-    End
-
-Restaurant_EugeneDefeated0:
-    Message Restaurant_Text_EugeneDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EugeneDefeated1:
-    Message Restaurant_Text_EugeneDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EugeneDefeated2:
-    Message Restaurant_Text_EugeneDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_0ABD:
+    SetVarFromVar VAR_0x8008, 0x40FE
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1597
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_15A2
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_15AD
     End
 
 Restaurant_EugeneNeedMultiplePokemon:
@@ -1037,117 +579,35 @@ Restaurant_EugeneNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_EugeneFaceEast:
-    ApplyMovement LOCALID_COLLECTOR_EUGINE, Restaurant_Movement_FaceEast
-    WaitMovement
-    Return
-
-Restaurant_AromaLadyAlison:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_AROMA_LADY_ALISON
-    GoToIfDefeated TRAINER_AROMA_LADY_ALISON, Restaurant_AlisonDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_AlisonNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EUGENE_ALISON
-    GoToIfEq VAR_0x8008, 0, Restaurant_AlisonAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_AlisonAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_AlisonAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_AlisonAskBattle0:
-    Message Restaurant_Text_AlisonIntro0
+Restaurant_EugeneAskBattle0:
+    Message Restaurant_Text_EugeneIntro0
     FacePlayer
-    Message Restaurant_Text_AlisonAskBattle0
+    Message Restaurant_Text_EugeneAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_AlisonBattle
-    GoTo Restaurant_AlisonDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_15C4
+    GoTo Restaurant_Script_161C
 
-Restaurant_AlisonAskBattle1:
-    Message Restaurant_Text_AlisonIntro1
+Restaurant_EugeneAskBattle1:
+    Message Restaurant_Text_EugeneIntro1
     FacePlayer
-    Message Restaurant_Text_AlisonAskBattle1
+    Message Restaurant_Text_EugeneAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_AlisonBattle
-    GoTo Restaurant_AlisonDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_15C4
+    GoTo Restaurant_Script_161C
 
-Restaurant_AlisonAskBattle2:
-    Message Restaurant_Text_AlisonIntro2
+Restaurant_EugeneAskBattle2:
+    Message Restaurant_Text_EugeneIntro2
     FacePlayer
-    Message Restaurant_Text_AlisonAskBattle2
+    Message Restaurant_Text_EugeneAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_AlisonBattle
-    GoTo Restaurant_AlisonDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_15C4
+    GoTo Restaurant_Script_161C
 
-Restaurant_AlisonBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_COLLECTOR_EUGENE, TRAINER_AROMA_LADY_ALISON
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_COLLECTOR_EUGENE
-    SetTrainerFlag TRAINER_AROMA_LADY_ALISON
-    Call Restaurant_AlisonFaceWest
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EUGENE_ALISON
-    GoToIfEq VAR_0x8008, 0, Restaurant_AlisonPostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_AlisonPostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_AlisonPostBattle2
-    ReleaseAll
-    End
-
-Restaurant_AlisonPostBattle0:
-    Message Restaurant_Text_AlisonDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_AlisonPostBattle1:
-    Message Restaurant_Text_AlisonDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_AlisonPostBattle2:
-    Message Restaurant_Text_AlisonDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_AlisonDeclineBattle:
-    CloseMessage
-    Call Restaurant_AlisonFaceWest
-    ReleaseAll
-    End
-
-Restaurant_AlisonDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EUGENE_ALISON
-    GoToIfEq VAR_0x8008, 0, Restaurant_AlisonDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_AlisonDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_AlisonDefeated2
-    End
-
-Restaurant_AlisonDefeated0:
-    Message Restaurant_Text_AlisonDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_AlisonDefeated1:
-    Message Restaurant_Text_AlisonDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_AlisonDefeated2:
-    Message Restaurant_Text_AlisonDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_0B5C:
+    SetVarFromVar VAR_0x8008, 0x40FE
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1628
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1633
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_163E
     End
 
 Restaurant_AlisonNeedMultiplePokemon:
@@ -1159,117 +619,35 @@ Restaurant_AlisonNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_AlisonFaceWest:
-    ApplyMovement LOCALID_AROMA_LADY_ALISON, Restaurant_Movement_FaceWest
-    WaitMovement
-    Return
-
-Restaurant_SchoolKidEsteban:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_SCHOOL_KID_ESTEBAN
-    GoToIfDefeated TRAINER_SCHOOL_KID_ESTEBAN, Restaurant_EstebanDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_EstebanNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ESTEBAN_MEREDITH
-    GoToIfEq VAR_0x8008, 0, Restaurant_EstebanAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_EstebanAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_EstebanAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_EstebanAskBattle0:
-    Message Restaurant_Text_EstebanIntro0
+Restaurant_AlisonAskBattle0:
+    Message Restaurant_Text_AlisonIntro0
     FacePlayer
-    Message Restaurant_Text_EstebanAskBattle0
+    Message Restaurant_Text_AlisonAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_EstebanBattle
-    GoTo Restaurant_EstebanDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1655
+    GoTo Restaurant_Script_16AD
 
-Restaurant_EstebanAskBattle1:
-    Message Restaurant_Text_EstebanIntro1
+Restaurant_AlisonAskBattle1:
+    Message Restaurant_Text_AlisonIntro1
     FacePlayer
-    Message Restaurant_Text_EstebanAskBattle1
+    Message Restaurant_Text_AlisonAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_EstebanBattle
-    GoTo Restaurant_EstebanDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1655
+    GoTo Restaurant_Script_16AD
 
-Restaurant_EstebanAskBattle2:
-    Message Restaurant_Text_EstebanIntro2
+Restaurant_AlisonAskBattle2:
+    Message Restaurant_Text_AlisonIntro2
     FacePlayer
-    Message Restaurant_Text_EstebanAskBattle2
+    Message Restaurant_Text_AlisonAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_EstebanBattle
-    GoTo Restaurant_EstebanDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1655
+    GoTo Restaurant_Script_16AD
 
-Restaurant_EstebanBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_SCHOOL_KID_ESTEBAN, TRAINER_POKEFAN_MEREDITH
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_SCHOOL_KID_ESTEBAN
-    SetTrainerFlag TRAINER_POKEFAN_MEREDITH
-    Call Restaurant_EstebanFaceEast
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ESTEBAN_MEREDITH
-    GoToIfEq VAR_0x8008, 0, Restaurant_EstebanPostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_EstebanPostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_EstebanPostBattle2
-    ReleaseAll
-    End
-
-Restaurant_EstebanPostBattle0:
-    Message Restaurant_Text_EstebanDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EstebanPostBattle1:
-    Message Restaurant_Text_EstebanDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EstebanPostBattle2:
-    Message Restaurant_Text_EstebanDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EstebanDeclineBattle:
-    CloseMessage
-    Call Restaurant_EstebanFaceEast
-    ReleaseAll
-    End
-
-Restaurant_EstebanDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ESTEBAN_MEREDITH
-    GoToIfEq VAR_0x8008, 0, Restaurant_EstebanDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_EstebanDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_EstebanDefeated2
-    End
-
-Restaurant_EstebanDefeated0:
-    Message Restaurant_Text_EstebanDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EstebanDefeated1:
-    Message Restaurant_Text_EstebanDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EstebanDefeated2:
-    Message Restaurant_Text_EstebanDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_0BFB:
+    SetVarFromVar VAR_0x8008, 0x40FF
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_16B9
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_16C4
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_16CF
     End
 
 Restaurant_EstebanNeedMultiplePokemon:
@@ -1281,117 +659,35 @@ Restaurant_EstebanNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_EstebanFaceEast:
-    ApplyMovement LOCALID_SCHOOL_KID_ESTEBAN, Restaurant_Movement_FaceEast
-    WaitMovement
-    Return
-
-Restaurant_PokefanMeredith:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_POKEFAN_MEREDITH
-    GoToIfDefeated TRAINER_POKEFAN_MEREDITH, Restaurant_MeredithDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_MeredithNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ESTEBAN_MEREDITH
-    GoToIfEq VAR_0x8008, 0, Restaurant_MeredithAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_MeredithAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_MeredithAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_MeredithAskBattle0:
-    Message Restaurant_Text_MeredithIntro0
+Restaurant_EstebanAskBattle0:
+    Message Restaurant_Text_EstebanIntro0
     FacePlayer
-    Message Restaurant_Text_MeredithAskBattle0
+    Message Restaurant_Text_EstebanAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_MeredithBattle
-    GoTo Restaurant_MeredithDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_16E6
+    GoTo Restaurant_Script_173E
 
-Restaurant_MeredithAskBattle1:
-    Message Restaurant_Text_MeredithIntro1
+Restaurant_EstebanAskBattle1:
+    Message Restaurant_Text_EstebanIntro1
     FacePlayer
-    Message Restaurant_Text_MeredithAskBattle1
+    Message Restaurant_Text_EstebanAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_MeredithBattle
-    GoTo Restaurant_MeredithDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_16E6
+    GoTo Restaurant_Script_173E
 
-Restaurant_MeredithAskBattle2:
-    Message Restaurant_Text_MeredithIntro2
+Restaurant_EstebanAskBattle2:
+    Message Restaurant_Text_EstebanIntro2
     FacePlayer
-    Message Restaurant_Text_MeredithAskBattle2
+    Message Restaurant_Text_EstebanAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_MeredithBattle
-    GoTo Restaurant_MeredithDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_16E6
+    GoTo Restaurant_Script_173E
 
-Restaurant_MeredithBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_SCHOOL_KID_ESTEBAN, TRAINER_POKEFAN_MEREDITH
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_SCHOOL_KID_ESTEBAN
-    SetTrainerFlag TRAINER_POKEFAN_MEREDITH
-    Call Restaurant_MeredithFaceWest
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ESTEBAN_MEREDITH
-    GoToIfEq VAR_0x8008, 0, Restaurant_MeredithPostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_MeredithPostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_MeredithPostBattle2
-    ReleaseAll
-    End
-
-Restaurant_MeredithPostBattle0:
-    Message Restaurant_Text_MeredithDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_MeredithPostBattle1:
-    Message Restaurant_Text_MeredithDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_MeredithPostBattle2:
-    Message Restaurant_Text_MeredithDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_MeredithDeclineBattle:
-    CloseMessage
-    Call Restaurant_MeredithFaceWest
-    ReleaseAll
-    End
-
-Restaurant_MeredithDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_ESTEBAN_MEREDITH
-    GoToIfEq VAR_0x8008, 0, Restaurant_MeredithDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_MeredithDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_MeredithDefeated2
-    End
-
-Restaurant_MeredithDefeated0:
-    Message Restaurant_Text_MeredithDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_MeredithDefeated1:
-    Message Restaurant_Text_MeredithDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_MeredithDefeated2:
-    Message Restaurant_Text_MeredithDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_0C9A:
+    SetVarFromVar VAR_0x8008, 0x40FF
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_174A
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1755
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1760
     End
 
 Restaurant_MeredithNeedMultiplePokemon:
@@ -1403,117 +699,35 @@ Restaurant_MeredithNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_MeredithFaceWest:
-    ApplyMovement LOCALID_POKEFAN_MEREDITH, Restaurant_Movement_FaceWest
-    WaitMovement
-    Return
-
-Restaurant_VeteranEmanuel:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_VETERAN_EMANUEL
-    GoToIfDefeated TRAINER_VETERAN_EMANUEL, Restaurant_EmanuelDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_EmanuelNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EMANUEL_BLYTHE
-    GoToIfEq VAR_0x8008, 0, Restaurant_EmanuelAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_EmanuelAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_EmanuelAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_EmanuelAskBattle0:
-    Message Restaurant_Text_EmanuelIntro0
+Restaurant_MeredithAskBattle0:
+    Message Restaurant_Text_MeredithIntro0
     FacePlayer
-    Message Restaurant_Text_EmanuelAskBattle0
+    Message Restaurant_Text_MeredithAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_EmanuelBattle
-    GoTo Restaurant_EmanuelDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1777
+    GoTo Restaurant_Script_17CF
 
-Restaurant_EmanuelAskBattle1:
-    Message Restaurant_Text_EmanuelIntro1
+Restaurant_MeredithAskBattle1:
+    Message Restaurant_Text_MeredithIntro1
     FacePlayer
-    Message Restaurant_Text_EmanuelAskBattle1
+    Message Restaurant_Text_MeredithAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_EmanuelBattle
-    GoTo Restaurant_EmanuelDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1777
+    GoTo Restaurant_Script_17CF
 
-Restaurant_EmanuelAskBattle2:
-    Message Restaurant_Text_EmanuelIntro2
+Restaurant_MeredithAskBattle2:
+    Message Restaurant_Text_MeredithIntro2
     FacePlayer
-    Message Restaurant_Text_EmanuelAskBattle2
+    Message Restaurant_Text_MeredithAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_EmanuelBattle
-    GoTo Restaurant_EmanuelDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1777
+    GoTo Restaurant_Script_17CF
 
-Restaurant_EmanuelBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_VETERAN_EMANUEL, TRAINER_LASS_BLYTHE
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_VETERAN_EMANUEL
-    SetTrainerFlag TRAINER_LASS_BLYTHE
-    Call Restaurant_EmanuelFaceEast
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EMANUEL_BLYTHE
-    GoToIfEq VAR_0x8008, 0, Restaurant_EmanuelPostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_EmanuelPostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_EmanuelPostBattle2
-    ReleaseAll
-    End
-
-Restaurant_EmanuelPostBattle0:
-    Message Restaurant_Text_EmanuelDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EmanuelPostBattle1:
-    Message Restaurant_Text_EmanuelDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EmanuelPostBattle2:
-    Message Restaurant_Text_EmanuelDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EmanuelDeclineBattle:
-    CloseMessage
-    Call Restaurant_EmanuelFaceEast
-    ReleaseAll
-    End
-
-Restaurant_EmanuelDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EMANUEL_BLYTHE
-    GoToIfEq VAR_0x8008, 0, Restaurant_EmanuelDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_EmanuelDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_EmanuelDefeated2
-    End
-
-Restaurant_EmanuelDefeated0:
-    Message Restaurant_Text_EmanuelDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EmanuelDefeated1:
-    Message Restaurant_Text_EmanuelDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EmanuelDefeated2:
-    Message Restaurant_Text_EmanuelDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_0D39:
+    SetVarFromVar VAR_0x8008, 0x4100
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_17DB
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_17E6
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_17F1
     End
 
 Restaurant_EmanuelNeedMultiplePokemon:
@@ -1525,117 +739,35 @@ Restaurant_EmanuelNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_EmanuelFaceEast:
-    ApplyMovement LOCALID_VETERAN_EMANUEL, Restaurant_Movement_FaceEast
-    WaitMovement
-    Return
-
-Restaurant_LassBlythe:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_LASS_BLYTHE
-    GoToIfDefeated TRAINER_LASS_BLYTHE, Restaurant_BlytheDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_BlytheNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EMANUEL_BLYTHE
-    GoToIfEq VAR_0x8008, 0, Restaurant_BlytheAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_BlytheAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_BlytheAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_BlytheAskBattle0:
-    Message Restaurant_Text_BlytheIntro0
+Restaurant_EmanuelAskBattle0:
+    Message Restaurant_Text_EmanuelIntro0
     FacePlayer
-    Message Restaurant_Text_BlytheAskBattle0
+    Message Restaurant_Text_EmanuelAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_BlytheBattle
-    GoTo Restaurant_BlytheDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1808
+    GoTo Restaurant_Script_1860
 
-Restaurant_BlytheAskBattle1:
-    Message Restaurant_Text_BlytheIntro1
+Restaurant_EmanuelAskBattle1:
+    Message Restaurant_Text_EmanuelIntro1
     FacePlayer
-    Message Restaurant_Text_BlytheAskBattle1
+    Message Restaurant_Text_EmanuelAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_BlytheBattle
-    GoTo Restaurant_BlytheDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1808
+    GoTo Restaurant_Script_1860
 
-Restaurant_BlytheAskBattle2:
-    Message Restaurant_Text_BlytheIntro2
+Restaurant_EmanuelAskBattle2:
+    Message Restaurant_Text_EmanuelIntro2
     FacePlayer
-    Message Restaurant_Text_BlytheAskBattle2
+    Message Restaurant_Text_EmanuelAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_BlytheBattle
-    GoTo Restaurant_BlytheDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1808
+    GoTo Restaurant_Script_1860
 
-Restaurant_BlytheBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_VETERAN_EMANUEL, TRAINER_LASS_BLYTHE
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_VETERAN_EMANUEL
-    SetTrainerFlag TRAINER_LASS_BLYTHE
-    Call Restaurant_BlytheFaceWest
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EMANUEL_BLYTHE
-    GoToIfEq VAR_0x8008, 0, Restaurant_BlythePostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_BlythePostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_BlythePostBattle2
-    ReleaseAll
-    End
-
-Restaurant_BlythePostBattle0:
-    Message Restaurant_Text_BlytheDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_BlythePostBattle1:
-    Message Restaurant_Text_BlytheDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_BlythePostBattle2:
-    Message Restaurant_Text_BlytheDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_BlytheDeclineBattle:
-    CloseMessage
-    Call Restaurant_BlytheFaceWest
-    ReleaseAll
-    End
-
-Restaurant_BlytheDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EMANUEL_BLYTHE
-    GoToIfEq VAR_0x8008, 0, Restaurant_BlytheDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_BlytheDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_BlytheDefeated2
-    End
-
-Restaurant_BlytheDefeated0:
-    Message Restaurant_Text_BlytheDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_BlytheDefeated1:
-    Message Restaurant_Text_BlytheDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_BlytheDefeated2:
-    Message Restaurant_Text_BlytheDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_0DD8:
+    SetVarFromVar VAR_0x8008, 0x4100
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_186C
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1877
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1882
     End
 
 Restaurant_BlytheNeedMultiplePokemon:
@@ -1647,117 +779,35 @@ Restaurant_BlytheNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_BlytheFaceWest:
-    ApplyMovement LOCALID_LASS_BLYTHE, Restaurant_Movement_FaceWest
-    WaitMovement
-    Return
-
-Restaurant_CameramanDarryl:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_CAMERAMAN_DARRYL
-    GoToIfDefeated TRAINER_CAMERAMAN_DARRYL, Restaurant_DarrylDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_DarrylNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_DARRYL_VALERIE
-    GoToIfEq VAR_0x8008, 0, Restaurant_DarrylAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_DarrylAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_DarrylAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_DarrylAskBattle0:
-    Message Restaurant_Text_DarrylIntro0
+Restaurant_BlytheAskBattle0:
+    Message Restaurant_Text_BlytheIntro0
     FacePlayer
-    Message Restaurant_Text_DarrylAskBattle0
+    Message Restaurant_Text_BlytheAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_DarrylBattle
-    GoTo Restaurant_DarrylDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1899
+    GoTo Restaurant_Script_18F1
 
-Restaurant_DarrylAskBattle1:
-    Message Restaurant_Text_DarrylIntro1
+Restaurant_BlytheAskBattle1:
+    Message Restaurant_Text_BlytheIntro1
     FacePlayer
-    Message Restaurant_Text_DarrylAskBattle1
+    Message Restaurant_Text_BlytheAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_DarrylBattle
-    GoTo Restaurant_DarrylDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1899
+    GoTo Restaurant_Script_18F1
 
-Restaurant_DarrylAskBattle2:
-    Message Restaurant_Text_DarrylIntro2
+Restaurant_BlytheAskBattle2:
+    Message Restaurant_Text_BlytheIntro2
     FacePlayer
-    Message Restaurant_Text_DarrylAskBattle2
+    Message Restaurant_Text_BlytheAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_DarrylBattle
-    GoTo Restaurant_DarrylDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1899
+    GoTo Restaurant_Script_18F1
 
-Restaurant_DarrylBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_CAMERAMAN_DARRYL, TRAINER_REPORTER_VALERIE
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_CAMERAMAN_DARRYL
-    SetTrainerFlag TRAINER_REPORTER_VALERIE
-    Call Restaurant_DarrylFaceEast
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_DARRYL_VALERIE
-    GoToIfEq VAR_0x8008, 0, Restaurant_DarrylPostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_DarrylPostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_DarrylPostBattle2
-    ReleaseAll
-    End
-
-Restaurant_DarrylPostBattle0:
-    Message Restaurant_Text_DarrylDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_DarrylPostBattle1:
-    Message Restaurant_Text_DarrylDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_DarrylPostBattle2:
-    Message Restaurant_Text_DarrylDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_DarrylDeclineBattle:
-    CloseMessage
-    Call Restaurant_DarrylFaceEast
-    ReleaseAll
-    End
-
-Restaurant_DarrylDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_DARRYL_VALERIE
-    GoToIfEq VAR_0x8008, 0, Restaurant_DarrylDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_DarrylDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_DarrylDefeated2
-    End
-
-Restaurant_DarrylDefeated0:
-    Message Restaurant_Text_DarrylDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_DarrylDefeated1:
-    Message Restaurant_Text_DarrylDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_DarrylDefeated2:
-    Message Restaurant_Text_DarrylDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_0E77:
+    SetVarFromVar VAR_0x8008, 0x4101
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_18FD
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1908
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1913
     End
 
 Restaurant_DarrylNeedMultiplePokemon:
@@ -1769,117 +819,35 @@ Restaurant_DarrylNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_DarrylFaceEast:
-    ApplyMovement LOCALID_CAMERAMAN_DARRYL, Restaurant_Movement_FaceEast
-    WaitMovement
-    Return
-
-Restaurant_ReporterValerie:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_REPORTER_VALERIE
-    GoToIfDefeated TRAINER_REPORTER_VALERIE, Restaurant_ValerieDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_ValerieNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_DARRYL_VALERIE
-    GoToIfEq VAR_0x8008, 0, Restaurant_ValerieAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_ValerieAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_ValerieAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_ValerieAskBattle0:
-    Message Restaurant_Text_ValerieIntro0
+Restaurant_DarrylAskBattle0:
+    Message Restaurant_Text_DarrylIntro0
     FacePlayer
-    Message Restaurant_Text_ValerieAskBattle0
+    Message Restaurant_Text_DarrylAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_ValerieBattle
-    GoTo Restaurant_ValerieDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_192A
+    GoTo Restaurant_Script_1982
 
-Restaurant_ValerieAskBattle1:
-    Message Restaurant_Text_ValerieIntro1
+Restaurant_DarrylAskBattle1:
+    Message Restaurant_Text_DarrylIntro1
     FacePlayer
-    Message Restaurant_Text_ValerieAskBattle1
+    Message Restaurant_Text_DarrylAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_ValerieBattle
-    GoTo Restaurant_ValerieDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_192A
+    GoTo Restaurant_Script_1982
 
-Restaurant_ValerieAskBattle2:
-    Message Restaurant_Text_ValerieIntro2
+Restaurant_DarrylAskBattle2:
+    Message Restaurant_Text_DarrylIntro2
     FacePlayer
-    Message Restaurant_Text_ValerieAskBattle2
+    Message Restaurant_Text_DarrylAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_ValerieBattle
-    GoTo Restaurant_ValerieDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_192A
+    GoTo Restaurant_Script_1982
 
-Restaurant_ValerieBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_CAMERAMAN_DARRYL, TRAINER_REPORTER_VALERIE
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_CAMERAMAN_DARRYL
-    SetTrainerFlag TRAINER_REPORTER_VALERIE
-    Call Restaurant_ValerieFaceWest
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_DARRYL_VALERIE
-    GoToIfEq VAR_0x8008, 0, Restaurant_ValeriePostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_ValeriePostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_ValeriePostBattle2
-    ReleaseAll
-    End
-
-Restaurant_ValeriePostBattle0:
-    Message Restaurant_Text_ValerieDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_ValeriePostBattle1:
-    Message Restaurant_Text_ValerieDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_ValeriePostBattle2:
-    Message Restaurant_Text_ValerieDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_ValerieDeclineBattle:
-    CloseMessage
-    Call Restaurant_ValerieFaceWest
-    ReleaseAll
-    End
-
-Restaurant_ValerieDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_DARRYL_VALERIE
-    GoToIfEq VAR_0x8008, 0, Restaurant_ValerieDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_ValerieDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_ValerieDefeated2
-    End
-
-Restaurant_ValerieDefeated0:
-    Message Restaurant_Text_ValerieDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_ValerieDefeated1:
-    Message Restaurant_Text_ValerieDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_ValerieDefeated2:
-    Message Restaurant_Text_ValerieDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_0F16:
+    SetVarFromVar VAR_0x8008, 0x4101
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_198E
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1999
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_19A4
     End
 
 Restaurant_ValerieNeedMultiplePokemon:
@@ -1891,117 +859,35 @@ Restaurant_ValerieNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_ValerieFaceWest:
-    ApplyMovement LOCALID_REPORTER_VALERIE, Restaurant_Movement_FaceWest
-    WaitMovement
-    Return
-
-Restaurant_PIKendrick:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_PI_KENDRICK
-    GoToIfDefeated TRAINER_PI_KENDRICK, Restaurant_KendrickDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_KendrickNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_KENDRICK_GABRIELLA
-    GoToIfEq VAR_0x8008, 0, Restaurant_KendrickAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_KendrickAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_KendrickAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_KendrickAskBattle0:
-    Message Restaurant_Text_KendrickIntro0
+Restaurant_ValerieAskBattle0:
+    Message Restaurant_Text_ValerieIntro0
     FacePlayer
-    Message Restaurant_Text_KendrickAskBattle0
+    Message Restaurant_Text_ValerieAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_KendrickBattle
-    GoTo Restaurant_KendrickDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_19BB
+    GoTo Restaurant_Script_1A13
 
-Restaurant_KendrickAskBattle1:
-    Message Restaurant_Text_KendrickIntro1
+Restaurant_ValerieAskBattle1:
+    Message Restaurant_Text_ValerieIntro1
     FacePlayer
-    Message Restaurant_Text_KendrickAskBattle1
+    Message Restaurant_Text_ValerieAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_KendrickBattle
-    GoTo Restaurant_KendrickDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_19BB
+    GoTo Restaurant_Script_1A13
 
-Restaurant_KendrickAskBattle2:
-    Message Restaurant_Text_KendrickIntro2
+Restaurant_ValerieAskBattle2:
+    Message Restaurant_Text_ValerieIntro2
     FacePlayer
-    Message Restaurant_Text_KendrickAskBattle2
+    Message Restaurant_Text_ValerieAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_KendrickBattle
-    GoTo Restaurant_KendrickDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_19BB
+    GoTo Restaurant_Script_1A13
 
-Restaurant_KendrickBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_PI_KENDRICK, TRAINER_BEAUTY_GABRIELLA
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_PI_KENDRICK
-    SetTrainerFlag TRAINER_BEAUTY_GABRIELLA
-    Call Restaurant_KendrickFaceEast
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_KENDRICK_GABRIELLA
-    GoToIfEq VAR_0x8008, 0, Restaurant_KendrickPostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_KendrickPostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_KendrickPostBattle2
-    ReleaseAll
-    End
-
-Restaurant_KendrickPostBattle0:
-    Message Restaurant_Text_KendrickDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KendrickPostBattle1:
-    Message Restaurant_Text_KendrickDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KendrickPostBattle2:
-    Message Restaurant_Text_KendrickDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KendrickDeclineBattle:
-    CloseMessage
-    Call Restaurant_KendrickFaceEast
-    ReleaseAll
-    End
-
-Restaurant_KendrickDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_KENDRICK_GABRIELLA
-    GoToIfEq VAR_0x8008, 0, Restaurant_KendrickDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_KendrickDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_KendrickDefeated2
-    End
-
-Restaurant_KendrickDefeated0:
-    Message Restaurant_Text_KendrickDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KendrickDefeated1:
-    Message Restaurant_Text_KendrickDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KendrickDefeated2:
-    Message Restaurant_Text_KendrickDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_0FB5:
+    SetVarFromVar VAR_0x8008, 0x4102
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1A1F
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1A2A
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1A35
     End
 
 Restaurant_KendrickNeedMultiplePokemon:
@@ -2013,117 +899,35 @@ Restaurant_KendrickNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_KendrickFaceEast:
-    ApplyMovement LOCALID_PI_KENDRICK, Restaurant_Movement_FaceEast
-    WaitMovement
-    Return
-
-Restaurant_BeautyGabriella:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_BEAUTY_GABRIELLA
-    GoToIfDefeated TRAINER_BEAUTY_GABRIELLA, Restaurant_GabriellaDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_GabriellaNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_KENDRICK_GABRIELLA
-    GoToIfEq VAR_0x8008, 0, Restaurant_GabriellaAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_GabriellaAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_GabriellaAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_GabriellaAskBattle0:
-    Message Restaurant_Text_GabriellaIntro0
+Restaurant_KendrickAskBattle0:
+    Message Restaurant_Text_KendrickIntro0
     FacePlayer
-    Message Restaurant_Text_GabriellaAskBattle0
+    Message Restaurant_Text_KendrickAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_GabriellaBattle
-    GoTo Restaurant_GabriellaDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1A4C
+    GoTo Restaurant_Script_1AA4
 
-Restaurant_GabriellaAskBattle1:
-    Message Restaurant_Text_GabriellaIntro1
+Restaurant_KendrickAskBattle1:
+    Message Restaurant_Text_KendrickIntro1
     FacePlayer
-    Message Restaurant_Text_GabriellaAskBattle1
+    Message Restaurant_Text_KendrickAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_GabriellaBattle
-    GoTo Restaurant_GabriellaDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1A4C
+    GoTo Restaurant_Script_1AA4
 
-Restaurant_GabriellaAskBattle2:
-    Message Restaurant_Text_GabriellaIntro2
+Restaurant_KendrickAskBattle2:
+    Message Restaurant_Text_KendrickIntro2
     FacePlayer
-    Message Restaurant_Text_GabriellaAskBattle2
+    Message Restaurant_Text_KendrickAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_GabriellaBattle
-    GoTo Restaurant_GabriellaDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1A4C
+    GoTo Restaurant_Script_1AA4
 
-Restaurant_GabriellaBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_PI_KENDRICK, TRAINER_BEAUTY_GABRIELLA
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_PI_KENDRICK
-    SetTrainerFlag TRAINER_BEAUTY_GABRIELLA
-    Call Restaurant_GabriellaFaceWest
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_KENDRICK_GABRIELLA
-    GoToIfEq VAR_0x8008, 0, Restaurant_GabriellaPostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_GabriellaPostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_GabriellaPostBattle2
-    ReleaseAll
-    End
-
-Restaurant_GabriellaPostBattle0:
-    Message Restaurant_Text_GabriellaDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_GabriellaPostBattle1:
-    Message Restaurant_Text_GabriellaDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_GabriellaPostBattle2:
-    Message Restaurant_Text_GabriellaDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_GabriellaDeclineBattle:
-    CloseMessage
-    Call Restaurant_GabriellaFaceWest
-    ReleaseAll
-    End
-
-Restaurant_GabriellaDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_KENDRICK_GABRIELLA
-    GoToIfEq VAR_0x8008, 0, Restaurant_GabriellaDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_GabriellaDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_GabriellaDefeated2
-    End
-
-Restaurant_GabriellaDefeated0:
-    Message Restaurant_Text_GabriellaDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_GabriellaDefeated1:
-    Message Restaurant_Text_GabriellaDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_GabriellaDefeated2:
-    Message Restaurant_Text_GabriellaDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_1054:
+    SetVarFromVar VAR_0x8008, 0x4102
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1AB0
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1ABB
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1AC6
     End
 
 Restaurant_GabriellaNeedMultiplePokemon:
@@ -2135,117 +939,35 @@ Restaurant_GabriellaNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_GabriellaFaceWest:
-    ApplyMovement LOCALID_BEAUTY_GABRIELLA, Restaurant_Movement_FaceWest
-    WaitMovement
-    Return
-
-Restaurant_ScientistEmilio:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_SCIENTIST_EMILIO
-    GoToIfDefeated TRAINER_SCIENTIST_EMILIO, Restaurant_EmilioDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_EmilioNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EMILIO_KAYLEE
-    GoToIfEq VAR_0x8008, 0, Restaurant_EmilioAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_EmilioAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_EmilioAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_EmilioAskBattle0:
-    Message Restaurant_Text_EmilioIntro0
+Restaurant_GabriellaAskBattle0:
+    Message Restaurant_Text_GabriellaIntro0
     FacePlayer
-    Message Restaurant_Text_EmilioAskBattle0
+    Message Restaurant_Text_GabriellaAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_EmilioBattle
-    GoTo Restaurant_EmilioDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1ADD
+    GoTo Restaurant_Script_1B35
 
-Restaurant_EmilioAskBattle1:
-    Message Restaurant_Text_EmilioIntro1
+Restaurant_GabriellaAskBattle1:
+    Message Restaurant_Text_GabriellaIntro1
     FacePlayer
-    Message Restaurant_Text_EmilioAskBattle1
+    Message Restaurant_Text_GabriellaAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_EmilioBattle
-    GoTo Restaurant_EmilioDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1ADD
+    GoTo Restaurant_Script_1B35
 
-Restaurant_EmilioAskBattle2:
-    Message Restaurant_Text_EmilioIntro2
+Restaurant_GabriellaAskBattle2:
+    Message Restaurant_Text_GabriellaIntro2
     FacePlayer
-    Message Restaurant_Text_EmilioAskBattle2
+    Message Restaurant_Text_GabriellaAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_EmilioBattle
-    GoTo Restaurant_EmilioDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1ADD
+    GoTo Restaurant_Script_1B35
 
-Restaurant_EmilioBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_SCIENTIST_EMILIO, TRAINER_BREEDER_KAYLEE
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_SCIENTIST_EMILIO
-    SetTrainerFlag TRAINER_BREEDER_KAYLEE
-    Call Restaurant_EmilioFaceEast
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EMILIO_KAYLEE
-    GoToIfEq VAR_0x8008, 0, Restaurant_EmilioPostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_EmilioPostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_EmilioPostBattle2
-    ReleaseAll
-    End
-
-Restaurant_EmilioPostBattle0:
-    Message Restaurant_Text_EmilioDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EmilioPostBattle1:
-    Message Restaurant_Text_EmilioDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EmilioPostBattle2:
-    Message Restaurant_Text_EmilioDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EmilioDeclineBattle:
-    CloseMessage
-    Call Restaurant_EmilioFaceEast
-    ReleaseAll
-    End
-
-Restaurant_EmilioDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EMILIO_KAYLEE
-    GoToIfEq VAR_0x8008, 0, Restaurant_EmilioDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_EmilioDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_EmilioDefeated2
-    End
-
-Restaurant_EmilioDefeated0:
-    Message Restaurant_Text_EmilioDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EmilioDefeated1:
-    Message Restaurant_Text_EmilioDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_EmilioDefeated2:
-    Message Restaurant_Text_EmilioDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_10F3:
+    SetVarFromVar VAR_0x8008, 0x4103
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1B41
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1B4C
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1B57
     End
 
 Restaurant_EmilioNeedMultiplePokemon:
@@ -2257,117 +979,35 @@ Restaurant_EmilioNeedMultiplePokemon:
     ReleaseAll
     End
 
-Restaurant_EmilioFaceEast:
-    ApplyMovement LOCALID_SCIENTIST_EMILIO, Restaurant_Movement_FaceEast
-    WaitMovement
-    Return
-
-Restaurant_BreederKaylee:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    CheckTrainerFlag TRAINER_BREEDER_KAYLEE
-    GoToIfDefeated TRAINER_BREEDER_KAYLEE, Restaurant_KayleeDefeated
-    CountAliveMonsExcept VAR_RESULT, 6
-    GoToIfEq VAR_RESULT, 1, Restaurant_KayleeNeedMultiplePokemon
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EMILIO_KAYLEE
-    GoToIfEq VAR_0x8008, 0, Restaurant_KayleeAskBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_KayleeAskBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_KayleeAskBattle2
-    ReleaseAll
-    End
-
-Restaurant_KayleeAskBattle0:
-    Message Restaurant_Text_KayleeIntro0
+Restaurant_EmilioAskBattle0:
+    Message Restaurant_Text_EmilioIntro0
     FacePlayer
-    Message Restaurant_Text_KayleeAskBattle0
+    Message Restaurant_Text_EmilioAskBattle0
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_KayleeBattle
-    GoTo Restaurant_KayleeDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1B6E
+    GoTo Restaurant_Script_1BC6
 
-Restaurant_KayleeAskBattle1:
-    Message Restaurant_Text_KayleeIntro1
+Restaurant_EmilioAskBattle1:
+    Message Restaurant_Text_EmilioIntro1
     FacePlayer
-    Message Restaurant_Text_KayleeAskBattle1
+    Message Restaurant_Text_EmilioAskBattle1
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_KayleeBattle
-    GoTo Restaurant_KayleeDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1B6E
+    GoTo Restaurant_Script_1BC6
 
-Restaurant_KayleeAskBattle2:
-    Message Restaurant_Text_KayleeIntro2
+Restaurant_EmilioAskBattle2:
+    Message Restaurant_Text_EmilioIntro2
     FacePlayer
-    Message Restaurant_Text_KayleeAskBattle2
+    Message Restaurant_Text_EmilioAskBattle2
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Restaurant_KayleeBattle
-    GoTo Restaurant_KayleeDeclineBattle
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1B6E
+    GoTo Restaurant_Script_1BC6
 
-Restaurant_KayleeBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_SCIENTIST_EMILIO, TRAINER_BREEDER_KAYLEE
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Restaurant_LostBattle
-    SetTrainerFlag TRAINER_SCIENTIST_EMILIO
-    SetTrainerFlag TRAINER_BREEDER_KAYLEE
-    Call Restaurant_KayleeFaceWest
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EMILIO_KAYLEE
-    GoToIfEq VAR_0x8008, 0, Restaurant_KayleePostBattle0
-    GoToIfEq VAR_0x8008, 1, Restaurant_KayleePostBattle1
-    GoToIfEq VAR_0x8008, 2, Restaurant_KayleePostBattle2
-    ReleaseAll
-    End
-
-Restaurant_KayleePostBattle0:
-    Message Restaurant_Text_KayleeDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KayleePostBattle1:
-    Message Restaurant_Text_KayleeDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KayleePostBattle2:
-    Message Restaurant_Text_KayleeDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KayleeDeclineBattle:
-    CloseMessage
-    Call Restaurant_KayleeFaceWest
-    ReleaseAll
-    End
-
-Restaurant_KayleeDefeated:
-    SetVar VAR_0x8008, VAR_RESTAURANT_RANDOM_MESSAGE_EMILIO_KAYLEE
-    GoToIfEq VAR_0x8008, 0, Restaurant_KayleeDefeated0
-    GoToIfEq VAR_0x8008, 1, Restaurant_KayleeDefeated1
-    GoToIfEq VAR_0x8008, 2, Restaurant_KayleeDefeated2
-    End
-
-Restaurant_KayleeDefeated0:
-    Message Restaurant_Text_KayleeDefeated0
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KayleeDefeated1:
-    Message Restaurant_Text_KayleeDefeated1
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Restaurant_KayleeDefeated2:
-    Message Restaurant_Text_KayleeDefeated2
-    WaitButton
-    CloseMessage
-    ReleaseAll
+Restaurant_Script_1192:
+    SetVarFromVar VAR_0x8008, 0x4103
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1BD2
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1BDD
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1BE8
     End
 
 Restaurant_KayleeNeedMultiplePokemon:
@@ -2379,22 +1019,1266 @@ Restaurant_KayleeNeedMultiplePokemon:
     ReleaseAll
     End
 
+Restaurant_KayleeAskBattle0:
+    Message Restaurant_Text_KayleeIntro0
+    FacePlayer
+    Message Restaurant_Text_KayleeAskBattle0
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1BFF
+    GoTo Restaurant_Script_1C57
+
+Restaurant_KayleeAskBattle1:
+    Message Restaurant_Text_KayleeIntro1
+    FacePlayer
+    Message Restaurant_Text_KayleeAskBattle1
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1BFF
+    GoTo Restaurant_Script_1C57
+
+Restaurant_KayleeAskBattle2:
+    Message Restaurant_Text_KayleeIntro2
+    FacePlayer
+    Message Restaurant_Text_KayleeAskBattle2
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1BFF
+    GoTo Restaurant_Script_1C57
+
+Restaurant_Script_1231:
+    Message Restaurant_Text_IsmaelDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_123C:
+    Message Restaurant_Text_IsmaelDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1247:
+    Message Restaurant_Text_IsmaelDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_IsmaelFaceEast:
+    ApplyMovement LOCALID_ARTIST_ISMAEL, Restaurant_Movement_FaceEast
+    WaitMovement
+    Return
+
+Restaurant_Script_125E:
+    CloseMessage
+    StartTrainerBattle 0x0218, 0x0227
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x0218
+    SetTrainerFlag 0x0227
+    Call Restaurant_IsmaelFaceEast
+    SetVarFromVar VAR_0x8008, 0x40FB
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1C69
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1C74
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1C7F
+    ReleaseAll
+    End
+
+Restaurant_Script_12B6:
+    CloseMessage
+    Call Restaurant_IsmaelFaceEast
+    ReleaseAll
+    End
+
+Restaurant_Script_12C2:
+    Message Restaurant_Text_HarleyDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_12CD:
+    Message Restaurant_Text_HarleyDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_12D8:
+    Message Restaurant_Text_HarleyDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_HarleyFaceWest:
+    ApplyMovement LOCALID_BEAUTY_HARLEY, Restaurant_Movement_FaceWest
+    WaitMovement
+    Return
+
+Restaurant_Script_12EF:
+    CloseMessage
+    StartTrainerBattle 0x0218, 0x0227
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x0218
+    SetTrainerFlag 0x0227
+    Call Restaurant_HarleyFaceWest
+    SetVarFromVar VAR_0x8008, 0x40FB
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1C8A
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1C95
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1CA0
+    ReleaseAll
+    End
+
+Restaurant_Script_1347:
+    CloseMessage
+    Call Restaurant_HarleyFaceWest
+    ReleaseAll
+    End
+
+Restaurant_Script_1353:
+    Message Restaurant_Text_RomanDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_135E:
+    Message Restaurant_Text_RomanDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1369:
+    Message Restaurant_Text_RomanDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_RomanFaceEast:
+    ApplyMovement LOCALID_RICH_BOY_ROMAN, Restaurant_Movement_FaceEast
+    WaitMovement
+    Return
+
+Restaurant_Script_1380:
+    CloseMessage
+    StartTrainerBattle 0x0221, 0x0222
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x0221
+    SetTrainerFlag 0x0222
+    Call Restaurant_RomanFaceEast
+    SetVarFromVar VAR_0x8008, 0x40FC
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1CAB
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1CB6
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1CC1
+    ReleaseAll
+    End
+
+Restaurant_Script_13D8:
+    CloseMessage
+    Call Restaurant_RomanFaceEast
+    ReleaseAll
+    End
+
+Restaurant_Script_13E4:
+    Message Restaurant_Text_KylieDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_13EF:
+    Message Restaurant_Text_KylieDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_13FA:
+    Message Restaurant_Text_KylieDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_KylieFaceWest:
+    ApplyMovement LOCALID_LADY_KYLIE, Restaurant_Movement_FaceWest
+    WaitMovement
+    Return
+
+Restaurant_Script_1411:
+    CloseMessage
+    StartTrainerBattle 0x0221, 0x0222
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x0221
+    SetTrainerFlag 0x0222
+    Call Restaurant_KylieFaceWest
+    SetVarFromVar VAR_0x8008, 0x40FC
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1CCC
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1CD7
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1CE2
+    ReleaseAll
+    End
+
+Restaurant_Script_1469:
+    CloseMessage
+    Call Restaurant_KylieFaceWest
+    ReleaseAll
+    End
+
+Restaurant_Script_1475:
+    Message Restaurant_Text_LeonardoDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1480:
+    Message Restaurant_Text_LeonardoDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_148B:
+    Message Restaurant_Text_LeonardoDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_LeonardoFaceEast:
+    ApplyMovement LOCALID_GENTLEMAN_LEONARDO, Restaurant_Movement_FaceEast
+    WaitMovement
+    Return
+
+Restaurant_Script_14A2:
+    CloseMessage
+    StartTrainerBattle 0x021E, 0x021F
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x021E
+    SetTrainerFlag 0x021F
+    Call Restaurant_LeonardoFaceEast
+    SetVarFromVar VAR_0x8008, 0x40FD
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1CED
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1CF8
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1D03
+    ReleaseAll
+    End
+
+Restaurant_Script_14FA:
+    CloseMessage
+    Call Restaurant_LeonardoFaceEast
+    ReleaseAll
+    End
+
+Restaurant_Script_1506:
+    Message Restaurant_Text_RebeccaDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1511:
+    Message Restaurant_Text_RebeccaDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_151C:
+    Message Restaurant_Text_RebeccaDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_RebeccaFaceWest:
+    ApplyMovement LOCALID_SOCIALITE_REBECCA, Restaurant_Movement_FaceWest
+    WaitMovement
+    Return
+
+Restaurant_Script_1533:
+    CloseMessage
+    StartTrainerBattle 0x021E, 0x021F
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x021E
+    SetTrainerFlag 0x021F
+    Call Restaurant_RebeccaFaceWest
+    SetVarFromVar VAR_0x8008, 0x40FD
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1D0E
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1D19
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1D24
+    ReleaseAll
+    End
+
+Restaurant_Script_158B:
+    CloseMessage
+    Call Restaurant_RebeccaFaceWest
+    ReleaseAll
+    End
+
+Restaurant_Script_1597:
+    Message Restaurant_Text_EugeneDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_15A2:
+    Message Restaurant_Text_EugeneDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_15AD:
+    Message Restaurant_Text_EugeneDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_EugeneFaceEast:
+    ApplyMovement LOCALID_COLLECTOR_EUGINE, Restaurant_Movement_FaceEast
+    WaitMovement
+    Return
+
+Restaurant_Script_15C4:
+    CloseMessage
+    StartTrainerBattle 0x021B, 0x0217
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x021B
+    SetTrainerFlag 0x0217
+    Call Restaurant_EugeneFaceEast
+    SetVarFromVar VAR_0x8008, 0x40FE
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1D2F
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1D3A
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1D45
+    ReleaseAll
+    End
+
+Restaurant_Script_161C:
+    CloseMessage
+    Call Restaurant_EugeneFaceEast
+    ReleaseAll
+    End
+
+Restaurant_Script_1628:
+    Message Restaurant_Text_AlisonDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1633:
+    Message Restaurant_Text_AlisonDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_163E:
+    Message Restaurant_Text_AlisonDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_AlisonFaceWest:
+    ApplyMovement LOCALID_AROMA_LADY_ALISON, Restaurant_Movement_FaceWest
+    WaitMovement
+    Return
+
+Restaurant_Script_1655:
+    CloseMessage
+    StartTrainerBattle 0x021B, 0x0217
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x021B
+    SetTrainerFlag 0x0217
+    Call Restaurant_AlisonFaceWest
+    SetVarFromVar VAR_0x8008, 0x40FE
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1D50
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1D5B
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1D66
+    ReleaseAll
+    End
+
+Restaurant_Script_16AD:
+    CloseMessage
+    Call Restaurant_AlisonFaceWest
+    ReleaseAll
+    End
+
+Restaurant_Script_16B9:
+    Message Restaurant_Text_EstebanDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_16C4:
+    Message Restaurant_Text_EstebanDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_16CF:
+    Message Restaurant_Text_EstebanDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_EstebanFaceEast:
+    ApplyMovement LOCALID_SCHOOL_KID_ESTEBAN, Restaurant_Movement_FaceEast
+    WaitMovement
+    Return
+
+Restaurant_Script_16E6:
+    CloseMessage
+    StartTrainerBattle 0x0224, 0x021C
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x0224
+    SetTrainerFlag 0x021C
+    Call Restaurant_EstebanFaceEast
+    SetVarFromVar VAR_0x8008, 0x40FF
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1D71
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1D7C
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1D87
+    ReleaseAll
+    End
+
+Restaurant_Script_173E:
+    CloseMessage
+    Call Restaurant_EstebanFaceEast
+    ReleaseAll
+    End
+
+Restaurant_Script_174A:
+    Message Restaurant_Text_MeredithDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1755:
+    Message Restaurant_Text_MeredithDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1760:
+    Message Restaurant_Text_MeredithDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_MeredithFaceWest:
+    ApplyMovement LOCALID_POKEFAN_MEREDITH, Restaurant_Movement_FaceWest
+    WaitMovement
+    Return
+
+Restaurant_Script_1777:
+    CloseMessage
+    StartTrainerBattle 0x0224, 0x021C
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x0224
+    SetTrainerFlag 0x021C
+    Call Restaurant_MeredithFaceWest
+    SetVarFromVar VAR_0x8008, 0x40FF
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1D92
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1D9D
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1DA8
+    ReleaseAll
+    End
+
+Restaurant_Script_17CF:
+    CloseMessage
+    Call Restaurant_MeredithFaceWest
+    ReleaseAll
+    End
+
+Restaurant_Script_17DB:
+    Message Restaurant_Text_EmanuelDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_17E6:
+    Message Restaurant_Text_EmanuelDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_17F1:
+    Message Restaurant_Text_EmanuelDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_EmanuelFaceEast:
+    ApplyMovement LOCALID_VETERAN_EMANUEL, Restaurant_Movement_FaceEast
+    WaitMovement
+    Return
+
+Restaurant_Script_1808:
+    CloseMessage
+    StartTrainerBattle 0x0228, 0x0220
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x0228
+    SetTrainerFlag 0x0220
+    Call Restaurant_EmanuelFaceEast
+    SetVarFromVar VAR_0x8008, 0x4100
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1DB3
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1DBE
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1DC9
+    ReleaseAll
+    End
+
+Restaurant_Script_1860:
+    CloseMessage
+    Call Restaurant_EmanuelFaceEast
+    ReleaseAll
+    End
+
+Restaurant_Script_186C:
+    Message Restaurant_Text_BlytheDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1877:
+    Message Restaurant_Text_BlytheDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1882:
+    Message Restaurant_Text_BlytheDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_BlytheFaceWest:
+    ApplyMovement LOCALID_LASS_BLYTHE, Restaurant_Movement_FaceWest
+    WaitMovement
+    Return
+
+Restaurant_Script_1899:
+    CloseMessage
+    StartTrainerBattle 0x0228, 0x0220
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x0228
+    SetTrainerFlag 0x0220
+    Call Restaurant_BlytheFaceWest
+    SetVarFromVar VAR_0x8008, 0x4100
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1DD4
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1DDF
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1DEA
+    ReleaseAll
+    End
+
+Restaurant_Script_18F1:
+    CloseMessage
+    Call Restaurant_BlytheFaceWest
+    ReleaseAll
+    End
+
+Restaurant_Script_18FD:
+    Message Restaurant_Text_DarrylDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1908:
+    Message Restaurant_Text_DarrylDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1913:
+    Message Restaurant_Text_DarrylDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_DarrylFaceEast:
+    ApplyMovement LOCALID_CAMERAMAN_DARRYL, Restaurant_Movement_FaceEast
+    WaitMovement
+    Return
+
+Restaurant_Script_192A:
+    CloseMessage
+    StartTrainerBattle 0x021A, 0x0223
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x021A
+    SetTrainerFlag 0x0223
+    Call Restaurant_DarrylFaceEast
+    SetVarFromVar VAR_0x8008, 0x4101
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1DF5
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1E00
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1E0B
+    ReleaseAll
+    End
+
+Restaurant_Script_1982:
+    CloseMessage
+    Call Restaurant_DarrylFaceEast
+    ReleaseAll
+    End
+
+Restaurant_Script_198E:
+    Message Restaurant_Text_ValerieDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1999:
+    Message Restaurant_Text_ValerieDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_19A4:
+    Message Restaurant_Text_ValerieDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_ValerieFaceWest:
+    ApplyMovement LOCALID_REPORTER_VALERIE, Restaurant_Movement_FaceWest
+    WaitMovement
+    Return
+
+Restaurant_Script_19BB:
+    CloseMessage
+    StartTrainerBattle 0x021A, 0x0223
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x021A
+    SetTrainerFlag 0x0223
+    Call Restaurant_ValerieFaceWest
+    SetVarFromVar VAR_0x8008, 0x4101
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1E16
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1E21
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1E2C
+    ReleaseAll
+    End
+
+Restaurant_Script_1A13:
+    CloseMessage
+    Call Restaurant_ValerieFaceWest
+    ReleaseAll
+    End
+
+Restaurant_Script_1A1F:
+    Message Restaurant_Text_KendrickDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1A2A:
+    Message Restaurant_Text_KendrickDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1A35:
+    Message Restaurant_Text_KendrickDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_KendrickFaceEast:
+    ApplyMovement LOCALID_PI_KENDRICK, Restaurant_Movement_FaceEast
+    WaitMovement
+    Return
+
+Restaurant_Script_1A4C:
+    CloseMessage
+    StartTrainerBattle 0x021D, 0x0226
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x021D
+    SetTrainerFlag 0x0226
+    Call Restaurant_KendrickFaceEast
+    SetVarFromVar VAR_0x8008, 0x4102
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1E37
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1E42
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1E4D
+    ReleaseAll
+    End
+
+Restaurant_Script_1AA4:
+    CloseMessage
+    Call Restaurant_KendrickFaceEast
+    ReleaseAll
+    End
+
+Restaurant_Script_1AB0:
+    Message Restaurant_Text_GabriellaDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1ABB:
+    Message Restaurant_Text_GabriellaDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1AC6:
+    Message Restaurant_Text_GabriellaDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_GabriellaFaceWest:
+    ApplyMovement LOCALID_BEAUTY_GABRIELLA, Restaurant_Movement_FaceWest
+    WaitMovement
+    Return
+
+Restaurant_Script_1ADD:
+    CloseMessage
+    StartTrainerBattle 0x021D, 0x0226
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x021D
+    SetTrainerFlag 0x0226
+    Call Restaurant_GabriellaFaceWest
+    SetVarFromVar VAR_0x8008, 0x4102
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1E58
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1E63
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1E6E
+    ReleaseAll
+    End
+
+Restaurant_Script_1B35:
+    CloseMessage
+    Call Restaurant_GabriellaFaceWest
+    ReleaseAll
+    End
+
+Restaurant_Script_1B41:
+    Message Restaurant_Text_EmilioDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1B4C:
+    Message Restaurant_Text_EmilioDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1B57:
+    Message Restaurant_Text_EmilioDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_EmilioFaceEast:
+    ApplyMovement LOCALID_SCIENTIST_EMILIO, Restaurant_Movement_FaceEast
+    WaitMovement
+    Return
+
+Restaurant_Script_1B6E:
+    CloseMessage
+    StartTrainerBattle 0x0225, 0x0219
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x0225
+    SetTrainerFlag 0x0219
+    Call Restaurant_EmilioFaceEast
+    SetVarFromVar VAR_0x8008, 0x4103
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1E79
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1E84
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1E8F
+    ReleaseAll
+    End
+
+Restaurant_Script_1BC6:
+    CloseMessage
+    Call Restaurant_EmilioFaceEast
+    ReleaseAll
+    End
+
+Restaurant_Script_1BD2:
+    Message Restaurant_Text_KayleeDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1BDD:
+    Message Restaurant_Text_KayleeDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1BE8:
+    Message Restaurant_Text_KayleeDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 Restaurant_KayleeFaceWest:
     ApplyMovement LOCALID_BREEDER_KAYLEE, Restaurant_Movement_FaceWest
     WaitMovement
     Return
 
-Restaurant_LostBattle:
+Restaurant_Script_1BFF:
+    CloseMessage
+    StartTrainerBattle 0x0225, 0x0219
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, Restaurant_Script_1C63
+    SetTrainerFlag 0x0225
+    SetTrainerFlag 0x0219
+    Call Restaurant_KayleeFaceWest
+    SetVarFromVar VAR_0x8008, 0x4103
+    GoToIfEq VAR_0x8008, 0, Restaurant_Script_1E9A
+    GoToIfEq VAR_0x8008, 1, Restaurant_Script_1EA5
+    GoToIfEq VAR_0x8008, 2, Restaurant_Script_1EB0
+    ReleaseAll
+    End
+
+Restaurant_Script_1C57:
+    CloseMessage
+    Call Restaurant_KayleeFaceWest
+    ReleaseAll
+    End
+
+Restaurant_Script_1C63:
     BlackOutFromBattle
     ReleaseAll
     End
 
+Restaurant_Script_1C69:
+    Message Restaurant_Text_IsmaelDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1C74:
+    Message Restaurant_Text_IsmaelDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1C7F:
+    Message Restaurant_Text_IsmaelDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1C8A:
+    Message Restaurant_Text_HarleyDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1C95:
+    Message Restaurant_Text_HarleyDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1CA0:
+    Message Restaurant_Text_HarleyDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1CAB:
+    Message Restaurant_Text_RomanDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1CB6:
+    Message Restaurant_Text_RomanDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1CC1:
+    Message Restaurant_Text_RomanDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1CCC:
+    Message Restaurant_Text_KylieDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1CD7:
+    Message Restaurant_Text_KylieDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1CE2:
+    Message Restaurant_Text_KylieDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1CED:
+    Message Restaurant_Text_LeonardoDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1CF8:
+    Message Restaurant_Text_LeonardoDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D03:
+    Message Restaurant_Text_LeonardoDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D0E:
+    Message Restaurant_Text_RebeccaDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D19:
+    Message Restaurant_Text_RebeccaDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D24:
+    Message Restaurant_Text_RebeccaDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D2F:
+    Message Restaurant_Text_EugeneDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D3A:
+    Message Restaurant_Text_EugeneDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D45:
+    Message Restaurant_Text_EugeneDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D50:
+    Message Restaurant_Text_AlisonDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D5B:
+    Message Restaurant_Text_AlisonDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D66:
+    Message Restaurant_Text_AlisonDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D71:
+    Message Restaurant_Text_EstebanDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D7C:
+    Message Restaurant_Text_EstebanDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D87:
+    Message Restaurant_Text_EstebanDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D92:
+    Message Restaurant_Text_MeredithDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1D9D:
+    Message Restaurant_Text_MeredithDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1DA8:
+    Message Restaurant_Text_MeredithDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1DB3:
+    Message Restaurant_Text_EmanuelDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1DBE:
+    Message Restaurant_Text_EmanuelDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1DC9:
+    Message Restaurant_Text_EmanuelDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1DD4:
+    Message Restaurant_Text_BlytheDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1DDF:
+    Message Restaurant_Text_BlytheDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1DEA:
+    Message Restaurant_Text_BlytheDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1DF5:
+    Message Restaurant_Text_DarrylDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E00:
+    Message Restaurant_Text_DarrylDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E0B:
+    Message Restaurant_Text_DarrylDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E16:
+    Message Restaurant_Text_ValerieDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E21:
+    Message Restaurant_Text_ValerieDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E2C:
+    Message Restaurant_Text_ValerieDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E37:
+    Message Restaurant_Text_KendrickDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E42:
+    Message Restaurant_Text_KendrickDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E4D:
+    Message Restaurant_Text_KendrickDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E58:
+    Message Restaurant_Text_GabriellaDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E63:
+    Message Restaurant_Text_GabriellaDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E6E:
+    Message Restaurant_Text_GabriellaDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E79:
+    Message Restaurant_Text_EmilioDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E84:
+    Message Restaurant_Text_EmilioDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E8F:
+    Message Restaurant_Text_EmilioDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1E9A:
+    Message Restaurant_Text_KayleeDefeated0
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1EA5:
+    Message Restaurant_Text_KayleeDefeated1
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Restaurant_Script_1EB0:
+    Message Restaurant_Text_KayleeDefeated2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
     .balign 4, 0
+
+
 Restaurant_Movement_FaceEast:
     FaceEast
     EndMovement
 
-    .balign 4, 0
 Restaurant_Movement_FaceWest:
     FaceWest
     EndMovement

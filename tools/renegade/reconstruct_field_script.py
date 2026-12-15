@@ -25,6 +25,7 @@ def main():
     parser.add_argument("--project-root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--cpp", default="cc", help="C preprocessor driver")
     parser.add_argument("--labels", type=Path, help="JSON mapping of hexadecimal offsets to names")
+    parser.add_argument("--entries", type=Path, help="JSON list of entry names in reference order")
     parser.add_argument("--code-end", type=lambda x: int(x, 0), help="end of commands when no movement is referenced")
     args = parser.parse_args()
     root = args.project_root.resolve()
@@ -32,9 +33,12 @@ def main():
     member = read_narc_member(args.archive, args.member)
     entries = entry_offsets(member)
     entry_names = re.findall(r"^\s*ScriptEntry\s+(\w+)", source, re.M)
+    if args.entries:
+        entry_names = json.loads(args.entries.read_text())
     if len(entry_names) != len(entries):
         raise ValueError("source and reference have different entry counts")
     includes = re.findall(r'^#include\s+"[^"]+"', source, re.M)
+    local_defines = re.findall(r"^#define\s+\w+[^\n]*", source, re.M)
     prefix = re.sub(r"[^A-Za-z0-9]", "", args.source.parent.name.title())
     widths = command_widths(root / "asm/macros/scrcmd.inc", command_table(root / "include/data/scripts/scrcmd.h"))
     macro_text = (root / "asm/macros/scrcmd.inc").read_text()
@@ -106,15 +110,18 @@ def main():
             operands.append(target)
         else:
             params, body = macros[macro]
-            fields = re.findall(r"^\s*\.(byte|short)\s+\\(\w+)\b", body, re.M)
-            if len(fields) != len(params) or {field for _, field in fields} != set(params):
+            fields = re.findall(r"^\s*\.(byte|short|long|4byte|word)\s+(?:\\(\w+)|(0x[\da-fA-F]+|\d+))\s*(?://[^\n]*)?$", body, re.M)
+            if {param for _, param, _ in fields if param} != set(params):
                 raise ValueError(f"unsupported operand layout for {macro} at {cursor:#x}")
             values = {}
-            for directive, param in fields:
+            for directive, param, literal in fields:
                 width = WIDTHS[directive]
                 value = int.from_bytes(member[pos:pos + width], "little")
-                kind = "localID" if macro == "AddObject" and param == "arg0" else param
-                values[param] = symbol(kind, value)
+                if param:
+                    kind = "localID" if macro == "AddObject" and param == "arg0" else param
+                    values[param] = symbol(kind, value)
+                elif value != int(literal, 0):
+                    raise ValueError(f"unexpected fixed operand for {macro} at {pos:#x}")
                 pos += width
             operands.extend(values[param] for param in params)
             if pos != cursor + size:
@@ -139,7 +146,7 @@ def main():
         action = re.search(r"\.short\s+(MOVEMENT_ACTION_\w+)", body)
         if action and action.group(1) in symbols:
             actions.setdefault(symbols[action.group(1)], macro)
-    lines = includes + [""] + [f"    ScriptEntry {name}" for name in entry_names] + ["    ScriptEntryEnd", ""]
+    lines = includes + ([""] + local_defines if local_defines else []) + [""] + [f"    ScriptEntry {name}" for name in entry_names] + ["    ScriptEntryEnd", ""]
     for offset, macro, operands in records:
         if offset in labels:
             lines.extend(["", labels[offset] + ":"])

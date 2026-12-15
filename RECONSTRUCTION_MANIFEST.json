@@ -34,33 +34,33 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "4531b162d059f838fed7289b49dffdbee92db104",
+      "sha1": "4ac0fdaa8f3c448b0202360f9914b826c5cc151f",
       "build": "Full ROM build succeeded using the Metrowerks SDK under QEMU."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
-    "status": "bulk_script_members_exact; full_rom_build_success_with_qemu; runtime_and_save_validation_pending",
-    "source": "20 map script files listed in latest_bulk_script_batch",
+    "status": "changed_script_payloads_exact; full_rom_build_success_with_qemu; runtime_and_save_validation_pending",
+    "source": "12 map script files listed in latest_script_completion_batch",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full ROM build succeeded under QEMU. Twenty additional changed script members match the reference byte for byte.",
+    "build_result": "Full ROM build succeeded under QEMU. All 215 comparable changed script members match the reference.",
     "latest_measured_payload_identity": {
-      "matched_members": 6480,
+      "matched_members": 6491,
       "comparable_members": 6492,
-      "percent": 99.82,
-      "matched_script_members": 203,
+      "percent": 99.98,
+      "matched_script_members": 215,
       "comparable_script_members": 215,
-      "script_percent": 94.42,
-      "mismatched_changed_narc_members": 12,
-      "note": "Scoped byte identity among comparable changed NARC payloads and changed script members; not overall implementation completion or whole-ROM identity."
+      "script_percent": 100.0,
+      "mismatched_changed_narc_members": 1,
+      "note": "Scoped byte identity among comparable changed NARC payloads and changed script members, not overall implementation completion or ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-bulk.json",
-      ".toolchain/tmp/narc-coverage-bulk.json",
-      ".toolchain/tmp/target-vs-current-fullrom-bulk.json"
+      ".toolchain/tmp/script-audit-final.json",
+      ".toolchain/tmp/narc-coverage-scripts-final.json",
+      ".toolchain/tmp/target-vs-current-scripts-final.json"
     ],
-    "last_successful_full_rom_sha1": "4531b162d059f838fed7289b49dffdbee92db104",
-    "full_rom_sha1_current_source": "4531b162d059f838fed7289b49dffdbee92db104",
+    "last_successful_full_rom_sha1": "4ac0fdaa8f3c448b0202360f9914b826c5cc151f",
+    "full_rom_sha1_current_source": "4ac0fdaa8f3c448b0202360f9914b826c5cc151f",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -6068,6 +6068,71 @@
     "script_audit": ".toolchain/tmp/script-audit-bulk.json",
     "narc_audit": ".toolchain/tmp/narc-coverage-bulk.json",
     "rom_audit": ".toolchain/tmp/target-vs-current-fullrom-bulk.json",
+    "runtime_tested": false,
+    "save_compatibility_tested": false
+  },
+  "latest_script_completion_batch": {
+    "date": "2026-12-15",
+    "members": [
+      {
+        "index": 1081,
+        "name": "scripts_pokemon_day_care"
+      },
+      {
+        "index": 286,
+        "name": "scripts_stark_mountain_room_3"
+      },
+      {
+        "index": 236,
+        "name": "scripts_spear_pillar"
+      },
+      {
+        "index": 83,
+        "name": "scripts_rotoms_room"
+      },
+      {
+        "index": 440,
+        "name": "scripts_route_208_house"
+      },
+      {
+        "index": 485,
+        "name": "scripts_route_224"
+      },
+      {
+        "index": 479,
+        "name": "scripts_pal_park_lobby"
+      },
+      {
+        "index": 427,
+        "name": "scripts_route_201"
+      },
+      {
+        "index": 136,
+        "name": "scripts_veilstone_city"
+      },
+      {
+        "index": 1101,
+        "name": "scripts_battleground"
+      },
+      {
+        "index": 417,
+        "name": "scripts_restaurant"
+      },
+      {
+        "index": 219,
+        "name": "scripts_eterna_forest"
+      }
+    ],
+    "full_rom_sha1": "4ac0fdaa8f3c448b0202360f9914b826c5cc151f",
+    "full_rom_build": true,
+    "exact_changed_script_members": 215,
+    "comparable_changed_script_members": 215,
+    "remaining_changed_narc_members": [
+      {
+        "path": "fielddata/eventdata/zone_event.narc",
+        "index": 385
+      }
+    ],
     "runtime_tested": false,
     "save_compatibility_tested": false
   }

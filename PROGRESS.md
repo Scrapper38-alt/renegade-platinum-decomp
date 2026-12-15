@@ -2349,3 +2349,11 @@ Der zuvor rekonstruierte Palmer-Kampfhandler gehörte nicht zum Ziel-Scriptmembe
 - Der Vollbuild unter QEMU gelang. ROM-SHA-1 `4531b162d059f838fed7289b49dffdbee92db104`. Der ROM-Vergleich ergibt **203/215 geänderte Scripts (94,42 %)** und **6.480/6.492 vergleichbare geänderte NARC-Payloads (99,82 %)**. 32 ungültige Zielindizes sind ausgeschlossen. Die Quoten messen die Byteidentität der geprüften Payloads.
 - ARM9 und Overlays weichen weiterhin ab. ARM7 stimmt überein. Der Zielheader meldet Rev 1, der Build Rev 0. Laufzeit und Save-Kompatibilität bleiben ungeprüft.
 - Audits liegen unter `.toolchain/tmp/script-audit-bulk.json`, `.toolchain/tmp/narc-coverage-bulk.json` und `.toolchain/tmp/target-vs-current-fullrom-bulk.json`.
+
+## Abschluss der geänderten Ereignisskripte (2026-12-15)
+
+Zwölf weitere Karten-Scriptmember wurden in native Befehls- und Bewegungsmakros übertragen. Der Voll-ROM-Build unter QEMU gelang mit SHA-1 `4ac0fdaa8f3c448b0202360f9914b826c5cc151f`.
+
+Der Audit ergibt **215/215 geänderte Scripts (100,00 %)** und **6.491/6.492 vergleichbare geänderte NARC-Payloads (99,98 %)**. Die 32 ungültigen Zielindizes sind ausgeschlossen. Der verbleibende geänderte NARC-Member ist `zone_event.narc` 385. Dies sind Bytequoten der jeweiligen Prüfmenge. Unveränderte Zielmember, Engine, Overlays, Laufzeit und Save-Kompatibilität sind damit nicht vollständig bestätigt.
+
+Audits liegen unter `.toolchain/tmp/script-audit-final.json`, `.toolchain/tmp/narc-coverage-scripts-final.json` und `.toolchain/tmp/target-vs-current-scripts-final.json`.

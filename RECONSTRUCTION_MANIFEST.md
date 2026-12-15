@@ -1442,3 +1442,9 @@ Member 174 stimmt **1.640/1.640 Byte** mit der Renegade-Referenz überein; alle 
 Scriptmember 459 stimmt **1.684/1.684 Byte** mit der Referenz überein. Alle zehn Einstiegsoffsets passen. Ereignisse und Bewegungen liegen in nativen Makros vor. Der Script-Konverter wurde für diesen Member durch einen bytegenauen Rückbau geprüft.
 
 Der Voll-ROM-Build unter QEMU erzeugte ROM-SHA-1 `a208d38870305683c0a3cb8943ac9859c5c7e558`. Der Vergleich der gebauten ROM ergibt **183/215 geänderte Scripts (85,12 %)** und **6.460/6.492 vergleichbare geänderte NARC-Payloads (99,51 %)**. Die Quoten gelten für die geprüften Payloads. Laufzeit und Save-Kompatibilität bleiben offen. ARM9 und Overlays weichen weiterhin ab.
+
+## 20 weitere Karten-Scripts (2026-12-15)
+
+Die im JSON unter `latest_bulk_script_batch.members` aufgeführten 20 Member stimmen vollständig mit der Referenz überein. Die Quellen verwenden native Script- und Bewegungsmakros. Bei Hilfslabels mit Hexzahl bezeichnet diese den Referenzoffset. Der Vollbuild unter QEMU gelang mit SHA-1 `4531b162d059f838fed7289b49dffdbee92db104`.
+
+Der Audit der gebauten ROM ergibt **203/215 geänderte Scripts (94,42 %)** und **6.480/6.492 vergleichbare geänderte NARC-Payloads (99,82 %)**. 32 ungültige Zielindizes sind ausgeschlossen. Die Quoten gelten für die geprüften Payloads. Laufzeit und Save-Kompatibilität sind offen, ARM9 und Overlays weichen ab.

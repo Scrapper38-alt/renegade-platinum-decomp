@@ -6,7 +6,6 @@
 #include "generated/sphere_types.h"
 #include "generated/traps.h"
 
-
     ScriptEntry EternaCityUndergroundManHouse_UndergroundMan
     ScriptEntry EternaCityUndergroundManHouse_Youngster
     ScriptEntry EternaCityUndergroundManHouse_ScientistM
@@ -17,56 +16,417 @@
     ScriptEntry EternaCityUndergroundManHouse_DigBoy
     ScriptEntryEnd
 
+
 EternaCityUndergroundManHouse_UndergroundMan:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfGe VAR_CURRENT_UNDERGROUND_MISSION, 9, EternaCityUndergroundManHouse_YouAreSpelunkingMaster
-    GoToIfSet FLAG_ACCEPTED_UNDERGROUND_MAN_AS_MENTOR, EternaCityUndergroundManHouse_GoToCurrentMission
+    CompareVarToValue VAR_CURRENT_UNDERGROUND_MISSION, 9
+    GoToIf 4, EternaCityUndergroundManHouse_Script_01FD
+    GoToIfSet FLAG_ACCEPTED_UNDERGROUND_MAN_AS_MENTOR, EternaCityUndergroundManHouse_Script_0208
     GoToIfSet FLAG_RECEIVED_EXPLORER_KIT, EternaCityUndergroundManHouse_LetMeMentorYou
     Message EternaCityUndergroundManHouse_Text_CallMeUndergroundMan
-    SetVar VAR_0x8004, ITEM_EXPLORER_KIT
-    SetVar VAR_0x8005, 1
+    SetVarFromValue VAR_0x8004, 0x01AC
+    SetVarFromValue VAR_0x8005, 1
     CallCommonScript CommonScript_AddItemQuantity
     SetFlag FLAG_RECEIVED_EXPLORER_KIT
     ClearFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
     Message EternaCityUndergroundManHouse_Text_MentorYouBecomingSpelunker
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, EternaCityUndergroundManHouse_CantForceAcceptProposal
+    GoToIfEq VAR_RESULT, 1, EternaCityUndergroundManHouse_Script_02A1
     SetFlag FLAG_ACCEPTED_UNDERGROUND_MAN_AS_MENTOR
-    GoTo EternaCityUndergroundManHouse_GoToCurrentMission
+    GoTo EternaCityUndergroundManHouse_Script_0208
 
-EternaCityUndergroundManHouse_LetMeMentorYou:
-    Message EternaCityUndergroundManHouse_Text_MentorYouBecomeSpelunker
+    NPCMessage EternaCityUndergroundManHouse_Text_TunnelsGoEverywhere
+    End
+
+EternaCityUndergroundManHouse_Youngster:
+    NPCMessage EternaCityUndergroundManHouse_Text_TunnelsGoEverywhere
+    End
+
+EternaCityUndergroundManHouse_ScientistM:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet FLAG_TALKED_TO_UNDERGROUND_MAN_HOUSE_SCIENTIST_M, EternaCityUndergroundManHouse_Script_02AC
+    SetFlag FLAG_TALKED_TO_UNDERGROUND_MAN_HOUSE_SCIENTIST_M
+    Message EternaCityUndergroundManHouse_Text_LetsDigUpSomeTreasure
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_BgSign:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    Message EternaCityUndergroundManHouse_Text_OnSaleUndergroundRadar
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_PC:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    Message EternaCityUndergroundManHouse_Text_ShortcutToTheUnderground
+    GoTo EternaCityUndergroundManHouse_Script_02B7
+
+    NPCMessage EternaCityUndergroundManHouse_Text_AllIUnearthAreArmorFossils
+    End
+
+EternaCityUndergroundManHouse_BugCatcher:
+    NPCMessage EternaCityUndergroundManHouse_Text_AllIUnearthAreArmorFossils
+    End
+
+EternaCityUndergroundManHouse_FossilScientist:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet FLAG_DEFEATED_TRAINER_LEADER_MAYLENE_REMATCH, EternaCityUndergroundManHouse_Script_0329
+    GoToIfSet FLAG_DEFEATED_TRAINER_LEADER_CANDICE_REMATCH, EternaCityUndergroundManHouse_CheckAerodactyl
+    Message EternaCityUndergroundManHouse_Text_FossilOffer
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, EternaCityUndergroundManHouse_CantForceAcceptProposal
-    SetFlag FLAG_ACCEPTED_UNDERGROUND_MAN_AS_MENTOR
-    GoTo EternaCityUndergroundManHouse_GoToCurrentMission
-
-EternaCityUndergroundManHouse_CantForceAcceptProposal:
-    Message EternaCityUndergroundManHouse_Text_CantForceAcceptProposal
+    GoToIfEq VAR_RESULT, 1, EternaCityUndergroundManHouse_Script_0352
+    Message EternaCityUndergroundManHouse_Text_FossilGiving
+    SetVarFromValue VAR_0x8004, 101
+    SetVarFromValue VAR_0x8005, 3
+    CallCommonScript CommonScript_AddItemQuantity
+    SetVarFromValue VAR_0x8004, 102
+    SetVarFromValue VAR_0x8005, 3
+    CallCommonScript CommonScript_AddItemQuantity
+    SetVarFromValue VAR_0x8004, 99
+    SetVarFromValue VAR_0x8005, 3
+    CallCommonScript CommonScript_AddItemQuantity
+    SetVarFromValue VAR_0x8004, 100
+    SetVarFromValue VAR_0x8005, 3
+    CallCommonScript CommonScript_AddItemQuantity
+    SetVarFromValue VAR_0x8004, 105
+    SetVarFromValue VAR_0x8005, 3
+    CallCommonScript CommonScript_AddItemQuantity
+    SetVarFromValue VAR_0x8004, 104
+    SetVarFromValue VAR_0x8005, 3
+    CallCommonScript CommonScript_AddItemQuantity
+    SetVarFromValue VAR_0x8004, 103
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    Message EternaCityUndergroundManHouse_Text_ShowAerodactyl
     WaitButton
     CloseMessage
+    SetFlag FLAG_DEFEATED_TRAINER_LEADER_CANDICE_REMATCH
     ReleaseAll
     End
 
-EternaCityUndergroundManHouse_AreYouGoingUnderground:
-    Message EternaCityUndergroundManHouse_Text_AreYouGoingUnderground
+EternaCityUndergroundManHouse_DigBoy:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet FLAG_DEFEATED_TRAINER_RIVAL_SURVIVAL_AREA_2_PIPLUP, EternaCityUndergroundManHouse_Script_0871
+    Message EternaCityUndergroundManHouse_Text_DigGift
+    SetVarFromValue VAR_0x8004, 0x0163
+    SetVarFromValue VAR_0x8005, 99
+    CallCommonScript CommonScript_AddItemQuantity
+    Message EternaCityUndergroundManHouse_Text_DigExplanation
     WaitButton
     CloseMessage
+    SetFlag FLAG_DEFEATED_TRAINER_RIVAL_SURVIVAL_AREA_2_PIPLUP
     ReleaseAll
     End
 
-EternaCityUndergroundManHouse_YouAreSpelunkingMaster:
+EternaCityUndergroundManHouse_Script_01FD:
     Message EternaCityUndergroundManHouse_Text_YouAreSpelunkingMaster
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
+EternaCityUndergroundManHouse_Script_0208:
+    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 0, EternaCityUndergroundManHouse_Script_035D
+    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 1, EternaCityUndergroundManHouse_Script_03BB
+    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 2, EternaCityUndergroundManHouse_Script_0419
+    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 3, EternaCityUndergroundManHouse_Script_0457
+    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 4, EternaCityUndergroundManHouse_Script_04C5
+    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 5, EternaCityUndergroundManHouse_Script_04FD
+    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 6, EternaCityUndergroundManHouse_Script_0567
+    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 7, EternaCityUndergroundManHouse_Script_05C3
+    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 8, EternaCityUndergroundManHouse_Script_061F
+    GoTo EternaCityUndergroundManHouse_Script_01FD
+
+EternaCityUndergroundManHouse_LetMeMentorYou:
+    Message EternaCityUndergroundManHouse_Text_MentorYouBecomeSpelunker
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, EternaCityUndergroundManHouse_Script_02A1
+    SetFlag FLAG_ACCEPTED_UNDERGROUND_MAN_AS_MENTOR
+    GoTo EternaCityUndergroundManHouse_Script_0208
+
+EternaCityUndergroundManHouse_Script_02A1:
+    Message EternaCityUndergroundManHouse_Text_CantForceAcceptProposal
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_02AC:
+    Message EternaCityUndergroundManHouse_Text_YoudLikeMoreAdvice
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_02B7:
+    Message EternaCityUndergroundManHouse_Text_ReadWhichHeading
+    InitGlobalTextMenu 1, 1, 0, 0x800C, 1
+    AddMenuEntryImm 180, 0
+    AddMenuEntryImm 181, 1
+    AddMenuEntryImm 182, 2
+    AddMenuEntryImm 183, 3
+    AddMenuEntryImm 184, 4
+    AddMenuEntryImm 12, 5
+    ShowMenu
+    SetVarFromVar VAR_0x8008, 0x800C
+    GoToIfEq VAR_0x8008, 0, EternaCityUndergroundManHouse_Script_067B
+    GoToIfEq VAR_0x8008, 1, EternaCityUndergroundManHouse_Script_0684
+    GoToIfEq VAR_0x8008, 2, EternaCityUndergroundManHouse_Script_068D
+    GoToIfEq VAR_0x8008, 3, EternaCityUndergroundManHouse_Script_0696
+    GoToIfEq VAR_0x8008, 4, EternaCityUndergroundManHouse_Script_069F
+    GoTo EternaCityUndergroundManHouse_Script_06A8
+
+EternaCityUndergroundManHouse_Script_0329:
+    Message EternaCityUndergroundManHouse_Text_AerodactylThanks
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_CheckAerodactyl:
+    Message EternaCityUndergroundManHouse_Text_ShowAerodactyl
+    WaitButton
+    CloseMessage
+    CheckPartyHasSpecies VAR_RESULT, SPECIES_AERODACTYL
+    GoToIfEq VAR_RESULT, 1, EternaCityUndergroundManHouse_Script_06AE
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_0352:
+    Message EternaCityUndergroundManHouse_Text_FossilDeclined
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_035D:
+    GoToIfUnset FLAG_HAS_ACTIVE_UNDERGROUND_MISSION, EternaCityUndergroundManHouse_StartMissionGoUnderground
+    GoToIfUnset FLAG_ENTERED_UNDERGROUND, EternaCityUndergroundManHouse_Script_06E9
+    SetVarFromValue VAR_CURRENT_UNDERGROUND_MISSION, 1
+    ClearFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
+    Message EternaCityUndergroundManHouse_Text_YouveGoneDownToUnderground
+    SetVarFromValue VAR_0x8004, 1
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_ObtainUndergroundTrap
+    SetVarFromValue VAR_0x8004, 23
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_ObtainUndergroundTrap
+    SetVarFromValue VAR_0x8004, 28
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_ObtainUndergroundTrap
+    Message EternaCityUndergroundManHouse_Text_ThoseAreCalledTraps
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_03BB:
+    GoToIfUnset FLAG_HAS_ACTIVE_UNDERGROUND_MISSION, EternaCityUndergroundManHouse_StartMissionDigUpTreasureOrSpheres
+    GoToIfUnset FLAG_DIGGING_FOR_FOSSILS, EternaCityUndergroundManHouse_Script_0703
+    SetVarFromValue VAR_CURRENT_UNDERGROUND_MISSION, 2
+    ClearFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
+    Message EternaCityUndergroundManHouse_Text_YouDugUpWhatIWasLookingFor
+    SetVarFromValue VAR_0x8004, 1
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_ObtainUndergroundSphere
+    SetVarFromValue VAR_0x8004, 3
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_ObtainUndergroundSphere
+    SetVarFromValue VAR_0x8004, 4
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_ObtainUndergroundSphere
+    Message EternaCityUndergroundManHouse_Text_DigInWalls
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_0419:
+    GoToIfUnset FLAG_HAS_ACTIVE_UNDERGROUND_MISSION, EternaCityUndergroundManHouse_StartMissionBurySpheres
+    GoToIfUnset FLAG_SPHERE_ACQUIRED, EternaCityUndergroundManHouse_Script_071D
+    SetVarFromValue VAR_CURRENT_UNDERGROUND_MISSION, 3
+    ClearFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
+    Message EternaCityUndergroundManHouse_Text_YouveBuriedSpheres
+    SetVarFromValue VAR_0x8004, 33
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_ObtainUndergroundTrap
+    Message EternaCityUndergroundManHouse_Text_TheseAreSphereCollectors
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_0457:
+    GoToIfUnset FLAG_HAS_ACTIVE_UNDERGROUND_MISSION, EternaCityUndergroundManHouse_StartMissionMakeASecretBase
+    GoToIfUnset FLAG_CREATED_SECRET_BASE, EternaCityUndergroundManHouse_Script_0737
+    SetVarFromValue VAR_CURRENT_UNDERGROUND_MISSION, 4
+    ClearFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
+    Message EternaCityUndergroundManHouse_Text_YouveMadeSecretBase
+    SetVarFromValue VAR_0x8004, 11
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
+    SetVarFromValue VAR_0x8004, 9
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
+    SetVarFromValue VAR_0x8004, 17
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
+    SetVarFromValue VAR_0x8004, 113
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
+    Message EternaCityUndergroundManHouse_Text_DiggerDrillUsedOnlyOnce
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_04C5:
+    GoToIfUnset FLAG_HAS_ACTIVE_UNDERGROUND_MISSION, EternaCityUndergroundManHouse_StartMissionDecorateASecretBase
+    GoToIfUnset FLAG_DECORATED_SECRET_BASE, EternaCityUndergroundManHouse_Script_0751
+    SetVarFromValue VAR_CURRENT_UNDERGROUND_MISSION, 5
+    ClearFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
+    ClearFlag FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD
+    Message EternaCityUndergroundManHouse_Text_YouveDecoratedSecretBase
+    Call EternaCityUndergroundManHouse_SendStarterDollToUndergroundPC
+    Message EternaCityUndergroundManHouse_Text_WaysOfCollectingMoreGoods
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_04FD:
+    GoToIfUnset FLAG_HAS_ACTIVE_UNDERGROUND_MISSION, EternaCityUndergroundManHouse_StartMissionStealAFlag
+    GoToIfUnset FLAG_DELIVERED_STOLEN_FLAG, EternaCityUndergroundManHouse_Script_079A
+    CallIfSet FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_Script_07A5
+    CallIfUnset FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_Script_07AA
+    SetVarFromValue VAR_0x8004, 81
+    SetVarFromValue VAR_0x8005, 1
+    CheckHasRoomForGoodsInPC 0x8004, 0x8005, VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, EternaCityUndergroundManHouse_UndergroundPCIsFull
+    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
+    SetVarFromValue VAR_CURRENT_UNDERGROUND_MISSION, 6
+    ClearFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
+    ClearFlag FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD
+    Message EternaCityUndergroundManHouse_Text_NothingElseICanTeachYou
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_0567:
+    GetCapturedFlagCount 0x800C
+    CompareVarToValue VAR_RESULT, 3
+    GoToIf 0, EternaCityUndergroundManHouse_Script_07BE
+    CallIfSet FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_Script_07A5
+    CallIfUnset FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_Script_07C9
+    SetVarFromValue VAR_0x8004, 82
+    SetVarFromValue VAR_0x8005, 1
+    CheckHasRoomForGoodsInPC 0x8004, 0x8005, VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, EternaCityUndergroundManHouse_UndergroundPCIsFull
+    CallCommonScript CommonScript_SendToUndergroundPC
+    SetVarFromValue VAR_CURRENT_UNDERGROUND_MISSION, 7
+    ClearFlag FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_05C3:
+    GetCapturedFlagCount 0x800C
+    CompareVarToValue VAR_RESULT, 10
+    GoToIf 0, EternaCityUndergroundManHouse_Script_07BE
+    CallIfSet FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_Script_07A5
+    CallIfUnset FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_Script_07CE
+    SetVarFromValue VAR_0x8004, 83
+    SetVarFromValue VAR_0x8005, 1
+    CheckHasRoomForGoodsInPC 0x8004, 0x8005, VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, EternaCityUndergroundManHouse_UndergroundPCIsFull
+    CallCommonScript CommonScript_SendToUndergroundPC
+    SetVarFromValue VAR_CURRENT_UNDERGROUND_MISSION, 8
+    ClearFlag FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_061F:
+    GetCapturedFlagCount 0x800C
+    CompareVarToValue VAR_RESULT, 50
+    GoToIf 0, EternaCityUndergroundManHouse_Script_07BE
+    CallIfSet FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_Script_07A5
+    CallIfUnset FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_Script_07D3
+    SetVarFromValue VAR_0x8004, 84
+    SetVarFromValue VAR_0x8005, 1
+    CheckHasRoomForGoodsInPC 0x8004, 0x8005, VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, EternaCityUndergroundManHouse_UndergroundPCIsFull
+    CallCommonScript CommonScript_SendToUndergroundPC
+    SetVarFromValue VAR_CURRENT_UNDERGROUND_MISSION, 9
+    ClearFlag FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_067B:
+    Message EternaCityUndergroundManHouse_Text_ExplainFlags
+    GoTo EternaCityUndergroundManHouse_Script_02B7
+
+EternaCityUndergroundManHouse_Script_0684:
+    Message EternaCityUndergroundManHouse_Text_ExplainSpheres
+    GoTo EternaCityUndergroundManHouse_Script_02B7
+
+EternaCityUndergroundManHouse_Script_068D:
+    Message EternaCityUndergroundManHouse_Text_ExplainTraps
+    GoTo EternaCityUndergroundManHouse_Script_02B7
+
+EternaCityUndergroundManHouse_Script_0696:
+    Message EternaCityUndergroundManHouse_Text_ExplainGoods
+    GoTo EternaCityUndergroundManHouse_Script_02B7
+
+EternaCityUndergroundManHouse_Script_069F:
+    Message EternaCityUndergroundManHouse_Text_ExplainTreasures
+    GoTo EternaCityUndergroundManHouse_Script_02B7
+
+EternaCityUndergroundManHouse_Script_06A8:
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_06AE:
+    ApplyMovement LOCALID_SCIENTIST_F, EternaCityUndergroundManHouse_Movement_087C
+    WaitMovement
+    Message EternaCityUndergroundManHouse_Text_AerodactylShown
+    SetVarFromValue VAR_0x8004, 0x0197
+    SetVarFromValue VAR_0x8005, 99
+    CallCommonScript CommonScript_AddItemQuantity
+    Message EternaCityUndergroundManHouse_Text_AerodactylThanks
+    WaitButton
+    CloseMessage
+    SetFlag FLAG_DEFEATED_TRAINER_LEADER_MAYLENE_REMATCH
+    ReleaseAll
+    End
+
 EternaCityUndergroundManHouse_StartMissionGoUnderground:
     SetFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
     Message EternaCityUndergroundManHouse_Text_FirstGoUnderground
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_06E9:
+    Message EternaCityUndergroundManHouse_Text_UseExplorerKit
     WaitButton
     CloseMessage
     ReleaseAll
@@ -80,9 +440,23 @@ EternaCityUndergroundManHouse_StartMissionDigUpTreasureOrSpheres:
     ReleaseAll
     End
 
+EternaCityUndergroundManHouse_Script_0703:
+    Message EternaCityUndergroundManHouse_Text_CheckRadarYellowSpots
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 EternaCityUndergroundManHouse_StartMissionBurySpheres:
     SetFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
-    Message EternaCityUndergroundManHouse_Text_BuryTheseSpheres
+    Message MenuEntries_Text_ListMenu_Exit
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_071D:
+    Message EternaCityUndergroundManHouse_Text_GoBuryThoseSpheres
     WaitButton
     CloseMessage
     ReleaseAll
@@ -96,6 +470,13 @@ EternaCityUndergroundManHouse_StartMissionMakeASecretBase:
     ReleaseAll
     End
 
+EternaCityUndergroundManHouse_Script_0737:
+    Message EternaCityUndergroundManHouse_Text_ExplainDiggerDrill
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 EternaCityUndergroundManHouse_StartMissionDecorateASecretBase:
     SetFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
     Message EternaCityUndergroundManHouse_Text_DecorateSecretBase
@@ -103,6 +484,19 @@ EternaCityUndergroundManHouse_StartMissionDecorateASecretBase:
     CloseMessage
     ReleaseAll
     End
+
+EternaCityUndergroundManHouse_Script_0751:
+    Message EternaCityUndergroundManHouse_Text_FinallyStumpedYou
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_SendStarterDollToUndergroundPC:
+    GetPlayerStarterSpecies VAR_RESULT
+    GoToIfEq VAR_RESULT, 0x0186, EternaCityUndergroundManHouse_SendChimcharDollToUndergroundPC
+    GoToIfEq VAR_RESULT, 0x0183, EternaCityUndergroundManHouse_SendTurtwigDollToUndergroundPC
+    GoTo EternaCityUndergroundManHouse_SendPiplupDollToUndergroundPC
 
 EternaCityUndergroundManHouse_StartMissionStealAFlag:
     SetFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
@@ -115,260 +509,19 @@ EternaCityUndergroundManHouse_StartMissionStealAFlag:
     ReleaseAll
     End
 
-EternaCityUndergroundManHouse_DidNotYetCompleteMissionGoUnderground:
-    Message EternaCityUndergroundManHouse_Text_UseExplorerKit
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_DidNotYetCompleteMissionDigUpTreasureOrSpheres:
-    Message EternaCityUndergroundManHouse_Text_CheckRadarYellowSpots
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_DidNotYetCompleteMissionBurySpheres:
-    Message EternaCityUndergroundManHouse_Text_GoBuryThoseSpheres
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_DidNotYetCompleteMissionMakeASecretBase:
-    Message EternaCityUndergroundManHouse_Text_ExplainDiggerDrill
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_DidNotYetCompleteMissionDecorateYourSecretBase:
-    Message EternaCityUndergroundManHouse_Text_FinallyStumpedYou
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_DidNotYetCompleteMissionStealAFlag:
+EternaCityUndergroundManHouse_Script_079A:
     Message EternaCityUndergroundManHouse_Text_IfYouStealFlagShowMe
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-EternaCityUndergroundManHouse_GoToCurrentMission:
-    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 0, EternaCityUndergroundManHouse_MissionGoUnderground
-    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 1, EternaCityUndergroundManHouse_MissionDigUpTreasureOrSpheres
-    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 2, EternaCityUndergroundManHouse_MissionBurySpheres
-    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 3, EternaCityUndergroundManHouse_MissionMakeASecretBase
-    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 4, EternaCityUndergroundManHouse_MissionDecorateYourSecretBase
-    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 5, EternaCityUndergroundManHouse_MissionStealAFlag
-    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 6, EternaCityUndergroundManHouse_MissionStealThreeFlags
-    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 7, EternaCityUndergroundManHouse_MissionStealTenFlags
-    GoToIfEq VAR_CURRENT_UNDERGROUND_MISSION, 8, EternaCityUndergroundManHouse_MissionStealFiftyFlags
-    GoTo EternaCityUndergroundManHouse_YouAreSpelunkingMaster
-
-EternaCityUndergroundManHouse_MissionGoUnderground:
-    GoToIfUnset FLAG_HAS_ACTIVE_UNDERGROUND_MISSION, EternaCityUndergroundManHouse_StartMissionGoUnderground
-    GoToIfUnset FLAG_ENTERED_UNDERGROUND, EternaCityUndergroundManHouse_DidNotYetCompleteMissionGoUnderground
-    SetVar VAR_CURRENT_UNDERGROUND_MISSION, 1
-    ClearFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
-    Message EternaCityUndergroundManHouse_Text_YouveGoneDownToUnderground
-    SetVar VAR_0x8004, TRAP_MOVE_UP
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_ObtainUndergroundTrap
-    SetVar VAR_0x8004, TRAP_BUBBLE
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_ObtainUndergroundTrap
-    SetVar VAR_0x8004, TRAP_LEAF
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_ObtainUndergroundTrap
-    Message EternaCityUndergroundManHouse_Text_ThoseAreCalledTraps
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_MissionDigUpTreasureOrSpheres:
-    GoToIfUnset FLAG_HAS_ACTIVE_UNDERGROUND_MISSION, EternaCityUndergroundManHouse_StartMissionDigUpTreasureOrSpheres
-    GoToIfUnset FLAG_DIGGING_FOR_FOSSILS, EternaCityUndergroundManHouse_DidNotYetCompleteMissionDigUpTreasureOrSpheres
-    SetVar VAR_CURRENT_UNDERGROUND_MISSION, 2
-    ClearFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
-    Message EternaCityUndergroundManHouse_Text_YouDugUpWhatIWasLookingFor
-    SetVar VAR_0x8004, SPHERE_PRISM
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_ObtainUndergroundSphere
-    SetVar VAR_0x8004, SPHERE_RED
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_ObtainUndergroundSphere
-    SetVar VAR_0x8004, SPHERE_BLUE
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_ObtainUndergroundSphere
-    Message EternaCityUndergroundManHouse_Text_DigInWalls
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_MissionBurySpheres:
-    GoToIfUnset FLAG_HAS_ACTIVE_UNDERGROUND_MISSION, EternaCityUndergroundManHouse_StartMissionBurySpheres
-    GoToIfUnset FLAG_SPHERE_ACQUIRED, EternaCityUndergroundManHouse_DidNotYetCompleteMissionBurySpheres
-    SetVar VAR_CURRENT_UNDERGROUND_MISSION, 3
-    ClearFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
-    Message EternaCityUndergroundManHouse_Text_YouveBuriedSpheres
-    SetVar VAR_0x8004, TRAP_DIGGER_DRILL
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_ObtainUndergroundTrap
-    Message EternaCityUndergroundManHouse_Text_TheseAreSphereCollectors
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_MissionMakeASecretBase:
-    GoToIfUnset FLAG_HAS_ACTIVE_UNDERGROUND_MISSION, EternaCityUndergroundManHouse_StartMissionMakeASecretBase
-    GoToIfUnset FLAG_CREATED_SECRET_BASE, EternaCityUndergroundManHouse_DidNotYetCompleteMissionMakeASecretBase
-    SetVar VAR_CURRENT_UNDERGROUND_MISSION, 4
-    ClearFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
-    Message EternaCityUndergroundManHouse_Text_YouveMadeSecretBase
-    SetVar VAR_0x8004, UG_GOOD_PLAIN_TABLE
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
-    SetVar VAR_0x8004, UG_GOOD_WOODEN_CHAIR
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
-    SetVar VAR_0x8004, UG_GOOD_SMALL_BOOKSHELF
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
-    SetVar VAR_0x8004, UG_GOOD_BUNEARY_DOLL
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
-    Message EternaCityUndergroundManHouse_Text_DiggerDrillUsedOnlyOnce
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_MissionDecorateYourSecretBase:
-    GoToIfUnset FLAG_HAS_ACTIVE_UNDERGROUND_MISSION, EternaCityUndergroundManHouse_StartMissionDecorateASecretBase
-    GoToIfUnset FLAG_DECORATED_SECRET_BASE, EternaCityUndergroundManHouse_DidNotYetCompleteMissionDecorateYourSecretBase
-    SetVar VAR_CURRENT_UNDERGROUND_MISSION, 5
-    ClearFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
-    ClearFlag FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD
-    Message EternaCityUndergroundManHouse_Text_YouveDecoratedSecretBase
-    Call EternaCityUndergroundManHouse_SendStarterDollToUndergroundPC
-    Message EternaCityUndergroundManHouse_Text_WaysOfCollectingMoreGoods
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_SendStarterDollToUndergroundPC:
-    GetPlayerStarterSpecies VAR_RESULT
-    GoToIfEq VAR_RESULT, SPECIES_CHIMCHAR, EternaCityUndergroundManHouse_SendChimcharDollToUndergroundPC
-    GoToIfEq VAR_RESULT, SPECIES_TURTWIG, EternaCityUndergroundManHouse_SendTurtwigDollToUndergroundPC
-    GoTo EternaCityUndergroundManHouse_SendPiplupDollToUndergroundPC
-
-EternaCityUndergroundManHouse_SendChimcharDollToUndergroundPC:
-    SetVar VAR_0x8004, UG_GOOD_CHIMCHAR_DOLL
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
+EternaCityUndergroundManHouse_Script_07A5:
+    Message EternaCityUndergroundManHouse_Text_HmThisBelongsToYou
     Return
 
-EternaCityUndergroundManHouse_SendTurtwigDollToUndergroundPC:
-    SetVar VAR_0x8004, UG_GOOD_TURTWIG_DOLL
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
-    Return
-
-EternaCityUndergroundManHouse_SendPiplupDollToUndergroundPC:
-    SetVar VAR_0x8004, UG_GOOD_PIPLUP_DOLL
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
-    Return
-
-EternaCityUndergroundManHouse_MissionStealAFlag:
-    GoToIfUnset FLAG_HAS_ACTIVE_UNDERGROUND_MISSION, EternaCityUndergroundManHouse_StartMissionStealAFlag
-    GoToIfUnset FLAG_DELIVERED_STOLEN_FLAG, EternaCityUndergroundManHouse_DidNotYetCompleteMissionStealAFlag
-    CallIfSet FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_HmThisBelongsToYou
-    CallIfUnset FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_CapturedAFlagReward
-    SetVar VAR_0x8004, UG_GOOD_PRETTY_GEM
-    SetVar VAR_0x8005, 1
-    CheckHasRoomForGoodsInPC VAR_0x8004, VAR_0x8005, VAR_RESULT
-    GoToIfEq VAR_RESULT, 0, EternaCityUndergroundManHouse_UndergroundPCIsFull
-    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
-    SetVar VAR_CURRENT_UNDERGROUND_MISSION, 6
-    ClearFlag FLAG_HAS_ACTIVE_UNDERGROUND_MISSION
-    ClearFlag FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD
-    Message EternaCityUndergroundManHouse_Text_NothingElseICanTeachYou
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_CapturedAFlagReward:
+EternaCityUndergroundManHouse_Script_07AA:
     Message EternaCityUndergroundManHouse_Text_CapturedAFlagReward
-    Return
-
-EternaCityUndergroundManHouse_MissionStealThreeFlags:
-    GetCapturedFlagCount VAR_RESULT
-    GoToIfLt VAR_RESULT, 3, EternaCityUndergroundManHouse_AreYouGoingUnderground
-    CallIfSet FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_HmThisBelongsToYou
-    CallIfUnset FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_CapturedThreeFlagsReward
-    SetVar VAR_0x8004, UG_GOOD_SHINY_GEM
-    SetVar VAR_0x8005, 1
-    CheckHasRoomForGoodsInPC VAR_0x8004, VAR_0x8005, VAR_RESULT
-    GoToIfEq VAR_RESULT, 0, EternaCityUndergroundManHouse_UndergroundPCIsFull
-    CallCommonScript CommonScript_SendToUndergroundPC
-    SetVar VAR_CURRENT_UNDERGROUND_MISSION, 7
-    ClearFlag FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_CapturedThreeFlagsReward:
-    Message EternaCityUndergroundManHouse_Text_CapturedThreeFlagsReward
-    Return
-
-EternaCityUndergroundManHouse_MissionStealTenFlags:
-    GetCapturedFlagCount VAR_RESULT
-    GoToIfLt VAR_RESULT, 10, EternaCityUndergroundManHouse_AreYouGoingUnderground
-    CallIfSet FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_HmThisBelongsToYou
-    CallIfUnset FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_CapturedTenFlagsReward
-    SetVar VAR_0x8004, UG_GOOD_MYSTIC_GEM
-    SetVar VAR_0x8005, 1
-    CheckHasRoomForGoodsInPC VAR_0x8004, VAR_0x8005, VAR_RESULT
-    GoToIfEq VAR_RESULT, 0, EternaCityUndergroundManHouse_UndergroundPCIsFull
-    CallCommonScript CommonScript_SendToUndergroundPC
-    SetVar VAR_CURRENT_UNDERGROUND_MISSION, 8
-    ClearFlag FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_CapturedTenFlagsReward:
-    Message EternaCityUndergroundManHouse_Text_CapturedTenFlagsReward
-    Return
-
-EternaCityUndergroundManHouse_MissionStealFiftyFlags:
-    GetCapturedFlagCount VAR_RESULT
-    GoToIfLt VAR_RESULT, 50, EternaCityUndergroundManHouse_AreYouGoingUnderground
-    CallIfSet FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_HmThisBelongsToYou
-    CallIfUnset FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD, EternaCityUndergroundManHouse_CapturedFiftyFlagsReward
-    SetVar VAR_0x8004, UG_GOOD_GLITTER_GEM
-    SetVar VAR_0x8005, 1
-    CheckHasRoomForGoodsInPC VAR_0x8004, VAR_0x8005, VAR_RESULT
-    GoToIfEq VAR_RESULT, 0, EternaCityUndergroundManHouse_UndergroundPCIsFull
-    CallCommonScript CommonScript_SendToUndergroundPC
-    SetVar VAR_CURRENT_UNDERGROUND_MISSION, 9
-    ClearFlag FLAG_COULD_NOT_RECEIVE_UNDERGROUND_MAN_REWARD
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_CapturedFiftyFlagsReward:
-    Message EternaCityUndergroundManHouse_Text_CapturedFiftyFlagsReward
     Return
 
 EternaCityUndergroundManHouse_UndergroundPCIsFull:
@@ -379,38 +532,84 @@ EternaCityUndergroundManHouse_UndergroundPCIsFull:
     ReleaseAll
     End
 
-EternaCityUndergroundManHouse_HmThisBelongsToYou:
-    Message EternaCityUndergroundManHouse_Text_HmThisBelongsToYou
+EternaCityUndergroundManHouse_Script_07BE:
+    Message EternaCityUndergroundManHouse_Text_AreYouGoingUnderground
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCityUndergroundManHouse_Script_07C9:
+    Message EternaCityUndergroundManHouse_Text_CapturedThreeFlagsReward
+    Return
+
+EternaCityUndergroundManHouse_Script_07CE:
+    Message EternaCityUndergroundManHouse_Text_CapturedTenFlagsReward
+    Return
+
+EternaCityUndergroundManHouse_Script_07D3:
+    Message EternaCityUndergroundManHouse_Text_CapturedFiftyFlagsReward
+    Return
+
+EternaCityUndergroundManHouse_SendChimcharDollToUndergroundPC:
+    SetVarFromValue VAR_0x8004, 101
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
+    Return
+
+EternaCityUndergroundManHouse_SendTurtwigDollToUndergroundPC:
+    SetVarFromValue VAR_0x8004, 102
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
+    Return
+
+EternaCityUndergroundManHouse_SendPiplupDollToUndergroundPC:
+    SetVarFromValue VAR_0x8004, 103
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_SendToUndergroundPCWithLinefeed
     Return
 
 EternaCityUndergroundManHouse_UndergroundManWalkAround:
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    GoToIfEq VAR_0x8004, 5, EternaCityUndergroundManHouse_UndergroundManWalkAroundFaceWest
-    GoToIfEq VAR_0x8004, 7, EternaCityUndergroundManHouse_UndergroundManWalkAroundFaceEast
-    GoToIfEq VAR_0x8005, 4, EternaCityUndergroundManHouse_UndergroundManWalkAroundFaceNorth
-    GoTo EternaCityUndergroundManHouse_UndergroundManWalkAroundFaceSouth
+    GetPlayerMapPos 0x8004, 0x8005
+    GoToIfEq VAR_0x8004, 5, EternaCityUndergroundManHouse_Script_0841
+    GoToIfEq VAR_0x8004, 7, EternaCityUndergroundManHouse_Script_084D
+    GoToIfEq VAR_0x8005, 4, EternaCityUndergroundManHouse_Script_0859
+    GoTo EternaCityUndergroundManHouse_Script_0865
 
-EternaCityUndergroundManHouse_UndergroundManWalkAroundFaceWest:
+EternaCityUndergroundManHouse_Script_0841:
     ApplyMovement LOCALID_UNDERGROUND_MAN, EternaCityUndergroundManHouse_Movement_UndergroundManWalkAroundFaceWest
     WaitMovement
     Return
 
-EternaCityUndergroundManHouse_UndergroundManWalkAroundFaceEast:
+EternaCityUndergroundManHouse_Script_084D:
     ApplyMovement LOCALID_UNDERGROUND_MAN, EternaCityUndergroundManHouse_Movement_UndergroundManWalkAroundFaceEast
     WaitMovement
     Return
 
-EternaCityUndergroundManHouse_UndergroundManWalkAroundFaceNorth:
+EternaCityUndergroundManHouse_Script_0859:
     ApplyMovement LOCALID_UNDERGROUND_MAN, EternaCityUndergroundManHouse_Movement_UndergroundManWalkAroundFaceNorth
     WaitMovement
     Return
 
-EternaCityUndergroundManHouse_UndergroundManWalkAroundFaceSouth:
+EternaCityUndergroundManHouse_Script_0865:
     ApplyMovement LOCALID_UNDERGROUND_MAN, EternaCityUndergroundManHouse_Movement_UndergroundManWalkAroundFaceSouth
     WaitMovement
     Return
 
+EternaCityUndergroundManHouse_Script_0871:
+    Message EternaCityUndergroundManHouse_Text_DigRepeat
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
     .balign 4, 0
+
+
+EternaCityUndergroundManHouse_Movement_087C:
+    EmoteExclamationMark
+    EndMovement
+
 EternaCityUndergroundManHouse_Movement_UndergroundManWalkAroundFaceWest:
     WalkSlowNorth
     WalkSlowSouth 2
@@ -418,7 +617,6 @@ EternaCityUndergroundManHouse_Movement_UndergroundManWalkAroundFaceWest:
     WalkOnSpotFastWest
     EndMovement
 
-    .balign 4, 0
 EternaCityUndergroundManHouse_Movement_UndergroundManWalkAroundFaceEast:
     WalkSlowNorth
     WalkSlowSouth 2
@@ -426,7 +624,6 @@ EternaCityUndergroundManHouse_Movement_UndergroundManWalkAroundFaceEast:
     WalkOnSpotFastEast
     EndMovement
 
-    .balign 4, 0
 EternaCityUndergroundManHouse_Movement_UndergroundManWalkAroundFaceNorth:
     WalkSlowWest
     WalkSlowEast 2
@@ -434,190 +631,9 @@ EternaCityUndergroundManHouse_Movement_UndergroundManWalkAroundFaceNorth:
     WalkOnSpotFastNorth
     EndMovement
 
-    .balign 4, 0
 EternaCityUndergroundManHouse_Movement_UndergroundManWalkAroundFaceSouth:
     WalkSlowWest
     WalkSlowEast 2
     WalkSlowWest
     WalkOnSpotFastSouth
     EndMovement
-
-EternaCityUndergroundManHouse_Youngster:
-    NPCMessage EternaCityUndergroundManHouse_Text_TunnelsGoEverywhere
-    End
-
-EternaCityUndergroundManHouse_ScientistM:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfSet FLAG_TALKED_TO_UNDERGROUND_MAN_HOUSE_SCIENTIST_M, EternaCityUndergroundManHouse_YoudLikeMoreAdvice
-    SetFlag FLAG_TALKED_TO_UNDERGROUND_MAN_HOUSE_SCIENTIST_M
-    Message EternaCityUndergroundManHouse_Text_LetsDigUpSomeTreasure
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_YoudLikeMoreAdvice:
-    Message EternaCityUndergroundManHouse_Text_YoudLikeMoreAdvice
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_BgSign:
-    EventMessage EternaCityUndergroundManHouse_Text_OnSaleUndergroundRadar
-    End
-
-EternaCityUndergroundManHouse_PC:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    Message EternaCityUndergroundManHouse_Text_ShortcutToTheUnderground
-    GoTo EternaCityUndergroundManHouse_PCHeadingsMenu
-    End
-
-EternaCityUndergroundManHouse_PCHeadingsMenu:
-    Message EternaCityUndergroundManHouse_Text_ReadWhichHeading
-    InitGlobalTextMenu 1, 1, 0, VAR_RESULT
-    AddMenuEntryImm MenuEntries_Text_UndergroundManHousePCHeading_Flags, 0
-    AddMenuEntryImm MenuEntries_Text_UndergroundManHousePCHeading_Spheres, 1
-    AddMenuEntryImm MenuEntries_Text_UndergroundManHousePCHeading_Traps, 2
-    AddMenuEntryImm MenuEntries_Text_UndergroundManHousePCHeading_Goods, 3
-    AddMenuEntryImm MenuEntries_Text_UndergroundManHousePCHeading_Treasures, 4
-    AddMenuEntryImm MenuEntries_Text_ListMenu_Exit, 5
-    ShowMenu
-    SetVar VAR_0x8008, VAR_RESULT
-    GoToIfEq VAR_0x8008, 0, EternaCityUndergroundManHouse_PCHeadingFlags
-    GoToIfEq VAR_0x8008, 1, EternaCityUndergroundManHouse_PCHeadingSpheres
-    GoToIfEq VAR_0x8008, 2, EternaCityUndergroundManHouse_PCHeadingTraps
-    GoToIfEq VAR_0x8008, 3, EternaCityUndergroundManHouse_PCHeadingGoods
-    GoToIfEq VAR_0x8008, 4, EternaCityUndergroundManHouse_PCHeadingTreasures
-    GoTo EternaCityUndergroundManHouse_PCEnd
-    End
-
-EternaCityUndergroundManHouse_PCHeadingFlags:
-    Message EternaCityUndergroundManHouse_Text_ExplainFlags
-    GoTo EternaCityUndergroundManHouse_PCHeadingsMenu
-    End
-
-EternaCityUndergroundManHouse_PCHeadingSpheres:
-    Message EternaCityUndergroundManHouse_Text_ExplainSpheres
-    GoTo EternaCityUndergroundManHouse_PCHeadingsMenu
-    End
-
-EternaCityUndergroundManHouse_PCHeadingTraps:
-    Message EternaCityUndergroundManHouse_Text_ExplainTraps
-    GoTo EternaCityUndergroundManHouse_PCHeadingsMenu
-    End
-
-EternaCityUndergroundManHouse_PCHeadingGoods:
-    Message EternaCityUndergroundManHouse_Text_ExplainGoods
-    GoTo EternaCityUndergroundManHouse_PCHeadingsMenu
-    End
-
-EternaCityUndergroundManHouse_PCHeadingTreasures:
-    Message EternaCityUndergroundManHouse_Text_ExplainTreasures
-    GoTo EternaCityUndergroundManHouse_PCHeadingsMenu
-    End
-
-EternaCityUndergroundManHouse_PCEnd:
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_BugCatcher:
-    NPCMessage EternaCityUndergroundManHouse_Text_AllIUnearthAreArmorFossils
-    End
-
-    .balign 4, 0
-
-EternaCityUndergroundManHouse_FossilScientist:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfSet 0x08A6, EternaCityUndergroundManHouse_AerodactylRepeat
-    GoToIfSet 0x08A5, EternaCityUndergroundManHouse_CheckAerodactyl
-    Message EternaCityUndergroundManHouse_Text_FossilOffer
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, EternaCityUndergroundManHouse_FossilsDeclined
-    Message EternaCityUndergroundManHouse_Text_FossilGiving
-    SetVar VAR_0x8004, ITEM_HELIX_FOSSIL
-    SetVar VAR_0x8005, 3
-    CallCommonScript CommonScript_AddItemQuantity
-    SetVar VAR_0x8004, ITEM_DOME_FOSSIL
-    SetVar VAR_0x8005, 3
-    CallCommonScript CommonScript_AddItemQuantity
-    SetVar VAR_0x8004, ITEM_ROOT_FOSSIL
-    SetVar VAR_0x8005, 3
-    CallCommonScript CommonScript_AddItemQuantity
-    SetVar VAR_0x8004, ITEM_CLAW_FOSSIL
-    SetVar VAR_0x8005, 3
-    CallCommonScript CommonScript_AddItemQuantity
-    SetVar VAR_0x8004, ITEM_SKULL_FOSSIL
-    SetVar VAR_0x8005, 3
-    CallCommonScript CommonScript_AddItemQuantity
-    SetVar VAR_0x8004, ITEM_ARMOR_FOSSIL
-    SetVar VAR_0x8005, 3
-    CallCommonScript CommonScript_AddItemQuantity
-    SetVar VAR_0x8004, ITEM_OLD_AMBER
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_AddItemQuantity
-    Message EternaCityUndergroundManHouse_Text_ShowAerodactyl
-    WaitButton
-    CloseMessage
-    SetFlag 0x08A5
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_CheckAerodactyl:
-    Message EternaCityUndergroundManHouse_Text_ShowAerodactyl
-    WaitButton
-    CloseMessage
-    CheckPartyHasSpecies VAR_RESULT, SPECIES_AERODACTYL
-    GoToIfEq VAR_RESULT, TRUE, EternaCityUndergroundManHouse_GiveRockSlide
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_GiveRockSlide:
-    Message EternaCityUndergroundManHouse_Text_AerodactylShown
-    SetVar VAR_0x8004, ITEM_TM80
-    SetVar VAR_0x8005, 99
-    CallCommonScript CommonScript_AddItemQuantity
-    Message EternaCityUndergroundManHouse_Text_AerodactylThanks
-    WaitButton
-    CloseMessage
-    SetFlag 0x08A6
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_FossilsDeclined:
-    Message EternaCityUndergroundManHouse_Text_FossilDeclined
-    GoTo EternaCityUndergroundManHouse_FossilClose
-
-EternaCityUndergroundManHouse_AerodactylRepeat:
-    Message EternaCityUndergroundManHouse_Text_AerodactylThanks
-EternaCityUndergroundManHouse_FossilClose:
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_DigBoy:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfSet 0x08B7, EternaCityUndergroundManHouse_DigRepeat
-    Message EternaCityUndergroundManHouse_Text_DigGift
-    SetVar VAR_0x8004, ITEM_TM28
-    SetVar VAR_0x8005, 99
-    CallCommonScript CommonScript_AddItemQuantity
-    Message EternaCityUndergroundManHouse_Text_DigExplanation
-    WaitButton
-    CloseMessage
-    SetFlag 0x08B7
-    ReleaseAll
-    End
-
-EternaCityUndergroundManHouse_DigRepeat:
-    Message EternaCityUndergroundManHouse_Text_DigRepeat
-    GoTo EternaCityUndergroundManHouse_FossilClose

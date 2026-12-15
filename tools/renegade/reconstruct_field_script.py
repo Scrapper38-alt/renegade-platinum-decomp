@@ -58,15 +58,22 @@ def main():
                     "varID": ("VAR_",), "destVarID": ("VAR_",), "destVar": ("VAR_",),
                     "countdownVarID": ("VAR_",), "valueOrVarID": ("VAR_",), "species": ("SPECIES_",),
                     "item": ("ITEM_",), "badgeID": ("BADGE_ID_",), "seqID": ("SE_", "SEQ_"),
-                    "dir": ("DIR_",), "movementType": ("MOVEMENT_TYPE_",), "signpostType": ("SIGNPOST_TYPE_",)}
+                    "dir": ("DIR_",), "movementType": ("MOVEMENT_TYPE_",), "signpostType": ("SIGNPOST_TYPE_",),
+                    "scriptID": ("CommonScript_",), "command": ("SIGNPOST_CMD_",),
+                    "selectedOptionVar": ("VAR_",), "unused": ("VAR_",)}
         candidates = [s for s in symbols_by_value.get(value, []) if s.startswith(prefixes.get(kind, ()))]
         return min(candidates, key=lambda s: (s not in preferred, len(s), s)) if candidates else (str(value) if value < 256 else f"0x{value:04X}")
 
     labels = {}
     if args.labels:
         labels.update({int(offset, 0): name for offset, name in json.loads(args.labels.read_text()).items()})
+    entry_aliases = {}
     for offset, name in zip(entries, entry_names):
-        labels[offset] = name
+        if offset in entry_aliases:
+            entry_aliases[offset].append(name)
+        else:
+            entry_aliases[offset] = [name]
+            labels[offset] = name
     code_targets, movement_targets = set(entries), set()
     records = []
     cursor = min(entries)
@@ -99,14 +106,17 @@ def main():
             operands.append(target)
         else:
             params, body = macros[macro]
-            for param in params:
-                directive = re.search(r"\.(byte|short)\s+\\" + re.escape(param) + r"\b", body)
-                if not directive:
-                    raise ValueError(f"unsupported operand {macro}.{param} at {cursor:#x}")
-                width = WIDTHS[directive.group(1)]
+            fields = re.findall(r"^\s*\.(byte|short)\s+\\(\w+)\b", body, re.M)
+            if len(fields) != len(params) or {field for _, field in fields} != set(params):
+                raise ValueError(f"unsupported operand layout for {macro} at {cursor:#x}")
+            values = {}
+            for directive, param in fields:
+                width = WIDTHS[directive]
                 value = int.from_bytes(member[pos:pos + width], "little")
-                operands.append(symbol(param, value))
+                kind = "localID" if macro == "AddObject" and param == "arg0" else param
+                values[param] = symbol(kind, value)
                 pos += width
+            operands.extend(values[param] for param in params)
             if pos != cursor + size:
                 raise ValueError(f"unexpected width for {macro} at {cursor:#x}")
         records.append((cursor, macro, operands))
@@ -133,6 +143,7 @@ def main():
     for offset, macro, operands in records:
         if offset in labels:
             lines.extend(["", labels[offset] + ":"])
+            lines.extend(name + ":" for name in entry_aliases.get(offset, [])[1:])
         values = [labels[value] if isinstance(value, int) else value for value in operands]
         lines.append("    " + macro + (" " + ", ".join(values) if values else ""))
     if movement_targets:

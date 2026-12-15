@@ -34,33 +34,33 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "a208d38870305683c0a3cb8943ac9859c5c7e558",
+      "sha1": "4531b162d059f838fed7289b49dffdbee92db104",
       "build": "Full ROM build succeeded using the Metrowerks SDK under QEMU."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
-    "status": "route213_script_member_exact; full_rom_build_success_with_qemu; runtime_and_save_validation_pending",
-    "source": "res/field/maps/route_213/scripts.s",
+    "status": "bulk_script_members_exact; full_rom_build_success_with_qemu; runtime_and_save_validation_pending",
+    "source": "20 map script files listed in latest_bulk_script_batch",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full ROM build succeeded with the Metrowerks SDK under QEMU. Route 213 script member 459 matches the reference byte for byte.",
+    "build_result": "Full ROM build succeeded under QEMU. Twenty additional changed script members match the reference byte for byte.",
     "latest_measured_payload_identity": {
-      "matched_members": 6460,
+      "matched_members": 6480,
       "comparable_members": 6492,
-      "percent": 99.51,
-      "matched_script_members": 183,
+      "percent": 99.82,
+      "matched_script_members": 203,
       "comparable_script_members": 215,
-      "script_percent": 85.12,
-      "mismatched_changed_narc_members": 32,
+      "script_percent": 94.42,
+      "mismatched_changed_narc_members": 12,
       "note": "Scoped byte identity among comparable changed NARC payloads and changed script members; not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-route213-final.json",
-      ".toolchain/tmp/narc-coverage-route213-fullrom.json",
-      ".toolchain/tmp/target-vs-current-fullrom-route213.json"
+      ".toolchain/tmp/script-audit-bulk.json",
+      ".toolchain/tmp/narc-coverage-bulk.json",
+      ".toolchain/tmp/target-vs-current-fullrom-bulk.json"
     ],
-    "last_successful_full_rom_sha1": "a208d38870305683c0a3cb8943ac9859c5c7e558",
-    "full_rom_sha1_current_source": "a208d38870305683c0a3cb8943ac9859c5c7e558",
+    "last_successful_full_rom_sha1": "4531b162d059f838fed7289b49dffdbee92db104",
+    "full_rom_sha1_current_source": "4531b162d059f838fed7289b49dffdbee92db104",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -5965,6 +5965,109 @@
     "script_audit": ".toolchain/tmp/script-audit-route213-final.json",
     "narc_audit": ".toolchain/tmp/narc-coverage-route213-fullrom.json",
     "rom_audit": ".toolchain/tmp/target-vs-current-fullrom-route213.json",
+    "runtime_tested": false,
+    "save_compatibility_tested": false
+  },
+  "latest_bulk_script_batch": {
+    "date": "2026-12-15",
+    "members": [
+      {
+        "index": 453,
+        "name": "scripts_route_212_north"
+      },
+      {
+        "index": 489,
+        "name": "scripts_route_227"
+      },
+      {
+        "index": 50,
+        "name": "scripts_oreburgh_city"
+      },
+      {
+        "index": 31,
+        "name": "scripts_trainers_school"
+      },
+      {
+        "index": 458,
+        "name": "scripts_route_212_house"
+      },
+      {
+        "index": 416,
+        "name": "scripts_valor_lakefront"
+      },
+      {
+        "index": 201,
+        "name": "scripts_fight_area"
+      },
+      {
+        "index": 428,
+        "name": "scripts_route_202"
+      },
+      {
+        "index": 93,
+        "name": "scripts_hearthome_city"
+      },
+      {
+        "index": 92,
+        "name": "scripts_eterna_city_underground_man_house"
+      },
+      {
+        "index": 1095,
+        "name": "scripts_celestic_town_cave"
+      },
+      {
+        "index": 1055,
+        "name": "scripts_twinleaf_town_player_house_1f"
+      },
+      {
+        "index": 156,
+        "name": "scripts_sunyshore_city"
+      },
+      {
+        "index": 1064,
+        "name": "scripts_sandgem_town_pokemon_research_lab"
+      },
+      {
+        "index": 186,
+        "name": "scripts_pokemon_league_north_pokecenter_1f"
+      },
+      {
+        "index": 36,
+        "name": "scripts_canalave_city"
+      },
+      {
+        "index": 71,
+        "name": "scripts_eterna_city"
+      },
+      {
+        "index": 454,
+        "name": "scripts_pokemon_mansion"
+      },
+      {
+        "index": 123,
+        "name": "scripts_pastoria_city"
+      },
+      {
+        "index": 2,
+        "name": "scripts_jubilife_city"
+      }
+    ],
+    "member_payload_byte_identical": true,
+    "script_archive_build": true,
+    "full_rom_build": true,
+    "full_rom_sha1": "4531b162d059f838fed7289b49dffdbee92db104",
+    "exact_changed_script_members": 203,
+    "comparable_changed_script_members": 215,
+    "exact_changed_script_percent": 94.42,
+    "changed_narc_identity": {
+      "matched_members": 6480,
+      "comparable_members": 6492,
+      "mismatched_members": 12,
+      "percent": 99.82
+    },
+    "script_audit": ".toolchain/tmp/script-audit-bulk.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-bulk.json",
+    "rom_audit": ".toolchain/tmp/target-vs-current-fullrom-bulk.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
   }

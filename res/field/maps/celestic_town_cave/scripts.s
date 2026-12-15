@@ -2,43 +2,54 @@
 #include "res/text/bank/celestic_town_cave.h"
 #include "res/field/maps/locals/celestic_town_cave.h"
 
-
     ScriptEntry CelesticTownCave_Painting
     ScriptEntry CelesticTownCave_Cyrus
     ScriptEntry CelesticTownCave_Elder
     ScriptEntry CelesticTownCave_DragonMaster
     ScriptEntryEnd
 
+
 CelesticTownCave_Painting:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
-    GoToIfSet FLAG_GAME_COMPLETED, CelesticTownCave_CheckForGSBall
-    GoToIfSet FLAG_ARRESTED_CHARON_STARK_MOUNTAIN, CelesticTownCave_PaintingCynthia
+    GoToIfSet FLAG_ARRESTED_CHARON_STARK_MOUNTAIN, CelesticTownCave_Script_023B
     GoTo CelesticTownCave_ExaminePainting
-    End
 
-CelesticTownCave_CheckForGSBall:
-    GoToIfSet FLAG_UNK_0x0A3C, CelesticTownCave_ExaminePainting
-    BufferPlayerName 0
-    Message CelesticTownCave_Text_PlayerExaminedPainting
-    SetVar VAR_0x8004, ITEM_SEAL_BAG
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, CelesticTownCave_GSBallBagIsFull
-    CallCommonScript CommonScript_AddItemQuantity
-    SetFlag FLAG_UNK_0x0A3C
-    GoTo CelesticTownCave_ExaminePainting
-    End
-
-CelesticTownCave_GSBallBagIsFull:
-    CallCommonScript CommonScript_BagIsFull
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message CelesticTownCave_Text_WellChallengeMe
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, CelesticTownCave_Script_038B
+    Message CelesticTownCave_Text_ErrorOfYourWays
     CloseMessage
+    StartTrainerBattle 0x0391, 0
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, CelesticTownCave_Script_0396
+    Call CelesticTownCave_Script_039C
     ReleaseAll
     End
 
-CelesticTownCave_ExaminePainting:
-    GoToIfUnset FLAG_EXAMINED_CELESTIC_TOWN_CAVE_PAINTING, CelesticTownCave_EnterCyrus
-    BufferPlayerName 0
-    Message CelesticTownCave_Text_PlayerExaminedPainting
+CelesticTownCave_Cyrus:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Message CelesticTownCave_Text_WellChallengeMe
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, CelesticTownCave_Script_038B
+    Message CelesticTownCave_Text_ErrorOfYourWays
+    CloseMessage
+    StartTrainerBattle 0x0391, 0
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, CelesticTownCave_Script_0396
+    Call CelesticTownCave_Script_039C
+    ReleaseAll
+    End
+
+CelesticTownCave_Elder:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    Message CelesticTownCave_Text_WeValueMemories
     WaitButton
     CloseMessage
     ReleaseAll
@@ -48,74 +59,222 @@ CelesticTownCave_DragonMaster:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckTrainerFlag TRAINER_RENEGADE_1052_THEA
-    GoToIfDefeated TRAINER_RENEGADE_1052_THEA, CelesticTownCave_DragonMasterRepeat
+    GoToIfSet FLAG_DEFEATED_TRAINER_RIVAL_FIGHT_AREA_CHIMCHAR, CelesticTownCave_Script_07A6
     Message CelesticTownCave_Text_Imported_024
-    WaitButton
-    Message CelesticTownCave_Text_Imported_025
-    CloseMessage
     GetPartyCount VAR_RESULT
-    GoToIfNe VAR_RESULT, 1, CelesticTownCave_DragonMasterInvalidParty
-    GetPartyMonType VAR_0x8004, VAR_0x8005, 0
-    GoToIfEq VAR_0x8004, TYPE_DRAGON, CelesticTownCave_DragonMasterReady
-    GoToIfEq VAR_0x8005, TYPE_DRAGON, CelesticTownCave_DragonMasterReady
+    GoToIfEq VAR_RESULT, 1, CelesticTownCave_Script_07B1
+    GoTo CelesticTownCave_Script_07D9
 
-CelesticTownCave_DragonMasterInvalidParty:
-    Message CelesticTownCave_Text_Imported_031
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-CelesticTownCave_DragonMasterReady:
-    Message CelesticTownCave_Text_Imported_026
+    GoToIfSet FLAG_TALKED_TO_CELESTIC_TOWN_CAVE_CYNTHIA, CelesticTownCave_ExaminePainting
+    SetFlag FLAG_TALKED_TO_CELESTIC_TOWN_CAVE_CYNTHIA
+    ClearFlag FLAG_HIDE_CELESTIC_TOWN_CAVE_CYNTHIA
+    SetObjectEventPos LOCALID_CYNTHIA, 4, 11
+    AddObject 2
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_045E
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_0474
+    Message CelesticTownCave_Text_PaintingDescribedThisWay
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_048A
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_0496
+    Message CelesticTownCave_Text_MayIContinue
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, CelesticTownCave_DragonMasterDeclined
+    GoToIfEq VAR_RESULT, 1, CelesticTownCave_Script_04A2
     CloseMessage
-    Message CelesticTownCave_Text_Imported_027
+    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_CynthiaWalkOnSpotNorth
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerDelayWalkOnSpotNorth
+    WaitMovement
+    WaitTime 15, VAR_RESULT
+    Message CelesticTownCave_Text_OtherInterpretationContinueLonger
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_048A
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_0496
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_04AB
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_04B7
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, CelesticTownCave_Script_04A2
+    Message CelesticTownCave_Text_ThanksForListening
     CloseMessage
-    StartTrainerBattle TRAINER_RENEGADE_1052_THEA
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, CelesticTownCave_DragonMasterLost
-    Message CelesticTownCave_Text_Imported_028
-    WaitButton
-    SetVar VAR_0x8004, ITEM_DRACO_PLATE
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, CelesticTownCave_DragonMasterBagFull
-    CallCommonScript CommonScript_AddItemQuantity
-    SetTrainerFlag TRAINER_RENEGADE_1052_THEA
-    Message CelesticTownCave_Text_Imported_030
-    WaitButton
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_086C
+    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_CynthiaWalkSouth
+    WaitMovement
+    Message CelesticTownCave_Text_NotSureHowGiratinaFits
     CloseMessage
-    ReleaseAll
-    End
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_04C3
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_04D7
+    Message CelesticTownCave_Text_MayISayLastBit
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, CelesticTownCave_Script_04A2
+    Message CelesticTownCave_Text_ThatsWhatIBelieve
+    GoTo CelesticTownCave_CynthiaLeave
 
-CelesticTownCave_DragonMasterBagFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
-    End
-
-CelesticTownCave_DragonMasterDeclined:
-    Message CelesticTownCave_Text_Imported_031
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-CelesticTownCave_DragonMasterRepeat:
-    Message CelesticTownCave_Text_Imported_029
+    GoToIfUnset FLAG_EXAMINED_CELESTIC_TOWN_CAVE_PAINTING, CelesticTownCave_Script_0515
+    BufferPlayerName 0
+    Message CelesticTownCave_Text_PlayerExaminedPainting
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-CelesticTownCave_DragonMasterLost:
+CelesticTownCave_Script_023B:
+    GoToIfSet FLAG_TALKED_TO_CELESTIC_TOWN_CAVE_CYNTHIA, CelesticTownCave_ExaminePainting
+    SetFlag FLAG_TALKED_TO_CELESTIC_TOWN_CAVE_CYNTHIA
+    ClearFlag FLAG_HIDE_CELESTIC_TOWN_CAVE_CYNTHIA
+    SetObjectEventPos LOCALID_CYNTHIA, 4, 11
+    AddObject 2
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_045E
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_0474
+    Message CelesticTownCave_Text_PaintingDescribedThisWay
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_048A
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_0496
+    Message CelesticTownCave_Text_MayIContinue
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, CelesticTownCave_Script_04A2
+    CloseMessage
+    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_CynthiaWalkOnSpotNorth
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerDelayWalkOnSpotNorth
+    WaitMovement
+    WaitTime 15, VAR_RESULT
+    Message CelesticTownCave_Text_OtherInterpretationContinueLonger
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_048A
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_0496
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_04AB
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_04B7
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, CelesticTownCave_Script_04A2
+    Message CelesticTownCave_Text_ThanksForListening
+    CloseMessage
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_086C
+    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_CynthiaWalkSouth
+    WaitMovement
+    Message CelesticTownCave_Text_NotSureHowGiratinaFits
+    CloseMessage
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_04C3
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_04D7
+    Message CelesticTownCave_Text_MayISayLastBit
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, CelesticTownCave_Script_04A2
+    Message CelesticTownCave_Text_ThatsWhatIBelieve
+    GoTo CelesticTownCave_CynthiaLeave
+
+CelesticTownCave_ExaminePainting:
+    GoToIfUnset FLAG_EXAMINED_CELESTIC_TOWN_CAVE_PAINTING, CelesticTownCave_Script_0515
+    BufferPlayerName 0
+    Message CelesticTownCave_Text_PlayerExaminedPainting
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CelesticTownCave_Script_038B:
+    Message CelesticTownCave_Text_YouChoseCoward
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CelesticTownCave_Script_0396:
     BlackOutFromBattle
     ReleaseAll
     End
 
-CelesticTownCave_EnterCyrus:
+CelesticTownCave_Script_039C:
+    ClearFlag FLAG_HIDE_CELESTIC_TOWN_CYNTHIA
+    SetVarFromValue VAR_CELESTIC_TOWN_STATE, 1
+    Message CelesticTownCave_Text_Remarkable
+    CloseMessage
+    WaitTime 15, VAR_RESULT
+    FadeScreen 6, 1, 0, 0
+    WaitFadeScreen
+    RemoveObject LOCALID_CYRUS
+    FadeScreen 6, 1, 1, 0
+    WaitFadeScreen
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 8, CelesticTownCave_Script_05E5
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_05F9
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_061A
+    CallIfEq VAR_0x8004, 11, CelesticTownCave_Script_063B
+    Message CelesticTownCave_Text_YouShouldTakeThis
+    SetVarFromValue VAR_0x8004, 0x01A6
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag FLAG_HIDE_CELESTIC_TOWN_ELDER
+    ClearFlag FLAG_HIDE_CELESTIC_TOWN_NORTH_HOUSE_ELDER
+    SetFlag FLAG_DUMMY_0x098D
+    Message CelesticTownCave_Text_SurfAcrossWater
+    CloseMessage
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_064F
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_0663
+    CallIfEq VAR_0x8004, 11, CelesticTownCave_Script_0677
+    RemoveObject LOCALID_ELDER
+    Return
+
+CelesticTownCave_Script_045E:
+    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_0880
+    WaitMovement
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_0898
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_0474:
+    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_08A0
+    WaitMovement
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_08B8
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_048A:
+    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_08C0
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_0496:
+    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_08C8
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_04A2:
+    Message CelesticTownCave_Text_IGotCarriedAway
+    GoTo CelesticTownCave_CynthiaLeave
+
+CelesticTownCave_Script_04AB:
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_0898
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_04B7:
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_08B8
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_04C3:
+    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_08D0
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_08DC
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_04D7:
+    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_08E8
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_08F4
+    WaitMovement
+    Return
+
+CelesticTownCave_CynthiaLeave:
+    CloseMessage
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_068B
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_069F
+    RemoveObject LOCALID_CYNTHIA
+    ReleaseAll
+    End
+
+CelesticTownCave_Script_0515:
     BufferPlayerName 0
     Message CelesticTownCave_Text_WhatsThisAbout
     CloseMessage
@@ -124,15 +283,15 @@ CelesticTownCave_EnterCyrus:
     SetObjectEventPos LOCALID_ELDER, 4, 11
     SetObjectEventDir LOCALID_ELDER, DIR_NORTH
     SetObjectEventMovementType LOCALID_ELDER, MOVEMENT_TYPE_LOOK_NORTH
-    AddObject LOCALID_ELDER
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8004, 9, CelesticTownCave_ElderEnterX9
-    CallIfEq VAR_0x8004, 10, CelesticTownCave_ElderEnterX10
+    AddObject 0
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_06B3
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_06C9
     Message CelesticTownCave_Text_AncientLegendOfSinnoh
     Message CelesticTownCave_Text_IdLikeToKnowMore
     CloseMessage
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderWalkOnSpotSouth
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkOnSpotSouth
+    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_0900
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_0908
     WaitMovement
     Message CelesticTownCave_Text_WhoMightYouBe
     CloseMessage
@@ -141,181 +300,380 @@ CelesticTownCave_EnterCyrus:
     SetObjectEventPos LOCALID_CYRUS, 4, 11
     SetObjectEventDir LOCALID_CYRUS, DIR_NORTH
     SetObjectEventMovementType LOCALID_CYRUS, MOVEMENT_TYPE_LOOK_NORTH
-    AddObject LOCALID_CYRUS
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8004, 9, CelesticTownCave_CyrusEnterX9
-    CallIfEq VAR_0x8004, 10, CelesticTownCave_CyrusEnterX10
+    AddObject 1
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_06DF
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_06EB
     Message CelesticTownCave_Text_MyNameIsCyrus
     Message CelesticTownCave_Text_NotInterested
     Message CelesticTownCave_Text_ChallengeMe
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, CelesticTownCave_BattleCyrus
-    GoToIfEq VAR_RESULT, MENU_NO, CelesticTownCave_DontBattleNow
+    GoToIfEq VAR_RESULT, 0, CelesticTownCave_BattleCyrus
+    GoToIfEq VAR_RESULT, 1, CelesticTownCave_DontBattleNow
     End
 
-CelesticTownCave_ElderEnterX9:
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderEnterX9
-    WaitMovement
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkOnSpotEast
-    WaitMovement
-    Return
-
-CelesticTownCave_ElderEnterX10:
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderEnterX10
-    WaitMovement
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkOnSpotWest
+CelesticTownCave_Script_05E5:
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkEast
+    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_0918
     WaitMovement
     Return
 
-CelesticTownCave_DontBattleNow:
-    Message CelesticTownCave_Text_YouChoseCoward2
-    CloseMessage
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8004, 9, CelesticTownCave_CyrusPushPlayerX9
-    CallIfEq VAR_0x8004, 10, CelesticTownCave_CyrusPushPlayerX10
-    ReleaseAll
-    End
-
-CelesticTownCave_CyrusPushPlayerX9:
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderWatchCyrusPushPlayerX9
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerGetPushedX9
-    ApplyMovement LOCALID_CYRUS, CelesticTownCave_Movement_CyrusPushPlayerX9
+CelesticTownCave_Script_05F9:
+    GoToIfEq VAR_0x8005, 4, CelesticTownCave_Script_0746
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_0920
+    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_0918
     WaitMovement
     Return
 
-CelesticTownCave_CyrusPushPlayerX10:
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderWatchCyrusPushPlayerX10
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerGetPushedX10
-    ApplyMovement LOCALID_CYRUS, CelesticTownCave_Movement_CyrusPushPlayerX10
+CelesticTownCave_Script_061A:
+    GoToIfEq VAR_0x8005, 4, CelesticTownCave_Script_075A
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_0928
+    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_0930
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_063B:
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkWest
+    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_0940
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_064F:
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_0948
+    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_0954
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_0663:
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_0948
+    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_096C
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_0677:
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_0948
+    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_0984
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_068B:
+    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_099C
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWatchCynthiaLeave
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_069F:
+    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_09C0
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWatchCynthiaLeave
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_06B3:
+    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_09D8
+    WaitMovement
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_09F0
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_06C9:
+    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_09F8
+    WaitMovement
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_0A10
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_06DF:
+    ApplyMovement LOCALID_CYRUS, CelesticTownCave_Movement_CyrusEnterX9
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_06EB:
+    ApplyMovement LOCALID_CYRUS, CelesticTownCave_Movement_CyrusEnterX10
     WaitMovement
     Return
 
 CelesticTownCave_BattleCyrus:
     Message CelesticTownCave_Text_ErrorOfYourWays
     CloseMessage
-    StartTrainerBattle TRAINER_GALACTIC_BOSS_CYRUS_CELESTIC_TOWN_RUINS
+    StartTrainerBattle 0x0391, 0
     CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, CelesticTownCave_Blackout
-    Call CelesticTownCave_DefeatedCyrus
+    GoToIfEq VAR_RESULT, 0, CelesticTownCave_Script_0396
+    Call CelesticTownCave_Script_039C
     ReleaseAll
     End
 
-CelesticTownCave_DefeatedCyrus:
-    ClearFlag FLAG_HIDE_CELESTIC_TOWN_CYNTHIA
-    SetVar VAR_CELESTIC_TOWN_STATE, 1
-    Message CelesticTownCave_Text_Remarkable
+CelesticTownCave_DontBattleNow:
+    Message CelesticTownCave_Text_YouChoseCoward2
     CloseMessage
-    WaitTime 15, VAR_RESULT
-    FadeScreenOut
-    WaitFadeScreen
-    RemoveObject LOCALID_CYRUS
-    FadeScreenIn
-    WaitFadeScreen
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8004, 8, CelesticTownCave_PlayerElderFaceEachOtherX8
-    CallIfEq VAR_0x8004, 9, CelesticTownCave_PlayerElderFaceEachOtherX9
-    CallIfEq VAR_0x8004, 10, CelesticTownCave_PlayerElderFaceEachOtherX10
-    CallIfEq VAR_0x8004, 11, CelesticTownCave_PlayerElderFaceEachOtherX11
-    Message CelesticTownCave_Text_YouShouldTakeThis
-    SetVar VAR_0x8004, ITEM_HM03
-    SetVar VAR_0x8005, 1
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 9, CelesticTownCave_Script_076E
+    CallIfEq VAR_0x8004, 10, CelesticTownCave_Script_078A
+    ReleaseAll
+    End
+
+CelesticTownCave_Script_0746:
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_0A48
+    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_0918
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_075A:
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_0A54
+    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_0930
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_076E:
+    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_0A60
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerGetPushedX9
+    ApplyMovement LOCALID_CYRUS, CelesticTownCave_Movement_CyrusPushPlayerX9
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_078A:
+    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_0A90
+    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerGetPushedX10
+    ApplyMovement LOCALID_CYRUS, CelesticTownCave_Movement_CyrusPushPlayerX10
+    WaitMovement
+    Return
+
+CelesticTownCave_Script_07A6:
+    Message CelesticTownCave_Text_Imported_030
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CelesticTownCave_Script_07B1:
+    GetPartyMonType 0x8004, 0x8005, 0
+    GoToIfEq VAR_0x8004, 16, CelesticTownCave_Script_07E4
+    GoToIfEq VAR_0x8005, 16, CelesticTownCave_Script_07E4
+    GoTo CelesticTownCave_Script_07D9
+
+CelesticTownCave_Script_07D9:
+    Message CelesticTownCave_Text_Imported_025
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CelesticTownCave_Script_07E4:
+    Message CelesticTownCave_Text_Imported_026
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, CelesticTownCave_Script_0831
+    Message CelesticTownCave_Text_Imported_027
+    CloseMessage
+    StartTrainerBattle 0x041A, 0
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, CelesticTownCave_Script_083C
+    Message CelesticTownCave_Text_Imported_028
+    SetVarFromValue VAR_0x8004, 0x0137
+    SetVarFromValue VAR_0x8005, 1
     CallCommonScript CommonScript_AddItemQuantity
-    SetFlag FLAG_HIDE_CELESTIC_TOWN_ELDER
-    ClearFlag FLAG_HIDE_CELESTIC_TOWN_NORTH_HOUSE_ELDER
-    SetFlag FLAG_DUMMY_0x098D
-    Message CelesticTownCave_Text_SurfAcrossWater
+    SetFlag FLAG_DEFEATED_TRAINER_RIVAL_FIGHT_AREA_CHIMCHAR
+    GoTo CelesticTownCave_Script_07A6
+
+CelesticTownCave_Script_0831:
+    Message CelesticTownCave_Text_MayISayLastBit
+    WaitButton
     CloseMessage
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8004, 9, CelesticTownCave_ElderLeaveX9
-    CallIfEq VAR_0x8004, 10, CelesticTownCave_ElderLeaveX10
-    CallIfEq VAR_0x8004, 11, CelesticTownCave_ElderLeaveX11
-    RemoveObject LOCALID_ELDER
-    Return
+    ReleaseAll
+    End
 
-CelesticTownCave_CyrusEnterX9:
-    ApplyMovement LOCALID_CYRUS, CelesticTownCave_Movement_CyrusEnterX9
-    WaitMovement
-    Return
-
-CelesticTownCave_CyrusEnterX10:
-    ApplyMovement LOCALID_CYRUS, CelesticTownCave_Movement_CyrusEnterX10
-    WaitMovement
-    Return
-
-CelesticTownCave_PlayerElderFaceEachOtherX8:
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkEast
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderWalkOnSpotWest
-    WaitMovement
-    Return
-
-CelesticTownCave_PlayerElderFaceEachOtherX9:
-    GoToIfEq VAR_0x8005, 4, CelesticTownCave_PlayerElderFaceEachOtherX9South
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkOnSpotEast2
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderWalkOnSpotWest
-    WaitMovement
-    Return
-
-CelesticTownCave_PlayerElderFaceEachOtherX9South:
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkNorthOnSpotEast
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderWalkOnSpotWest
-    WaitMovement
-    Return
-
-CelesticTownCave_Unused:
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_Unused
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderWalkOnSpotWest
-    WaitMovement
-    Return
-
-CelesticTownCave_PlayerElderFaceEachOtherX10:
-    GoToIfEq VAR_0x8005, 4, CelesticTownCave_PlayerElderFaceEachOtherX10South
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkOnSpotWest2
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderWalkOnSpotEast
-    WaitMovement
-    Return
-
-CelesticTownCave_PlayerElderFaceEachOtherX10South:
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkNorthOnSpotWest
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderWalkOnSpotEast
-    WaitMovement
-    Return
-
-CelesticTownCave_Unused2:
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_Unused2
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderWalkOnSpotWest
-    WaitMovement
-    Return
-
-CelesticTownCave_PlayerElderFaceEachOtherX11:
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkWest
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderWalkOnSpotEast2
-    WaitMovement
-    Return
-
-CelesticTownCave_ElderLeaveX9:
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWatchElderLeave
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderLeaveX9
-    WaitMovement
-    Return
-
-CelesticTownCave_ElderLeaveX10:
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWatchElderLeave
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderLeaveX10
-    WaitMovement
-    Return
-
-CelesticTownCave_ElderLeaveX11:
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWatchElderLeave
-    ApplyMovement LOCALID_ELDER, CelesticTownCave_Movement_ElderLeaveX11
-    WaitMovement
-    Return
-
-CelesticTownCave_Blackout:
-    BlackOutFromBattle
+CelesticTownCave_Script_083C:
+    ReturnToField
+    FadeScreen 6, 3, 1, 0
+    WaitFadeScreen
+    HealParty
+    Message CelesticTownCave_Text_Imported_029
+    WaitButton
+    CloseMessage
     ReleaseAll
     End
 
     .balign 4, 0
+
+
+CelesticTownCave_Movement_CynthiaWalkOnSpotNorth:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+CelesticTownCave_Movement_PlayerDelayWalkOnSpotNorth:
+    Delay8
+    WalkOnSpotNormalNorth
+    EndMovement
+
+CelesticTownCave_Movement_086C:
+    Delay8
+    WalkOnSpotNormalSouth
+    EndMovement
+
+CelesticTownCave_Movement_CynthiaWalkSouth:
+    WalkNormalSouth
+    EndMovement
+
+CelesticTownCave_Movement_0880:
+    WalkNormalNorth 6
+    WalkNormalEast
+    WalkNormalNorth
+    WalkNormalEast 5
+    WalkNormalNorth
+    EndMovement
+
+CelesticTownCave_Movement_0898:
+    WalkOnSpotNormalEast
+    EndMovement
+
+CelesticTownCave_Movement_08A0:
+    WalkNormalNorth 6
+    WalkNormalEast
+    WalkNormalNorth
+    WalkNormalEast 4
+    WalkNormalNorth
+    EndMovement
+
+CelesticTownCave_Movement_08B8:
+    WalkOnSpotNormalWest
+    EndMovement
+
+CelesticTownCave_Movement_08C0:
+    WalkOnSpotNormalWest
+    EndMovement
+
+CelesticTownCave_Movement_08C8:
+    WalkOnSpotNormalEast
+    EndMovement
+
+CelesticTownCave_Movement_08D0:
+    WalkNormalNorth
+    WalkOnSpotNormalWest
+    EndMovement
+
+CelesticTownCave_Movement_08DC:
+    Delay8
+    WalkOnSpotNormalEast
+    EndMovement
+
+CelesticTownCave_Movement_08E8:
+    WalkNormalNorth
+    WalkOnSpotNormalEast
+    EndMovement
+
+CelesticTownCave_Movement_08F4:
+    Delay8
+    WalkOnSpotNormalWest
+    EndMovement
+
+CelesticTownCave_Movement_0900:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+CelesticTownCave_Movement_0908:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+CelesticTownCave_Movement_PlayerWalkEast:
+    WalkNormalEast
+    EndMovement
+
+CelesticTownCave_Movement_0918:
+    WalkOnSpotNormalWest
+    EndMovement
+
+CelesticTownCave_Movement_0920:
+    WalkOnSpotNormalEast
+    EndMovement
+
+CelesticTownCave_Movement_0928:
+    WalkOnSpotNormalWest
+    EndMovement
+
+CelesticTownCave_Movement_0930:
+    WalkOnSpotNormalEast
+    EndMovement
+
+CelesticTownCave_Movement_PlayerWalkWest:
+    WalkNormalWest
+    EndMovement
+
+CelesticTownCave_Movement_0940:
+    WalkOnSpotNormalEast
+    EndMovement
+
+CelesticTownCave_Movement_0948:
+    Delay8
+    WalkOnSpotNormalSouth
+    EndMovement
+
+CelesticTownCave_Movement_0954:
+    WalkNormalSouth
+    WalkNormalWest 5
+    WalkNormalSouth
+    WalkNormalWest
+    WalkNormalSouth 6
+    EndMovement
+
+CelesticTownCave_Movement_096C:
+    WalkNormalSouth
+    WalkNormalWest 4
+    WalkNormalSouth
+    WalkNormalWest
+    WalkNormalSouth 6
+    EndMovement
+
+CelesticTownCave_Movement_0984:
+    WalkNormalSouth
+    WalkNormalWest 5
+    WalkNormalSouth
+    WalkNormalWest
+    WalkNormalSouth 6
+    EndMovement
+
+CelesticTownCave_Movement_099C:
+    WalkNormalSouth
+    WalkNormalWest 5
+    WalkNormalSouth
+    WalkNormalWest
+    WalkNormalSouth 6
+    EndMovement
+
+CelesticTownCave_Movement_PlayerWatchCynthiaLeave:
+    Delay8 2
+    FaceWest
+    EndMovement
+
+CelesticTownCave_Movement_09C0:
+    WalkNormalSouth
+    WalkNormalWest 4
+    WalkNormalSouth
+    WalkNormalWest
+    WalkNormalSouth 6
+    EndMovement
+
+CelesticTownCave_Movement_09D8:
+    WalkNormalNorth 6
+    WalkNormalEast
+    WalkNormalNorth
+    WalkNormalEast 5
+    WalkNormalNorth
+    EndMovement
+
+CelesticTownCave_Movement_09F0:
+    WalkOnSpotNormalEast
+    EndMovement
+
+CelesticTownCave_Movement_09F8:
+    WalkNormalNorth 6
+    WalkNormalEast
+    WalkNormalNorth
+    WalkNormalEast 4
+    WalkNormalNorth
+    EndMovement
+
+CelesticTownCave_Movement_0A10:
+    WalkOnSpotNormalWest
+    EndMovement
+
 CelesticTownCave_Movement_CyrusEnterX9:
     WalkNormalNorth 6
     WalkNormalEast
@@ -324,7 +682,6 @@ CelesticTownCave_Movement_CyrusEnterX9:
     WalkOnSpotNormalNorth
     EndMovement
 
-    .balign 4, 0
 CelesticTownCave_Movement_CyrusEnterX10:
     WalkNormalNorth 6
     WalkNormalEast
@@ -333,29 +690,21 @@ CelesticTownCave_Movement_CyrusEnterX10:
     WalkOnSpotNormalNorth
     EndMovement
 
-    .balign 4, 0
-CelesticTownCave_Movement_CyrusPushPlayerX9:
-    WalkNormalWest
+CelesticTownCave_Movement_0A48:
     WalkNormalNorth
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_CyrusPushPlayerX10:
-    WalkNormalEast
-    WalkNormalNorth
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWalkOnSpotEast:
     WalkOnSpotNormalEast
     EndMovement
 
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWalkOnSpotWest:
+CelesticTownCave_Movement_0A54:
+    WalkNormalNorth
     WalkOnSpotNormalWest
     EndMovement
 
-    .balign 4, 0
+CelesticTownCave_Movement_0A60:
+    Delay8
+    WalkOnSpotNormalWest
+    EndMovement
+
 CelesticTownCave_Movement_PlayerGetPushedX9:
     Delay8
     FaceEast
@@ -364,7 +713,16 @@ CelesticTownCave_Movement_PlayerGetPushedX9:
     UnlockDir
     EndMovement
 
-    .balign 4, 0
+CelesticTownCave_Movement_CyrusPushPlayerX9:
+    WalkNormalWest
+    WalkNormalNorth
+    EndMovement
+
+CelesticTownCave_Movement_0A90:
+    Delay8
+    WalkOnSpotNormalEast
+    EndMovement
+
 CelesticTownCave_Movement_PlayerGetPushedX10:
     Delay8
     FaceWest
@@ -373,385 +731,7 @@ CelesticTownCave_Movement_PlayerGetPushedX10:
     UnlockDir
     EndMovement
 
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWalkEast:
-    WalkNormalEast
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWalkOnSpotEast2:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWalkNorthOnSpotEast:
-    WalkNormalNorth
-    WalkOnSpotNormalEast
-    EndMovement
-
-CelesticTownCave_Movement_Unused:
-    WalkNormalNorth 2
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWalkOnSpotWest2:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWalkNorthOnSpotWest:
-    WalkNormalNorth
-    WalkOnSpotNormalWest
-    EndMovement
-
-CelesticTownCave_Movement_Unused2:
-    WalkNormalNorth 2
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWalkWest:
-    WalkNormalWest
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWatchElderLeave:
-    Delay8
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_ElderEnterX9:
-    WalkNormalNorth 6
+CelesticTownCave_Movement_CyrusPushPlayerX10:
     WalkNormalEast
     WalkNormalNorth
-    WalkNormalEast 5
-    WalkNormalNorth
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_ElderEnterX10:
-    WalkNormalNorth 6
-    WalkNormalEast
-    WalkNormalNorth
-    WalkNormalEast 4
-    WalkNormalNorth
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_ElderWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_ElderWatchCyrusPushPlayerX9:
-    Delay8
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_ElderWatchCyrusPushPlayerX10:
-    Delay8
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_ElderWalkOnSpotWest:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_ElderWalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_ElderWalkOnSpotEast2:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_ElderLeaveX9:
-    WalkNormalSouth
-    WalkNormalWest 5
-    WalkNormalSouth
-    WalkNormalWest
-    WalkNormalSouth 6
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_ElderLeaveX10:
-    WalkNormalSouth
-    WalkNormalWest 4
-    WalkNormalSouth
-    WalkNormalWest
-    WalkNormalSouth 6
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_ElderLeaveX11:
-    WalkNormalSouth
-    WalkNormalWest 5
-    WalkNormalSouth
-    WalkNormalWest
-    WalkNormalSouth 6
-    EndMovement
-
-CelesticTownCave_Cyrus:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message CelesticTownCave_Text_WellChallengeMe
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, CelesticTownCave_YouChoseCoward
-    Message CelesticTownCave_Text_ErrorOfYourWays
-    CloseMessage
-    StartTrainerBattle TRAINER_GALACTIC_BOSS_CYRUS_CELESTIC_TOWN_RUINS
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, CelesticTownCave_Blackout
-    Call CelesticTownCave_DefeatedCyrus
-    ReleaseAll
-    End
-
-CelesticTownCave_YouChoseCoward:
-    Message CelesticTownCave_Text_YouChoseCoward
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-CelesticTownCave_Elder:
-    EventMessage CelesticTownCave_Text_WeValueMemories
-    End
-
-CelesticTownCave_PaintingCynthia:
-    GoToIfSet FLAG_TALKED_TO_CELESTIC_TOWN_CAVE_CYNTHIA, CelesticTownCave_ExaminePainting
-    SetFlag FLAG_TALKED_TO_CELESTIC_TOWN_CAVE_CYNTHIA
-    ClearFlag FLAG_HIDE_CELESTIC_TOWN_CAVE_CYNTHIA
-    SetObjectEventPos LOCALID_CYNTHIA, 4, 11
-    AddObject LOCALID_CYNTHIA
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8004, 9, CelesticTownCave_CynthiaEnterX9
-    CallIfEq VAR_0x8004, 10, CelesticTownCave_CynthiaEnterX10
-    Message CelesticTownCave_Text_PaintingDescribedThisWay
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8004, 9, CelesticTownCave_CynthiaWalkOnSpotWest
-    CallIfEq VAR_0x8004, 10, CelesticTownCave_CynthiaWalkOnSpotEast
-    Message CelesticTownCave_Text_MayIContinue
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, CelesticTownCave_IGotCarriedAway
-    CloseMessage
-    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_CynthiaWalkOnSpotNorth
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerDelayWalkOnSpotNorth
-    WaitMovement
-    WaitTime 15, VAR_RESULT
-    Message CelesticTownCave_Text_OtherInterpretationContinueLonger
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8004, 9, CelesticTownCave_CynthiaWalkOnSpotWest
-    CallIfEq VAR_0x8004, 10, CelesticTownCave_CynthiaWalkOnSpotEast
-    CallIfEq VAR_0x8004, 9, CelesticTownCave_PlayerWalkOnSpotEast
-    CallIfEq VAR_0x8004, 10, CelesticTownCave_PlayerWalkOnSpotWest
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, CelesticTownCave_IGotCarriedAway
-    Message CelesticTownCave_Text_ThanksForListening
-    CloseMessage
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWatchCynthiaWalkSouth
-    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_CynthiaWalkSouth
-    WaitMovement
-    Message CelesticTownCave_Text_NotSureHowGiratinaFits
-    CloseMessage
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8004, 9, CelesticTownCave_CynthiaWalkBackToPlayerX9
-    CallIfEq VAR_0x8004, 10, CelesticTownCave_CynthiaWalkBackToPlayerX10
-    Message CelesticTownCave_Text_MayISayLastBit
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, CelesticTownCave_IGotCarriedAway
-    Message CelesticTownCave_Text_ThatsWhatIBelieve
-    GoTo CelesticTownCave_CynthiaLeave
-    End
-
-CelesticTownCave_CynthiaEnterX9:
-    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_CynthiaEnterX9
-    WaitMovement
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkOnSpotEast3
-    WaitMovement
-    Return
-
-CelesticTownCave_CynthiaEnterX10:
-    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_CynthiaEnterX10
-    WaitMovement
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkOnSpotWest3
-    WaitMovement
-    Return
-
-CelesticTownCave_PlayerWalkOnSpotEast:
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkOnSpotEast3
-    WaitMovement
-    Return
-
-CelesticTownCave_PlayerWalkOnSpotWest:
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWalkOnSpotWest3
-    WaitMovement
-    Return
-
-CelesticTownCave_CynthiaWalkOnSpotWest:
-    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_CynthiaWalkOnSpotWest
-    WaitMovement
-    Return
-
-CelesticTownCave_CynthiaWalkOnSpotEast:
-    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_CynthiaWalkOnSpotEast
-    WaitMovement
-    Return
-
-CelesticTownCave_CynthiaWalkBackToPlayerX9:
-    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_CynthiaWalkBackToPlayerX9
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWatchCynthiaWalkBackX9
-    WaitMovement
-    Return
-
-CelesticTownCave_CynthiaWalkBackToPlayerX10:
-    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_CynthiaWalkBackToPlayerX10
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWatchCynthiaWalkBackX10
-    WaitMovement
-    Return
-
-CelesticTownCave_IGotCarriedAway:
-    Message CelesticTownCave_Text_IGotCarriedAway
-    GoTo CelesticTownCave_CynthiaLeave
-    End
-
-CelesticTownCave_CynthiaLeave:
-    CloseMessage
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8004, 9, CelesticTownCave_CynthiaLeaveX9
-    CallIfEq VAR_0x8004, 10, CelesticTownCave_CynthiaLeaveX10
-    RemoveObject LOCALID_CYNTHIA
-    ReleaseAll
-    End
-
-CelesticTownCave_CynthiaLeaveX9:
-    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_CynthiaLeaveX9
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWatchCynthiaLeave
-    WaitMovement
-    Return
-
-CelesticTownCave_CynthiaLeaveX10:
-    ApplyMovement LOCALID_CYNTHIA, CelesticTownCave_Movement_CynthiaLeaveX10
-    ApplyMovement LOCALID_PLAYER, CelesticTownCave_Movement_PlayerWatchCynthiaLeave
-    WaitMovement
-    Return
-
-    .balign 4, 0
-CelesticTownCave_Movement_CynthiaEnterX9:
-    WalkNormalNorth 6
-    WalkNormalEast
-    WalkNormalNorth
-    WalkNormalEast 5
-    WalkNormalNorth
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_CynthiaEnterX10:
-    WalkNormalNorth 6
-    WalkNormalEast
-    WalkNormalNorth
-    WalkNormalEast 4
-    WalkNormalNorth
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_CynthiaWalkOnSpotWest:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_CynthiaWalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_CynthiaWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_CynthiaWalkSouth:
-    WalkNormalSouth
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_CynthiaWalkBackToPlayerX9:
-    WalkNormalNorth
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_CynthiaWalkBackToPlayerX10:
-    WalkNormalNorth
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_CynthiaLeaveX9:
-    WalkNormalSouth
-    WalkNormalWest 5
-    WalkNormalSouth
-    WalkNormalWest
-    WalkNormalSouth 6
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_CynthiaLeaveX10:
-    WalkNormalSouth
-    WalkNormalWest 4
-    WalkNormalSouth
-    WalkNormalWest
-    WalkNormalSouth 6
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWalkOnSpotEast3:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWalkOnSpotWest3:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerDelayWalkOnSpotNorth:
-    Delay8
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWatchCynthiaWalkSouth:
-    Delay8
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWatchCynthiaWalkBackX9:
-    Delay8
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWatchCynthiaWalkBackX10:
-    Delay8
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-CelesticTownCave_Movement_PlayerWatchCynthiaLeave:
-    Delay8 2
-    FaceWest
     EndMovement

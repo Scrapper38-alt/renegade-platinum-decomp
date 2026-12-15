@@ -2,7 +2,6 @@
 #include "res/text/bank/pastoria_city.h"
 #include "res/field/maps/locals/pastoria_city.h"
 
-
     ScriptEntry PastoriaCity_OnTransition
     ScriptEntry PastoriaCity_Collector1
     ScriptEntry PastoriaCity_ScientistM
@@ -31,18 +30,14 @@
     ScriptEntry PastoriaCity_NinjaBoy
     ScriptEntryEnd
 
+
 PastoriaCity_OnTransition:
-    SetVar VAR_PASTORIA_CITY_CROAGUNK_SCENE_STATE, 0
+    SetVarFromValue VAR_PASTORIA_CITY_CROAGUNK_SCENE_STATE, 0
+    SetFlag FLAG_HIDE_ROUTE_212_BLOCKADE
     CallIfEq VAR_PASTORIA_CITY_STATE, 5, PastoriaCity_SetRivalPositionAfterExplosion
     CallIfEq VAR_PASTORIA_CITY_STATE, 4, PastoriaCity_SetRivalPositionAfterGym
     CallIfEq VAR_PASTORIA_CITY_STATE, 4, PastoriaCity_SetCrasherWakePositionAfterGym
     GoToIfSet FLAG_PASTORIA_CITY_GRUNT_M_MOVED_EAST, PastoriaCity_SetGruntMEastPosition
-    End
-
-PastoriaCity_SetGruntMEastPosition:
-    SetObjectEventPos LOCALID_GRUNT_M, 637, 812
-    SetObjectEventDir LOCALID_GRUNT_M, DIR_EAST
-    SetObjectEventMovementType LOCALID_GRUNT_M, MOVEMENT_TYPE_LOOK_EAST
     End
 
 PastoriaCity_Collector1:
@@ -65,15 +60,9 @@ PastoriaCity_BlackBelt:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfBadgeAcquired BADGE_ID_FEN, PastoriaCity_GymLeaderWrestles
+    CheckBadgeAcquired BADGE_ID_FEN, VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, PastoriaCity_Script_0A65
     Message PastoriaCity_Text_GymLeaderIsAwesome
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-PastoriaCity_GymLeaderWrestles:
-    Message PastoriaCity_Text_GymLeaderWrestles
     WaitButton
     CloseMessage
     ReleaseAll
@@ -83,38 +72,19 @@ PastoriaCity_ParasolLady:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfSet FLAG_RECEIVED_PASTORIA_CITY_ACCESSORY_STARTER_MASK, PastoriaCity_ICookedPoffins
+    GoToIfSet FLAG_RECEIVED_PASTORIA_CITY_ACCESSORY_STARTER_MASK, PastoriaCity_Script_0A70
     GetPlayerStarterSpecies VAR_RESULT
-    CallIfEq VAR_RESULT, SPECIES_TURTWIG, PastoriaCity_SetAccessoryChimcharMask
-    CallIfEq VAR_RESULT, SPECIES_CHIMCHAR, PastoriaCity_SetAccessoryPiplupMask
-    CallIfEq VAR_RESULT, SPECIES_PIPLUP, PastoriaCity_SetAccessoryTurtwigMask
-    BufferAccessoryName 0, VAR_0x8004
+    CallIfEq VAR_RESULT, 0x0183, PastoriaCity_Script_0A7B
+    CallIfEq VAR_RESULT, 0x0186, PastoriaCity_Script_0A83
+    CallIfEq VAR_RESULT, 0x0189, PastoriaCity_Script_0A8B
+    BufferAccessoryName 0, 0x8004
     Message PastoriaCity_Text_TryDressingUpPokemon
-    SetVar VAR_0x8005, 1
+    SetVarFromValue VAR_0x8005, 1
     CallCommonScript CommonScript_ObtainAccessoryWaitForConfirm
     SetFlag FLAG_RECEIVED_PASTORIA_CITY_ACCESSORY_STARTER_MASK
     CloseMessage
     ReleaseAll
     End
-
-PastoriaCity_ICookedPoffins:
-    Message PastoriaCity_Text_ICookedPoffins
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-PastoriaCity_SetAccessoryChimcharMask:
-    SetVar VAR_0x8004, ACCESSORY_CHIMCHAR_MASK
-    Return
-
-PastoriaCity_SetAccessoryPiplupMask:
-    SetVar VAR_0x8004, ACCESSORY_PIPLUP_MASK
-    Return
-
-PastoriaCity_SetAccessoryTurtwigMask:
-    SetVar VAR_0x8004, ACCESSORY_TURTWIG_MASK
-    Return
 
 PastoriaCity_Collector2:
     NPCMessage PastoriaCity_Text_ICantUseSurf
@@ -129,7 +99,16 @@ PastoriaCity_AceTrainerM1:
     End
 
 PastoriaCity_Clefairy:
-    PokemonCryAndMessage SPECIES_CLEFAIRY, PastoriaCity_Text_ClefairyCry
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    WaitSE SE_CONFIRM_sseq_3
+    PlayCry SPECIES_CLEFAIRY, 0
+    Message PastoriaCity_Text_ClefairyCry
+    WaitCry
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 PastoriaCity_GruntM:
@@ -142,175 +121,20 @@ PastoriaCity_GruntM:
     ReleaseAll
     End
 
-PastoriaCity_StopChasingMe:
-    FacePlayer
-    Message PastoriaCity_Text_StopChasingMe
-    CloseMessage
-    GetPlayerDir VAR_RESULT
-    GoToIfEq VAR_RESULT, DIR_WEST, PastoriaCity_GruntMLeaveWest
-    GoToIfEq VAR_RESULT, DIR_EAST, PastoriaCity_GruntMLeaveEast
-    GoToIfEq VAR_RESULT, DIR_NORTH, PastoriaCity_GruntMLeaveNorth
-    GoTo PastoriaCity_GruntMLeaveSouth
-    End
-
-PastoriaCity_GruntMLeaveWest:
-    SetVar VAR_0x8007, 2
-    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMLeaveWest
-    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWatchGruntMLeaveWest
-    WaitMovement
-    GoTo PastoriaCity_RemoveGruntM
-    End
-
-PastoriaCity_GruntMLeaveEast:
-    SetVar VAR_0x8007, 3
-    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMLeaveNorthSouthEast
-    WaitMovement
-    GoTo PastoriaCity_RemoveGruntM
-    End
-
-PastoriaCity_GruntMLeaveNorth:
-    SetVar VAR_0x8007, 0
-    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMLeaveNorthSouthEast
-    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWatchGruntMLeaveNorth
-    WaitMovement
-    GoTo PastoriaCity_RemoveGruntM
-    End
-
-PastoriaCity_GruntMLeaveSouth:
-    SetVar VAR_0x8007, 1
-    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMLeaveNorthSouthEast
-    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWatchGruntMLeaveSouth
-    WaitMovement
-    GoTo PastoriaCity_RemoveGruntM
-    End
-
-PastoriaCity_RemoveGruntM:
-    PlaySE SEQ_SE_DP_KAIDAN2_sseq
-    RemoveObject LOCALID_GRUNT_M
-    SetFlag FLAG_TALKED_TO_PASTORIA_CITY_GRUNT_M
-    ReleaseAll
-    End
-
-    .balign 4, 0
-PastoriaCity_Movement_Unused:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerWatchGruntMLeaveWest:
-    WalkOnSpotNormalSouth
-    WalkOnSpotNormalEast
-    EndMovement
-
-PastoriaCity_Movement_Unused2:
-    WalkOnSpotNormalNorth
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerWatchGruntMLeaveSouth:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerWatchGruntMLeaveNorth:
-    WalkOnSpotNormalEast
-    EndMovement
-
-PastoriaCity_Movement_Unused3:
-    WalkOnSpotNormalSouth
-    WalkOnSpotNormalEast
-    EndMovement
-
-PastoriaCity_Movement_Unused4:
-    WalkOnSpotNormalSouth
-    WalkOnSpotNormalEast
-    EndMovement
-
-PastoriaCity_Movement_Unused5:
-    WalkOnSpotNormalNorth
-    WalkOnSpotNormalEast
-    EndMovement
-
-PastoriaCity_Movement_Unused6:
-    WalkOnSpotNormalSouth
-    WalkOnSpotNormalEast
-    EndMovement
-
-PastoriaCity_Movement_Unused7:
-    WalkFastEast 9
-    EndMovement
-
-PastoriaCity_Movement_Unused8:
-    WalkFastEast 7
-    EndMovement
-
-PastoriaCity_Movement_Unused9:
-    WalkFastSouth
-    WalkFastEast 8
-    EndMovement
-
-PastoriaCity_Movement_Unused10:
-    WalkFastNorth
-    WalkFastEast 8
-    EndMovement
-
-PastoriaCity_Movement_Unused11:
-    EmoteExclamationMark
-    EndMovement
-
-PastoriaCity_Movement_Unused12:
-    WalkFastSouth
-    WalkFastEast 10
-    EndMovement
-
-PastoriaCity_Movement_Unused13:
-    WalkFastEast 10
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_GruntMLeaveWest:
-    WalkFastSouth
-    WalkFastEast 2
-    WalkOnSpotFastEast
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_GruntMLeaveNorthSouthEast:
-    WalkFastEast 2
-    WalkOnSpotFastEast
-    EndMovement
-
-PastoriaCity_Movement_Unused14:
-    WalkFastSouth
-    WalkFastEast 2
-    WalkOnSpotFastEast
-    EndMovement
-
-PastoriaCity_Movement_Unused15:
-    WalkFastSouth
-    WalkFastEast 4
-    WalkOnSpotFastEast
-    EndMovement
-
-PastoriaCity_Movement_Unused16:
-    WalkFastNorth
-    WalkFastEast 3
-    WalkOnSpotFastEast
-    EndMovement
-
-PastoriaCity_Movement_Unused17:
-    WalkFastSouth
-    WalkFastEast 3
-    WalkOnSpotFastEast
-    EndMovement
-
 PastoriaCity_MapSignpost:
-    ShowMapSign PastoriaCity_Text_MapSign
+    DrawSignpostInstantMessage PastoriaCity_Text_MapSign, SIGNPOST_TYPE_MAP, 0, 0x800C
+    SetSignpostCommand SIGNPOST_CMD_SCROLL_IN
+    WaitForSignpostDone
+    GetSignpostInput VAR_RESULT
+    CallCommonScript CommonScript_HandleSignpostInput
     End
 
 PastoriaCity_GymSignpost:
-    ShowScrollingSign PastoriaCity_Text_SignPokemonGym
+    DrawSignpostTextBox SIGNPOST_TYPE_SCROLLING, 0
+    SetSignpostCommand SIGNPOST_CMD_SCROLL_IN
+    WaitForSignpostDone
+    DrawSignpostScrollingMessage PastoriaCity_Text_SignPokemonGym, VAR_RESULT
+    CallCommonScript CommonScript_HandleSignpostInput
     End
 
 PastoriaCity_SignboardGreatMarsh:
@@ -325,58 +149,21 @@ PastoriaCity_Rival:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfGe VAR_PASTORIA_CITY_STATE, 5, PastoriaCity_WhyArentYouGone
-    GoToIfGe VAR_PASTORIA_CITY_STATE, 4, PastoriaCity_RivalCroagunk
+    CompareVarToValue VAR_PASTORIA_CITY_STATE, 5
+    GoToIf 4, PastoriaCity_WhyArentYouGone
+    CompareVarToValue VAR_PASTORIA_CITY_STATE, 4
+    GoToIf 4, PastoriaCity_RivalCroagunk
     BufferRivalName 0
     BufferPlayerName 1
     Message PastoriaCity_Text_MrWakeWentToVeilstone
-    GoTo PastoriaCity_RivalEnd
-    End
+    GoTo PastoriaCity_Script_0B03
 
-PastoriaCity_RivalCroagunk:
-    GetPlayerDir VAR_RESULT
-    GoToIfEq VAR_RESULT, DIR_NORTH, PastoriaCity_CroagunksWhereItsAt
-    BufferRivalName 0
-    Message PastoriaCity_Text_WhyAreYouTalkingFromThere
-    CloseMessage
-    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWalkOnSpotSouth
-    WaitMovement
-    ReleaseAll
-    End
-
-PastoriaCity_CroagunksWhereItsAt:
-    BufferRivalName 0
-    Message PastoriaCity_Text_CroagunksWhereItsAt
-    GoTo PastoriaCity_RivalEnd
-    End
-
-PastoriaCity_RivalEnd:
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-PastoriaCity_WhyArentYouGone:
-    BufferRivalName 0
-    BufferPlayerName 1
-    Message PastoriaCity_Text_WhyArentYouGone2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-PastoriaCity_CoordEvent_RivalBattle:
     LockAll
     ClearFlag FLAG_HIDE_PASTORIA_CITY_RIVAL
-    SetObjectEventPos LOCALID_RIVAL, 595, 819
+    SetObjectEventPos LOCALID_RIVAL, 0x0253, 0x0333
     SetObjectEventMovementType LOCALID_RIVAL, MOVEMENT_TYPE_LOOK_WEST
     SetObjectEventDir LOCALID_RIVAL, DIR_WEST
-    AddObject LOCALID_RIVAL
+    AddObject 26
     ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalEnterForBattle
     WaitMovement
     CallCommonScript CommonScript_SetRivalBGM
@@ -390,79 +177,16 @@ PastoriaCity_CoordEvent_RivalBattle:
     ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWalkWest
     WaitMovement
     GetPlayerStarterSpecies VAR_RESULT
-    GoToIfEq VAR_RESULT, SPECIES_TURTWIG, PastoriaCity_StartRivalBattleTurtwig
-    GoToIfEq VAR_RESULT, SPECIES_CHIMCHAR, PastoriaCity_StartRivalBattleChimchar
+    GoToIfEq VAR_RESULT, 0x0183, PastoriaCity_StartRivalBattleTurtwig
+    GoToIfEq VAR_RESULT, 0x0186, PastoriaCity_StartRivalBattleChimchar
     GoTo PastoriaCity_StartRivalBattlePiplup
 
-PastoriaCity_StartRivalBattlePiplup:
-    StartTrainerBattle TRAINER_RIVAL_PASTORIA_CITY_PIPLUP
-    GoTo PastoriaCity_RivalPostBattle
-
-PastoriaCity_StartRivalBattleTurtwig:
-    StartTrainerBattle TRAINER_RIVAL_PASTORIA_CITY_TURTWIG
-    GoTo PastoriaCity_RivalPostBattle
-
-PastoriaCity_StartRivalBattleChimchar:
-    StartTrainerBattle TRAINER_RIVAL_PASTORIA_CITY_CHIMCHAR
-    GoTo PastoriaCity_RivalPostBattle
-
-PastoriaCity_RivalPostBattle:
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, PastoriaCity_BlackOut
-    BufferRivalName 0
-    BufferPlayerName 1
-    Message PastoriaCity_Text_YouDidGetTougher
-    CloseMessage
-    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalLeaveAfterBattle
-    WaitMovement
-    RemoveObject LOCALID_RIVAL
-    SetVar VAR_PASTORIA_CITY_STATE, 2
-    ReleaseAll
-    End
-
-PastoriaCity_BlackOut:
-    SetFlag FLAG_HIDE_PASTORIA_CITY_RIVAL
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerFaceRivalForBattle:
-    Delay4 13
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalEnterForBattle:
-    WalkFastSouth 9
-    WalkOnSpotFastWest
-    EmoteExclamationMark
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalWalkToPlayerForBattle:
-    WalkFastWest 4
-    WalkOnSpotFastWest
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalWalkWest:
-    WalkNormalWest
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalLeaveAfterBattle:
-    WalkFastEast 5
-    WalkFastNorth 9
-    EndMovement
-
-PastoriaCity_OnFrame_ExitGym:
     LockAll
     ClearFlag FLAG_HIDE_PASTORIA_CITY_RIVAL
-    SetObjectEventPos LOCALID_RIVAL, 595, 819
+    SetObjectEventPos LOCALID_RIVAL, 0x0253, 0x0333
     SetObjectEventMovementType LOCALID_RIVAL, MOVEMENT_TYPE_LOOK_SOUTH
     SetObjectEventDir LOCALID_RIVAL, DIR_SOUTH
-    AddObject LOCALID_RIVAL
+    AddObject 26
     LockObject LOCALID_RIVAL
     ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalEnterAfterGym
     ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerFaceRivalAfterGym
@@ -471,44 +195,44 @@ PastoriaCity_OnFrame_ExitGym:
     BufferPlayerName 1
     Message PastoriaCity_Text_YouGotTheGymBadge
     CloseMessage
-    LoadDoorAnimation 18, 25, 13, 27, ANIMATION_TAG_DOOR_1
-    PlayDoorOpenAnimation ANIMATION_TAG_DOOR_1
-    WaitForAnimation ANIMATION_TAG_DOOR_1
+    LoadDoorAnimation 18, 25, 13, 27, 77
+    PlayDoorOpenAnimation 77
+    WaitForAnimation 77
     ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerMoveAwayForCrasherWake
     WaitMovement
     ClearFlag FLAG_HIDE_PASTORIA_CITY_CRASHER_WAKE
-    SetObjectEventPos LOCALID_CRASHER_WAKE, 589, 827
+    SetObjectEventPos LOCALID_CRASHER_WAKE, 0x024D, 0x033B
     SetObjectEventDir LOCALID_CRASHER_WAKE, DIR_NORTH
     SetObjectEventMovementType LOCALID_CRASHER_WAKE, MOVEMENT_TYPE_LOOK_NORTH
-    AddObject LOCALID_CRASHER_WAKE
+    AddObject 27
     LockObject LOCALID_CRASHER_WAKE
-    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeExitGym
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0EF0
     WaitMovement
-    PlayDoorCloseAnimation ANIMATION_TAG_DOOR_1
-    WaitForAnimation ANIMATION_TAG_DOOR_1
-    UnloadAnimation ANIMATION_TAG_DOOR_1
+    PlayDoorCloseAnimation 77
+    WaitForAnimation 77
+    UnloadAnimation 77
     SetFlag FLAG_HIDE_PASTORIA_CITY_GYM_CRASHER_WAKE
     ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeTurnToRivalAndPlayer
     WaitMovement
     Message PastoriaCity_Text_WhatsThisRacket
     CloseMessage
-    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalExclamationMark
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_0F08
     WaitMovement
     BufferRivalName 0
     Message PastoriaCity_Text_OhMaster
-    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeWalkOnSpotEast
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F10
     WaitMovement
     Message PastoriaCity_Text_ListenKid
-    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeWalkOnSpotSouth
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F18
     WaitMovement
     Message PastoriaCity_Text_YouDontNeedMe
     BufferRivalName 0
     Message PastoriaCity_Text_TheresTroubleBrewing
-    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeWalkOnSpotEast
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F10
     WaitMovement
     Message PastoriaCity_Text_NoOneMessesWithPastoria
     CloseMessage
-    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWatchCrasherWakeLeave
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_0F20
     ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalMoveAwayForCrasherWake
     ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeLeave
     WaitMovement
@@ -519,139 +243,441 @@ PastoriaCity_OnFrame_ExitGym:
     WaitMovement
     Call PastoriaCity_SetCrasherWakePositionAfterGym
     ClearFlag FLAG_HIDE_PASTORIA_CITY_CRASHER_WAKE
-    SetPosition LOCALID_CRASHER_WAKE, 611, 0, 810, DIR_NORTH
+    SetPosition LOCALID_CRASHER_WAKE, 0x0263, 0, 0x032A, DIR_NORTH
     Call PastoriaCity_SetRivalPositionAfterGym
     ClearFlag FLAG_HIDE_PASTORIA_CITY_RIVAL
-    SetPosition LOCALID_RIVAL, 608, 0, 814, DIR_SOUTH
-    SetVar VAR_PASTORIA_CITY_STATE, 4
+    SetPosition LOCALID_RIVAL, 0x0260, 0, 0x032E, DIR_SOUTH
+    SetVarFromValue VAR_PASTORIA_CITY_STATE, 4
     ReleaseAll
     End
 
+PastoriaCity_CoordEvent_RivalBattle:
+    LockAll
+    ClearFlag FLAG_HIDE_PASTORIA_CITY_RIVAL
+    SetObjectEventPos LOCALID_RIVAL, 0x0253, 0x0333
+    SetObjectEventMovementType LOCALID_RIVAL, MOVEMENT_TYPE_LOOK_WEST
+    SetObjectEventDir LOCALID_RIVAL, DIR_WEST
+    AddObject 26
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalEnterForBattle
+    WaitMovement
+    CallCommonScript CommonScript_SetRivalBGM
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWalkToPlayerForBattle
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerFaceRivalForBattle
+    WaitMovement
+    BufferRivalName 0
+    BufferPlayerName 1
+    Message PastoriaCity_Text_IllTestYou
+    CloseMessage
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWalkWest
+    WaitMovement
+    GetPlayerStarterSpecies VAR_RESULT
+    GoToIfEq VAR_RESULT, 0x0183, PastoriaCity_StartRivalBattleTurtwig
+    GoToIfEq VAR_RESULT, 0x0186, PastoriaCity_StartRivalBattleChimchar
+    GoTo PastoriaCity_StartRivalBattlePiplup
+
+    LockAll
+    ClearFlag FLAG_HIDE_PASTORIA_CITY_RIVAL
+    SetObjectEventPos LOCALID_RIVAL, 0x0253, 0x0333
+    SetObjectEventMovementType LOCALID_RIVAL, MOVEMENT_TYPE_LOOK_SOUTH
+    SetObjectEventDir LOCALID_RIVAL, DIR_SOUTH
+    AddObject 26
+    LockObject LOCALID_RIVAL
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalEnterAfterGym
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerFaceRivalAfterGym
+    WaitMovement
+    BufferRivalName 0
+    BufferPlayerName 1
+    Message PastoriaCity_Text_YouGotTheGymBadge
+    CloseMessage
+    LoadDoorAnimation 18, 25, 13, 27, 77
+    PlayDoorOpenAnimation 77
+    WaitForAnimation 77
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerMoveAwayForCrasherWake
+    WaitMovement
+    ClearFlag FLAG_HIDE_PASTORIA_CITY_CRASHER_WAKE
+    SetObjectEventPos LOCALID_CRASHER_WAKE, 0x024D, 0x033B
+    SetObjectEventDir LOCALID_CRASHER_WAKE, DIR_NORTH
+    SetObjectEventMovementType LOCALID_CRASHER_WAKE, MOVEMENT_TYPE_LOOK_NORTH
+    AddObject 27
+    LockObject LOCALID_CRASHER_WAKE
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0EF0
+    WaitMovement
+    PlayDoorCloseAnimation 77
+    WaitForAnimation 77
+    UnloadAnimation 77
+    SetFlag FLAG_HIDE_PASTORIA_CITY_GYM_CRASHER_WAKE
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeTurnToRivalAndPlayer
+    WaitMovement
+    Message PastoriaCity_Text_WhatsThisRacket
+    CloseMessage
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_0F08
+    WaitMovement
+    BufferRivalName 0
+    Message PastoriaCity_Text_OhMaster
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F10
+    WaitMovement
+    Message PastoriaCity_Text_ListenKid
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F18
+    WaitMovement
+    Message PastoriaCity_Text_YouDontNeedMe
+    BufferRivalName 0
+    Message PastoriaCity_Text_TheresTroubleBrewing
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F10
+    WaitMovement
+    Message PastoriaCity_Text_NoOneMessesWithPastoria
+    CloseMessage
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_0F20
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalMoveAwayForCrasherWake
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeLeave
+    WaitMovement
+    BufferRivalName 0
+    Message PastoriaCity_Text_HeyMasterWait
+    CloseMessage
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalLeaveAfterGym
+    WaitMovement
+    Call PastoriaCity_SetCrasherWakePositionAfterGym
+    ClearFlag FLAG_HIDE_PASTORIA_CITY_CRASHER_WAKE
+    SetPosition LOCALID_CRASHER_WAKE, 0x0263, 0, 0x032A, DIR_NORTH
+    Call PastoriaCity_SetRivalPositionAfterGym
+    ClearFlag FLAG_HIDE_PASTORIA_CITY_RIVAL
+    SetPosition LOCALID_RIVAL, 0x0260, 0, 0x032E, DIR_SOUTH
+    SetVarFromValue VAR_PASTORIA_CITY_STATE, 4
+    ReleaseAll
+    End
+
+PastoriaCity_OnFrame_ExitGym:
+    LockAll
+    ClearFlag FLAG_HIDE_PASTORIA_CITY_RIVAL
+    SetObjectEventPos LOCALID_RIVAL, 0x0253, 0x0333
+    SetObjectEventMovementType LOCALID_RIVAL, MOVEMENT_TYPE_LOOK_SOUTH
+    SetObjectEventDir LOCALID_RIVAL, DIR_SOUTH
+    AddObject 26
+    LockObject LOCALID_RIVAL
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalEnterAfterGym
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerFaceRivalAfterGym
+    WaitMovement
+    BufferRivalName 0
+    BufferPlayerName 1
+    Message PastoriaCity_Text_YouGotTheGymBadge
+    CloseMessage
+    LoadDoorAnimation 18, 25, 13, 27, 77
+    PlayDoorOpenAnimation 77
+    WaitForAnimation 77
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerMoveAwayForCrasherWake
+    WaitMovement
+    ClearFlag FLAG_HIDE_PASTORIA_CITY_CRASHER_WAKE
+    SetObjectEventPos LOCALID_CRASHER_WAKE, 0x024D, 0x033B
+    SetObjectEventDir LOCALID_CRASHER_WAKE, DIR_NORTH
+    SetObjectEventMovementType LOCALID_CRASHER_WAKE, MOVEMENT_TYPE_LOOK_NORTH
+    AddObject 27
+    LockObject LOCALID_CRASHER_WAKE
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0EF0
+    WaitMovement
+    PlayDoorCloseAnimation 77
+    WaitForAnimation 77
+    UnloadAnimation 77
+    SetFlag FLAG_HIDE_PASTORIA_CITY_GYM_CRASHER_WAKE
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeTurnToRivalAndPlayer
+    WaitMovement
+    Message PastoriaCity_Text_WhatsThisRacket
+    CloseMessage
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_0F08
+    WaitMovement
+    BufferRivalName 0
+    Message PastoriaCity_Text_OhMaster
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F10
+    WaitMovement
+    Message PastoriaCity_Text_ListenKid
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F18
+    WaitMovement
+    Message PastoriaCity_Text_YouDontNeedMe
+    BufferRivalName 0
+    Message PastoriaCity_Text_TheresTroubleBrewing
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F10
+    WaitMovement
+    Message PastoriaCity_Text_NoOneMessesWithPastoria
+    CloseMessage
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_0F20
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalMoveAwayForCrasherWake
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeLeave
+    WaitMovement
+    BufferRivalName 0
+    Message PastoriaCity_Text_HeyMasterWait
+    CloseMessage
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalLeaveAfterGym
+    WaitMovement
+    Call PastoriaCity_SetCrasherWakePositionAfterGym
+    ClearFlag FLAG_HIDE_PASTORIA_CITY_CRASHER_WAKE
+    SetPosition LOCALID_CRASHER_WAKE, 0x0263, 0, 0x032A, DIR_NORTH
+    Call PastoriaCity_SetRivalPositionAfterGym
+    ClearFlag FLAG_HIDE_PASTORIA_CITY_RIVAL
+    SetPosition LOCALID_RIVAL, 0x0260, 0, 0x032E, DIR_SOUTH
+    SetVarFromValue VAR_PASTORIA_CITY_STATE, 4
+    ReleaseAll
+    End
+
+PastoriaCity_CoordEvent_Bomb:
+    LockAll
+    Call PastoriaCity_Script_0B2F
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F58
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_0F60
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWatchGruntMExitGreatMarsh
+    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMExitGreatMarsh
+    WaitMovement
+    Call PastoriaCity_GruntMPushedTheButton
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F80
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWatchGruntMLeave
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_0F94
+    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMLeave
+    WaitMovement
+    Call PastoriaCity_MoveGruntMEast
+    Message PastoriaCity_Text_GreatMarshIsInvaluable
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0FA8
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_0FB0
+    WaitMovement
+    Call PastoriaCity_Script_0BDC
+    ReleaseAll
+    End
+
+PastoriaCity_CrasherWake:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    Call PastoriaCity_Script_0B2F
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 0x0263, PastoriaCity_Script_0C41
+    CallIfEq VAR_0x8004, 0x0264, PastoriaCity_Script_0C65
+    Call PastoriaCity_GruntMPushedTheButton
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_0F94
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F80
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWatchGruntMLeave
+    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMLeave
+    WaitMovement
+    Call PastoriaCity_MoveGruntMEast
+    Message PastoriaCity_Text_GreatMarshIsInvaluable
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 0x0263, PastoriaCity_Script_0C89
+    CallIfEq VAR_0x8004, 0x0264, PastoriaCity_Script_0C9D
+    Call PastoriaCity_Script_0BDC
+    ReleaseAll
+    End
+
+PastoriaCity_CoordEvent_BlockGreatMarsh:
+    LockAll
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_0FB8
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_0FC0
+    WaitMovement
+    BufferRivalName 0
+    BufferPlayerName 1
+    Message PastoriaCity_Text_WhyArentYouGone
+    CloseMessage
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_0FC8
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalPushBackPlayer
+    WaitMovement
+    ReleaseAll
+    End
+
+PastoriaCity_CoordEvent_FaceBoard:
+    LockAll
+    GoToIfSet FLAG_BLOCK_PASTORIA_CITY_CROAGUNK_EVENT, PastoriaCity_Script_0CB1
+    SetVarFromValue VAR_PASTORIA_CITY_CROAGUNK_SCENE_STATE, 1
+    GetRandom VAR_RESULT, 100
+    CompareVarToValue VAR_RESULT, 90
+    GoToIf 4, PastoriaCity_Script_0CB5
+    GoTo PastoriaCity_Script_0CB1
+
+    NPCMessage PastoriaCity_Text_Imported_045
+    End
+
+PastoriaCity_GymGuide:
+    NPCMessage PastoriaCity_Text_Imported_045
+    End
+
+PastoriaCity_MewTorchic:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    PlayCry SPECIES_TORCHIC, 0
+    Message PastoriaCity_Text_Imported_046
+    WaitCry
+    Message PastoriaCity_Text_Imported_047
+    CheckItem ITEM_OLD_GATEAU, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, PastoriaCity_Script_0CF7
+    Message PastoriaCity_Text_Imported_052
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, PastoriaCity_Script_0CF7
+    RemoveItem ITEM_OLD_GATEAU, 1, VAR_RESULT
+    PlayCry SPECIES_TORCHIC, 0
+    Message PastoriaCity_Text_Imported_048
+    WaitCry
+    Message PastoriaCity_Text_Imported_049
+    CloseMessage
+    Call PastoriaCity_Script_0CFD
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_0FE0
+    WaitMovement
+    WaitTime 5, VAR_RESULT
+    FadeScreen 6, 1, 0, 0x7FFF
+    WaitFadeScreen
+    RemoveObject LOCALID_MEW_TORCHIC
+    SetFlag FLAG_UNK_0x0A1C
+    RemoveObject LOCALID_MEW_PASTORIA
+    SetObjectEventPos LOCALID_MEW_PASTORIA, 0x026F, 0x033F
+    AddObject 31
+    FadeScreen 6, 1, 1, 0x7FFF
+    WaitFadeScreen
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_0FE8
+    PlayCry SPECIES_MEW, 0
+    Message PastoriaCity_Text_Imported_050
+    WaitCry
+    CloseMessage
+    ApplyMovement LOCALID_MEW_PASTORIA, PastoriaCity_Movement_0FF0
+    WaitMovement
+    PlayCry SPECIES_MEW, 0
+    Message PastoriaCity_Text_Imported_050
+    WaitCry
+    CloseMessage
+    ApplyMovement LOCALID_MEW_PASTORIA, PastoriaCity_Movement_0FF0
+    WaitMovement
+    WaitTime 10, VAR_RESULT
+    FadeScreen 6, 1, 0, 0x7FFF
+    WaitFadeScreen
+    RemoveObject LOCALID_MEW_PASTORIA
+    FadeScreen 6, 1, 1, 0x7FFF
+    WaitTime 15, VAR_RESULT
+    Message PastoriaCity_Text_Imported_051
+    WaitButton
+    CloseMessage
+    ClearFlag FLAG_UNK_0x0A1D
+    ReleaseAll
+    End
+
+PastoriaCity_NinjaBoy:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet FLAG_DEFEATED_TRAINER_IDOL_GRACE_REMATCH_3, PastoriaCity_Script_0E86
+    Message PastoriaCity_Text_Imported_053
+    CheckPartyHasSpecies VAR_RESULT, SPECIES_CARVANHA
+    GoToIfEq VAR_RESULT, 1, PastoriaCity_Script_0E31
+    CheckPartyHasSpecies VAR_RESULT, SPECIES_SHARPEDO
+    GoToIfEq VAR_RESULT, 1, PastoriaCity_Script_0E3A
+    CheckPartyHasSpecies VAR_RESULT, SPECIES_GYARADOS
+    GoToIfEq VAR_RESULT, 1, PastoriaCity_Script_0E43
+    Message PastoriaCity_Text_Imported_054
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PastoriaCity_SetRivalPositionAfterExplosion:
+    SetObjectEventPos LOCALID_RIVAL, 0x0263, 0x032A
+    SetObjectEventDir LOCALID_RIVAL, DIR_NORTH
+    SetObjectEventMovementType LOCALID_RIVAL, MOVEMENT_TYPE_LOOK_NORTH
+    Return
+
 PastoriaCity_SetRivalPositionAfterGym:
-    SetObjectEventPos LOCALID_RIVAL, 608, 814
+    SetObjectEventPos LOCALID_RIVAL, 0x0260, 0x032E
     SetObjectEventDir LOCALID_RIVAL, DIR_SOUTH
     SetObjectEventMovementType LOCALID_RIVAL, MOVEMENT_TYPE_LOOK_SOUTH
     Return
 
 PastoriaCity_SetCrasherWakePositionAfterGym:
-    SetObjectEventPos LOCALID_CRASHER_WAKE, 611, 810
+    SetObjectEventPos LOCALID_CRASHER_WAKE, 0x0263, 0x032A
     SetObjectEventDir LOCALID_CRASHER_WAKE, DIR_NORTH
     SetObjectEventMovementType LOCALID_CRASHER_WAKE, MOVEMENT_TYPE_LOOK_NORTH
     Return
 
-PastoriaCity_SetRivalPositionAfterExplosion:
-    SetObjectEventPos LOCALID_RIVAL, 611, 810
-    SetObjectEventDir LOCALID_RIVAL, DIR_NORTH
-    SetObjectEventMovementType LOCALID_RIVAL, MOVEMENT_TYPE_LOOK_NORTH
-    Return
+PastoriaCity_SetGruntMEastPosition:
+    SetObjectEventPos LOCALID_GRUNT_M, 0x027D, 0x032C
+    SetObjectEventDir LOCALID_GRUNT_M, DIR_EAST
+    SetObjectEventMovementType LOCALID_GRUNT_M, MOVEMENT_TYPE_LOOK_EAST
+    End
 
-    .balign 4, 0
-PastoriaCity_Movement_CrasherWakeExitGym:
-    WalkNormalSouth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_CrasherWakeTurnToRivalAndPlayer:
-    WalkOnSpotNormalEast
-    Delay8 2
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_CrasherWakeWalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_CrasherWakeWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_CrasherWakeLeave:
-    WalkFastEast 6
-    WalkFastNorth 8
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalEnterAfterGym:
-    WalkFastSouth 9
-    WalkFastWest 5
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalExclamationMark:
-    EmoteExclamationMark
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalMoveAwayForCrasherWake:
-    LockDir
-    WalkFastSouth
-    UnlockDir
-    WalkOnSpotFastEast
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalLeaveAfterGym:
-    WalkFastEast 5
-    WalkFastNorth 8
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerFaceRivalAfterGym:
-    Delay4 11
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerMoveAwayForCrasherWake:
-    WalkOnSpotNormalNorth
-    Delay8 2
-    WalkNormalSouth
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerWatchCrasherWakeLeave:
-    Delay8
-    WalkOnSpotNormalEast
-    EndMovement
-
-PastoriaCity_CoordEvent_Bomb:
-    LockAll
-    Call PastoriaCity_Explosion
-    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeWatchGruntMExitGreatMarsh
-    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWatchGruntMExitGreatMarsh
-    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWatchGruntMExitGreatMarsh
-    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMExitGreatMarsh
-    WaitMovement
-    Call PastoriaCity_GruntMPushedTheButton
-    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeWatchGruntMLeave
-    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWatchGruntMLeave
-    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWatchGruntMLeave
-    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMLeave
-    WaitMovement
-    Call PastoriaCity_MoveGruntMEast
-    Message PastoriaCity_Text_GreatMarshIsInvaluable
-    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeWalkOnSpotSouthAfterExplosion
-    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWalkOnSpotNorth
-    WaitMovement
-    Call PastoriaCity_GoAfterThatGoon
+PastoriaCity_Script_0A65:
+    Message PastoriaCity_Text_GymLeaderWrestles
+    WaitButton
+    CloseMessage
     ReleaseAll
     End
 
-PastoriaCity_Explosion:
+PastoriaCity_Script_0A70:
+    Message PastoriaCity_Text_ICookedPoffins
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PastoriaCity_Script_0A7B:
+    SetVarFromValue VAR_0x8004, 93
+    Return
+
+PastoriaCity_Script_0A83:
+    SetVarFromValue VAR_0x8004, 94
+    Return
+
+PastoriaCity_Script_0A8B:
+    SetVarFromValue VAR_0x8004, 92
+    Return
+
+PastoriaCity_StopChasingMe:
+    FacePlayer
+    Message PastoriaCity_Text_StopChasingMe
+    CloseMessage
+    GetPlayerDir VAR_RESULT
+    GoToIfEq VAR_RESULT, 2, PastoriaCity_GruntMLeaveWest
+    GoToIfEq VAR_RESULT, 3, PastoriaCity_GruntMLeaveEast
+    GoToIfEq VAR_RESULT, 0, PastoriaCity_GruntMLeaveNorth
+    GoTo PastoriaCity_GruntMLeaveSouth
+
+PastoriaCity_WhyArentYouGone:
+    BufferRivalName 0
+    BufferPlayerName 1
+    Message PastoriaCity_Text_WhyArentYouGone2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PastoriaCity_RivalCroagunk:
+    GetPlayerDir VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, PastoriaCity_CroagunksWhereItsAt
+    BufferRivalName 0
+    Message PastoriaCity_Text_WhyAreYouTalkingFromThere
+    CloseMessage
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_0FF8
+    WaitMovement
+    ReleaseAll
+    End
+
+PastoriaCity_Script_0B03:
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+PastoriaCity_StartRivalBattleTurtwig:
+    StartTrainerBattle 0x01DA, 0
+    GoTo PastoriaCity_Script_0DB3
+
+PastoriaCity_StartRivalBattleChimchar:
+    StartTrainerBattle 0x01DB, 0
+    GoTo PastoriaCity_Script_0DB3
+
+PastoriaCity_StartRivalBattlePiplup:
+    StartTrainerBattle 0x01D9, 0
+    GoTo PastoriaCity_Script_0DB3
+
+PastoriaCity_Script_0B2F:
     ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWalkToPlayerForExplosion
     WaitMovement
     BufferRivalName 0
     Message PastoriaCity_Text_DontForgetImHere
     CloseMessage
     ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerFaceNorth
-    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeWalkOnSpotNorth
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_1014
     WaitMovement
     Message PastoriaCity_Text_WheresThisGalac
-    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWalkOnSpotNorth
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_101C
     WaitMovement
     PlaySE SEQ_SE_DP_FW291_sseq
     WaitTime 4, VAR_RESULT
@@ -660,19 +686,19 @@ PastoriaCity_Explosion:
     ScrCmd_29F 1
     CloseMessage
     ClearFlag FLAG_HIDE_PASTORIA_CITY_GRUNT_M
-    SetObjectEventPos LOCALID_GRUNT_M, 610, 808
+    SetObjectEventPos LOCALID_GRUNT_M, 0x0262, 0x0328
     SetObjectEventDir LOCALID_GRUNT_M, DIR_EAST
     SetObjectEventMovementType LOCALID_GRUNT_M, MOVEMENT_TYPE_LOOK_EAST
-    AddObject LOCALID_GRUNT_M
+    AddObject 21
     LockObject LOCALID_GRUNT_M
     Return
 
 PastoriaCity_GruntMPushedTheButton:
     Message PastoriaCity_Text_ThatWasRough
-    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeWatchGruntMExitGreatMarsh
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F58
     WaitMovement
     Message PastoriaCity_Text_WhatveYouDone
-    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMWalkOnSpotNorth
+    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_1024
     WaitMovement
     Message PastoriaCity_Text_IPushedTheButton
     CloseMessage
@@ -681,25 +707,25 @@ PastoriaCity_GruntMPushedTheButton:
 PastoriaCity_MoveGruntMEast:
     RemoveObject LOCALID_GRUNT_M
     ClearFlag FLAG_HIDE_PASTORIA_CITY_GRUNT_M
-    SetObjectEventPos LOCALID_GRUNT_M, 637, 812
+    SetObjectEventPos LOCALID_GRUNT_M, 0x027D, 0x032C
     SetObjectEventMovementType LOCALID_GRUNT_M, MOVEMENT_TYPE_LOOK_EAST
     SetObjectEventDir LOCALID_GRUNT_M, DIR_EAST
-    AddObject LOCALID_GRUNT_M
+    AddObject 21
     Return
 
-PastoriaCity_GoAfterThatGoon:
+PastoriaCity_Script_0BDC:
     Message PastoriaCity_Text_DoNotFollowMe
     CloseMessage
     ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeEnterGreatMarsh
     ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWatchCrasherWakeEnterGreatMarsh
     WaitMovement
     RemoveObject LOCALID_CRASHER_WAKE
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8004, 609, PastoriaCity_RivalWalkToGreatMarsh
-    CallIfEq VAR_0x8004, 611, PastoriaCity_RivalWalkToGreatMarshX611
-    CallIfEq VAR_0x8004, 612, PastoriaCity_RivalWalkToGreatMarsh
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 0x0261, PastoriaCity_Script_0DE7
+    CallIfEq VAR_0x8004, 0x0263, PastoriaCity_Script_0DF3
+    CallIfEq VAR_0x8004, 0x0264, PastoriaCity_Script_0DE7
     SetFlag FLAG_HIDE_VEILSTONE_CITY_GALACTIC_WAREHOUSE_LOOKER
-    SetVar VAR_PASTORIA_CITY_STATE, 5
+    SetVarFromValue VAR_PASTORIA_CITY_STATE, 5
     SetFlag FLAG_PASTORIA_CITY_GRUNT_M_MOVED_EAST
     BufferRivalName 0
     BufferPlayerName 1
@@ -708,258 +734,45 @@ PastoriaCity_GoAfterThatGoon:
     CloseMessage
     Return
 
-PastoriaCity_RivalWalkToGreatMarsh:
-    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWalkToGreatMarsh
-    WaitMovement
-    Return
-
-PastoriaCity_RivalWalkToGreatMarshX611:
-    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWalkToGreatMarshX611
-    WaitMovement
-    Return
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerWatchCrasherWakeEnterGreatMarsh:
-    Delay8
-    FaceNorth
-    EndMovement
-
-PastoriaCity_CrasherWake:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Call PastoriaCity_Explosion
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8004, 611, PastoriaCity_GruntMExitGreatMarshX611
-    CallIfEq VAR_0x8004, 612, PastoriaCity_GruntMExitGreatMarshX612
-    Call PastoriaCity_GruntMPushedTheButton
-    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWatchGruntMLeave
-    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeWatchGruntMLeave
-    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWatchGruntMLeave
-    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMLeave
-    WaitMovement
-    Call PastoriaCity_MoveGruntMEast
-    Message PastoriaCity_Text_GreatMarshIsInvaluable
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8004, 611, PastoriaCity_PlayerAndCrasherWakeFaceEachOtherX611
-    CallIfEq VAR_0x8004, 612, PastoriaCity_PlayerAndCrasherWakeFaceEachOtherX612
-    Call PastoriaCity_GoAfterThatGoon
-    ReleaseAll
-    End
-
-PastoriaCity_GruntMExitGreatMarshX611:
-    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeWatchGruntMExitGreatMarsh
+PastoriaCity_Script_0C41:
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F58
     ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWatchGruntMExitGreatMarsh2
     ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWatchGruntMExitGreatMarsh2
     ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMExitGreatMarsh
     WaitMovement
     Return
 
-PastoriaCity_GruntMExitGreatMarshX612:
-    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeWatchGruntMExitGreatMarsh
+PastoriaCity_Script_0C65:
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0F58
     ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWatchGruntMExitGreatMarsh2
     ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWatchGruntMExitGreatMarsh2
     ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMExitGreatMarsh
     WaitMovement
     Return
 
-PastoriaCity_PlayerAndCrasherWakeFaceEachOtherX611:
-    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeWalkOnSpotSouthAfterExplosion
-    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWalkOnSpotNorth
+PastoriaCity_Script_0C89:
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0FA8
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_0FB0
     WaitMovement
     Return
 
-PastoriaCity_PlayerAndCrasherWakeFaceEachOtherX612:
-    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_CrasherWakeWalkOnSpotSouthAfterExplosion
-    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWalkOnSpotWest
+PastoriaCity_Script_0C9D:
+    ApplyMovement LOCALID_CRASHER_WAKE, PastoriaCity_Movement_0FA8
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_1058
     WaitMovement
     Return
 
-    .balign 4, 0
-PastoriaCity_Movement_PlayerFaceNorth:
-    FaceNorth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerWatchGruntMExitGreatMarsh:
-    WalkFastSouth
-    WalkFastEast
-    WalkOnSpotFastSouth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerWatchGruntMExitGreatMarsh2:
-    Delay8
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerWatchGruntMLeave:
-    Delay8
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerWalkOnSpotWest:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalWalkToPlayerForExplosion:
-    WalkFastNorth 3
-    WalkFastEast
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalWalkOnSpotNorth:
-    WalkOnSpotFastNorth
-    EndMovement
-
-PastoriaCity_Movement_Unused18:
-    WalkFastSouth 3
-    EndMovement
-
-PastoriaCity_Movement_Unused19:
-    WalkOnSpotFastNorth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalWatchGruntMExitGreatMarsh:
-    WalkOnSpotFastSouth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalWatchGruntMExitGreatMarsh2:
-    Delay8
-    WalkOnSpotFastSouth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalWalkToGreatMarsh:
-    WalkFastEast 2
-    WalkFastNorth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalWalkToGreatMarshX611:
-    WalkFastEast
-    WalkFastNorth
-    WalkFastEast
-    WalkOnSpotFastNorth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalWatchGruntMLeave:
-    WalkOnSpotFastEast
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_GruntMExitGreatMarsh:
-    WalkFastSouth 4
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_GruntMWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_GruntMLeave:
-    WalkFastEast 12
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_CrasherWakeWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-PastoriaCity_Movement_Unused20:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_CrasherWakeWatchGruntMExitGreatMarsh:
-    WalkOnSpotFastSouth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_CrasherWakeWatchGruntMLeave:
-    Delay8
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_CrasherWakeWalkOnSpotSouthAfterExplosion:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_CrasherWakeEnterGreatMarsh:
-    WalkNormalNorth 2
-    EndMovement
-
-PastoriaCity_CoordEvent_BlockGreatMarsh:
-    LockAll
-    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWalkOnSpotEast
-    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWalkOnSpotWest
-    WaitMovement
-    BufferRivalName 0
-    BufferPlayerName 1
-    Message PastoriaCity_Text_WhyArentYouGone
-    CloseMessage
-    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerGetPushedSouth
-    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalPushBackPlayer
-    WaitMovement
+PastoriaCity_Script_0CB1:
     ReleaseAll
     End
 
-    .balign 4, 0
-PastoriaCity_Movement_PlayerWalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerGetPushedSouth:
-    WalkNormalSouth
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalWalkOnSpotWest:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_RivalPushBackPlayer:
-    WalkNormalWest
-    WalkNormalEast
-    WalkOnSpotNormalNorth
-    EndMovement
-
-PastoriaCity_CoordEvent_FaceBoard:
-    LockAll
-    GoToIfSet FLAG_BLOCK_PASTORIA_CITY_CROAGUNK_EVENT, PastoriaCity_FaceBoardEnd
-    SetVar VAR_PASTORIA_CITY_CROAGUNK_SCENE_STATE, 1
-    GetRandom VAR_RESULT, 100
-    GoToIfGe VAR_RESULT, 90, PastoriaCity_CroagunkScene
-    GoTo PastoriaCity_FaceBoardEnd
-    End
-
-PastoriaCity_FaceBoardEnd:
-    ReleaseAll
-    End
-
-PastoriaCity_CroagunkScene:
+PastoriaCity_Script_0CB5:
     ClearFlag FLAG_HIDE_PASTORIA_CITY_CROAGUNK
-    AddObject LOCALID_CROAGUNK
-    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_PlayerWalkOnSpotSouth
+    AddObject 28
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_1060
     ApplyMovement LOCALID_CROAGUNK, PastoriaCity_Movement_CroagunkEnter
     WaitMovement
-    PlayCry SPECIES_CROAGUNK
+    PlayCry SPECIES_CROAGUNK, 0
     WaitCry
     WaitTime 30, VAR_RESULT
     ApplyMovement LOCALID_CROAGUNK, PastoriaCity_Movement_CroagunkLeave
@@ -970,123 +783,405 @@ PastoriaCity_CroagunkScene:
     ReleaseAll
     End
 
-    .balign 4, 0
-PastoriaCity_Movement_CroagunkEnter:
-    WalkNormalNorth 7
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_CroagunkLeave:
-    WalkNormalNorth 5
-    EndMovement
-
-    .balign 4, 0
-PastoriaCity_Movement_PlayerWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-PastoriaCity_GymGuide:
-    NPCMessage PastoriaCity_Text_Imported_045
-    End
-
-PastoriaCity_MewTorchic:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    PlayCry SPECIES_TORCHIC
-    Message PastoriaCity_Text_Imported_046
-    CheckItem ITEM_OLD_GATEAU, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, PastoriaCity_MewTorchic_NoGateau
-    Message PastoriaCity_Text_Imported_047
-    Message PastoriaCity_Text_Imported_052
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, PastoriaCity_MewTorchic_Declined
-    RemoveItem ITEM_OLD_GATEAU, 1, VAR_RESULT
-    PlayCry SPECIES_TORCHIC
-    Message PastoriaCity_Text_Imported_048
-    Message PastoriaCity_Text_Imported_049
-    CloseMessage
-    FadeScreenOut
-    WaitFadeScreen
-    RemoveObject LOCALID_MEW_TORCHIC
-    SetFlag 0x0A1C
-    SetObjectEventPos LOCALID_MEW_PASTORIA, 623, 831
-    AddObject LOCALID_MEW_PASTORIA
-    FadeScreenIn
-    WaitFadeScreen
-    PlayCry SPECIES_MEW
-    Message PastoriaCity_Text_Imported_050
-    WaitCry
-    WaitButton
-    CloseMessage
-    RemoveObject LOCALID_MEW_PASTORIA
-    Message PastoriaCity_Text_Imported_051
-    WaitButton
-    CloseMessage
-    ClearFlag 0x0A1D
-    ReleaseAll
-    End
-
-PastoriaCity_MewTorchic_NoGateau:
+PastoriaCity_Script_0CF7:
     CloseMessage
     ReleaseAll
     End
 
-PastoriaCity_MewTorchic_Declined:
+PastoriaCity_Script_0CFD:
+    GetPlayerDir VAR_RESULT
+    CallIfEq VAR_RESULT, 0, PastoriaCity_Script_0DFF
+    CallIfEq VAR_RESULT, 1, PastoriaCity_Script_0E0B
+    CallIfEq VAR_RESULT, 2, PastoriaCity_Script_0E0B
+    CallIfEq VAR_RESULT, 3, PastoriaCity_Script_0E0B
+    Return
+
+PastoriaCity_GruntMLeaveWest:
+    SetVarFromValue VAR_0x8007, 2
+    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_107C
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_108C
+    WaitMovement
+    GoTo PastoriaCity_RemoveGruntM
+
+PastoriaCity_GruntMLeaveEast:
+    SetVarFromValue VAR_0x8007, 3
+    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMLeaveNorthSouthEast
+    WaitMovement
+    GoTo PastoriaCity_RemoveGruntM
+
+PastoriaCity_GruntMLeaveNorth:
+    SetVarFromValue VAR_0x8007, 0
+    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMLeaveNorthSouthEast
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_10A4
+    WaitMovement
+    GoTo PastoriaCity_RemoveGruntM
+
+PastoriaCity_GruntMLeaveSouth:
+    SetVarFromValue VAR_0x8007, 1
+    ApplyMovement LOCALID_GRUNT_M, PastoriaCity_Movement_GruntMLeaveNorthSouthEast
+    ApplyMovement LOCALID_PLAYER, PastoriaCity_Movement_10AC
+    WaitMovement
+    GoTo PastoriaCity_RemoveGruntM
+
+PastoriaCity_CroagunksWhereItsAt:
+    BufferRivalName 0
+    Message PastoriaCity_Text_CroagunksWhereItsAt
+    GoTo PastoriaCity_Script_0B03
+
+PastoriaCity_Script_0DB3:
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, PastoriaCity_Script_0E27
+    BufferRivalName 0
+    BufferPlayerName 1
+    Message PastoriaCity_Text_YouDidGetTougher
     CloseMessage
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalLeaveAfterBattle
+    WaitMovement
+    RemoveObject LOCALID_RIVAL
+    SetVarFromValue VAR_PASTORIA_CITY_STATE, 2
     ReleaseAll
     End
 
-PastoriaCity_NinjaBoy:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfSet 0x08DC, PastoriaCity_NinjaBoy_Complete
-    Message PastoriaCity_Text_Imported_053
-    CheckPartyHasSpecies VAR_RESULT, SPECIES_CARVANHA
-    GoToIfEq VAR_RESULT, TRUE, PastoriaCity_NinjaBoy_Carvanha
-    CheckPartyHasSpecies VAR_RESULT, SPECIES_SHARPEDO
-    GoToIfEq VAR_RESULT, TRUE, PastoriaCity_NinjaBoy_Sharpedo
-    CheckPartyHasSpecies VAR_RESULT, SPECIES_GYARADOS
-    GoToIfEq VAR_RESULT, TRUE, PastoriaCity_NinjaBoy_Gyarados
-    Message PastoriaCity_Text_Imported_054
-    WaitButton
-    CloseMessage
+PastoriaCity_Script_0DE7:
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWalkToGreatMarsh
+    WaitMovement
+    Return
+
+PastoriaCity_Script_0DF3:
+    ApplyMovement LOCALID_RIVAL, PastoriaCity_Movement_RivalWalkToGreatMarshX611
+    WaitMovement
+    Return
+
+PastoriaCity_Script_0DFF:
+    ApplyMovement LOCALID_MEW_TORCHIC, PastoriaCity_Movement_10E0
+    WaitMovement
+    Return
+
+PastoriaCity_Script_0E0B:
+    ApplyMovement LOCALID_MEW_TORCHIC, PastoriaCity_Movement_10F4
+    WaitMovement
+    Return
+
+PastoriaCity_RemoveGruntM:
+    PlaySE SEQ_SE_DP_KAIDAN2_sseq
+    RemoveObject LOCALID_GRUNT_M
+    SetFlag FLAG_TALKED_TO_PASTORIA_CITY_GRUNT_M
     ReleaseAll
     End
 
-PastoriaCity_NinjaBoy_Carvanha:
+PastoriaCity_Script_0E27:
+    SetFlag FLAG_HIDE_PASTORIA_CITY_RIVAL
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+PastoriaCity_Script_0E31:
     Message PastoriaCity_Text_Imported_055
-    GoTo PastoriaCity_NinjaBoy_ShowJirachi
+    GoTo PastoriaCity_Script_0E4C
 
-PastoriaCity_NinjaBoy_Sharpedo:
+PastoriaCity_Script_0E3A:
     Message PastoriaCity_Text_Imported_056
-    GoTo PastoriaCity_NinjaBoy_ShowJirachi
+    GoTo PastoriaCity_Script_0E4C
 
-PastoriaCity_NinjaBoy_Gyarados:
+PastoriaCity_Script_0E43:
     Message PastoriaCity_Text_Imported_057
+    GoTo PastoriaCity_Script_0E4C
 
-PastoriaCity_NinjaBoy_ShowJirachi:
+PastoriaCity_Script_0E4C:
     Message PastoriaCity_Text_Imported_058
     CloseMessage
     WaitTime 10, VAR_RESULT
-    FadeScreenOut
+    FadeScreen 6, 3, 0, 0x7FFF
     WaitFadeScreen
-    PlayCry SPECIES_JIRACHI
+    PlayCry SPECIES_JIRACHI, 0
     WaitCry
-    FadeScreenIn
+    FadeScreen 6, 3, 1, 0x7FFF
     WaitFadeScreen
     Message PastoriaCity_Text_Imported_060
     WaitButton
     CloseMessage
-    SetFlag 0x08DC
+    SetFlag FLAG_DEFEATED_TRAINER_IDOL_GRACE_REMATCH_3
     ReleaseAll
     End
 
-PastoriaCity_NinjaBoy_Complete:
+PastoriaCity_Script_0E86:
     Message PastoriaCity_Text_Imported_059
     WaitButton
     CloseMessage
     ReleaseAll
     End
+
+    .balign 4, 0
+
+
+PastoriaCity_Movement_RivalEnterForBattle:
+    WalkFastSouth 9
+    WalkOnSpotFastWest
+    EmoteExclamationMark
+    EndMovement
+
+PastoriaCity_Movement_RivalWalkToPlayerForBattle:
+    WalkFastWest 4
+    WalkOnSpotFastWest
+    EndMovement
+
+PastoriaCity_Movement_PlayerFaceRivalForBattle:
+    Delay4 13
+    WalkOnSpotNormalEast
+    EndMovement
+
+PastoriaCity_Movement_RivalWalkWest:
+    WalkNormalWest
+    EndMovement
+
+PastoriaCity_Movement_RivalEnterAfterGym:
+    WalkFastSouth 9
+    WalkFastWest 5
+    EndMovement
+
+PastoriaCity_Movement_PlayerFaceRivalAfterGym:
+    Delay4 11
+    WalkOnSpotNormalEast
+    EndMovement
+
+PastoriaCity_Movement_PlayerMoveAwayForCrasherWake:
+    WalkOnSpotNormalNorth
+    Delay8 2
+    WalkNormalSouth
+    WalkOnSpotNormalNorth
+    EndMovement
+
+PastoriaCity_Movement_0EF0:
+    WalkNormalSouth
+    EndMovement
+
+PastoriaCity_Movement_CrasherWakeTurnToRivalAndPlayer:
+    WalkOnSpotNormalEast
+    Delay8 2
+    WalkOnSpotNormalSouth
+    EndMovement
+
+PastoriaCity_Movement_0F08:
+    EmoteExclamationMark
+    EndMovement
+
+PastoriaCity_Movement_0F10:
+    WalkOnSpotNormalEast
+    EndMovement
+
+PastoriaCity_Movement_0F18:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+PastoriaCity_Movement_0F20:
+    Delay8
+    WalkOnSpotNormalEast
+    EndMovement
+
+PastoriaCity_Movement_RivalMoveAwayForCrasherWake:
+    LockDir
+    WalkFastSouth
+    UnlockDir
+    WalkOnSpotFastEast
+    EndMovement
+
+PastoriaCity_Movement_CrasherWakeLeave:
+    WalkFastEast 6
+    WalkFastNorth 8
+    EndMovement
+
+PastoriaCity_Movement_RivalLeaveAfterGym:
+    WalkFastEast 5
+    WalkFastNorth 8
+    EndMovement
+
+PastoriaCity_Movement_0F58:
+    WalkOnSpotFastSouth
+    EndMovement
+
+PastoriaCity_Movement_0F60:
+    WalkOnSpotFastSouth
+    EndMovement
+
+PastoriaCity_Movement_PlayerWatchGruntMExitGreatMarsh:
+    WalkFastSouth
+    WalkFastEast
+    WalkOnSpotFastSouth
+    EndMovement
+
+PastoriaCity_Movement_GruntMExitGreatMarsh:
+    WalkFastSouth 4
+    EndMovement
+
+PastoriaCity_Movement_0F80:
+    Delay8
+    WalkOnSpotNormalEast
+    EndMovement
+
+PastoriaCity_Movement_RivalWatchGruntMLeave:
+    WalkOnSpotFastEast
+    EndMovement
+
+PastoriaCity_Movement_0F94:
+    Delay8
+    WalkOnSpotNormalEast
+    EndMovement
+
+PastoriaCity_Movement_GruntMLeave:
+    WalkFastEast 12
+    EndMovement
+
+PastoriaCity_Movement_0FA8:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+PastoriaCity_Movement_0FB0:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+PastoriaCity_Movement_0FB8:
+    WalkOnSpotNormalEast
+    EndMovement
+
+PastoriaCity_Movement_0FC0:
+    WalkOnSpotNormalWest
+    EndMovement
+
+PastoriaCity_Movement_0FC8:
+    WalkNormalSouth
+    EndMovement
+
+PastoriaCity_Movement_RivalPushBackPlayer:
+    WalkNormalWest
+    WalkNormalEast
+    WalkOnSpotNormalNorth
+    EndMovement
+
+PastoriaCity_Movement_0FE0:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+PastoriaCity_Movement_0FE8:
+    EmoteExclamationMark
+    EndMovement
+
+PastoriaCity_Movement_0FF0:
+    JumpOnSpotFastEast 4
+    EndMovement
+
+PastoriaCity_Movement_0FF8:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+PastoriaCity_Movement_RivalWalkToPlayerForExplosion:
+    WalkFastNorth 3
+    WalkFastEast
+    EndMovement
+
+PastoriaCity_Movement_PlayerFaceNorth:
+    FaceNorth
+    EndMovement
+
+PastoriaCity_Movement_1014:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+PastoriaCity_Movement_101C:
+    WalkOnSpotFastNorth
+    EndMovement
+
+PastoriaCity_Movement_1024:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+PastoriaCity_Movement_CrasherWakeEnterGreatMarsh:
+    WalkNormalNorth 2
+    EndMovement
+
+PastoriaCity_Movement_PlayerWatchCrasherWakeEnterGreatMarsh:
+    Delay8
+    FaceNorth
+    EndMovement
+
+PastoriaCity_Movement_PlayerWatchGruntMExitGreatMarsh2:
+    Delay8
+    WalkOnSpotNormalSouth
+    EndMovement
+
+PastoriaCity_Movement_RivalWatchGruntMExitGreatMarsh2:
+    Delay8
+    WalkOnSpotFastSouth
+    EndMovement
+
+PastoriaCity_Movement_1058:
+    WalkOnSpotNormalWest
+    EndMovement
+
+PastoriaCity_Movement_1060:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+PastoriaCity_Movement_CroagunkEnter:
+    WalkNormalNorth 7
+    WalkOnSpotNormalWest
+    EndMovement
+
+PastoriaCity_Movement_CroagunkLeave:
+    WalkNormalNorth 5
+    EndMovement
+
+PastoriaCity_Movement_107C:
+    WalkFastSouth
+    WalkFastEast 2
+    WalkOnSpotFastEast
+    EndMovement
+
+PastoriaCity_Movement_108C:
+    WalkOnSpotNormalSouth
+    WalkOnSpotNormalEast
+    EndMovement
+
+PastoriaCity_Movement_GruntMLeaveNorthSouthEast:
+    WalkFastEast 2
+    WalkOnSpotFastEast
+    EndMovement
+
+PastoriaCity_Movement_10A4:
+    WalkOnSpotNormalEast
+    EndMovement
+
+PastoriaCity_Movement_10AC:
+    WalkOnSpotNormalEast
+    EndMovement
+
+PastoriaCity_Movement_RivalLeaveAfterBattle:
+    WalkFastEast 5
+    WalkFastNorth 9
+    EndMovement
+
+PastoriaCity_Movement_RivalWalkToGreatMarsh:
+    WalkFastEast 2
+    WalkFastNorth
+    EndMovement
+
+PastoriaCity_Movement_RivalWalkToGreatMarshX611:
+    WalkFastEast
+    WalkFastNorth
+    WalkFastEast
+    WalkOnSpotFastNorth
+    EndMovement
+
+PastoriaCity_Movement_10E0:
+    WalkFastWest
+    WalkFastSouth 3
+    WalkFastWest
+    WalkOnSpotNormalEast
+    EndMovement
+
+PastoriaCity_Movement_10F4:
+    WalkFastSouth 2
+    WalkFastWest
+    WalkFastSouth
+    WalkFastWest
+    WalkOnSpotNormalEast
+    EndMovement

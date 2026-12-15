@@ -3,7 +3,6 @@
 #include "res/text/bank/special_met_location_names.h"
 #include "res/field/maps/locals/eterna_city.h"
 
-
     ScriptEntry EternaCity_CoordEvent_CynthiaGiveCut
     ScriptEntry EternaCity_GruntM1
     ScriptEntry EternaCity_GruntM2
@@ -36,24 +35,12 @@
     ScriptEntry EternaCity_GardeniaTarget
     ScriptEntryEnd
 
+
 EternaCity_OnTransition:
-    CallIfEq VAR_ETERNA_CITY_STATE, 4, EternaCity_SetCynthiaPositionForGiveEgg
+    CallIfEq VAR_ETERNA_CITY_STATE, 4, EternaCity_Script_0566
     CheckItem ITEM_BICYCLE, 1, VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, TRUE, EternaCity_CheckShouldBlockExits
+    GoToIfEq VAR_MAP_LOCAL_0x00, 1, EternaCity_CheckShouldBlockExits
     End
-
-EternaCity_CheckShouldBlockExits:
-    CheckItem ITEM_EXPLORER_KIT, 1, VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, TRUE, EternaCity_SetVarDontBlockExits
-    End
-
-EternaCity_SetVarDontBlockExits:
-    SetVar VAR_ETERNA_CITY_BLOCK_EXITS_STATE, 0
-    End
-
-EternaCity_SetCynthiaPositionForGiveEgg:
-    SetObjectEventPos LOCALID_CYNTHIA, 307, 541
-    Return
 
 EternaCity_PokemonBreederM:
     NPCMessage EternaCity_Text_GetYourselfABicycle
@@ -67,15 +54,8 @@ EternaCity_PokemonBreederF1:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfSet FLAG_TEAM_GALACTIC_LEFT_ETERNA_BUILDING, EternaCity_WhatWillHappenToGalacticBuilding
+    GoToIfSet FLAG_TEAM_GALACTIC_LEFT_ETERNA_BUILDING, EternaCity_Script_0587
     Message EternaCity_Text_AtmosphereHasGottenCreepy
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-EternaCity_WhatWillHappenToGalacticBuilding:
-    Message EternaCity_Text_WhatWillHappenToGalacticBuilding
     WaitButton
     CloseMessage
     ReleaseAll
@@ -85,280 +65,69 @@ EternaCity_BugCatcher1:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfSet FLAG_TEAM_GALACTIC_LEFT_ETERNA_BUILDING, EternaCity_DoYouUseKickstand
+    GoToIfSet FLAG_TEAM_GALACTIC_LEFT_ETERNA_BUILDING, EternaCity_Script_0592
     Message EternaCity_Text_GalacticTookFavoritePokemon
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-EternaCity_DoYouUseKickstand:
-    Message EternaCity_Text_DoYouUseKickstand
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 EternaCity_MapSignpost:
-    ShowMapSign EternaCity_Text_EternaCityHistoryLiving
+    DrawSignpostInstantMessage EternaCity_Text_EternaCityHistoryLiving, SIGNPOST_TYPE_MAP, 0, 0x800C
+    SetSignpostCommand SIGNPOST_CMD_SCROLL_IN
+    WaitForSignpostDone
+    GetSignpostInput VAR_0x800C
+    CallCommonScript CommonScript_HandleSignpostInput
     End
 
 EternaCity_GymSignpost:
-    ShowScrollingSign EternaCity_Text_SignPokemonGym
+    DrawSignpostTextBox SIGNPOST_TYPE_SCROLLING, 0
+    SetSignpostCommand SIGNPOST_CMD_SCROLL_IN
+    WaitForSignpostDone
+    DrawSignpostScrollingMessage EternaCity_Text_SignPokemonGym, VAR_0x800C
+    CallCommonScript CommonScript_HandleSignpostInput
     End
 
 EternaCity_SignboardRadRickshawsCycleShop:
-    ShowLandmarkSign EternaCity_Text_SignRadRickshawsCycleShop
+    DrawSignpostInstantMessage EternaCity_Text_SignRadRickshawsCycleShop, SIGNPOST_TYPE_LANDMARK, 0, 0x800C
+    SetSignpostCommand SIGNPOST_CMD_SCROLL_IN
+    WaitForSignpostDone
+    GetSignpostInput VAR_0x800C
+    CallCommonScript CommonScript_HandleSignpostInput
     End
 
 EternaCity_SignboardTeamGalacticEternaBuilding:
-    ShowLandmarkSign EternaCity_Text_SignTeamGalacticEternaBuilding
+    DrawSignpostInstantMessage EternaCity_Text_SignTeamGalacticEternaBuilding, SIGNPOST_TYPE_LANDMARK, 0, 0x800C
+    SetSignpostCommand SIGNPOST_CMD_SCROLL_IN
+    WaitForSignpostDone
+    GetSignpostInput VAR_0x800C
+    CallCommonScript CommonScript_HandleSignpostInput
     End
 
 EternaCity_SignboardUndergroundMansHouse:
-    ShowLandmarkSign EternaCity_Text_SignUndergroundMansHouse
+    DrawSignpostInstantMessage EternaCity_Text_SignUndergroundMansHouse, SIGNPOST_TYPE_LANDMARK, 0, 0x800C
+    SetSignpostCommand SIGNPOST_CMD_SCROLL_IN
+    WaitForSignpostDone
+    GetSignpostInput VAR_0x800C
+    CallCommonScript CommonScript_HandleSignpostInput
     End
 
 EternaCity_SignboardEternaCondominiums:
-    ShowLandmarkSign EternaCity_Text_SignEternaCondominiums
+    DrawSignpostInstantMessage EternaCity_Text_SignEternaCondominiums, SIGNPOST_TYPE_LANDMARK, 0, 0x800C
+    SetSignpostCommand SIGNPOST_CMD_SCROLL_IN
+    WaitForSignpostDone
+    GetSignpostInput VAR_0x800C
+    CallCommonScript CommonScript_HandleSignpostInput
     End
 
 EternaCity_CoordEvent_CynthiaGiveCut:
     LockAll
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    GoToIfEq VAR_0x8005, 522, EternaCity_SetCynthiaPositionForGiveCutZ522
-    GoToIfEq VAR_0x8005, 523, EternaCity_SetCynthiaPositionForGiveCutZ523
-    GoToIfEq VAR_0x8005, 524, EternaCity_SetCynthiaPositionForGiveCutZ524
-    GoToIfEq VAR_0x8005, 525, EternaCity_SetCynthiaPositionForGiveCutZ525
+    GetPlayerMapPos 0x8004, 0x8005
+    GoToIfEq VAR_0x8005, 0x020A, EternaCity_Script_059D
+    GoToIfEq VAR_0x8005, 0x020B, EternaCity_SetCynthiaPositionForGiveCutZ523
+    GoToIfEq VAR_0x8005, 0x020C, EternaCity_Script_05D4
+    GoToIfEq VAR_0x8005, 0x020D, EternaCity_SetCynthiaPositionForGiveCutZ525
     End
-
-EternaCity_SetCynthiaPositionForGiveCutZ522:
-    GoToIfEq VAR_0x8004, 304, EternaCity_SetCynthiaPositionForGiveCutX304
-    GoToIfEq VAR_0x8004, 305, EternaCity_SetCynthiaPositionForGiveCutX305
-    GoToIfEq VAR_0x8004, 306, EternaCity_SetCynthiaPositionForGiveCutX306
-    End
-
-EternaCity_SetCynthiaPositionForGiveCutX304:
-    SetObjectEventPos LOCALID_CYNTHIA, 313, 524
-    GoTo EternaCity_CynthiaGiveCut
-    End
-
-EternaCity_SetCynthiaPositionForGiveCutX305:
-    SetObjectEventPos LOCALID_CYNTHIA, 314, 524
-    GoTo EternaCity_CynthiaGiveCut
-    End
-
-EternaCity_SetCynthiaPositionForGiveCutX306:
-    SetObjectEventPos LOCALID_CYNTHIA, 315, 524
-    GoTo EternaCity_CynthiaGiveCut
-    End
-
-EternaCity_SetCynthiaPositionForGiveCutZ523:
-    SetObjectEventPos LOCALID_CYNTHIA, 313, 523
-    GoTo EternaCity_CynthiaGiveCut
-    End
-
-EternaCity_SetCynthiaPositionForGiveCutZ524:
-    SetObjectEventPos LOCALID_CYNTHIA, 313, 524
-    GoTo EternaCity_CynthiaGiveCut
-    End
-
-EternaCity_SetCynthiaPositionForGiveCutZ525:
-    SetObjectEventPos LOCALID_CYNTHIA, 313, 525
-    GoTo EternaCity_CynthiaGiveCut
-    End
-
-EternaCity_CynthiaGiveCut:
-    ClearFlag FLAG_HIDE_ETERNA_CITY_CYNTHIA
-    AddObject LOCALID_CYNTHIA
-    LockObject LOCALID_CYNTHIA
-    CallIfEq VAR_0x8005, 522, EternaCity_EnterCynthiaForGiveCutZ522
-    CallIfNe VAR_0x8005, 522, EternaCity_EnterCynthiaForGiveCutNotZ522
-    BufferPlayerName 0
-    Message EternaCity_Text_OhYouHaveAPokedex
-    CloseMessage
-    CallIfEq VAR_0x8005, 522, EternaCity_CynthiaWalkOnSpotEastNorth
-    CallIfNe VAR_0x8005, 522, EternaCity_CynthiaWalkOnSpotEastWest
-    Message EternaCity_Text_TryUsingThis
-    SetVar VAR_0x8004, ITEM_HM01
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_AddItemQuantity
-    Message EternaCity_Text_CutCanBeUsedInField
-    CloseMessage
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    GoToIfEq VAR_0x8005, 522, EternaCity_CynthiaLeaveAfterCutZ522
-    GoToIfEq VAR_0x8005, 523, EternaCity_CynthiaLeaveAfterCutZ523
-    GoToIfEq VAR_0x8005, 524, EternaCity_CynthiaLeaveAfterCutZ524
-    GoToIfEq VAR_0x8005, 525, EternaCity_CynthiaLeaveAfterCutZ525
-    End
-
-EternaCity_CynthiaLeaveAfterCutZ522:
-    GoToIfEq VAR_0x8004, 304, EternaCity_CynthiaLeaveAfterCutX304
-    GoToIfEq VAR_0x8004, 305, EternaCity_CynthiaLeaveAfterCutX305
-    GoToIfEq VAR_0x8004, 306, EternaCity_CynthiaLeaveAfterCutX306
-    End
-
-EternaCity_EnterCynthiaForGiveCutZ522:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaNoticeAndWalkUpToPlayerZ522
-    WaitMovement
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWalkOnSpotSouth
-    WaitMovement
-    Return
-
-EternaCity_EnterCynthiaForGiveCutNotZ522:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaNoticeAndWalkUpToPlayerNotZ522
-    WaitMovement
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWalkOnSpotEast
-    WaitMovement
-    Return
-
-EternaCity_CynthiaWalkOnSpotEastNorth:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaWalkOnSpotEastNorth
-    WaitMovement
-    Return
-
-EternaCity_CynthiaWalkOnSpotEastWest:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaWalkOnSpotEastWest
-    WaitMovement
-    Return
-
-EternaCity_CynthiaLeaveAfterCutX304:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveAfterCutX304
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWatchCynthiaLeaveAfterCutZ522
-    WaitMovement
-    GoTo EternaCity_CynthiaGiveCutEnd
-    End
-
-EternaCity_CynthiaLeaveAfterCutX305:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveAfterCutX305
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWatchCynthiaLeaveAfterCutZ522
-    WaitMovement
-    GoTo EternaCity_CynthiaGiveCutEnd
-    End
-
-EternaCity_CynthiaLeaveAfterCutX306:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveAfterCutX306
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWatchCynthiaLeaveAfterCutZ522
-    WaitMovement
-    GoTo EternaCity_CynthiaGiveCutEnd
-    End
-
-EternaCity_CynthiaLeaveAfterCutZ523:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveAfterCutZ523
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWatchCynthiaLeaveAfterCutNotZ522
-    WaitMovement
-    GoTo EternaCity_CynthiaGiveCutEnd
-    End
-
-EternaCity_CynthiaLeaveAfterCutZ524:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveAfterCutZ524
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWatchCynthiaLeaveAfterCutNotZ522
-    WaitMovement
-    GoTo EternaCity_CynthiaGiveCutEnd
-    End
-
-EternaCity_CynthiaLeaveAfterCutZ525:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveAfterCutZ525
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWatchCynthiaLeaveAfterCutNotZ522
-    WaitMovement
-    GoTo EternaCity_CynthiaGiveCutEnd
-    End
-
-EternaCity_CynthiaGiveCutEnd:
-    RemoveObject LOCALID_CYNTHIA
-    SetVar VAR_ETERNA_CITY_STATE, 2
-    ReleaseAll
-    End
-
-    .balign 4, 0
-EternaCity_Movement_CynthiaNoticeAndWalkUpToPlayerZ522:
-    WalkNormalWest 4
-    EmoteExclamationMark
-    WalkNormalWest 5
-    WalkNormalNorth
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_CynthiaNoticeAndWalkUpToPlayerNotZ522:
-    WalkNormalWest 4
-    EmoteExclamationMark
-    WalkNormalWest 4
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_CynthiaWalkOnSpotEastNorth:
-    WalkOnSpotNormalEast
-    Delay8 2
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_CynthiaWalkOnSpotEastWest:
-    WalkOnSpotNormalEast
-    Delay8 2
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_CynthiaLeaveAfterCutX304:
-    WalkNormalWest 5
-    WalkNormalSouth 10
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_CynthiaLeaveAfterCutX305:
-    WalkNormalWest 6
-    WalkNormalSouth 10
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_CynthiaLeaveAfterCutX306:
-    WalkNormalWest 7
-    WalkNormalSouth 10
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_CynthiaLeaveAfterCutZ523:
-    WalkNormalSouth
-    WalkNormalWest 6
-    WalkNormalSouth 10
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_CynthiaLeaveAfterCutZ524:
-    WalkNormalSouth
-    WalkNormalWest 6
-    WalkNormalSouth 10
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_CynthiaLeaveAfterCutZ525:
-    WalkNormalNorth
-    WalkNormalWest 6
-    WalkNormalSouth 11
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerWalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerWatchCynthiaLeaveAfterCutZ522:
-    Delay8
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerWatchCynthiaLeaveAfterCutNotZ522:
-    Delay8 2
-    WalkOnSpotNormalWest
-    EndMovement
 
 EternaCity_GruntM1:
     NPCMessage EternaCity_Text_StayAwayFromStatue
@@ -385,7 +154,12 @@ EternaCity_NinjaBoy:
     End
 
 EternaCity_Statue:
-    EventMessage EternaCity_Text_ItsEternaCitysPokemonStatue
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    Message EternaCity_Text_ItsEternaCitysPokemonStatue
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 EternaCity_PokemonBreederF2:
@@ -393,163 +167,35 @@ EternaCity_PokemonBreederF2:
     NPCMessage EternaCity_Text_YouDontHaveExplorerKit
     End
 
-EternaCity_GoingUndergroundIsABlast:
-    NPCMessage EternaCity_Text_GoingUndergroundIsABlast
-    End
-
 EternaCity_CoordEvent_BlockExitSouth:
     LockAll
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8004, 303, EternaCity_PokemonBreederFBlockExitSouthX303
-    CallIfEq VAR_0x8004, 304, EternaCity_PokemonBreederFBlockExitSouthX304
-    CallIfEq VAR_0x8004, 305, EternaCity_PokemonBreederFBlockExitSouthX305
-    CallIfEq VAR_0x8004, 306, EternaCity_PokemonBreederFBlockExitSouthX306
-    CallIfEq VAR_0x8004, 307, EternaCity_PokemonBreederFBlockExitSouthX307
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWalkOnSpotWestToFacePokemonBreederF
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8004, 0x012F, EternaCity_Script_0603
+    CallIfEq VAR_0x8004, 0x0130, EternaCity_Script_060F
+    CallIfEq VAR_0x8004, 0x0131, EternaCity_Script_061B
+    CallIfEq VAR_0x8004, 0x0132, EternaCity_Script_0627
+    CallIfEq VAR_0x8004, 0x0133, EternaCity_Script_0633
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_0D70
     WaitMovement
     Message EternaCity_Text_YouDontHaveExplorerKit_ArrowPrompt
     CloseMessage
-    CallIfEq VAR_0x8004, 303, EternaCity_PokemonBreederFMoveBackX303
-    CallIfEq VAR_0x8004, 304, EternaCity_PokemonBreederFMoveBackX304
-    CallIfEq VAR_0x8004, 305, EternaCity_PokemonBreederFMoveBackX305
-    CallIfEq VAR_0x8004, 306, EternaCity_PokemonBreederFMoveBackX306
-    CallIfEq VAR_0x8004, 307, EternaCity_PokemonBreederFMoveBackX307
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWalkNorth
+    CallIfEq VAR_0x8004, 0x012F, EternaCity_Script_063F
+    CallIfEq VAR_0x8004, 0x0130, EternaCity_Script_0641
+    CallIfEq VAR_0x8004, 0x0131, EternaCity_Script_064D
+    CallIfEq VAR_0x8004, 0x0132, EternaCity_Script_0659
+    CallIfEq VAR_0x8004, 0x0133, EternaCity_Script_0665
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_0D78
     WaitMovement
     ReleaseAll
     End
-
-EternaCity_PokemonBreederFBlockExitSouthX303:
-    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFBlockExitSouthX303
-    WaitMovement
-    Return
-
-EternaCity_PokemonBreederFBlockExitSouthX304:
-    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFBlockExitSouthX304
-    WaitMovement
-    Return
-
-EternaCity_PokemonBreederFBlockExitSouthX305:
-    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFBlockExitSouthX305
-    WaitMovement
-    Return
-
-EternaCity_PokemonBreederFBlockExitSouthX306:
-    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFBlockExitSouthX306
-    WaitMovement
-    Return
-
-EternaCity_PokemonBreederFBlockExitSouthX307:
-    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFBlockExitSouthX307
-    WaitMovement
-    Return
-
-EternaCity_PokemonBreederFMoveBackX303:
-    Return
-
-EternaCity_PokemonBreederFMoveBackX304:
-    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFMoveBackX304
-    WaitMovement
-    Return
-
-EternaCity_PokemonBreederFMoveBackX305:
-    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFMoveBackX305
-    WaitMovement
-    Return
-
-EternaCity_PokemonBreederFMoveBackX306:
-    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFMoveBackX306
-    WaitMovement
-    Return
-
-EternaCity_PokemonBreederFMoveBackX307:
-    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFMoveBackX307
-    WaitMovement
-    Return
-
-    .balign 4, 0
-EternaCity_Movement_PokemonBreederFBlockExitSouthX303:
-    WalkOnSpotFastEast
-    EmoteExclamationMark
-    Delay4
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PokemonBreederFBlockExitSouthX304:
-    WalkOnSpotFastEast
-    EmoteExclamationMark
-    Delay4
-    WalkNormalEast
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PokemonBreederFBlockExitSouthX305:
-    WalkOnSpotFastEast
-    EmoteExclamationMark
-    Delay4
-    WalkNormalEast 2
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PokemonBreederFBlockExitSouthX306:
-    WalkOnSpotFastEast
-    EmoteExclamationMark
-    Delay4
-    WalkNormalEast 3
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PokemonBreederFBlockExitSouthX307:
-    WalkOnSpotFastEast
-    EmoteExclamationMark
-    Delay4
-    WalkNormalEast 4
-    EndMovement
-
-EternaCity_Movement_Unused:
-    WalkOnSpotFastEast
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PokemonBreederFMoveBackX304:
-    WalkNormalWest
-    WalkOnSpotFastEast
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PokemonBreederFMoveBackX305:
-    WalkNormalWest 2
-    WalkOnSpotFastEast
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PokemonBreederFMoveBackX306:
-    WalkNormalWest 3
-    WalkOnSpotFastEast
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PokemonBreederFMoveBackX307:
-    WalkNormalWest 4
-    WalkOnSpotFastEast
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerWalkOnSpotWestToFacePokemonBreederF:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerWalkNorth:
-    WalkNormalNorth
-    EndMovement
 
 EternaCity_BugCatcher2:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
     GoToIfUnset FLAG_RECEIVED_BICYCLE, EternaCity_FeelsGreatRidingABike
-    GoToIfGe VAR_ROUTE_207_COUNTERPART_TRIGGER_STATE, 1, EternaCity_FeelsGreatRidingABike
+    CompareVarToValue VAR_ROUTE_207_COUNTERPART_TRIGGER_STATE, 1
+    GoToIf 4, EternaCity_FeelsGreatRidingABike
     Message EternaCity_Text_YouGotABicycle
     WaitButton
     CloseMessage
@@ -557,6 +203,202 @@ EternaCity_BugCatcher2:
     WaitMovement
     ReleaseAll
     End
+
+EternaCity_CoordEvent_BlockExitWest:
+    LockAll
+    GetPlayerMapPos 0x8004, 0x8005
+    CallIfEq VAR_0x8005, 0x0214, EternaCity_Script_0686
+    CallIfEq VAR_0x8005, 0x0215, EternaCity_Script_0692
+    CallIfEq VAR_0x8005, 0x0216, EternaCity_Script_069E
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerFaceNorth
+    WaitMovement
+    Message EternaCity_Text_YouGotABicycle_ArrowPrompt
+    CloseMessage
+    CallIfEq VAR_0x8005, 0x0214, EternaCity_Script_06AA
+    CallIfEq VAR_0x8005, 0x0215, EternaCity_Script_06BE
+    CallIfEq VAR_0x8005, 0x0216, EternaCity_Script_06D2
+    ReleaseAll
+    End
+
+EternaCity_Gardenia:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckPartyHasSpecies VAR_0x800C, SPECIES_SNOVER
+    GoToIfEq VAR_0x800C, 0, EternaCity_Script_06E6
+    BufferRivalName 0
+    ApplyMovement LOCALID_GARDENIA, EternaCity_Movement_0D90
+    WaitMovement
+    Message EternaCity_Text_ImThisTownsGymLeader
+    CloseMessage
+    ApplyMovement LOCALID_GARDENIA, EternaCity_Movement_0D98
+    WaitMovement
+    LoadDoorAnimation 9, 17, 24, 18, 77
+    PlayDoorOpenAnimation 77
+    WaitForAnimation 77
+    ApplyMovement LOCALID_GARDENIA, EternaCity_Movement_0DA0
+    WaitMovement
+    RemoveObject LOCALID_GARDENIA
+    PlayDoorCloseAnimation 77
+    WaitForAnimation 77
+    UnloadAnimation 77
+    ReleaseAll
+    End
+
+EternaCity_CoordEvent_Rival:
+    LockAll
+    ScrCmd_32D
+    ScrCmd_331
+    SetObjectEventPos LOCALID_RIVAL, 0x012B, 0x0215
+    ClearFlag FLAG_HIDE_ETERNA_CITY_RIVAL
+    AddObject 33
+    LockObject LOCALID_RIVAL
+    GetPlayerMapPos 0x8004, 0x8005
+    GoToIfEq VAR_0x8005, 0x020B, EternaCity_Script_0700
+    GoToIfEq VAR_0x8005, 0x020C, EternaCity_Script_0718
+    GoToIfEq VAR_0x8005, 0x020D, EternaCity_Script_0730
+    End
+
+EternaCity_CoordEvent_CynthiaTryGiveEgg:
+    LockAll
+    SetObjectEventDir LOCALID_CYNTHIA, DIR_EAST
+    SetObjectEventMovementType LOCALID_CYNTHIA, MOVEMENT_TYPE_LOOK_EAST
+    GetPlayerMapPos 0x8004, 0x8005
+    GoToIfEq VAR_0x8005, 0x021C, EternaCity_SetCynthiaPositionForGiveEggZ540
+    GoToIfEq VAR_0x8005, 0x021D, EternaCity_SetCynthiaPositionForGiveEggZ541
+    GoToIfEq VAR_0x8005, 0x021E, EternaCity_SetCynthiaPositionForGiveEggZ542
+    GoToIfEq VAR_0x8005, 0x021F, EternaCity_SetCynthiaPositionForGiveEggZ543
+    GoToIfEq VAR_0x8005, 0x0220, EternaCity_SetCynthiaPositionForGiveEggZ544
+    GoToIfEq VAR_0x8005, 0x0221, EternaCity_SetCynthiaPositionForGiveEggZ545
+    End
+
+EternaCity_Cynthia:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfEq VAR_ETERNA_CITY_STATE, 4, EternaCity_Script_07C0
+    ReleaseAll
+    End
+
+EternaCity_CoordEvent_CynthiaBlockBikeShop:
+    LockAll
+    GetPlayerMapPos 0x8004, 0x8005
+    GoToIfEq VAR_0x8005, 0x021C, EternaCity_Script_0825
+    GoToIfEq VAR_0x8005, 0x021D, EternaCity_Script_0835
+    GoToIfEq VAR_0x8005, 0x021E, EternaCity_Script_0845
+    GoToIfEq VAR_0x8005, 0x021F, EternaCity_Script_0855
+    GoToIfEq VAR_0x8005, 0x0220, EternaCity_Script_0865
+    GoToIfEq VAR_0x8005, 0x0221, EternaCity_Script_0875
+    End
+
+EternaCity_GruntM4:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckBadgeAcquired BADGE_ID_FOREST, VAR_0x800C
+    GoToIfEq VAR_0x800C, 1, EternaCity_Script_0885
+    Message EternaCity_Text_Imported_043
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCity_GardeniaTarget:
+    NPCMessage EternaCity_Text_Imported_048
+    End
+
+EternaCity_Script_0566:
+    SetObjectEventPos LOCALID_CYNTHIA, 0x0133, 0x021D
+    Return
+
+EternaCity_CheckShouldBlockExits:
+    CheckItem ITEM_EXPLORER_KIT, 1, VAR_MAP_LOCAL_0x00
+    GoToIfEq VAR_MAP_LOCAL_0x00, 1, EternaCity_Script_08D4
+    End
+
+EternaCity_Script_0587:
+    Message EternaCity_Text_WhatWillHappenToGalacticBuilding
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCity_Script_0592:
+    Message EternaCity_Text_DoYouUseKickstand
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCity_Script_059D:
+    GoToIfEq VAR_0x8004, 0x0130, EternaCity_Script_08DC
+    GoToIfEq VAR_0x8004, 0x0131, EternaCity_SetCynthiaPositionForGiveCutX305
+    GoToIfEq VAR_0x8004, 0x0132, EternaCity_SetCynthiaPositionForGiveCutX306
+    End
+
+EternaCity_SetCynthiaPositionForGiveCutZ523:
+    SetObjectEventPos LOCALID_CYNTHIA, 0x0139, 0x020B
+    GoTo EternaCity_Script_0906
+
+EternaCity_Script_05D4:
+    SetObjectEventPos LOCALID_CYNTHIA, 0x0139, 0x020C
+    GoTo EternaCity_Script_0906
+
+EternaCity_SetCynthiaPositionForGiveCutZ525:
+    SetObjectEventPos LOCALID_CYNTHIA, 0x0139, 0x020D
+    GoTo EternaCity_Script_0906
+
+EternaCity_GoingUndergroundIsABlast:
+    NPCMessage EternaCity_Text_GoingUndergroundIsABlast
+    End
+
+EternaCity_Script_0603:
+    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFBlockExitSouthX303
+    WaitMovement
+    Return
+
+EternaCity_Script_060F:
+    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFBlockExitSouthX304
+    WaitMovement
+    Return
+
+EternaCity_Script_061B:
+    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFBlockExitSouthX305
+    WaitMovement
+    Return
+
+EternaCity_Script_0627:
+    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFBlockExitSouthX306
+    WaitMovement
+    Return
+
+EternaCity_Script_0633:
+    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFBlockExitSouthX307
+    WaitMovement
+    Return
+
+EternaCity_Script_063F:
+    Return
+
+EternaCity_Script_0641:
+    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFMoveBackX304
+    WaitMovement
+    Return
+
+EternaCity_Script_064D:
+    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFMoveBackX305
+    WaitMovement
+    Return
+
+EternaCity_Script_0659:
+    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFMoveBackX306
+    WaitMovement
+    Return
+
+EternaCity_Script_0665:
+    ApplyMovement LOCALID_POKEMON_BREEDER_F_2, EternaCity_Movement_PokemonBreederFMoveBackX307
+    WaitMovement
+    Return
 
 EternaCity_FeelsGreatRidingABike:
     Message EternaCity_Text_FeelsGreatRidingABike
@@ -567,179 +409,210 @@ EternaCity_FeelsGreatRidingABike:
     ReleaseAll
     End
 
-EternaCity_CoordEvent_BlockExitWest:
-    LockAll
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    CallIfEq VAR_0x8005, 532, EternaCity_BugCatcher2BlockExitWestZ532
-    CallIfEq VAR_0x8005, 533, EternaCity_BugCatcher2BlockExitWestZ533
-    CallIfEq VAR_0x8005, 534, EternaCity_BugCatcher2BlockExitWestZ534
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerFaceNorth
-    WaitMovement
-    Message EternaCity_Text_YouGotABicycle_ArrowPrompt
-    CloseMessage
-    CallIfEq VAR_0x8005, 532, EternaCity_PushBackPlayerZ532
-    CallIfEq VAR_0x8005, 533, EternaCity_PushBackPlayerZ533
-    CallIfEq VAR_0x8005, 534, EternaCity_PushBackPlayerZ534
-    ReleaseAll
-    End
-
-EternaCity_BugCatcher2BlockExitWestZ532:
+EternaCity_Script_0686:
     ApplyMovement LOCALID_BUG_CATCHER_2, EternaCity_Movement_BugCatcher2BlockExitWestZ532
     WaitMovement
     Return
 
-EternaCity_BugCatcher2BlockExitWestZ533:
+EternaCity_Script_0692:
     ApplyMovement LOCALID_BUG_CATCHER_2, EternaCity_Movement_BugCatcher2BlockExitWestZ533
     WaitMovement
     Return
 
-EternaCity_BugCatcher2BlockExitWestZ534:
+EternaCity_Script_069E:
     ApplyMovement LOCALID_BUG_CATCHER_2, EternaCity_Movement_BugCatcher2BlockExitWestZ534
     WaitMovement
     Return
 
-EternaCity_PushBackPlayerZ532:
+EternaCity_Script_06AA:
     ApplyMovement LOCALID_BUG_CATCHER_2, EternaCity_Movement_BugCatcher2PushPlayerAndMoveBackZ532
     ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerGetPushedBack
     WaitMovement
     Return
 
-EternaCity_PushBackPlayerZ533:
+EternaCity_Script_06BE:
     ApplyMovement LOCALID_BUG_CATCHER_2, EternaCity_Movement_BugCatcher2PushPlayerAndMoveBackZ533
     ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerGetPushedBack
     WaitMovement
     Return
 
-EternaCity_PushBackPlayerZ534:
+EternaCity_Script_06D2:
     ApplyMovement LOCALID_BUG_CATCHER_2, EternaCity_Movement_BugCatcher2PushPlayerAndMoveBackZ534
     ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerGetPushedBack
     WaitMovement
     Return
 
-    .balign 4, 0
-EternaCity_Movement_PlayerGetPushedBack:
-    WalkNormalEast
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerFaceNorth:
-    FaceNorth
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_BugCatcher2FaceSouth:
-    FaceSouth
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_BugCatcher2BlockExitWestZ532:
-    FaceSouth
-    EmoteExclamationMark
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_BugCatcher2BlockExitWestZ533:
-    FaceSouth
-    EmoteExclamationMark
-    WalkNormalSouth
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_BugCatcher2BlockExitWestZ534:
-    FaceSouth
-    EmoteExclamationMark
-    WalkNormalSouth 2
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_BugCatcher2PushPlayerAndMoveBackZ532:
-    WalkNormalSouth
-    WalkNormalNorth
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_BugCatcher2PushPlayerAndMoveBackZ533:
-    WalkNormalSouth
-    WalkNormalNorth 2
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_BugCatcher2PushPlayerAndMoveBackZ534:
-    WalkNormalSouth
-    WalkNormalNorth 3
-    WalkOnSpotNormalSouth
-    EndMovement
-
-EternaCity_Gardenia:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    BufferRivalName 0
-    Message EternaCity_Text_ImThisTownsGymLeader
+EternaCity_Script_06E6:
+    GoToIfSet FLAG_DEFEATED_TRAINER_RIVAL_ROUTE_201_CHIMCHAR, EternaCity_Script_09A2
+    Message EternaCity_Text_Imported_046
+    SetFlag FLAG_DEFEATED_TRAINER_RIVAL_ROUTE_201_CHIMCHAR
+    WaitButton
     CloseMessage
-    ApplyMovement LOCALID_GARDENIA, EternaCity_Movement_GardeniaWalkOnSpotNorth
-    WaitMovement
-    LoadDoorAnimation 9, 17, 24, 18, ANIMATION_TAG_DOOR_1
-    PlayDoorOpenAnimation ANIMATION_TAG_DOOR_1
-    WaitForAnimation ANIMATION_TAG_DOOR_1
-    ApplyMovement LOCALID_GARDENIA, EternaCity_Movement_GardeniaEnterGym
-    WaitMovement
-    RemoveObject LOCALID_GARDENIA
-    PlayDoorCloseAnimation ANIMATION_TAG_DOOR_1
-    WaitForAnimation ANIMATION_TAG_DOOR_1
-    UnloadAnimation ANIMATION_TAG_DOOR_1
     ReleaseAll
     End
 
-    .balign 4, 0
-EternaCity_Movement_GardeniaWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_GardeniaEnterGym:
-    WalkNormalNorth
-    EndMovement
-
-EternaCity_CoordEvent_Rival:
-    LockAll
-    ScrCmd_32D
-    ScrCmd_331
-    SetObjectEventPos LOCALID_RIVAL, 299, 533
-    ClearFlag FLAG_HIDE_ETERNA_CITY_RIVAL
-    AddObject LOCALID_RIVAL
-    LockObject LOCALID_RIVAL
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    GoToIfEq VAR_0x8005, 523, EternaCity_RivalRunIntoPlayerZ523
-    GoToIfEq VAR_0x8005, 524, EternaCity_RivalRunIntoPlayerZ524
-    GoToIfEq VAR_0x8005, 525, EternaCity_RivalRunIntoPlayerZ525
-    End
-
-EternaCity_RivalRunIntoPlayerZ523:
+EternaCity_Script_0700:
     ApplyMovement LOCALID_RIVAL, EternaCity_Movement_RivalRunIntoPlayerZ523
     ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerGetPushedByRivalZ523
     WaitMovement
-    GoTo EternaCity_YouCameToSeeStatue
-    End
+    GoTo EternaCity_Script_09AD
 
-EternaCity_RivalRunIntoPlayerZ524:
+EternaCity_Script_0718:
     ApplyMovement LOCALID_RIVAL, EternaCity_Movement_RivalRunIntoPlayerZ524
     ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerGetPushedByRivalZ524
     WaitMovement
-    GoTo EternaCity_YouCameToSeeStatue
-    End
+    GoTo EternaCity_Script_09AD
 
-EternaCity_RivalRunIntoPlayerZ525:
+EternaCity_Script_0730:
     ApplyMovement LOCALID_RIVAL, EternaCity_Movement_RivalRunIntoPlayerZ525
     ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerGetPushedByRivalZ525
     WaitMovement
-    GoTo EternaCity_YouCameToSeeStatue
+    GoTo EternaCity_Script_09AD
+
+EternaCity_SetCynthiaPositionForGiveEggZ540:
+    SetObjectEventPos LOCALID_CYNTHIA, 0x0130, 0x0224
+    Call EternaCity_ShowCynthia
+    GoTo EternaCity_Script_0A02
+
+EternaCity_SetCynthiaPositionForGiveEggZ541:
+    SetObjectEventPos LOCALID_CYNTHIA, 0x0130, 0x0225
+    Call EternaCity_ShowCynthia
+    GoTo EternaCity_Script_0A02
+
+EternaCity_SetCynthiaPositionForGiveEggZ542:
+    SetObjectEventPos LOCALID_CYNTHIA, 0x0130, 0x0226
+    Call EternaCity_ShowCynthia
+    GoTo EternaCity_Script_0A02
+
+EternaCity_SetCynthiaPositionForGiveEggZ543:
+    SetObjectEventPos LOCALID_CYNTHIA, 0x0130, 0x0227
+    Call EternaCity_ShowCynthia
+    GoTo EternaCity_Script_0A02
+
+EternaCity_SetCynthiaPositionForGiveEggZ544:
+    SetObjectEventPos LOCALID_CYNTHIA, 0x0130, 0x0228
+    Call EternaCity_ShowCynthia
+    GoTo EternaCity_Script_0A02
+
+EternaCity_SetCynthiaPositionForGiveEggZ545:
+    SetObjectEventPos LOCALID_CYNTHIA, 0x0130, 0x0229
+    Call EternaCity_ShowCynthia
+    GoTo EternaCity_Script_0A02
+
+EternaCity_Script_07C0:
+    Message EternaCity_Text_WillYouAcceptThisEgg
+    ShowYesNoMenu VAR_0x800C
+    GoToIfEq VAR_0x800C, 1, EternaCity_Script_0A55
+    GetPartyCount VAR_0x800C
+    CompareVarToValue VAR_0x800C, 6
+    GoToIf 4, EternaCity_Script_0A61
+    Call EternaCity_GiveTogepiEgg
+    GetPlayerDir VAR_0x800C
+    GoToIfEq VAR_0x800C, 0, EternaCity_Script_0A89
+    GoToIfEq VAR_0x800C, 1, EternaCity_Script_0AA1
+    GoToIfEq VAR_0x800C, 2, EternaCity_Script_0AB9
+    GoToIfEq VAR_0x800C, 3, EternaCity_Script_0AC9
     End
 
-EternaCity_YouCameToSeeStatue:
+EternaCity_Script_0825:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_0F24
+    WaitMovement
+    GoTo EternaCity_DontLeaveWithoutEgg
+
+EternaCity_Script_0835:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_0F24
+    WaitMovement
+    GoTo EternaCity_DontLeaveWithoutEgg
+
+EternaCity_Script_0845:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_0F24
+    WaitMovement
+    GoTo EternaCity_DontLeaveWithoutEgg
+
+EternaCity_Script_0855:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_0F24
+    WaitMovement
+    GoTo EternaCity_DontLeaveWithoutEgg
+
+EternaCity_Script_0865:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_0F24
+    WaitMovement
+    GoTo EternaCity_DontLeaveWithoutEgg
+
+EternaCity_Script_0875:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_0F24
+    WaitMovement
+    GoTo EternaCity_DontLeaveWithoutEgg
+
+EternaCity_Script_0885:
+    Message EternaCity_Text_Imported_044
+    CloseMessage
+    StartTrainerBattle 0x03AB, 0
+    CheckWonBattle VAR_0x800C
+    GoToIfEq VAR_0x800C, 0, EternaCity_Script_0AF4
+    ApplyMovement LOCALID_GRUNT_M_4, EternaCity_Movement_PlayerFaceNorth
+    WaitMovement
+    Message EternaCity_Text_Imported_045
+    CloseMessage
+    FadeScreen 6, 1, 0, 0
+    WaitFadeScreen
+    RemoveObject LOCALID_GRUNT_M_4
+    SetFlag FLAG_UNK_0x0A28
+    FadeScreen 6, 1, 1, 0
+    WaitFadeScreen
+    ReleaseAll
+    End
+
+EternaCity_Script_08D4:
+    SetVarFromValue VAR_ETERNA_CITY_BLOCK_EXITS_STATE, 0
+    End
+
+EternaCity_Script_08DC:
+    SetObjectEventPos LOCALID_CYNTHIA, 0x0139, 0x020C
+    GoTo EternaCity_Script_0906
+
+EternaCity_SetCynthiaPositionForGiveCutX305:
+    SetObjectEventPos LOCALID_CYNTHIA, 0x013A, 0x020C
+    GoTo EternaCity_Script_0906
+
+EternaCity_SetCynthiaPositionForGiveCutX306:
+    SetObjectEventPos LOCALID_CYNTHIA, 0x013B, 0x020C
+    GoTo EternaCity_Script_0906
+
+EternaCity_Script_0906:
+    ClearFlag FLAG_HIDE_ETERNA_CITY_CYNTHIA
+    AddObject 12
+    LockObject LOCALID_CYNTHIA
+    CallIfEq VAR_0x8005, 0x020A, EternaCity_Script_0AFA
+    CompareVarToValue VAR_0x8005, 0x020A
+    CallIf 5, EternaCity_Script_0B10
+    BufferPlayerName 0
+    Message EternaCity_Text_OhYouHaveAPokedex
+    CloseMessage
+    CallIfEq VAR_0x8005, 0x020A, EternaCity_Script_0B26
+    CompareVarToValue VAR_0x8005, 0x020A
+    CallIf 5, EternaCity_Script_0B32
+    Message EternaCity_Text_TryUsingThis
+    SetVarFromValue VAR_0x8004, 0x01A4
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    Message EternaCity_Text_CutCanBeUsedInField
+    CloseMessage
+    GetPlayerMapPos 0x8004, 0x8005
+    GoToIfEq VAR_0x8005, 0x020A, EternaCity_Script_0B3E
+    GoToIfEq VAR_0x8005, 0x020B, EternaCity_Script_0B67
+    GoToIfEq VAR_0x8005, 0x020C, EternaCity_Script_0B7F
+    GoToIfEq VAR_0x8005, 0x020D, EternaCity_Script_0B97
+    End
+
+EternaCity_Script_09A2:
+    Message EternaCity_Text_Imported_047
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+EternaCity_Script_09AD:
     PlaySE SEQ_SE_DP_WALL_HIT2_sseq
     Message EternaCity_Text_BigThud
     CloseMessage
@@ -748,57 +621,237 @@ EternaCity_YouCameToSeeStatue:
     BufferPlayerName 1
     Message EternaCity_Text_YouCameToSeeStatue
     CloseMessage
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    GoToIfEq VAR_0x8005, 523, EternaCity_WalkToStatueZ523
-    GoToIfEq VAR_0x8005, 524, EternaCity_WalkToStatueZ524
-    GoToIfEq VAR_0x8005, 525, EternaCity_WalkToStatueZ525
+    GetPlayerMapPos 0x8004, 0x8005
+    GoToIfEq VAR_0x8005, 0x020B, EternaCity_Script_0BAF
+    GoToIfEq VAR_0x8005, 0x020C, EternaCity_Script_0BD9
+    GoToIfEq VAR_0x8005, 0x020D, EternaCity_Script_0C03
     End
 
-EternaCity_WalkToStatueZ523:
+EternaCity_ShowCynthia:
+    ClearFlag FLAG_HIDE_ETERNA_CITY_CYNTHIA
+    AddObject 12
+    LockObject LOCALID_CYNTHIA
+    Return
+
+EternaCity_Script_0A02:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaNoticeAndWalkUpToPlayer
+    WaitMovement
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_0F44
+    WaitMovement
+    Message EternaCity_Text_WillYouAcceptEgg
+    ShowYesNoMenu VAR_0x800C
+    GoToIfEq VAR_0x800C, 1, EternaCity_Script_0C2D
+    GetPartyCount VAR_0x800C
+    CompareVarToValue VAR_0x800C, 6
+    GoToIf 4, EternaCity_Script_0C39
+    Call EternaCity_GiveTogepiEgg
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_0F4C
+    WaitMovement
+    RemoveObject LOCALID_CYNTHIA
+    GoTo EternaCity_Script_0C45
+
+EternaCity_Script_0A55:
+    Call EternaCity_DontFeelObligated
+    GoTo EternaCity_Script_0C58
+
+EternaCity_Script_0A61:
+    Call EternaCity_NoRoomForEgg
+    GoTo EternaCity_Script_0C58
+
+EternaCity_GiveTogepiEgg:
+    PlayFanfare SEQ_FANFA4_sseq
+    WaitFanfare
+    Message EternaCity_Text_ThatsWonderful
+    Message EternaCity_Text_KeepEggInYourParty
+    CloseMessage
+    GiveEgg SPECIES_TOGEPI, 11
+    SetVarFromValue VAR_ETERNA_CITY_STATE, 5
+    Return
+
+EternaCity_Script_0A89:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_0F58
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_0F64
+    WaitMovement
+    GoTo EternaCity_Script_0C6B
+
+EternaCity_Script_0AA1:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_0F58
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_0F64
+    WaitMovement
+    GoTo EternaCity_Script_0C6B
+
+EternaCity_Script_0AB9:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_0F58
+    WaitMovement
+    GoTo EternaCity_Script_0C6B
+
+EternaCity_Script_0AC9:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveNorthSouthEast
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWatchCynthiaLeaveEast
+    WaitMovement
+    GoTo EternaCity_Script_0C6B
+
+EternaCity_DontLeaveWithoutEgg:
+    Message EternaCity_Text_DontLeaveWithoutEgg
+    CloseMessage
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWalkNormalWest
+    WaitMovement
+    ReleaseAll
+    End
+
+EternaCity_Script_0AF4:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+EternaCity_Script_0AFA:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaNoticeAndWalkUpToPlayerZ522
+    WaitMovement
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWalkOnSpotSouth
+    WaitMovement
+    Return
+
+EternaCity_Script_0B10:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaNoticeAndWalkUpToPlayerNotZ522
+    WaitMovement
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_0FC4
+    WaitMovement
+    Return
+
+EternaCity_Script_0B26:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaWalkOnSpotEastNorth
+    WaitMovement
+    Return
+
+EternaCity_Script_0B32:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaWalkOnSpotEastWest
+    WaitMovement
+    Return
+
+EternaCity_Script_0B3E:
+    GoToIfEq VAR_0x8004, 0x0130, EternaCity_Script_0C75
+    GoToIfEq VAR_0x8004, 0x0131, EternaCity_Script_0C8D
+    GoToIfEq VAR_0x8004, 0x0132, EternaCity_Script_0CA5
+    End
+
+EternaCity_Script_0B67:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_0FEC
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWatchCynthiaLeaveAfterCutNotZ522
+    WaitMovement
+    GoTo EternaCity_CynthiaGiveCutEnd
+
+EternaCity_Script_0B7F:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_1008
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWatchCynthiaLeaveAfterCutNotZ522
+    WaitMovement
+    GoTo EternaCity_CynthiaGiveCutEnd
+
+EternaCity_Script_0B97:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveAfterCutZ525
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWatchCynthiaLeaveAfterCutNotZ522
+    WaitMovement
+    GoTo EternaCity_CynthiaGiveCutEnd
+
+EternaCity_Script_0BAF:
     ApplyMovement LOCALID_RIVAL, EternaCity_Movement_RivalWalkInFrontOfPlayerZ523
     ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerFaceRivalZ523
     WaitMovement
     ApplyMovement LOCALID_RIVAL, EternaCity_Movement_RivalWalkToStatueZ523Or525
     ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWalkToStatueZ523
     WaitMovement
-    GoTo EternaCity_Cyrus
-    End
+    GoTo EternaCity_Script_0CCB
 
-EternaCity_WalkToStatueZ524:
+EternaCity_Script_0BD9:
     ApplyMovement LOCALID_RIVAL, EternaCity_Movement_RivalWalkInFrontOfPlayerZ524
     ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerFaceRivalZ524
     WaitMovement
     ApplyMovement LOCALID_RIVAL, EternaCity_Movement_RivalWalkToStatueZ524
     ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWalkToStatueZ524
     WaitMovement
-    GoTo EternaCity_Cyrus
-    End
+    GoTo EternaCity_Script_0CCB
 
-EternaCity_WalkToStatueZ525:
+EternaCity_Script_0C03:
     ApplyMovement LOCALID_RIVAL, EternaCity_Movement_RivalWalkInFrontOfPlayerZ525
     ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerFaceRivalZ525
     WaitMovement
     ApplyMovement LOCALID_RIVAL, EternaCity_Movement_RivalWalkToStatueZ523Or525
     ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWalkToStatueZ525
     WaitMovement
-    GoTo EternaCity_Cyrus
+    GoTo EternaCity_Script_0CCB
+
+EternaCity_Script_0C2D:
+    Call EternaCity_DontFeelObligated
+    GoTo EternaCity_Script_0C45
+
+EternaCity_Script_0C39:
+    Call EternaCity_NoRoomForEgg
+    GoTo EternaCity_Script_0C45
+
+EternaCity_Script_0C45:
+    ReleaseAll
     End
 
-EternaCity_Cyrus:
+EternaCity_DontFeelObligated:
+    Message EternaCity_Text_DontFeelObligated
+    WaitButton
+    CloseMessage
+    SetVarFromValue VAR_ETERNA_CITY_STATE, 4
+    Return
+
+EternaCity_Script_0C58:
+    ReleaseAll
+    End
+
+EternaCity_NoRoomForEgg:
+    SetVarFromValue VAR_ETERNA_CITY_STATE, 4
+    Message EternaCity_Text_NoRoomForEgg
+    WaitButton
+    CloseMessage
+    Return
+
+EternaCity_Script_0C6B:
+    RemoveObject LOCALID_CYNTHIA
+    GoTo EternaCity_Script_0C58
+
+EternaCity_Script_0C75:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveAfterCutX304
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_10E8
+    WaitMovement
+    GoTo EternaCity_CynthiaGiveCutEnd
+
+EternaCity_Script_0C8D:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveAfterCutX305
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_10E8
+    WaitMovement
+    GoTo EternaCity_CynthiaGiveCutEnd
+
+EternaCity_Script_0CA5:
+    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveAfterCutX306
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_10E8
+    WaitMovement
+    GoTo EternaCity_CynthiaGiveCutEnd
+
+EternaCity_CynthiaGiveCutEnd:
+    RemoveObject LOCALID_CYNTHIA
+    SetVarFromValue VAR_ETERNA_CITY_STATE, 2
+    ReleaseAll
+    End
+
+EternaCity_Script_0CCB:
     BufferRivalName 0
     Message EternaCity_Text_WhatThe
     CloseMessage
     CallCommonScript CommonScript_FadeToDefaultMusic_2
     ScrCmd_32E
     ScrCmd_332
-    AddFreeCamera 323, 524
-    ApplyFreeCameraMovement EternaCity_Movement_CameraPanEast
+    AddFreeCamera 0x0143, 0x020C
+    ApplyMovement LOCALID_CAMERA, EternaCity_Movement_CameraPanEast
     WaitMovement
     Message EternaCity_Text_SoThisIsEternasStatue
     CloseMessage
-    WaitTime 15, VAR_RESULT
+    WaitTime 15, VAR_0x800C
     ApplyMovement LOCALID_CYRUS, EternaCity_Movement_CyrusWalkToPlayer
-    ApplyFreeCameraMovement EternaCity_Movement_CameraPanWest
+    ApplyMovement LOCALID_CAMERA, EternaCity_Movement_CameraPanWest
     WaitMovement
     RestoreCamera
     Message EternaCity_Text_PardonMeStandAside
@@ -808,88 +861,151 @@ EternaCity_Cyrus:
     ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerMoveAsideAndWatchCyrusLeave
     WaitMovement
     RemoveObject LOCALID_CYRUS
-    WaitTime 35, VAR_RESULT
+    WaitTime 35, VAR_0x800C
     ApplyMovement LOCALID_RIVAL, EternaCity_Movement_RivalFacePlayer
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerFaceRival
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_1160
     WaitMovement
     BufferRivalName 0
     Message EternaCity_Text_GoCheckOutStatueSeeYou
     CloseMessage
     ApplyMovement LOCALID_RIVAL, EternaCity_Movement_RivalLeave
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWatchRivalLeave
+    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_1170
     WaitMovement
     RemoveObject LOCALID_RIVAL
-    SetVar VAR_ETERNA_CITY_STATE, 1
+    SetVarFromValue VAR_ETERNA_CITY_STATE, 1
     ReleaseAll
     End
 
     .balign 4, 0
+
+
+EternaCity_Movement_0D70:
+    WalkOnSpotNormalWest
+    EndMovement
+
+EternaCity_Movement_0D78:
+    WalkNormalNorth
+    EndMovement
+
+EternaCity_Movement_BugCatcher2FaceSouth:
+    FaceSouth
+    EndMovement
+
+EternaCity_Movement_PlayerFaceNorth:
+    FaceNorth
+    EndMovement
+
+EternaCity_Movement_0D90:
+    EmoteExclamationMark
+    EndMovement
+
+EternaCity_Movement_0D98:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+EternaCity_Movement_0DA0:
+    WalkNormalNorth
+    EndMovement
+
+EternaCity_Movement_PokemonBreederFBlockExitSouthX303:
+    WalkOnSpotFastEast
+    EmoteExclamationMark
+    Delay4
+    EndMovement
+
+EternaCity_Movement_PokemonBreederFBlockExitSouthX304:
+    WalkOnSpotFastEast
+    EmoteExclamationMark
+    Delay4
+    WalkNormalEast
+    EndMovement
+
+EternaCity_Movement_PokemonBreederFBlockExitSouthX305:
+    WalkOnSpotFastEast
+    EmoteExclamationMark
+    Delay4
+    WalkNormalEast 2
+    EndMovement
+
+EternaCity_Movement_PokemonBreederFBlockExitSouthX306:
+    WalkOnSpotFastEast
+    EmoteExclamationMark
+    Delay4
+    WalkNormalEast 3
+    EndMovement
+
+EternaCity_Movement_PokemonBreederFBlockExitSouthX307:
+    WalkOnSpotFastEast
+    EmoteExclamationMark
+    Delay4
+    WalkNormalEast 4
+    EndMovement
+
+EternaCity_Movement_PokemonBreederFMoveBackX304:
+    WalkNormalWest
+    WalkOnSpotFastEast
+    EndMovement
+
+EternaCity_Movement_PokemonBreederFMoveBackX305:
+    WalkNormalWest 2
+    WalkOnSpotFastEast
+    EndMovement
+
+EternaCity_Movement_PokemonBreederFMoveBackX306:
+    WalkNormalWest 3
+    WalkOnSpotFastEast
+    EndMovement
+
+EternaCity_Movement_PokemonBreederFMoveBackX307:
+    WalkNormalWest 4
+    WalkOnSpotFastEast
+    EndMovement
+
+EternaCity_Movement_BugCatcher2BlockExitWestZ532:
+    FaceSouth
+    EmoteExclamationMark
+    EndMovement
+
+EternaCity_Movement_BugCatcher2BlockExitWestZ533:
+    FaceSouth
+    EmoteExclamationMark
+    WalkNormalSouth
+    EndMovement
+
+EternaCity_Movement_BugCatcher2BlockExitWestZ534:
+    FaceSouth
+    EmoteExclamationMark
+    WalkNormalSouth 2
+    EndMovement
+
+EternaCity_Movement_BugCatcher2PushPlayerAndMoveBackZ532:
+    WalkNormalSouth
+    WalkNormalNorth
+    WalkOnSpotNormalSouth
+    EndMovement
+
+EternaCity_Movement_PlayerGetPushedBack:
+    WalkNormalEast
+    WalkOnSpotNormalWest
+    EndMovement
+
+EternaCity_Movement_BugCatcher2PushPlayerAndMoveBackZ533:
+    WalkNormalSouth
+    WalkNormalNorth 2
+    WalkOnSpotNormalSouth
+    EndMovement
+
+EternaCity_Movement_BugCatcher2PushPlayerAndMoveBackZ534:
+    WalkNormalSouth
+    WalkNormalNorth 3
+    WalkOnSpotNormalSouth
+    EndMovement
+
 EternaCity_Movement_RivalRunIntoPlayerZ523:
     WalkFastNorth 10
     WalkFastEast 4
     EndMovement
 
-    .balign 4, 0
-EternaCity_Movement_RivalRunIntoPlayerZ524:
-    WalkFastNorth 9
-    WalkFastEast 4
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_RivalRunIntoPlayerZ525:
-    WalkFastNorth 8
-    WalkFastEast 4
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_RivalWalkInFrontOfPlayerZ523:
-    WalkNormalSouth
-    WalkNormalEast
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_RivalWalkInFrontOfPlayerZ524:
-    WalkNormalSouth
-    WalkNormalEast 2
-    WalkNormalNorth
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_RivalWalkInFrontOfPlayerZ525:
-    WalkNormalNorth
-    WalkNormalEast
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_RivalWalkToStatueZ523Or525:
-    WalkNormalEast 19
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_RivalWalkToStatueZ524:
-    WalkNormalEast 18
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_RivalWatchCyrusLeave:
-    Delay8 3
-    WalkOnSpotFastWest
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_RivalLeave:
-    WalkFastWest 12
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_RivalFacePlayer:
-    WalkFastSouth
-    EndMovement
-
-    .balign 4, 0
 EternaCity_Movement_PlayerGetPushedByRivalZ523:
     Delay4 10
     Delay2
@@ -900,7 +1016,11 @@ EternaCity_Movement_PlayerGetPushedByRivalZ523:
     FaceWest
     EndMovement
 
-    .balign 4, 0
+EternaCity_Movement_RivalRunIntoPlayerZ524:
+    WalkFastNorth 9
+    WalkFastEast 4
+    EndMovement
+
 EternaCity_Movement_PlayerGetPushedByRivalZ524:
     Delay4 9
     Delay2
@@ -911,7 +1031,11 @@ EternaCity_Movement_PlayerGetPushedByRivalZ524:
     FaceWest
     EndMovement
 
-    .balign 4, 0
+EternaCity_Movement_RivalRunIntoPlayerZ525:
+    WalkFastNorth 8
+    WalkFastEast 4
+    EndMovement
+
 EternaCity_Movement_PlayerGetPushedByRivalZ525:
     Delay4 8
     Delay2
@@ -922,191 +1046,10 @@ EternaCity_Movement_PlayerGetPushedByRivalZ525:
     FaceWest
     EndMovement
 
-    .balign 4, 0
-EternaCity_Movement_PlayerFaceRivalZ523:
-    Delay8
-    Delay4
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerFaceRivalZ524:
-    Delay8
-    Delay4
-    WalkOnSpotNormalSouth
-    Delay4
+EternaCity_Movement_0F24:
     WalkOnSpotNormalEast
     EndMovement
 
-    .balign 4, 0
-EternaCity_Movement_PlayerFaceRivalZ525:
-    Delay8
-    Delay4
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerWalkToStatueZ523:
-    WalkNormalSouth
-    WalkNormalEast 18
-    WalkNormalSouth
-    WalkNormalEast
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerWalkToStatueZ524:
-    WalkNormalEast 18
-    WalkNormalSouth
-    WalkNormalEast
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerWalkToStatueZ525:
-    WalkNormalNorth
-    WalkNormalEast 18
-    WalkNormalSouth
-    WalkNormalEast
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerMoveAsideAndWatchCyrusLeave:
-    WalkNormalSouth
-    WalkOnSpotNormalEast
-    Delay8 2
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerFaceRival:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerWatchRivalLeave:
-    Delay8
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_CameraPanEast:
-    WalkNormalEast 4
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_CameraPanWest:
-    WalkNormalWest 4
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_CyrusWalkToPlayer:
-    WalkNormalWest 3
-    WalkNormalNorth
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_CyrusLeave:
-    Delay8 2
-    WalkNormalWest 14
-    EndMovement
-
-EternaCity_CoordEvent_CynthiaTryGiveEgg:
-    LockAll
-    SetObjectEventDir LOCALID_CYNTHIA, DIR_EAST
-    SetObjectEventMovementType LOCALID_CYNTHIA, MOVEMENT_TYPE_LOOK_EAST
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    GoToIfEq VAR_0x8005, 540, EternaCity_SetCynthiaPositionForGiveEggZ540
-    GoToIfEq VAR_0x8005, 541, EternaCity_SetCynthiaPositionForGiveEggZ541
-    GoToIfEq VAR_0x8005, 542, EternaCity_SetCynthiaPositionForGiveEggZ542
-    GoToIfEq VAR_0x8005, 543, EternaCity_SetCynthiaPositionForGiveEggZ543
-    GoToIfEq VAR_0x8005, 544, EternaCity_SetCynthiaPositionForGiveEggZ544
-    GoToIfEq VAR_0x8005, 545, EternaCity_SetCynthiaPositionForGiveEggZ545
-    End
-
-EternaCity_SetCynthiaPositionForGiveEggZ540:
-    SetObjectEventPos LOCALID_CYNTHIA, 304, 548
-    Call EternaCity_ShowCynthia
-    GoTo EternaCity_CynthiaTryGiveEgg
-    End
-
-EternaCity_SetCynthiaPositionForGiveEggZ541:
-    SetObjectEventPos LOCALID_CYNTHIA, 304, 549
-    Call EternaCity_ShowCynthia
-    GoTo EternaCity_CynthiaTryGiveEgg
-    End
-
-EternaCity_SetCynthiaPositionForGiveEggZ542:
-    SetObjectEventPos LOCALID_CYNTHIA, 304, 550
-    Call EternaCity_ShowCynthia
-    GoTo EternaCity_CynthiaTryGiveEgg
-    End
-
-EternaCity_SetCynthiaPositionForGiveEggZ543:
-    SetObjectEventPos LOCALID_CYNTHIA, 304, 551
-    Call EternaCity_ShowCynthia
-    GoTo EternaCity_CynthiaTryGiveEgg
-    End
-
-EternaCity_SetCynthiaPositionForGiveEggZ544:
-    SetObjectEventPos LOCALID_CYNTHIA, 304, 552
-    Call EternaCity_ShowCynthia
-    GoTo EternaCity_CynthiaTryGiveEgg
-    End
-
-EternaCity_SetCynthiaPositionForGiveEggZ545:
-    SetObjectEventPos LOCALID_CYNTHIA, 304, 553
-    Call EternaCity_ShowCynthia
-    GoTo EternaCity_CynthiaTryGiveEgg
-    End
-
-EternaCity_ShowCynthia:
-    ClearFlag FLAG_HIDE_ETERNA_CITY_CYNTHIA
-    AddObject LOCALID_CYNTHIA
-    LockObject LOCALID_CYNTHIA
-    Return
-
-EternaCity_CynthiaTryGiveEgg:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaNoticeAndWalkUpToPlayer
-    WaitMovement
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWalkOnSpotWestToFaceCynthia
-    WaitMovement
-    Message EternaCity_Text_WillYouAcceptEgg
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, EternaCity_RefusedEgg
-    GetPartyCount VAR_RESULT
-    GoToIfGe VAR_RESULT, 6, EternaCity_PartyIsFull
-    Call EternaCity_GiveTogepiEgg
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveAfterEgg
-    WaitMovement
-    RemoveObject LOCALID_CYNTHIA
-    GoTo EternaCity_CynthiaTryGiveEggEnd
-    End
-
-EternaCity_GiveTogepiEgg:
-    PlayFanfare SEQ_FANFA4_sseq
-    WaitFanfare
-    Message EternaCity_Text_ThatsWonderful
-    Message EternaCity_Text_KeepEggInYourParty
-    CloseMessage
-    GiveEgg SPECIES_TOGEPI, SPECIAL_METLOC_NAME_CYNTHIA
-    SetVar VAR_ETERNA_CITY_STATE, 5
-    Return
-
-EternaCity_PartyIsFull:
-    Call EternaCity_NoRoomForEgg
-    GoTo EternaCity_CynthiaTryGiveEggEnd
-    End
-
-EternaCity_RefusedEgg:
-    Call EternaCity_DontFeelObligated
-    GoTo EternaCity_CynthiaTryGiveEggEnd
-    End
-
-EternaCity_CynthiaTryGiveEggEnd:
-    ReleaseAll
-    End
-
-    .balign 4, 0
 EternaCity_Movement_CynthiaNoticeAndWalkUpToPlayer:
     WalkNormalNorth 3
     EmoteExclamationMark
@@ -1115,237 +1058,228 @@ EternaCity_Movement_CynthiaNoticeAndWalkUpToPlayer:
     WalkNormalEast
     EndMovement
 
-    .balign 4, 0
-EternaCity_Movement_CynthiaLeaveAfterEgg:
-    WalkNormalWest 3
-    WalkNormalSouth 9
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerWalkOnSpotWestToFaceCynthia:
+EternaCity_Movement_0F44:
     WalkOnSpotNormalWest
     EndMovement
 
-EternaCity_Cynthia:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfEq VAR_ETERNA_CITY_STATE, 4, EternaCity_CynthiaTryAgainGiveEgg
-    ReleaseAll
-    End
-
-EternaCity_CynthiaTryAgainGiveEgg:
-    Message EternaCity_Text_WillYouAcceptThisEgg
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, EternaCity_RefusedEggAgain
-    GetPartyCount VAR_RESULT
-    GoToIfGe VAR_RESULT, 6, EternaCity_PartyIsFullAgain
-    Call EternaCity_GiveTogepiEgg
-    GetPlayerDir VAR_RESULT
-    GoToIfEq VAR_RESULT, DIR_NORTH, EternaCity_CynthiaLeaveAfterEggNorth
-    GoToIfEq VAR_RESULT, DIR_SOUTH, EternaCity_CynthiaLeaveAfterEggSouth
-    GoToIfEq VAR_RESULT, DIR_WEST, EternaCity_CynthiaLeaveAfterEggWest
-    GoToIfEq VAR_RESULT, DIR_EAST, EternaCity_CynthiaLeaveAfterEggEast
-    End
-
-EternaCity_CynthiaLeaveAfterEggNorth:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveNorthSouthWest
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWatchCynthiaLeaveNorthSouth
-    WaitMovement
-    GoTo EternaCity_RemoveCynthia
-    End
-
-EternaCity_CynthiaLeaveAfterEggSouth:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveNorthSouthWest
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWatchCynthiaLeaveNorthSouth
-    WaitMovement
-    GoTo EternaCity_RemoveCynthia
-    End
-
-EternaCity_CynthiaLeaveAfterEggWest:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveNorthSouthWest
-    WaitMovement
-    GoTo EternaCity_RemoveCynthia
-    End
-
-EternaCity_CynthiaLeaveAfterEggEast:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaLeaveNorthSouthEast
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWatchCynthiaLeaveEast
-    WaitMovement
-    GoTo EternaCity_RemoveCynthia
-    End
-
-EternaCity_RemoveCynthia:
-    RemoveObject LOCALID_CYNTHIA
-    GoTo EternaCity_CynthiaTryAgainGiveEggEnd
-    End
-
-EternaCity_PartyIsFullAgain:
-    Call EternaCity_NoRoomForEgg
-    GoTo EternaCity_CynthiaTryAgainGiveEggEnd
-    End
-
-EternaCity_RefusedEggAgain:
-    Call EternaCity_DontFeelObligated
-    GoTo EternaCity_CynthiaTryAgainGiveEggEnd
-    End
-
-EternaCity_CynthiaTryAgainGiveEggEnd:
-    ReleaseAll
-    End
-
-EternaCity_NoRoomForEgg:
-    SetVar VAR_ETERNA_CITY_STATE, 4
-    Message EternaCity_Text_NoRoomForEgg
-    WaitButton
-    CloseMessage
-    Return
-
-EternaCity_DontFeelObligated:
-    Message EternaCity_Text_DontFeelObligated
-    WaitButton
-    CloseMessage
-    SetVar VAR_ETERNA_CITY_STATE, 4
-    Return
-
-EternaCity_CoordEvent_CynthiaBlockBikeShop:
-    LockAll
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    GoToIfEq VAR_0x8005, 540, EternaCity_CynthiaWalkOnSpotEastZ540
-    GoToIfEq VAR_0x8005, 541, EternaCity_CynthiaWalkOnSpotEastZ541
-    GoToIfEq VAR_0x8005, 542, EternaCity_CynthiaWalkOnSpotEastZ542
-    GoToIfEq VAR_0x8005, 543, EternaCity_CynthiaWalkOnSpotEastZ543
-    GoToIfEq VAR_0x8005, 544, EternaCity_CynthiaWalkOnSpotEastZ544
-    GoToIfEq VAR_0x8005, 545, EternaCity_CynthiaWalkOnSpotEastZ545
-    End
-
-EternaCity_CynthiaWalkOnSpotEastZ540:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaWalkOnSpotEast
-    WaitMovement
-    GoTo EternaCity_DontLeaveWithoutEgg
-    End
-
-EternaCity_CynthiaWalkOnSpotEastZ541:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaWalkOnSpotEast
-    WaitMovement
-    GoTo EternaCity_DontLeaveWithoutEgg
-    End
-
-EternaCity_CynthiaWalkOnSpotEastZ542:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaWalkOnSpotEast
-    WaitMovement
-    GoTo EternaCity_DontLeaveWithoutEgg
-    End
-
-EternaCity_CynthiaWalkOnSpotEastZ543:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaWalkOnSpotEast
-    WaitMovement
-    GoTo EternaCity_DontLeaveWithoutEgg
-    End
-
-EternaCity_CynthiaWalkOnSpotEastZ544:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaWalkOnSpotEast
-    WaitMovement
-    GoTo EternaCity_DontLeaveWithoutEgg
-    End
-
-EternaCity_CynthiaWalkOnSpotEastZ545:
-    ApplyMovement LOCALID_CYNTHIA, EternaCity_Movement_CynthiaWalkOnSpotEast
-    WaitMovement
-    GoTo EternaCity_DontLeaveWithoutEgg
-    End
-
-EternaCity_DontLeaveWithoutEgg:
-    Message EternaCity_Text_DontLeaveWithoutEgg
-    CloseMessage
-    ApplyMovement LOCALID_PLAYER, EternaCity_Movement_PlayerWalkNormalWest
-    WaitMovement
-    ReleaseAll
-    End
-
-    .balign 4, 0
-EternaCity_Movement_CynthiaWalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_CynthiaLeaveNorthSouthWest:
+EternaCity_Movement_0F4C:
     WalkNormalWest 3
     WalkNormalSouth 9
     EndMovement
 
-    .balign 4, 0
+EternaCity_Movement_0F58:
+    WalkNormalWest 3
+    WalkNormalSouth 9
+    EndMovement
+
+EternaCity_Movement_0F64:
+    Delay8
+    WalkOnSpotNormalWest
+    EndMovement
+
 EternaCity_Movement_CynthiaLeaveNorthSouthEast:
     WalkNormalSouth
     WalkNormalWest 3
     WalkNormalSouth 8
     EndMovement
 
-    .balign 4, 0
-EternaCity_Movement_PlayerWalkNormalWest:
-    WalkNormalWest
-    EndMovement
-
-    .balign 4, 0
-EternaCity_Movement_PlayerWatchCynthiaLeaveNorthSouth:
-    Delay8
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
 EternaCity_Movement_PlayerWatchCynthiaLeaveEast:
     Delay8 2
     Delay4
     WalkOnSpotNormalWest
     EndMovement
 
-    .balign 4, 0
-EternaCity_Movement_GruntM4Leave:
+EternaCity_Movement_PlayerWalkNormalWest:
+    WalkNormalWest
     EndMovement
 
-EternaCity_GruntM4:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    CheckBadgeAcquired BADGE_ID_FOREST, VAR_0x800C
-    GoToIfEq VAR_0x800C, TRUE, EternaCity_GruntM4_HasForestBadge
-    Message EternaCity_Text_Imported_043
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
+EternaCity_Movement_CynthiaNoticeAndWalkUpToPlayerZ522:
+    WalkNormalWest 4
+    EmoteExclamationMark
+    WalkNormalWest 5
+    WalkNormalNorth
+    EndMovement
 
-EternaCity_GruntM4_HasForestBadge:
-    TriggerPlatformLift
-    Noop
-    Message EternaCity_Text_Imported_044
-    CloseMessage
-    StartTrainerBattle TRAINER_RENEGADE_0939_GRUNT
-    CheckWonBattle VAR_0x800C
-    GoToIfEq VAR_0x800C, FALSE, EternaCity_GruntM4_LostBattle
-    ApplyMovement LOCALID_GRUNT_M_4, EternaCity_Movement_GruntM4Leave
-    WaitMovement
-    Message EternaCity_Text_Imported_045
-    CloseMessage
-    FadeScreenOut
-    WaitFadeScreen
-    RemoveObject LOCALID_GRUNT_M_4
-    SetFlag 0x0A28
-    FadeScreenIn
-    WaitFadeScreen
-    ReleaseAll
-    End
+EternaCity_Movement_PlayerWalkOnSpotSouth:
+    WalkOnSpotNormalSouth
+    EndMovement
 
-EternaCity_GruntM4_LostBattle:
-    ReleaseAll
-    End
+EternaCity_Movement_CynthiaNoticeAndWalkUpToPlayerNotZ522:
+    WalkNormalWest 4
+    EmoteExclamationMark
+    WalkNormalWest 4
+    EndMovement
 
-EternaCity_GardeniaTarget:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message EternaCity_Text_Imported_048
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
+EternaCity_Movement_0FC4:
+    WalkOnSpotNormalEast
+    EndMovement
+
+EternaCity_Movement_CynthiaWalkOnSpotEastNorth:
+    WalkOnSpotNormalEast
+    Delay8 2
+    WalkOnSpotNormalNorth
+    EndMovement
+
+EternaCity_Movement_CynthiaWalkOnSpotEastWest:
+    WalkOnSpotNormalEast
+    Delay8 2
+    WalkOnSpotNormalWest
+    EndMovement
+
+EternaCity_Movement_0FEC:
+    WalkNormalSouth
+    WalkNormalWest 6
+    WalkNormalSouth 10
+    EndMovement
+
+EternaCity_Movement_PlayerWatchCynthiaLeaveAfterCutNotZ522:
+    Delay8 2
+    WalkOnSpotNormalWest
+    EndMovement
+
+EternaCity_Movement_1008:
+    WalkNormalSouth
+    WalkNormalWest 6
+    WalkNormalSouth 10
+    EndMovement
+
+EternaCity_Movement_CynthiaLeaveAfterCutZ525:
+    WalkNormalNorth
+    WalkNormalWest 6
+    WalkNormalSouth 11
+    EndMovement
+
+EternaCity_Movement_RivalWalkInFrontOfPlayerZ523:
+    WalkNormalSouth
+    WalkNormalEast
+    WalkOnSpotNormalNorth
+    EndMovement
+
+EternaCity_Movement_PlayerFaceRivalZ523:
+    Delay8
+    Delay4
+    WalkOnSpotNormalSouth
+    EndMovement
+
+EternaCity_Movement_RivalWalkToStatueZ523Or525:
+    WalkNormalEast 19
+    EndMovement
+
+EternaCity_Movement_PlayerWalkToStatueZ523:
+    WalkNormalSouth
+    WalkNormalEast 18
+    WalkNormalSouth
+    WalkNormalEast
+    EndMovement
+
+EternaCity_Movement_RivalWalkInFrontOfPlayerZ524:
+    WalkNormalSouth
+    WalkNormalEast 2
+    WalkNormalNorth
+    WalkOnSpotNormalWest
+    EndMovement
+
+EternaCity_Movement_PlayerFaceRivalZ524:
+    Delay8
+    Delay4
+    WalkOnSpotNormalSouth
+    Delay4
+    WalkOnSpotNormalEast
+    EndMovement
+
+EternaCity_Movement_RivalWalkToStatueZ524:
+    WalkNormalEast 18
+    EndMovement
+
+EternaCity_Movement_PlayerWalkToStatueZ524:
+    WalkNormalEast 18
+    WalkNormalSouth
+    WalkNormalEast
+    EndMovement
+
+EternaCity_Movement_RivalWalkInFrontOfPlayerZ525:
+    WalkNormalNorth
+    WalkNormalEast
+    WalkOnSpotNormalSouth
+    EndMovement
+
+EternaCity_Movement_PlayerFaceRivalZ525:
+    Delay8
+    Delay4
+    WalkOnSpotNormalNorth
+    EndMovement
+
+EternaCity_Movement_PlayerWalkToStatueZ525:
+    WalkNormalNorth
+    WalkNormalEast 18
+    WalkNormalSouth
+    WalkNormalEast
+    EndMovement
+
+EternaCity_Movement_CynthiaLeaveAfterCutX304:
+    WalkNormalWest 5
+    WalkNormalSouth 10
+    EndMovement
+
+EternaCity_Movement_10E8:
+    Delay8
+    WalkOnSpotNormalWest
+    EndMovement
+
+EternaCity_Movement_CynthiaLeaveAfterCutX305:
+    WalkNormalWest 6
+    WalkNormalSouth 10
+    EndMovement
+
+EternaCity_Movement_CynthiaLeaveAfterCutX306:
+    WalkNormalWest 7
+    WalkNormalSouth 10
+    EndMovement
+
+EternaCity_Movement_CameraPanEast:
+    WalkNormalEast 4
+    EndMovement
+
+EternaCity_Movement_CyrusWalkToPlayer:
+    WalkNormalWest 3
+    WalkNormalNorth
+    WalkOnSpotNormalWest
+    EndMovement
+
+EternaCity_Movement_CameraPanWest:
+    WalkNormalWest 4
+    EndMovement
+
+EternaCity_Movement_CyrusLeave:
+    Delay8 2
+    WalkNormalWest 14
+    EndMovement
+
+EternaCity_Movement_RivalWatchCyrusLeave:
+    Delay8 3
+    WalkOnSpotFastWest
+    EndMovement
+
+EternaCity_Movement_PlayerMoveAsideAndWatchCyrusLeave:
+    WalkNormalSouth
+    WalkOnSpotNormalEast
+    Delay8 2
+    WalkOnSpotNormalWest
+    EndMovement
+
+EternaCity_Movement_RivalFacePlayer:
+    WalkFastSouth
+    EndMovement
+
+EternaCity_Movement_1160:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+EternaCity_Movement_RivalLeave:
+    WalkFastWest 12
+    EndMovement
+
+EternaCity_Movement_1170:
+    Delay8
+    WalkOnSpotNormalWest
+    EndMovement

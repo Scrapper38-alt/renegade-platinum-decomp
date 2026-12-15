@@ -1600,3 +1600,11 @@ Scriptmember 459 stimmt **1.684/1.684 Byte** mit dem Ziel überein. Alle zehn Ei
 Der Audit der gebauten ROM zählt **183/215 geänderte Scripts (85,12 %)** und **6.460/6.492 vergleichbare geänderte NARC-Payloads (99,51 %)**. 32 ungültige Zielindizes sind ausgeschlossen. Der ROM-Vergleich meldet 20 geänderte benannte Pfade und 304 geänderte FAT-Einträge. ARM7 stimmt überein, ARM9 und Overlays weichen ab. Laufzeit- und Speicherstandtests fehlen.
 
 Audits liegen unter `.toolchain/tmp/script-audit-route213-final.json`, `.toolchain/tmp/narc-coverage-route213-fullrom.json` und `.toolchain/tmp/target-vs-current-fullrom-route213.json`.
+
+## 20 weitere Karten-Scripts (2026-12-15)
+
+Der Script-NARC-Build und der Voll-ROM-Build unter QEMU gelangen. Alle 20 im JSON unter `latest_bulk_script_batch.members` aufgeführten Scriptmember stimmen bytegenau überein. ROM-SHA-1 `4531b162d059f838fed7289b49dffdbee92db104`.
+
+Der Audit der gebauten ROM zählt **203/215 geänderte Scripts (94,42 %)** und **6.480/6.492 vergleichbare geänderte NARC-Payloads (99,82 %)**. 32 ungültige Zielindizes sind ausgeschlossen. Der ROM-Vergleich meldet 20 geänderte benannte Pfade und 304 geänderte FAT-Einträge. ARM7 stimmt überein, ARM9 und Overlays weichen ab. Laufzeit- und Speicherstandtests fehlen.
+
+Audits liegen unter `.toolchain/tmp/script-audit-bulk.json`, `.toolchain/tmp/narc-coverage-bulk.json` und `.toolchain/tmp/target-vs-current-fullrom-bulk.json`.

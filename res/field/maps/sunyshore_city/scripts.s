@@ -2,7 +2,6 @@
 #include "res/text/bank/sunyshore_city.h"
 #include "res/field/maps/locals/sunyshore_city.h"
 
-
     ScriptEntry SunyshoreCity_OnFrame_Flint
     ScriptEntry SunyshoreCity_Dummy2
     ScriptEntry SunyshoreCity_Sailor2
@@ -25,21 +24,11 @@
     ScriptEntry SunyshoreCity_Dahlia
     ScriptEntryEnd
 
+
 SunyshoreCity_OnTransition:
     CallIfEq VAR_SANDGEM_TOWN_LAB_STATE, 2, SunyshoreCity_HideSandgemTownLabCounterpart
     CallIfEq VAR_SANDGEM_TOWN_LAB_STATE, 3, SunyshoreCity_HideSandgemTownLabCounterpart
     GoToIfEq VAR_SUNYSHORE_CITY_STATE, 0, SunyshoreCity_SetFlintPositionAtGate
-    End
-
-SunyshoreCity_HideSandgemTownLabCounterpart:
-    SetFlag FLAG_HIDE_SANDGEM_TOWN_LAB_COUNTERPART
-    SetVar VAR_SANDGEM_TOWN_LAB_STATE, 4
-    Return
-
-SunyshoreCity_SetFlintPositionAtGate:
-    SetObjectEventPos LOCALID_FLINT, 841, 790
-    SetObjectEventMovementType LOCALID_FLINT, MOVEMENT_TYPE_LOOK_WEST
-    SetObjectEventDir LOCALID_FLINT, DIR_WEST
     End
 
 SunyshoreCity_CoordEvent_RivalAndJasmine:
@@ -47,478 +36,38 @@ SunyshoreCity_CoordEvent_RivalAndJasmine:
     ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineNoticePlayer
     WaitMovement
     ClearFlag FLAG_HIDE_SUNYSHORE_CITY_RIVAL
-    AddObject LOCALID_RIVAL
+    AddObject 20
     LockObject LOCALID_RIVAL
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    GoToIfEq VAR_0x8004, 853, SunyshoreCity_RivalEnterX853
-    GoToIfEq VAR_0x8004, 854, SunyshoreCity_RivalEnterX854
-    GoToIfEq VAR_0x8004, 855, SunyshoreCity_RivalEnterX855
-    GoToIfEq VAR_0x8004, 856, SunyshoreCity_RivalEnterX856
-    GoToIfEq VAR_0x8004, 857, SunyshoreCity_RivalEnterX857
+    GetPlayerMapPos 0x8004, 0x8005
+    GoToIfEq VAR_0x8004, 0x0355, SunyshoreCity_Script_038F
+    GoToIfEq VAR_0x8004, 0x0356, SunyshoreCity_Script_03A7
+    GoToIfEq VAR_0x8004, 0x0357, SunyshoreCity_Script_03BF
+    GoToIfEq VAR_0x8004, 0x0358, SunyshoreCity_Script_03D7
+    GoToIfEq VAR_0x8004, 0x0359, SunyshoreCity_Script_03EF
     End
-
-SunyshoreCity_RivalEnterX853:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalEnterX853
-    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalEnterWest
-    WaitMovement
-    GoTo SunyshoreCity_RivalAndJasmine
-    End
-
-SunyshoreCity_RivalEnterX854:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalEnterX854
-    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalEnterWest
-    WaitMovement
-    GoTo SunyshoreCity_RivalAndJasmine
-    End
-
-SunyshoreCity_RivalEnterX855:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalEnterX855
-    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalEnterX855
-    WaitMovement
-    GoTo SunyshoreCity_RivalAndJasmine
-    End
-
-SunyshoreCity_RivalEnterX856:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalEnterX856
-    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalEnterEast
-    WaitMovement
-    GoTo SunyshoreCity_RivalAndJasmine
-    End
-
-SunyshoreCity_RivalEnterX857:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalEnterX857
-    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalEnterEast
-    WaitMovement
-    GoTo SunyshoreCity_RivalAndJasmine
-    End
-
-SunyshoreCity_RivalAndJasmine:
-    BufferRivalName 0
-    BufferPlayerName 1
-    Message SunyshoreCity_Text_YouGotAllBadges
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalWalkOnSpotSouth
-    WaitMovement
-    Message SunyshoreCity_Text_YouWatchMe
-    CallIfEq VAR_0x8004, 853, SunyshoreCity_RivalFacePlayerX853
-    CallIfEq VAR_0x8004, 854, SunyshoreCity_RivalFacePlayerX854
-    CallIfEq VAR_0x8004, 855, SunyshoreCity_RivalFacePlayerX855
-    CallIfEq VAR_0x8004, 856, SunyshoreCity_RivalFacePlayerX856
-    CallIfEq VAR_0x8004, 857, SunyshoreCity_RivalFacePlayerX857
-    Message SunyshoreCity_Text_HurryToPokemonLeague
-    CloseMessage
-    CallIfEq VAR_0x8004, 853, SunyshoreCity_RivalLeaveX853
-    CallIfEq VAR_0x8004, 854, SunyshoreCity_RivalLeaveX854
-    CallIfEq VAR_0x8004, 855, SunyshoreCity_RivalLeaveX855
-    CallIfEq VAR_0x8004, 856, SunyshoreCity_RivalLeaveX856
-    CallIfEq VAR_0x8004, 857, SunyshoreCity_RivalLeaveX857
-    RemoveObject LOCALID_RIVAL
-    CallIfEq VAR_0x8004, 853, SunyshoreCity_JasmineWalkToPlayerX853
-    CallIfEq VAR_0x8004, 854, SunyshoreCity_JasmineWalkToPlayerX854
-    CallIfEq VAR_0x8004, 855, SunyshoreCity_JasmineWalkToPlayerX855
-    CallIfEq VAR_0x8004, 856, SunyshoreCity_JasmineWalkToPlayerX856
-    CallIfEq VAR_0x8004, 857, SunyshoreCity_JasmineWalkToPlayerX857
-    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWalkOnSpotNorth
-    WaitMovement
-    Message SunyshoreCity_Text_HaveThisAsMyThanks
-    Call SunyshoreCity_GiveWaterfall
-    CloseMessage
-    CallIfEq VAR_0x8004, 853, SunyshoreCity_JasmineLeaveX853
-    CallIfEq VAR_0x8004, 854, SunyshoreCity_JasmineLeaveX854
-    CallIfEq VAR_0x8004, 855, SunyshoreCity_JasmineLeaveX855
-    CallIfEq VAR_0x8004, 856, SunyshoreCity_JasmineLeaveX856
-    CallIfEq VAR_0x8004, 857, SunyshoreCity_JasmineLeaveX857
-    SetVar VAR_SUNYSHORE_CITY_STATE, 3
-    ReleaseAll
-    End
-
-SunyshoreCity_RivalFacePlayerX853:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalWalkOnSpotWest
-    WaitMovement
-    Return
-
-SunyshoreCity_RivalFacePlayerX854:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalWalkOnSpotWest
-    WaitMovement
-    Return
-
-SunyshoreCity_RivalFacePlayerX855:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalWalkOnSpotNorth
-    WaitMovement
-    Return
-
-SunyshoreCity_RivalFacePlayerX856:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalWalkOnSpotEast
-    WaitMovement
-    Return
-
-SunyshoreCity_RivalFacePlayerX857:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalWalkOnSpotEast
-    WaitMovement
-    Return
-
-SunyshoreCity_RivalLeaveX853:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalLeaveX853
-    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalLeave
-    WaitMovement
-    Return
-
-SunyshoreCity_RivalLeaveX854:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalLeaveX854
-    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalLeave
-    WaitMovement
-    Return
-
-SunyshoreCity_RivalLeaveX855:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalLeaveX855
-    WaitMovement
-    Return
-
-SunyshoreCity_RivalLeaveX856:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalLeaveX856
-    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalLeave
-    WaitMovement
-    Return
-
-SunyshoreCity_RivalLeaveX857:
-    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalLeaveX857
-    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalLeave
-    WaitMovement
-    Return
-
-SunyshoreCity_JasmineWalkToPlayerX853:
-    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineWalkToPlayerX853
-    WaitMovement
-    Return
-
-SunyshoreCity_JasmineWalkToPlayerX854:
-    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineWalkToPlayerX854
-    WaitMovement
-    Return
-
-SunyshoreCity_JasmineWalkToPlayerX855:
-    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineWalkToPlayerX855
-    WaitMovement
-    Return
-
-SunyshoreCity_JasmineWalkToPlayerX856:
-    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineWalkToPlayerX856
-    WaitMovement
-    Return
-
-SunyshoreCity_JasmineWalkToPlayerX857:
-    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineWalkToPlayerX857
-    WaitMovement
-    Return
-
-SunyshoreCity_JasmineLeaveX853:
-    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineLeaveX853
-    WaitMovement
-    Return
-
-SunyshoreCity_JasmineLeaveX854:
-    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineLeaveX854
-    WaitMovement
-    Return
-
-SunyshoreCity_JasmineLeaveX855:
-    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineLeaveX855
-    WaitMovement
-    Return
-
-SunyshoreCity_JasmineLeaveX856:
-    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineLeaveX856
-    WaitMovement
-    Return
-
-SunyshoreCity_JasmineLeaveX857:
-    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineLeaveX857
-    WaitMovement
-    Return
-
-    .balign 4, 0
-SunyshoreCity_Movement_JasmineWalkToPlayerX853:
-    WalkNormalWest 4
-    WalkNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_JasmineWalkToPlayerX854:
-    WalkNormalWest 3
-    WalkNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_JasmineWalkToPlayerX855:
-    WalkNormalWest 2
-    WalkNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_JasmineWalkToPlayerX856:
-    WalkNormalWest
-    WalkNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_JasmineWalkToPlayerX857:
-    WalkNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_JasmineLeaveX853:
-    WalkNormalNorth
-    WalkNormalEast 4
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_JasmineLeaveX854:
-    WalkNormalNorth
-    WalkNormalEast 3
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_JasmineLeaveX855:
-    WalkNormalNorth
-    WalkNormalEast 2
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_JasmineLeaveX856:
-    WalkNormalNorth
-    WalkNormalEast
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_JasmineLeaveX857:
-    WalkNormalNorth
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_RivalEnterX853:
-    Delay8
-    WalkFastNorth 4
-    WalkFastWest
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_RivalEnterX854:
-    Delay8
-    WalkFastNorth 4
-    WalkOnSpotFastWest
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_RivalEnterX855:
-    Delay8
-    WalkFastNorth 3
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_RivalEnterX856:
-    Delay8
-    WalkFastNorth 4
-    WalkOnSpotFastEast
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_RivalEnterX857:
-    Delay8
-    WalkFastNorth 4
-    WalkFastEast
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_RivalWalkOnSpotSouth:
-    WalkOnSpotFastSouth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_RivalWalkOnSpotWest:
-    WalkOnSpotFastWest
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_RivalWalkOnSpotNorth:
-    WalkOnSpotFastNorth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_RivalWalkOnSpotEast:
-    WalkOnSpotFastEast
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_RivalLeaveX853:
-    WalkFastSouth 8
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_RivalLeaveX854:
-    WalkFastSouth 8
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_RivalLeaveX855:
-    WalkFastSouth 8
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_RivalLeaveX856:
-    WalkFastSouth 8
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_RivalLeaveX857:
-    WalkFastSouth 8
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_JasmineNoticePlayer:
-    WalkOnSpotNormalSouth
-    EmoteExclamationMark
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_PlayerWatchRivalEnterWest:
-    WalkOnSpotNormalSouth
-    Delay8
-    WalkOnSpotNormalEast
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_PlayerWatchRivalEnterX855:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_PlayerWatchRivalEnterEast:
-    WalkOnSpotNormalSouth
-    Delay8 2
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_PlayerWatchRivalLeave:
-    Delay8
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_PlayerWalkOnSpotNorth:
-    WalkOnSpotNormalNorth
-    EndMovement
 
 SunyshoreCity_Jasmine:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfSet FLAG_RECEIVED_SUNYSHORE_CITY_HM07, SunyshoreCity_ICameToGetStronger
+    GoToIfSet FLAG_RECEIVED_SUNYSHORE_CITY_HM07, SunyshoreCity_Script_0407
     Message SunyshoreCity_Text_FeelAtHome
     CheckBadgeAcquired BADGE_ID_BEACON, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_ForcedToTurnBack
-    GoTo SunyshoreCity_ICameToGetStronger
-    End
+    GoToIfEq VAR_RESULT, 0, SunyshoreCity_Script_0412
+    GoTo SunyshoreCity_Script_0407
 
-SunyshoreCity_ForcedToTurnBack:
-    Message SunyshoreCity_Text_ForcedToTurnBack
-    WaitButton
-    CloseMessage
-    ReleaseAll
+    LockAll
+    GetPlayerMapPos 0x8004, 0x8005
+    GoToIfEq VAR_0x8005, 0x0316, SunyshoreCity_Script_041D
+    GoToIfEq VAR_0x8005, 0x0317, SunyshoreCity_Script_042D
     End
-
-SunyshoreCity_ICameToGetStronger:
-    Message SunyshoreCity_Text_ICameToGetStronger
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SunyshoreCity_GiveWaterfall:
-    Message SunyshoreCity_Text_ThisIsntMuchBut
-    SetVar VAR_0x8004, ITEM_HM07
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_AddItemQuantity
-    SetFlag FLAG_RECEIVED_SUNYSHORE_CITY_HM07
-    Message SunyshoreCity_Text_ThatHMContainsWaterfall
-    Return
 
 SunyshoreCity_OnFrame_Flint:
     LockAll
-    GetPlayerMapPos VAR_0x8004, VAR_0x8005
-    GoToIfEq VAR_0x8005, 790, SunyshoreCity_FlintWalkToPlayerZ790
-    GoToIfEq VAR_0x8005, 791, SunyshoreCity_FlintWalkToPlayerZ791
+    GetPlayerMapPos 0x8004, 0x8005
+    GoToIfEq VAR_0x8005, 0x0316, SunyshoreCity_Script_041D
+    GoToIfEq VAR_0x8005, 0x0317, SunyshoreCity_Script_042D
     End
-
-SunyshoreCity_FlintWalkToPlayerZ790:
-    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintWalkToPlayerZ790
-    WaitMovement
-    GoTo SunyshoreCity_GiveVolknerHotBattle
-
-SunyshoreCity_FlintWalkToPlayerZ791:
-    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintWalkToPlayerZ791
-    WaitMovement
-    GoTo SunyshoreCity_GiveVolknerHotBattle
-
-SunyshoreCity_GiveVolknerHotBattle:
-    Message SunyshoreCity_Text_TheNamesFlint
-    CloseMessage
-    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintWalkOnSpotNormalSouth
-    WaitMovement
-    WaitTime 15, VAR_RESULT
-    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintWalkOnSpotNormalWest
-    WaitMovement
-    Message SunyshoreCity_Text_GiveVolknerHotBattle
-    CloseMessage
-    WaitTime 15, VAR_RESULT
-    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintLeave
-    WaitMovement
-    RemoveObject LOCALID_FLINT
-    WaitTime 1, VAR_RESULT
-    SetObjectEventPos LOCALID_FLINT, 845, 748
-    SetObjectEventMovementType LOCALID_FLINT, MOVEMENT_TYPE_LOOK_SOUTH
-    SetObjectEventDir LOCALID_FLINT, DIR_SOUTH
-    ClearFlag FLAG_HIDE_SUNYSHORE_CITY_FLINT
-    AddObject LOCALID_FLINT
-    SetVar VAR_SUNYSHORE_CITY_STATE, 1
-    ReleaseAll
-    End
-
-    .balign 4, 0
-SunyshoreCity_Movement_FlintWalkToPlayerZ790:
-    WalkNormalWest 3
-    WalkOnSpotNormalWest
-    EmoteExclamationMark
-    WalkNormalWest 5
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_FlintWalkToPlayerZ791:
-    WalkNormalSouth
-    WalkNormalWest 3
-    WalkOnSpotNormalWest
-    EmoteExclamationMark
-    WalkNormalWest 5
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_FlintWalkOnSpotNormalSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_FlintWalkOnSpotNormalWest:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-SunyshoreCity_Movement_FlintLeave:
-    WalkNormalEast 9
-    EndMovement
 
 SunyshoreCity_Dummy2:
     NPCMessage SunyshoreCity_Text_Dummy14
@@ -545,11 +94,19 @@ SunyshoreCity_PokemonBreederF:
     End
 
 SunyshoreCity_MapSignpost:
-    ShowMapSign SunyshoreCity_Text_MapSign
+    DrawSignpostInstantMessage SunyshoreCity_Text_MapSign, SIGNPOST_TYPE_MAP, 0, 0x800C
+    SetSignpostCommand SIGNPOST_CMD_SCROLL_IN
+    WaitForSignpostDone
+    GetSignpostInput VAR_RESULT
+    CallCommonScript CommonScript_HandleSignpostInput
     End
 
 SunyshoreCity_GymSignpost:
-    ShowScrollingSign SunyshoreCity_Text_SignPokemonGym
+    DrawSignpostTextBox SIGNPOST_TYPE_SCROLLING, 0
+    SetSignpostCommand SIGNPOST_CMD_SCROLL_IN
+    WaitForSignpostDone
+    DrawSignpostScrollingMessage SunyshoreCity_Text_SignPokemonGym, VAR_RESULT
+    CallCommonScript CommonScript_HandleSignpostInput
     End
 
 SunyshoreCity_SignboardVistaLighthouse:
@@ -579,89 +136,24 @@ SunyshoreCity_SealMerchant_Unused:
     CallCommonScript CommonScript_VendorGreetingGeneric
     CloseMessageWithoutErasing
     GetDayOfWeek VAR_RESULT
-    SetVar VAR_0x8008, VAR_RESULT
-    GoToIfEq VAR_0x8008, DAY_OF_WEEK_SUNDAY, SunyshoreCity_SealMerchantSunday_Unused
-    GoToIfEq VAR_0x8008, DAY_OF_WEEK_MONDAY, SunyshoreCity_SealMerchantMonday_Unused
-    GoToIfEq VAR_0x8008, DAY_OF_WEEK_TUESDAY, SunyshoreCity_SealMerchantTuesday_Unused
-    GoToIfEq VAR_0x8008, DAY_OF_WEEK_WEDNESDAY, SunyshoreCity_SealMerchantWednesday_Unused
-    GoToIfEq VAR_0x8008, DAY_OF_WEEK_THURSDAY, SunyshoreCity_SealMerchantThursday_Unused
-    GoToIfEq VAR_0x8008, DAY_OF_WEEK_FRIDAY, SunyshoreCity_SealMerchantFriday_Unused
-    GoToIfEq VAR_0x8008, DAY_OF_WEEK_SATURDAY, SunyshoreCity_SealMerchantSaturday_Unused
-    End
-
-SunyshoreCity_SealMerchantSunday_Unused:
-    PokeMartSeal MART_SEAL_ID_SUNYSHORE_MONDAY
-    GoTo SunyshoreCity_SealMerchantEnd_Unused
-
-SunyshoreCity_SealMerchantMonday_Unused:
-    PokeMartSeal MART_SEAL_ID_SUNYSHORE_TUESDAY
-    GoTo SunyshoreCity_SealMerchantEnd_Unused
-
-SunyshoreCity_SealMerchantTuesday_Unused:
-    PokeMartSeal MART_SEAL_ID_SUNYSHORE_WEDNESDAY
-    GoTo SunyshoreCity_SealMerchantEnd_Unused
-
-SunyshoreCity_SealMerchantWednesday_Unused:
-    PokeMartSeal MART_SEAL_ID_SUNYSHORE_THURSDAY
-    GoTo SunyshoreCity_SealMerchantEnd_Unused
-
-SunyshoreCity_SealMerchantThursday_Unused:
-    PokeMartSeal MART_SEAL_ID_SUNYSHORE_FRIDAY
-    GoTo SunyshoreCity_SealMerchantEnd_Unused
-
-SunyshoreCity_SealMerchantFriday_Unused:
-    PokeMartSeal MART_SEAL_ID_SUNYSHORE_SATURDAY
-    GoTo SunyshoreCity_SealMerchantEnd_Unused
-
-SunyshoreCity_SealMerchantSaturday_Unused:
-    PokeMartSeal MART_SEAL_ID_SUNYSHORE_SUNDAY
-    GoTo SunyshoreCity_SealMerchantEnd_Unused
-
-SunyshoreCity_SealMerchantEnd_Unused:
-    ReleaseAll
+    SetVarFromVar VAR_0x8008, 0x800C
+    GoToIfEq VAR_0x8008, 0, SunyshoreCity_Script_043D
+    GoToIfEq VAR_0x8008, 1, SunyshoreCity_Script_0447
+    GoToIfEq VAR_0x8008, 2, SunyshoreCity_Script_0451
+    GoToIfEq VAR_0x8008, 3, SunyshoreCity_Script_045B
+    GoToIfEq VAR_0x8008, 4, SunyshoreCity_Script_0465
+    GoToIfEq VAR_0x8008, 5, SunyshoreCity_Script_046F
+    GoToIfEq VAR_0x8008, 6, SunyshoreCity_Script_0479
     End
 
 SunyshoreCity_Flint:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    GoToIfSet FLAG_VOLKNER_RETURNED_TO_GYM, SunyshoreCity_VolknerFinallyCameBack
+    GoToIfSet FLAG_VOLKNER_RETURNED_TO_GYM, SunyshoreCity_Script_0483
     Message SunyshoreCity_Text_VolknerNotBackYet
     WaitButton
     CloseMessage
-    ReleaseAll
-    End
-
-SunyshoreCity_VolknerFinallyCameBack:
-    Message SunyshoreCity_Text_VolknerFinallyCameBack
-    CloseMessage
-    WaitTime 15, VAR_RESULT
-    GetPlayerDir VAR_RESULT
-    GoToIfEq VAR_RESULT, DIR_NORTH, SunyshoreCity_FlintLeaveNorth
-    GoToIfEq VAR_RESULT, DIR_WEST, SunyshoreCity_FlintLeaveWest
-    GoToIfEq VAR_RESULT, DIR_EAST, SunyshoreCity_FlintLeaveEast
-    End
-
-SunyshoreCity_FlintLeaveNorth:
-    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintLeaveNorth
-    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchFlintLeaveNorthEast
-    WaitMovement
-    GoTo SunyshoreCity_RemoveVolkner
-
-SunyshoreCity_FlintLeaveWest:
-    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintLeaveWestEast
-    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchFlintLeaveWest
-    WaitMovement
-    GoTo SunyshoreCity_RemoveVolkner
-
-SunyshoreCity_FlintLeaveEast:
-    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintLeaveWestEast
-    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchFlintLeaveNorthEast
-    WaitMovement
-    GoTo SunyshoreCity_RemoveVolkner
-
-SunyshoreCity_RemoveVolkner:
-    RemoveObject LOCALID_FLINT
     ReleaseAll
     End
 
@@ -669,78 +161,619 @@ SunyshoreCity_Dahlia:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckBadgeAcquired BADGE_ID_COAL, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
-    CheckBadgeAcquired BADGE_ID_FOREST, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
-    CheckBadgeAcquired BADGE_ID_COBBLE, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
-    CheckBadgeAcquired BADGE_ID_FEN, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
-    CheckBadgeAcquired BADGE_ID_RELIC, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
-    CheckBadgeAcquired BADGE_ID_MINE, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
-    CheckBadgeAcquired BADGE_ID_ICICLE, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
+    Message SunyshoreCity_Text_Imported_031
     CheckBadgeAcquired BADGE_ID_BEACON, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaStillOnGymChallenge
+    GoToIfEq VAR_RESULT, 0, SunyshoreCity_Script_04E3
     Message SunyshoreCity_Text_Imported_033
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, SunyshoreCity_DahliaDeclined
+    GoToIfEq VAR_RESULT, 1, SunyshoreCity_Script_04EE
     Message SunyshoreCity_Text_Imported_035
     CloseMessage
-    StartTrainerBattle TRAINER_RENEGADE_0973_DAHLIA
+    StartTrainerBattle 0x03CD, 0
     CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_DahliaBlackout
-    SetTrainerFlag TRAINER_RENEGADE_0973_DAHLIA
-    SetFlag FLAG_UNK_0x0A11
+    GoToIfEq VAR_RESULT, 0, SunyshoreCity_Script_04F9
     Message SunyshoreCity_Text_Imported_036
-    WaitButton
-    GoTo SunyshoreCity_DahliaEnd
+    CloseMessage
+    GetPlayerDir VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, SunyshoreCity_Script_04FF
+    GoTo SunyshoreCity_Script_050F
 
-SunyshoreCity_DahliaStillOnGymChallenge:
+    SetFlag FLAG_HIDE_SANDGEM_TOWN_LAB_COUNTERPART
+    SetVarFromValue VAR_SANDGEM_TOWN_LAB_STATE, 4
+    Return
+
+SunyshoreCity_HideSandgemTownLabCounterpart:
+    SetFlag FLAG_HIDE_SANDGEM_TOWN_LAB_COUNTERPART
+    SetVarFromValue VAR_SANDGEM_TOWN_LAB_STATE, 4
+    Return
+
+SunyshoreCity_SetFlintPositionAtGate:
+    SetObjectEventPos LOCALID_FLINT, 0x0349, 0x0316
+    SetObjectEventMovementType LOCALID_FLINT, MOVEMENT_TYPE_LOOK_WEST
+    SetObjectEventDir LOCALID_FLINT, DIR_WEST
+    End
+
+SunyshoreCity_Script_038F:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalEnterX853
+    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalEnterWest
+    WaitMovement
+    GoTo SunyshoreCity_Script_051F
+
+SunyshoreCity_Script_03A7:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalEnterX854
+    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalEnterWest
+    WaitMovement
+    GoTo SunyshoreCity_Script_051F
+
+SunyshoreCity_Script_03BF:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalEnterX855
+    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_089C
+    WaitMovement
+    GoTo SunyshoreCity_Script_051F
+
+SunyshoreCity_Script_03D7:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalEnterX856
+    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalEnterEast
+    WaitMovement
+    GoTo SunyshoreCity_Script_051F
+
+SunyshoreCity_Script_03EF:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalEnterX857
+    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalEnterEast
+    WaitMovement
+    GoTo SunyshoreCity_Script_051F
+
+SunyshoreCity_Script_0407:
+    Message SunyshoreCity_Text_ICameToGetStronger
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SunyshoreCity_Script_0412:
+    Message SunyshoreCity_Text_ForcedToTurnBack
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SunyshoreCity_Script_041D:
+    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintWalkToPlayerZ790
+    WaitMovement
+    GoTo SunyshoreCity_Script_0661
+
+SunyshoreCity_Script_042D:
+    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintWalkToPlayerZ791
+    WaitMovement
+    GoTo SunyshoreCity_Script_0661
+
+SunyshoreCity_Script_043D:
+    PokeMartSeal 0
+    GoTo SunyshoreCity_Script_06C5
+
+SunyshoreCity_Script_0447:
+    PokeMartSeal 1
+    GoTo SunyshoreCity_Script_06C5
+
+SunyshoreCity_Script_0451:
+    PokeMartSeal 2
+    GoTo SunyshoreCity_Script_06C5
+
+SunyshoreCity_Script_045B:
+    PokeMartSeal 3
+    GoTo SunyshoreCity_Script_06C5
+
+SunyshoreCity_Script_0465:
+    PokeMartSeal 4
+    GoTo SunyshoreCity_Script_06C5
+
+SunyshoreCity_Script_046F:
+    PokeMartSeal 5
+    GoTo SunyshoreCity_Script_06C5
+
+SunyshoreCity_Script_0479:
+    PokeMartSeal 6
+    GoTo SunyshoreCity_Script_06C5
+
+SunyshoreCity_Script_0483:
+    Message SunyshoreCity_Text_Imported_028
+    CloseMessage
+    WaitTime 15, VAR_RESULT
+    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_0900
+    WaitMovement
+    Message SunyshoreCity_Text_Imported_030
+    SetVarFromValue VAR_0x8004, 0x0179
+    SetVarFromValue VAR_0x8005, 99
+    CallCommonScript CommonScript_AddItemQuantity
+    Message SunyshoreCity_Text_Imported_029
+    CloseMessage
+    WaitTime 15, VAR_RESULT
+    GetPlayerDir VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, SunyshoreCity_Script_06C9
+    GoToIfEq VAR_RESULT, 2, SunyshoreCity_Script_06E1
+    GoToIfEq VAR_RESULT, 3, SunyshoreCity_Script_06F9
+    End
+
+SunyshoreCity_Script_04E3:
     Message SunyshoreCity_Text_Imported_032
     WaitButton
-    GoTo SunyshoreCity_DahliaEnd
+    CloseMessage
+    ReleaseAll
+    End
 
-SunyshoreCity_DahliaDeclined:
+SunyshoreCity_Script_04EE:
     Message SunyshoreCity_Text_Imported_034
     WaitButton
-    GoTo SunyshoreCity_DahliaEnd
+    CloseMessage
+    ReleaseAll
+    End
 
-SunyshoreCity_DahliaBlackout:
+SunyshoreCity_Script_04F9:
     BlackOutFromBattle
     ReleaseAll
     End
 
-SunyshoreCity_DahliaEnd:
+SunyshoreCity_Script_04FF:
+    ApplyMovement LOCALID_DAHLIA, SunyshoreCity_Movement_0908
+    WaitMovement
+    GoTo SunyshoreCity_Script_0711
+
+SunyshoreCity_Script_050F:
+    ApplyMovement LOCALID_DAHLIA, SunyshoreCity_Movement_0954
+    WaitMovement
+    GoTo SunyshoreCity_Script_0711
+
+SunyshoreCity_Script_051F:
+    BufferRivalName 0
+    BufferPlayerName 1
+    Message SunyshoreCity_Text_YouGotAllBadges
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalWalkOnSpotSouth
+    WaitMovement
+    Message SunyshoreCity_Text_YouWatchMe
+    CallIfEq VAR_0x8004, 0x0355, SunyshoreCity_Script_071D
+    CallIfEq VAR_0x8004, 0x0356, SunyshoreCity_Script_0729
+    CallIfEq VAR_0x8004, 0x0357, SunyshoreCity_Script_0735
+    CallIfEq VAR_0x8004, 0x0358, SunyshoreCity_Script_0741
+    CallIfEq VAR_0x8004, 0x0359, SunyshoreCity_Script_074D
+    Message SunyshoreCity_Text_HurryToPokemonLeague
     CloseMessage
+    CallIfEq VAR_0x8004, 0x0355, SunyshoreCity_Script_0759
+    CallIfEq VAR_0x8004, 0x0356, SunyshoreCity_Script_076D
+    CallIfEq VAR_0x8004, 0x0357, SunyshoreCity_Script_0781
+    CallIfEq VAR_0x8004, 0x0358, SunyshoreCity_Script_078D
+    CallIfEq VAR_0x8004, 0x0359, SunyshoreCity_Script_07A1
+    RemoveObject LOCALID_RIVAL
+    CallIfEq VAR_0x8004, 0x0355, SunyshoreCity_Script_07B5
+    CallIfEq VAR_0x8004, 0x0356, SunyshoreCity_Script_07C1
+    CallIfEq VAR_0x8004, 0x0357, SunyshoreCity_Script_07CD
+    CallIfEq VAR_0x8004, 0x0358, SunyshoreCity_Script_07D9
+    CallIfEq VAR_0x8004, 0x0359, SunyshoreCity_Script_07E5
+    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWalkOnSpotNorth
+    WaitMovement
+    Message SunyshoreCity_Text_HaveThisAsMyThanks
+    Call SunyshoreCity_Script_07F1
+    CloseMessage
+    CallIfEq VAR_0x8004, 0x0355, SunyshoreCity_Script_080D
+    CallIfEq VAR_0x8004, 0x0356, SunyshoreCity_Script_0819
+    CallIfEq VAR_0x8004, 0x0357, SunyshoreCity_Script_0825
+    CallIfEq VAR_0x8004, 0x0358, SunyshoreCity_Script_0831
+    CallIfEq VAR_0x8004, 0x0359, SunyshoreCity_Script_083D
+    SetVarFromValue VAR_SUNYSHORE_CITY_STATE, 3
+    ReleaseAll
+    End
+
+SunyshoreCity_Script_0661:
+    Message SunyshoreCity_Text_TheNamesFlint
+    CloseMessage
+    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_09B0
+    WaitMovement
+    WaitTime 15, VAR_RESULT
+    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintWalkOnSpotNormalWest
+    WaitMovement
+    Message SunyshoreCity_Text_GiveVolknerHotBattle
+    CloseMessage
+    WaitTime 15, VAR_RESULT
+    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintLeave
+    WaitMovement
+    RemoveObject LOCALID_FLINT
+    WaitTime 1, VAR_RESULT
+    SetObjectEventPos LOCALID_FLINT, 0x034D, 0x02EC
+    SetObjectEventMovementType LOCALID_FLINT, MOVEMENT_TYPE_LOOK_SOUTH
+    SetObjectEventDir LOCALID_FLINT, DIR_SOUTH
+    ClearFlag FLAG_HIDE_SUNYSHORE_CITY_FLINT
+    AddObject 18
+    SetVarFromValue VAR_SUNYSHORE_CITY_STATE, 1
+    ReleaseAll
+    End
+
+SunyshoreCity_Script_06C5:
+    ReleaseAll
+    End
+
+SunyshoreCity_Script_06C9:
+    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintLeaveNorth
+    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchFlintLeaveNorthEast
+    WaitMovement
+    GoTo SunyshoreCity_Script_0849
+
+SunyshoreCity_Script_06E1:
+    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintLeaveWestEast
+    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchFlintLeaveWest
+    WaitMovement
+    GoTo SunyshoreCity_Script_0849
+
+SunyshoreCity_Script_06F9:
+    ApplyMovement LOCALID_FLINT, SunyshoreCity_Movement_FlintLeaveWestEast
+    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchFlintLeaveNorthEast
+    WaitMovement
+    GoTo SunyshoreCity_Script_0849
+
+SunyshoreCity_Script_0711:
+    RemoveObject LOCALID_DAHLIA
+    SetFlag FLAG_UNK_0x0A11
+    ReleaseAll
+    End
+
+SunyshoreCity_Script_071D:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalWalkOnSpotWest
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_0729:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalWalkOnSpotWest
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_0735:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalWalkOnSpotNorth
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_0741:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalWalkOnSpotEast
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_074D:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_RivalWalkOnSpotEast
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_0759:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_0A18
+    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalLeave
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_076D:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_0A2C
+    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalLeave
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_0781:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_0A34
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_078D:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_0A3C
+    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalLeave
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_07A1:
+    ApplyMovement LOCALID_RIVAL, SunyshoreCity_Movement_0A44
+    ApplyMovement LOCALID_PLAYER, SunyshoreCity_Movement_PlayerWatchRivalLeave
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_07B5:
+    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineWalkToPlayerX853
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_07C1:
+    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineWalkToPlayerX854
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_07CD:
+    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineWalkToPlayerX855
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_07D9:
+    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineWalkToPlayerX856
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_07E5:
+    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineWalkToPlayerX857
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_07F1:
+    Message SunyshoreCity_Text_ThisIsntMuchBut
+    SetVarFromValue VAR_0x8004, 233
+    SetVarFromValue VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag FLAG_RECEIVED_SUNYSHORE_CITY_HM07
+    Message SunyshoreCity_Text_ThatHMContainsWaterfall
+    Return
+
+SunyshoreCity_Script_080D:
+    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineLeaveX853
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_0819:
+    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineLeaveX854
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_0825:
+    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineLeaveX855
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_0831:
+    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineLeaveX856
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_083D:
+    ApplyMovement LOCALID_JASMINE, SunyshoreCity_Movement_JasmineLeaveX857
+    WaitMovement
+    Return
+
+SunyshoreCity_Script_0849:
+    RemoveObject LOCALID_FLINT
     ReleaseAll
     End
 
     .balign 4, 0
+
+
+SunyshoreCity_Movement_JasmineNoticePlayer:
+    WalkOnSpotNormalSouth
+    EmoteExclamationMark
+    EndMovement
+
+SunyshoreCity_Movement_RivalEnterX853:
+    Delay8
+    WalkFastNorth 4
+    WalkFastWest
+    EndMovement
+
+SunyshoreCity_Movement_PlayerWatchRivalEnterWest:
+    WalkOnSpotNormalSouth
+    Delay8
+    WalkOnSpotNormalEast
+    EndMovement
+
+SunyshoreCity_Movement_RivalEnterX854:
+    Delay8
+    WalkFastNorth 4
+    WalkOnSpotFastWest
+    EndMovement
+
+SunyshoreCity_Movement_RivalEnterX855:
+    Delay8
+    WalkFastNorth 3
+    EndMovement
+
+SunyshoreCity_Movement_089C:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+SunyshoreCity_Movement_RivalEnterX856:
+    Delay8
+    WalkFastNorth 4
+    WalkOnSpotFastEast
+    EndMovement
+
+SunyshoreCity_Movement_PlayerWatchRivalEnterEast:
+    WalkOnSpotNormalSouth
+    Delay8 2
+    WalkOnSpotNormalWest
+    EndMovement
+
+SunyshoreCity_Movement_RivalEnterX857:
+    Delay8
+    WalkFastNorth 4
+    WalkFastEast
+    EndMovement
+
+SunyshoreCity_Movement_FlintWalkToPlayerZ790:
+    WalkNormalWest 3
+    WalkOnSpotNormalWest
+    EmoteExclamationMark
+    WalkNormalWest 5
+    EndMovement
+
+SunyshoreCity_Movement_FlintWalkToPlayerZ791:
+    WalkNormalSouth
+    WalkNormalWest 3
+    WalkOnSpotNormalWest
+    EmoteExclamationMark
+    WalkNormalWest 5
+    EndMovement
+
+SunyshoreCity_Movement_0900:
+    EmoteExclamationMark
+    EndMovement
+
+SunyshoreCity_Movement_0908:
+    WalkNormalWest 2
+    WalkNormalNorth 2
+    WalkNormalWest
+    FaceSouth 2
+    FaceEast 2
+    FaceNorth 2
+    FaceWest 2
+    WalkNormalWest 3
+    WalkNormalSouth 5
+    FaceEast 2
+    FaceNorth 2
+    FaceWest 2
+    FaceSouth 2
+    FaceEast 2
+    FaceNorth 2
+    FaceWest 2
+    FaceSouth 2
+    WalkNormalSouth 6
+    EndMovement
+
+SunyshoreCity_Movement_0954:
+    WalkNormalNorth 2
+    WalkNormalWest 2
+    WalkNormalWest
+    FaceSouth 2
+    FaceEast 2
+    FaceNorth 2
+    FaceWest 2
+    WalkNormalWest 3
+    WalkNormalSouth 5
+    FaceEast 2
+    FaceNorth 2
+    FaceWest 2
+    FaceSouth 2
+    FaceEast 2
+    FaceNorth 2
+    FaceWest 2
+    FaceSouth 2
+    WalkNormalSouth 6
+    EndMovement
+
+SunyshoreCity_Movement_RivalWalkOnSpotSouth:
+    WalkOnSpotFastSouth
+    EndMovement
+
+SunyshoreCity_Movement_PlayerWalkOnSpotNorth:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+SunyshoreCity_Movement_09B0:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+SunyshoreCity_Movement_FlintWalkOnSpotNormalWest:
+    WalkOnSpotNormalWest
+    EndMovement
+
+SunyshoreCity_Movement_FlintLeave:
+    WalkNormalEast 9
+    EndMovement
+
 SunyshoreCity_Movement_FlintLeaveNorth:
     WalkNormalEast
     WalkNormalSouth 2
     WalkNormalEast 8
     EndMovement
 
-    .balign 4, 0
-SunyshoreCity_Movement_FlintLeaveWestEast:
-    WalkNormalSouth 2
-    WalkNormalEast 9
-    EndMovement
-
-    .balign 4, 0
 SunyshoreCity_Movement_PlayerWatchFlintLeaveNorthEast:
     Delay8
     FaceEast
     EndMovement
 
-    .balign 4, 0
+SunyshoreCity_Movement_FlintLeaveWestEast:
+    WalkNormalSouth 2
+    WalkNormalEast 9
+    EndMovement
+
 SunyshoreCity_Movement_PlayerWatchFlintLeaveWest:
     Delay8
     WalkOnSpotNormalSouth
     WalkOnSpotNormalEast
+    EndMovement
+
+SunyshoreCity_Movement_RivalWalkOnSpotWest:
+    WalkOnSpotFastWest
+    EndMovement
+
+SunyshoreCity_Movement_RivalWalkOnSpotNorth:
+    WalkOnSpotFastNorth
+    EndMovement
+
+SunyshoreCity_Movement_RivalWalkOnSpotEast:
+    WalkOnSpotFastEast
+    EndMovement
+
+SunyshoreCity_Movement_0A18:
+    WalkFastSouth 8
+    EndMovement
+
+SunyshoreCity_Movement_PlayerWatchRivalLeave:
+    Delay8
+    WalkOnSpotNormalSouth
+    EndMovement
+
+SunyshoreCity_Movement_0A2C:
+    WalkFastSouth 8
+    EndMovement
+
+SunyshoreCity_Movement_0A34:
+    WalkFastSouth 8
+    EndMovement
+
+SunyshoreCity_Movement_0A3C:
+    WalkFastSouth 8
+    EndMovement
+
+SunyshoreCity_Movement_0A44:
+    WalkFastSouth 8
+    EndMovement
+
+SunyshoreCity_Movement_JasmineWalkToPlayerX853:
+    WalkNormalWest 4
+    WalkNormalSouth
+    EndMovement
+
+SunyshoreCity_Movement_JasmineWalkToPlayerX854:
+    WalkNormalWest 3
+    WalkNormalSouth
+    EndMovement
+
+SunyshoreCity_Movement_JasmineWalkToPlayerX855:
+    WalkNormalWest 2
+    WalkNormalSouth
+    EndMovement
+
+SunyshoreCity_Movement_JasmineWalkToPlayerX856:
+    WalkNormalWest
+    WalkNormalSouth
+    EndMovement
+
+SunyshoreCity_Movement_JasmineWalkToPlayerX857:
+    WalkNormalSouth
+    EndMovement
+
+SunyshoreCity_Movement_JasmineLeaveX853:
+    WalkNormalNorth
+    WalkNormalEast 4
+    WalkOnSpotNormalSouth
+    EndMovement
+
+SunyshoreCity_Movement_JasmineLeaveX854:
+    WalkNormalNorth
+    WalkNormalEast 3
+    WalkOnSpotNormalSouth
+    EndMovement
+
+SunyshoreCity_Movement_JasmineLeaveX855:
+    WalkNormalNorth
+    WalkNormalEast 2
+    WalkOnSpotNormalSouth
+    EndMovement
+
+SunyshoreCity_Movement_JasmineLeaveX856:
+    WalkNormalNorth
+    WalkNormalEast
+    WalkOnSpotNormalSouth
+    EndMovement
+
+SunyshoreCity_Movement_JasmineLeaveX857:
+    WalkNormalNorth
+    WalkOnSpotNormalSouth
     EndMovement

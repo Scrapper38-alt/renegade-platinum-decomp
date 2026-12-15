@@ -2336,8 +2336,16 @@ Der zuvor rekonstruierte Palmer-Kampfhandler gehörte nicht zum Ziel-Scriptmembe
 ## Route 213: Script und Vollbuild (2026-12-15)
 
 - Scriptmember 459 stimmt nach Übertragung der Ereignisse und Bewegungen in native Makros **1.684/1.684 Byte** mit der Referenz überein. Alle zehn Einstiegsoffsets passen. Die referenzseitig enthaltenen ungenutzten Blöcke bleiben erhalten.
-- Der Script-NARC-Build und der Voll-ROM-Build waren erfolgreich. Der Vollbuild lief mit dem SDK-Compiler unter QEMU, nachdem die native Ausführung mit SIGSYS abgebrochen war. ROM-SHA-1 ~BT~a208d38870305683c0a3cb8943ac9859c5c7e558~BT~.
+- Der Script-NARC-Build und der Voll-ROM-Build waren erfolgreich. Der Vollbuild lief mit dem SDK-Compiler unter QEMU, nachdem die native Ausführung mit SIGSYS abgebrochen war. ROM-SHA-1 `a208d38870305683c0a3cb8943ac9859c5c7e558`.
 - Der Vergleich der gebauten ROM ergibt **183/215 geänderte Scripts (85,12 %)** und **6.460/6.492 vergleichbare geänderte NARC-Payloads (99,51 %)**. 32 ungültige Zielindizes sind ausgeschlossen. Die Quoten messen Byteidentität der geprüften Payloads.
 - Der ROM-Vergleich meldet weiterhin 20 geänderte benannte Pfade und 304 geänderte FAT-Einträge. ARM7 stimmt überein, ARM9 und Overlays weichen ab. Zielheader ist Rev 1, Buildheader Rev 0. Laufzeit und Save-Kompatibilität bleiben ungeprüft.
 - Der neue Script-Konverter wurde für Route 213 durch einen bytegenauen Rückbau geprüft. Er unterstützt zusammenhängende feste Befehle und Bewegungsaktionen. Der optionale QEMU-Cross-Build wurde eingerichtet und mit dem RTC-Objekt geprüft.
-- Audits liegen unter ~BT~.toolchain/tmp/script-audit-route213-final.json~BT~, ~BT~.toolchain/tmp/narc-coverage-route213-fullrom.json~BT~ und ~BT~.toolchain/tmp/target-vs-current-fullrom-route213.json~BT~.
+- Audits liegen unter `.toolchain/tmp/script-audit-route213-final.json`, `.toolchain/tmp/narc-coverage-route213-fullrom.json` und `.toolchain/tmp/target-vs-current-fullrom-route213.json`.
+
+## 20 weitere Karten-Scripts bytegenau rekonstruiert (2026-12-15)
+
+- Der Konverter und die vorhandenen nativen Makros wurden für 20 Scriptmember eingesetzt. Bestehende Namen wurden bei übereinstimmenden Befehlsblöcken übernommen. Bei verbleibenden Hilfslabels bezeichnet die Hexzahl den Offset im Referenzmember. Die Befehlsreihenfolge und auch ungenutzte Referenzblöcke sind erhalten.
+- Alle 20 zusätzlichen Member stimmen nach dem Build vollständig mit der Referenz überein. Betroffen sind unter anderem Route 212 Nord, Route 227, Oreburgh, Eterna, Hearthome, Canalave, Pastoria und Jubilife.
+- Der Vollbuild unter QEMU gelang. ROM-SHA-1 `4531b162d059f838fed7289b49dffdbee92db104`. Der ROM-Vergleich ergibt **203/215 geänderte Scripts (94,42 %)** und **6.480/6.492 vergleichbare geänderte NARC-Payloads (99,82 %)**. 32 ungültige Zielindizes sind ausgeschlossen. Die Quoten messen die Byteidentität der geprüften Payloads.
+- ARM9 und Overlays weichen weiterhin ab. ARM7 stimmt überein. Der Zielheader meldet Rev 1, der Build Rev 0. Laufzeit und Save-Kompatibilität bleiben ungeprüft.
+- Audits liegen unter `.toolchain/tmp/script-audit-bulk.json`, `.toolchain/tmp/narc-coverage-bulk.json` und `.toolchain/tmp/target-vs-current-fullrom-bulk.json`.

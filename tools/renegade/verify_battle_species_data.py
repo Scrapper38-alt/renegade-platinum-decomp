@@ -5,10 +5,9 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
-import subprocess
 from pathlib import Path
 
+from audit_narc_packing import layout
 from import_battle_species_data import decode_move_text
 from sync_personal_data import narc_members
 
@@ -34,29 +33,33 @@ def compare_messages(target_fs: Path, build_dir: Path, bank_index: int, key: int
     return {"category": stem, "target_records": len(target), "built_records": len(built), "different_records": len(diffs), "first_different_ids": diffs[:20], "exact": len(target) == len(built) and not diffs}
 
 
+def compare_animation_archives(target: bytes, built: bytes) -> dict:
+    """Compare FAT-addressed payloads, including bytes after the declared GMIF end.
+
+    The reference archive can declare a shorter GMIF section than its physical
+    file. The game reads members via FAT offsets. Keep container equality
+    separate from member equality and reject out-of-file member ranges.
+    """
+    _, target_ranges = layout(target, use_file_bounds=True)
+    _, built_ranges = layout(built, use_file_bounds=True)
+    differences = []
+    for index in range(max(len(target_ranges), len(built_ranges))):
+        left = target_ranges[index] if index < len(target_ranges) else None
+        right = built_ranges[index] if index < len(built_ranges) else None
+        if left is None or right is None:
+            differences.append(index)
+        elif target[left[0]:left[1]] != built[right[0]:right[1]]:
+            differences.append(index)
+    return {"category": "move animations", "target_records": len(target_ranges),
+            "built_records": len(built_ranges), "different_records": len(differences),
+            "different_indices": differences, "container_equal": target == built,
+            "exact": len(target_ranges) == len(built_ranges) and not differences}
+
+
 def compare_move_animations(target_fs: Path, build_dir: Path) -> dict:
-    build_dir = build_dir.resolve()
-    target_fs = target_fs.resolve()
-    work = build_dir / "renegade_move_validation"
-    if work.exists():
-        shutil.rmtree(work)
-    work.mkdir(parents=True)
-    target_archive = work / "target_we.arc"
-    built_archive = work / "built_we.narc"
-    shutil.copy2(target_fs / "wazaeffect/we.arc", target_archive)
-    shutil.copy2(build_dir / "res/moves/anim_scripts.narc", built_archive)
-    nitroarc = (build_dir / "tools/nitroarc/nitroarc").resolve()
-    subprocess.run([str(nitroarc), "-xf", target_archive.name], cwd=work, check=True, stdout=subprocess.DEVNULL)
-    subprocess.run([str(nitroarc), "-xf", built_archive.name], cwd=work, check=True, stdout=subprocess.DEVNULL)
-    target_dir, built_dir_local = work / "target_we.arc.d", work / "built_we.narc.d"
-    target = sorted(target_dir.glob("*.bin"))
-    built = sorted(built_dir_local.glob("*.bin"))
-    diffs = []
-    if len(target) == len(built):
-        for i, (a, b) in enumerate(zip(target, built)):
-            if a.read_bytes() != b.read_bytes():
-                diffs.append(i)
-    return {"category": "move animations", "target_records": len(target), "built_records": len(built), "different_records": len(diffs), "different_indices": diffs, "exact": len(target) == len(built) and not diffs}
+    target = (target_fs / "wazaeffect/we.arc").read_bytes()
+    built = (build_dir / "res/moves/anim_scripts.narc").read_bytes()
+    return compare_animation_archives(target, built)
 
 
 def main() -> None:

@@ -1,3 +1,9 @@
+## Kampfanimationen und Archivkopf (2026-12-15)
+
+Die 501/501 über die FAT erreichbaren Animationsmitglieder stimmen mit der Referenz überein (**100 %**). Die gesamte Datei `wazaeffect/we.arc` weicht an zwei Bytes des GMIF-Größenfeldes ab. Die Referenz deklariert dort 80 Byte weniger als die physische Datei enthält. Der Build behält den regulären Archivkopf bei. Die Spielanimationen werden über die FAT-Bereiche verglichen, einschließlich der Daten hinter der deklarierten Grenze.
+
+Der Prüfer unterscheidet jetzt Mitglieds- und Container-Gleichheit und meldet ungültige Dateibereiche als Fehler. Drei Werkzeugtests prüfen diese Fälle. Der ROM-Build und das Spielverhalten wurden durch diese Änderung am Prüfer nicht verändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Blumenuhr der Ewigen-Arena (2026-12-15)
 
 Drei vorbereitete Spielstände starten jeweils vor einem der Trainer. In beiden ROMs wechseln Uhr und Trainerzähler nach dem Kampf wie erwartet von 0 auf 1, 1 auf 2 und 2 auf 3. Damit stimmen **3/3 geprüfte Übergänge (100 %)** überein. Je Lauf stimmen **9/9 Spielstand-Kategorien (100 %)** überein, alle gefundenen Block-Prüfsummen sind gültig.

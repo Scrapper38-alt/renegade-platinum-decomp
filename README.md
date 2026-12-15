@@ -11,11 +11,13 @@ Falls der native 32-Bit-Metrowerks-Compiler in der Umgebung mit `SIGSYS` endet, 
 ~~~bash
 export MW_QEMU=/pfad/zu/qemu-i386-static
 export MW_SYSROOT=/pfad/zum/i686-sysroot
+python3 tools/scripts/lsfgen.py platinum.us/main.lsf.in --prefix-dir main.nef.p/ \
+  --dest-lsf platinum.us/main.lsf --dest-c src/meson.build
 meson setup build-qemu --cross-file meson/cross_qemu.ini --native-file meson/native.ini -Drevision=0
 ninja -C build-qemu pokeplatinum.us.nds
 ~~~
 
-`MW_SYSROOT` muss die Verzeichnisstruktur des i686-Userspace enthalten. Standardmäßig sucht der Runner QEMU unter `.toolchain/qemu/usr/bin/qemu-i386-static` und den Userspace unter `.toolchain/i686`. Bei einem lokalen Host-Toolchain-Verzeichnis können außerdem die üblichen Meson- und pkg-config-Pfade erforderlich sein. Der QEMU-Pfad verwendet die im Repository vorhandene Metrowerks-SDK-Konfiguration.
+`MW_SYSROOT` muss die Verzeichnisstruktur des i686-Userspace enthalten. Standardmäßig sucht der Runner QEMU unter `.toolchain/qemu/usr/bin/qemu-i386-static` und den Userspace unter `.toolchain/i686`. Die Metroskrew-SDK-Dateien müssen unter `tools/metroskrew` installiert sein. Der Generator vor `meson setup` erstellt die von Meson benötigten lokalen Quelldateilisten. Bei einem lokalen Host-Toolchain-Verzeichnis können außerdem die üblichen Meson- und pkg-config-Pfade erforderlich sein.
 
 ## Stand und Vergleich
 

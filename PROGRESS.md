@@ -2737,3 +2737,10 @@ Der Audit besteht **58/58 ausgewählte Kontrollen (100 %)**. Die Zeigerprüfung 
 Der Karten-Unterbuild verwendet ein eigenes Ninja-Zustandsverzeichnis für Protokoll und Sperre. Dadurch können Ninja 1.13 und spätere Versionen den Unterbuild innerhalb des Hauptbuilds ausführen. Die Ausgabepfade bleiben unverändert. Ein Integrationstest prüft verschachtelte Aufrufe mit einem Pfad, der Leerzeichen enthält.
 
 Der inkrementelle ROM-Build lief erfolgreich und erzeugte erneut SHA-1 `e05812fceb2aa57a10454cbd7670fc2158b7f67e`. **38/38 Werkzeugtests (100 %)** bestehen mit Ninja 1.13. Die Prüfung eines vollständigen Neuaufbaus aus einem frischen Checkout läuft gesondert.
+
+
+## Erfolgreicher Neuaufbau aus frischem Checkout (2026-12-15)
+
+Ein frischer lokaler Git-Clone von `a74906df925584c1d25907267029ea151df04ac6` wurde mit den dokumentierten Metroskrew-, QEMU- und Host-Werkzeugen gebaut. Die externen Meson-Abhängigkeiten wurden lokal bereitgestellt. Nach der Quelldateigenerierung und Meson-Konfiguration lief der vollständige Ninja-1.13.2-Build einschließlich Karten-Unterbuild erfolgreich durch.
+
+**2/2 geprüfte Builds (100 %)** erzeugten byteidentische ROMs mit SHA-1 `e05812fceb2aa57a10454cbd7670fc2158b7f67e`. Ein direkter Bytevergleich bestätigt die Gleichheit. Der Engine-Audit des frischen Builds besteht **58/58 Kontrollen (100 %)**. Die Referenz-ROM wird beim Build nicht angewendet. Die Gleichheit mit der Referenz-ROM und der gesamte Spielverlauf bleiben gesondert zu prüfen.

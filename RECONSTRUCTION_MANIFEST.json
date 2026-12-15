@@ -6701,6 +6701,9 @@
     "incremental_build_passed": true,
     "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
     "nested_build_integration_test_passed": true,
-    "clean_checkout_build": "pending"
+    "clean_checkout_build": "passed",
+    "clean_checkout_commit": "a74906df925584c1d25907267029ea151df04ac6",
+    "clean_build_byte_identical": true,
+    "clean_build_engine_checks_passed": 58
   }
 }

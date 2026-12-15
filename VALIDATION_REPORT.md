@@ -1516,8 +1516,8 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 
 ## Floaroma Meadow target flows reconstructed further (2026-12-15)
 
-- The target bytecode starts one battle with trainer ID `0x0129` and calls `FloaromaMeadow_DefeatedGrunts` directly after victory. Honey Tree species selection is a separate return routine. Grass Master victory gives the Meadow Plate and jumps to the repeat dialogue; a loss returns directly to the field.
-- Full US Rev 0 build succeeded (SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`). Member 277 is 1,408 bytes versus 1,424 target bytes and remains mismatched. Exact changed-script coverage remains **175/215 (81.40%)** and comparable changed-NARC identity remains **6,452/6,492 (99.38%)**. These measure complete byte matches within the compared members only.
+- Correction to the initial battle interpretation: the target bytecode starts a double battle against Trainers `0x0128` and `0x0129`, then calls `FloaromaMeadow_DefeatedGrunts`. Honey Tree species selection is a separate return routine. Grass Master state uses flag `0x08E9` and victory jumps to the repeat dialogue.
+- Member 277 is 1,456 bytes versus 1,424 target bytes, with 75 differing bytes and all entry offsets matching. Exact changed-script coverage remains **175/215 (81.40%)** and comparable changed-NARC identity remains **6,452/6,492 (99.38%)**. These are scoped byte matches only. The script archive builds; a full build currently stops because bundled `mwccarm` receives SIGSYS. Last successful full ROM SHA-1 before the current source update: `6e9669d5e0d5b13b85d46feae40a1431c70597d7`.
 - Whole ROM comparison remains 20 named paths and 304 FAT entries; runtime and save compatibility are untested. Honey Tree verification remains 20/20.
 - Evidence: `.toolchain/tmp/script-audit-floaroma-grassmaster.json`, `.toolchain/tmp/narc-coverage-floaroma-grassmaster.json`, and `.toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json`.
 

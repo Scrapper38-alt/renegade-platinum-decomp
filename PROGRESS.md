@@ -2239,7 +2239,7 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 
 ## Floaroma-Wiese: weitere Zielpfade rekonstruiert (2026-12-15)
 
-- Der Zielbytecode startet einen Kampf mit Trainer-ID `0x0129` und ruft nach dem Sieg direkt `FloaromaMeadow_DefeatedGrunts` auf. Die Honigbaum-Artenwahl ist eine eigene Rückgabe-Routine, und der Grass Master vergibt die Meadow Plate mit direktem Sprung in den Wiederholungsdialog; bei Niederlage kehrt das Script direkt ins Feld zurück.
-- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`. Member 277 hat 1.408 statt 1.424 Zielbyte und bleibt byteverschieden; die Script-Quote bleibt **175/215 (81,40 %)**, die NARC-Quote **6.452/6.492 (99,38 %)**. Beide messen nur vollständige Byteübereinstimmung innerhalb ihrer verglichenen Member.
+- Korrektur der ersten Kampf-Deutung: Der Zielbytecode startet einen Doppelkampf gegen Trainer `0x0128` und `0x0129`, danach folgt `FloaromaMeadow_DefeatedGrunts`. Die Honigbaum-Artenwahl ist eine eigene Rückgabe-Routine; der Grass Master verwendet Flag `0x08E9` und springt nach dem Sieg in den Wiederholungsdialog.
+- Member 277 ist nun 1.456 statt 1.424 Zielbyte lang, weicht an 75 Bytes ab und hat passende Entry-Offsets. Die Script-Quote bleibt **175/215 (81,40 %)**, die NARC-Quote **6.452/6.492 (99,38 %)**. Script-Archiv-Build erfolgreich; Vollbuild derzeit durch `mwccarm` SIGSYS blockiert. Letzter erfolgreicher Vollbuild-SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`.
 - ROM-Vergleich weiterhin 20 benannte Pfade/304 FAT-Einträge; Laufzeit- und Speicherstandtests sind offen. Honigbaumprüfung 20/20.
 - Audits: `.toolchain/tmp/script-audit-floaroma-grassmaster.json`, `.toolchain/tmp/narc-coverage-floaroma-grassmaster.json` und `.toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json`.

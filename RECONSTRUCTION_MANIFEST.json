@@ -133,6 +133,14 @@
       "direct_matching_categories_per_case": 9,
       "total_categories_per_case": 9,
       "scope": "Positive prepared-save item-use tests. Includes 13 held-item trade alternatives, 7 Eevee paths, 1 Feebas path, 2 gender-dependent target species and 22 other direct paths. Does not cover all rejection conditions or actual link trades."
+    },
+    "nincada_runtime": {
+      "successful_cases": 2,
+      "tested_cases": 2,
+      "matching_categories_per_case": 9,
+      "total_categories_per_case": 9,
+      "whole_saves_equal": true,
+      "scope": "Prepared evolution with a free party slot, with and without a Poké Ball. Full-party case untested."
     }
   },
   "language": "English",

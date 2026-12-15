@@ -261,7 +261,11 @@
                 "だから　クキを　ねらう　あいてとは\n",
                 "いのちがけで　たたかうのだ。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_NORMAL",
+            "TYPE_FLYING"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_SOUTH_WEST",

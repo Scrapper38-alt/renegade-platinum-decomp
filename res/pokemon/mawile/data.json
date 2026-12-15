@@ -271,7 +271,11 @@
                 "おおあごが　あたまに　ついている。\n",
                 "てっこつを　かみきってしまう。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_STEEL",
+            "TYPE_STEEL"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_NORTH_EAST",

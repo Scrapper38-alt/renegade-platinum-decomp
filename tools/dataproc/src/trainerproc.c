@@ -114,10 +114,13 @@ static size_t          numMessages     = 0;
 static size_t          numTrainerNames = 0;
 
 enum { RENEGADE_TRAINER_NAME_COUNT = 1201 };
+// Renegade keeps the original field-trainer script and offset tables.
+// Additional trainer records are used by dedicated scripts.
+enum { FIELD_TRAINER_COUNT = TRAINER_RENEGADE_0928_DAWN };
 
 static void EmitTrainerScripts(void)
 {
-    for (size_t i = 0; i < MAX_TRAINERS; i++) TextFile_Printf(F_TRAINER_SCRIPTS, "    ScriptEntry Battles_Trainer\n");
+    for (size_t i = 0; i < FIELD_TRAINER_COUNT; i++) TextFile_Printf(F_TRAINER_SCRIPTS, "    ScriptEntry Battles_Trainer\n");
     TextFile_Printf(F_TRAINER_SCRIPTS, "    ScriptEntry Battles_ApproachingTrainer\n");
     TextFile_Printf(F_TRAINER_SCRIPTS, "    ScriptEntryEnd\n");
 }
@@ -382,8 +385,12 @@ static void EmitMessages(void)
         }
     }
 
+    // Preserve the target's three exceptional field-message lookups.
+    offsets[TRAINER_DUMMY_005] = 0;
+    offsets[TRAINER_DUMMY_126] = offsets[TRAINER_RENEGADE_1064_CHERYL];
+    offsets[TRAINER_DUMMY_213] = offsets[TRAINER_RENEGADE_1019_TRAYNEE];
     Archive_Pack(A_MESSAGE_TABLE, table, numMessages * sizeof(*table));
-    Archive_Pack(A_MESSAGE_OFFSETS, offsets, sizeof(offsets));
+    Archive_Pack(A_MESSAGE_OFFSETS, offsets, FIELD_TRAINER_COUNT * sizeof(*offsets));
     free(table);
 }
 

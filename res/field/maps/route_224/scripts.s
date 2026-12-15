@@ -11,8 +11,8 @@
     ScriptEntry Route224_CoordEvent_Marley
     ScriptEntry Route224_Marley
     ScriptEntry Route224_Nurse
-    ScriptEntry Route224_CounterpartDispatch
     ScriptEntry Route224_Counterpart
+    ScriptEntry Route224_CounterpartVariant
     ScriptEntryEnd
 
 
@@ -154,7 +154,7 @@ Route224_Nurse:
     ReleaseAll
     End
 
-Route224_CounterpartDispatch:
+Route224_Counterpart:
     GetPlayerGender VAR_MAP_LOCAL_0x00
     CompareVarToValue VAR_MAP_LOCAL_0x00, 0
     GoToIf 1, Route224_Script_051F
@@ -162,7 +162,7 @@ Route224_CounterpartDispatch:
     GoToIf 1, Route224_Script_0530
     End
 
-Route224_Counterpart:
+Route224_CounterpartVariant:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer

@@ -241,7 +241,11 @@
                 "たたかってきた。しっぽの　やいばを\n",
                 "いわで　とぎ　たたかいに　そなえる。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_POISON",
+            "TYPE_POISON"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_NORTH_WEST",

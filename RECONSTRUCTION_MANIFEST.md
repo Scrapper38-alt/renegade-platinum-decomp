@@ -1456,3 +1456,11 @@ Zwölf weitere Karten-Scriptmember wurden in native Befehls- und Bewegungsmakros
 Der Audit ergibt **215/215 geänderte Scripts (100,00 %)** und **6.491/6.492 vergleichbare geänderte NARC-Payloads (99,98 %)**. Die 32 ungültigen Zielindizes sind ausgeschlossen. Der verbleibende geänderte NARC-Member ist `zone_event.narc` 385. Dies sind Bytequoten der jeweiligen Prüfmenge. Unveränderte Zielmember, Engine, Overlays, Laufzeit und Save-Kompatibilität sind damit nicht vollständig bestätigt.
 
 Audits liegen unter `.toolchain/tmp/script-audit-final.json`, `.toolchain/tmp/narc-coverage-scripts-final.json` und `.toolchain/tmp/target-vs-current-scripts-final.json`.
+
+## Ressourcenindizes und Route 224 (2026-12-15)
+
+Die Pokédex-Typindizes verwenden für 49 geänderte Arten die ursprünglichen Index-Typen. Die englische Nummernnamensliste verwendet Großbuchstaben. Die Trainer-Offsettabelle und die gemeinsame Trainer-Scripttabelle folgen dem Referenzumfang. Drei abweichende Trainer-Dialogzuordnungen sind explizit abgebildet. Der Route-224-NPC verweist auf den richtigen Einstieg. Zwei zuvor unnötig veränderte, im Ziel unveränderte Scripts wurden zurückgesetzt.
+
+Der Vollbuild unter QEMU gelang mit SHA-1 `57f04209fe110037c7bd3494eafda731398cf4f2`. Der Audit misst **6.492/6.492 vergleichbare geänderte NARC-Payloads (100,00 %)** und **215/215 geänderte Scripts (100,00 %)**. 32 ungültige Zielindizes sind ausgeschlossen. Dies sind begrenzte Payload-Vergleiche. Die ROM enthält weiterhin Abweichungen, darunter ARM9, Overlays, Header und drei zusätzliche Scriptmember. Laufzeit und Save-Kompatibilität wurden noch nicht geprüft.
+
+Audits liegen unter `.toolchain/tmp/script-audit-resources.json`, `.toolchain/tmp/narc-coverage-resources.json` und `.toolchain/tmp/target-vs-current-resources.json`.

@@ -216,7 +216,11 @@
                 "まんげつに　さそわれて　ひとけのない\n",
                 "みずうみで　あそぶと　いわれている。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_NORMAL",
+            "TYPE_NORMAL"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_NORTH_EAST",

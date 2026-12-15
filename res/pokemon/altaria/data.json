@@ -253,7 +253,11 @@
                 "まるで　わたぐものように　みえる。\n",
                 "ソプラノの　こえで　ハミングする。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_DRAGON",
+            "TYPE_FLYING"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_SOUTH_WEST",

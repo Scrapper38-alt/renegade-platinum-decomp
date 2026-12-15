@@ -232,7 +232,11 @@
                 "ラブカスを　みつけた　カップルは\n",
                 "えいえんの　あいが　つづくという。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_WATER",
+            "TYPE_WATER"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_NONE",

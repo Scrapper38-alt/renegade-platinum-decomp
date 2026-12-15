@@ -1,3 +1,4 @@
+#include <ctype.h>
 #include <math.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -13,6 +14,7 @@
 #include "constants/string.h"
 #include "generated/evolution_methods.h"
 #include "generated/gender_ratios.h"
+#include "generated/pokemon_types.h"
 #include "generated/pokemon_body_shapes.h"
 #include "generated/pokemon_types.h"
 #include "generated/species.h"
@@ -589,6 +591,12 @@ static void ProcDexData(dp_node root, size_t species, const SpeciesData *persona
     dexData[species]          = ReadDexData(dex, species);
     dexData[species].types[0] = personal->types[0];
     dexData[species].types[1] = personal->types[1];
+    // The target's Pokédex type index retains the original classifications.
+    // Keep an explicit override when a species' battle typing has changed.
+    if (!dp_missing(dp_try(dex, ".index_types"))) {
+        dexData[species].types[0] = dp_u8(dp_lookup_at(dex, ".index_types[0]", L_TYPE));
+        dexData[species].types[1] = dp_u8(dp_lookup_at(dex, ".index_types[1]", L_TYPE));
+    }
     dexData[species].name     = Driver_Keep(String_Dupe(name != NULL ? name : "")); // NULL only after a staged error
 
     // The Origin Forme's types come from its own data, read after every species.
@@ -776,6 +784,11 @@ static void ProcLanguageText(dp_node locale, size_t species, const char *stem, s
         numbered = String_Format("%03zu  %s", species, name);
     }
 
+    if (languages[lang].isGameLanguage) {
+        for (char *p = numbered; *p; p++) {
+            if ((unsigned char)*p < 128) *p = (char)toupper((unsigned char)*p);
+        }
+    }
     TextBank_PushString(languages[lang].numberedBank, numbered,
                         "species_name_with_natdex_number_%s_%s", code, stem);
     free(numbered);
@@ -997,8 +1010,9 @@ static void PackDexData(int archive, const DexData *data)
         Archive_Pack(archive, list + start, (i - start) * sizeof(*list));
     }
 
-    // Files 27 through 44: species by type, without the Mystery type
+    // Files 27 through 44: the original type index has no Fairy slot.
     for (u8 type = 0; type < NUM_POKEMON_TYPES; type++) {
+        if (type == TYPE_FAIRY) continue;
 
         size_t count = 0;
         for (u16 s = 1; IsNationalDex(s); s++) {
@@ -1029,20 +1043,17 @@ int main(int argc, char **argv)
 
     for (size_t i = 0; i < NELEMS(altFormsWithData); i++) {
         dp_file          *file     = Driver_Load("%s/%s/data.json", baseDir, altFormsWithData[i].dir);
-        const SpeciesData personal = ProcSpecies(dp_root(file), SPECIES_BAD_EGG + 1 + i,
-                                                 altFormsWithData[i].dir, altFormsWithData[i].icon);
+        ProcSpecies(dp_root(file), SPECIES_BAD_EGG + 1 + i,
+                    altFormsWithData[i].dir, altFormsWithData[i].icon);
         Driver_Close(file);
 
-        if (altFormsWithData[i].isGiratinaOrigin) {
-            giratinaOrigin.types[0] = personal.types[0];
-            giratinaOrigin.types[1] = personal.types[1];
-        }
     }
 
     PackDexData(A_POKEDEX_GIRA_ALTERED, dexData);
 
     DexData origin[NATIONAL_DEX_MAX];
     memcpy(origin, dexData, sizeof(origin));
+    memcpy(giratinaOrigin.types, dexData[SPECIES_GIRATINA].types, sizeof(giratinaOrigin.types));
     origin[SPECIES_GIRATINA] = giratinaOrigin;
     PackDexData(A_POKEDEX_GIRA_ORIGIN, origin);
 

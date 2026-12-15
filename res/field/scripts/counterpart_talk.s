@@ -53,7 +53,7 @@ CounterpartTalk_CompletedLocalDex:
     GetNationalDexEnabled VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, CounterpartTalk_SeenEverySinnohPokemon
     GoToIfUnset FLAG_TALKED_TO_COUNTERPART_SISTER_WITH_NATIONAL_DEX, CounterpartTalk_HaveYouTalkedToMySister
-    GoToIfUnset FLAG_RP_RECEIVED_HEARTHOME_EEVEE, CounterpartTalk_HaveYouMetBebe
+    GoToIfUnset FLAG_RECEIVED_HEARTHOME_CITY_NORTHWEST_HOUSE_EEVEE, CounterpartTalk_HaveYouMetBebe
     CheckNationalDexCompleted VAR_RESULT
     GoToIfEq VAR_RESULT, TRUE, CounterpartTalk_CompletedNationalDex
     GoTo CounterpartTalk_PlayerHasPokeRadar

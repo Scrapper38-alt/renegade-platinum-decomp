@@ -244,7 +244,11 @@
                 "みずうみの　おくそこから　あらわれて\n",
                 "すさんだ　こころを　いやすという。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_WATER",
+            "TYPE_WATER"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_NONE",

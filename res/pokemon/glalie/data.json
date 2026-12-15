@@ -251,7 +251,11 @@
                 "こおりの　そうこうで　からだを\n",
                 "つつみこみ　みを　まもっている。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_ICE",
+            "TYPE_ICE"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_NORTH_EAST",

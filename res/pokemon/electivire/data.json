@@ -257,7 +257,11 @@
                 "おしあてて　２まんボルトいじょうの\n",
                 "でんりゅうを　ながして　こうげき。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_ELECTRIC",
+            "TYPE_ELECTRIC"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_NORTH_EAST",

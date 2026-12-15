@@ -34,33 +34,33 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "4ac0fdaa8f3c448b0202360f9914b826c5cc151f",
+      "sha1": "57f04209fe110037c7bd3494eafda731398cf4f2",
       "build": "Full ROM build succeeded using the Metrowerks SDK under QEMU."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
-    "status": "changed_script_payloads_exact; full_rom_build_success_with_qemu; runtime_and_save_validation_pending",
-    "source": "12 map script files listed in latest_script_completion_batch",
+    "status": "changed_narc_payloads_exact; full_rom_build_success_with_qemu; runtime_and_save_validation_pending",
+    "source": "Resource index, trainer tables, text generation and Route 224 event correction",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full ROM build succeeded under QEMU. All 215 comparable changed script members match the reference.",
+    "build_result": "Full ROM build succeeded under QEMU. All comparable changed NARC payloads match.",
     "latest_measured_payload_identity": {
-      "matched_members": 6491,
+      "matched_members": 6492,
       "comparable_members": 6492,
-      "percent": 99.98,
+      "percent": 100.0,
       "matched_script_members": 215,
       "comparable_script_members": 215,
       "script_percent": 100.0,
-      "mismatched_changed_narc_members": 1,
-      "note": "Scoped byte identity among comparable changed NARC payloads and changed script members, not overall implementation completion or ROM identity."
+      "mismatched_changed_narc_members": 0,
+      "note": "Scoped byte identity among comparable changed NARC payloads; 32 unavailable target indices excluded. Not whole-ROM identity or overall completion."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-final.json",
-      ".toolchain/tmp/narc-coverage-scripts-final.json",
-      ".toolchain/tmp/target-vs-current-scripts-final.json"
+      ".toolchain/tmp/script-audit-resources.json",
+      ".toolchain/tmp/narc-coverage-resources.json",
+      ".toolchain/tmp/target-vs-current-resources.json"
     ],
-    "last_successful_full_rom_sha1": "4ac0fdaa8f3c448b0202360f9914b826c5cc151f",
-    "full_rom_sha1_current_source": "4ac0fdaa8f3c448b0202360f9914b826c5cc151f",
+    "last_successful_full_rom_sha1": "57f04209fe110037c7bd3494eafda731398cf4f2",
+    "full_rom_sha1_current_source": "57f04209fe110037c7bd3494eafda731398cf4f2",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -6135,5 +6135,22 @@
     ],
     "runtime_tested": false,
     "save_compatibility_tested": false
+  },
+  "latest_resource_batch": {
+    "date": "2026-12-15",
+    "full_rom_sha1": "57f04209fe110037c7bd3494eafda731398cf4f2",
+    "full_rom_build": true,
+    "exact_changed_narc_members": 6492,
+    "comparable_changed_narc_members": 6492,
+    "excluded_unavailable_target_indices": 32,
+    "exact_changed_script_members": 215,
+    "comparable_changed_script_members": 215,
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "remaining": [
+      "ARM9 and overlays differ",
+      "Three extra script archive members and map header differences require investigation",
+      "Other ROM differences and runtime validation remain open"
+    ]
   }
 }

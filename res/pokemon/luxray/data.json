@@ -234,7 +234,11 @@
                 "めを　もつ。ものかげに　かくれた\n",
                 "えものを　みつけて　とらえる。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_ELECTRIC",
+            "TYPE_ELECTRIC"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_SOUTH_WEST",

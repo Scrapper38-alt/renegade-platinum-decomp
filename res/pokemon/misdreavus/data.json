@@ -266,7 +266,11 @@
                 "なきさけぶような　なきごえを　あげて\n",
                 "おどろかせては　よろこぶ　ポケモン。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_GHOST",
+            "TYPE_GHOST"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_NORTH_WEST",

@@ -211,7 +211,11 @@
                 "ちじょうでは　はやく　いどうできる。\n",
                 "みずべで　くらす　ポケモン。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_NORMAL",
+            "TYPE_NORMAL"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_NONE",

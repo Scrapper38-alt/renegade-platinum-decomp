@@ -205,7 +205,11 @@
                 "けっして　あらわれない。ちかごろは\n",
                 "すがたを　みかけなくなった。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_NORMAL",
+            "TYPE_FLYING"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_SOUTH_WEST",

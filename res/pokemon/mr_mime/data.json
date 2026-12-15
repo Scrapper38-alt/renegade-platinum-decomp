@@ -275,7 +275,11 @@
                 "みぶりてぶりで　つくった　カベは\n",
                 "やがて　ほんものに　なるのだ。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_PSYCHIC",
+            "TYPE_PSYCHIC"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_SOUTH_WEST",

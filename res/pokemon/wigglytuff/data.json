@@ -220,7 +220,11 @@
                 "ごくじょうの　はだざわり。\n",
                 "いきを　すいこんで　ふくらむ。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_NORMAL",
+            "TYPE_NORMAL"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_SOUTH_WEST",

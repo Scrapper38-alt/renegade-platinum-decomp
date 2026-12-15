@@ -246,7 +246,11 @@
                 "くらやみでも　みわけられる\n",
                 "とくしゅな　めを　もつ。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_NORMAL",
+            "TYPE_FLYING"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_NORTH_WEST",

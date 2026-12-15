@@ -213,7 +213,11 @@
                 "からだは　いちど　はずむと\n",
                 "ぜんぜん　とまれなくなってしまう。"
             ]
-        }
+        },
+        "index_types": [
+            "TYPE_NORMAL",
+            "TYPE_NORMAL"
+        ]
     },
     "catching_show": {
         "pal_park_land_area": "PAL_PARK_AREA_LAND_SOUTH_WEST",

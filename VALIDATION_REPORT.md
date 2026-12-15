@@ -1897,3 +1897,11 @@ Der Spielstandvergleich meldet **8/9 vollständig identische Kategorien (88,89 %
 Der in der Referenz gespeicherte Jubilife-Spielstand wurde in beiden ROMs geladen und ohne Laufbewegung erneut gespeichert. Die aktive normale Speicherkopie wechselte in beiden Versionen von Blockzähler 7 auf 8. **9/9 geprüfte Kategorien (100 %)** stimmen überein. Damit ist das Laden dieses Referenz-Spielstands im Build geprüft. Die zuvor beobachtete Freundschaftsdifferenz bleibt ungeklärt.
 
 Die Eingaben lassen sich mit `python3 tools/renegade/make_jubilife_inputs.py neue-eingaben.json --resave` erzeugen. Die Zieldatei darf noch nicht existieren. Die ROM blieb unverändert. Die Gesamtumsetzungsquote bleibt offen.
+
+## Erste Arena: Roark und Kohle-Orden (2026-12-15)
+
+Mit einem vorbereiteten Spielstand wurde Roarks Kampf in der Erzählung beider ROMs gewonnen. Chelast wurde für diesen Test auf Level 60 gesetzt und Absorber an die erste Attackenposition verschoben. Der Spieler startet unmittelbar vor Roark in der Arena. Ein natürlicher Weg durch die Arena wurde nicht geprüft.
+
+Nach dem Kampf und der Vergabe von TM76 wurde in beiden Versionen gespeichert. Beide Spielstände enthalten den Kohle-Orden, 99 Exemplare von TM76 und das Flag für die TM-Vergabe. **9/9 geprüfte Spielstand-Kategorien (100 %)** stimmen überein. Das prüft diesen Kampf und seine unmittelbaren Belohnungen. Die übrigen sieben Arenen und alternative Kampfverläufe bleiben offen.
+
+`python3 tools/renegade/make_roark_test_fixture.py quelle.sav test.sav eingaben.json` erzeugt die lokale Testkopie und die Eingaben. Die Ausgabedateien dürfen noch nicht existieren. Benötigt wird ein Spielstand mit Chelast und Absorber an erster Teamposition. Die ROM blieb unverändert. Die Gesamtumsetzungsquote bleibt offen.

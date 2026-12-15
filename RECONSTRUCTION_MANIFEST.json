@@ -6523,5 +6523,19 @@
     "categories_matched": 9,
     "categories_compared": 9,
     "rom_changed": false
+  },
+  "latest_roark_runtime": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "won_in_both": true,
+    "badge_mask": 1,
+    "tm76_item_id": 403,
+    "tm76_quantity": 99,
+    "tm_received_flag": 117,
+    "save_categories_matched": 9,
+    "save_categories_compared": 9,
+    "fixture_level": 60,
+    "natural_arena_traversal": false,
+    "rom_changed": false
   }
 }

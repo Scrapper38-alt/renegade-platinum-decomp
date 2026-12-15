@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""Create a local diagnostic save and inputs for the Roark gym battle."""
+
+import argparse
+import binascii
+import json
+from pathlib import Path
+import struct
+
+from make_trainer_test_fixture import (
+    FIELD_OFFSET, PARTY_OFFSET, active_block_info, level_turtwig_for_test, make_fixture,
+)
+
+# MAP_HEADER_OREBURGH_CITY_GYM in include/constants/fieldmap.h.
+OREBURGH_CITY_GYM = 47
+
+
+def roark_fixture(source):
+    data = bytearray(make_fixture(source))
+    block = active_block_info(data, 0)
+    start = block["start"]
+    # The special return location puts the player south of Roark.
+    struct.pack_into("<5i", data, start + FIELD_OFFSET + 0x3c,
+                     OREBURGH_CITY_GYM, -1, 5, 4, 0)
+    mon = start + PARTY_OFFSET + 8
+    data[mon:mon + 0xec] = level_turtwig_for_test(data[mon:mon + 0xec], 60, True)
+    checksum = binascii.crc_hqx(data[start:block["footer"]], 0xffff)
+    struct.pack_into("<H", data, block["footer"] + 18, checksum)
+    return bytes(data)
+
+
+def roark_inputs():
+    events = [{"start": f, "end": f + 6, "buttons": ["A"]}
+              for f in range(4800, 6600, 120)]
+    events += [{"start": 7000, "end": 7030, "buttons": ["UP"]},
+               {"start": 7100, "end": 7106, "buttons": ["A"]}]
+    events += [{"start": f, "end": f + 6, "buttons": ["A"]}
+               for f in range(7300, 27500, 100)]
+    events.append({"start": 27600, "end": 27606, "buttons": ["X"]})
+    events += [{"start": f, "end": f + 6, "buttons": ["DOWN"]}
+               for f in (27700, 27800, 27900, 28000)]
+    events += [{"start": f, "end": f + 6, "buttons": ["A"]}
+               for f in (28200, 28400, 28600, 28800, 29000)]
+    return events
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("save", type=Path)
+    parser.add_argument("inputs", type=Path)
+    args = parser.parse_args()
+    fixture = roark_fixture(args.source.read_bytes())
+    with args.save.open("xb") as output:
+        output.write(fixture)
+    with args.inputs.open("x") as output:
+        json.dump(roark_inputs(), output)
+        output.write("\n")
+
+
+if __name__ == "__main__":
+    main()

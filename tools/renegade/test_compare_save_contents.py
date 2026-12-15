@@ -9,6 +9,8 @@ from compare_save_contents import (
 from check_save_blocks import SIGNATURE
 from make_box_save_fixture import make_fixture
 from make_trainer_test_fixture import level_turtwig_for_test, save_inputs
+from make_roark_test_fixture import OREBURGH_CITY_GYM, roark_fixture, roark_inputs
+from compare_save_contents import FIELD_OFFSET, PARTY_OFFSET, active_block
 
 
 def make_box(personality):
@@ -97,6 +99,23 @@ class SaveContentsTests(unittest.TestCase):
         self.assertEqual(raised["moves"], [33, 110, 71, 0])
         self.assertEqual(raised["hp"], raised["max_hp"])
         self.assertEqual(save_inputs()[-1]["start"], 34700)
+
+    def test_roark_fixture_places_player_and_prioritizes_absorb(self):
+        normal = bytearray(0x2000)
+        struct.pack_into("<ii", normal, PARTY_OFFSET, 6, 1)
+        mon = make_box(0) + crypt_words(bytes(0x64), 0)
+        normal[PARTY_OFFSET + 8:PARTY_OFFSET + 8 + len(mon)] = mon
+        struct.pack_into("<I", normal, POKEDEX_OFFSET, 0xbeefcafe)
+        source = make_block(normal, 0, 1)
+        result = active_block(roark_fixture(source), 0)
+        self.assertEqual(struct.unpack_from("<5i", result, FIELD_OFFSET + 0x3c),
+                         (OREBURGH_CITY_GYM, -1, 5, 4, 0))
+        raised = decode_party_mon(result[PARTY_OFFSET + 8:PARTY_OFFSET + 8 + 0xec])
+        self.assertEqual((raised["level"], raised["moves"][0]), (60, 71))
+        self.assertEqual(decode_party_mon(mon)["moves"][0], 33)
+        self.assertEqual(roark_inputs()[-1]["buttons"], ["A"])
+        with self.assertRaises(ValueError):
+            level_turtwig_for_test(mon, 101)
 
 
 if __name__ == "__main__":

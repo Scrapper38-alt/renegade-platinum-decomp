@@ -18,8 +18,10 @@ COMMUNICATION_CLUB_ACCESSIBLE = 2406
 ROUTE_202 = 343
 
 
-def level_turtwig_for_test(mon):
-    """Raise a Turtwig to level 30 with matching experience and stats."""
+def level_turtwig_for_test(mon, level=30, absorb_first=False):
+    """Set a Turtwig's test level and optionally put Absorb first."""
+    if not 1 <= level <= 100:
+        raise ValueError("Level must be between 1 and 100")
     info = decode_party_mon(mon)
     if info["species"] != 387 or 71 not in info["moves"]:
         raise ValueError("The first party Pokémon must be Turtwig with Absorb")
@@ -28,7 +30,13 @@ def level_turtwig_for_test(mon):
     plain = bytearray(crypt_words(result[8:0x88], checksum))
     order = BLOCK_POSITIONS[((personality >> 13) & 31) % 24]
     a, b = order[0] * 32, order[1] * 32
-    level = 30
+    if absorb_first:
+        moves = list(struct.unpack_from("<4H", plain, b))
+        index = moves.index(71)
+        moves[0], moves[index] = moves[index], moves[0]
+        struct.pack_into("<4H", plain, b, *moves)
+        for offset in (8, 12):
+            plain[b + offset], plain[b + offset + index] = plain[b + offset + index], plain[b + offset]
     experience = (6 * level ** 3) // 5 - 15 * level ** 2 + 100 * level - 140
     struct.pack_into("<I", plain, a + 8, experience)
     iv_bits = struct.unpack_from("<I", plain, b + 16)[0]

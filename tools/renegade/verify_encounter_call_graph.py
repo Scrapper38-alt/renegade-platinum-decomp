@@ -101,7 +101,7 @@ def verify_level_scratch_table(build_arm9, target_arm9, symbols):
 
 
 def verify_literal_state(build_arm9, target_arm9, symbols, mappings, state, state_size, accessors,
-                         build_state_address=None):
+                         build_state_address=None, state_offset=0):
     """Resolve a RAM object through independent accessors to the same literal."""
     state_symbols = [(a, s) for a, s, n in symbols if n == state and s == state_size
                      and (build_state_address is None or a == build_state_address)]
@@ -132,6 +132,12 @@ def verify_literal_state(build_arm9, target_arm9, symbols, mappings, state, stat
             half = struct.unpack_from("<H", left, i)[0]
             if mode == "t" and half & 0xf800 == 0x4800:
                 if ((address + i + 4) & ~3) + (half & 255) * 4 == address + literal_offset:
+                    if state_offset:
+                        following = struct.unpack_from("<H", left, i + 2)[0]
+                        register = (half >> 8) & 7
+                        if (following & 0xf800 != 0x6800 or (following >> 3) & 7 != register
+                                or ((following >> 6) & 31) * 4 != state_offset):
+                            continue
                     loads.append(i)
             elif mode == "a" and (address + i) % 4 == 0 and i + 4 <= literal_offset:
                 word = struct.unpack_from("<I", left, i)[0]
@@ -144,17 +150,25 @@ def verify_literal_state(build_arm9, target_arm9, symbols, mappings, state, stat
             raise ValueError(f"Accessor does not load its literal: {name}")
         p = struct.unpack_from("<I", left, literal_offset)[0]
         q = struct.unpack_from("<I", right, literal_offset)[0]
-        if p != state_address or not 0x02000000 <= q <= 0x02400000 - state_size or q % 4:
+        if (p + state_offset != state_address or not 0x02000000 <= q
+                or q + state_offset + state_size > 0x02400000 or q % 4):
             raise ValueError(f"Unexpected state pointer: {name}")
-        if target_state is not None and q != target_state:
+        if target_state is not None and q + state_offset != target_state:
             raise ValueError("Accessors disagree on target state")
-        target_state = q
+        target_state = q + state_offset
         a, b = bytearray(left), bytearray(right)
         a[literal_offset:literal_offset + 4] = b[literal_offset:literal_offset + 4] = bytes(4)
+        call_pairs = []
+        if state_offset:
+            a, left_calls = normalize_mapped_calls(a, address, address, mappings)
+            b, right_calls = normalize_mapped_calls(b, target_address, address, mappings)
+            if [pos for pos, _ in left_calls] != [pos for pos, _ in right_calls]:
+                raise ValueError(f"Accessor call positions differ: {name}")
+            call_pairs = [(hex(p), hex(q)) for (_, p), (_, q) in zip(left_calls, right_calls)]
         if a != b:
             raise ValueError(f"Accessor instructions differ: {name}")
         evidence.append({"name": name, "build": hex(address), "target": hex(target_address),
-                         "bytes": size, "literal_offset": literal_offset})
+                         "bytes": size, "literal_offset": literal_offset, "call_pairs": call_pairs})
     return (state_address, target_state), evidence
 
 
@@ -267,7 +281,16 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
         build_arm9, target_arm9, symbols, mappings, "sFreeList", 4,
         (("SND_PushCommand", 0x020c584c, 52),
          ("SND_GetCurrentCommandTag", 0x020c5aac, 40)))
-    anchors = {build_rng["rng"]: (target_rng["rng"], "sLCRNGState"),
+    save, save_evidence = verify_literal_state(
+        build_arm9, target_arm9, symbols, mappings, "sSaveDataPtr", 4,
+        (("SaveData_Ptr", 0x020245a4, 20),
+         ("SaveData_SetFullSaveRequired", 0x02024804, 12)))
+    comm_system, comm_system_evidence = verify_literal_state(
+        build_arm9, target_arm9, symbols, mappings, "sCommunicationSystem", 4,
+        (("CommSys_IsInitialized", 0x02035e38, 32),
+         ("CommSys_CurNetId", 0x0203608c, 64)), state_offset=8)
+    anchors = {comm_system[0] - 8: (comm_system[1] - 8, "CommSys BSS base"),
+               build_rng["rng"]: (target_rng["rng"], "sLCRNGState"),
                build_rng["rng"] - 4: (target_rng["rng"] - 4, "LCRNG state base")}
     # Field addresses retain their offsets within the independently located objects.
     for address, other, size, name in ((system, other_system, named["gSystem"][0][1], "gSystem"),
@@ -276,13 +299,16 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
                                        (unknown[0], unknown[1], 8, "sUnknownFlags"),
                                        (sound[0], sound[1], 4, "sCurrent"),
                                        (comm[0], comm[1], 4, "sCommMan"),
-                                       (commands[0], commands[1], 4, "sFreeList")):
+                                       (commands[0], commands[1], 4, "sFreeList"),
+                                       (save[0], save[1], 4, "sSaveDataPtr"),
+                                       (comm_system[0], comm_system[1], 4, "sCommunicationSystem")):
         for offset in range(size):
             label = name if offset == 0 else f"{name}+{offset:#x}"
             anchors[address + offset] = (other + offset, label)
     return anchors, {"heap": heap_evidence, "rtc": rtc_evidence, "unknown_flags": unknown_evidence,
                      "sound_archive_current": sound_evidence, "communication": comm_evidence,
-                     "sound_command_list": command_evidence}
+                     "sound_command_list": command_evidence, "save_data": save_evidence,
+                     "communication_system": comm_system_evidence}
 
 
 def compare_external_arm9(build_arm9, target_arm9, symbols, external):

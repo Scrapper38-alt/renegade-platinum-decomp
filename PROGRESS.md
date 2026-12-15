@@ -1,3 +1,9 @@
+## Speicherstand und Kommunikationszustand (2026-12-15)
+
+Der Begegnungsprüfer ordnet den globalen Speicherstand-Zeiger über zwei unabhängige Zugriffe zu. Für den Kommunikationszustand prüft er zusätzlich den Feldzugriff bei Offset 8 auf eine gemeinsam geladene Basisadresse. Die vier erreichten Kommunikationsroutinen stimmen nach Normalisierung der Aufrufe und Prüfung der Datenadressen überein. Die Aufrufziele werden im transitiven Graphen weiterverfolgt, soweit sie zugeordnet werden können.
+
+Der aktuelle Lauf ordnet **348/369 Zielpaare (94,31 %)** zu. 21 bleiben offen. Durch die zusätzlichen Zuordnungen wurden weitere Ziele erreicht. Es gab keine widersprüchlichen Zielzuordnungen. **15/15 Werkzeugtests** bestanden. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist daraus nicht ableitbar.
+
 ## Briefdaten im Begegnungsgraphen (2026-12-15)
 
 Der Prüfer berücksichtigt die einzelnen Sprach- und Versionsbytes, auf die `Mail_Reset` zugreift. Die **88/88 Codebytes (100 %)** stimmen nach Aufrufnormalisierung überein. Die beiden referenzierten Konstanten stimmen jeweils byteweise überein. Der aktuelle transitive Lauf ordnet **340/360 Zielpaare (94,44 %)** zu. 20 Ziele bleiben offen. Ungeklärte Ziele werden nicht weiter verfolgt. **14/14 Werkzeugtests** bestanden. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist daraus nicht ableitbar.

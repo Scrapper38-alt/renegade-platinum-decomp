@@ -60,6 +60,22 @@ class EncounterCallGraphTest(unittest.TestCase):
                                          mappings, "state", 4, (("get", 0x2000, 4), ("set", 0x2008, 4)))
         self.assertEqual(result, (0x02001000, 0x02002000))
 
+    def test_pooled_state_requires_the_field_load(self):
+        left, right = bytearray(16), bytearray(16)
+        for offset in (0, 8):
+            struct.pack_into("<HHI", left, offset, 0x4800, 0x6880, 0x02001000)
+            struct.pack_into("<HHI", right, offset, 0x4800, 0x6880, 0x02002000)
+        symbols = [(0x1000, 8, "get"), (0x1008, 8, "set"), (0x02001008, 4, "state")]
+        mappings = [(0x1000, "t"), (0x1004, "d"), (0x1008, "t"), (0x100c, "d")]
+        def verify():
+            return verify_literal_state((0x1000, left), (0x2000, right), symbols, mappings,
+                                        "state", 4, (("get", 0x2000, 4), ("set", 0x2008, 4)),
+                                        state_offset=8)
+        self.assertEqual(verify()[0], (0x02001008, 0x02002008))
+        struct.pack_into("<H", left, 2, 0x6800)
+        with self.assertRaises(ValueError):
+            verify()
+
     def test_string_table_compares_all_terminated_strings(self):
         a, b = bytearray(32), bytearray(32)
         struct.pack_into("<II", a, 0, 0x100c, 0x1014)

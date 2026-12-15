@@ -20,8 +20,8 @@
         "percent": 100.0
       },
       "selected_engine_checks": {
-        "matched": 58,
-        "compared": 58,
+        "matched": 59,
+        "compared": 59,
         "percent": 100.0
       }
     },
@@ -2811,15 +2811,15 @@
     "current_build": {
       "revision": "US Rev 0 source, target header revision 1",
       "path": "build-verify-final/pokeplatinum.us.nds",
-      "sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+      "sha1": "af818ac30738fb12f685803999caa43be66b97db",
       "build": "Full ROM build succeeded using the Metrowerks SDK under QEMU."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
     "status": "all_valid_narc_members_and_map_headers_exact; early_emulator_and_save_smoke_tests_passed; full_runtime_validation_pending",
-    "source": "Reference TV group type selection restored; previous engine corrections retained",
-    "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
+    "source": "Trainer flag and obedience corrections retained; Hearthome trainer approach verified against reference",
+    "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" PKG_CONFIG_PATH=/tmp/renegade-toolchain-root/usr/lib64/pkgconfig BISON_PKGDATADIR=\"$PWD/.toolchain/root/usr/share/bison\" M4=\"$PWD/.toolchain/bin/m4\" ninja -C build-verify-final -j 8 pokeplatinum.us.nds",
     "build_result": "Full ROM build succeeded under QEMU. Early boot and bidirectional early-save loading tested in melonDS DS.",
     "latest_measured_payload_identity": {
       "matched_members": 53269,
@@ -2855,8 +2855,8 @@
       ".toolchain/tmp/narcs-tv-type.json",
       ".toolchain/tmp/whole-tv-type.json"
     ],
-    "last_successful_full_rom_sha1": "a60d19eba689d4ba2c8336b77c6766eb516d2e9b",
-    "full_rom_sha1_current_source": "a60d19eba689d4ba2c8336b77c6766eb516d2e9b",
+    "last_successful_full_rom_sha1": "af818ac30738fb12f685803999caa43be66b97db",
+    "full_rom_sha1_current_source": "af818ac30738fb12f685803999caa43be66b97db",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -3351,6 +3351,7 @@
     "whole_rom_audit": ".toolchain/tmp/whole-final-runtime.json"
   },
   "latest_rom_comparison": {
+    "scope": "Historical whole-ROM comparison for the recorded SHA1; subsequent engine changes have separate validation in current_validation.",
     "full_rom_build": true,
     "rom_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",

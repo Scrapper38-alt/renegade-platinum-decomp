@@ -399,6 +399,19 @@ def main():
             and target_calls == [(6, 0x20507e4), (20, reference_callee)]
         )
     checks["trainer_defeat_flag_id_base"] = flag_routines_match
+    # The Hearthome trainer approach uses the shared single-battle script.
+    # Verify the full routine, its calls and the script ID loaded from the pool.
+    hearthome = function(8, "HearthomeGym_CheckIfPlayerSeesTrainer")[:186]
+    hearthome_reference = target[8][3][0x2bbc:0x2bbc + len(hearthome)]
+    hearthome_calls = dict(thumb_call_targets(hearthome, symbol("HearthomeGym_CheckIfPlayerSeesTrainer")[0]))
+    hearthome_reference_calls = dict(thumb_call_targets(hearthome_reference, target[8][0] + 0x2bbc))
+    checks["hearthome_trainer_approach"] = (
+        len(hearthome) == 186
+        and normalize_thumb_calls(hearthome) == normalize_thumb_calls(hearthome_reference)
+        and hearthome_calls == hearthome_reference_calls
+        and thumb_literal_load(rebuilt[8][3], 0x2c32) == (1, 3928)
+        and thumb_literal_load(target[8][3], 0x2c32) == (1, 3928)
+    )
     report = {"checks": checks, "passed": sum(checks.values()), "total": len(checks),
               "note": "Selected patch sites only. Instruction encodings and target offsets are specific to this build architecture and US reference."}
     encoded = json.dumps(report, indent=2) + "\n"

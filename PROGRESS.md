@@ -1,3 +1,9 @@
+## Prüfung der Trainererkennung in Herzhofen (2026-12-15)
+
+Die vollständige Routine zur Trainererkennung in der Herzhofen-Arena stimmt nach Normalisierung der Aufrufkodierung mit der Referenz überein. Die Aufrufziele und die geladene Script-ID 3928 stimmen ebenfalls überein. Der Prüfer meldet **59/59 ausgewählte Engine-Kontrollen (100 %)**. Die Prüfung deckt diese Stellen ab. Eine Gesamtquote für die Spielimplementierung ist daraus nicht ableitbar.
+
+Der geprüfte Build hat SHA1 `af818ac30738fb12f685803999caa43be66b97db`. Die Ergänzung betrifft den Prüfer und die Dokumentation. Die ROM wurde dafür nicht geändert.
+
 ## Korrigierter NARC-Abgleich (2026-12-15)
 
 Die 32 zuvor ausgeschlossenen Einträge liegen hinter der deklarierten GMIF-Länge, aber innerhalb ihrer NitroFS-Dateien. `NARC_ReadWholeMember` in `src/narc.c` liest ab GMIF-Datenanfang anhand der FAT-Offsets und prüft die GMIF-Länge nicht. Der Vergleich berücksichtigt jetzt diese Dateigrenzen.

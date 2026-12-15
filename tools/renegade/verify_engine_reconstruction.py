@@ -113,6 +113,16 @@ def main():
     gts = function(94, "GTSSearchListing_DrawRequirementsInfo")
     target_gts = target[94][3][0x3270:0x32e0]
     level_arguments = bytes.fromhex("08200390281c311c")
+    # Overlay 6 offsets in the US Complete reference. These routines cover
+    # encounter selection and generation. Relative call targets are masked.
+    encounter_routines = {
+        "ShouldGetRandomEncounter": (0x3688, 172),
+        "CheckEncounterRateSuccess": (0x379c, 40),
+        "WildEncounters_TryWildEncounter": (0x2c1c, 782),
+        "TryGenerateWildMon": (0x3c84, 358),
+        "InitEncounterFieldParams": (0x44f4, 118),
+        "GetGrassEncounterRate": (0x400c, 10),
+    }
     checks = {
         "trainer_ai_move_type_except_arm_call_offsets": (
             len(ai_move_type) == 376
@@ -163,6 +173,13 @@ def main():
         "target_gts_level_arguments": level_arguments in target_gts,
         "rebuilt_gts_level_arguments": level_arguments in gts,
     }
+    for name, (offset, size) in encounter_routines.items():
+        code = function(6, name)
+        reference = target[6][3][offset:offset + size]
+        checks[f"encounter_{name}_except_call_offsets"] = (
+            len(code) == size and len(reference) == size
+            and normalize_thumb_calls(code) == normalize_thumb_calls(reference)
+        )
     report = {"checks": checks, "passed": sum(checks.values()), "total": len(checks),
               "note": "Selected patch sites only. Instruction encodings and target offsets are specific to this build architecture and US reference."}
     encoded = json.dumps(report, indent=2) + "\n"

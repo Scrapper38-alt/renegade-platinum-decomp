@@ -6337,5 +6337,15 @@
     "reference_random_encounters_match": false,
     "random_divergence_cause": "unresolved",
     "rom_changed": false
+  },
+  "latest_encounter_engine_audit": {
+    "date": "2026-12-15",
+    "selected_checks_passed": 24,
+    "selected_checks_total": 24,
+    "encounter_routines_normalized_equal": 6,
+    "normalized_call_targets_verified": false,
+    "random_encounter_runtime_divergence_resolved": false,
+    "report": ".toolchain/tmp/engine-encounters.json",
+    "rom_changed": false
   }
 }

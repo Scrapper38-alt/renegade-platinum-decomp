@@ -1777,3 +1777,7 @@ Die ROM wurde in diesem Schritt nicht geändert. Die Gesamtgleichheit und der Fo
 `tools/renegade/make_lake_return_inputs.py` erzeugt die Eingaben für einen durchgehenden Lauf bis zum Rückweg auf Route 201. Mit `--option melonds_start_time_mode=absolute --option melonds_threaded_renderer=disabled` ergaben zwei Läufe derselben Build-ROM 13/13 identische Vollbilder und 13/13 gleiche beobachtete Kartenpositionen. Die lokale Startdatei ist im vorherigen Abschnitt über ihren SHA-256 dokumentiert.
 
 Beim Vergleich mit der Referenz erreichten beide Versionen die See-Handlung und kehrten zum Seeufer zurück. Auf Route 201 traten bei identischen Eingaben unterschiedliche wilde Begegnungen auf. Die Ursache der unterschiedlichen Zufallspfade ist offen. Der Lauf bestätigt daher keine durchgehend gleiche Spielsimulation. Mit laufender Uhr wurden zuvor 7/9 obere Bildschirme sowie 4/4 spätere Textbereiche exakt verglichen. Die ROM blieb unverändert.
+
+## Begegnungsroutinen im Engine-Audit (2026-12-15)
+
+Sechs vollständige Thumb-Routinen für die Auslösung und Erzeugung wilder Begegnungen stimmen mit der Referenz nach Normalisierung relativer Aufrufadressen überein. Dazu gehören die Prüfung der Begegnungsrate, die Auswahlroutine und die Initialisierung der Feldparameter. Der Engine-Audit besteht **24/24 ausgewählte Kontrollen (100 %)**. Die Ziele der normalisierten Aufrufe sind noch nicht verifiziert. Die unterschiedlichen Zufallsbegegnungen im Laufzeittest bleiben deshalb offen. Der ROM-Build ist unverändert. Bericht `.toolchain/tmp/engine-encounters.json`.

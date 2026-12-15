@@ -18,7 +18,7 @@ def normalize_thumb_calls(code):
     while pos + 4 <= len(result):
         first, second = struct.unpack_from("<HH", result, pos)
         if first & 0xF800 == 0xF000 and second & 0xF800 in (0xF800, 0xE800):
-            struct.pack_into("<HH", result, pos, 0xF000, 0xF800 | (second & 0x0800))
+            struct.pack_into("<HH", result, pos, 0xF000, second & 0xF800)
             pos += 4
         else:
             pos += 2
@@ -90,6 +90,8 @@ def main():
     target_tv_groups = target_arm9[0x6e870:0x6e924]
     conversion = function(16, "BtlCmd_TryConversion")
     target_conversion = target[16][3][0x844c:0x85c8]
+    hidden_power_battle = function(16, "BtlCmd_CalcHiddenPowerParams")
+    hidden_power_field = function(5, "CalcHiddenPowerTypeAndPower")
     palette = function(11, "sMovePaletteFairy")
     obedience = function(16, "BattleControllerPlayer_CheckObedience")
     sprite = function(73, "RowanIntro_LoadEeveeSprite")
@@ -98,6 +100,16 @@ def main():
     target_gts = target[94][3][0x3270:0x32e0]
     level_arguments = bytes.fromhex("08200390281c311c")
     checks = {
+        "hidden_power_battle_except_call_offsets": (
+            len(hidden_power_battle) == 236
+            and normalize_thumb_calls(hidden_power_battle)
+            == normalize_thumb_calls(target[16][3][0xa93c:0xa93c + 236])
+        ),
+        "hidden_power_field_except_call_offsets": (
+            len(hidden_power_field) == 234
+            and normalize_thumb_calls(hidden_power_field)
+            == normalize_thumb_calls(target[5][3][0x2634c:0x2634c + 234])
+        ),
         "shiny_threshold_128": (
             bytes.fromhex("802801d2") in shiny
             and target_arm9[0x75e50:0x75e54] == bytes.fromhex("802801d2")

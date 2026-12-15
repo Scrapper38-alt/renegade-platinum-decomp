@@ -1581,3 +1581,10 @@ Member 119 stimmt **1.684/1.684 Byte** mit der Referenz überein; alle elf Entry
 ## Snowpoint City: Palmer-Trigger an Referenz angepasst
 
 Der zuvor rekonstruierte Palmer-Kampfhandler gehörte nicht zum Ziel-Scriptmember und wurde entfernt. Der Map-Trigger führt jetzt den Zielablauf aus: `ScrCmd_29F 1`, `VAR_WIFI_FRONTIER_CLEARED = 5`, Freigabe und Ende. Der Script-NARC-Build ist erfolgreich. Alle 21 Einstiegsoffsets stimmen; Member 174 liegt bei 1.644 statt 1.640 Byte und hat 668 unterschiedliche Bytes. Die vollständige Script-Byteidentität bleibt ausstehend. Die Gesamt-Audits bleiben bei **181/215 Scripts = 84,19 %** und **6.458/6.492 NARC-Payloads = 99,48 %**; dies sind keine Gesamtumsetzungsquoten. Kein vollständiger ROM-Build und kein Laufzeittest. Audit: `.toolchain/tmp/script-audit-snowpoint-v3.json`.
+
+
+## Snowpoint City-Scripts: vollständiger Member auf Zielgröße gebracht
+
+- Der Ziel-Text für den männlichen NPC ist jetzt korrekt zugeordnet; der unnötige Alt-Handler wurde entfernt. Die Ice-Master-Wiederholungs- und Niederlagetexte sowie die National-Dex-Verzweigungen entsprechen den Referenzdialogen. Die Hilfsroutinen stehen nun in Referenzreihenfolge.
+- Script-NARC-Build erfolgreich. Member 174 hat exakt **1.640 Byte**, alle **21/21 Einstiegsoffsets** stimmen; im Bytevergleich bleiben **95 abweichende Bytes** (gemeinsamer Präfix 107 Byte, gemeinsamer Suffix 3 Byte). Der Member ist also noch nicht byteidentisch.
+- Gesamt-Byteidentität unverändert: **181/215 Scripts = 84,19 %** sowie **6.458/6.492 vergleichbare NARC-Payloads = 99,48 %**. Das sind keine Gesamtumsetzungsquoten. Kein vollständiger ROM-Build und kein Laufzeittest in diesem Schritt. Audit: `.toolchain/tmp/script-audit-snowpoint-v9.json`.

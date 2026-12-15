@@ -46,13 +46,13 @@ SnowpointCity_TempleGuard_PreEntry:
     FacePlayer
     GetNationalDexEnabled VAR_RESULT
     GoToIfEq VAR_RESULT, TRUE, SnowpointCity_TempleGuardNationalDex
-    GoTo SnowpointCity_MayNotEnterTemple
+    GoTo SnowpointCity_TempleGuardNoNationalDex
 
 SnowpointCity_MayNotEnterTemple_PreEntry:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    Message SnowpointCity_Text_OnlyChosenMayEnterTemple2
+    Message SnowpointCity_Text_EnjoyYourExploring
     WaitButton
     CloseMessage
     ReleaseAll
@@ -64,13 +64,13 @@ SnowpointCity_TempleGuard:
     FacePlayer
     GetNationalDexEnabled VAR_RESULT
     GoToIfEq VAR_RESULT, TRUE, SnowpointCity_TempleGuardNationalDex
-    GoTo SnowpointCity_MayNotEnterTemple
+    GoTo SnowpointCity_TempleGuardNoNationalDex
 
 SnowpointCity_MayNotEnterTemple:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    Message SnowpointCity_Text_OnlyChosenMayEnterTemple2
+    Message SnowpointCity_Text_EnjoyYourExploring
     WaitButton
     CloseMessage
     ReleaseAll
@@ -249,6 +249,101 @@ SnowpointCity_PalmerEvent:
     ReleaseAll
     End
 
+SnowpointCity_HideCandice:
+    SetFlag FLAG_HIDE_SNOWPOINT_CITY_CANDICE
+    End
+
+SnowpointCity_CheckAllowEnterTemple:
+    GoToIfUnset FLAG_GAME_COMPLETED, SnowpointCity_TempleGuardBlockPlayer
+    GoTo SnowpointCity_CallAllowEnterTemple
+
+SnowpointCity_TempleGuardBlockPlayer:
+    ApplyMovement LOCALID_TEMPLE_GUARD, SnowpointCity_Movement_TempleGuardWalkOnSpotSOuth
+    ApplyMovement LOCALID_PLAYER, SnowpointCity_Movement_PlayerWalkSouth
+    WaitMovement
+    ReleaseAll
+    End
+
+SnowpointCity_TempleGuardNationalDex:
+    GoToIfUnset FLAG_GAME_COMPLETED, SnowpointCity_TempleGuardNoNationalDex
+    GoToIfEq VAR_SNOWPOINT_CITY_STATE, 0, SnowpointCity_OnlyChosenMayEnterTemple
+    Message SnowpointCity_Text_BuiltInAncientTimes
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_TempleGuardNoNationalDex:
+    Message SnowpointCity_Text_OnlyChosenMayEnterTemple2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_AceTrainerSnowF_Tremors:
+    Message SnowpointCity_Text_Imported_031
+    Return
+
+SnowpointCity_AceTrainerSnowF_Normal:
+    Message SnowpointCity_Text_TownIsFreezingCold
+    Return
+
+SnowpointCity_SnowpointNPCF1_Tremors:
+    Message SnowpointCity_Text_Imported_035
+    Return
+
+SnowpointCity_SnowpointNPCF1_Normal:
+    Message SnowpointCity_Text_ScarfLooksWarm
+    Return
+
+SnowpointCity_SnowpointNPCF2_Tremors:
+    Message SnowpointCity_Text_Imported_034
+    Return
+
+SnowpointCity_SnowpointNPCF2_Normal:
+    Message SnowpointCity_Text_CandiceIsTeachingMe
+    Return
+
+SnowpointCity_SnowpointNPCM_Tremors:
+    Message SnowpointCity_Text_Imported_033
+    Return
+
+SnowpointCity_SnowpointNPCM_Normal:
+    Message SnowpointCity_Text_PokemonDraggedCityHere
+    Return
+
+SnowpointCity_Sailor_Tremors:
+    Message SnowpointCity_Text_Imported_032
+    Return
+
+SnowpointCity_Sailor_Normal:
+    Message SnowpointCity_Text_NothingExceptionalHere
+    Return
+
+SnowpointCity_ILookForwardToAGreatTrainer:
+    Message SnowpointCity_Text_ILookForwardToAGreatTrainer
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_TakeShipToBattleZone:
+    CallIfUnset FLAG_SAILED_TO_BATTLE_ZONE, SnowpointCity_Cynthia
+    Message SnowpointCity_Text_LetsSetSail
+    CloseMessage
+    Call SnowpointCity_SailorEnterShip
+    Call SnowpointCity_PlayerEnterShip
+    TakeShipFromSnowpoint DIR_EAST, MAP_HEADER_FIGHT_AREA, 623, 434
+    ReleaseAll
+    End
+
+SnowpointCity_YouCantGoUsingSurf:
+    Message SnowpointCity_Text_YouCantGoUsingSurf
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 SnowpointCity_TempleStrengthDeclined:
     CloseMessage
     ReleaseAll
@@ -259,15 +354,8 @@ SnowpointCity_TempleStrengthLost:
     ReleaseAll
     End
 
-SnowpointCity_TempleStrengthNeedsTwoPokemon:
-    Message SnowpointCity_Text_Imported_047
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
 SnowpointCity_IceMasterRepeat:
-    Message SnowpointCity_Text_Imported_044
+    Message SnowpointCity_Text_Imported_045
     WaitButton
     CloseMessage
     ReleaseAll
@@ -286,62 +374,15 @@ SnowpointCity_IceMasterInvalidParty:
     ReleaseAll
     End
 
-SnowpointCity_IceMasterReady:
-    Message SnowpointCity_Text_Imported_041
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, SnowpointCity_IceMasterDeclined
-    CloseMessage
-    Message SnowpointCity_Text_Imported_042
-    CloseMessage
-    StartTrainerBattle TRAINER_RENEGADE_1049_HAZEL
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, SnowpointCity_IceMasterLost
-    Message SnowpointCity_Text_Imported_043
-    SetVar VAR_0x8004, ITEM_ICICLE_PLATE
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_AddItemQuantity
-    SetFlag 0x08EC
-    GoTo SnowpointCity_IceMasterRepeat
-
-SnowpointCity_IceMasterDeclined:
-    Message SnowpointCity_Text_Imported_046
-    WaitButton
-    CloseMessage
+SnowpointCity_CallAllowEnterTemple:
+    Call SnowpointCity_AllowEnterTemple
     ReleaseAll
     End
 
-SnowpointCity_IceMasterLost:
-    ReturnToField
-    FadeScreen 6, 3, 1, 0
-    WaitFadeScreen
-    HealParty
-    Message SnowpointCity_Text_Imported_045
-    WaitButton
+SnowpointCity_OnlyChosenMayEnterTemple:
+    Message SnowpointCity_Text_OnlyChosenMayEnterTemple
     CloseMessage
-    ReleaseAll
-    End
-
-SnowpointCity_ILookForwardToAGreatTrainer:
-    Message SnowpointCity_Text_ILookForwardToAGreatTrainer
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SnowpointCity_YouCantGoUsingSurf:
-    Message SnowpointCity_Text_YouCantGoUsingSurf
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SnowpointCity_TakeShipToBattleZone:
-    CallIfUnset FLAG_SAILED_TO_BATTLE_ZONE, SnowpointCity_Cynthia
-    Message SnowpointCity_Text_LetsSetSail
-    CloseMessage
-    Call SnowpointCity_SailorEnterShip
-    Call SnowpointCity_PlayerEnterShip
-    TakeShipFromSnowpoint DIR_EAST, MAP_HEADER_FIGHT_AREA, 623, 434
+    Call SnowpointCity_AllowEnterTemple
     ReleaseAll
     End
 
@@ -373,43 +414,7 @@ SnowpointCity_Cynthia:
     SetFlag FLAG_SAILED_TO_BATTLE_ZONE
     Return
 
-    .balign 4, 0
-SnowpointCity_Movement_PlayerNoticeCynthia:
-    EmoteExclamationMark
-    WalkOnSpotNormalNorth
-    EndMovement
-
-    .balign 4, 0
-SnowpointCity_Movement_PlayerWalkOnSpotSouth2:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SnowpointCity_Movement_CynthiaEnter:
-    WalkNormalWest 4
-    WalkNormalSouth 2
-    WalkNormalWest 6
-    WalkNormalSouth 2
-    EndMovement
-
-    .balign 4, 0
-SnowpointCity_Movement_CynthiaWalkEast:
-    WalkNormalEast
-    EndMovement
-
-    .balign 4, 0
-SnowpointCity_Movement_CynthiaWalkWestOnSpotSouth:
-    WalkNormalWest
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SnowpointCity_Movement_CynthiaLeave:
-    WalkNormalNorth 2
-    WalkNormalEast 3
-    WalkNormalNorth 2
-    WalkNormalEast 7
-    EndMovement
+    
 
 SnowpointCity_SailorEnterShip:
     ApplyMovement LOCALID_SAILOR_SS_SPIRAL, SnowpointCity_Movement_SailorSSSpiralFaceSouth
@@ -427,57 +432,23 @@ SnowpointCity_PlayerEnterShip:
     WaitMovement
     Return
 
-    .balign 4, 0
-SnowpointCity_Movement_SailorSSSpiralFaceSouth:
-    FaceSouth
-    Delay15
-    EndMovement
+    
 
-    .balign 4, 0
-SnowpointCity_Movement_SetInvisible:
-    SetInvisible
-    EndMovement
-
-SnowpointCity_Movement_PlayerWalkToShip:
-    WalkNormalSouth
-    Delay15
-    EndMovement
-
-SnowpointCity_HideCandice:
-    SetFlag FLAG_HIDE_SNOWPOINT_CITY_CANDICE
-    End
-
-SnowpointCity_CheckAllowEnterTemple:
-    GoToIfUnset FLAG_GAME_COMPLETED, SnowpointCity_TempleGuardBlockPlayer
-    GoTo SnowpointCity_CallAllowEnterTemple
-
-SnowpointCity_TempleGuardBlockPlayer:
-    ApplyMovement LOCALID_TEMPLE_GUARD, SnowpointCity_Movement_TempleGuardWalkOnSpotSOuth
-    ApplyMovement LOCALID_PLAYER, SnowpointCity_Movement_PlayerWalkSouth
-    WaitMovement
-    ReleaseAll
-    End
-
-SnowpointCity_TempleGuardNationalDex:
-    GoToIfUnset FLAG_GAME_COMPLETED, SnowpointCity_MayNotEnterTemple
-    GoToIfEq VAR_SNOWPOINT_CITY_STATE, 0, SnowpointCity_OnlyChosenMayEnterTemple
-    Message SnowpointCity_Text_BuiltInAncientTimes
-    WaitButton
+SnowpointCity_IceMasterReady:
+    Message SnowpointCity_Text_Imported_041
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, SnowpointCity_IceMasterDeclined
+    Message SnowpointCity_Text_Imported_042
     CloseMessage
-    ReleaseAll
-    End
-
-SnowpointCity_OnlyChosenMayEnterTemple:
-    Message SnowpointCity_Text_OnlyChosenMayEnterTemple
-    CloseMessage
-    Call SnowpointCity_AllowEnterTemple
-    ReleaseAll
-    End
-
-SnowpointCity_CallAllowEnterTemple:
-    Call SnowpointCity_AllowEnterTemple
-    ReleaseAll
-    End
+    StartTrainerBattle TRAINER_RENEGADE_1049_HAZEL
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SnowpointCity_IceMasterLost
+    Message SnowpointCity_Text_Imported_043
+    SetVar VAR_0x8004, ITEM_ICICLE_PLATE
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag 0x08EC
+    GoTo SnowpointCity_IceMasterRepeat
 
 SnowpointCity_AllowEnterTemple:
     WaitTime 30, VAR_RESULT
@@ -496,80 +467,123 @@ SnowpointCity_AllowEnterTemple:
     CloseMessage
     Return
 
-    .balign 4, 0
-SnowpointCity_Movement_TempleGuardWalkOnSpotWest:
-    WalkOnSpotNormalWest
-    EndMovement
+    
 
-    .balign 4, 0
-SnowpointCity_Movement_TempleGuardWalkOnSpotSOuth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SnowpointCity_Movement_PlayerWalkSouth:
-    WalkNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SnowpointCity_Movement_TempleGuardFaceSouth:
-    FaceSouth
-    EndMovement
-
-    .balign 4, 0
-SnowpointCity_Movement_PlayerWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-SnowpointCity_Movement_CandiceEnter:
-    WalkNormalNorth 7
-    EndMovement
-
-SnowpointCity_PokemonDraggedCityHere:
-    Message SnowpointCity_Text_PokemonDraggedCityHere
+SnowpointCity_IceMasterDeclined:
+    Message SnowpointCity_Text_Imported_046
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
+SnowpointCity_IceMasterLost:
+    ReturnToField
+    FadeScreen 6, 3, 1, 0
+    WaitFadeScreen
+    HealParty
+    Message SnowpointCity_Text_Imported_044
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 
-SnowpointCity_AceTrainerSnowF_Tremors:
-    Message SnowpointCity_Text_Imported_031
-    Return
+SnowpointCity_TempleStrengthNeedsTwoPokemon:
+    Message SnowpointCity_Text_Imported_047
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 
-SnowpointCity_AceTrainerSnowF_Normal:
-    Message SnowpointCity_Text_TownIsFreezingCold
-    Return
+SnowpointCity_Movement_PlayerNoticeCynthia:
+    EmoteExclamationMark
+    WalkOnSpotNormalNorth
+    EndMovement
 
-SnowpointCity_SnowpointNPCF1_Tremors:
-    Message SnowpointCity_Text_Imported_035
-    Return
+    
 
-SnowpointCity_SnowpointNPCF1_Normal:
-    Message SnowpointCity_Text_ScarfLooksWarm
-    Return
+SnowpointCity_Movement_PlayerWalkOnSpotSouth2:
+    WalkOnSpotNormalSouth
+    EndMovement
 
-SnowpointCity_SnowpointNPCF2_Tremors:
-    Message SnowpointCity_Text_Imported_034
-    Return
+    
 
-SnowpointCity_SnowpointNPCF2_Normal:
-    Message SnowpointCity_Text_CandiceIsTeachingMe
-    Return
+SnowpointCity_Movement_CynthiaEnter:
+    WalkNormalWest 4
+    WalkNormalSouth 2
+    WalkNormalWest 6
+    WalkNormalSouth 2
+    EndMovement
 
-SnowpointCity_SnowpointNPCM_Tremors:
-    Message SnowpointCity_Text_Imported_033
-    Return
+    
 
-SnowpointCity_SnowpointNPCM_Normal:
-    Message SnowpointCity_Text_IWantToLookAroundTemple
-    Return
+SnowpointCity_Movement_CynthiaWalkEast:
+    WalkNormalEast
+    EndMovement
 
-SnowpointCity_Sailor_Tremors:
-    Message SnowpointCity_Text_Imported_032
-    Return
+    
 
-SnowpointCity_Sailor_Normal:
-    Message SnowpointCity_Text_NothingExceptionalHere
-    Return
+SnowpointCity_Movement_CynthiaWalkWestOnSpotSouth:
+    WalkNormalWest
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    
+
+SnowpointCity_Movement_CynthiaLeave:
+    WalkNormalNorth 2
+    WalkNormalEast 3
+    WalkNormalNorth 2
+    WalkNormalEast 7
+    EndMovement
+
+SnowpointCity_Movement_SailorSSSpiralFaceSouth:
+    FaceSouth
+    Delay15
+    EndMovement
+
+    
+
+SnowpointCity_Movement_SetInvisible:
+    SetInvisible
+    EndMovement
+
+SnowpointCity_Movement_PlayerWalkToShip:
+    WalkNormalSouth
+    Delay15
+    EndMovement
+
+SnowpointCity_Movement_TempleGuardWalkOnSpotWest:
+    WalkOnSpotNormalWest
+    EndMovement
+
+    
+
+SnowpointCity_Movement_TempleGuardWalkOnSpotSOuth:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    
+
+SnowpointCity_Movement_PlayerWalkSouth:
+    WalkNormalSouth
+    EndMovement
+
+    
+
+SnowpointCity_Movement_TempleGuardFaceSouth:
+    FaceSouth
+    EndMovement
+
+    
+
+SnowpointCity_Movement_PlayerWalkOnSpotSouth:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    
+
+SnowpointCity_Movement_CandiceEnter:
+    WalkNormalNorth 7
+    EndMovement
+
+    .balign 4, 0

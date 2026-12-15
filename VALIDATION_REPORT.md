@@ -2150,3 +2150,9 @@ Der Versuch mit fest eingestellter Emulatoruhr erreichte mit derselben Eingabefo
 Ein vorbereitetes Kadabra erreichte im Kampf gegen Logan Level 36 und entwickelte sich in beiden ROMs zu Simsala. **9/9 gespeicherte Kategorien (100 %)** stimmen überein. Die gesamten ausgegebenen SRAM-Dateien sind byteidentisch. Beide enthalten den Pokédex-Fangeintrag für Simsala. Der Test prüft den Level-Weg ohne Tausch.
 
 `make_kadabra_evolution_fixture.py quelle.sav test.sav eingaben.json` benötigt ein Ausgangssave mit Chelast und Absorber. Die Testkopie setzt Kadabra auf einen Erfahrungspunkt unter Level 36. Die Eingaben wurden bis Frame 36.000 ausgeführt. `verify_kadabra_evolution_saves.py test.sav build.sav referenz.sav` prüft die Ergebnisse. Der Build blieb unverändert. **75/75 Werkzeugtests (100 %)** bestehen. Die Gesamtquote ist weiterhin unbekannt.
+
+## Drei weitere Tausch-Alternativen mit Entwicklungsitems
+
+Magmar mit Magmarisierer, Elektek mit Stromisierer und Zwirrklop mit Düsterumhang entwickelten sich durch Benutzung des Items in beiden ROMs. **3/3 geprüfte Wege (100 %)** waren erfolgreich. Je Test stimmen **9/9 gespeicherte Kategorien (100 %)** überein. Jede SRAM-Paarung unterscheidet sich an drei Byte. Die vollständige Bytegleichheit ist damit nicht belegt.
+
+`make_trade_item_evolution_fixture.py quelle.sav test.sav eingaben.json magmar` erstellt eine Testkopie. Weitere Fälle sind `electabuzz` und `dusclops`. Mit `--prepared` kann eine vorbereitete Evoli-Datei mit Feuerstein als Quelle dienen. Das Werkzeug verwendet Level 18, um zusätzliche Lernabfragen zu vermeiden. Die Eingaben wurden bis Frame 30.000 ausgeführt. `verify_trade_item_evolution_saves.py test.sav build.sav referenz.sav magmar` prüft die gespeicherten Ergebnisse. Die ROM blieb unverändert. **75/75 Werkzeugtests** bestehen. Die Gesamtquote bleibt unbekannt.

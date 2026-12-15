@@ -35,27 +35,27 @@
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
       "sha1": "6e9669d5e0d5b13b85d46feae40a1431c70597d7",
-      "build": "Latest successful full build after Floaroma Meadow target-flow reconstruction."
+      "build": "Last successful full ROM build predates the Lake Verity script-only batch; script NARC built successfully after it."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
-    "status": "lake_verity_entry_order_partially_aligned; script_archive_build_success; full_rom_rebuild_blocked_by_sigsys; runtime_and_save_validation_pending",
-    "source": "res/field/maps/floaroma_meadow/scripts.s",
+    "status": "lake_verity_script_member_exact; script_archive_build_success; full_rom_rebuild_blocked_by_sigsys; runtime_and_save_validation_pending",
+    "source": "res/field/maps/lake_verity/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "The field script NARC builds successfully. A full ROM rebuild currently stops when the bundled CodeWarrior compiler mwccarm is terminated with Bad system call (SIGSYS) while compiling unrelated C sources; invoking mwccarm -version reproduces the failure. The current Floaroma member 277 is 1,456 bytes vs 1,424 target bytes, with 75 differing bytes and all nine entry offsets matching. Lake Verity script member 352 now matches the first three target entry offsets after moving setup helpers behind the entry scripts; differing bytes fell from 1,148 to 1,122. Lake Verity event NARC member 312 (592 bytes) and trainer records 405, 508–511 in trdata/trpoke are byte-identical to target; the remaining Lake Verity discrepancy is in script member 352.",
+    "build_result": "The script NARC builds successfully. Lake Verity script member 352 matches the 1,392-byte target exactly and all seven entry offsets match. Event member 312 and trainer records 405, 508–511 in trdata/trpoke also match. Floaroma Meadow member 277 remains 1,456 bytes vs 1,424 target bytes with 75 differing bytes. The last full-ROM build predates this source-only batch because bundled mwccarm is terminated with SIGSYS; runtime and save validation remain pending.",
     "latest_measured_payload_identity": {
-      "matched_members": 6452,
+      "matched_members": 6453,
       "comparable_members": 6492,
-      "percent": 99.38,
-      "matched_script_members": 175,
+      "percent": 99.4,
+      "matched_script_members": 176,
       "comparable_script_members": 215,
-      "script_percent": 81.4,
-      "mismatched_changed_narc_members": 40,
-      "note": "Scoped byte identity among comparable changed NARC payloads and changed script members; not overall implementation completion or whole-ROM identity. Floaroma Meadow member 277 remains mismatched at 75 differing bytes."
+      "script_percent": 81.86,
+      "mismatched_changed_narc_members": 39,
+      "note": "Scoped byte identity among comparable changed NARC payloads and changed script members; not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-lake-verity-order1.json"
+      ".toolchain/tmp/script-audit-lake-verity-order3.json"
     ],
     "last_successful_full_rom_sha1": "6e9669d5e0d5b13b85d46feae40a1431c70597d7",
     "full_rom_sha1_current_source": null,
@@ -224,7 +224,7 @@
     },
     {
       "id": "overworld_maps_scripts_and_events",
-      "status": "selected_shop_trade_move_reminder_gift_scripts_added; Battleground_target_event_roster_and_trainer_flows_added; remaining_map_story_and_NPC_reconstruction_open; Eterna_Pokecenter_Idol_Clefairy_and_v1_1_save_migration_added; event_and_text_members_exact; script_bytecode_open; Eterna_Forest_Outside_Beedrill_NPCs_and_dialogue_added;_full_US_Rev_0_build_succeeded;_runtime_test_open; Snowpoint_City_temple_events_and_Palmer_flow_added;_event_member_exact;_scripts_and_runtime_open",
+      "status": "selected_shop_trade_move_reminder_gift_scripts_added; Battleground_target_event_roster_and_trainer_flows_added; remaining_map_story_and_NPC_reconstruction_open; Eterna_Pokecenter_Idol_Clefairy_and_v1_1_save_migration_added; event_and_text_members_exact; selected_script_members_exact; remaining_script_bytecode_open; Eterna_Forest_Outside_Beedrill_NPCs_and_dialogue_added;_full_US_Rev_0_build_succeeded;_runtime_test_open; Snowpoint_City_temple_events_and_Palmer_flow_added;_event_member_exact;_scripts_and_runtime_open",
       "evidence": [
         "official Documentation/NPCChanges.txt",
         "official Documentation/TradeChanges.txt",
@@ -362,6 +362,13 @@
             "res/text/snowpoint_city.json"
           ],
           "validation": "Zone-event member 164 matches all 760 target bytes. Script entries 13–15 and 18–20 match their target bodies; entries 16 and 21 remain non-identical and semantics/runtime are not fully verified. Full US Rev 0 ROM SHA-1 29d81a00ef8d79d4803fe2a7918a661ea4f6340d. Changed-NARC identity 6284/6492 (96.80%), not overall completion."
+        },
+        {
+          "feature": "Reconstruct Lake Verity story and battle script byte-for-byte",
+          "source": [
+            "res/field/maps/lake_verity/scripts.s"
+          ],
+          "validation": "Script NARC member 352 matches the 1,392-byte target and all seven entry offsets. Target duplicate scene fragments are emitted through named macros. Event member 312 and Mars/Grunt trainer records 405, 508–511 were previously verified byte-identical. Runtime validation is untested."
         }
       ]
     },
@@ -554,16 +561,16 @@
   },
   "measured_coverage_metric": {
     "definition": "Exact byte identity among comparable NARC members changed by the target patch and among comparable changed script members; not overall implementation completion or whole-ROM identity.",
-    "matched_members": 6452,
+    "matched_members": 6453,
     "comparable_members": 6492,
-    "percent": 99.38,
-    "exact_changed_script_members": 175,
+    "percent": 99.4,
+    "exact_changed_script_members": 176,
     "comparable_changed_script_members": 215,
-    "script_percent": 81.4,
+    "script_percent": 81.86,
     "excluded_invalid_target_narc_members": 32,
-    "remaining_comparable_narc_mismatches": 40,
+    "remaining_comparable_narc_mismatches": 39,
     "latest_narc_audit": ".toolchain/tmp/narc-coverage-route209-exact.json",
-    "latest_script_audit": ".toolchain/tmp/script-audit-route209-exact.json"
+    "latest_script_audit": ".toolchain/tmp/script-audit-lake-verity-order3.json"
   },
   "latest_source_batch": {
     "name": "Route 209 Spiritomb battle behavior correction",
@@ -5703,14 +5710,14 @@
     "full_rom_build_blocker": "mwccarm exits with Bad system call (SIGSYS) while compiling C sources; the script archive build succeeds."
   },
   "latest_lake_verity_batch": {
-    "name": "Align Lake Verity initial script entry order",
+    "name": "Reconstruct Lake Verity script member byte-for-byte",
     "date": "2026-12-15",
     "source_file": "res/field/maps/lake_verity/scripts.s",
     "script_archive_member": 352,
     "target_member_bytes": 1392,
-    "rebuilt_member_bytes": 800,
-    "differing_bytes": 1122,
-    "previous_differing_bytes": 1148,
+    "rebuilt_member_bytes": 1392,
+    "differing_bytes": 0,
+    "member_payload_byte_identical": true,
     "target_entry_offsets": [
       30,
       97,
@@ -5724,25 +5731,26 @@
       30,
       97,
       99,
-      211,
-      360,
-      456,
-      676
+      406,
+      658,
+      868,
+      1043
     ],
-    "first_three_entry_offsets_match": true,
-    "behavior": "Relocated setup-position and counterpart-graphics helper scripts after the entry scripts; behavior unchanged.",
+    "all_entry_offsets_match": true,
+    "behavior": "Preserved the target duplicate scene fragments as native assembler macros, set target flag FLAG_UNK_0x0A0E, and arranged shared helper and movement routines in target order.",
     "script_archive_build": true,
     "full_rom_build": false,
-    "full_rom_build_blocker": "mwccarm exits with Bad system call (SIGSYS) while compiling C sources.",
+    "full_rom_build_blocker": "Bundled CodeWarrior mwccarm exits with Bad system call (SIGSYS) while compiling C sources; no full ROM build was run after this script-only batch.",
     "changed_narc_identity": {
       "comparable_members": 6492,
-      "matched_members": 6452,
-      "percent": 99.38
+      "matched_members": 6453,
+      "mismatched_members": 39,
+      "percent": 99.4
     },
-    "exact_changed_script_members": 175,
+    "exact_changed_script_members": 176,
     "comparable_changed_script_members": 215,
-    "exact_changed_script_percent": 81.4,
-    "script_audit": ".toolchain/tmp/script-audit-lake-verity-order1.json",
+    "exact_changed_script_percent": 81.86,
+    "script_audit": ".toolchain/tmp/script-audit-lake-verity-order3.json",
     "event_archive_member": 312,
     "target_rebuilt_event_member_bytes": 592,
     "event_member_byte_identical": true,
@@ -5754,6 +5762,8 @@
       511
     ],
     "trainer_trdata_and_trpoke_byte_identical": true,
-    "remaining_scope": "Only the map script member remains structurally different; map event data and the relevant five trainer records match the target."
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "remaining_scope": "Lake Verity script, event data, and relevant five trainer records match; full-ROM reconstruction, runtime checks, and save compatibility remain open."
   }
 }

@@ -2258,3 +2258,10 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Der Ziel- und Build-Eventmember 312 stimmt mit **592/592 Byte** überein. Trainerdaten für Mars (405) und die vier Lake-Verity-Grunts (508–511) stimmen in `trdata.narc` und `trpoke.narc` ebenfalls bytegenau.
 - Damit liegt die verbleibende Lake-Verity-Abweichung in Scriptmember 352: Ziel 1.392 Byte, Build 800 Byte, 1.122 abweichende Bytes; die ersten drei Entry-Offsets stimmen.
 - Gesamtquoten unverändert: **175/215 Scripts (81,40 %)** und **6.452/6.492 vergleichbare NARC-Member (99,38 %)**.
+
+## Lake Verity: Scriptmember bytegenau rekonstruiert (2026-12-15)
+
+- Scriptmember 352 stimmt jetzt **1.392/1.392 Byte** mit dem Ziel überein; alle sieben Einstiegsoffsets `[30, 97, 99, 406, 658, 868, 1043]` stimmen. Die drei im Ziel erhaltenen, nicht als Map-Entry referenzierten Szenenfragmente sind als native Assembler-Makros modelliert und verwenden dieselben benannten Scriptabläufe. Der zusätzliche Ziel-Flag `FLAG_UNK_0x0A0E` ist übernommen.
+- Der Script-NARC-Build war erfolgreich. Exakte geänderte Scripts: **176/215 (81,86 %)**; vergleichbare geänderte NARC-Payloads: **6.453/6.492 (99,40 %)**. Das sind Byteidentitätswerte innerhalb dieser Audits, keine Gesamtumsetzungsquote und keine Byteidentität der ROM.
+- Kein Voll-ROM-Build nach diesem Batch: der dokumentierte `mwccarm`-SIGSYS-Fehler besteht; der letzte erfolgreiche Vollbuild ist weiterhin SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`. Laufzeit- und Speicherstandtests offen.
+- Audit: `.toolchain/tmp/script-audit-lake-verity-order3.json`.

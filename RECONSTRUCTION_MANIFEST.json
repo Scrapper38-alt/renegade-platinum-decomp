@@ -6551,5 +6551,26 @@
     "natural_gym_traversal": false,
     "diagnostic_stats_modified": true,
     "rom_changed": false
+  },
+  "latest_league_runtime": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "leaders_won_in_both": 5,
+    "leaders_tested": 5,
+    "exact_save_categories": {
+      "aaron": 9,
+      "bertha": 9,
+      "flint": 9,
+      "lucian": 9,
+      "cynthia": 7
+    },
+    "categories_per_save": 9,
+    "cynthia_differences": [
+      "party",
+      "variables"
+    ],
+    "all_defeat_flags_match": true,
+    "natural_league_run": false,
+    "rom_changed": false
   }
 }

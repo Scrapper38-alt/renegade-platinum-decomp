@@ -1745,3 +1745,13 @@ Roark vergab 99× TM76. Gardenia vergab 99× TM86, Fantina 99× TM30, Maylene 99
 Die Testkopien beginnen vor dem jeweiligen Arenaleiter. Roarks Chelast war auf Level 60. Für die übrigen sieben Kämpfe wurde Chelast auf Level 100 gesetzt und mit künstlich erhöhten Statuswerten, der Attacke Knirscher und der Fähigkeit Magmapanzer ausgestattet. Bei Maylene und Wake wurden die Story-Versteckflags für den Test gelöscht. Bei Byron wurde der anfängliche Zustand der Plattformen aus `PersistedMapFeatures_InitForCanalaveGym` gesetzt und die rote Plattform im Spiel benutzt. Diese Tests belegen die Kampf- und Belohnungspfade. Natürliches Erreichen, Rätsel, Trainer und sämtliche alternativen Kampfverläufe bleiben gesondert zu prüfen.
 
 `python3 tools/renegade/make_gym_test_fixture.py LEADER quelle.sav test.sav eingaben.json` erzeugt eine lokale Testkopie für die sieben weiteren Leiter. `LEADER` ist einer der englischen Namen in Kleinschreibung. `python3 tools/renegade/verify_gym_saves.py LEADER build.sav referenz.sav` prüft die gespeicherten Belohnungen und alle neun Kategorien. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.
+
+## Pokémon League und Cynthia (2026-12-15)
+
+Die Einzelkämpfe gegen Aaron, Bertha, Flint, Lucian und Cynthia wurden in beiden ROMs mit vorbereiteten Spielständen gewonnen. **5/5 geprüfte Siege (100 %)** setzten jeweils das entsprechende Besiegt-Flag. Für Aaron, Bertha, Flint und Lucian stimmen **9/9 Spielstand-Kategorien** überein.
+
+Bei Cynthia stimmen **7/9 Kategorien (77,78 %)** vollständig überein. Alle Flags stimmen überein. Im Team unterscheidet sich der verbleibende AP-Wert der Testattacke. Eine gespeicherte Variable unterscheidet sich ebenfalls. Die Ursache der Variablendifferenz ist offen. Beide Versionen erreichten die Hall-of-Fame-/Abspann-Sequenz.
+
+Die Testkopien verwenden ein künstlich verstärktes Chelast und erhöhte AP. Sie starten in den jeweiligen Räumen und prüfen einzelne Kämpfe. Ein durchgehender Ligadurchlauf, natürliche Teamzusammenstellungen und die Rückkehr nach dem Abspann wurden hier nicht geprüft.
+
+`python3 tools/renegade/make_league_test_fixture.py LEADER quelle.sav test.sav eingaben.json` erzeugt die Testkopie. `python3 tools/renegade/verify_league_saves.py LEADER build.sav referenz.sav` prüft die Siegflags und listet abweichende Kategorien auf. Die ROM blieb unverändert. Die Gesamtumsetzungsquote bleibt offen.

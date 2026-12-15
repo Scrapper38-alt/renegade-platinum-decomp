@@ -41,7 +41,7 @@ def boost_diagnostic_stats(mon):
     return bytes(data)
 
 
-def gym_fixture(source, leader):
+def gym_fixture(source, leader, test_pp=15, test_move=242):
     map_id, x, z = GYMS[leader]
     data = bytearray(make_fixture(source))
     block = active_block_info(data, 0)
@@ -61,7 +61,7 @@ def gym_fixture(source, leader):
     mon = start + PARTY_OFFSET + 8
     # Crunch is used for this diagnostic battle regardless of learnset.
     data[mon:mon + 0xec] = boost_diagnostic_stats(level_turtwig_for_test(
-        data[mon:mon + 0xec], 100, True, (242, 15), 40))
+        data[mon:mon + 0xec], 100, True, (test_move, test_pp), 40))
     checksum = binascii.crc_hqx(data[start:block["footer"]], 0xffff)
     struct.pack_into("<H", data, block["footer"] + 18, checksum)
     return bytes(data)

@@ -2,7 +2,7 @@ import struct
 import unittest
 from unittest.mock import patch
 
-from compare_startup_rng import compare, rng_addresses, seed_event, transitions
+from compare_startup_rng import compare, compare_draws, draw_progress, rng_addresses, seed_event, transitions
 
 
 class StartupRngTest(unittest.TestCase):
@@ -40,6 +40,22 @@ class StartupRngTest(unittest.TestCase):
         self.assertEqual(seed_event(trace, 104, 90, 110)["seed_minus_vblank"], 4)
         with self.assertRaises(ValueError):
             seed_event(trace, 104, 101, 110)
+
+    def test_draws_count_multiple_steps_between_samples(self):
+        first = 123
+        second = (first * 1103515245 + 24691) & 0xffffffff
+        third = (second * 1103515245 + 24691) & 0xffffffff
+        a = {"memory_observations": {"1": {"rng": first, "vblank": 10},
+                                     "2": {"rng": second, "vblank": 11},
+                                     "3": {"rng": third, "vblank": 12}}}
+        b = {"memory_observations": {"1": {"rng": first, "vblank": 10},
+                                     "2": {"rng": third, "vblank": 11},
+                                     "3": {"rng": third, "vblank": 12}}}
+        result = compare_draws(a, b, 10, 12)
+        self.assertEqual((result["built_draws"], result["reference_draws"]), (2, 2))
+        self.assertEqual(result["first_difference"], {"vblank": 11, "built": 1, "reference": 2})
+        with self.assertRaises(ValueError):
+            draw_progress(b, 10, 12, max_steps=1)
 
 
 if __name__ == "__main__":

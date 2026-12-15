@@ -2932,3 +2932,11 @@ Im vorbereiteten Rückweg-Test erscheint der neue Startwert im Build bei VBlank 
 Ein zusätzlicher Diagnose-Lauf setzte den Zufallszustand in beiden Emulatoren bei Frame 5.200 auf denselben Wert. Danach stimmen zunächst 184 aufeinanderfolgende beobachtete Zustandswerte überein, wenn die Zeitpunkte außer Betracht bleiben. Später unterscheiden sich die beobachteten Übergänge weiterhin. Einzelne Zwischenwerte können zwischen zwei Frame-Aufnahmen liegen. Eine vollständige Gleichheit der Begegnungen ist damit unbewiesen. Die RAM-Schreibzugriffe wurden ausschließlich im Diagnose-Emulator verwendet. Die ROM enthält sie nicht.
 
 `compare_startup_rng.py seed-event lauf/run.json --value 0x1c00134d --first-vblank 4900 --last-vblank 5000` zeigt den ersten beobachteten Zeitpunkt und den um VBlank verminderten Wert. Für die Referenz ist im Beispiel `0x1c00134b` zu verwenden. Die ROM blieb unverändert. **84/84 Werkzeugtests (100 %)** bestehen mit aktivierter Build-Toolchain.
+
+## Vergleich der beobachteten LCG-Schritte
+
+`compare_startup_rng.py draws build/run.json referenz/run.json --first-vblank 4957 --last-vblank 24400` zählt die zwischen den Frame-Stichproben nachvollziehbaren LCG-Schritte. Die Auswertung setzt denselben Anfangszustand voraus und meldet nicht zuordenbare Zustandswechsel. Bis zu 256 Schritte zwischen zwei Stichproben werden standardmäßig gesucht.
+
+Im Diagnose-Lauf mit gleichem Startwert wurden bis VBlank 24.400 in beiden ROMs jeweils 640 Schritte beobachtet. An 455 VBlanks lag der kumulierte Stand auseinander, maximal um fünf Schritte. Eine um zwei Frames verzögerte Eingabefolge in der Referenz ergab 301 abweichende VBlanks und maximal vier Schritte Abstand. Mehrere Aufrufe innerhalb eines Frames bleiben nur über den resultierenden Zustandswechsel erschließbar. Dies belegt die zeitliche Abweichung im Test, die Gleichheit aller Begegnungen bleibt offen. Die Eingabeverschiebung und RAM-Schreibzugriffe wurden nur im Emulator verwendet.
+
+**85/85 Werkzeugtests (100 %)** bestehen mit aktivierter Build-Toolchain. Die ROM blieb unverändert.

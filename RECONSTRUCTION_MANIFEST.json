@@ -43,6 +43,11 @@
       "reference_vblank": 4935,
       "seed_minus_vblank_equal": true,
       "aligned_seed_resolves_all_later_divergence": false,
+      "aligned_build_draws": 640,
+      "aligned_reference_draws": 640,
+      "aligned_different_vblanks": 455,
+      "delayed_reference_different_vblanks": 301,
+      "draw_comparison_interval": [4957, 24400],
       "rom_changed": false,
       "scope": "Prepared Lake Verity return, fixed emulator clock. A diagnostic RAM write aligned the seed only in test runs. Later timing differences remain."
     },

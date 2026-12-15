@@ -79,6 +79,45 @@ def seed_event(trace, value, first_vblank, last_vblank):
     raise ValueError("Seed value not found in requested interval")
 
 
+def draw_progress(trace, first, last, max_steps=256):
+    """Count observable LCG advances, stopping on an unrecognized reseed."""
+    if max_steps < 1:
+        raise ValueError("Maximum step count must be positive")
+    transitions(trace["memory_observations"], first, last)
+    samples = {}
+    for frame, row in sorted(trace["memory_observations"].items(), key=lambda pair: int(pair[0])):
+        if row["rng"] is not None and row["vblank"] is not None and first <= row["vblank"] <= last:
+            samples[row["vblank"]] = row["rng"]
+    progress = {}
+    previous = samples[first]
+    count = 0
+    for vblank, value in sorted(samples.items()):
+        if value != previous:
+            candidate = previous
+            for steps in range(1, max_steps + 1):
+                candidate = (candidate * 1103515245 + 24691) & 0xffffffff
+                if candidate == value:
+                    count += steps
+                    break
+            else:
+                raise ValueError(f"Unrecognized RNG change at VBlank {vblank}")
+        progress[vblank] = count
+        previous = value
+    return samples[first], progress
+
+
+def compare_draws(left, right, first, last, max_steps=256):
+    (seed_a, a), (seed_b, b) = (draw_progress(trace, first, last, max_steps) for trace in (left, right))
+    if seed_a != seed_b:
+        raise ValueError("Initial RNG states differ")
+    differing = [v for v in a if a[v] != b[v]]
+    return {"first_vblank": first, "last_vblank": last, "built_draws": a[last],
+            "reference_draws": b[last], "different_vblanks": len(differing),
+            "first_difference": ({"vblank": differing[0], "built": a[differing[0]],
+                                  "reference": b[differing[0]]} if differing else None),
+            "max_draw_difference": max(abs(a[v] - b[v]) for v in a)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -94,6 +133,12 @@ def main():
     seed.add_argument("--value", type=lambda value: int(value, 0), required=True)
     seed.add_argument("--first-vblank", type=int, required=True)
     seed.add_argument("--last-vblank", type=int, required=True)
+    draws = sub.add_parser("draws")
+    draws.add_argument("built", type=Path)
+    draws.add_argument("reference", type=Path)
+    draws.add_argument("--first-vblank", type=int, required=True)
+    draws.add_argument("--last-vblank", type=int, required=True)
+    draws.add_argument("--max-steps", type=int, default=256)
     args = parser.parse_args()
     if args.command == "addresses":
         base, image = arm9_image(args.rom)
@@ -101,9 +146,12 @@ def main():
     elif args.command == "compare":
         result = compare(*(json.loads(path.read_text()) for path in (args.built, args.reference)),
                          args.first_vblank, args.last_vblank)
-    else:
+    elif args.command == "seed-event":
         result = seed_event(json.loads(args.trace.read_text()), args.value,
                             args.first_vblank, args.last_vblank)
+    else:
+        result = compare_draws(*(json.loads(path.read_text()) for path in (args.built, args.reference)),
+                               args.first_vblank, args.last_vblank, args.max_steps)
     print(json.dumps(result, indent=2))
     if args.command == "compare" and not result["matching"]:
         raise SystemExit(1)

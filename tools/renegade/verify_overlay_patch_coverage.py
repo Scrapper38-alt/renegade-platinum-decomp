@@ -226,6 +226,48 @@ def verify(clean_path, target_path, build_path, elf, nm):
     checked_damage_targets = {symbol_record(name)[0] for name in
                               helper_names + nested_helper_names + arm9_helpers + damage_helpers} | {division}
     require(set(damage_calls.values()) <= checked_damage_targets, "unverified direct damage helper")
+    # Obedience also calls ARM9 and battle helpers. Check every direct target,
+    # including the relocated Thumb callback used by GetBattlerType.
+    obedience_helpers = ("TrainerInfo_BadgeCount", "FlagIndex", "BattleSystem_GetBattleType",
+                         "BattleSystem_GetTrainerInfo", "BattleSystem_GetBattlerType", "BattleSystem_GetBattlerSide",
+                         "BattleSystem_RandNext", "BattleSystem_Defender", "BattleSystem_CheckInvalidMoves",
+                         "Battler_Ability", "BattleSystem_RandomOpponent", "Battler_CanPickCommand",
+                         "BattleSystem_TrainerIsOT", "BattleSystem_CalcDamageVariance")
+    obedience_helper_bytes = 0
+    for name in obedience_helpers:
+        address, size = symbol_record(name)
+        require(address in obedience_pairs, "obedience helper target " + name)
+        other_address = obedience_pairs[address]
+        if name in ("TrainerInfo_BadgeCount", "FlagIndex"):
+            a, b = address - build_base, other_address - target_base
+            require(a >= 0 and b >= 0 and a + size <= len(build_arm9) and b + size <= len(target_arm9),
+                    "obedience ARM9 range " + name)
+            left, right = bytearray(build_arm9[a:a + size]), bytearray(target_arm9[b:b + size])
+        else:
+            a, b = address - build[16][0], other_address - target[16][0]
+            require(a >= 0 and b >= 0 and a + size <= len(build[16][3]) and b + size <= len(target[16][3]),
+                    "obedience overlay range " + name)
+            left, right = bytearray(build[16][3][a:a + size]), bytearray(target[16][3][b:b + size])
+        if name == "BattleSystem_GetBattlerType":
+            p, q = struct.unpack_from("<I", left, 0xc)[0], struct.unpack_from("<I", right, 0xc)[0]
+            thunk, thunk_size = symbol_record("BattlerData_GetBattlerType")
+            require(p == thunk | 1 and q & 1 and thunk_size == 12, "battler type callback")
+            a, b = thunk - build[16][0], (q & ~1) - target[16][0]
+            require(a >= 0 and b >= 0 and build[16][3][a:a + thunk_size] == target[16][3][b:b + thunk_size],
+                    "battler type callback code")
+            left[0xc:0x10] = right[0xc:0x10] = bytes(4)
+        require(normalize_thumb_calls(left) == normalize_thumb_calls(right), "obedience helper code " + name)
+        calls = dict(thumb_call_targets(left, address))
+        other_calls = dict(thumb_call_targets(right, other_address))
+        require(calls.keys() == other_calls.keys(), "obedience helper calls " + name)
+        for pos, destination in calls.items():
+            other = other_calls[pos]
+            require(destination not in damage_pairs or damage_pairs[destination] == other,
+                    "obedience helper call correspondence " + name)
+            damage_pairs[destination] = other
+        obedience_helper_bytes += size
+    require(set(obedience_calls.values()) <= {symbol_record(name)[0] for name in obedience_helpers}
+            | {damage_address}, "unverified direct obedience helper")
     animations = symbol(21, "PokedexGraphics_GetAnimIDfromType")[1]
     require(pokedex_type_animations(animations) == pokedex_type_animations(target[21][3][0xe400:0xe478]),
             "Pokédex type animations")
@@ -323,6 +365,8 @@ def verify(clean_path, target_path, build_path, elf, nm):
             "unchanged_overlay_payloads": inventory["unchanged_payloads"],
             "fairy_palette_bytes": len(palette), "type_chart_bytes": len(chart),
             "obedience_call_sites": len(obedience_calls), "damage_calculation_bytes": len(damage),
+            "obedience_direct_targets": len(set(obedience_calls.values())),
+            "obedience_helper_bytes": obedience_helper_bytes,
             "damage_call_sites": len(damage_calls),
             "damage_direct_targets": len(set(damage_calls.values())),
             "damage_additional_helpers": len(damage_helpers), "damage_additional_helper_bytes": damage_helper_bytes,

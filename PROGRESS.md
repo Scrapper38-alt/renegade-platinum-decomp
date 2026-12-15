@@ -1,3 +1,7 @@
+## Gehorsamsprüfung und ihre direkten Helfer (2026-12-15)
+
+Alle **15/15 direkten Ziele (100 %)** der Gehorsamsprüfung sind anhand ihrer Funktionskörper zugeordnet. 14 zusätzliche Helfer umfassen **2.006/2.006 Byte** nach Aufrufnormalisierung und Prüfung eines versetzten Funktionszeigers. Das fünfzehnte Ziel ist die geprüfte Schadensberechnung. Die Prüfung umfasst die 23 Aufrufstellen der Gehorsamsroutine. Weitere Unterfunktionen sind teilweise ungeprüft. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Direkte Helfer der Schadensberechnung (2026-12-15)
 
 Alle **12/12 direkten Aufrufziele (100 %)** von `BattleSystem_CalcMoveDamage` sind nun anhand der jeweiligen Funktionskörper zugeordnet. Fünf zusätzliche Routinen umfassen **1.052/1.052 Byte** nach Aufrufnormalisierung. Die übrigen sieben wurden bereits bei der Typenberechnung oder im ARM9 geprüft. Die 112 Aufrufstellen der Schadensberechnung sind konsistent zugeordnet. Tiefere Unterfunktionen bleiben teilweise ungeprüft. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.

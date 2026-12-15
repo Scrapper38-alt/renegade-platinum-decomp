@@ -2,6 +2,16 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "roark_approach_runtime": {
+      "map": 47,
+      "trainers_defeated": 2,
+      "trainers_expected": 2,
+      "matching_save_categories": 9,
+      "total_save_categories": 9,
+      "memory_writes": 0,
+      "fixture": "tools/renegade/make_roark_test_fixture.py --approach",
+      "scope": "Prepared entrance save with level 60 Turtwig. Both ordinary gym trainers defeated; leader and other gym puzzles not tested in this run."
+    },
     "fresh_checkout_build": {
       "source_commit": "70b18bd776024f8bcbf345498e11419cdb895e6f",
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",

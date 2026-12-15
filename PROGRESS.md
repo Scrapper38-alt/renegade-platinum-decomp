@@ -1,3 +1,9 @@
+## Weg durch die Arena von Erzelingen (2026-12-15)
+
+Ein Lauf begann am Eingang der Arena von Erzelingen. In Build und Referenz wurden beide gewöhnlichen Trainer auf dem Weg besiegt. **2/2 Trainer-Flags (100 %)** wechselten gegenüber dem vorbereiteten Startstand auf besiegt. Nach dem Speichern stimmen **9/9 Spielstand-Kategorien (100 %)** überein. Alle gefundenen Block-Prüfsummen sind gültig. Es gab keine diagnostischen RAM-Schreibzugriffe.
+
+Der Startstand verwendet ein auf Level 60 gesetztes Chelast. Roark wurde in diesem Lauf nicht bekämpft. Der Test prüft den Weg durch diese Arena, die übrigen Arenapuzzles bleiben offen. `make_roark_test_fixture.py --approach` erzeugt die Eingaben, `verify_gym_saves.py roark ... --approach-initial START.sav` prüft die Ergebnisse. Der ROM-Build blieb unverändert.
+
 ## Frischer Quellbuild (2026-12-15)
 
 Eine neue lokale Kopie von `70b18bd77` wurde mit bereitgestelltem Metrowerks-SDK und den lokalen Meson-Subprojekten vollständig gebaut. Der Build lief ohne Zugriff auf eine Renegade-ROM oder einen Renegade-Patch. `cmp` bestätigt **100 % Bytegleichheit** mit dem bisherigen Build. Beide ROMs haben SHA-1 `6d42e4f7c67bbefc4b364e22d0142fe16113211c`. Dies belegt die Reproduzierbarkeit mit den verwendeten lokalen Abhängigkeiten. Die Gleichheit zur Referenz-ROM und vollständige Spielbarkeit sind damit weiterhin nicht bewiesen.

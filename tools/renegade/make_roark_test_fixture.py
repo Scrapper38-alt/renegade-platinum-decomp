@@ -44,17 +44,44 @@ def roark_inputs():
     return events
 
 
+def roark_approach_fixture(source):
+    """Start at the gym entrance without marking either trainer defeated."""
+    data = bytearray(roark_fixture(source))
+    block = active_block_info(data, 0)
+    start = block["start"]
+    struct.pack_into("<5i", data, start + FIELD_OFFSET + 0x3c, OREBURGH_CITY_GYM, -1, 5, 23, 0)
+    checksum = binascii.crc_hqx(data[start:block["footer"]], 0xffff)
+    struct.pack_into("<H", data, block["footer"] + 18, checksum)
+    return bytes(data)
+
+
+def roark_approach_inputs():
+    """Walk north twice, advance trainer battles, then save in the menu."""
+    events = [{"start": f, "end": f + 6, "buttons": ["A"]}
+              for f in range(4800, 6600, 120)]
+    for start in (7000, 26000):
+        events.append({"start": start, "end": start + 160, "buttons": ["UP"]})
+        events += [{"start": f, "end": f + 6, "buttons": ["A"]}
+                   for f in range(start + 200, min(start + 18700, 41000), 100)]
+    events += [{"start": 42000, "end": 42006, "buttons": ["X"]}]
+    events += [{"start": f, "end": f + 6, "buttons": ["DOWN"]}
+               for f in (42100, 42200, 42300, 42400)]
+    events += [{"start": f, "end": f + 6, "buttons": ["A"]} for f in range(42600, 45000, 200)]
+    return events
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("save", type=Path)
     parser.add_argument("inputs", type=Path)
+    parser.add_argument("--approach", action="store_true", help="start at the entrance and battle the gym trainers")
     args = parser.parse_args()
-    fixture = roark_fixture(args.source.read_bytes())
+    fixture = (roark_approach_fixture if args.approach else roark_fixture)(args.source.read_bytes())
     with args.save.open("xb") as output:
         output.write(fixture)
     with args.inputs.open("x") as output:
-        json.dump(roark_inputs(), output)
+        json.dump(roark_approach_inputs() if args.approach else roark_inputs(), output)
         output.write("\n")
 
 

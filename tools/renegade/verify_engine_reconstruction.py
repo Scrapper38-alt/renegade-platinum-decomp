@@ -31,6 +31,29 @@ def arm9_image(path):
     return base, rom[offset:offset + size]
 
 
+def pokedex_type_animations(code):
+    """Decode the compiler's Thumb switch and its immediate return values."""
+    # The conditional branch displacement may differ between builds.
+    if code[:2] != bytes.fromhex("1128") or code[4:8] != bytes.fromhex("01187944"):
+        raise ValueError("Unexpected Pokédex animation switch")
+    load = struct.unpack_from("<H", code, 8)[0]
+    if load & 0xF83F != 0x8809:
+        raise ValueError("Unexpected Pokédex animation table load")
+    table = 0xA + ((load >> 6) & 31) * 2
+    jump = next((pos for pos in (0xA, 0xE) if code[pos:pos + 2] == bytes.fromhex("8f44")), None)
+    if jump is None:
+        raise ValueError("Unexpected Pokédex animation jump")
+    result = []
+    for type_id in range(18):
+        displacement = struct.unpack_from("<H", code, table + type_id * 2)[0]
+        dest = jump + 4 + displacement
+        instruction = struct.unpack_from("<H", code, dest)[0]
+        if instruction & 0xFF00 != 0x2000 or code[dest + 2:dest + 4] != bytes.fromhex("7047"):
+            raise ValueError("Unexpected Pokédex animation return")
+        result.append(instruction & 0xFF)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", type=Path)
@@ -61,6 +84,7 @@ def main():
 
     move_tester = function(43, "sMoveTesterTypeChart")
     hall_grid = function(104, "sBattleHallAppGridOrder")
+    pokedex_animations = function(21, "PokedexGraphics_GetAnimIDfromType")
     tv_groups = function(None, "TVSegment_LoadMessage_DiscoveringGroups")
     target_tv_groups = target_arm9[0x6e870:0x6e924]
     conversion = function(16, "BtlCmd_TryConversion")
@@ -73,6 +97,10 @@ def main():
     target_gts = target[94][3][0x3270:0x32e0]
     level_arguments = bytes.fromhex("08200390281c311c")
     checks = {
+        "pokedex_type_animation_18_types": (
+            pokedex_type_animations(pokedex_animations)
+            == pokedex_type_animations(target[21][3][0xe400:0xe478])
+        ),
         "tv_group_type_skips_9": all(
             bytes.fromhex("112c01d3") in code and bytes.fromhex("092c00db641c") in code
             for code in (tv_groups, target_tv_groups)

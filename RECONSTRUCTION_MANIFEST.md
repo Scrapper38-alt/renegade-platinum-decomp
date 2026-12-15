@@ -1565,3 +1565,7 @@ Die Referenz überspringt Typ 9 bei der zufälligen Typauswahl für die TV-Sendu
 Der Vollbuild gelang mit SHA-1 `a60d19eba689d4ba2c8336b77c6766eb516d2e9b`. Der Engine-Audit besteht **12/12 ausgewählte Kontrollen**. Der NARC-Audit bestätigt **53.269/53.269 gültige Zielmember (100 %)**. Ein Laufzeittest der TV-Sendung steht aus.
 
 Berichte liegen unter `.toolchain/tmp/engine-tv-type.json`, `.toolchain/tmp/narcs-tv-type.json`, `.toolchain/tmp/fs-tv-type.json` und `.toolchain/tmp/whole-tv-type.json`.
+
+## Pokédex-Typanimationen (2026-12-15)
+
+Der Engine-Audit dekodiert jetzt die Thumb-Sprungtabelle für die Typanimationen im Pokédex. Alle 18 Typen liefern dieselbe Animations-ID wie die Referenz. Typ 9 verwendet dort Animation 18. Die bereits vorhandene native Zuordnung bleibt erhalten. Der erweiterte Audit besteht **13/13 ausgewählte Kontrollen**. Die gebaute ROM bleibt bei SHA-1 `a60d19eba689d4ba2c8336b77c6766eb516d2e9b`. Bericht `.toolchain/tmp/engine-pokedex-animations.json`.

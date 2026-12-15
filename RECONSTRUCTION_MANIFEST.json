@@ -33,6 +33,40 @@
       "archives": 3,
       "scope": "The game seeks from the GMIF start using FAT offsets without checking the GMIF size. All referenced bytes are present within the NitroFS file."
     },
+    "fresh_game_runtime": {
+      "tool": "tools/renegade/compare_new_game_saves.py",
+      "emulator": "melonDS DS 1.4.0",
+      "frames_per_rom": 22000,
+      "input": "tools/renegade/early_save_inputs.json",
+      "options": [
+        "melonds_start_time_mode=absolute",
+        "melonds_start_time_absolute_year=2004",
+        "melonds_threaded_renderer=disabled"
+      ],
+      "initial_save_loaded": false,
+      "diagnostic_memory_writes": 0,
+      "checkpoint_map": 415,
+      "strict_matching_categories": 7,
+      "total_categories": 9,
+      "matching_after_random_fields": 9,
+      "expected_random_fields": [
+        "trainer_id",
+        "VAR_LOTTERY_TRAINER_ID_LOW_HALF",
+        "VAR_DAILY_RANDOM_LEVEL"
+      ],
+      "unexpected_differences": 0,
+      "matching_video_frames": [
+        9400,
+        16000,
+        19500,
+        21000
+      ],
+      "different_video_frames": [
+        4800,
+        22000
+      ],
+      "scope": "Fresh game to the first bedroom save. Random trainer ID, lottery value and daily level differ. Full save bytes and later progression are not proven equal."
+    },
     "encounter_overlay6": {
       "tool": "tools/renegade/verify_encounter_overlay.py",
       "root_targets": 6,

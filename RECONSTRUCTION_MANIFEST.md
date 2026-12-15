@@ -1966,3 +1966,14 @@ Der Vergleich ist im Aufruf von `verify_encounter_call_graph.py` mit `--transiti
 Alle **195/195 NARC-Pfade** stimmen einschließlich der nullterminierten Zeichenketten überein. Die verschobenen Zustandsadressen für Heap und Echtzeituhr wurden über die eindeutig passenden Initialisierungsroutinen `Heap_InitSystem` und `InitRTC` zugeordnet. Dabei stimmen 300 beziehungsweise 56 Code-Bytes nach Prüfung der Zustandsreferenzen und Normalisierung der Aufrufe überein.
 
 Die beiden Divisionsziele ohne Größenangaben im ELF wurden über ihre Symbole und den zusammenhängenden Bibliotheksbereich geprüft. **1.008/1.008 Byte** stimmen überein. Die Referenzadressen der beiden Einsprungpunkte behalten ihren Abstand bei. Die zugehörigen Prüfbelege stehen unter `current_validation.encounter_call_graph` im JSON-Manifest. Die ROM selbst blieb unverändert.
+
+
+## Neustart bis zur ersten Speicherung
+
+Build und Referenz liefen jeweils 22.000 Frames ab einem leeren Cartridge-Speicher in melonDS DS 1.4.0. Verwendet wurden `early_save_inputs.json`, der absolute Startzeitmodus mit Jahr 2004 und der deaktivierte Thread-Renderer. Beide ROMs speicherten in Zweiblatt im Spielerzimmer im zweiten Stock. Es gab keine RAM-Schreibzugriffe zur Diagnose.
+
+Von sechs Bildmesspunkten waren **4/6** bytegleich. Bei Frame 4.800 und 22.000 unterschieden sich die Bilder. Die Rohvergleiche der gespeicherten Kategorien ergeben **7/9** Übereinstimmungen. Die Unterschiede betreffen die Trainer-ID, die Lotterievariable `0x403c` und das tägliche Zufallslevel `0x4041`. Nach gesonderter Erfassung dieser drei Zufallsfelder stimmen **9/9 Kategorien (100 %)** überein. Alle übrigen Felder werden weiterhin verglichen.
+
+Die native Lotterie-Schreibroutine verwendet in beiden ROMs zweimal die Variable für die untere Hälfte. Die nach Aufrufnormalisierung übereinstimmenden 36 Code-Bytes bestätigen, dass dieses Verhalten zur Vorlage gehört. Es wurde beibehalten.
+
+`compare_new_game_saves.py build.sav referenz.sav` prüft diesen frühen Speicherpunkt und meldet jede unerwartete Abweichung. Der Lauf endet vor der Starterwahl. Eine vollständige Spielstrecke bleibt ungeprüft. Die Spiel-ROM blieb unverändert. **105/105 Werkzeugtests (100 %)** bestehen.

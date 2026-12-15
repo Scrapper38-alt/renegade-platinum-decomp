@@ -2292,3 +2292,10 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Member 119 ist noch nicht bytegenau: Referenz 1.684 Byte, Build 1.716 Byte, 189 abweichende Bytes; die Abweichungen liegen überwiegend in Reihenfolge, Adressen und Umfang der Bewegungsdaten. Der Script-NARC-Build gelingt.
 - Die byteidentische Abdeckung bleibt **180/215 geänderte Scripts (83,72 %)** und **6.457/6.492 vergleichbare geänderte NARC-Payloads (99,46 %)**. Diese Werte messen Byteidentität der geprüften Payloads, keine globale Umsetzungsquote.
 - ROM-Vollbuild, Laufzeit- und Speicherstandtests wurden in diesem Batch nicht ausgeführt. Audit: `.toolchain/tmp/script-audit-contest.json`; Disassemblierungen: `.toolchain/tmp/contest-hall-lobby-target.txt` und `.toolchain/tmp/contest-hall-lobby-built.txt`.
+
+## Contest Hall Lobby: Scriptmember bytegenau rekonstruiert (2026-12-15)
+
+- Member 119 stimmt **1.684/1.684 Byte** mit dem Ziel überein; alle elf Entry-Offsets passen. Die Bewegungsblöcke folgen der Zielreihenfolge; vier nicht referenzierte Vanilla-Bewegungen sind entfernt.
+- Script-NARC-Build erfolgreich. Exakte geänderte Scripts: **181/215 (84,19 %)**; vergleichbare geänderte NARC-Payloads: **6.458/6.492 (99,48 %)**. Das sind Bytequoten der Audits, keine globale Umsetzungsquote oder ROM-Gleichheit.
+- Der Voll-ROM-Build wurde in diesem Batch nicht ausgeführt; der dokumentierte `mwccarm`-SIGSYS-Fehler bleibt bestehen. Laufzeit- und Speicherstandtests offen.
+- Audits: `.toolchain/tmp/script-audit-contest-final.json` und `.toolchain/tmp/narc-coverage-contest-final.json`.

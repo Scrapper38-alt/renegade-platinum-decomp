@@ -352,14 +352,19 @@ ContestHallLobby_RemoveFantina:
     End
 
     .balign 4, 0
-ContestHallLobby_Movement_PlayerWalkNorth:
-    WalkNormalNorth 2
-    EndMovement
-
-    .balign 4, 0
 ContestHallLobby_Movement_KeiraNoticePlayer:
     WalkOnSpotNormalSouth
     EmoteExclamationMark
+    EndMovement
+
+    .balign 4, 0
+ContestHallLobby_Movement_MomWalkOnSpotSouth:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+ContestHallLobby_Movement_PlayerWalkNorth:
+    WalkNormalNorth 2
     EndMovement
 
     .balign 4, 0
@@ -374,6 +379,12 @@ ContestHallLobby_Movement_KeiraFaceMom:
     EndMovement
 
     .balign 4, 0
+ContestHallLobby_Movement_MomFaceKeira:
+    Delay4
+    WalkOnSpotNormalEast
+    EndMovement
+
+    .balign 4, 0
 ContestHallLobby_Movement_KeiraLeave:
     WalkNormalEast 3
     WalkNormalNorth 3
@@ -382,17 +393,7 @@ ContestHallLobby_Movement_KeiraLeave:
     EndMovement
 
     .balign 4, 0
-ContestHallLobby_Movement_MomWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-ContestHallLobby_Movement_MomFaceKeira:
-    Delay4
-    WalkOnSpotNormalEast
-    EndMovement
-
-ContestHallLobby_Movement_Unused:
+ContestHallLobby_Movement_PlayerWatchKeiraLeave:
     WalkOnSpotNormalEast
     EndMovement
 
@@ -401,71 +402,10 @@ ContestHallLobby_Movement_MomFacePlayer:
     WalkOnSpotNormalSouth
     EndMovement
 
-ContestHallLobby_Movement_Unused2:
-    WalkNormalWest 8
-    EndMovement
-
-ContestHallLobby_Movement_Unused3:
-    WalkNormalNorth 6
-    EndMovement
-
-ContestHallLobby_Movement_Unused4:
-    WalkNormalEast 8
-    EndMovement
-
-    .balign 4, 0
-ContestHallLobby_Movement_MomLeave:
-    WalkNormalWest
-    WalkNormalSouth 2
-    WalkNormalEast
-    WalkNormalSouth
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-ContestHallLobby_Movement_PlayerWatchMomLeave:
-    Delay4
-    WalkOnSpotNormalWest
-    Delay8
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-ContestHallLobby_Movement_PlayerWatchKeiraLeave:
-    WalkOnSpotNormalEast
-    EndMovement
-
     .balign 4, 0
 ContestHallLobby_Movement_PlayerFaceMom:
     WalkOnSpotNormalNorth
     EndMovement
-    .balign 4, 0
-ContestHallLobby_Movement_FantinaLeaveNorthSouthWest:
-    WalkNormalWest 6
-    WalkNormalSouth 4
-    EndMovement
-
-    .balign 4, 0
-ContestHallLobby_Movement_FantinaLeaveEast:
-    WalkNormalNorth
-    WalkNormalWest 6
-    WalkNormalSouth 5
-    EndMovement
-
-    .balign 4, 0
-ContestHallLobby_Movement_PlayerWatchFantinaLeaveNorthSouth:
-    Delay8
-    WalkOnSpotNormalWest
-    EndMovement
-
-    .balign 4, 0
-ContestHallLobby_Movement_PlayerWatchFantinaLeaveEast:
-    Delay8 2
-    WalkOnSpotNormalNorth
-    Delay4
-    WalkOnSpotNormalWest
-    EndMovement
-
     .balign 4, 0
 ContestHallLobby_Movement_FantinaSpinNorth:
     FaceWest 4
@@ -499,6 +439,23 @@ ContestHallLobby_Movement_FantinaSpinEast:
     EndMovement
 
     .balign 4, 0
+ContestHallLobby_Movement_PlayerWatchMomLeave:
+    Delay4
+    WalkOnSpotNormalWest
+    Delay8
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+ContestHallLobby_Movement_MomLeave:
+    WalkNormalWest
+    WalkNormalSouth 2
+    WalkNormalEast
+    WalkNormalSouth
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
 ContestHallLobby_Movement_RichBoyWalkAwayFromCounterNorthSouthEast:
     WalkNormalEast 8
     WalkOnSpotFastSouth
@@ -510,4 +467,29 @@ ContestHallLobby_Movement_RichBoyWalkAwayFromCounterWest:
     WalkNormalEast 8
     WalkNormalNorth
     WalkOnSpotFastSouth
+    EndMovement
+    .balign 4, 0
+ContestHallLobby_Movement_FantinaLeaveNorthSouthWest:
+    WalkNormalWest 6
+    WalkNormalSouth 4
+    EndMovement
+
+    .balign 4, 0
+ContestHallLobby_Movement_PlayerWatchFantinaLeaveNorthSouth:
+    Delay8
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
+ContestHallLobby_Movement_FantinaLeaveEast:
+    WalkNormalNorth
+    WalkNormalWest 6
+    WalkNormalSouth 5
+    EndMovement
+    .balign 4, 0
+ContestHallLobby_Movement_PlayerWatchFantinaLeaveEast:
+    Delay8 2
+    WalkOnSpotNormalNorth
+    Delay4
+    WalkOnSpotNormalWest
     EndMovement

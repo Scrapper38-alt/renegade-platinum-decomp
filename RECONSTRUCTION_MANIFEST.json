@@ -11,6 +11,8 @@
       "direct_overlay_helpers": 5,
       "overlay_helper_bytes": 324,
       "division_helper_bytes": 1008,
+      "item_arm9_helpers": 4,
+      "item_archive_table_bytes": 3744,
       "nested_semantics_fully_verified": false,
       "rom_changed": false,
       "tool": "tools/renegade/verify_critical_hits.py"

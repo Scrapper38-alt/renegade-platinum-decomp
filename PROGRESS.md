@@ -1,3 +1,7 @@
+## Item-Abfragen für kritische Treffer
+
+Die Prüfung verfolgt die Item-Abfrage bis zu vier ARM9-Routinen. Ihre normalisierten Instruktionen stimmen mit der Referenz überein. Alle **3.744/3.744 Bytes (100 %)** der Item-Archiv-ID-Tabelle stimmen ebenfalls direkt überein. Die verschobenen Tabellenzeiger werden einzeln geprüft. Die ROM blieb unverändert. Die Laufzeit aller Item-Effekte ist damit noch nicht belegt.
+
 ## Kritische Treffer im Kampfsystem (2026-12-15)
 
 Der neue Vergleich bestätigt **268/268 Instruktionsbytes (100 %)** der Routine für kritische Treffer nach Normalisierung der Aufrufadressen. Der Tabellenzeiger wurde separat aufgelöst. Alle fünf Raten stimmen überein. Die sieben direkten Aufrufstellen wurden den Build-Symbolen zugeordnet. Die fünf direkten Overlay-Helfer stimmen in 324/324 normalisierten Bytes überein. Die 1.008 Bytes des Divisionshelfers stimmen direkt überein.

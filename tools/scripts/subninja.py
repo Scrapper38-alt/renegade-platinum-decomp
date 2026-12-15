@@ -33,6 +33,22 @@ def format_deps(deps: set[str]) -> str:
     return "TARGET: " + " ".join(escape_dep(p) for p in deps if os.path.exists(p))
 
 
+def subbuild_manifest(manifest: str) -> str:
+    """Give the nested Ninja invocation its own log and lock directory."""
+    path = Path(manifest)
+    state = path.with_name(path.name + ".state")
+    state.mkdir(parents=True, exist_ok=True)
+    wrapper = path.with_name(path.name + ".subbuild")
+
+    def ninja_path(value: str) -> str:
+        return value.replace("$", "$$").replace(" ", "$ ")
+
+    contents = f"builddir = {ninja_path(str(state))}\ninclude {ninja_path(str(path))}\n"
+    if not wrapper.exists() or wrapper.read_text() != contents:
+        wrapper.write_text(contents)
+    return str(wrapper)
+
+
 def write_deps(depfile: str) -> Callable[[set[str]], None]:
     def impl(deps: set[str]) -> None:
         # We are overly cautious just for the possibility weird non-UTF-8 paths
@@ -85,10 +101,11 @@ def main():
     args = Arguments()
     _ = argp.parse_args(namespace=args)
 
+    manifest = subbuild_manifest(args.manifest)
     env = {**os.environ, "NINJA_STATUS": f"[{args.domain}] "}
-    if not ninja(args.manifest, env, tool="cleandead") \
-        or not ninja(args.manifest, env) \
-        or not ninja(args.manifest, env, tool="deps", deps_writer=write_deps(args.depfile)):
+    if not ninja(manifest, env, tool="cleandead") \
+        or not ninja(manifest, env) \
+        or not ninja(manifest, env, tool="deps", deps_writer=write_deps(args.depfile)):
         sys.exit(1)
 
     # Always bump the stamp. Consumers must re-run even when re-stat prunes

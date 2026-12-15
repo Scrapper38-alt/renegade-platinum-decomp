@@ -6694,5 +6694,13 @@
     "engine_checks_total": 58,
     "scope": "Aligned table literals and complete table data, without full caller mapping",
     "rom_changed": false
+  },
+  "latest_nested_ninja_build": {
+    "date": "2026-12-15",
+    "ninja_version": "1.13.2",
+    "incremental_build_passed": true,
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "nested_build_integration_test_passed": true,
+    "clean_checkout_build": "pending"
   }
 }

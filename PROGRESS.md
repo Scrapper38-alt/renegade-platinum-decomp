@@ -2730,3 +2730,10 @@ Die Testkopie setzt Eevee auf die erste Teamposition und fügt einen Feuerstein 
 Der Engine-Audit vergleicht die vollständigen 330 Einträge der gebauten Kampftypentabelle direkt mit den 990 Byte am Ende des Referenz-Overlays 21. Alle Einträge stimmen überein. Im Build liegt die Tabelle im Battle-Overlay 16. Die zehn ausgerichteten Tabellenzeiger im Referenz-Battle-Overlay und im Build haben dieselbe Folge von Spaltenversätzen. Vier zeigen auf Spalte 0, drei auf Spalte 1 und drei auf Spalte 2.
 
 Der Audit besteht **58/58 ausgewählte Kontrollen (100 %)**. Die Zeigerprüfung erfasst die gefundenen Literalwerte. Sie prüft keine vollständige Zuordnung aller aufrufenden Routinen. **37/37 Werkzeugtests** bestehen. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.
+
+
+## Getrennte Ninja-Zustände beim Kartenbau (2026-12-15)
+
+Der Karten-Unterbuild verwendet ein eigenes Ninja-Zustandsverzeichnis für Protokoll und Sperre. Dadurch können Ninja 1.13 und spätere Versionen den Unterbuild innerhalb des Hauptbuilds ausführen. Die Ausgabepfade bleiben unverändert. Ein Integrationstest prüft verschachtelte Aufrufe mit einem Pfad, der Leerzeichen enthält.
+
+Der inkrementelle ROM-Build lief erfolgreich und erzeugte erneut SHA-1 `e05812fceb2aa57a10454cbd7670fc2158b7f67e`. **38/38 Werkzeugtests (100 %)** bestehen mit Ninja 1.13. Die Prüfung eines vollständigen Neuaufbaus aus einem frischen Checkout läuft gesondert.

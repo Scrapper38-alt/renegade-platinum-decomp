@@ -2821,3 +2821,5 @@ Der GTS-Build-Audit bestätigt **409/409 normalisierte Funktionsbereiche** und *
 Die GTS-Prüfung untersucht zusätzlich die externen Ziele. Von 269 ARM9-Zielpaaren stimmen 200 nach Aufrufnormalisierung überein, weitere 24 nach Verfolgung referenzierter Symbole. 45 ARM9-Paare und 27 Ziele außerhalb von ARM9 bleiben offen. **55/55 Werkzeugtests** bestehen. Die ROM blieb unverändert. Eine Gesamtquote ist weiterhin nicht belastbar.
 
 Die GTS-Zielprüfung ordnet nun auch **27/27 Netzwerk-Overlay-Ziele** und sechs ARM-FP-Bibliotheksbereiche zu. 39 externe ARM9-Zielpaare bleiben ungeklärt. Der ROM-Build blieb unverändert. **56/56 Werkzeugtests** bestehen.
+
+Ein zweiter GTS-Durchlauf findet für die 32 offenen ARM9-Paare plausible Zuordnungen unter der Annahme einer einheitlichen BSS-Verschiebung. Die Zuordnungen bleiben unbestätigt. **57/57 Werkzeugtests** bestehen. Die ROM blieb unverändert.

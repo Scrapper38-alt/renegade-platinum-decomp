@@ -99,13 +99,48 @@ def fp_sections(map_text):
             for address, size in rows if int(size, 16)]
 
 
-def compare_external_arm9(pairs, symbols, build_base, build, target_base, target, arm_sections=()):
+def arm_entries(map_text):
+    return {int(address, 16) for address in re.findall(
+        r"^\s*([0-9A-Fa-f]{8}) 00000000 \.text\s+\$a\s+\(", map_text, re.MULTILINE)}
+
+
+def bss_relocation_candidates(map_text, start, end, delta):
+    """Infer a uniform BSS shift from gSystem. Target symbols are not available."""
+    rows = re.findall(r"^\s*([0-9A-Fa-f]{8}) ([0-9A-Fa-f]{8}) \.bss\s+\w+\s+\(",
+                      map_text, re.MULTILINE)
+    return {pos: pos + delta for address, size in rows
+            for lo, length in [(int(address, 16), int(size, 16))]
+            if start <= lo < end and lo + length <= end
+            for pos in range(lo + (lo % 2), lo + length, 2)}
+
+
+def data_relocation_candidates(map_text, build_base, build, target_base, target, delta):
+    """Find data symbols whose bytes match at the inferred layout displacement."""
+    rows = re.findall(r"^\s*([0-9A-Fa-f]{8}) ([0-9A-Fa-f]{8}) \.data\s+\S+\s+\(",
+                      map_text, re.MULTILINE)
+    candidates = {}
+    for address, size in rows:
+        address, size = int(address, 16), int(size, 16)
+        a, b = address - build_base, address + delta - target_base
+        if not (4 <= size <= 4096 and 0 <= a <= len(build) - size and 0 <= b <= len(target) - size):
+            continue
+        data = build[a:a + size]
+        if len(set(data)) > 2 and data == target[b:b + size]:
+            candidates.update({pos: pos + delta for pos in range(address + address % 2, address + size, 2)})
+    return candidates
+
+
+def compare_external_arm9(pairs, symbols, build_base, build, target_base, target, arm_sections=(),
+                          known_literals=None, arm_code_entries=()):
     """Compare candidate ARM9 callees by symbol size, masking Thumb calls."""
     by_address = defaultdict(list)
+    data_symbols = defaultdict(list)
     for line in symbols.splitlines():
         fields = line.split()
         if len(fields) == 4 and fields[2] in ("T", "t"):
             by_address[int(fields[0], 16) & ~1].append((int(fields[1], 16), fields[3]))
+        elif len(fields) == 4 and fields[2] in ("D", "d", "R", "r"):
+            data_symbols[int(fields[0], 16)].append(int(fields[1], 16))
 
     def arm_match(address, other):
         if not (build_base <= address < build_base + len(build)
@@ -120,6 +155,8 @@ def compare_external_arm9(pairs, symbols, build_base, build, target_base, target
         return False
 
     def matches(address, other, seen):
+        if known_literals and known_literals.get(address) == other:
+            return True
         if (address, other) in seen:
             return True
         if arm_match(address, other):
@@ -127,12 +164,20 @@ def compare_external_arm9(pairs, symbols, build_base, build, target_base, target
         if len(seen) >= 8 or not (build_base <= address < build_base + len(build)
                                    and target_base <= other < target_base + len(target)):
             return False
+        for size in data_symbols.get(address, ()):
+            a, b = address - build_base, other - target_base
+            if 4 <= size <= 4096 and a + size <= len(build) and b + size <= len(target):
+                left, right = build[a:a + size], target[b:b + size]
+                if left == right and len(set(left)) > 2:
+                    return True
         for size, _ in by_address.get(address, ()):
             a, b = address - build_base, other - target_base
             if size < 2 or a + size > len(build) or b + size > len(target):
                 continue
-            left = bytearray(normalize_thumb_calls(build[a:a + size]))
-            right = bytearray(normalize_thumb_calls(target[b:b + size]))
+            normalize = (normalize_arm_calls if address in arm_code_entries and size % 4 == 0
+                         and address % 4 == other % 4 == 0 else normalize_thumb_calls)
+            left = bytearray(normalize(build[a:a + size]))
+            right = bytearray(normalize(target[b:b + size]))
             for pos in range((-address) % 4, size - 3, 4):
                 x = struct.unpack_from("<I", left, pos)[0]
                 y = struct.unpack_from("<I", right, pos)[0]
@@ -251,8 +296,21 @@ def audit(target, rebuilt, map_path, elf, nm):
                 external_pairs[destination].add(other)
     conflicts = [hex(address) for address, values in external_pairs.items() if len(values) != 1]
     pairs = {(address, other) for address, values in external_pairs.items() for other in values}
+    literals = {system: target_system, system + 0x494: target_system + 0x494, summary: target_summary}
     external_arm9 = compare_external_arm9(pairs, symbols, build_arm_base, build_arm,
-                                          target_arm_base, target_arm, fp_sections(map_text))
+                                          target_arm_base, target_arm, fp_sections(map_text), literals,
+                                          arm_entries(map_text))
+    # This second pass is explicitly tentative. Only the gSystem displacement
+    # is known, so a uniform shift of other BSS symbols is an inference.
+    bss_candidates = bss_relocation_candidates(map_text, system - 0x1000, build_overlays[4][0],
+                                               target_system - system)
+    data_candidates = data_relocation_candidates(map_text, build_arm_base, build_arm,
+                                               target_arm_base, target_arm, target_system - system)
+    remaining = {(int(row["build"], 16), int(row["target"], 16))
+                 for row in external_arm9["unresolved"]}
+    inferred = compare_external_arm9(remaining, symbols, build_arm_base, build_arm,
+                                     target_arm_base, target_arm, fp_sections(map_text),
+                                     {**literals, **bss_candidates, **data_candidates}, arm_entries(map_text))
     network_pairs = [(int(a, 16), int(b, 16)) for a, b in external_arm9["outside_arm9"]]
     network = compare_network_overlays(network_pairs, symbols, build_overlays, target_overlays,
                                        rebuilt, target, system, target_system)
@@ -260,6 +318,9 @@ def audit(target, rebuilt, map_path, elf, nm):
             "external_calls": external_calls, "external_destination_pairs": len(external_pairs),
             "conflicting_external_destinations": conflicts, "failures": failures,
             "external_arm9": external_arm9,
+            "inferred_layout_matches": (inferred["normalized_matches"] + inferred["arm_library_matches"]
+                                        + inferred["referenced_symbol_matches"]),
+            "remaining_after_layout_inference": inferred["unresolved"],
             "network_overlays": network,
             "scope": "Same-offset GTS functions from the build linker map. Calls and known relocated "
                      "literals are normalized. Internal call destinations are checked. External "
@@ -279,6 +340,7 @@ def main():
             result["external_arm9"][key] = len(result["external_arm9"][key])
         for key in ("matches", "unresolved"):
             result["network_overlays"][key] = len(result["network_overlays"][key])
+        result["remaining_after_layout_inference"] = len(result["remaining_after_layout_inference"])
     print(json.dumps(result, indent=2))
     if result["failures"] or result["conflicting_external_destinations"]:
         raise SystemExit(1)

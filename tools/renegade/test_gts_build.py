@@ -1,7 +1,8 @@
 import struct
 import unittest
 
-from audit_gts_build import compare_external_arm9, fp_sections, normalize_function
+from audit_gts_build import (arm_entries, bss_relocation_candidates, compare_external_arm9,
+                             data_relocation_candidates, fp_sections, normalize_function)
 
 
 class GtsBuildTest(unittest.TestCase):
@@ -42,6 +43,18 @@ class GtsBuildTest(unittest.TestCase):
         result = compare_external_arm9({(0x2000010, 0x2000010)}, "", 0x2000000,
                                        build, 0x2000000, target, sections)
         self.assertEqual(result["arm_library_matches"], 1)
+
+    def test_inferred_layout_is_limited_to_mapped_symbols(self):
+        map_text = "  02000010 00000008 .bss State (state.o)\n  02000020 00000008 .data Table (table.o)"
+        candidates = bss_relocation_candidates(map_text, 0x2000000, 0x2000020, 0x320)
+        self.assertEqual(candidates[0x2000014], 0x2000334)
+        self.assertNotIn(0x2000020, candidates)
+        build, target = bytearray(64), bytearray(64)
+        build[32:40] = target[40:48] = bytes(range(8))
+        data_map = "  02000020 00000008 .data Table (table.o)"
+        self.assertEqual(data_relocation_candidates(data_map, 0x2000000, build, 0x2000000,
+                                                    target, 8)[0x2000024], 0x200002c)
+        self.assertEqual(arm_entries("  02000010 00000000 .text $a (a.o)"), {0x2000010})
 
 
 if __name__ == "__main__":

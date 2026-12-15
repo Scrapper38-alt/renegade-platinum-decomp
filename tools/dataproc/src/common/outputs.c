@@ -540,14 +540,22 @@ bool Output_WriteAll(Outputs *o)
     return ok;
 }
 
+static void Output_PrintTarget(Buffer *b, const char *dir, const char *filename)
+{
+    Depfile_AppendPath(b, dir);
+    Buffer_Append(b, "/", 1);
+    Depfile_AppendPath(b, filename);
+    Buffer_Append(b, " ", 1);
+}
+
 void Output_PrintTargets(const Outputs *o, Buffer *b)
 {
     const char *dir = CLI_OutputDir();
 
-    for (size_t i = 0; i < numArchives;    i++) AppendFormat(b, "%s/%s ", dir, o->archives[i].filename);
-    for (size_t i = 0; i < numTextFiles;   i++) AppendFormat(b, "%s/%s ", dir, o->textFiles[i].filename);
-    for (size_t i = 0; i < numBinaryFiles; i++) AppendFormat(b, "%s/%s ", dir, o->binaryFiles[i].filename);
-    for (size_t i = 0; i < numTextBanks;   i++) AppendFormat(b, "%s/%s ", dir, o->textBanks[i].filename);
+    for (size_t i = 0; i < numArchives;    i++) Output_PrintTarget(b, dir, o->archives[i].filename);
+    for (size_t i = 0; i < numTextFiles;   i++) Output_PrintTarget(b, dir, o->textFiles[i].filename);
+    for (size_t i = 0; i < numBinaryFiles; i++) Output_PrintTarget(b, dir, o->binaryFiles[i].filename);
+    for (size_t i = 0; i < numTextBanks;   i++) Output_PrintTarget(b, dir, o->textBanks[i].filename);
 }
 
 void Output_Close(void)

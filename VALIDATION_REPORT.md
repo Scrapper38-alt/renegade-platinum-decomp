@@ -2120,3 +2120,9 @@ Die Giratina-Quelle wurde um den speziellen Ursprungsform-Kampf in der Zerrwelt 
 Für alle sieben Fossilien wurden vorbereitete Spielstände im Build und in der Referenz ausgeführt. **7/7 Wiederbelebungen (100 %)** lieferten das erwartete Pokémon auf Level 20, verbrauchten das Fossil und registrierten die Art im Pokédex. Die gespeicherten Kategorien stimmen in **62/63 Fällen (98,41 %)** überein. Beim Wurzelfossil unterscheidet sich die Persönlichkeit des erzeugten Lileep. Beide Ergebnisse erfüllen die geprüften Wiederbelebungsbedingungen. Die unterirdische Gewinnung und Freischaltung des Nationaldex sind in diesem Test vorbereitet beziehungsweise umgangen.
 
 `make_fossil_test_fixture.py quelle.sav test.sav inputs.json --fossil amber` erzeugt eine Testkopie. Der Ausgangsstand braucht einen freien Teamplatz und keine Fossilien im Beutel. Der Runner führt die Eingaben bis Frame 22.000 aus. `verify_fossil_saves.py test.sav build.sav reference.sav --fossil amber` prüft die gespeicherten Ergebnisse. Die Optionen umfassen alle sieben Fossilien. Die ROM blieb unverändert.
+
+## Inkrementeller Build in Verzeichnissen mit Leerzeichen
+
+Die gemeinsamen Dataproc-Werkzeuge schreiben Pfade in Abhängigkeitsdateien nun mit der für Ninja erforderlichen Maskierung. Zuvor zerlegte Ninja den Projektpfad in mehrere nicht vorhandene Eingaben und wiederholte große Teile des Builds.
+
+Der vollständige Build und ein anschließender inkrementeller Build waren erfolgreich. Ein weiterer Ninja-Aufruf meldete keine Arbeit. Der neue Test prüft außerdem Pfade mit Leerzeichen, `#` und `$` sowie die erneute Ausführung nach einer Eingabeänderung. Die ROM-Prüfsumme blieb unverändert. **72/72 Werkzeugtests (100 %)** bestanden. Die Gesamtumsetzungsquote bleibt unbekannt.

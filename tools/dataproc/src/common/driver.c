@@ -107,6 +107,18 @@ noreturn void Driver_Fail(const char *fmt, ...)
     exit(EXIT_FAILURE);
 }
 
+void Depfile_AppendPath(Buffer *b, const char *path)
+{
+    for (const char *p = path; *p; p++) {
+        if (*p == ' ' || *p == '\t' || *p == '#' || *p == '\\') {
+            Buffer_Append(b, "\\", 1);
+        } else if (*p == '$') {
+            Buffer_Append(b, "$", 1);
+        }
+        Buffer_Append(b, p, 1);
+    }
+}
+
 static void Depfile_Write(const char *path, const Outputs *outputs)
 {
     Buffer out = { 0 };
@@ -116,7 +128,7 @@ static void Depfile_Write(const char *path, const Outputs *outputs)
     size_t count = Buffer_Count(&deps, char*);
     for (size_t i = 0; i < count; i++) {
         const char *dep = Buffer_At(&deps, char*, i);
-        Buffer_Append(&out, dep, strlen(dep));
+        Depfile_AppendPath(&out, dep);
         Buffer_Append(&out, " ", 1);
     }
 

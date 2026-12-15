@@ -73,6 +73,13 @@
       "matching_save_categories": 62,
       "compared_save_categories": 63,
       "scope": "Prepared Mining Museum revival tests for all seven fossils in both ROMs. One party personality differs. Underground acquisition is not runtime tested."
+    },
+    "incremental_build": {
+      "tool_tests_passed": 72,
+      "tool_tests_total": 72,
+      "ninja_no_work_after_incremental_build": true,
+      "rom_unchanged": true,
+      "scope": "Dataproc dependency escaping and incremental build only."
     }
   },
   "language": "English",

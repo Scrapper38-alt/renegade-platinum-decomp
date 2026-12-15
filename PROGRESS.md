@@ -2839,3 +2839,9 @@ Der neue Kartenvergleich findet für **364/493 Arten (73,83 %)** einen direkten 
 ## Fossilien im Emulator (2026-12-15)
 
 **7/7 Fossil-Wiederbelebungen (100 %)** waren in beiden ROMs erfolgreich. Bei 62/63 gespeicherten Kategorien stimmen die Ergebnisse überein. Ein Lileep hat unterschiedliche Persönlichkeitswerte. Der Abbau selbst und die Story-Freischaltung bleiben gesondert zu prüfen. Die ROM blieb unverändert.
+
+## Inkrementeller Build in Verzeichnissen mit Leerzeichen
+
+Die gemeinsamen Dataproc-Werkzeuge schreiben Pfade in Abhängigkeitsdateien nun mit der für Ninja erforderlichen Maskierung. Zuvor zerlegte Ninja den Projektpfad in mehrere nicht vorhandene Eingaben und wiederholte große Teile des Builds.
+
+Der vollständige Build und ein anschließender inkrementeller Build waren erfolgreich. Ein weiterer Ninja-Aufruf meldete keine Arbeit. Der neue Test prüft außerdem Pfade mit Leerzeichen, `#` und `$` sowie die erneute Ausführung nach einer Eingabeänderung. Die ROM-Prüfsumme blieb unverändert. **72/72 Werkzeugtests (100 %)** bestanden. Die Gesamtumsetzungsquote bleibt unbekannt.

@@ -40,7 +40,10 @@ void CLI_Parse(Option *options, const char *defaultDepfile, int argc, char **arg
 // Write all outputs. Return true if successful, false on any error encountered.
 bool Output_WriteAll(Outputs *outputs);
 
-// Append every output's path, joined with OUTDIR, delimited by spaces.
+// Append a path escaped for a Ninja/GCC dependency file.
+void Depfile_AppendPath(Buffer *b, const char *path);
+
+// Append every output's escaped path, joined with OUTDIR, delimited by spaces.
 void Output_PrintTargets(const Outputs *outputs, Buffer *b);
 
 // Load and register the requested lookup tables. The listed array must be 0-terminated.

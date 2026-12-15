@@ -1,3 +1,7 @@
+## Briefdaten im Begegnungsgraphen (2026-12-15)
+
+Der Prüfer berücksichtigt die einzelnen Sprach- und Versionsbytes, auf die `Mail_Reset` zugreift. Die **88/88 Codebytes (100 %)** stimmen nach Aufrufnormalisierung überein. Die beiden referenzierten Konstanten stimmen jeweils byteweise überein. Der aktuelle transitive Lauf ordnet **340/360 Zielpaare (94,44 %)** zu. 20 Ziele bleiben offen. Ungeklärte Ziele werden nicht weiter verfolgt. **14/14 Werkzeugtests** bestanden. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist daraus nicht ableitbar.
+
 ## Erfahrungstabelle bei der Levelberechnung (2026-12-15)
 
 Der Begegnungsprüfer erkennt jetzt den Laufzeitpuffer von `SpeciesData_GetLevelAt`. Die **40/40 Befehlsbytes (100 %)** stimmen nach Normalisierung der Aufrufe überein. Beide Ladevorgänge verweisen in jeder ROM auf den Anfang desselben 404-Byte-Puffers und auf dessen zweites Wort. Der Puffer ist Laufzeitspeicher und wird hier nicht als initialisierter ROM-Inhalt verglichen.

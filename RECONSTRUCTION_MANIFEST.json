@@ -2,6 +2,17 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "encounter_mail_constants": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "visited": 360,
+      "matched": 340,
+      "unmatched": 20,
+      "conflicts": 0,
+      "mail_reset_code_bytes": 88,
+      "constant_bytes": 2,
+      "scope": "Reached encounter graph only. Unmatched targets are not traversed.",
+      "tool": "tools/renegade/verify_encounter_call_graph.py --transitive"
+    },
     "encounter_level_buffer": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "visited": 358,

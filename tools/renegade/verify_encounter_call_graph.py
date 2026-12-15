@@ -578,7 +578,8 @@ def verify(build_path, target_path, elf, obj, nm, transitive=False):
     state_anchors.update(level_anchors)
     state_evidence["experience_buffer"] = level_evidence
     data_symbols = [(a, s, n) for a, s, n in text_symbols(nm, elf, clear_thumb=False)
-                    if s >= 4 and is_data_range(mappings, a, s)]
+                    if (s >= 4 or (s == 1 and n in ("gGameLanguage", "gGameVersion")))
+                    and is_data_range(mappings, a, s)]
     mapped_external, nested = compare_mapped_external_arm9(
         build_arm9, target_arm9, symbols, external, mappings, data_symbols, state_anchors)
     if mapped_external["target_mapping_conflicts"]:

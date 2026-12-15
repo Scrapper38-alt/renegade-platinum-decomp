@@ -152,6 +152,16 @@ class EncounterCallGraphTest(unittest.TestCase):
         b[20] = ord("a")
         self.assertFalse(compare_data_literals(x, y, *args, [(0x1000, "t")])[0])
 
+    def test_single_byte_constant_requires_matching_value(self):
+        left, right = bytearray(32), bytearray(32)
+        left[16], right[20] = 2, 2
+        left[17], right[21] = 1, 9
+        args = (0x1000, 0x2000, (0x1000, left), (0x2000, right), [(0x1010, 1, "language")])
+        x, y = struct.pack("<I", 0x1010), struct.pack("<I", 0x2014)
+        self.assertTrue(compare_data_literals(x, y, *args, [(0x1000, "d")])[0])
+        right[20] = 3
+        self.assertFalse(compare_data_literals(x, y, *args, [(0x1000, "d")])[0])
+
     def test_external_bodies_require_complete_byte_equality(self):
         left = (0x1000, b"abcdEFGH")
         right = (0x2000, b"abcdEFGx")

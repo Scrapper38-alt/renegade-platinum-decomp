@@ -15,9 +15,19 @@ from make_stone_evolution_fixture import FIRE_STONE, stone_fixture, stone_inputs
 
 # Species, first ability, item, target, growth table column.
 CASES = {
+    "clamperl_huntail": (366, 75, 226, 367, "erratic"),
+    "clamperl_gorebyss": (366, 75, 227, 368, "erratic"),
     "magmar": (126, 49, 323, 467, "medium_fast"),
     "electabuzz": (125, 9, 322, 466, "medium_fast"),
     "dusclops": (356, 119, 325, 477, "fast"),
+    "onix": (95, 69, 233, 208, "medium_fast"),
+    "poliwhirl": (61, 11, 221, 186, "medium_slow"),
+    "porygon": (137, 36, 252, 233, "medium_fast"),
+    "porygon2": (233, 36, 324, 474, "medium_fast"),
+    "rhydon": (112, 69, 321, 464, "slow"),
+    "scyther": (123, 101, 233, 212, "medium_fast"),
+    "seadra": (117, 38, 235, 230, "medium_fast"),
+    "slowpoke": (79, 12, 221, 199, "medium_fast"),
 }
 GROWTH_TABLE = Path(__file__).resolve().parents[2] / "res/pokemon/.shared/exp_tables.csv"
 
@@ -39,7 +49,7 @@ def trade_item_fixture(source, case, prepared=False):
     struct.pack_into("<H", plain, a, species)
     plain[a + 13] = ability
     with GROWTH_TABLE.open() as table:
-        # None of the three evolved species learns a move at level 18.
+        # None of the selected evolved species learns a move at level 18.
         experience = next(int(row[growth]) for row in csv.DictReader(table) if row["level"] == "18")
     struct.pack_into("<I", plain, a + 8, experience)
     party = bytearray(crypt_words(data[pos + 0x88:pos + 0xec], personality))

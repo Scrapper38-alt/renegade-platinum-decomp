@@ -119,13 +119,12 @@
       "scope": "One prepared level-36 Kadabra evolution after the Logan battle, without trading."
     },
     "trade_item_runtime": {
-      "successful_cases": 3,
-      "tested_cases": 3,
+      "successful_cases": 13,
+      "tested_cases": 13,
       "roms_per_case": 2,
       "matching_categories_per_case": 9,
       "total_categories_per_case": 9,
-      "different_save_bytes_per_case": 3,
-      "scope": "Item use for Magmar, Electabuzz and Dusclops in prepared saves. Actual link trades were not tested."
+      "scope": "All native held-item trade alternatives with a matching direct item-use evolution. Actual link trades were not tested."
     }
   },
   "language": "English",

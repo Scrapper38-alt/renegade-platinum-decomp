@@ -1771,3 +1771,9 @@ Der Vergleich mit einem gemeinsamen geladenen Spielstand erreicht in Build und R
 Der Libretro-Runner lädt einen explizit übergebenen SRAM-Spielstand nach dem Emulatorzustand, da der Zustand sonst den Spielstand überschreiben kann. Drei automatisierte Tests prüfen diese Reihenfolge und Fehlerfälle. `tools/renegade/check_save_blocks.py` prüft die CRC-16/CCITT der gefundenen Speicherblöcke. Der Ausgangsspielstand, der erneut gespeicherte Spielstand und die Ausgaben beider ROMs enthalten jeweils 3/3 gültige gefundene Blockprüfsummen. Dies belegt die geprüften Blöcke und keine vollständige Kompatibilität aller Spielstände.
 
 Die ROM wurde in diesem Schritt nicht geändert. Die Gesamtgleichheit und der Fortschritt des vollständigen Spielverlaufs sind weiterhin offen. Die Eingaben für den See-Vergleich liegen in `tools/renegade/lake_verity_inputs.json`. Der verwendete lokale Spielstand hat SHA-256 `f85c31c7930b096ed70b08da6e6f54115ef607801b937241f10f014b69db8346` und wird nicht eingecheckt.
+
+## Rückweg vom Verity-See und feste Emulatorzeit (2026-12-15)
+
+`tools/renegade/make_lake_return_inputs.py` erzeugt die Eingaben für einen durchgehenden Lauf bis zum Rückweg auf Route 201. Mit `--option melonds_start_time_mode=absolute --option melonds_threaded_renderer=disabled` ergaben zwei Läufe derselben Build-ROM 13/13 identische Vollbilder und 13/13 gleiche beobachtete Kartenpositionen. Die lokale Startdatei ist im vorherigen Abschnitt über ihren SHA-256 dokumentiert.
+
+Beim Vergleich mit der Referenz erreichten beide Versionen die See-Handlung und kehrten zum Seeufer zurück. Auf Route 201 traten bei identischen Eingaben unterschiedliche wilde Begegnungen auf. Die Ursache der unterschiedlichen Zufallspfade ist offen. Der Lauf bestätigt daher keine durchgehend gleiche Spielsimulation. Mit laufender Uhr wurden zuvor 7/9 obere Bildschirme sowie 4/4 spätere Textbereiche exakt verglichen. Die ROM blieb unverändert.

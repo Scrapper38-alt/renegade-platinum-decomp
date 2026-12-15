@@ -6327,5 +6327,15 @@
     "valid_found_blocks_per_save": 3,
     "full_game_equivalence_verified": false,
     "rom_changed": false
+  },
+  "latest_lake_return_runtime_check": {
+    "date": "2026-12-15",
+    "input_generator": "tools/renegade/make_lake_return_inputs.py",
+    "fixed_time_same_rom_equal_frames": 13,
+    "fixed_time_same_rom_compared_frames": 13,
+    "fixed_time_same_rom_equal_positions": 13,
+    "reference_random_encounters_match": false,
+    "random_divergence_cause": "unresolved",
+    "rom_changed": false
   }
 }

@@ -6410,5 +6410,24 @@
     "invalid_target_narc_indices_excluded": 32,
     "trainer_approach_runtime_confirmed": false,
     "report": ".toolchain/tmp/engine-trainer-fixed.json"
+  },
+  "latest_trainer_flag_fix": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "implementation": "src/script_manager.c",
+    "trainer_flag_base": 1360,
+    "valid_trainer_ids": [
+      0,
+      1065
+    ],
+    "selected_engine_checks_passed": 51,
+    "selected_engine_checks_total": 51,
+    "valid_narc_members_matched": 53269,
+    "valid_narc_members_compared": 53269,
+    "extra_trainer_flags_runtime_verified": false,
+    "older_reconstruction_save_migration": false,
+    "report": ".toolchain/tmp/engine-trainer-flags.json",
+    "older_save_loaded_in_emulator": true,
+    "valid_save_crc_blocks": 3
   }
 }

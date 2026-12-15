@@ -1645,3 +1645,13 @@ Beim Test auf Route 202 fiel ein möglicher Stillstand beim Betreten einer Train
 Der neue Build hat SHA-1 `53c24ed14b6aa2d4d5661d0b1bded74584ac059d`. Der Engine-Audit besteht **50/50 ausgewählte Kontrollen (100 %)**. Er umfasst 22 zusätzliche Kontrollen für Trainer-Erkennung, Annäherungszustände und deren Sprungtabelle. Die Aufrufziele wurden nur für Aufrufe zwischen den erfassten Routinen geprüft. Der erneute NARC-Audit bestätigt **53.269/53.269 gültige Zielmember (100 %)** in 214 Archiven. 32 ungültige Zielindizes bleiben ausgeschlossen. 13/13 Python-Tests bestehen.
 
 Ein erneuter Emulatorlauf erreichte den Rivalenkampf und spielte ihn bis zur Rückkehr ins Feld. Die gezielte Wiederholung der ursprünglichen Trainer-Sichtlinie blieb bei einem weiteren Stillstand uneindeutig. Die Korrektur des falschen Index ist statisch belegt. Ein erfolgreicher Lauf durch diese konkrete Trainerbegegnung und die Ursache aller beobachteten Stillstände stehen noch aus.
+
+## Trainer-Besiegt-Flags nach Trainer-ID (2026-12-15)
+
+Der ARM9-Vergleich der Referenz zeigt für Prüfen, Setzen und Löschen jeweils die Addition von `0x550` zur Trainer-ID. Die bisherige eigene Zuordnung zusätzlicher Trainer zu einer lückenlosen Liste benannter Story-Flags wich davon ab. `TrainerID_GetDefeatedFlag` verwendet nun für gültige IDs 0 bis 1065 die Referenzformel. Ungültige IDs werden abgefangen. Explizite `SetFlag`- und `CheckFlag`-Aufrufe in Story-Skripten bleiben unverändert, auch wenn ihre symbolischen Namen Trainer enthalten.
+
+Der neue Build hat SHA-1 `e05812fceb2aa57a10454cbd7670fc2158b7f67e`. **51/51 ausgewählte Engine-Kontrollen (100 %)** und **53.269/53.269 gültige NARC-Zielmember (100 %)** bestehen. 32 ungültige Zielindizes sind ausgeschlossen. Die Referenzroutine prüft keine obere ID-Grenze. Der Build weist ungültige IDs ab. Ein Laufzeittest aller zusätzlichen Trainer-Flags steht aus.
+
+Spielstände aus früheren Builds können für über die alte Zuordnung gesetzte zusätzliche Trainer-Flags abweichen. Eine automatische Migration wurde wegen der möglichen Überschneidung mit expliziten Story-Flags nicht eingeführt. Für diese alten Spielstände ist eine gesonderte Prüfung erforderlich.
+
+Der Build mit der korrigierten Trainer-Flag-Berechnung wurde zusätzlich in melonDS gestartet. Ein zuvor in Zweiblatt erstellter Spielstand ließ sich laden und zeigte das Haus in Zweiblatt. 3/3 gefundene Blockprüfsummen waren gültig. Die zusätzlichen Trainer-Flags wurden dabei nicht im Spiel ausgelöst.

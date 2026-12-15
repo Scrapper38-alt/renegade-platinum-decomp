@@ -151,8 +151,8 @@ def main():
         "rng_init_except_relocated_system_literal": (
             len(rng_init) == len(target_rng_init) == 68
             and normalize_thumb_calls(rng_init[:-4]) == normalize_thumb_calls(target_rng_init[:-4])
-            and struct.unpack_from("<I", target_rng_init, 64)[0]
-            - struct.unpack_from("<I", rng_init, 64)[0] == 0x200
+            and struct.unpack_from("<I", rng_init, 64)[0] == symbol("gSystem")[0]
+            and struct.unpack_from("<I", target_rng_init, 64)[0] == 0x021bf67c
         ),
         "trainer_ai_move_type_except_arm_call_offsets": (
             len(ai_move_type) == 376
@@ -285,6 +285,15 @@ def main():
             == ((target_arm9_base + trainer_routines[name][0]) | 1)
             for index, name in enumerate(expected_tasks)
         )
+    )
+    flag_lookup = function(None, "TrainerID_GetDefeatedFlag")
+    # Reference check, set and clear routines each add 0x550 to the trainer ID.
+    # The rebuilt helper applies the same addition after its bounds check.
+    checks["trainer_defeat_flag_id_base"] = (
+        all(target_arm9[offset + 10:offset + 16] == bytes.fromhex("552109016118")
+            for offset in (0x3f2a0, 0x3f2bc, 0x3f2d8))
+        and bytes.fromhex("552212018018") in flag_lookup
+        and flag_lookup[-4:] == struct.pack("<I", 1066)
     )
     report = {"checks": checks, "passed": sum(checks.values()), "total": len(checks),
               "note": "Selected patch sites only. Instruction encodings and target offsets are specific to this build architecture and US reference."}

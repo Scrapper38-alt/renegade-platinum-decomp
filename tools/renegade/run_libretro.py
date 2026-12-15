@@ -25,6 +25,21 @@ class Variable(C.Structure):
     _fields_ = [("key", C.c_char_p), ("value", C.c_char_p)]
 
 
+def restore_inputs(core, state_in, save):
+    """Restore the state first, then let an explicit cartridge save take precedence."""
+    if state_in:
+        saved = state_in.read_bytes()
+        state_buffer = C.create_string_buffer(saved)
+        if not core.retro_unserialize(state_buffer, len(saved)):
+            raise SystemExit("Core could not load the save state")
+    if save:
+        saved = save.read_bytes()
+        ptr, size = core.retro_get_memory_data(0), core.retro_get_memory_size(0)
+        if not ptr or len(saved) != size:
+            raise SystemExit(f"Save size {len(saved)} does not match core memory size {size}")
+        C.memmove(ptr, saved, size)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("core", type=Path)
@@ -174,23 +189,13 @@ def main():
     core.retro_get_memory_data.restype = C.c_void_p
     core.retro_get_memory_size.argtypes = [C.c_uint]
     core.retro_get_memory_size.restype = C.c_size_t
-    if args.save:
-        saved = args.save.read_bytes()
-        ptr, size = core.retro_get_memory_data(0), core.retro_get_memory_size(0)
-        if not ptr or len(saved) != size:
-            raise SystemExit(f"Save size {len(saved)} does not match core memory size {size}")
-        C.memmove(ptr, saved, size)
     if args.state_in or args.state_out:
         core.retro_serialize_size.restype = C.c_size_t
         core.retro_serialize.argtypes = [C.c_void_p, C.c_size_t]
         core.retro_serialize.restype = C.c_bool
         core.retro_unserialize.argtypes = [C.c_void_p, C.c_size_t]
         core.retro_unserialize.restype = C.c_bool
-    if args.state_in:
-        saved = args.state_in.read_bytes()
-        state_buffer = C.create_string_buffer(saved)
-        if not core.retro_unserialize(state_buffer, len(saved)):
-            raise SystemExit("Core could not load the save state")
+    restore_inputs(core, args.state_in, args.save)
 
     watches = {}
     for spec in args.watch:

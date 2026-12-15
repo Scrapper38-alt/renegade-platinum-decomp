@@ -6314,5 +6314,18 @@
     "invalid_target_entries_excluded": 32,
     "extra_rebuilt_entries": 32,
     "runtime_equivalence_verified": false
+  },
+  "latest_lake_runtime_check": {
+    "date": "2026-12-15",
+    "input_tool": "tools/renegade/lake_verity_inputs.json",
+    "save_checker": "tools/renegade/check_save_blocks.py",
+    "seed_save_sha256": "f85c31c7930b096ed70b08da6e6f54115ef607801b937241f10f014b69db8346",
+    "upper_screen_equal_frames": 7,
+    "upper_screen_compared_frames": 9,
+    "later_text_region_equal_frames": 4,
+    "later_text_region_compared_frames": 4,
+    "valid_found_blocks_per_save": 3,
+    "full_game_equivalence_verified": false,
+    "rom_changed": false
   }
 }

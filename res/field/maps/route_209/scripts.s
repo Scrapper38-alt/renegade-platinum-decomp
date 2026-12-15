@@ -275,8 +275,9 @@ Route209_AskExplainHowToFish:
     BufferItemName 0, VAR_0x8004
     Message Route209_Text_DoINeedToExplain
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_YES, Route209_ExplainHowToFish
-    GoToIfEq VAR_RESULT, MENU_NO, Route209_WhenYouReelYouBattle
+    // The target yes-path grants the Good Rod again and loops back to this prompt.
+    GoToIfEq VAR_RESULT, MENU_YES, Route209_AcceptGoodRod
+    GoToIfEq VAR_RESULT, MENU_NO, Route209_RefuseGoodRod
     End
 
 Route209_ExplainHowToFish:

@@ -1,12 +1,12 @@
 ## Aktueller Stand (2026-12-15)
 
-Der neueste Batch richtet Route 209 weiter am Zielbytecode aus: nicht vorhandene Spiritomb-Zählertexte entfernt und gemeinsame Abbruchpfade vereinigt.
+Der neueste Batch richtet Route 209 weiter am Zielbytecode aus, einschließlich der wiederholten Good-Rod-Vergabe bei „Yes“ an der Erklärungsfrage.
 
-- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `7e175b29edf5f38dcab49bd00a6774e0a0b22b6f`.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `440871622008eeb3bb73e89581e1db5da05d4f39`.
 - Geänderte Script-Member byteidentisch: **174/215 (80,93 %)**. Vergleichbare geänderte NARC-Member byteidentisch: **6.451/6.492 (99,37 %)**. Das sind Payload-Bytequoten, keine Gesamtumsetzungsquote.
 - Noch 41 geänderte Script-Member sind byteverschieden. Route-209-Member 441 ist nun 1.368 Byte (Ziel ebenfalls 1.368), mit 471 abweichenden Bytes; alle 13 Entry-Offsets stimmen.
 - ROM ist nicht byteidentisch: 20 benannte Pfade und 304 FAT-Einträge weichen ab; ARM7 ist identisch, ARM9 und Overlays weichen ab; Ziel Rev 1, Build Rev 0. Laufzeit-, Hardware- und Save-Tests sind offen.
-- Aktuelle Audits: `.toolchain/tmp/script-audit-route209-cancel-merge.json`, `.toolchain/tmp/narc-coverage-route209-cancel-merge.json`, `.toolchain/tmp/current-vs-renegade-route209-cancel-merge.json`.
+- Aktuelle Audits: `.toolchain/tmp/script-audit-route209-fisherman-flow.json`, `.toolchain/tmp/narc-coverage-route209-fisherman-flow.json`, `.toolchain/tmp/current-vs-renegade-route209-fisherman-flow.json`.
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
 - Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
@@ -2220,5 +2220,13 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 
 - Die Zielpfade „keine Sitrusbeere“ und „Angebot abgelehnt“ springen beide zum selben Close/Release/End-Block. Das native Script nutzt nun ebenfalls einen gemeinsamen Block.
 - Member 441 hat jetzt genau die Ziellänge **1.368 Byte**; alle 13 Entry-Offsets stimmen. Abweichende Bytes: **471** (vorher 501 nach Entfernen des nicht vorhandenen Spiritomb-Zählerpfads). Die Scriptquote ist **174/215 (80,93 %)**, die vergleichbare geänderte NARC-Quote **6.451/6.492 (99,37 %)**. Keine davon ist eine Gesamtumsetzungsquote.
-- Vollständiger Build erfolgreich; SHA-1 `7e175b29edf5f38dcab49bd00a6774e0a0b22b6f`. ROM weiterhin nicht byteidentisch; Laufzeit- und Save-Tests offen. Honigbaumprüfung 20/20.
-- Audits: `.toolchain/tmp/script-audit-route209-cancel-merge.json`, `.toolchain/tmp/narc-coverage-route209-cancel-merge.json`, `.toolchain/tmp/current-vs-renegade-route209-cancel-merge.json`.
+- Vollständiger Build erfolgreich; SHA-1 `440871622008eeb3bb73e89581e1db5da05d4f39`. ROM weiterhin nicht byteidentisch; Laufzeit- und Save-Tests offen. Honigbaumprüfung 20/20.
+- Audits: `.toolchain/tmp/script-audit-route209-fisherman-flow.json`, `.toolchain/tmp/narc-coverage-route209-fisherman-flow.json`, `.toolchain/tmp/current-vs-renegade-route209-fisherman-flow.json`.
+
+
+## Route 209: Good Rod-Erklärungsfrage an Ziel-Branches angepasst (2026-12-15)
+
+- Der Zielbytecode führt bei „Ja“ auf dem Pfad nach Erhalt der Good Rod erneut in die Good-Rod-Vergabe und springt danach zur Frage zurück. „Nein“ zeigt „You don’t like to fish?“. Die native Quelle verzweigte zuvor in die normalen Angel-Erklärungen; die Branches folgen jetzt dem beobachteten Ziel, einschließlich der wiederholten Vergabe-Eigenheit.
+- Scriptmember 441 bleibt **1.368 Byte** lang und hat 471 abweichende Bytes; alle 13 Entry-Offsets stimmen. Gesamtquoten unverändert: **174/215 Scripts (80,93 %)** und **6.451/6.492 vergleichbare NARC-Member (99,37 %)** byteidentisch. Das sind keine Gesamtumsetzungsquoten.
+- Vollständiger Build erfolgreich; SHA-1 `440871622008eeb3bb73e89581e1db5da05d4f39`. ROM nicht byteidentisch; Laufzeit- und Save-Tests offen. Honigbaumprüfung 20/20.
+- Audits: `.toolchain/tmp/script-audit-route209-fisherman-flow.json`, `.toolchain/tmp/narc-coverage-route209-fisherman-flow.json`, `.toolchain/tmp/current-vs-renegade-route209-fisherman-flow.json`.

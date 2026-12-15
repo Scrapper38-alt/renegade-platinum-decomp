@@ -1348,3 +1348,11 @@ Script member 277 now checks party size before the two Galactic battles. With ex
 - Member 441 hat jetzt genau die Ziellänge **1.368 Byte**; alle 13 Entry-Offsets stimmen. Abweichende Bytes: **471** (vorher 501 nach Entfernen des nicht vorhandenen Spiritomb-Zählerpfads). Die Scriptquote ist **174/215 (80,93 %)**, die vergleichbare geänderte NARC-Quote **6.451/6.492 (99,37 %)**. Keine davon ist eine Gesamtumsetzungsquote.
 - Vollständiger Build erfolgreich; SHA-1 `7e175b29edf5f38dcab49bd00a6774e0a0b22b6f`. ROM weiterhin nicht byteidentisch; Laufzeit- und Save-Tests offen. Honigbaumprüfung 20/20.
 - Audits: `.toolchain/tmp/script-audit-route209-cancel-merge.json`, `.toolchain/tmp/narc-coverage-route209-cancel-merge.json`, `.toolchain/tmp/current-vs-renegade-route209-cancel-merge.json`.
+
+
+## Route 209: Good Rod-Erklärungsfrage an Ziel-Branches angepasst (2026-12-15)
+
+- Der Zielbytecode führt bei „Ja“ auf dem Pfad nach Erhalt der Good Rod erneut in die Good-Rod-Vergabe und springt danach zur Frage zurück. „Nein“ zeigt „You don’t like to fish?“. Die native Quelle verzweigte zuvor in die normalen Angel-Erklärungen; die Branches folgen jetzt dem beobachteten Ziel, einschließlich der wiederholten Vergabe-Eigenheit.
+- Scriptmember 441 bleibt **1.368 Byte** lang und hat 471 abweichende Bytes; alle 13 Entry-Offsets stimmen. Gesamtquoten unverändert: **174/215 Scripts (80,93 %)** und **6.451/6.492 vergleichbare NARC-Member (99,37 %)** byteidentisch. Das sind keine Gesamtumsetzungsquoten.
+- Vollständiger Build erfolgreich; SHA-1 `440871622008eeb3bb73e89581e1db5da05d4f39`. ROM nicht byteidentisch; Laufzeit- und Save-Tests offen. Honigbaumprüfung 20/20.
+- Audits: `.toolchain/tmp/script-audit-route209-fisherman-flow.json`, `.toolchain/tmp/narc-coverage-route209-fisherman-flow.json`, `.toolchain/tmp/current-vs-renegade-route209-fisherman-flow.json`.

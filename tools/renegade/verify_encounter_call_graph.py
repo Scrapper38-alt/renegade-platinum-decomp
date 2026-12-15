@@ -10,6 +10,7 @@ import subprocess
 
 from audit_engine_patches import read_overlays
 from compare_startup_rng import rng_addresses
+from elf_code_compare import is_data_range, main_mapping_symbols, normalize_mapped_calls
 from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_call_targets
 
 
@@ -24,9 +25,9 @@ ROOTS = {
 }
 
 
-def text_symbols(nm, path):
+def text_symbols(nm, path, clear_thumb=True):
     rows = subprocess.check_output([nm, "-S", "--defined-only", str(path)], text=True)
-    return [(int(f[0], 16) & ~1, int(f[1], 16), f[3])
+    return [(int(f[0], 16) & (~1 if clear_thumb else -1), int(f[1], 16), f[3])
             for line in rows.splitlines() if len(f := line.split()) == 4 and f[2] in ("t", "T")]
 
 
@@ -86,6 +87,78 @@ def compare_external_arm9(build_arm9, target_arm9, symbols, external):
                 matches.append({"symbol": name, "bytes": size})
                 break
     return matches
+
+
+def compare_data_literals(x, y, address, destination, build_arm9, target_arm9, data_symbols, mappings):
+    """Resolve differing data pointers only when the entire referenced object matches."""
+    (base, image), (other_base, other_image) = build_arm9, target_arm9
+    left, right = bytearray(x), bytearray(y)
+    references = []
+    for offset in range((-address) % 4, len(x) - 3, 4):
+        if left[offset:offset + 4] == right[offset:offset + 4]:
+            continue
+        if ((destination + offset) % 4 or not is_data_range(mappings, address + offset, 4)):
+            continue
+        pointer = struct.unpack_from("<I", left, offset)[0]
+        other = struct.unpack_from("<I", right, offset)[0]
+        for start, size, name in data_symbols:
+            if not start <= pointer < start + size:
+                continue
+            other_start = other - (pointer - start)
+            a, b = start - base, other_start - other_base
+            if (0 <= a <= len(image) - size and 0 <= b <= len(other_image) - size
+                    and image[a:a + size] == other_image[b:b + size]):
+                references.append({"symbol": name, "bytes": size, "offset": pointer - start})
+                left[offset:offset + 4] = right[offset:offset + 4] = bytes(4)
+                break
+    return (left == right, references)
+
+
+def compare_mapped_external_arm9(build_arm9, target_arm9, symbols, external, mappings, data_symbols=()):
+    """Compare bodies using ELF code/data boundaries and collect nested call pairs."""
+    (base, image), (other_base, other_image) = build_arm9, target_arm9
+    by_address = defaultdict(list)
+    for address, size, name in symbols:
+        by_address[address].append((size, name))
+    matches = []
+    pairs = defaultdict(set)
+    unmatched = []
+    for address, destinations in sorted(external.items()):
+        destination = next(iter(destinations))
+        found = False
+        for size, name in by_address[address]:
+            a, b = address - base, destination - other_base
+            if not (size > 0 and 0 <= a <= len(image) - size
+                    and 0 <= b <= len(other_image) - size):
+                continue
+            x, left_calls = normalize_mapped_calls(image[a:a + size], address, address, mappings)
+            y, right_calls = normalize_mapped_calls(other_image[b:b + size], destination, address, mappings)
+            references = []
+            if x != y and data_symbols:
+                equal, references = compare_data_literals(
+                    x, y, address, destination, build_arm9, target_arm9, data_symbols, mappings)
+                if not equal:
+                    continue
+            elif x != y:
+                continue
+            if [p for p, _ in left_calls] != [p for p, _ in right_calls]:
+                continue
+            matches.append({"symbol": name, "bytes": size, "call_sites": len(left_calls),
+                            "data_relocations": references})
+            found = True
+            for (_, left), (_, right) in zip(left_calls, right_calls):
+                pairs[left].add(right)
+            break
+        if not found:
+            unmatched.append({"build": hex(address), "target": hex(destination),
+                              "symbols": [name for _, name in by_address[address]]})
+    conflicts = [{"build": hex(a), "targets": [hex(x) for x in sorted(values)]}
+                 for a, values in sorted(pairs.items())
+                 if len(values | external.get(a, set())) > 1]
+    report = {"matched_bodies": matches, "nested_call_sites": sum(m["call_sites"] for m in matches),
+              "distinct_nested_targets": len(pairs), "target_mapping_conflicts": conflicts,
+              "unmatched_targets": unmatched}
+    return report, pairs
 
 
 def verify(build_path, target_path, elf, obj, nm):
@@ -161,17 +234,36 @@ def verify(build_path, target_path, elf, obj, nm):
     build_arm9, target_arm9 = arm9_image(build_path), arm9_image(target_path)
     compare_rng_routine(build_arm9, target_arm9, rng_address, next(iter(external[rng_address])))
     exact_external = compare_external_arm9(build_arm9, target_arm9, symbols, external)
+    mappings = main_mapping_symbols(elf)
+    data_symbols = [(a, s, n) for a, s, n in text_symbols(nm, elf, clear_thumb=False)
+                    if s >= 4 and is_data_range(mappings, a, s)]
+    mapped_external, nested = compare_mapped_external_arm9(
+        build_arm9, target_arm9, symbols, external, mappings, data_symbols)
+    if mapped_external["target_mapping_conflicts"]:
+        raise ValueError("Conflicting nested ARM9 call targets")
+    new_targets = {a: destinations for a, destinations in nested.items() if a not in external}
+    if any(len(destinations) != 1 for destinations in new_targets.values()):
+        raise ValueError("Ambiguous nested ARM9 call target")
+    second_layer, deeper = compare_mapped_external_arm9(
+        build_arm9, target_arm9, symbols, new_targets, mappings, data_symbols)
+    if second_layer["target_mapping_conflicts"]:
+        raise ValueError("Conflicting second-layer ARM9 call targets")
+    for address, destinations in deeper.items():
+        if len(destinations | nested.get(address, set()) | external.get(address, set())) > 1:
+            raise ValueError(f"Conflicting cross-layer target at {address:#x}")
     return {"root_functions": len(ROOTS), "matched_functions": len(seen),
             "internal_call_sites": internal_calls, "external_call_sites": external_calls,
             "distinct_external_targets": len(external), "relocated_literals": relocated_literals,
             "unown_table": table_report, "rng_routine_bytes": 36,
             "byte_identical_external_arm9_functions": len(exact_external),
             "byte_identical_external_arm9_bodies": exact_external,
-            "scope": "Thumb calls and the two Unown table literals are normalized. Internal callees "
-                     "are compared recursively within wild_encounters.c. LCRNG_Next is compared "
-                     "with its verified seed relocation. Byte-identical external ARM9 bodies "
-                     "are listed without masking calls. Other external target pairs are checked "
-                     "for consistency only. Transitive external behavior remains unverified."}
+            "mapped_external_arm9": mapped_external,
+            "second_layer_arm9": {"distinct_new_targets": len(new_targets), **second_layer},
+            "scope": "Internal callees are compared within wild_encounters.c. LCRNG_Next is "
+                     "compared with its verified seed relocation. ARM9 comparisons use ELF "
+                     "ARM/Thumb/data boundaries, mask decoded call displacements and verify "
+                     "relocated data references against complete referenced objects. Two external "
+                     "layers are compared. Deeper callees and full behavior remain unverified."}
 
 
 def main():

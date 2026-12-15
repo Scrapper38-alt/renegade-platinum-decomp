@@ -2,10 +2,26 @@ import struct
 import unittest
 from unittest.mock import patch
 
-from verify_encounter_call_graph import compare_external_arm9, compare_rng_routine, compare_unown_tables
+from verify_encounter_call_graph import (
+    compare_data_literals, compare_external_arm9, compare_rng_routine, compare_unown_tables,
+)
 
 
 class EncounterCallGraphTest(unittest.TestCase):
+    def test_data_literal_requires_matching_referenced_object(self):
+        a = bytearray(32)
+        b = bytearray(32)
+        a[16:20] = b[20:24] = b"abcd"
+        x, y = struct.pack("<I", 0x1011), struct.pack("<I", 0x2015)
+        args = (0x1000, 0x2000, (0x1000, a), (0x2000, b),
+                [(0x1010, 4, "table")])
+        self.assertEqual(compare_data_literals(x, y, *args, [(0x1000, "d")]),
+                         (True, [{"symbol": "table", "bytes": 4, "offset": 1}]))
+        b[20] = 0
+        self.assertFalse(compare_data_literals(x, y, *args, [(0x1000, "d")])[0])
+        b[20] = ord("a")
+        self.assertFalse(compare_data_literals(x, y, *args, [(0x1000, "t")])[0])
+
     def test_external_bodies_require_complete_byte_equality(self):
         left = (0x1000, b"abcdEFGH")
         right = (0x2000, b"abcdEFGx")

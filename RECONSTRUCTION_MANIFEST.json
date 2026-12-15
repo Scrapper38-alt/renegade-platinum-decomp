@@ -192,7 +192,849 @@
           "bytes": 12
         }
       ],
-      "scope": "Thumb calls and the two Unown table literals are normalized. Internal callees are compared recursively within wild_encounters.c. LCRNG_Next is compared with its verified seed relocation. Byte-identical external ARM9 bodies are listed without masking calls. Other external target pairs are checked for consistency only. Transitive external behavior remains unverified.",
+      "mapped_external_arm9": {
+        "matched_bodies": [
+          {
+            "symbol": "GetTimeOfDay",
+            "bytes": 20,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "GF_heap_c_dummy_return_true",
+            "bytes": 4,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "ErrorHandling_AssertFail",
+            "bytes": 24,
+            "call_sites": 3,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SaveData_GetTrainerInfo",
+            "bytes": 12,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "TrainerInfo_ID",
+            "bytes": 4,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokedex_IsNationalDexObtained",
+            "bytes": 32,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SaveData_GetPokedex",
+            "bytes": 12,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SpecialEncounter_GetDailyMon",
+            "bytes": 28,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SaveData_GetSpecialEncounters",
+            "bytes": 12,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SpecialEncounter_IsSwarmEnabled",
+            "bytes": 12,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SpecialEncounter_GetRoamerRouteIndex",
+            "bytes": 24,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SpecialEncounter_IsRoamerActive",
+            "bytes": 26,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SpecialEncounter_GetRoamer",
+            "bytes": 24,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Roamer_GetData",
+            "bytes": 66,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SpecialEncounter_RepelStepsEmpty",
+            "bytes": 20,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SpecialEncounter_GetFluteFactor",
+            "bytes": 12,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SpecialEncounter_GetTrophyGardenMons",
+            "bytes": 20,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "MapHeader_IsTrophyGarden",
+            "bytes": 20,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "MapHeaderData_GetWildEncounters",
+            "bytes": 10,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FieldOverworldState_GetWeather",
+            "bytes": 6,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FieldOverworldState_GetSafariBallCount",
+            "bytes": 4,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SaveData_GetFieldOverworldState",
+            "bytes": 12,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FieldSystem_GetSaveData",
+            "bytes": 4,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SaveData_GetVarsFlags",
+            "bytes": 12,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FieldBattleDTO_NewSafari",
+            "bytes": 18,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FieldBattleDTO_Free",
+            "bytes": 152,
+            "call_sites": 11,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FieldBattleDTO_Init",
+            "bytes": 50,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Party_FindFirstEligibleBattler",
+            "bytes": 52,
+            "call_sites": 4,
+            "data_relocations": []
+          },
+          {
+            "symbol": "TerrainCollisionManager_GetTileBehavior",
+            "bytes": 38,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FieldSystem_HasPenalty",
+            "bytes": 14,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "TileBehavior_IsVeryTallGrass",
+            "bytes": 12,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "TileBehavior_IsSurfable",
+            "bytes": 20,
+            "call_sites": 0,
+            "data_relocations": [
+              {
+                "symbol": "sTileBehaviorFlags",
+                "bytes": 256,
+                "offset": 0
+              }
+            ]
+          },
+          {
+            "symbol": "TileBehavior_HasEncounters",
+            "bytes": 24,
+            "call_sites": 0,
+            "data_relocations": [
+              {
+                "symbol": "sTileBehaviorFlags",
+                "bytes": 256,
+                "offset": 0
+              }
+            ]
+          },
+          {
+            "symbol": "PlayerAvatar_GetXPos",
+            "bytes": 12,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "PlayerAvatar_GetZPos",
+            "bytes": 12,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "PlayerAvatar_GetPlayerState",
+            "bytes": 14,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "RadarChain_Clear",
+            "bytes": 62,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "RadarSpawnPatches",
+            "bytes": 340,
+            "call_sites": 14,
+            "data_relocations": [
+              {
+                "symbol": "@20402",
+                "bytes": 4,
+                "offset": 0
+              }
+            ]
+          },
+          {
+            "symbol": "PokeRadar_ShouldDoRadarEncounter",
+            "bytes": 150,
+            "call_sites": 4,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SetRadarMon",
+            "bytes": 22,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "GetRadarMon",
+            "bytes": 10,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "RadarChain_Increment",
+            "bytes": 26,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "RoamingPokemon_GetRouteFromId",
+            "bytes": 24,
+            "call_sites": 1,
+            "data_relocations": [
+              {
+                "symbol": "RoamingPokemonRoutes",
+                "bytes": 116,
+                "offset": 0
+              }
+            ]
+          },
+          {
+            "symbol": "Pokemon_Init",
+            "bytes": 40,
+            "call_sites": 3,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_New",
+            "bytes": 18,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_InitWith",
+            "bytes": 152,
+            "call_sites": 12,
+            "data_relocations": []
+          },
+          {
+            "symbol": "sub_02074044",
+            "bytes": 66,
+            "call_sites": 4,
+            "data_relocations": []
+          },
+          {
+            "symbol": "sub_02074088",
+            "bytes": 160,
+            "call_sites": 7,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_InitAndCalcStats",
+            "bytes": 52,
+            "call_sites": 3,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_GetValue",
+            "bytes": 120,
+            "call_sites": 7,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_SetValue",
+            "bytes": 142,
+            "call_sites": 9,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SpeciesData_GetSpeciesValue",
+            "bytes": 30,
+            "call_sites": 3,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_GetNatureOf",
+            "bytes": 14,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_GetGenderOf",
+            "bytes": 34,
+            "call_sites": 3,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_FindShinyPersonality",
+            "bytes": 144,
+            "call_sites": 9,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_GiveHeldItem",
+            "bytes": 168,
+            "call_sites": 9,
+            "data_relocations": [
+              {
+                "symbol": "sHeldItemChance",
+                "bytes": 8,
+                "offset": 0
+              },
+              {
+                "symbol": "sHeldItemChance",
+                "bytes": 8,
+                "offset": 2
+              }
+            ]
+          },
+          {
+            "symbol": "Trainer_Encounter",
+            "bytes": 176,
+            "call_sites": 10,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Party_AddPokemon",
+            "bytes": 54,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Party_GetPokemonBySlotIndex",
+            "bytes": 42,
+            "call_sites": 3,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SaveData_GetParty",
+            "bytes": 12,
+            "call_sites": 0,
+            "data_relocations": []
+          }
+        ],
+        "nested_call_sites": 145,
+        "distinct_nested_targets": 67,
+        "target_mapping_conflicts": [],
+        "unmatched_targets": [
+          {
+            "build": "0x2006adc",
+            "target": "0x2006adc",
+            "symbols": [
+              "NARC_AllocAtEndAndReadWholeMemberByIndexPair"
+            ]
+          },
+          {
+            "build": "0x20181c4",
+            "target": "0x20181c4",
+            "symbols": [
+              "Heap_Free"
+            ]
+          },
+          {
+            "build": "0x201d2e8",
+            "target": "0x201d2e8",
+            "symbols": [
+              "LCRNG_Next"
+            ]
+          },
+          {
+            "build": "0x2050e50",
+            "target": "0x2050e10",
+            "symbols": [
+              "Encounter_NewVsWild"
+            ]
+          },
+          {
+            "build": "0x2051dcc",
+            "target": "0x2051d8c",
+            "symbols": [
+              "FieldBattleDTO_New"
+            ]
+          },
+          {
+            "build": "0x206a9c4",
+            "target": "0x206a984",
+            "symbols": [
+              "SystemFlag_CheckHasPartner"
+            ]
+          },
+          {
+            "build": "0x206ae9c",
+            "target": "0x206ae5c",
+            "symbols": [
+              "SystemFlag_CheckSafariGameActive"
+            ]
+          },
+          {
+            "build": "0x206b074",
+            "target": "0x206b034",
+            "symbols": [
+              "SystemVars_GetPartnerTrainerID"
+            ]
+          },
+          {
+            "build": "0x2075bf8",
+            "target": "0x2075bcc",
+            "symbols": [
+              "Pokemon_GetNature"
+            ]
+          },
+          {
+            "build": "0x20e1c44",
+            "target": "0x20e1f6c",
+            "symbols": []
+          },
+          {
+            "build": "0x20e1e50",
+            "target": "0x20e2178",
+            "symbols": []
+          },
+          {
+            "build": "0x2242c54",
+            "target": "0x2242f74",
+            "symbols": [
+              "GTSNetworkHandler_FinishPost",
+              "ReplaceGreatMarshDailyEncounters"
+            ]
+          },
+          {
+            "build": "0x2242ef8",
+            "target": "0x2243218",
+            "symbols": [
+              "Swarm_GetMapId"
+            ]
+          },
+          {
+            "build": "0x2246854",
+            "target": "0x2246b74",
+            "symbols": [
+              "SpecialDates_ModifyEncounterRate",
+              "ov17_02246B74"
+            ]
+          },
+          {
+            "build": "0x2247498",
+            "target": "0x22477b8",
+            "symbols": [
+              "Trade3DModel_Render",
+              "WildEncounters_ReplaceDualSlotEncounters",
+              "ov17_022477B8"
+            ]
+          }
+        ]
+      },
+      "second_layer_arm9": {
+        "distinct_new_targets": 52,
+        "matched_bodies": [
+          {
+            "symbol": "CharCode_Copy",
+            "bytes": 32,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "MessageLoader_Init",
+            "bytes": 76,
+            "call_sites": 4,
+            "data_relocations": []
+          },
+          {
+            "symbol": "MessageLoader_Free",
+            "bytes": 40,
+            "call_sites": 3,
+            "data_relocations": []
+          },
+          {
+            "symbol": "MessageLoader_GetNewString",
+            "bytes": 44,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "TimeOfDayForHour",
+            "bytes": 24,
+            "call_sites": 1,
+            "data_relocations": [
+              {
+                "symbol": "lookup$19959",
+                "bytes": 24,
+                "offset": 0
+              }
+            ]
+          },
+          {
+            "symbol": "String_Free",
+            "bytes": 44,
+            "call_sites": 3,
+            "data_relocations": []
+          },
+          {
+            "symbol": "String_ToChars",
+            "bytes": 60,
+            "call_sites": 4,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SaveData_SaveTable",
+            "bytes": 36,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SaveData_GetGameTime",
+            "bytes": 10,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "GameTime_HasPenalty",
+            "bytes": 14,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SaveData_MiscSaveBlockConst",
+            "bytes": 12,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "MiscSaveBlock_RivalName",
+            "bytes": 12,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Mail_New",
+            "bytes": 18,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FieldBattleDTO_InitFromGameState",
+            "bytes": 348,
+            "call_sites": 29,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FieldBattleDTO_CopyPlayerInfoToTrainerData",
+            "bytes": 60,
+            "call_sites": 3,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_CanBattle",
+            "bytes": 42,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FieldBGM_GetEffective",
+            "bytes": 124,
+            "call_sites": 5,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FieldBGM_TryFadeOut",
+            "bytes": 118,
+            "call_sites": 7,
+            "data_relocations": []
+          },
+          {
+            "symbol": "PlayerAvatar_GetPos",
+            "bytes": 12,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "PlayerAvatar_GetMapObject",
+            "bytes": 24,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "MapObject_GetX",
+            "bytes": 4,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "MapObject_GetZ",
+            "bytes": 4,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "CheckTileIsGrass",
+            "bytes": 138,
+            "call_sites": 4,
+            "data_relocations": []
+          },
+          {
+            "symbol": "PlayerStandingInPatch",
+            "bytes": 54,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "TryReplaceLowestChainRecord",
+            "bytes": 104,
+            "call_sites": 4,
+            "data_relocations": []
+          },
+          {
+            "symbol": "GetLowestChainRecordSlot",
+            "bytes": 72,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "IncWithCap",
+            "bytes": 20,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "CaptureAttempt_Free",
+            "bytes": 8,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "sub_02074128",
+            "bytes": 48,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_CalcLevelAndStats",
+            "bytes": 44,
+            "call_sites": 5,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_GetDataInternal",
+            "bytes": 136,
+            "call_sites": 3,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_SetDataInternal",
+            "bytes": 160,
+            "call_sites": 3,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SpeciesData_FromMonSpecies",
+            "bytes": 26,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SpeciesData_GetValue",
+            "bytes": 262,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SpeciesData_Free",
+            "bytes": 18,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SpeciesData_GetFormValue",
+            "bytes": 34,
+            "call_sites": 4,
+            "data_relocations": []
+          },
+          {
+            "symbol": "SpeciesData_GetGenderOf",
+            "bytes": 58,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_EncryptData",
+            "bytes": 8,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_DecryptData",
+            "bytes": 8,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokemon_GetDataChecksum",
+            "bytes": 32,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FlagIndex",
+            "bytes": 32,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Trainer_Load",
+            "bytes": 16,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "TrainerData_BuildParty",
+            "bytes": 1040,
+            "call_sites": 41,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Party_GetCurrentCount",
+            "bytes": 4,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "OS_GetProcMode",
+            "bytes": 12,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "MIi_CpuClearFast",
+            "bytes": 92,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "MI_CpuFill8",
+            "bytes": 188,
+            "call_sites": 0,
+            "data_relocations": []
+          }
+        ],
+        "nested_call_sites": 146,
+        "distinct_nested_targets": 92,
+        "target_mapping_conflicts": [],
+        "unmatched_targets": [
+          {
+            "build": "0x2013880",
+            "target": "0x2013880",
+            "symbols": [
+              "RTC_GetCurrentTime"
+            ]
+          },
+          {
+            "build": "0x2018144",
+            "target": "0x2018144",
+            "symbols": [
+              "Heap_Alloc"
+            ]
+          },
+          {
+            "build": "0x2036780",
+            "target": "0x2036780",
+            "symbols": [
+              "CommManager_IsInitialized"
+            ]
+          },
+          {
+            "build": "0x2073e58",
+            "target": "0x2073e18",
+            "symbols": [
+              "sub_02073E18"
+            ]
+          },
+          {
+            "build": "0x209b4bc",
+            "target": "0x209b49c",
+            "symbols": [
+              "ErrorMessageReset_PrintErrorAndReset"
+            ]
+          }
+        ]
+      },
+      "scope": "Internal callees are compared within wild_encounters.c. LCRNG_Next is compared with its verified seed relocation. ARM9 comparisons use ELF ARM/Thumb/data boundaries, mask decoded call displacements and verify relocated data references against complete referenced objects. Two external layers are compared. Deeper callees and full behavior remain unverified.",
       "tool": "tools/renegade/verify_encounter_call_graph.py"
     },
     "overlay_patch_counterparts": {

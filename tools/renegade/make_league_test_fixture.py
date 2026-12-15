@@ -21,9 +21,9 @@ LEAGUE_ROOMS = {
 }
 
 
-def league_fixture(source, opponent):
+def league_fixture(source, opponent, test_move=None):
     # Surf and Ice Beam avoid long resisted battles against Flint and Cynthia.
-    move = {"flint": 57, "cynthia": 58}.get(opponent, 242)
+    move = test_move if test_move is not None else {"flint": 57, "cynthia": 58}.get(opponent, 242)
     data = bytearray(gym_fixture(source, "gardenia", test_pp=99, test_move=move))
     block = active_block_info(data, 0)
     start = block["start"]
@@ -62,8 +62,11 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("save", type=Path)
     parser.add_argument("inputs", type=Path)
+    parser.add_argument("--move", type=int, help="Override the first move ID for a diagnostic battle")
     args = parser.parse_args()
-    fixture = league_fixture(args.source.read_bytes(), args.opponent)
+    if args.move is not None and not 1 <= args.move <= 467:
+        parser.error("--move must be a valid move ID")
+    fixture = league_fixture(args.source.read_bytes(), args.opponent, args.move)
     with args.save.open("xb") as output:
         output.write(fixture)
     with args.inputs.open("x") as output:

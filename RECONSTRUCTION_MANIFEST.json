@@ -6598,5 +6598,18 @@
     "save_categories_compared": 9,
     "natural_playthrough": false,
     "rom_changed": false
+  },
+  "latest_fairy_runtime": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "move_id": 295,
+    "opponent": "Garchomp",
+    "super_effective_message_observed_both": true,
+    "runs_passed": 2,
+    "runs_tested": 2,
+    "save_categories_matched": 7,
+    "save_categories_compared": 9,
+    "natural_playthrough": false,
+    "rom_changed": false
   }
 }

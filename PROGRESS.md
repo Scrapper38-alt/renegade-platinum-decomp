@@ -2669,3 +2669,12 @@ Mit vorbereiteten Spielständen wurde das Portal im fünften Stock des verlorene
 Nach dem Fang stimmen **9/9 geprüfte Spielstand-Kategorien (100 %)** überein. Die Tests verwenden künstlich erhöhte Statuswerte und einen vorbereiteten Standort. Der natürliche Weg zum Portal und alle weiteren Voraussetzungen wurden in diesem Lauf nicht vollständig durchgespielt.
 
 `python3 tools/renegade/make_hooh_test_fixture.py quelle.sav test.sav eingaben.json --capture` erzeugt die lokale Testkopie und die Eingaben für den Fang. Ohne `--capture` wird der Ablauf für den Nichtfang-Test erzeugt. `--without-wing` erstellt eine Kopie ohne Rainbow Wing. `python3 tools/renegade/verify_hooh_saves.py build.sav referenz.sav` prüft die gespeicherten Fangfolgen und vergleicht die Kategorien. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.
+
+
+## Feen-Typwirkung gegen Garchomp (2026-12-15)
+
+Dazzling Gleam (Attacken-ID 295) wurde in einem vorbereiteten Cynthia-Kampf gegen Garchomp eingesetzt. In **2/2 Läufen (100 %)** zeigten Build und Referenz nach dem Treffer „It's super effective!“ an. Die Textanzeige und Garchomps sinkende KP wurden anhand von Emulatorbildern geprüft. Die Kämpfe liefen zu unterschiedlichen Zeitpunkten durch. Die gespeicherten Kategorien stimmen in diesem Versuch in 7/9 Fällen überein. Die Abweichungen liegen im Team und im Rundenzähler.
+
+Der Test verwendet ein künstlich verstärktes Chelast mit Dazzling Gleam und erhöhten AP. Die übrigen Feen-Typkombinationen wurden hier nicht im Kampf geprüft. Die statische Typentabelle wurde gesondert mit 330/330 identischen Einträgen gegen die Referenz geprüft.
+
+`python3 tools/renegade/make_league_test_fixture.py cynthia quelle.sav test.sav eingaben.json --move 295` erzeugt die Testkopie für diesen Versuch. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote bleibt offen.

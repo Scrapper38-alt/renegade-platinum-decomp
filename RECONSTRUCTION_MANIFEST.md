@@ -1,3 +1,9 @@
+## Verschachtelte Helfer der Schadensberechnung (2026-12-15)
+
+Der Vergleich umfasst jetzt auch **9/9 Helfer der zweiten Ebene (100 %)** mit 730 Bytes und **3/3 Helfer der dritten Ebene (100 %)** mit 474 Bytes. Dazu gehören die Item-Parameter, Attackenparameter und die Typabfrage des Kampfteilnehmers. Die verschobene Item-Archiv-ID-Tabelle wird gesondert verglichen.
+
+Die Instruktionen stimmen nach Normalisierung der Aufrufadressen überein. Die Aufrufziele der dritten Ebene und die Kampflaufzeit wurden in diesem Schritt nicht vollständig geprüft. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Direkte Helfer der Schadensberechnung (2026-12-15)
 
 Die **12/12 direkten Aufrufziele (100 % dieses Bestands)** wurden über 3.266 Bytes mit der Referenz verglichen. Dazu gehören die Fähigkeitshäufigkeit, die Anzahl lebender Kampfteilnehmer, die Pokémon-Datenabfrage und die Divisionsbibliothek. Die Bibliothek wurde über die Symbolgrenzen verglichen.

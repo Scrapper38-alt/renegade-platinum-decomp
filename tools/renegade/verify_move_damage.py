@@ -61,6 +61,7 @@ def verify(build_path, reference_path, elf, nm):
             raise ValueError("Inconsistent damage calculation call target")
         pairs[destination] = b[offset]
     direct_helpers = []
+    helper_calls = {}
     for name in (
         "BattleSystem_GetBattleType", "BattleMon_Get", "Battler_Ability",
         "Battler_HeldItem", "BattleSystem_GetItemData", "BattleContext_Get",
@@ -72,6 +73,18 @@ def verify(build_path, reference_path, elf, nm):
         original = read(target, pairs[start], length)
         if normalize_thumb_calls(native) != normalize_thumb_calls(original):
             raise ValueError("Helper instructions differ: " + name)
+        calls = dict(thumb_call_targets(native, start))
+        refs = dict(thumb_call_targets(original, pairs[start]))
+        if calls.keys() != refs.keys():
+            raise ValueError("Helper call sites differ: " + name)
+        for pos, destination in calls.items():
+            if destination in pairs:
+                if pairs[destination] != refs[pos]:
+                    raise ValueError("Inconsistent helper target: " + name)
+            elif destination in helper_calls and helper_calls[destination] != refs[pos]:
+                raise ValueError("Inconsistent nested target: " + name)
+            else:
+                helper_calls[destination] = refs[pos]
         direct_helpers.append({"name": name, "bytes": length})
 
     build_base, build_arm9 = arm9_image(build_path)
@@ -89,6 +102,70 @@ def verify(build_path, reference_path, elf, nm):
         direct_helpers.append({"name": name, "bytes": length})
     if len(direct_helpers) != len(pairs):
         raise ValueError("Unaccounted damage calculation helper")
+    nested_helpers = []
+    deeper_calls = {}
+    for name in (
+        "Battler_MonType", "MoveTable_CalcMaxPP", "String_CopyChars",
+        "Item_FileID", "ItemTable_Index", "Item_Get", "BattleSystem_GetBattlerSide",
+        "BattleSystem_GetMaxBattlers", "FlagIndex",
+    ):
+        start, length = syms[name]
+        ref = helper_calls[start]
+        if build_base <= start < build_base + len(build_arm9):
+            x, y = start - build_base, ref - target_base
+            if y < 0 or y + length > len(target_arm9):
+                raise ValueError("Nested ARM9 helper outside image: " + name)
+            native = bytearray(build_arm9[x:x + length])
+            original = bytearray(target_arm9[y:y + length])
+        else:
+            native = bytearray(read(build, start, length))
+            original = bytearray(read(target, ref, length))
+        calls = dict(thumb_call_targets(native, start))
+        refs = dict(thumb_call_targets(original, ref))
+        if calls.keys() != refs.keys():
+            raise ValueError("Nested call sites differ: " + name)
+        known = {**pairs, **helper_calls}
+        for pos, destination in calls.items():
+            if destination in known:
+                if known[destination] != refs[pos]:
+                    raise ValueError("Inconsistent nested call: " + name)
+            elif destination in deeper_calls and deeper_calls[destination] != refs[pos]:
+                raise ValueError("Inconsistent deeper call: " + name)
+            else:
+                deeper_calls[destination] = refs[pos]
+        if name == "Item_FileID":
+            table, table_size = syms["sItemArchiveIDs"]
+            table_ref = struct.unpack_from("<I", original, 0x7c)[0]
+            for pos, delta in ((0x7c, 0), (0x88, 2), (0x90, 4), (0x94, 6)):
+                if (struct.unpack_from("<I", native, pos)[0] != table + delta
+                        or struct.unpack_from("<I", original, pos)[0] != table_ref + delta):
+                    raise ValueError("Item archive table pointer differs")
+                native[pos:pos + 4] = original[pos:pos + 4] = bytes(4)
+            x, y = table - build_base, table_ref - target_base
+            if (min(x, y) < 0 or len(target_arm9[y:y + table_size]) != table_size
+                    or build_arm9[x:x + table_size] != target_arm9[y:y + table_size]):
+                raise ValueError("Item archive table differs")
+        if normalize_thumb_calls(native) != normalize_thumb_calls(original):
+            raise ValueError("Nested helper instructions differ: " + name)
+        nested_helpers.append({"name": name, "bytes": length})
+    if len(nested_helpers) != len(helper_calls):
+        raise ValueError("Unaccounted nested damage helper")
+    deeper_helpers = []
+    for name in ("MoveTable_LoadParam", "ItemPartyParam_Get", "BattlerData_GetBattlerType"):
+        start, length = syms[name]
+        ref = deeper_calls[start]
+        if build_base <= start < build_base + len(build_arm9):
+            x, y = start - build_base, ref - target_base
+            if y < 0 or y + length > len(target_arm9):
+                raise ValueError("Deep ARM9 helper outside image: " + name)
+            native, original = build_arm9[x:x + length], target_arm9[y:y + length]
+        else:
+            native, original = read(build, start, length), read(target, ref, length)
+        if normalize_thumb_calls(native) != normalize_thumb_calls(original):
+            raise ValueError("Deeper helper instructions differ: " + name)
+        deeper_helpers.append({"name": name, "bytes": length})
+    if len(deeper_helpers) != len(deeper_calls):
+        raise ValueError("Unaccounted deeper damage helper")
     related = []
     for name, overlay, offset in (("BattleScript_CalcMoveDamage", 16, 0x6234),
                                   ("TrainerAI_CalcDamage", 13, 0x3264)):
@@ -110,8 +187,10 @@ def verify(build_path, reference_path, elf, nm):
     return {"routine_bytes": size, "relocated_pointer_bytes": 16,
             "tables": tables, "call_sites": len(a), "related_routines": related,
             "direct_helpers": direct_helpers,
+            "nested_helpers": nested_helpers,
+            "deeper_helpers": deeper_helpers,
             "shared_target_pairs": len(pairs),
-            "scope": "Damage routine and direct helper bodies, table payloads and shared call-site mapping. "
+            "scope": "Damage routine, three levels of helper bodies, table payloads and shared call-site mapping. "
                      "Further helper targets and runtime are not verified."}
 
 

@@ -1,8 +1,8 @@
 import struct
 import unittest
 
-from audit_gts_build import (arm_entries, bss_relocation_candidates, compare_external_arm9,
-                             data_relocation_candidates, fp_sections, normalize_function)
+from audit_gts_build import (arm_call_targets, arm_entries, bss_relocation_candidates, collect_arm9_edges,
+                             compare_external_arm9, data_relocation_candidates, fp_sections, normalize_function)
 
 
 class GtsBuildTest(unittest.TestCase):
@@ -55,6 +55,16 @@ class GtsBuildTest(unittest.TestCase):
         self.assertEqual(data_relocation_candidates(data_map, 0x2000000, build, 0x2000000,
                                                     target, 8)[0x2000024], 0x200002c)
         self.assertEqual(arm_entries("  02000010 00000000 .text $a (a.o)"), {0x2000010})
+
+    def test_arm_and_thumb_call_targets(self):
+        self.assertEqual(list(arm_call_targets(bytes.fromhex("010000eb"), 0x2000000)),
+                         [(0, 0x200000c)])
+        code = bytes.fromhex("00f000f8")
+        symbols = "02000000 00000004 T Root"
+        checked, count, edges, skipped = collect_arm9_edges(
+            {(0x2000000, 0x2000100)}, symbols, 0x2000000, code, 0x2000100, code, (), ())
+        self.assertEqual((checked, count, edges, skipped),
+                         (1, 1, {(0x2000004, 0x2000104)}, []))
 
 
 if __name__ == "__main__":

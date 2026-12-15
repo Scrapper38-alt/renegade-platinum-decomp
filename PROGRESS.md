@@ -2823,3 +2823,5 @@ Die GTS-Prüfung untersucht zusätzlich die externen Ziele. Von 269 ARM9-Zielpaa
 Die GTS-Zielprüfung ordnet nun auch **27/27 Netzwerk-Overlay-Ziele** und sechs ARM-FP-Bibliotheksbereiche zu. 39 externe ARM9-Zielpaare bleiben ungeklärt. Der ROM-Build blieb unverändert. **56/56 Werkzeugtests** bestehen.
 
 Ein zweiter GTS-Durchlauf findet für die 32 offenen ARM9-Paare plausible Zuordnungen unter der Annahme einer einheitlichen BSS-Verschiebung. Die Zuordnungen bleiben unbestätigt. **57/57 Werkzeugtests** bestehen. Die ROM blieb unverändert.
+
+Die zusätzliche GTS-Prüfung untersucht 792 Aufrufmuster aus 269 ARM9-Bereichen. Von 392 unterschiedlichen Zielpaaren passen 331 ohne die zusätzliche Layoutannahme und 61 mit dieser Annahme. **392/392 haben Kandidaten (100 %)**. Die Prüfung belegt keine vollständige Verhaltensgleichheit. **58/58 Werkzeugtests** bestehen. Die ROM blieb unverändert.

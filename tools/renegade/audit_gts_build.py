@@ -114,24 +114,84 @@ def bss_relocation_candidates(map_text, start, end, delta):
             for pos in range(lo + (lo % 2), lo + length, 2)}
 
 
-def data_relocation_candidates(map_text, build_base, build, target_base, target, delta):
+def data_relocation_candidates(map_text, build_base, build, target_base, target, delta, extra_shift=8):
     """Find data symbols whose bytes match at the inferred layout displacement."""
-    rows = re.findall(r"^\s*([0-9A-Fa-f]{8}) ([0-9A-Fa-f]{8}) \.data\s+\S+\s+\(",
+    rows = re.findall(r"^\s*([0-9A-Fa-f]{8}) ([0-9A-Fa-f]{8}) \.(?:data|rodata)\s+\S+\s+\(",
                       map_text, re.MULTILINE)
     candidates = {}
     for address, size in rows:
         address, size = int(address, 16), int(size, 16)
-        a, b = address - build_base, address + delta - target_base
-        if not (4 <= size <= 4096 and 0 <= a <= len(build) - size and 0 <= b <= len(target) - size):
+        a = address - build_base
+        if not (4 <= size <= 4096 and 0 <= a <= len(build) - size):
             continue
         data = build[a:a + size]
-        if len(set(data)) > 2 and data == target[b:b + size]:
-            candidates.update({pos: pos + delta for pos in range(address + address % 2, address + size, 2)})
+        for shift in (delta, delta + extra_shift):
+            b = address + shift - target_base
+            if 0 <= b <= len(target) - size and len(set(data)) > 2 and data == target[b:b + size]:
+                candidates.update({pos: pos + shift for pos in range(address + address % 2, address + size, 2)})
+                break
     return candidates
 
 
+def text_ranges(map_text):
+    rows = re.findall(r"^\s*([0-9A-Fa-f]{8}) ([0-9A-Fa-f]{8}) \.text\s+(\w+)\s+\(",
+                      map_text, re.MULTILINE)
+    return [(int(address, 16), int(address, 16) + int(size, 16), name)
+            for address, size, name in rows if int(size, 16)]
+
+
+def bss_start(map_text, base, end):
+    rows = re.findall(r"^\s*([0-9A-Fa-f]{8}) ([0-9A-Fa-f]{8}) \.bss\s+\w+\s+\(",
+                      map_text, re.MULTILINE)
+    return min(int(address, 16) for address, size in rows
+               if base <= int(address, 16) < end and int(size, 16))
+
+
+def arm_call_targets(code, base):
+    for offset in range(0, len(code) - 3, 4):
+        instruction = struct.unpack_from("<I", code, offset)[0]
+        if instruction & 0x0f000000 == 0x0b000000 and instruction >> 28 != 15:
+            displacement = (instruction & 0xffffff) << 2
+            if displacement & 0x2000000:
+                displacement -= 0x4000000
+            yield offset, base + offset + 8 + displacement
+
+
+def collect_arm9_edges(pairs, symbols, build_base, build, target_base, target, sections, arm_code):
+    sizes = defaultdict(list)
+    for line in symbols.splitlines():
+        fields = line.split()
+        if len(fields) == 4 and fields[2] in ("T", "t"):
+            sizes[int(fields[0], 16) & ~1].append(int(fields[1], 16))
+    edges = set()
+    checked = calls = 0
+    skipped = []
+    for address, other in sorted(pairs):
+        if not (build_base <= address < build_base + len(build)
+                and target_base <= other < target_base + len(target)):
+            continue
+        candidates = sizes.get(address, ())
+        size = max(candidates, default=0)
+        fp = next((end - address for start, end in sections if start <= address < end), 0)
+        size = size or fp
+        a, b = address - build_base, other - target_base
+        if not size or a + size > len(build) or b + size > len(target):
+            skipped.append([hex(address), hex(other)])
+            continue
+        decode = arm_call_targets if (address in arm_code or fp) and size % 4 == 0 else thumb_call_targets
+        left = dict(decode(build[a:a + size], address))
+        right = dict(decode(target[b:b + size], other))
+        if left.keys() != right.keys():
+            skipped.append([hex(address), hex(other)])
+            continue
+        checked += 1
+        calls += len(left)
+        edges.update((destination, right[offset]) for offset, destination in left.items())
+    return checked, calls, edges, skipped
+
+
 def compare_external_arm9(pairs, symbols, build_base, build, target_base, target, arm_sections=(),
-                          known_literals=None, arm_code_entries=()):
+                          known_literals=None, arm_code_entries=(), ranges=()):
     """Compare candidate ARM9 callees by symbol size, masking Thumb calls."""
     by_address = defaultdict(list)
     data_symbols = defaultdict(list)
@@ -170,7 +230,7 @@ def compare_external_arm9(pairs, symbols, build_base, build, target_base, target
                 left, right = build[a:a + size], target[b:b + size]
                 if left == right and len(set(left)) > 2:
                     return True
-        for size, _ in by_address.get(address, ()):
+        for size, _ in function_candidates(address):
             a, b = address - build_base, other - target_base
             if size < 2 or a + size > len(build) or b + size > len(target):
                 continue
@@ -189,6 +249,12 @@ def compare_external_arm9(pairs, symbols, build_base, build, target_base, target
                 return True
         return False
 
+    def function_candidates(address):
+        if address in by_address:
+            return by_address[address]
+        containing = [(end - address, name) for start, end, name in ranges if start <= address < end]
+        return [min(containing)] if containing else []
+
     matched, unresolved, outside = [], [], []
     literal_matches = arm_matches = 0
     for address, other in sorted(pairs):
@@ -196,7 +262,7 @@ def compare_external_arm9(pairs, symbols, build_base, build, target_base, target
                 and target_base <= other < target_base + len(target)):
             outside.append([hex(address), hex(other)])
             continue
-        candidates = by_address[address]
+        candidates = function_candidates(address)
         for size, name in candidates:
             a, b = address - build_base, other - target_base
             if (size >= 2 and a + size <= len(build) and b + size <= len(target)
@@ -302,15 +368,27 @@ def audit(target, rebuilt, map_path, elf, nm):
                                           arm_entries(map_text))
     # This second pass is explicitly tentative. Only the gSystem displacement
     # is known, so a uniform shift of other BSS symbols is an inference.
-    bss_candidates = bss_relocation_candidates(map_text, system - 0x1000, build_overlays[4][0],
+    bss_candidates = bss_relocation_candidates(map_text, bss_start(map_text, build_arm_base, build_overlays[4][0]),
+                                               build_overlays[4][0],
                                                target_system - system)
     data_candidates = data_relocation_candidates(map_text, build_arm_base, build_arm,
-                                               target_arm_base, target_arm, target_system - system)
+                                               target_arm_base, target_arm, target_system - system,
+                                               (target_summary - summary) - (target_system - system))
     remaining = {(int(row["build"], 16), int(row["target"], 16))
                  for row in external_arm9["unresolved"]}
     inferred = compare_external_arm9(remaining, symbols, build_arm_base, build_arm,
                                      target_arm_base, target_arm, fp_sections(map_text),
                                      {**literals, **bss_candidates, **data_candidates}, arm_entries(map_text))
+    sections, arm_code, ranges = fp_sections(map_text), arm_entries(map_text), text_ranges(map_text)
+    checked, call_count, edges, skipped = collect_arm9_edges(
+        pairs, symbols, build_arm_base, build_arm, target_arm_base, target_arm, sections, arm_code)
+    edge_strict = compare_external_arm9(edges, symbols, build_arm_base, build_arm,
+                                        target_arm_base, target_arm, sections, literals, arm_code, ranges)
+    edge_remaining = {(int(row["build"], 16), int(row["target"], 16))
+                      for row in edge_strict["unresolved"]}
+    edge_inferred = compare_external_arm9(edge_remaining, symbols, build_arm_base, build_arm,
+                                          target_arm_base, target_arm, sections,
+                                          {**literals, **bss_candidates, **data_candidates}, arm_code, ranges)
     network_pairs = [(int(a, 16), int(b, 16)) for a, b in external_arm9["outside_arm9"]]
     network = compare_network_overlays(network_pairs, symbols, build_overlays, target_overlays,
                                        rebuilt, target, system, target_system)
@@ -321,6 +399,15 @@ def audit(target, rebuilt, map_path, elf, nm):
             "inferred_layout_matches": (inferred["normalized_matches"] + inferred["arm_library_matches"]
                                         + inferred["referenced_symbol_matches"]),
             "remaining_after_layout_inference": inferred["unresolved"],
+            "arm9_direct_edges": {
+                "root_functions": checked, "call_instructions": call_count, "unique_targets": len(edges),
+                "normalized_target_matches": edge_strict["normalized_matches"] + edge_strict["arm_library_matches"]
+                    + edge_strict["referenced_symbol_matches"],
+                "inferred_layout_matches": edge_inferred["normalized_matches"] + edge_inferred["arm_library_matches"]
+                    + edge_inferred["referenced_symbol_matches"],
+                "unresolved": edge_inferred["unresolved"], "outside_arm9": edge_inferred["outside_arm9"],
+                "skipped_roots": skipped,
+            },
             "network_overlays": network,
             "scope": "Same-offset GTS functions from the build linker map. Calls and known relocated "
                      "literals are normalized. Internal call destinations are checked. External "
@@ -341,6 +428,8 @@ def main():
         for key in ("matches", "unresolved"):
             result["network_overlays"][key] = len(result["network_overlays"][key])
         result["remaining_after_layout_inference"] = len(result["remaining_after_layout_inference"])
+        for key in ("unresolved", "outside_arm9", "skipped_roots"):
+            result["arm9_direct_edges"][key] = len(result["arm9_direct_edges"][key])
     print(json.dumps(result, indent=2))
     if result["failures"] or result["conflicting_external_destinations"]:
         raise SystemExit(1)

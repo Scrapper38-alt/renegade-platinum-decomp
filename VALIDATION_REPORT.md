@@ -2078,3 +2078,5 @@ Der Lauf von `python3 tools/renegade/audit_species_availability.py --output tool
 `tools/renegade/verify_shiny_thumb.py` führt die kleinen Shiny-Prädikate aus Build und US-Referenz mit einem begrenzten Thumb-Interpreter aus. Für **65.536/65.536 XOR-Werte (100 %)** stimmen beide Ergebnisse mit der Grenze 128 überein. Pro XOR-Wert wird eine deterministisch erzeugte Kombination aus Trainer-ID und Persönlichkeit verwendet. Bei gleichverteiltem 16-Bit-XOR entsprechen 128 Treffer einer Wahrscheinlichkeit von 1/512.
 
 Der Test erfasst alle XOR-Werte mit jeweils einer Eingabekombination. Er prüft die tatsächliche Zufallsverteilung der erzeugten Pokémon und andere Erzeugungspfade nicht. Der Interpreter unterstützt nur die hier benötigten Instruktionen. Die ROM blieb unverändert.
+
+Die zusätzliche Prüfung des Generators für erzwungene Shiny-Persönlichkeiten bestätigt die Instruktionen nach Normalisierung relativer Aufrufe sowie **9/9 direkte Aufrufziele (100 %)**. Die beiden Hilfsroutinen für Zufallszahlen und Bitmasken werden gesondert verglichen. Dies misst keine zufällige Shiny-Quote beim natürlichen Fang.

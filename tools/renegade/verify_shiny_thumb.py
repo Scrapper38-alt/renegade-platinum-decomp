@@ -7,7 +7,7 @@ import struct
 import subprocess
 from pathlib import Path
 
-from verify_engine_reconstruction import arm9_image
+from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_call_targets
 
 
 def run_predicate(image, start, trainer, personality):
@@ -81,6 +81,54 @@ def verify(target, rebuilt, elf, nm):
     return cases
 
 
+def verify_generator(target, rebuilt, elf, nm):
+    """Check the forced-shiny generator and its two direct helper routines."""
+    base, build = arm9_image(rebuilt)
+    target_base, reference = arm9_image(target)
+    symbols = subprocess.check_output([nm, "-S", str(elf)], text=True)
+
+    def symbol(name):
+        rows = [line.split() for line in symbols.splitlines() if line.split()[-1:] == [name]]
+        if len(rows) != 1:
+            raise ValueError(f"Missing or ambiguous symbol {name}")
+        return int(rows[0][0], 16) & ~1, int(rows[0][1], 16)
+
+    def payload(image, image_base, address, size):
+        offset = address - image_base
+        if offset < 0 or offset + size > len(image):
+            raise ValueError("Symbol outside ARM9")
+        return image[offset:offset + size]
+
+    address, size = symbol("Pokemon_FindShinyPersonality")
+    target_address = target_base + 0x75e64
+    code = payload(build, base, address, size)
+    original = payload(reference, target_base, target_address, size)
+    if size != 0x90 or normalize_thumb_calls(code) != normalize_thumb_calls(original):
+        raise ValueError("Forced-shiny generator instructions differ")
+    helpers = {"LCRNG_Next": 0x201d2e8, "FlagIndex": 0x20787cc}
+    destinations = {symbol(name)[0]: target_addr for name, target_addr in helpers.items()}
+    calls = dict(thumb_call_targets(code, address))
+    target_calls = dict(thumb_call_targets(original, target_address))
+    if calls.keys() != target_calls.keys() or not all(
+            dest in destinations and target_calls[offset] == destinations[dest]
+            for offset, dest in calls.items()):
+        raise ValueError("Forced-shiny generator call targets differ")
+    for name, target_addr in helpers.items():
+        addr, length = symbol(name)
+        helper = payload(build, base, addr, length)
+        target_helper = payload(reference, target_base, target_addr, length)
+        if name == "LCRNG_Next":
+            # The first literal addresses gSystem's RNG state and relocates.
+            if (length != 0x24 or helper[:24] != target_helper[:24]
+                    or helper[28:] != target_helper[28:]
+                    or struct.unpack_from("<I", helper, 24)[0] != symbol("gSystem")[0] + 0x494
+                    or struct.unpack_from("<I", target_helper, 24)[0] != 0x21bfb10):
+                raise ValueError("RNG helper differs")
+        elif normalize_thumb_calls(helper) != normalize_thumb_calls(target_helper):
+            raise ValueError("FlagIndex helper differs")
+    return len(calls)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", type=Path)
@@ -89,6 +137,7 @@ def main():
     parser.add_argument("--nm", default="arm-none-eabi-nm")
     args = parser.parse_args()
     print(f"Shiny XOR values matched: {verify(args.target, args.rebuilt, args.elf, args.nm)}/65536")
+    print(f"Forced-shiny generator call targets matched: {verify_generator(args.target, args.rebuilt, args.elf, args.nm)}")
 
 
 if __name__ == "__main__":

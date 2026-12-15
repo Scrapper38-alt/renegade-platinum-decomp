@@ -2813,3 +2813,5 @@ Die Prüfung untersucht keine vollständigen Skriptpfade, Itemverfügbarkeit ode
 ## Shiny-Prädikat im Binärvergleich
 
 Ein begrenzter Thumb-Interpreter prüft die Shiny-Erkennung aus beiden ROMs einschließlich XOR-Berechnung und Grenzwert. **65.536/65.536 XOR-Werte (100 %)** stimmen für die jeweils getestete Eingabekombination überein. Die tatsächliche Verteilung der erzeugten Persönlichkeiten bleibt davon unberührt. **52/52 Werkzeugtests** bestehen. Die ROM ist byteidentisch zum vorherigen Build. Die Gesamtquote bleibt unbekannt.
+
+Der Generator für erzwungene Shiny-Persönlichkeiten stimmt nach Normalisierung der relativen Aufrufe mit der Referenz überein. Alle **9/9 direkten Aufrufziele (100 %)** passen zu den zugeordneten Hilfsroutinen. Der ROM-Build blieb unverändert.

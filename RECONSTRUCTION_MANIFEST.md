@@ -1,3 +1,11 @@
+## Korrigierter NARC-Abgleich (2026-12-15)
+
+Die 32 zuvor ausgeschlossenen Einträge liegen hinter der deklarierten GMIF-Länge, aber innerhalb ihrer NitroFS-Dateien. `NARC_ReadWholeMember` in `src/narc.c` liest ab GMIF-Datenanfang anhand der FAT-Offsets und prüft die GMIF-Länge nicht. Der Vergleich berücksichtigt jetzt diese Dateigrenzen.
+
+**53.301/53.301 NARC-Member (100 %)** stimmen in 214 Archiven überein, einschließlich der 32 zuvor ausgeschlossenen Einträge. Die drei betroffenen Archive sind `pl_batt_obj.narc`, `mmodel.narc` und `we.arc`. Es bleiben keine außerhalb der physischen Datei liegenden Zieleinträge. **6.492/6.492 geänderte Member (100 %)** und **215/215 geänderte Scripts (100 %)** stimmen byteweise überein. Das ist keine Gesamtquote für die Spielimplementierung.
+
+Die vorherigen Angaben über 32 ungültige oder fehlende Zieleinträge sind durch diesen Abgleich überholt. Die ROM selbst blieb unverändert. ARM9 und Overlay-Verhalten sind weiterhin nicht vollständig gleichgeprüft. **88/88 Werkzeugtests (100 %)** bestehen.
+
 ## Aktueller Stand (2026-12-15)
 
 - Route 209 Scriptmember 441 stimmt bytegenau mit dem Ziel überein. Floaroma verwendet den Zieldoppelkampf gegen beide Grunts; Member 277 weicht noch in Bewegungsdaten und einem angehängten Scriptbereich ab. In Lake Verity stimmen Eventmember 312 und die fünf betroffenen Trainerdatensätze bytegenau; im Scriptmember stimmen nach der ersten Umordnung die ersten drei Entry-Offsets, spätere Szenenblöcke sind offen.

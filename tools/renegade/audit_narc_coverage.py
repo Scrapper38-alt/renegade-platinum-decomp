@@ -11,7 +11,7 @@ from narc_diff import parse_narc
 
 
 def member_hashes(path: Path) -> tuple[dict[int, str], list[dict]]:
-    members, invalid, _ = parse_narc(path.read_bytes())
+    members, invalid, _ = parse_narc(path.read_bytes(), use_file_bounds=True)
     return {entry["index"]: entry["sha256"] for entry in members}, invalid
 
 

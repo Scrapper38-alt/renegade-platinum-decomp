@@ -9,12 +9,13 @@ import struct
 from narc_diff import parse_narc
 
 
-def layout(blob):
+def layout(blob, use_file_bounds=False):
     """Return the FIMG start and valid member ranges in absolute offsets."""
     cursor = struct.unpack_from('<H', blob, 12)[0]
     fat = None
     image = None
-    for _ in range(struct.unpack_from('<H', blob, 14)[0]):
+    section_count = struct.unpack_from('<H', blob, 14)[0]
+    for section_index in range(section_count):
         tag, size = struct.unpack_from('<4sI', blob, cursor)
         if size < 8:
             raise ValueError('invalid section size')
@@ -22,6 +23,8 @@ def layout(blob):
             fat = blob[cursor + 8:cursor + size]
         elif tag in (b'GMIF', b'FIMG'):
             image = (cursor + 8, min(cursor + size, len(blob)))
+            if use_file_bounds and section_index == section_count - 1:
+                image = (cursor + 8, len(blob))
             if cursor + size > len(blob):
                 break
         cursor += size
@@ -37,14 +40,14 @@ def layout(blob):
 
 
 def compare(left, right):
-    a, invalid_a, _ = parse_narc(left)
-    b, invalid_b, _ = parse_narc(right)
+    a, invalid_a, _ = parse_narc(left, use_file_bounds=True)
+    b, invalid_b, _ = parse_narc(right, use_file_bounds=True)
     hashes_a = {r['index']: (r['size'], r['sha256']) for r in a}
     hashes_b = {r['index']: (r['size'], r['sha256']) for r in b}
     different = [i for i in sorted(hashes_a)
                  if hashes_a.get(i) != hashes_b.get(i)]
-    image_a, ranges_a = layout(left)
-    image_b, ranges_b = layout(right)
+    image_a, ranges_a = layout(left, use_file_bounds=True)
+    image_b, ranges_b = layout(right, use_file_bounds=True)
     result = {'raw_equal': left == right,
               'same_layout': image_a[0] == image_b[0] and ranges_a == ranges_b,
               'target_size': len(left), 'rebuilt_size': len(right),

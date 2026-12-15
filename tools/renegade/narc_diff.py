@@ -10,15 +10,20 @@ import struct
 from pathlib import Path
 
 
-def parse_narc(blob: bytes) -> tuple[list[dict], list[dict], list[dict]]:
-    """Return member hashes and FAT entries outside the declared FIMG payload."""
+def parse_narc(blob: bytes, use_file_bounds: bool = False) -> tuple[list[dict], list[dict], list[dict]]:
+    """Return member hashes and invalid FAT entries.
+
+    The game seeks from the final GMIF header using the FAT offsets without
+    checking the GMIF size. In that mode, use the actual NitroFS file bounds.
+    """
     if len(blob) < 16 or blob[:4] != b"NARC":
         raise ValueError("not a standard NARC archive")
     declared = struct.unpack_from("<I", blob, 8)[0]
     cursor = struct.unpack_from("<H", blob, 0x0C)[0]
     fat = fimg = None
     issues = []
-    for _ in range(struct.unpack_from("<H", blob, 0x0E)[0]):
+    section_count = struct.unpack_from("<H", blob, 0x0E)[0]
+    for section_index in range(section_count):
         tag = blob[cursor:cursor + 4]
         size = struct.unpack_from("<I", blob, cursor + 4)[0]
         if tag in (b"GMIF", b"FIMG") and size >= 8 and cursor + size > len(blob) and cursor + 8 <= len(blob):
@@ -39,6 +44,10 @@ def parse_narc(blob: bytes) -> tuple[list[dict], list[dict], list[dict]]:
             fat = blob[cursor + 8:cursor + size]
         elif tag in (b"GMIF", b"FIMG"):
             fimg = blob[cursor + 8:cursor + size]
+            if use_file_bounds and cursor + size < len(blob) and section_index == section_count - 1:
+                issues.append({"section": tag.decode("ascii"), "declared_size": size,
+                               "available_size": len(blob) - cursor})
+                fimg = blob[cursor + 8:]
         cursor += size
     if fat is None or fimg is None or len(fat) < 4:
         raise ValueError("NARC lacks FATB or FIMG")

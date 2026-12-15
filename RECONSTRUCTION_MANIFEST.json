@@ -5,8 +5,8 @@
     "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
     "coverage": {
       "valid_narc_members": {
-        "matched": 53269,
-        "compared": 53269,
+        "matched": 53301,
+        "compared": 53301,
         "percent": 100.0
       },
       "changed_narc_members": {
@@ -25,7 +25,14 @@
         "percent": 100.0
       }
     },
-    "excluded_invalid_target_narc_entries": 32,
+    "excluded_invalid_target_narc_entries": 0,
+    "narc_file_bounds_audit": {
+      "entries_beyond_declared_gmif": 32,
+      "entries_within_nitrofs_file": 32,
+      "matching_entries": 32,
+      "archives": 3,
+      "scope": "The game seeks from the GMIF start using FAT offsets without checking the GMIF size. All referenced bytes are present within the NitroFS file."
+    },
     "missing_target_archives": 0,
     "startup_rng_trace": {
       "tool": "tools/renegade/compare_startup_rng.py",
@@ -59,7 +66,7 @@
       "all_changed_named_paths_are_narc_archives": true,
       "header_revision_equal": true,
       "tool": "tools/renegade/audit_narc_packing.py",
-      "scope": "Valid target members only. Container layout, padding and invalid target entries may differ. ARM9 and overlays require separate verification."
+      "scope": "FAT members within the physical NitroFS file bounds. Container layout and padding may differ. ARM9 and overlays require separate verification."
     },
     "whole_rom": {
       "changed_named_paths": 16,
@@ -6450,13 +6457,13 @@
   "latest_narc_packing_audit": {
     "date": "2026-12-15",
     "tool": "tools/renegade/audit_narc_packing.py",
-    "report": ".toolchain/tmp/narc-packing-audit.json",
+    "report": ".toolchain/tmp/packing-file-bounds.json",
     "common_archives": 214,
     "raw_different": 16,
-    "same_member_layout_among_different": 8,
+    "same_member_layout_among_different": 11,
     "different_valid_target_members": 0,
-    "invalid_target_entries_excluded": 32,
-    "extra_rebuilt_entries": 32,
+    "invalid_target_entries_excluded": 0,
+    "extra_rebuilt_entries": 0,
     "runtime_equivalence_verified": false
   },
   "latest_lake_runtime_check": {

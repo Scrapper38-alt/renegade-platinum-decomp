@@ -1,3 +1,11 @@
+## Korrigierter NARC-Abgleich (2026-12-15)
+
+Die 32 zuvor ausgeschlossenen Einträge liegen hinter der deklarierten GMIF-Länge, aber innerhalb ihrer NitroFS-Dateien. `NARC_ReadWholeMember` in `src/narc.c` liest ab GMIF-Datenanfang anhand der FAT-Offsets und prüft die GMIF-Länge nicht. Der Vergleich berücksichtigt jetzt diese Dateigrenzen.
+
+**53.301/53.301 NARC-Member (100 %)** stimmen in 214 Archiven überein, einschließlich der 32 zuvor ausgeschlossenen Einträge. Die drei betroffenen Archive sind `pl_batt_obj.narc`, `mmodel.narc` und `we.arc`. Es bleiben keine außerhalb der physischen Datei liegenden Zieleinträge. **6.492/6.492 geänderte Member (100 %)** und **215/215 geänderte Scripts (100 %)** stimmen byteweise überein. Das ist keine Gesamtquote für die Spielimplementierung.
+
+Die vorherigen Angaben über 32 ungültige oder fehlende Zieleinträge sind durch diesen Abgleich überholt. Die ROM selbst blieb unverändert. ARM9 und Overlay-Verhalten sind weiterhin nicht vollständig gleichgeprüft. **88/88 Werkzeugtests (100 %)** bestehen.
+
 ## Aktueller Stand (2026-12-15)
 
 Der erneute Voll-ROM-Abgleich ordnet alle 16 abweichenden benannten Pfade NARC-Archiven zu. Von 214 gemeinsamen Archiven sind 198 byteidentisch. Bei den übrigen 16 findet der Membervergleich **0 abweichende gültige Zielmember**. Containeraufbau, Padding und ungültige Zieleinträge können abweichen. Die 32 ungültigen Zieleinträge bleiben ausgeschlossen. Beide ROM-Header haben Revision 1. ARM9 und Overlay-Verhalten sind weiterhin nicht vollständig gleichgeprüft.

@@ -33,6 +33,1061 @@
       "archives": 3,
       "scope": "The game seeks from the GMIF start using FAT offsets without checking the GMIF size. All referenced bytes are present within the NitroFS file."
     },
+    "encounter_transitive_arm9": {
+      "tool": "tools/renegade/verify_encounter_call_graph.py --transitive",
+      "visited_targets": 1242,
+      "matched_bodies": 1105,
+      "unmatched_targets": 137,
+      "mapping_conflicts": [],
+      "layers": [
+        {
+          "targets": 75,
+          "matched": 67,
+          "unmatched": 8
+        },
+        {
+          "targets": 77,
+          "matched": 68,
+          "unmatched": 9
+        },
+        {
+          "targets": 125,
+          "matched": 118,
+          "unmatched": 7
+        },
+        {
+          "targets": 108,
+          "matched": 102,
+          "unmatched": 6
+        },
+        {
+          "targets": 99,
+          "matched": 90,
+          "unmatched": 9
+        },
+        {
+          "targets": 147,
+          "matched": 115,
+          "unmatched": 32
+        },
+        {
+          "targets": 85,
+          "matched": 79,
+          "unmatched": 6
+        },
+        {
+          "targets": 92,
+          "matched": 85,
+          "unmatched": 7
+        },
+        {
+          "targets": 90,
+          "matched": 89,
+          "unmatched": 1
+        },
+        {
+          "targets": 74,
+          "matched": 67,
+          "unmatched": 7
+        },
+        {
+          "targets": 84,
+          "matched": 69,
+          "unmatched": 15
+        },
+        {
+          "targets": 55,
+          "matched": 48,
+          "unmatched": 7
+        },
+        {
+          "targets": 33,
+          "matched": 30,
+          "unmatched": 3
+        },
+        {
+          "targets": 17,
+          "matched": 13,
+          "unmatched": 4
+        },
+        {
+          "targets": 33,
+          "matched": 32,
+          "unmatched": 1
+        },
+        {
+          "targets": 42,
+          "matched": 27,
+          "unmatched": 15
+        },
+        {
+          "targets": 6,
+          "matched": 6,
+          "unmatched": 0
+        }
+      ],
+      "unmatched_details": [
+        {
+          "build": "0x2006adc",
+          "target": "0x2006adc",
+          "symbols": [
+            "NARC_AllocAtEndAndReadWholeMemberByIndexPair"
+          ]
+        },
+        {
+          "build": "0x20181c4",
+          "target": "0x20181c4",
+          "symbols": [
+            "Heap_Free"
+          ]
+        },
+        {
+          "build": "0x20e1c44",
+          "target": "0x20e1f6c",
+          "symbols": []
+        },
+        {
+          "build": "0x20e1e50",
+          "target": "0x20e2178",
+          "symbols": []
+        },
+        {
+          "build": "0x2242c54",
+          "target": "0x2242f74",
+          "symbols": [
+            "GTSNetworkHandler_FinishPost",
+            "ReplaceGreatMarshDailyEncounters"
+          ]
+        },
+        {
+          "build": "0x2242ef8",
+          "target": "0x2243218",
+          "symbols": [
+            "Swarm_GetMapId"
+          ]
+        },
+        {
+          "build": "0x2246854",
+          "target": "0x2246b74",
+          "symbols": [
+            "SpecialDates_ModifyEncounterRate",
+            "ov17_02246B74"
+          ]
+        },
+        {
+          "build": "0x2247498",
+          "target": "0x22477b8",
+          "symbols": [
+            "Trade3DModel_Render",
+            "WildEncounters_ReplaceDualSlotEncounters",
+            "ov17_022477B8"
+          ]
+        },
+        {
+          "build": "0x201384c",
+          "target": "0x201384c",
+          "symbols": [
+            "GetCurrentDateTime"
+          ]
+        },
+        {
+          "build": "0x2013880",
+          "target": "0x2013880",
+          "symbols": [
+            "RTC_GetCurrentTime"
+          ]
+        },
+        {
+          "build": "0x2018144",
+          "target": "0x2018144",
+          "symbols": [
+            "Heap_Alloc"
+          ]
+        },
+        {
+          "build": "0x2035e38",
+          "target": "0x2035e38",
+          "symbols": [
+            "CommSys_IsInitialized"
+          ]
+        },
+        {
+          "build": "0x203608c",
+          "target": "0x203608c",
+          "symbols": [
+            "CommSys_CurNetId"
+          ]
+        },
+        {
+          "build": "0x20362f4",
+          "target": "0x20362f4",
+          "symbols": [
+            "sub_020362F4"
+          ]
+        },
+        {
+          "build": "0x2036780",
+          "target": "0x2036780",
+          "symbols": [
+            "CommManager_IsInitialized"
+          ]
+        },
+        {
+          "build": "0x2073e58",
+          "target": "0x2073e18",
+          "symbols": [
+            "sub_02073E18"
+          ]
+        },
+        {
+          "build": "0x209b4bc",
+          "target": "0x209b49c",
+          "symbols": [
+            "ErrorMessageReset_PrintErrorAndReset"
+          ]
+        },
+        {
+          "build": "0x2006c24",
+          "target": "0x2006c24",
+          "symbols": [
+            "NARC_ctor"
+          ]
+        },
+        {
+          "build": "0x2018184",
+          "target": "0x2018184",
+          "symbols": [
+            "Heap_AllocAtEnd"
+          ]
+        },
+        {
+          "build": "0x2028124",
+          "target": "0x2028124",
+          "symbols": [
+            "Mail_Reset"
+          ]
+        },
+        {
+          "build": "0x2035d78",
+          "target": "0x2035d78",
+          "symbols": [
+            "CommSys_IsPlayerConnected"
+          ]
+        },
+        {
+          "build": "0x20508b0",
+          "target": "0x2050870",
+          "symbols": [
+            "VarsFlags_GetFlagChunk"
+          ]
+        },
+        {
+          "build": "0x2242e40",
+          "target": "0x2243160",
+          "symbols": [
+            "RadarChainRecords_SortSavedRecords"
+          ]
+        },
+        {
+          "build": "0x2245d14",
+          "target": "0x2246034",
+          "symbols": [
+            "@18528",
+            "RoamerAfterBattle_UpdateRoamers"
+          ]
+        },
+        {
+          "build": "0x200abb0",
+          "target": "0x200abb0",
+          "symbols": [
+            "BrightnessController_ResetScreenController"
+          ]
+        },
+        {
+          "build": "0x200f174",
+          "target": "0x200f174",
+          "symbols": [
+            "StartScreenFade"
+          ]
+        },
+        {
+          "build": "0x20e1c14",
+          "target": "0x20e1f3c",
+          "symbols": []
+        },
+        {
+          "build": "0x21deba8",
+          "target": "0x21deec8",
+          "symbols": [
+            "CutInEffects_ForBattle"
+          ]
+        },
+        {
+          "build": "0x21f2e34",
+          "target": "0x21f3154",
+          "symbols": [
+            "ov5_021F3154"
+          ]
+        },
+        {
+          "build": "0x21f2e88",
+          "target": "0x21f31a8",
+          "symbols": [
+            "ov5_021F31A8"
+          ]
+        },
+        {
+          "build": "0x2003d54",
+          "target": "0x2003d54",
+          "symbols": [
+            "SoundSystem_Get"
+          ]
+        },
+        {
+          "build": "0x2006aa4",
+          "target": "0x2006aa4",
+          "symbols": [
+            "NARC_ReadWholeMemberByIndexPair"
+          ]
+        },
+        {
+          "build": "0x200f2ac",
+          "target": "0x200f2ac",
+          "symbols": [
+            "IsScreenFadeDone"
+          ]
+        },
+        {
+          "build": "0x2018238",
+          "target": "0x2018238",
+          "symbols": [
+            "Heap_FreeExplicit"
+          ]
+        },
+        {
+          "build": "0x20245a4",
+          "target": "0x20245a4",
+          "symbols": [
+            "SaveData_Ptr"
+          ]
+        },
+        {
+          "build": "0x20251a4",
+          "target": "0x20251a4",
+          "symbols": [
+            "SaveTableEntry_BodySize"
+          ]
+        },
+        {
+          "build": "0x2075bc8",
+          "target": "0x2075b9c",
+          "symbols": [
+            "SpeciesData_GetLevelAt"
+          ]
+        },
+        {
+          "build": "0x20b7d64",
+          "target": "0x20b808c",
+          "symbols": [
+            "NNS_SndPlayerStopSeqAll"
+          ]
+        },
+        {
+          "build": "0x21dd8c8",
+          "target": "0x21ddbe8",
+          "symbols": [
+            "EncounterEffect_Start"
+          ]
+        },
+        {
+          "build": "0x2006ac0",
+          "target": "0x2006ac0",
+          "symbols": [
+            "NARC_AllocAndReadWholeMemberByIndexPair"
+          ]
+        },
+        {
+          "build": "0x2006afc",
+          "target": "0x2006afc",
+          "symbols": [
+            "NARC_ReadFromMemberByIndexPair"
+          ]
+        },
+        {
+          "build": "0x201d834",
+          "target": "0x201d834",
+          "symbols": [
+            "Text_AddPrinter"
+          ]
+        },
+        {
+          "build": "0x201ff00",
+          "target": "0x201ff00",
+          "symbols": [
+            "GXLayers_DisableEngineALayers"
+          ]
+        },
+        {
+          "build": "0x201ff0c",
+          "target": "0x201ff0c",
+          "symbols": [
+            "GXLayers_EngineAToggleLayers"
+          ]
+        },
+        {
+          "build": "0x201ff68",
+          "target": "0x201ff68",
+          "symbols": [
+            "GXLayers_DisableEngineBLayers"
+          ]
+        },
+        {
+          "build": "0x201ff74",
+          "target": "0x201ff74",
+          "symbols": [
+            "GXLayers_EngineBToggleLayers"
+          ]
+        },
+        {
+          "build": "0x2054f84",
+          "target": "0x2054f44",
+          "symbols": [
+            "TerrainCollisionManager_Init"
+          ]
+        },
+        {
+          "build": "0x20b97fc",
+          "target": "0x20b9b24",
+          "symbols": [
+            "NNS_SndArcGetSeqInfo"
+          ]
+        },
+        {
+          "build": "0x20b98c4",
+          "target": "0x20b9bec",
+          "symbols": [
+            "NNS_SndArcGetBankInfo"
+          ]
+        },
+        {
+          "build": "0x20bdb18",
+          "target": "0x20bde40",
+          "symbols": [
+            "GX_SetGraphicsMode"
+          ]
+        },
+        {
+          "build": "0x20bdcdc",
+          "target": "0x20be004",
+          "symbols": [
+            "GX_SetBankForBG"
+          ]
+        },
+        {
+          "build": "0x20bdf6c",
+          "target": "0x20be294",
+          "symbols": [
+            "GX_SetBankForOBJ"
+          ]
+        },
+        {
+          "build": "0x20be0bc",
+          "target": "0x20be3e4",
+          "symbols": [
+            "GX_SetBankForBGExtPltt"
+          ]
+        },
+        {
+          "build": "0x20be1bc",
+          "target": "0x20be4e4",
+          "symbols": [
+            "GX_SetBankForOBJExtPltt"
+          ]
+        },
+        {
+          "build": "0x20be268",
+          "target": "0x20be590",
+          "symbols": [
+            "GX_SetBankForTex"
+          ]
+        },
+        {
+          "build": "0x20be440",
+          "target": "0x20be768",
+          "symbols": [
+            "GX_SetBankForTexPltt"
+          ]
+        },
+        {
+          "build": "0x20be728",
+          "target": "0x20bea50",
+          "symbols": [
+            "GX_SetBankForSubBG"
+          ]
+        },
+        {
+          "build": "0x20be7d0",
+          "target": "0x20beaf8",
+          "symbols": [
+            "GX_SetBankForSubOBJ"
+          ]
+        },
+        {
+          "build": "0x20be840",
+          "target": "0x20beb68",
+          "symbols": [
+            "GX_SetBankForSubBGExtPltt"
+          ]
+        },
+        {
+          "build": "0x20be8c0",
+          "target": "0x20bebe8",
+          "symbols": [
+            "GX_SetBankForSubOBJExtPltt"
+          ]
+        },
+        {
+          "build": "0x20be974",
+          "target": "0x20bec9c",
+          "symbols": [
+            "GX_ResetBankForBG"
+          ]
+        },
+        {
+          "build": "0x20be988",
+          "target": "0x20becb0",
+          "symbols": [
+            "GX_ResetBankForOBJ"
+          ]
+        },
+        {
+          "build": "0x20be99c",
+          "target": "0x20becc4",
+          "symbols": [
+            "GX_ResetBankForBGExtPltt"
+          ]
+        },
+        {
+          "build": "0x20be9c0",
+          "target": "0x20bece8",
+          "symbols": [
+            "GX_ResetBankForOBJExtPltt"
+          ]
+        },
+        {
+          "build": "0x20be9e4",
+          "target": "0x20bed0c",
+          "symbols": [
+            "GX_ResetBankForTex"
+          ]
+        },
+        {
+          "build": "0x20be9f8",
+          "target": "0x20bed20",
+          "symbols": [
+            "GX_ResetBankForTexPltt"
+          ]
+        },
+        {
+          "build": "0x20bea20",
+          "target": "0x20bed48",
+          "symbols": [
+            "GX_ResetBankForSubBG"
+          ]
+        },
+        {
+          "build": "0x20bea34",
+          "target": "0x20bed5c",
+          "symbols": [
+            "GX_ResetBankForSubOBJ"
+          ]
+        },
+        {
+          "build": "0x20bea48",
+          "target": "0x20bed70",
+          "symbols": [
+            "GX_ResetBankForSubBGExtPltt"
+          ]
+        },
+        {
+          "build": "0x20bea70",
+          "target": "0x20bed98",
+          "symbols": [
+            "GX_ResetBankForSubOBJExtPltt"
+          ]
+        },
+        {
+          "build": "0x20c1ef0",
+          "target": "0x20c2218",
+          "symbols": [
+            "OS_SleepThread"
+          ]
+        },
+        {
+          "build": "0x2004ec0",
+          "target": "0x2004ec0",
+          "symbols": [
+            "Sound_IsCaptureActive"
+          ]
+        },
+        {
+          "build": "0x2004eec",
+          "target": "0x2004eec",
+          "symbols": [
+            "Sound_StopReverb"
+          ]
+        },
+        {
+          "build": "0x20053c0",
+          "target": "0x20053c0",
+          "symbols": [
+            "Sound_SetBGMAllocatableChannels"
+          ]
+        },
+        {
+          "build": "0x20073bc",
+          "target": "0x20073bc",
+          "symbols": [
+            "LoadPaletteWithSrcOffset"
+          ]
+        },
+        {
+          "build": "0x203a060",
+          "target": "0x203a060",
+          "symbols": [
+            "MapHeader_GetMapMatrixID"
+          ]
+        },
+        {
+          "build": "0x20c63a0",
+          "target": "0x20c66c8",
+          "symbols": [
+            "FSi_TranslateCommand"
+          ]
+        },
+        {
+          "build": "0x2006b58",
+          "target": "0x2006b58",
+          "symbols": [
+            "NARC_GetMemberSizeByIndexPair"
+          ]
+        },
+        {
+          "build": "0x20138a4",
+          "target": "0x20138a4",
+          "symbols": [
+            "GetCurrentDate"
+          ]
+        },
+        {
+          "build": "0x203eab8",
+          "target": "0x203eab8",
+          "symbols": [
+            "ScriptContext_CreateAndStart"
+          ]
+        },
+        {
+          "build": "0x20b8ba8",
+          "target": "0x20b8ed0",
+          "symbols": [
+            "NNS_SndCaptureStartReverb"
+          ]
+        },
+        {
+          "build": "0x20c19ec",
+          "target": "0x20c1d14",
+          "symbols": [
+            "OSi_RescheduleThread"
+          ]
+        },
+        {
+          "build": "0x20c59f8",
+          "target": "0x20c5d20",
+          "symbols": [
+            "SNDi_IncAlarmId"
+          ]
+        },
+        {
+          "build": "0x20e19fc",
+          "target": "0x20e1d24",
+          "symbols": []
+        },
+        {
+          "build": "0x20c5524",
+          "target": "0x20c584c",
+          "symbols": [
+            "SND_PushCommand"
+          ]
+        },
+        {
+          "build": "0x206b4e4",
+          "target": "0x206b4a4",
+          "symbols": [
+            "CalcVillaVisitorIndex"
+          ]
+        },
+        {
+          "build": "0x20b791c",
+          "target": "0x20b7c44",
+          "symbols": [
+            "NNS_SndWaveOutFreeChannel"
+          ]
+        },
+        {
+          "build": "0x20b85ac",
+          "target": "0x20b88d4",
+          "symbols": [
+            "SetPlayerPriority"
+          ]
+        },
+        {
+          "build": "0x20c538c",
+          "target": "0x20c56b4",
+          "symbols": [
+            "SND_RecvCommandReply"
+          ]
+        },
+        {
+          "build": "0x20c555c",
+          "target": "0x20c5884",
+          "symbols": [
+            "SND_FlushCommand"
+          ]
+        },
+        {
+          "build": "0x20c5784",
+          "target": "0x20c5aac",
+          "symbols": [
+            "SND_GetCurrentCommandTag"
+          ]
+        },
+        {
+          "build": "0x20c5940",
+          "target": "0x20c5c68",
+          "symbols": [
+            "AllocCommand"
+          ]
+        },
+        {
+          "build": "0x203895c",
+          "target": "0x203895c",
+          "symbols": [
+            "CommManager_GetCommType"
+          ]
+        },
+        {
+          "build": "0x2062414",
+          "target": "0x20623d4",
+          "symbols": [
+            "sub_020623D4"
+          ]
+        },
+        {
+          "build": "0x20b8190",
+          "target": "0x20b84b8",
+          "symbols": [
+            "NNSi_SndPlayerAllocSeqPlayer"
+          ]
+        },
+        {
+          "build": "0x20b8228",
+          "target": "0x20b8550",
+          "symbols": [
+            "NNSi_SndPlayerFreeSeqPlayer"
+          ]
+        },
+        {
+          "build": "0x20b82f8",
+          "target": "0x20b8620",
+          "symbols": [
+            "NNSi_SndPlayerAllocHeap"
+          ]
+        },
+        {
+          "build": "0x20b84d8",
+          "target": "0x20b8800",
+          "symbols": [
+            "ShutdownPlayer"
+          ]
+        },
+        {
+          "build": "0x20b9928",
+          "target": "0x20b9c50",
+          "symbols": [
+            "NNS_SndArcGetWaveArcInfo"
+          ]
+        },
+        {
+          "build": "0x20b99f0",
+          "target": "0x20b9d18",
+          "symbols": [
+            "NNS_SndArcGetGroupInfo"
+          ]
+        },
+        {
+          "build": "0x20b9b44",
+          "target": "0x20b9e6c",
+          "symbols": [
+            "NNS_SndArcGetFileAddress"
+          ]
+        },
+        {
+          "build": "0x20ba5dc",
+          "target": "0x20ba904",
+          "symbols": [
+            "LoadWaveArcTable"
+          ]
+        },
+        {
+          "build": "0x20c57b0",
+          "target": "0x20c5ad8",
+          "symbols": [
+            "SND_IsFinishedCommandTag"
+          ]
+        },
+        {
+          "build": "0x20c5800",
+          "target": "0x20c5b28",
+          "symbols": [
+            "SND_CountFreeCommand"
+          ]
+        },
+        {
+          "build": "0x20c583c",
+          "target": "0x20c5b64",
+          "symbols": [
+            "SND_CountReservedCommand"
+          ]
+        },
+        {
+          "build": "0x21d222c",
+          "target": "0x21d254c",
+          "symbols": [
+            "NintendoWFC_GetVoiceChatEnabled",
+            "ov101_021D254C",
+            "ov59_021D254C"
+          ]
+        },
+        {
+          "build": "0x21eda58",
+          "target": "0x21edd78",
+          "symbols": [
+            "ov5_021EDD78"
+          ]
+        },
+        {
+          "build": "0x206324c",
+          "target": "0x206320c",
+          "symbols": [
+            "sub_0206320C"
+          ]
+        },
+        {
+          "build": "0x20673f8",
+          "target": "0x20673b8",
+          "symbols": [
+            "sub_020673B8"
+          ]
+        },
+        {
+          "build": "0x20b97d4",
+          "target": "0x20b9afc",
+          "symbols": [
+            "NNS_SndArcGetCurrent"
+          ]
+        },
+        {
+          "build": "0x20b9860",
+          "target": "0x20b9b88",
+          "symbols": [
+            "NNS_SndArcGetSeqArcInfo"
+          ]
+        },
+        {
+          "build": "0x20b9b6c",
+          "target": "0x20b9e94",
+          "symbols": [
+            "NNS_SndArcSetFileAddress"
+          ]
+        },
+        {
+          "build": "0x20c5290",
+          "target": "0x20c55b8",
+          "symbols": [
+            "SNDi_LockMutex"
+          ]
+        },
+        {
+          "build": "0x20c52a4",
+          "target": "0x20c55cc",
+          "symbols": [
+            "SNDi_UnlockMutex"
+          ]
+        },
+        {
+          "build": "0x20b9a54",
+          "target": "0x20b9d7c",
+          "symbols": [
+            "NNS_SndArcGetFileSize"
+          ]
+        },
+        {
+          "build": "0x20b9a7c",
+          "target": "0x20b9da4",
+          "symbols": [
+            "NNS_SndArcReadFile"
+          ]
+        },
+        {
+          "build": "0x21ec9a8",
+          "target": "0x21eccc8",
+          "symbols": [
+            "MapObject_Draw"
+          ]
+        },
+        {
+          "build": "0x2065950",
+          "target": "0x2065910",
+          "symbols": [
+            "MapObject_DoMovementActionStep"
+          ]
+        },
+        {
+          "build": "0x2067440",
+          "target": "0x2067400",
+          "symbols": [
+            "sub_02067400"
+          ]
+        },
+        {
+          "build": "0x206745c",
+          "target": "0x206741c",
+          "symbols": [
+            "sub_0206741C"
+          ]
+        },
+        {
+          "build": "0x20b97bc",
+          "target": "0x20b9ae4",
+          "symbols": [
+            "NNS_SndArcSetCurrent"
+          ]
+        },
+        {
+          "build": "0x21ec9e4",
+          "target": "0x21ecd04",
+          "symbols": [
+            "ov5_021ECD04"
+          ]
+        },
+        {
+          "build": "0x21f1250",
+          "target": "0x21f1570",
+          "symbols": [
+            "ov5_021F1570"
+          ]
+        },
+        {
+          "build": "0x21f14e0",
+          "target": "0x21f1800",
+          "symbols": [
+            "ov5_021F1800"
+          ]
+        },
+        {
+          "build": "0x21f1b6c",
+          "target": "0x21f1e8c",
+          "symbols": [
+            "ov5_021F1E8C"
+          ]
+        },
+        {
+          "build": "0x21f1b78",
+          "target": "0x21f1e98",
+          "symbols": [
+            "ov5_021F1E98"
+          ]
+        },
+        {
+          "build": "0x21f1b84",
+          "target": "0x21f1ea4",
+          "symbols": [
+            "ov5_021F1EA4"
+          ]
+        },
+        {
+          "build": "0x21f1b90",
+          "target": "0x21f1eb0",
+          "symbols": [
+            "ov5_021F1EB0"
+          ]
+        },
+        {
+          "build": "0x21f1b9c",
+          "target": "0x21f1ebc",
+          "symbols": [
+            "ov5_021F1EBC"
+          ]
+        },
+        {
+          "build": "0x21f1ba8",
+          "target": "0x21f1ec8",
+          "symbols": [
+            "ov5_021F1EC8"
+          ]
+        },
+        {
+          "build": "0x21f27c4",
+          "target": "0x21f2ae4",
+          "symbols": [
+            "ov5_021F2AE4"
+          ]
+        },
+        {
+          "build": "0x21f2918",
+          "target": "0x21f2c38",
+          "symbols": [
+            "ov5_021F2C38"
+          ]
+        },
+        {
+          "build": "0x21f2b84",
+          "target": "0x21f2ea4",
+          "symbols": [
+            "ov5_021F2EA4"
+          ]
+        },
+        {
+          "build": "0x21f2ffc",
+          "target": "0x21f331c",
+          "symbols": [
+            "ov5_021F331C"
+          ]
+        },
+        {
+          "build": "0x21f3318",
+          "target": "0x21f3638",
+          "symbols": [
+            "ov5_021F3638"
+          ]
+        },
+        {
+          "build": "0x21f3524",
+          "target": "0x21f3844",
+          "symbols": [
+            "ov5_021F3844"
+          ]
+        },
+        {
+          "build": "0x21f37cc",
+          "target": "0x21f3aec",
+          "symbols": [
+            "ov5_021F3AEC"
+          ]
+        }
+      ],
+      "scope": "Only matched ARM9 bodies contribute further calls. Unmatched and conflicting targets are not followed. Call-target consistency does not prove runtime behavior."
+    },
     "encounter_call_graph": {
       "root_functions": 6,
       "matched_functions": 37,
@@ -207,6 +1262,17 @@
             "data_relocations": []
           },
           {
+            "symbol": "LCRNG_Next",
+            "bytes": 36,
+            "call_sites": 0,
+            "data_relocations": [
+              {
+                "symbol": "LCRNG state base",
+                "kind": "state_anchor"
+              }
+            ]
+          },
+          {
             "symbol": "ErrorHandling_AssertFail",
             "bytes": 24,
             "call_sites": 3,
@@ -339,6 +1405,45 @@
             "data_relocations": []
           },
           {
+            "symbol": "Encounter_NewVsWild",
+            "bytes": 104,
+            "call_sites": 10,
+            "data_relocations": [
+              {
+                "symbol": "FieldTask_SafariEncounter",
+                "bytes": 408,
+                "kind": "code",
+                "build": "0x20510b4",
+                "target": "0x2051074"
+              },
+              {
+                "symbol": "FieldTask_WildEncounter",
+                "bytes": 404,
+                "kind": "code",
+                "build": "0x2050f20",
+                "target": "0x2050ee0"
+              },
+              {
+                "symbol": "FieldTask_BlackOutFromBattle",
+                "bytes": 304,
+                "kind": "code",
+                "build": "0x2052b6c",
+                "target": "0x2052b2c"
+              }
+            ]
+          },
+          {
+            "symbol": "FieldBattleDTO_New",
+            "bytes": 408,
+            "call_sites": 17,
+            "data_relocations": [
+              {
+                "symbol": "gSystem",
+                "kind": "state_anchor"
+              }
+            ]
+          },
+          {
             "symbol": "FieldBattleDTO_NewSafari",
             "bytes": 18,
             "call_sites": 1,
@@ -465,6 +1570,62 @@
             "data_relocations": []
           },
           {
+            "symbol": "SystemFlag_CheckHasPartner",
+            "bytes": 16,
+            "call_sites": 0,
+            "data_relocations": [
+              {
+                "symbol": "CheckFlag",
+                "bytes": 8,
+                "kind": "code",
+                "build": "0x206a92c",
+                "target": "0x206a8ec"
+              },
+              {
+                "symbol": "VarsFlags_CheckFlag",
+                "bytes": 42,
+                "kind": "code",
+                "build": "0x2050830",
+                "target": "0x20507f0"
+              }
+            ]
+          },
+          {
+            "symbol": "SystemFlag_CheckSafariGameActive",
+            "bytes": 16,
+            "call_sites": 0,
+            "data_relocations": [
+              {
+                "symbol": "CheckFlag",
+                "bytes": 8,
+                "kind": "code",
+                "build": "0x206a92c",
+                "target": "0x206a8ec"
+              },
+              {
+                "symbol": "VarsFlags_CheckFlag",
+                "bytes": 42,
+                "kind": "code",
+                "build": "0x2050830",
+                "target": "0x20507f0"
+              }
+            ]
+          },
+          {
+            "symbol": "SystemVars_GetPartnerTrainerID",
+            "bytes": 16,
+            "call_sites": 0,
+            "data_relocations": [
+              {
+                "symbol": "TryGetVarValue",
+                "bytes": 18,
+                "kind": "code",
+                "build": "0x206b050",
+                "target": "0x206b010"
+              }
+            ]
+          },
+          {
             "symbol": "RoamingPokemon_GetRouteFromId",
             "bytes": 24,
             "call_sites": 1,
@@ -531,6 +1692,20 @@
             "data_relocations": []
           },
           {
+            "symbol": "Pokemon_GetNature",
+            "bytes": 8,
+            "call_sites": 0,
+            "data_relocations": [
+              {
+                "symbol": "BoxPokemon_GetNature",
+                "bytes": 38,
+                "kind": "code",
+                "build": "0x2075c00",
+                "target": "0x2075bd4"
+              }
+            ]
+          },
+          {
             "symbol": "Pokemon_GetNatureOf",
             "bytes": 14,
             "call_sites": 1,
@@ -590,8 +1765,8 @@
             "data_relocations": []
           }
         ],
-        "nested_call_sites": 145,
-        "distinct_nested_targets": 67,
+        "nested_call_sites": 172,
+        "distinct_nested_targets": 94,
         "target_mapping_conflicts": [],
         "unmatched_targets": [
           {
@@ -606,55 +1781,6 @@
             "target": "0x20181c4",
             "symbols": [
               "Heap_Free"
-            ]
-          },
-          {
-            "build": "0x201d2e8",
-            "target": "0x201d2e8",
-            "symbols": [
-              "LCRNG_Next"
-            ]
-          },
-          {
-            "build": "0x2050e50",
-            "target": "0x2050e10",
-            "symbols": [
-              "Encounter_NewVsWild"
-            ]
-          },
-          {
-            "build": "0x2051dcc",
-            "target": "0x2051d8c",
-            "symbols": [
-              "FieldBattleDTO_New"
-            ]
-          },
-          {
-            "build": "0x206a9c4",
-            "target": "0x206a984",
-            "symbols": [
-              "SystemFlag_CheckHasPartner"
-            ]
-          },
-          {
-            "build": "0x206ae9c",
-            "target": "0x206ae5c",
-            "symbols": [
-              "SystemFlag_CheckSafariGameActive"
-            ]
-          },
-          {
-            "build": "0x206b074",
-            "target": "0x206b034",
-            "symbols": [
-              "SystemVars_GetPartnerTrainerID"
-            ]
-          },
-          {
-            "build": "0x2075bf8",
-            "target": "0x2075bcc",
-            "symbols": [
-              "Pokemon_GetNature"
             ]
           },
           {
@@ -702,7 +1828,7 @@
         ]
       },
       "second_layer_arm9": {
-        "distinct_new_targets": 52,
+        "distinct_new_targets": 77,
         "matched_bodies": [
           {
             "symbol": "CharCode_Copy",
@@ -771,6 +1897,18 @@
             "data_relocations": []
           },
           {
+            "symbol": "TrainerInfo_New",
+            "bytes": 18,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "Pokedex_New",
+            "bytes": 20,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
             "symbol": "SaveData_MiscSaveBlockConst",
             "bytes": 12,
             "call_sites": 0,
@@ -783,8 +1921,82 @@
             "data_relocations": []
           },
           {
+            "symbol": "Options_New",
+            "bytes": 18,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
             "symbol": "Mail_New",
             "bytes": 18,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "ChatotCry_New",
+            "bytes": 20,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "CommSys_ConnectedCount",
+            "bytes": 30,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "VarsFlags_CheckFlag",
+            "bytes": 42,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FieldSystem_CreateTask",
+            "bytes": 32,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "NewEncounter",
+            "bytes": 36,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "NewWildEncounter",
+            "bytes": 40,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FieldTask_WildEncounter",
+            "bytes": 404,
+            "call_sites": 33,
+            "data_relocations": [
+              {
+                "symbol": "FieldTask_BlackOutFromBattle",
+                "bytes": 304,
+                "kind": "code",
+                "build": "0x2052b6c",
+                "target": "0x2052b2c"
+              }
+            ]
+          },
+          {
+            "symbol": "FieldTask_SafariEncounter",
+            "bytes": 408,
+            "call_sites": 31,
+            "data_relocations": []
+          },
+          {
+            "symbol": "EncEffects_CutInEffect",
+            "bytes": 16,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
+            "symbol": "EncEffects_BGM",
+            "bytes": 16,
             "call_sites": 2,
             "data_relocations": []
           },
@@ -798,6 +2010,12 @@
             "symbol": "FieldBattleDTO_CopyPlayerInfoToTrainerData",
             "bytes": 60,
             "call_sites": 3,
+            "data_relocations": []
+          },
+          {
+            "symbol": "FieldTask_BlackOutFromBattle",
+            "bytes": 304,
+            "call_sites": 24,
             "data_relocations": []
           },
           {
@@ -873,6 +2091,32 @@
             "data_relocations": []
           },
           {
+            "symbol": "CheckFlag",
+            "bytes": 8,
+            "call_sites": 0,
+            "data_relocations": [
+              {
+                "symbol": "VarsFlags_CheckFlag",
+                "bytes": 42,
+                "kind": "code",
+                "build": "0x2050830",
+                "target": "0x20507f0"
+              }
+            ]
+          },
+          {
+            "symbol": "TryGetVarValue",
+            "bytes": 18,
+            "call_sites": 1,
+            "data_relocations": []
+          },
+          {
+            "symbol": "CaptureAttempt_New",
+            "bytes": 24,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
             "symbol": "CaptureAttempt_Free",
             "bytes": 8,
             "call_sites": 0,
@@ -927,6 +2171,12 @@
             "data_relocations": []
           },
           {
+            "symbol": "BoxPokemon_GetNature",
+            "bytes": 38,
+            "call_sites": 4,
+            "data_relocations": []
+          },
+          {
             "symbol": "SpeciesData_GetGenderOf",
             "bytes": 58,
             "call_sites": 1,
@@ -969,14 +2219,32 @@
             "data_relocations": []
           },
           {
+            "symbol": "Party_New",
+            "bytes": 20,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
             "symbol": "Party_GetCurrentCount",
             "bytes": 4,
             "call_sites": 0,
             "data_relocations": []
           },
           {
+            "symbol": "Bag_New",
+            "bytes": 24,
+            "call_sites": 2,
+            "data_relocations": []
+          },
+          {
             "symbol": "OS_GetProcMode",
             "bytes": 12,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "MIi_CpuClear32",
+            "bytes": 28,
             "call_sites": 0,
             "data_relocations": []
           },
@@ -993,10 +2261,17 @@
             "data_relocations": []
           }
         ],
-        "nested_call_sites": 146,
-        "distinct_nested_targets": 92,
+        "nested_call_sites": 263,
+        "distinct_nested_targets": 160,
         "target_mapping_conflicts": [],
         "unmatched_targets": [
+          {
+            "build": "0x201384c",
+            "target": "0x201384c",
+            "symbols": [
+              "GetCurrentDateTime"
+            ]
+          },
           {
             "build": "0x2013880",
             "target": "0x2013880",
@@ -1009,6 +2284,27 @@
             "target": "0x2018144",
             "symbols": [
               "Heap_Alloc"
+            ]
+          },
+          {
+            "build": "0x2035e38",
+            "target": "0x2035e38",
+            "symbols": [
+              "CommSys_IsInitialized"
+            ]
+          },
+          {
+            "build": "0x203608c",
+            "target": "0x203608c",
+            "symbols": [
+              "CommSys_CurNetId"
+            ]
+          },
+          {
+            "build": "0x20362f4",
+            "target": "0x20362f4",
+            "symbols": [
+              "sub_020362F4"
             ]
           },
           {
@@ -1034,7 +2330,7 @@
           }
         ]
       },
-      "scope": "Internal callees are compared within wild_encounters.c. LCRNG_Next is compared with its verified seed relocation. ARM9 comparisons use ELF ARM/Thumb/data boundaries, mask decoded call displacements and verify relocated data references against complete referenced objects. Two external layers are compared. Deeper callees and full behavior remain unverified.",
+      "scope": "Internal callees are compared within wild_encounters.c. LCRNG_Next is compared with its verified seed relocation. ARM9 comparisons use ELF ARM/Thumb/data boundaries, mask decoded call displacements and verify relocated data references against complete referenced objects. Full runtime behavior remains unverified.",
       "tool": "tools/renegade/verify_encounter_call_graph.py"
     },
     "overlay_patch_counterparts": {

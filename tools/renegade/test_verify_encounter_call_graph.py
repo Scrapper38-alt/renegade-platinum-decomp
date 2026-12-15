@@ -3,11 +3,55 @@ import unittest
 from unittest.mock import patch
 
 from verify_encounter_call_graph import (
-    compare_data_literals, compare_external_arm9, compare_rng_routine, compare_unown_tables,
+    compare_data_literals, compare_external_arm9, compare_rng_routine, compare_transitive_arm9,
+    compare_unown_tables,
 )
 
 
 class EncounterCallGraphTest(unittest.TestCase):
+    def test_code_pointer_checks_state_and_referenced_instructions(self):
+        a, b = bytearray(32), bytearray(32)
+        a[16:18] = b[20:22] = bytes.fromhex("7047")
+        x, y = struct.pack("<I", 0x1011), struct.pack("<I", 0x2015)
+        args = (0x1000, 0x2000, (0x1000, a), (0x2000, b), [], [(0x1000, "d"), (0x1010, "t")])
+        symbols = {0x1010: [(2, "callback")]}
+        equal, refs = compare_data_literals(x, y, *args, symbols)
+        self.assertTrue(equal)
+        self.assertEqual(refs[0]["kind"], "code")
+        self.assertFalse(compare_data_literals(x, struct.pack("<I", 0x2014), *args, symbols)[0])
+        b[20] = 0
+        self.assertFalse(compare_data_literals(x, y, *args, symbols)[0])
+
+    def test_transitive_walk_handles_cycles_and_conflicts(self):
+        def compare(_a, _b, _symbols, roots, _mappings, _data, _anchors):
+            address = next(iter(roots))
+            edges = {1: {2: {20}}, 2: {3: {30}}, 3: {1: {10}}}
+            return {"matched_bodies": [], "target_mapping_conflicts": []}, edges[address]
+
+        with patch("verify_encounter_call_graph.compare_mapped_external_arm9", side_effect=compare):
+            report = compare_transitive_arm9(None, None, [], {1: {10}}, [], [])
+        self.assertEqual(report["visited_targets"], 3)
+        self.assertEqual(report["mapping_conflicts"], [])
+
+        def conflict(a, b, symbols, roots, mappings, data, anchors):
+            report, edges = compare(a, b, symbols, roots, mappings, data, anchors)
+            if 1 in edges:
+                edges[1] = {11}
+            return report, edges
+
+        with patch("verify_encounter_call_graph.compare_mapped_external_arm9", side_effect=conflict):
+            report = compare_transitive_arm9(None, None, [], {1: {10}}, [], [])
+        self.assertEqual(report["mapping_conflicts"], [{"build": "0x1", "targets": ["0xa", "0xb"]}])
+
+    def test_state_anchor_requires_both_addresses(self):
+        x, y = struct.pack("<I", 0x1234), struct.pack("<I", 0x5678)
+        args = (0x1000, 0x2000, (0, b""), (0, b""), [], [(0x1000, "d")])
+        equal, refs = compare_data_literals(x, y, *args, state_anchors={0x1234: (0x5678, "state")})
+        self.assertTrue(equal)
+        self.assertEqual(refs, [{"symbol": "state", "kind": "state_anchor"}])
+        self.assertFalse(compare_data_literals(
+            x, y, *args, state_anchors={0x1234: (0x5679, "state")})[0])
+
     def test_data_literal_requires_matching_referenced_object(self):
         a = bytearray(32)
         b = bytearray(32)

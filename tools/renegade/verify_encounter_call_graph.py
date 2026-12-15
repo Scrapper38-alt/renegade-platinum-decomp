@@ -10,7 +10,7 @@ import subprocess
 
 from audit_engine_patches import read_overlays
 from compare_startup_rng import rng_addresses
-from elf_code_compare import is_data_range, main_mapping_symbols, normalize_mapped_calls
+from elf_code_compare import is_data_range, main_mapping_symbols, mapping_mode, normalize_mapped_calls
 from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_call_targets
 
 
@@ -66,6 +66,37 @@ def compare_rng_routine(build_arm9, target_arm9, build_address, target_address):
         raise ValueError("LCRNG_Next instructions differ")
 
 
+def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_rng_address):
+    """Resolve the RNG state and gSystem from the matching InitRNG routine."""
+    init = [(a, s) for a, s, n in symbols if n == "InitRNG"]
+    named = {n: [(a, s) for a, s, symbol in symbols if symbol == n]
+             for n in ("gSystem", "sLCRNGState")}
+    if len(init) != 1 or init[0][1] != 68 or any(len(v) != 1 for v in named.values()):
+        raise ValueError("Missing or ambiguous RNG state symbols")
+    (base, image), (other_base, other_image) = build_arm9, target_arm9
+    address = init[0][0]
+    a = address - base
+    left, right = image[a:a + 68], other_image[0x1028:0x1028 + 68]
+    if a < 0 or len(left) != 68 or len(right) != 68 or normalize_thumb_calls(left[:-4]) != normalize_thumb_calls(right[:-4]):
+        raise ValueError("InitRNG instructions differ")
+    build_rng, target_rng = rng_addresses(image, base), rng_addresses(other_image, other_base)
+    system = struct.unpack_from("<I", left, 64)[0]
+    other_system = struct.unpack_from("<I", right, 64)[0]
+    if (system != named["gSystem"][0][0] or system + 0x2c != build_rng["vblank"]
+            or other_system + 0x2c != target_rng["vblank"]
+            or named["sLCRNGState"][0][0] != build_rng["rng"]):
+        raise ValueError("Unexpected InitRNG state references")
+    # LCRNG_Next loads the structure base and reads the seed at offset 4.
+    for (image_base, image_data), routine, seed in (
+            (build_arm9, rng_address, build_rng["rng"]),
+            (target_arm9, other_rng_address, target_rng["rng"])):
+        if struct.unpack_from("<I", image_data, routine - image_base + 24)[0] + 4 != seed:
+            raise ValueError("Unexpected LCRNG state base")
+    return {system: (other_system, "gSystem"),
+            build_rng["rng"]: (target_rng["rng"], "sLCRNGState"),
+            build_rng["rng"] - 4: (target_rng["rng"] - 4, "LCRNG state base")}
+
+
 def compare_external_arm9(build_arm9, target_arm9, symbols, external):
     """Find byte-identical ARM9 function bodies at paired call destinations.
 
@@ -89,7 +120,8 @@ def compare_external_arm9(build_arm9, target_arm9, symbols, external):
     return matches
 
 
-def compare_data_literals(x, y, address, destination, build_arm9, target_arm9, data_symbols, mappings):
+def compare_data_literals(x, y, address, destination, build_arm9, target_arm9, data_symbols, mappings,
+                          code_symbols=None, pointer_path=frozenset(), state_anchors=None):
     """Resolve differing data pointers only when the entire referenced object matches."""
     (base, image), (other_base, other_image) = build_arm9, target_arm9
     left, right = bytearray(x), bytearray(y)
@@ -101,6 +133,10 @@ def compare_data_literals(x, y, address, destination, build_arm9, target_arm9, d
             continue
         pointer = struct.unpack_from("<I", left, offset)[0]
         other = struct.unpack_from("<I", right, offset)[0]
+        if state_anchors and pointer in state_anchors and state_anchors[pointer][0] == other:
+            references.append({"symbol": state_anchors[pointer][1], "kind": "state_anchor"})
+            left[offset:offset + 4] = right[offset:offset + 4] = bytes(4)
+            continue
         for start, size, name in data_symbols:
             if not start <= pointer < start + size:
                 continue
@@ -111,10 +147,36 @@ def compare_data_literals(x, y, address, destination, build_arm9, target_arm9, d
                 references.append({"symbol": name, "bytes": size, "offset": pointer - start})
                 left[offset:offset + 4] = right[offset:offset + 4] = bytes(4)
                 break
+        else:
+            if not code_symbols or (pointer & 1) != (other & 1):
+                continue
+            start, other_start = pointer & ~1, other & ~1
+            mode = mapping_mode(mappings, start)
+            if (mode == "t" and not pointer & 1) or (mode == "a" and pointer & 1) or mode not in ("a", "t"):
+                continue
+            for size, name in code_symbols.get(start, ()):
+                pair = (start, other_start)
+                if pair in pointer_path:
+                    continue
+                a, b = start - base, other_start - other_base
+                if not (size > 0 and 0 <= a <= len(image) - size and 0 <= b <= len(other_image) - size):
+                    continue
+                code_a, calls_a = normalize_mapped_calls(image[a:a + size], start, start, mappings)
+                code_b, calls_b = normalize_mapped_calls(other_image[b:b + size], other_start, start, mappings)
+                equal, nested_refs = compare_data_literals(
+                    code_a, code_b, start, other_start, build_arm9, target_arm9, data_symbols,
+                    mappings, code_symbols, pointer_path | {pair}, state_anchors)
+                if equal and [p for p, _ in calls_a] == [p for p, _ in calls_b]:
+                    references.append({"symbol": name, "bytes": size, "kind": "code",
+                                       "build": hex(start), "target": hex(other_start)})
+                    references.extend(nested_refs)
+                    left[offset:offset + 4] = right[offset:offset + 4] = bytes(4)
+                    break
     return (left == right, references)
 
 
-def compare_mapped_external_arm9(build_arm9, target_arm9, symbols, external, mappings, data_symbols=()):
+def compare_mapped_external_arm9(build_arm9, target_arm9, symbols, external, mappings, data_symbols=(),
+                                 state_anchors=None):
     """Compare bodies using ELF code/data boundaries and collect nested call pairs."""
     (base, image), (other_base, other_image) = build_arm9, target_arm9
     by_address = defaultdict(list)
@@ -136,7 +198,8 @@ def compare_mapped_external_arm9(build_arm9, target_arm9, symbols, external, map
             references = []
             if x != y and data_symbols:
                 equal, references = compare_data_literals(
-                    x, y, address, destination, build_arm9, target_arm9, data_symbols, mappings)
+                    x, y, address, destination, build_arm9, target_arm9, data_symbols, mappings, by_address,
+                    state_anchors=state_anchors)
                 if not equal:
                     continue
             elif x != y:
@@ -148,6 +211,9 @@ def compare_mapped_external_arm9(build_arm9, target_arm9, symbols, external, map
             found = True
             for (_, left), (_, right) in zip(left_calls, right_calls):
                 pairs[left].add(right)
+            for reference in references:
+                if reference.get("kind") == "code":
+                    pairs[int(reference["build"], 16)].add(int(reference["target"], 16))
             break
         if not found:
             unmatched.append({"build": hex(address), "target": hex(destination),
@@ -161,7 +227,34 @@ def compare_mapped_external_arm9(build_arm9, target_arm9, symbols, external, map
     return report, pairs
 
 
-def verify(build_path, target_path, elf, obj, nm):
+def compare_transitive_arm9(build_arm9, target_arm9, symbols, roots, mappings, data_symbols, state_anchors=None):
+    """Follow matched ARM9 bodies until no new unambiguous call pairs remain."""
+    known = {address: next(iter(targets)) for address, targets in roots.items()}
+    frontier = {address: {target} for address, target in known.items()}
+    visited = set()
+    layers, conflicts = [], []
+    while frontier:
+        visited.update(frontier)
+        report, calls = compare_mapped_external_arm9(
+            build_arm9, target_arm9, symbols, frontier, mappings, data_symbols, state_anchors)
+        layers.append({"targets": len(frontier), **report})
+        following = {}
+        for address, destinations in sorted(calls.items()):
+            combined = destinations | ({known[address]} if address in known else set())
+            if len(combined) != 1:
+                conflicts.append({"build": hex(address), "targets": [hex(x) for x in sorted(combined)]})
+                continue
+            destination = next(iter(combined))
+            known[address] = destination
+            if address not in visited:
+                following[address] = {destination}
+        frontier = following
+    return {"visited_targets": len(visited), "layers": layers, "mapping_conflicts": conflicts,
+            "scope": "Only matched ARM9 bodies contribute further calls. Unmatched and conflicting "
+                     "targets are not followed. Call-target consistency does not prove runtime behavior."}
+
+
+def verify(build_path, target_path, elf, obj, nm, transitive=False):
     build = read_overlays(build_path)[6]
     target = read_overlays(target_path)[6]
     object_symbols = {name: size for _, size, name in text_symbols(nm, obj)}
@@ -232,26 +325,29 @@ def verify(build_path, target_path, elf, obj, nm):
         raise ValueError("Missing or ambiguous LCRNG_Next call target")
     rng_address = rng_symbols[0][0]
     build_arm9, target_arm9 = arm9_image(build_path), arm9_image(target_path)
-    compare_rng_routine(build_arm9, target_arm9, rng_address, next(iter(external[rng_address])))
+    other_rng_address = next(iter(external[rng_address]))
+    compare_rng_routine(build_arm9, target_arm9, rng_address, other_rng_address)
     exact_external = compare_external_arm9(build_arm9, target_arm9, symbols, external)
     mappings = main_mapping_symbols(elf)
+    state_anchors = verified_state_anchors(
+        build_arm9, target_arm9, symbols, rng_address, other_rng_address)
     data_symbols = [(a, s, n) for a, s, n in text_symbols(nm, elf, clear_thumb=False)
                     if s >= 4 and is_data_range(mappings, a, s)]
     mapped_external, nested = compare_mapped_external_arm9(
-        build_arm9, target_arm9, symbols, external, mappings, data_symbols)
+        build_arm9, target_arm9, symbols, external, mappings, data_symbols, state_anchors)
     if mapped_external["target_mapping_conflicts"]:
         raise ValueError("Conflicting nested ARM9 call targets")
     new_targets = {a: destinations for a, destinations in nested.items() if a not in external}
     if any(len(destinations) != 1 for destinations in new_targets.values()):
         raise ValueError("Ambiguous nested ARM9 call target")
     second_layer, deeper = compare_mapped_external_arm9(
-        build_arm9, target_arm9, symbols, new_targets, mappings, data_symbols)
+        build_arm9, target_arm9, symbols, new_targets, mappings, data_symbols, state_anchors)
     if second_layer["target_mapping_conflicts"]:
         raise ValueError("Conflicting second-layer ARM9 call targets")
     for address, destinations in deeper.items():
         if len(destinations | nested.get(address, set()) | external.get(address, set())) > 1:
             raise ValueError(f"Conflicting cross-layer target at {address:#x}")
-    return {"root_functions": len(ROOTS), "matched_functions": len(seen),
+    result = {"root_functions": len(ROOTS), "matched_functions": len(seen),
             "internal_call_sites": internal_calls, "external_call_sites": external_calls,
             "distinct_external_targets": len(external), "relocated_literals": relocated_literals,
             "unown_table": table_report, "rng_routine_bytes": 36,
@@ -262,8 +358,12 @@ def verify(build_path, target_path, elf, obj, nm):
             "scope": "Internal callees are compared within wild_encounters.c. LCRNG_Next is "
                      "compared with its verified seed relocation. ARM9 comparisons use ELF "
                      "ARM/Thumb/data boundaries, mask decoded call displacements and verify "
-                     "relocated data references against complete referenced objects. Two external "
-                     "layers are compared. Deeper callees and full behavior remain unverified."}
+                     "relocated data references against complete referenced objects. "
+                     "Full runtime behavior remains unverified."}
+    if transitive:
+        result["transitive_arm9"] = compare_transitive_arm9(
+            build_arm9, target_arm9, symbols, external, mappings, data_symbols, state_anchors)
+    return result
 
 
 def main():
@@ -271,8 +371,9 @@ def main():
     for name in ("built", "target", "elf", "object"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--nm", default="arm-none-eabi-nm")
+    parser.add_argument("--transitive", action="store_true", help="follow all matched ARM9 callees")
     args = parser.parse_args()
-    print(json.dumps(verify(args.built, args.target, args.elf, args.object, args.nm), indent=2))
+    print(json.dumps(verify(args.built, args.target, args.elf, args.object, args.nm, args.transitive), indent=2))
 
 
 if __name__ == "__main__":

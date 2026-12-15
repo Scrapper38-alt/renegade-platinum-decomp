@@ -2604,3 +2604,17 @@ Die ROM blieb unverändert. Ein GTS-Lauf mit einer Online-Suche wurde nicht ausg
 Der Audit prüft jetzt die Übergabe der Art-ID 133 an den jeweiligen Sprite- und Ruf-Aufruf. In der Referenz wird die ID über PC-relative Thumb-Ladevorgänge gelesen. Der Build lädt sie als unmittelbaren Wert in dasselbe Argumentregister. Beide Stellen enthalten danach einen direkten Aufruf.
 
 **55/55 ausgewählte Engine-Kontrollen (100 %)** und **19/19 Werkzeugtests** bestehen. Die ROM blieb unverändert. Die vollständige Einleitung mit allen Animationen wurde in diesem Schritt nicht erneut ausgeführt. Eine Gesamtumsetzungsquote bleibt offen.
+
+## Youngster Logan auf Route 202 (2026-12-15)
+
+Ein gezielter melonDS-Test erreichte die Sichtlinie von Youngster Logan auf Route 202. Der Trainer erkannte den Spieler, ging auf ihn zu und startete den Kampf. Mit einem vorbereiteten Level-30-Chelast wurde der Kampf in Build und Referenz gewonnen. Nach der Rückkehr ins Feld wurde in beiden Versionen gespeichert.
+
+Beide Spielstände enthalten das gesetzte Besiegt-Flag 1362 für Trainer-ID 2. Die Position lautet Route 202, x 185, z 809. Chelast hat in beiden Spielständen 22.077 Erfahrungspunkte. **9/9 geprüfte Spielstand-Kategorien (100 %)** stimmen überein.
+
+Die Testkopie wurde über den Sonderziel-Ladepfad erstellt, damit das Spiel die Kartenobjekte regulär erzeugt. Das Level wurde für diesen Test erhöht. Der Test belegt den Ablauf mit diesem vorbereiteten Spielstand. Ein natürlicher Durchlauf ab Spielbeginn und alle anderen Trainer bleiben offen.
+
+`make_trainer_test_fixture.py` erzeugt die Testkopie und die Eingaben. Beispiel mit einem lokalen US-Platinum-Spielstand mit Chelast und Absorber an erster Teamposition
+
+`python3 tools/renegade/make_trainer_test_fixture.py quelle.sav test.sav inputs.json --save-inputs`
+
+Die Ausgabedateien dürfen noch nicht existieren. Die Eingaben wurden mit der Echtzeituhr und dem Standard-Renderer von melonDS DS ausgeführt. Die Testkopie und die Emulatorausgaben bleiben lokal. Die ROM blieb unverändert. Die Gesamtumsetzungsquote bleibt offen.

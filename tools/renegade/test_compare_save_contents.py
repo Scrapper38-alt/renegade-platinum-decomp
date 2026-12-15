@@ -8,6 +8,7 @@ from compare_save_contents import (
 )
 from check_save_blocks import SIGNATURE
 from make_box_save_fixture import make_fixture
+from make_trainer_test_fixture import level_turtwig_for_test, save_inputs
 
 
 def make_box(personality):
@@ -85,6 +86,15 @@ class SaveContentsTests(unittest.TestCase):
         self.assertEqual(inspect_contents(fixture)["pc_boxes"]["2:2"]["species"], 387)
         with self.assertRaises(ValueError):
             make_fixture(fixture, box=2, slot=2)
+
+    def test_trainer_fixture_levels_turtwig_and_preserves_moves(self):
+        mon = make_box(14 << 13) + crypt_words(bytes(0x64), 14 << 13)
+        raised = decode_party_mon(level_turtwig_for_test(mon))
+        self.assertEqual((raised["species"], raised["level"], raised["experience"]),
+                         (387, 30, 21760))
+        self.assertEqual(raised["moves"], [33, 110, 71, 0])
+        self.assertEqual(raised["hp"], raised["max_hp"])
+        self.assertEqual(save_inputs()[-1]["start"], 34700)
 
 
 if __name__ == "__main__":

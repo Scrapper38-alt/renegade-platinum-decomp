@@ -6478,5 +6478,19 @@
     "species": 133,
     "rom_changed": false,
     "report": ".toolchain/tmp/engine-intro-arguments.json"
+  },
+  "latest_route202_trainer_runtime": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "trainer_id": 2,
+    "defeat_flag": 1362,
+    "won_in_both": true,
+    "flag_set_in_both": true,
+    "save_categories_matched": 9,
+    "save_categories_compared": 9,
+    "fixture_level": 30,
+    "natural_playthrough": false,
+    "fixture_sha256": "3a5439174d947f21e0315e15e70a082a0ab69a9c69d0626693e75fe2f384c7b5",
+    "rom_changed": false
   }
 }

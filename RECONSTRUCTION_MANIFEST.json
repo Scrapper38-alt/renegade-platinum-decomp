@@ -2,6 +2,14 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "damage_calculation": {
+      "function": "BattleSystem_CalcMoveDamage",
+      "matched_bytes": 3128,
+      "matched_table_bytes": 122,
+      "call_sites": 112,
+      "obedience_call_sites": 23,
+      "scope": "Normalized instructions, full referenced tables and call correspondence. Nested behavior remains unverified."
+    },
     "type_chart_arm9_helpers": {
       "arm9_helpers": 3,
       "matched_bytes": 164,

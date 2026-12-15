@@ -157,6 +157,52 @@ def verify(clean_path, target_path, build_path, elf, nm):
     target_obedience = target[16][3][0x12ffc:0x12ffc + len(obedience)]
     require(len(obedience) == 796 and normalize_thumb_calls(obedience) == normalize_thumb_calls(target_obedience)
             and obedience[0x94:0x96] == bytes.fromhex("0028"), "obedience")
+    obedience_address = symbol_record("BattleControllerPlayer_CheckObedience")[0]
+    obedience_calls = dict(thumb_call_targets(obedience, obedience_address))
+    target_obedience_calls = dict(thumb_call_targets(target_obedience, target[16][0] + 0x12ffc))
+    require(obedience_calls.keys() == target_obedience_calls.keys(), "obedience call sites")
+    obedience_pairs = {}
+    for pos, destination in obedience_calls.items():
+        other = target_obedience_calls[pos]
+        require(destination not in obedience_pairs or obedience_pairs[destination] == other,
+                "obedience call correspondence")
+        obedience_pairs[destination] = other
+    damage_address, damage = symbol(16, "BattleSystem_CalcMoveDamage")
+    require(damage_address in obedience_pairs, "obedience damage target")
+    target_damage_address = obedience_pairs[damage_address]
+    damage_offset = target_damage_address - target[16][0]
+    require(damage_offset >= 0 and damage_offset + len(damage) <= len(target[16][3]), "damage range")
+    left = bytearray(damage)
+    right = bytearray(target[16][3][damage_offset:damage_offset + len(damage)])
+    damage_tables = {}
+    for name in ("sTypeBoostingItems", "sPunchingMoves", "sStatStageBoosts"):
+        table_address, table = symbol(16, name)
+        damage_tables[name] = (table_address, table)
+    relocated_tables = {}
+    for i in range((-damage_address) % 4, len(damage) - 3, 4):
+        p, q = struct.unpack_from("<I", left, i)[0], struct.unpack_from("<I", right, i)[0]
+        for name, (start, data) in damage_tables.items():
+            if not start <= p < start + len(data):
+                continue
+            other_start = q - (p - start)
+            other_offset = other_start - target[16][0]
+            require(other_offset >= 0 and data == target[16][3][other_offset:other_offset + len(data)],
+                    "damage table " + name)
+            require(name not in relocated_tables or relocated_tables[name] == other_start,
+                    "damage table correspondence " + name)
+            relocated_tables[name] = other_start
+            left[i:i + 4] = right[i:i + 4] = bytes(4)
+            break
+    require(relocated_tables.keys() == damage_tables.keys() and normalize_thumb_calls(left) == normalize_thumb_calls(right),
+            "damage calculation instructions")
+    damage_calls = dict(thumb_call_targets(left, damage_address))
+    target_damage_calls = dict(thumb_call_targets(right, target_damage_address))
+    require(damage_calls.keys() == target_damage_calls.keys(), "damage call sites")
+    damage_pairs = dict(obedience_pairs)
+    for pos, destination in damage_calls.items():
+        other = target_damage_calls[pos]
+        require(destination not in damage_pairs or damage_pairs[destination] == other, "damage call correspondence")
+        damage_pairs[destination] = other
     animations = symbol(21, "PokedexGraphics_GetAnimIDfromType")[1]
     require(pokedex_type_animations(animations) == pokedex_type_animations(target[21][3][0xe400:0xe478]),
             "Pokédex type animations")
@@ -253,6 +299,9 @@ def verify(clean_path, target_path, build_path, elf, nm):
     return {"changed_overlays": len(inventory["changed_payloads"]),
             "unchanged_overlay_payloads": inventory["unchanged_payloads"],
             "fairy_palette_bytes": len(palette), "type_chart_bytes": len(chart),
+            "obedience_call_sites": len(obedience_calls), "damage_calculation_bytes": len(damage),
+            "damage_call_sites": len(damage_calls),
+            "damage_table_bytes": sum(len(data) for _, data in damage_tables.values()),
             "type_multiplier_bytes": len(type_code), "type_multiplier_division_bytes": division_size,
             "type_chart_application_bytes": len(chart_use), "type_chart_application_calls": len(chart_calls),
             "type_chart_application_distinct_targets": len(call_pairs),

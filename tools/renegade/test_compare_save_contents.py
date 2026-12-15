@@ -7,6 +7,7 @@ from compare_save_contents import (
     inspect_contents, newer_counter,
 )
 from check_save_blocks import SIGNATURE
+from make_box_save_fixture import make_fixture
 
 
 def make_box(personality):
@@ -71,6 +72,19 @@ class SaveContentsTests(unittest.TestCase):
         contents = inspect_contents(data)
         self.assertEqual(contents["pc_boxes"]["2:2"]["species"], 387)
         self.assertEqual(len(contents["pc_boxes"]), 1)
+
+    def test_fixture_copies_party_without_changing_source(self):
+        normal = bytearray(0x2000)
+        struct.pack_into("<ii", normal, 0x98, 6, 1)
+        struct.pack_into("<I", normal, POKEDEX_OFFSET, 0xbeefcafe)
+        normal[0xa0:0xa0 + 0xec] = make_box(0) + crypt_words(bytes(0x64), 0)
+        empty_box = bytes(8) + crypt_words(bytes(128), 0)
+        data = make_block(normal, 0, 1) + make_block(bytes(4) + empty_box * 540, 1, 1)
+        fixture = make_fixture(data, box=2, slot=2)
+        self.assertEqual(inspect_contents(data)["pc_boxes"], {})
+        self.assertEqual(inspect_contents(fixture)["pc_boxes"]["2:2"]["species"], 387)
+        with self.assertRaises(ValueError):
+            make_fixture(fixture, box=2, slot=2)
 
 
 if __name__ == "__main__":

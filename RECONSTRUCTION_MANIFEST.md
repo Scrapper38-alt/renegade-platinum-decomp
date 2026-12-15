@@ -1679,3 +1679,11 @@ Aufruf mit zwei lokalen Rohspielständen
 Der Spielstandvergleich prüft nun zusätzlich Trainerinformationen mit Optionen und Münzen, die gespeicherte Spielerposition und die vollständigen Pokédex-Daten. Die Ausgabe nennt auch die gesehenen und gefangenen Arten. Nicht verwendete Bits oberhalb von 493 werden bei den Artenlisten ignoriert. Der vollständige Pokédex-Datenbereich wird weiterhin per SHA-256 verglichen.
 
 Bei den Zweiblatt-Spielständen stimmen in beiden Richtungen **9/9 geprüfte Kategorien (100 %)** überein. Der Pokédex enthält 5 gesehene und 1 gefangene Art. Die Position lautet Karten-ID 414, x 7, z 9. Die 540 PC-Plätze sind in diesen Spielständen leer. Weitere Spielstände mit belegten Boxen und späterem Storyfortschritt bleiben zu prüfen. Die ROM blieb unverändert und die Gesamtumsetzungsquote bleibt offen.
+
+## Spielstand mit belegtem PC-Platz (2026-12-15)
+
+`make_box_save_fixture.py` erstellt eine lokale Testkopie eines Spielstands und kopiert ein Team-Pokémon in einen freien PC-Platz. Die Prüfsumme des betroffenen Speicherblocks wird neu berechnet. Die Quelldatei bleibt unverändert. Die Ausgabe darf noch nicht existieren.
+
+Für den Test wurde Chelast aus dem Zweiblatt-Team zusätzlich auf Platz 1 in Box 1 abgelegt. Die Referenz lud die Testkopie und speicherte erneut. Anschließend lud der Build diesen Spielstand und speicherte ebenfalls. Die Zähler des normalen Speicherblocks stiegen jeweils. In beiden Schritten stimmen **9/9 geprüfte Kategorien (100 %)** einschließlich des belegten PC-Platzes überein. Der Zähler des Boxblocks blieb unverändert. Das erneute Schreiben des Boxblocks und die Anzeige des Pokémon im PC wurden nicht geprüft.
+
+Die Testkopie und Emulatorausgaben bleiben lokal unter `.toolchain/tmp`. Die ROM blieb unverändert. Die Gesamtumsetzungsquote ist weiterhin offen.

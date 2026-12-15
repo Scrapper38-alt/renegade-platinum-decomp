@@ -6447,15 +6447,17 @@
     "categories_matched_each_direction": 9,
     "categories_compared": 9,
     "party_members": 1,
-    "pc_occupied_slots": 0,
+    "pc_occupied_slots": 1,
     "pc_slots_checked": 540,
     "bag_entries": 5,
     "populated_pc_test": "synthetic",
-    "tool_tests_passed": 17,
+    "tool_tests_passed": 18,
     "pokedex_and_position_checked": true,
     "rom_changed": false,
     "pokedex_seen": 5,
     "pokedex_caught": 1,
-    "player_info_checked": true
+    "player_info_checked": true,
+    "pc_occupied_test": "diagnostic_fixture_loaded_and_normal_save_rewritten",
+    "pc_block_rewrite_verified": false
   }
 }

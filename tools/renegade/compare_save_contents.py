@@ -92,7 +92,7 @@ def newer_counter(a, b):
     return a > b
 
 
-def active_block(data, block_id):
+def active_block_info(data, block_id):
     candidates = [b for b in inspect_blocks(data) if b["block_id"] == block_id and b["crc_valid"]]
     if not candidates:
         raise ValueError(f"No valid save block {block_id}")
@@ -102,6 +102,11 @@ def active_block(data, block_id):
             or (block["save_counter"] == best["save_counter"]
                 and newer_counter(block["block_counter"], best["block_counter"]))):
             best = block
+    return best
+
+
+def active_block(data, block_id):
+    best = active_block_info(data, block_id)
     return data[best["start"]:best["footer"]]
 
 

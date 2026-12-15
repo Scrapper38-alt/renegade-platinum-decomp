@@ -2769,3 +2769,12 @@ Weibliches Snorunt entwickelte sich zu Froslass und männliches Kirlia zu Galagl
 Die Tests verwenden vorbereitete Team-Pokémon mit gesetztem Persönlichkeitswert für das jeweilige Geschlecht. Der Stein wurde aus dem Beutel benutzt. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.
 
 `python3 tools/renegade/make_dawn_evolution_fixture.py quelle.sav test.sav eingaben.json snorunt female` erzeugt eine Testkopie. `python3 tools/renegade/verify_dawn_evolution_saves.py test.sav build.sav referenz.sav snorunt female` prüft das Ergebnis. Die Werkzeuge unterstützen auch `kirlia` sowie `male`.
+
+
+## Freundschaftsschwelle bei Knospi (2026-12-15)
+
+Knospi wurde im vorbereiteten Logan-Kampf von Level 17 auf 18 gebracht. Bei anfänglich 217 Freundschaft stieg der Wert auf 219 und Knospi blieb unverändert. Bei anfänglich 218 stieg der Wert auf 220 und Knospi entwickelte sich zu Roselia. Beide ROMs zeigten in **2/2 Fällen (100 %)** das erwartete Ergebnis. Je Fall stimmen **9/9 Spielstand-Kategorien (100 %)** überein.
+
+Die Testkopien verwenden Knospi mit Surfer für den Kampf. Für andere Karten oder Freundschaftsboni kann der Zuwachs abweichen. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.
+
+`python3 tools/renegade/make_friendship_evolution_fixture.py quelle.sav test.sav eingaben.json 218` erzeugt die Testkopie. `python3 tools/renegade/verify_friendship_evolution_saves.py test.sav build.sav referenz.sav` prüft die beiden getesteten Schwellenfälle.

@@ -5835,5 +5835,32 @@
     "script_audit": ".toolchain/tmp/script-audit-floaroma-movement-order.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
+  },
+  "latest_contest_hall_lobby_batch": {
+    "name": "Reconstruct Contest Hall Lobby event scripts",
+    "date": "2026-12-15",
+    "source_file": "res/field/maps/contest_hall_lobby/scripts.s",
+    "script_archive_member": 119,
+    "target_member_bytes": 1684,
+    "rebuilt_member_bytes": 1716,
+    "differing_bytes": 189,
+    "member_payload_byte_identical": false,
+    "target_entry_offsets_match": true,
+    "behavior": "Added target Shiny Stone and Accessory rewards, gender-specific outfit dialogue, and Rich Boy/Fantina script flows.",
+    "script_archive_build": true,
+    "full_rom_build": false,
+    "remaining_mismatch": "Movement data order and payload length remain different from the target.",
+    "changed_narc_identity": {
+      "comparable_members": 6492,
+      "matched_members": 6457,
+      "mismatched_members": 35,
+      "percent": 99.46
+    },
+    "exact_changed_script_members": 180,
+    "comparable_changed_script_members": 215,
+    "exact_changed_script_percent": 83.72,
+    "script_audit": ".toolchain/tmp/script-audit-contest.json",
+    "runtime_tested": false,
+    "save_compatibility_tested": false
   }
 }

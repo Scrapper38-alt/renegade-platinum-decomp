@@ -2285,3 +2285,10 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Script-NARC-Build erfolgreich. Exakte geänderte Scripts: **180/215 (83,72 %)**; vergleichbare geänderte NARC-Payloads: **6.457/6.492 (99,46 %)**. Das sind scoped Payload-Bytequoten, keine Gesamtumsetzungsquote oder ROM-Gleichheit.
 - Der Voll-ROM-Build wurde ausgeführt, stoppt aber erneut in den unabhängigen C-Objekten `src_rtc.c` und `src_string_template.c`: `mwccarm` endet mit Fehlercode 287/SIGSYS. Laufzeit- und Speicherstandtests offen.
 - Audit: `.toolchain/tmp/script-audit-regi-expanded.json`; Buildlog: `/tmp/renegade-full-build-regi.log`.
+
+## Contest Hall Lobby: Story- und NPC-Abläufe ergänzt (2026-12-15)
+
+- Das erste Treffen bildet jetzt auch den Shiny-Stone-Gegenstand, das zusätzliche Accessory, die Outfit-Dialoge nach Spielergeschlecht und die Rich-Boy-/Fantina-Scriptpfade ab. Die ScriptEntry-Offsets aller elf Einträge stimmen mit dem Referenzmember überein.
+- Member 119 ist noch nicht bytegenau: Referenz 1.684 Byte, Build 1.716 Byte, 189 abweichende Bytes; die Abweichungen liegen überwiegend in Reihenfolge, Adressen und Umfang der Bewegungsdaten. Der Script-NARC-Build gelingt.
+- Die byteidentische Abdeckung bleibt **180/215 geänderte Scripts (83,72 %)** und **6.457/6.492 vergleichbare geänderte NARC-Payloads (99,46 %)**. Diese Werte messen Byteidentität der geprüften Payloads, keine globale Umsetzungsquote.
+- ROM-Vollbuild, Laufzeit- und Speicherstandtests wurden in diesem Batch nicht ausgeführt. Audit: `.toolchain/tmp/script-audit-contest.json`; Disassemblierungen: `.toolchain/tmp/contest-hall-lobby-target.txt` und `.toolchain/tmp/contest-hall-lobby-built.txt`.

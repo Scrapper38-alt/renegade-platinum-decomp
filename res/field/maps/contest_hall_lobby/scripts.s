@@ -35,6 +35,10 @@ ContestHallLobby_OnFrame_FirstEntry:
     BufferPlayerName 0
     Message ContestHallLobby_Text_NeverSpokenAboutContests
     Message ContestHallLobby_Text_ThankYouForEarlier
+    SetVar VAR_0x8004, ITEM_SHINY_STONE
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    Message ContestHallLobby_Text_Imported_025
     SetVar VAR_0x8004, ACCESSORY_GLITTER_POWDER
     SetVar VAR_0x8005, 1
     CallCommonScript CommonScript_ObtainAccessory
@@ -59,17 +63,188 @@ ContestHallLobby_OnFrame_FirstEntry:
     GetPlayerGender VAR_RESULT
     GoToIfEq VAR_RESULT, GENDER_MALE, ContestHallLobby_PlayerObtainedATuxedo
     GoTo ContestHallLobby_PlayerObtainedADress
+ContestHallLobby_UnusedFrame0:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    ContestPhotoHasData 0, VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, ContestHallLobby_ItsAPhotoFrame
+    FadeScreenOut
+    WaitFadeScreen
+    ScrCmd_0A8 0, VAR_RESULT
+    ReturnToField
+    FadeScreenIn
+    WaitFadeScreen
+    ReleaseAll
+    End
+
+ContestHallLobby_Frame0:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    ContestPhotoHasData 0, VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, ContestHallLobby_ItsAPhotoFrame
+    FadeScreenOut
+    WaitFadeScreen
+    ScrCmd_0A8 0, VAR_RESULT
+    ReturnToField
+    FadeScreenIn
+    WaitFadeScreen
+    ReleaseAll
+    End
+
+ContestHallLobby_Frame1:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    ContestPhotoHasData 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, ContestHallLobby_ItsAPhotoFrame
+    FadeScreenOut
+    WaitFadeScreen
+    ScrCmd_0A8 1, VAR_RESULT
+    ReturnToField
+    FadeScreenIn
+    WaitFadeScreen
+    ReleaseAll
+    End
+
+ContestHallLobby_Frame2:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    ContestPhotoHasData 2, VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, ContestHallLobby_ItsAPhotoFrame
+    FadeScreenOut
+    WaitFadeScreen
+    ScrCmd_0A8 2, VAR_RESULT
+    ReturnToField
+    FadeScreenIn
+    WaitFadeScreen
+    ReleaseAll
+    End
+
+ContestHallLobby_Frame3:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    ContestPhotoHasData 3, VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, ContestHallLobby_ItsAPhotoFrame
+    FadeScreenOut
+    WaitFadeScreen
+    ScrCmd_0A8 3, VAR_RESULT
+    ReturnToField
+    FadeScreenIn
+    WaitFadeScreen
+    ReleaseAll
+    End
+
+ContestHallLobby_Frame4:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    ContestPhotoHasData 4, VAR_RESULT
+    GoToIfEq VAR_RESULT, 0, ContestHallLobby_ItsAPhotoFrame
+    FadeScreenOut
+    WaitFadeScreen
+    ScrCmd_0A8 4, VAR_RESULT
+    ReturnToField
+    FadeScreenIn
+    WaitFadeScreen
+    ReleaseAll
+    End
+
+ContestHallLobby_AceTrainerF:
+    NPCMessage ContestHallLobby_Text_APokemonFedPoffinsDoesBetter
+    End
+
+ContestHallLobby_Clown:
+    NPCMessage ContestHallLobby_Text_ContestHasParts
+    End
+
+ContestHallLobby_SchoolKidF:
+    NPCMessage ContestHallLobby_Text_PhotosOfWinners
+    End
+
+ContestHallLobby_RichBoy:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfUnset FLAG_TALKED_TO_CONTEST_HALL_LOBBY_RICH_BOY, ContestHallLobby_RichBoyFirstInteraction
+    GoToIfUnset FLAG_RECEIVED_CONTEST_HALL_LOBBY_MILD_POFFIN, ContestHallLobby_HasNotReceivedPoffinYet
+    Message ContestHallLobby_Text_TakesPracticeToWin
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+ContestHallLobby_Fantina:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    WaitTime 30, VAR_RESULT
+    GetPlayerDir VAR_RESULT
+    GoToIfEq VAR_RESULT, DIR_NORTH, ContestHallLobby_FantinaSpinNorth
+    GoToIfEq VAR_RESULT, DIR_SOUTH, ContestHallLobby_FantinaSpinSouth
+    GoToIfEq VAR_RESULT, DIR_WEST, ContestHallLobby_FantinaSpinWest
+    GoToIfEq VAR_RESULT, DIR_EAST, ContestHallLobby_FantinaSpinEast
     End
 
 ContestHallLobby_PlayerObtainedATuxedo:
     Message ContestHallLobby_Text_PlayerObtainedATuxedo
     GoTo ContestHallLobby_MomLeave
-    End
 
 ContestHallLobby_PlayerObtainedADress:
     Message ContestHallLobby_Text_PlayerObtainedADress
     GoTo ContestHallLobby_MomLeave
+
+ContestHallLobby_ItsAPhotoFrame:
+    Message ContestHallLobby_Text_ItsAPhotoFrame
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
+
+ContestHallLobby_RichBoyFirstInteraction:
+    SetFlag FLAG_TALKED_TO_CONTEST_HALL_LOBBY_RICH_BOY
+    CheckItem ITEM_POFFIN_CASE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ContestHallLobby_IDontSeeAPoffinCase
+    Message ContestHallLobby_Text_YupYouHaveAPoffinCase
+    CheckHasEmptyPoffinCaseSlot VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ContestHallLobby_IllGiveItAnotherTime
+    Call ContestHallLobby_GiveMildPoffin
+    SetFlag FLAG_RECEIVED_CONTEST_HALL_LOBBY_MILD_POFFIN
+    Message ContestHallLobby_Text_FeedThatPoffinToAPokemon
+    CloseMessage
+    Call ContestHallLobby_RichBoyWalkAwayFromCounter
+    ReleaseAll
+    End
+
+ContestHallLobby_HasNotReceivedPoffinYet:
+    CheckItem ITEM_POFFIN_CASE, 1, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ContestHallLobby_TakesPracticeToWin
+    Message ContestHallLobby_Text_YupYouHaveAPoffinCase
+    CheckHasEmptyPoffinCaseSlot VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, ContestHallLobby_PoffinCaseIsFull
+    Call ContestHallLobby_GiveMildPoffin
+    SetFlag FLAG_RECEIVED_CONTEST_HALL_LOBBY_MILD_POFFIN
+    Message ContestHallLobby_Text_FeedThatPoffinToAPokemon2
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+ContestHallLobby_FantinaSpinNorth:
+    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaSpinNorth
+    WaitMovement
+    GoTo ContestHallLobby_FantinaLeave
+
+ContestHallLobby_FantinaSpinSouth:
+    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaSpinSouth
+    WaitMovement
+    GoTo ContestHallLobby_FantinaLeave
+
+ContestHallLobby_FantinaSpinWest:
+    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaSpinWest
+    WaitMovement
+    GoTo ContestHallLobby_FantinaLeave
+
+ContestHallLobby_FantinaSpinEast:
+    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaSpinEast
+    WaitMovement
+    GoTo ContestHallLobby_FantinaLeave
 
 ContestHallLobby_MomLeave:
     WaitFanfare
@@ -83,6 +258,96 @@ ContestHallLobby_MomLeave:
     RemoveObject LOCALID_MOM
     WaitSE SEQ_SE_DP_KAIDAN2_sseq
     SetFlag FLAG_CONTEST_HALL_VISITED
+    ReleaseAll
+    End
+
+ContestHallLobby_IDontSeeAPoffinCase:
+    Message ContestHallLobby_Text_IDontSeeAPoffinCase
+    CloseMessage
+    Call ContestHallLobby_RichBoyWalkAwayFromCounter
+    ReleaseAll
+    End
+
+ContestHallLobby_IllGiveItAnotherTime:
+    Message ContestHallLobby_Text_IllGiveItAnotherTime
+    CloseMessage
+    Call ContestHallLobby_RichBoyWalkAwayFromCounter
+    ReleaseAll
+    End
+
+ContestHallLobby_GiveMildPoffin:
+    GivePoffin VAR_RESULT, 60, 30, 30, 30, 30, 40
+    PlayFanfare SEQ_FANFA4_sseq
+    BufferPlayerName 0
+    Message ContestHallLobby_Text_PlayerReceivedAMildPoffin
+    WaitFanfare
+    Message ContestHallLobby_Text_MildPoffinWasPutAway
+    Return
+
+ContestHallLobby_RichBoyWalkAwayFromCounter:
+    GetPlayerDir VAR_RESULT
+    GoToIfEq VAR_RESULT, DIR_WEST, ContestHallLobby_RichBoyWalkAwayFromCounterWest
+    ApplyMovement LOCALID_CONTEST_LOBBY_RICH_BOY, ContestHallLobby_Movement_RichBoyWalkAwayFromCounterNorthSouthEast
+    WaitMovement
+    Return
+
+ContestHallLobby_TakesPracticeToWin:
+    Message ContestHallLobby_Text_TakesPracticeToWin
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+ContestHallLobby_PoffinCaseIsFull:
+    Message ContestHallLobby_Text_YourPoffinCasesFull
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+ContestHallLobby_FantinaLeave:
+    Message ContestHallLobby_Text_IWaitForYouAtTheGym
+    CloseMessage
+    GetPlayerDir VAR_0x8004
+    GoToIfEq VAR_0x8004, DIR_SOUTH, ContestHallLobby_FantinaLeaveSouth
+    GoToIfEq VAR_0x8004, DIR_NORTH, ContestHallLobby_FantinaLeaveNorth
+    GoToIfEq VAR_0x8004, DIR_WEST, ContestHallLobby_FantinaLeaveWest
+    GoToIfEq VAR_0x8004, DIR_EAST, ContestHallLobby_FantinaLeaveEast
+    End
+
+ContestHallLobby_RichBoyWalkAwayFromCounterWest:
+    ApplyMovement LOCALID_CONTEST_LOBBY_RICH_BOY, ContestHallLobby_Movement_RichBoyWalkAwayFromCounterWest
+    WaitMovement
+    Return
+
+ContestHallLobby_FantinaLeaveSouth:
+    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaLeaveNorthSouthWest
+    ApplyMovement LOCALID_PLAYER, ContestHallLobby_Movement_PlayerWatchFantinaLeaveNorthSouth
+    WaitMovement
+    GoTo ContestHallLobby_RemoveFantina
+
+ContestHallLobby_FantinaLeaveNorth:
+    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaLeaveNorthSouthWest
+    ApplyMovement LOCALID_PLAYER, ContestHallLobby_Movement_PlayerWatchFantinaLeaveNorthSouth
+    WaitMovement
+    GoTo ContestHallLobby_RemoveFantina
+
+ContestHallLobby_FantinaLeaveWest:
+    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaLeaveNorthSouthWest
+    WaitMovement
+    GoTo ContestHallLobby_RemoveFantina
+
+ContestHallLobby_FantinaLeaveEast:
+    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaLeaveEast
+    ApplyMovement LOCALID_PLAYER, ContestHallLobby_Movement_PlayerWatchFantinaLeaveEast
+    WaitMovement
+    GoTo ContestHallLobby_RemoveFantina
+
+ContestHallLobby_RemoveFantina:
+    PlaySE SEQ_SE_DP_KAIDAN2_sseq
+    RemoveObject LOCALID_FANTINA
+    WaitSE SEQ_SE_DP_KAIDAN2_sseq
+    SetFlag FLAG_HIDE_HEARTHOME_CITY_GYM_GUIDE
     ReleaseAll
     End
 
@@ -174,275 +439,6 @@ ContestHallLobby_Movement_PlayerWatchKeiraLeave:
 ContestHallLobby_Movement_PlayerFaceMom:
     WalkOnSpotNormalNorth
     EndMovement
-
-ContestHallLobby_Frame0:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    ContestPhotoHasData 0, VAR_RESULT
-    GoToIfEq VAR_RESULT, 0, ContestHallLobby_ItsAPhotoFrame
-    FadeScreenOut
-    WaitFadeScreen
-    ScrCmd_0A8 0, VAR_RESULT
-    ReturnToField
-    FadeScreenIn
-    WaitFadeScreen
-    ReleaseAll
-    End
-
-ContestHallLobby_Frame1:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    ContestPhotoHasData 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, 0, ContestHallLobby_ItsAPhotoFrame
-    FadeScreenOut
-    WaitFadeScreen
-    ScrCmd_0A8 1, VAR_RESULT
-    ReturnToField
-    FadeScreenIn
-    WaitFadeScreen
-    ReleaseAll
-    End
-
-ContestHallLobby_Frame2:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    ContestPhotoHasData 2, VAR_RESULT
-    GoToIfEq VAR_RESULT, 0, ContestHallLobby_ItsAPhotoFrame
-    FadeScreenOut
-    WaitFadeScreen
-    ScrCmd_0A8 2, VAR_RESULT
-    ReturnToField
-    FadeScreenIn
-    WaitFadeScreen
-    ReleaseAll
-    End
-
-ContestHallLobby_Frame3:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    ContestPhotoHasData 3, VAR_RESULT
-    GoToIfEq VAR_RESULT, 0, ContestHallLobby_ItsAPhotoFrame
-    FadeScreenOut
-    WaitFadeScreen
-    ScrCmd_0A8 3, VAR_RESULT
-    ReturnToField
-    FadeScreenIn
-    WaitFadeScreen
-    ReleaseAll
-    End
-
-ContestHallLobby_Frame4:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    ContestPhotoHasData 4, VAR_RESULT
-    GoToIfEq VAR_RESULT, 0, ContestHallLobby_ItsAPhotoFrame
-    FadeScreenOut
-    WaitFadeScreen
-    ScrCmd_0A8 4, VAR_RESULT
-    ReturnToField
-    FadeScreenIn
-    WaitFadeScreen
-    ReleaseAll
-    End
-
-ContestHallLobby_ItsAPhotoFrame:
-    Message ContestHallLobby_Text_ItsAPhotoFrame
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-ContestHallLobby_AceTrainerF:
-    NPCMessage ContestHallLobby_Text_APokemonFedPoffinsDoesBetter
-    End
-
-ContestHallLobby_Clown:
-    NPCMessage ContestHallLobby_Text_ContestHasParts
-    End
-
-ContestHallLobby_SchoolKidF:
-    NPCMessage ContestHallLobby_Text_PhotosOfWinners
-    End
-
-ContestHallLobby_RichBoy:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GoToIfUnset FLAG_TALKED_TO_CONTEST_HALL_LOBBY_RICH_BOY, ContestHallLobby_RichBoyFirstInteraction
-    GoToIfUnset FLAG_RECEIVED_CONTEST_HALL_LOBBY_MILD_POFFIN, ContestHallLobby_HasNotReceivedPoffinYet
-ContestHallLobby_TakesPracticeToWin:
-    Message ContestHallLobby_Text_TakesPracticeToWin
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-ContestHallLobby_HasNotReceivedPoffinYet:
-    CheckItem ITEM_POFFIN_CASE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ContestHallLobby_TakesPracticeToWin
-    Message ContestHallLobby_Text_YupYouHaveAPoffinCase
-    CheckHasEmptyPoffinCaseSlot VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ContestHallLobby_PoffinCaseIsFull
-    Call ContestHallLobby_GiveMildPoffin
-    SetFlag FLAG_RECEIVED_CONTEST_HALL_LOBBY_MILD_POFFIN
-    Message ContestHallLobby_Text_FeedThatPoffinToAPokemon2
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-ContestHallLobby_PoffinCaseIsFull:
-    Message ContestHallLobby_Text_YourPoffinCasesFull
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-ContestHallLobby_RichBoyFirstInteraction:
-    SetFlag FLAG_TALKED_TO_CONTEST_HALL_LOBBY_RICH_BOY
-    CheckItem ITEM_POFFIN_CASE, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ContestHallLobby_IDontSeeAPoffinCase
-    Message ContestHallLobby_Text_YupYouHaveAPoffinCase
-    CheckHasEmptyPoffinCaseSlot VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, ContestHallLobby_IllGiveItAnotherTime
-    Call ContestHallLobby_GiveMildPoffin
-    SetFlag FLAG_RECEIVED_CONTEST_HALL_LOBBY_MILD_POFFIN
-    Message ContestHallLobby_Text_FeedThatPoffinToAPokemon
-    CloseMessage
-    Call ContestHallLobby_RichBoyWalkAwayFromCounter
-    ReleaseAll
-    End
-
-ContestHallLobby_IllGiveItAnotherTime:
-    Message ContestHallLobby_Text_IllGiveItAnotherTime
-    CloseMessage
-    Call ContestHallLobby_RichBoyWalkAwayFromCounter
-    ReleaseAll
-    End
-
-ContestHallLobby_IDontSeeAPoffinCase:
-    Message ContestHallLobby_Text_IDontSeeAPoffinCase
-    CloseMessage
-    Call ContestHallLobby_RichBoyWalkAwayFromCounter
-    ReleaseAll
-    End
-
-ContestHallLobby_GiveMildPoffin:
-    GivePoffin VAR_RESULT, 60, 30, 30, 30, 30, 40
-    PlayFanfare SEQ_FANFA4_sseq
-    BufferPlayerName 0
-    Message ContestHallLobby_Text_PlayerReceivedAMildPoffin
-    WaitFanfare
-    Message ContestHallLobby_Text_MildPoffinWasPutAway
-    Return
-
-ContestHallLobby_RichBoyWalkAwayFromCounter:
-    GetPlayerDir VAR_RESULT
-    GoToIfEq VAR_RESULT, DIR_WEST, ContestHallLobby_RichBoyWalkAwayFromCounterWest
-    ApplyMovement LOCALID_CONTEST_LOBBY_RICH_BOY, ContestHallLobby_Movement_RichBoyWalkAwayFromCounterNorthSouthEast
-    WaitMovement
-    Return
-
-ContestHallLobby_RichBoyWalkAwayFromCounterWest:
-    ApplyMovement LOCALID_CONTEST_LOBBY_RICH_BOY, ContestHallLobby_Movement_RichBoyWalkAwayFromCounterWest
-    WaitMovement
-    Return
-
-    .balign 4, 0
-ContestHallLobby_Movement_RichBoyWalkAwayFromCounterNorthSouthEast:
-    WalkNormalEast 8
-    WalkOnSpotFastSouth
-    EndMovement
-
-    .balign 4, 0
-ContestHallLobby_Movement_RichBoyWalkAwayFromCounterWest:
-    WalkNormalSouth
-    WalkNormalEast 8
-    WalkNormalNorth
-    WalkOnSpotFastSouth
-    EndMovement
-
-ContestHallLobby_Fantina:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    WaitTime 30, VAR_RESULT
-    GetPlayerDir VAR_RESULT
-    GoToIfEq VAR_RESULT, DIR_NORTH, ContestHallLobby_FantinaSpinNorth
-    GoToIfEq VAR_RESULT, DIR_SOUTH, ContestHallLobby_FantinaSpinSouth
-    GoToIfEq VAR_RESULT, DIR_WEST, ContestHallLobby_FantinaSpinWest
-    GoToIfEq VAR_RESULT, DIR_EAST, ContestHallLobby_FantinaSpinEast
-    End
-
-ContestHallLobby_FantinaLeave:
-    Message ContestHallLobby_Text_IWaitForYouAtTheGym
-    CloseMessage
-    GetPlayerDir VAR_0x8004
-    GoToIfEq VAR_0x8004, DIR_SOUTH, ContestHallLobby_FantinaLeaveSouth
-    GoToIfEq VAR_0x8004, DIR_NORTH, ContestHallLobby_FantinaLeaveNorth
-    GoToIfEq VAR_0x8004, DIR_WEST, ContestHallLobby_FantinaLeaveWest
-    GoToIfEq VAR_0x8004, DIR_EAST, ContestHallLobby_FantinaLeaveEast
-    End
-
-ContestHallLobby_FantinaSpinNorth:
-    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaSpinNorth
-    WaitMovement
-    GoTo ContestHallLobby_FantinaLeave
-    End
-
-ContestHallLobby_FantinaSpinSouth:
-    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaSpinSouth
-    WaitMovement
-    GoTo ContestHallLobby_FantinaLeave
-    End
-
-ContestHallLobby_FantinaSpinWest:
-    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaSpinWest
-    WaitMovement
-    GoTo ContestHallLobby_FantinaLeave
-    End
-
-ContestHallLobby_FantinaSpinEast:
-    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaSpinEast
-    WaitMovement
-    GoTo ContestHallLobby_FantinaLeave
-    End
-
-ContestHallLobby_FantinaLeaveSouth:
-    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaLeaveNorthSouthWest
-    ApplyMovement LOCALID_PLAYER, ContestHallLobby_Movement_PlayerWatchFantinaLeaveNorthSouth
-    WaitMovement
-    GoTo ContestHallLobby_RemoveFantina
-    End
-
-ContestHallLobby_FantinaLeaveNorth:
-    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaLeaveNorthSouthWest
-    ApplyMovement LOCALID_PLAYER, ContestHallLobby_Movement_PlayerWatchFantinaLeaveNorthSouth
-    WaitMovement
-    GoTo ContestHallLobby_RemoveFantina
-    End
-
-ContestHallLobby_FantinaLeaveWest:
-    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaLeaveNorthSouthWest
-    WaitMovement
-    GoTo ContestHallLobby_RemoveFantina
-    End
-
-ContestHallLobby_FantinaLeaveEast:
-    ApplyMovement LOCALID_FANTINA, ContestHallLobby_Movement_FantinaLeaveEast
-    ApplyMovement LOCALID_PLAYER, ContestHallLobby_Movement_PlayerWatchFantinaLeaveEast
-    WaitMovement
-    GoTo ContestHallLobby_RemoveFantina
-    End
-
-ContestHallLobby_RemoveFantina:
-    PlaySE SEQ_SE_DP_KAIDAN2_sseq
-    RemoveObject LOCALID_FANTINA
-    WaitSE SEQ_SE_DP_KAIDAN2_sseq
-    SetFlag FLAG_HIDE_HEARTHOME_CITY_GYM_GUIDE
-    ReleaseAll
-    End
-
     .balign 4, 0
 ContestHallLobby_Movement_FantinaLeaveNorthSouthWest:
     WalkNormalWest 6
@@ -500,4 +496,18 @@ ContestHallLobby_Movement_FantinaSpinEast:
     FaceEast 4
     FaceSouth 4
     FaceWest 4
+    EndMovement
+
+    .balign 4, 0
+ContestHallLobby_Movement_RichBoyWalkAwayFromCounterNorthSouthEast:
+    WalkNormalEast 8
+    WalkOnSpotFastSouth
+    EndMovement
+
+    .balign 4, 0
+ContestHallLobby_Movement_RichBoyWalkAwayFromCounterWest:
+    WalkNormalSouth
+    WalkNormalEast 8
+    WalkNormalNorth
+    WalkOnSpotFastSouth
     EndMovement

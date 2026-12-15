@@ -1504,3 +1504,10 @@ Das Prüfwerkzeug `tools/renegade/verify_economy_tables.py` folgt den Sortiments
 Der zuvor im Build gespeicherte Spielstand wurde in der Referenz geladen und über das Spielmenü erneut gespeichert. Die neue Speicherdatei unterscheidet sich von der Eingabe. Der Build lud diese Datei und öffnete das Teamfenster mit Turtwig. Die Aufnahmen bei Frame 7.600, 8.000 und 8.500 stimmen mit der Referenz pixelgenau überein. Das sind **3/3 geprüfte Team-Aufnahmen (100 %)**. Bei Frame 7.200 weichen 171 Pixel eines kleinen Kartenbereichs ab. Die Ursache ist noch ungeklärt.
 
 Die Eingabefolgen stehen in `tools/renegade/late_save_reference_inputs.json` und `tools/renegade/late_party_roundtrip_inputs.json`. Die Tests bestätigen diesen frühen Spielstand. PC, Pokédex, spätere Storyflags und weitere Spielstände sind weiterhin ungeprüft.
+
+
+## Engine-Prüfstellen und Fernsehbild-Animation (2026-12-15)
+
+`verify_engine_reconstruction.py` bestätigt **8/8 ausgewählte Kontrollen (100 %)**. Die Prüfung umfasst die Feen-Attackenpalette, die Gehorsamsprüfung, Evoli in der Professor-Einleitung und die GTS-Levelanzeige. Ein Teil der Kontrollen prüft Referenzstellen, die übrigen prüfen die gebauten Symbole und Instruktionen. Daraus folgt keine vollständige Engine-Äquivalenz.
+
+Der zuvor beobachtete Unterschied im kleinen Kartenbereich stammt aus den wechselnden Bildern des Fernsehers. In zehn Aufnahmen zeigen Build und Referenz dieselben zwei beobachteten Bildzustände. Die Wechsel liegen teilweise zeitlich versetzt. `compare_frame_regions.py` vergleicht die Regionen anhand der PPM-Aufnahmen. Die Berichte liegen unter `.toolchain/tmp/engine-rebuilt-checks.json` und `.toolchain/tmp/tv-animation-comparison.json`.

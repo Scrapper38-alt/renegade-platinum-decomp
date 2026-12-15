@@ -6226,5 +6226,16 @@
       "tools/renegade/late_save_reference_inputs.json",
       "tools/renegade/late_party_roundtrip_inputs.json"
     ]
+  },
+  "latest_engine_reconstruction_checks": {
+    "date": "2026-12-15",
+    "passed": 8,
+    "total": 8,
+    "scope": "Selected reference patch sites and rebuilt symbols/instructions",
+    "tool": "tools/renegade/verify_engine_reconstruction.py",
+    "tv_animation_observed_states_equal": 2,
+    "tv_animation_observed_states_per_rom": 2,
+    "frame_region_tool": "tools/renegade/compare_frame_regions.py",
+    "full_engine_equivalence_verified": false
   }
 }

@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Check reconstructed engine patch sites against the US v1.3.0 reference."""
+
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+
+from audit_engine_patches import read_overlays
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("target", type=Path)
+    parser.add_argument("rebuilt", type=Path)
+    parser.add_argument("elf", type=Path)
+    parser.add_argument("--nm", default="arm-none-eabi-nm")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    target = read_overlays(args.target)
+    rebuilt = read_overlays(args.rebuilt)
+    symbols = subprocess.check_output([args.nm, "-S", "-a", str(args.elf)], text=True)
+
+    def function(overlay, name):
+        match = re.search(r"^([0-9a-fA-F]+)\s+([0-9a-fA-F]+)\s+\w\s+" + name + r"$", symbols, re.M)
+        if not match:
+            raise ValueError(f"Missing ELF symbol {name}")
+        address, size = int(match[1], 16), int(match[2], 16)
+        base, _, _, data = rebuilt[overlay]
+        offset = (address & ~1) - base
+        if offset < 0 or offset + size > len(data):
+            raise ValueError(f"Symbol outside overlay {overlay}: {name}")
+        return data[offset:offset + size]
+
+    palette = function(11, "sMovePaletteFairy")
+    obedience = function(16, "BattleControllerPlayer_CheckObedience")
+    sprite = function(73, "RowanIntro_LoadEeveeSprite")
+    cry = function(73, "RowanIntro_AnimateEevee")
+    gts = function(94, "GTSSearchListing_DrawRequirementsInfo")
+    target_gts = target[94][3][0x3270:0x32e0]
+    level_arguments = bytes.fromhex("08200390281c311c")
+    checks = {
+        "fairy_move_palette_32_bytes": palette == target[11][3][0x28c:0x2ac],
+        "target_obedience_compare_zero": target[16][3][0x13090:0x13092] == bytes.fromhex("0028"),
+        "rebuilt_obedience_returns_success": obedience == bytes.fromhex("00207047"),
+        "target_intro_eevee_literals": all(target[73][3][o:o + 4] == bytes.fromhex("85000000")
+                                          for o in (0xf54, 0x1588)),
+        "rebuilt_intro_eevee_sprite_immediate": bytes.fromhex("8521") in sprite[:64],
+        "rebuilt_intro_eevee_cry_immediate": bytes.fromhex("8520") in cry,
+        "target_gts_level_arguments": level_arguments in target_gts,
+        "rebuilt_gts_level_arguments": level_arguments in gts,
+    }
+    report = {"checks": checks, "passed": sum(checks.values()), "total": len(checks),
+              "note": "Selected patch sites only. Instruction encodings and target offsets are specific to this build architecture and US reference."}
+    encoded = json.dumps(report, indent=2) + "\n"
+    if args.output:
+        args.output.write_text(encoded)
+    else:
+        print(encoded, end="")
+    if not all(checks.values()):
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

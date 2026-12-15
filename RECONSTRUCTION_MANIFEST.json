@@ -2,6 +2,13 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "boot_header": {
+      "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
+      "passed": 29,
+      "total": 29,
+      "tool": "tools/renegade/verify_boot_header.py",
+      "scope": "DS boot configuration, header and logo CRCs, image entry and file table bounds. Does not verify physical hardware or extended header bytes."
+    },
     "full_pc_save_roundtrip": {
       "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
       "pc_slots_preserved": 540,

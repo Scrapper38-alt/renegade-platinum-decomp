@@ -1,3 +1,9 @@
+## DS-Startkonfiguration (2026-12-15)
+
+`verify_boot_header.py` prüft die Startkonfiguration gegen die Referenz. **29/29 Kontrollen (100 %)** bestanden. Dazu gehören die Header- und Logo-Prüfsummen, ARM7- und ARM9-Ladeadressen, Einsprungpunkte, Kartensteuerung sowie die Grenzen der Dateitabellen.
+
+Die Dateipositionen dürfen sich beim Packen unterscheiden. Erweiterte Headerbytes ab 0x180 sind nicht Teil dieses Vergleichs und unterscheiden sich teilweise. Eine Prüfung auf echter DS-Hardware bleibt offen. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist daraus nicht ableitbar.
+
 ## Vollständiger PC-Speichertest (2026-12-15)
 
 Ein vorbereiteter Spielstand nach der Champion-Sequenz wurde mit 540 PC-Einträgen gefüllt. Die Testdaten verwenden 62 unterschiedliche geprüfte Pokémon-Datensätze aus 61 Arten, die sich über die Plätze wiederholen. Die Referenz speicherte den Stand im Spiel. Der Build lud ihn und speicherte erneut.

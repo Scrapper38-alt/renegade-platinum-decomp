@@ -2072,3 +2072,9 @@ Der saubere US-Build und die Referenz unterscheiden sich bei **5/122 Overlay-Pay
 ## Erwerbswege aus Quelldaten
 
 Der Lauf von `python3 tools/renegade/audit_species_availability.py --output tools/renegade/species_availability.json` findet für 493/493 Arten mindestens einen möglichen Weg. Der Bericht weist Quellen und Voraussetzungen aus. Dies ist eine statische Kandidatenprüfung. Skript-Erreichbarkeit, Itemzugang und Fortschrittspunkte wurden damit nicht nachgewiesen. Der Build hat weiterhin SHA-1 `e05812fceb2aa57a10454cbd7670fc2158b7f67e`.
+
+## Shiny-Erkennung auf Thumb-Instruktionsebene
+
+`tools/renegade/verify_shiny_thumb.py` führt die kleinen Shiny-Prädikate aus Build und US-Referenz mit einem begrenzten Thumb-Interpreter aus. Für **65.536/65.536 XOR-Werte (100 %)** stimmen beide Ergebnisse mit der Grenze 128 überein. Pro XOR-Wert wird eine deterministisch erzeugte Kombination aus Trainer-ID und Persönlichkeit verwendet. Bei gleichverteiltem 16-Bit-XOR entsprechen 128 Treffer einer Wahrscheinlichkeit von 1/512.
+
+Der Test erfasst alle XOR-Werte mit jeweils einer Eingabekombination. Er prüft die tatsächliche Zufallsverteilung der erzeugten Pokémon und andere Erzeugungspfade nicht. Der Interpreter unterstützt nur die hier benötigten Instruktionen. Die ROM blieb unverändert.

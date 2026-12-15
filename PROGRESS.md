@@ -2809,3 +2809,7 @@ Der saubere US-Build und die Referenz unterscheiden sich bei **5/122 Overlay-Pay
 `tools/renegade/audit_species_availability.py` ermittelt aus Begegnungstabellen, Skripten, Fossilzuordnung, Tauschdaten, Entwicklungen und Zucht mögliche Erwerbswege. Für **493/493 Arten (100 %)** wurde mindestens ein Kandidat gefunden. Der erzeugte Bericht `tools/renegade/species_availability.json` enthält je Art eine Quelle und bei abgeleiteten Wegen die Voraussetzung.
 
 Die Prüfung untersucht keine vollständigen Skriptpfade, Itemverfügbarkeit oder zeitliche Reihenfolge. Insbesondere müssen die Erreichbarkeit und dieselben Fortschrittspunkte wie in der Referenz für bedingte Wege noch separat belegt werden. Die ROM wurde erneut erfolgreich gebaut und blieb byteidentisch zum vorherigen Build. **49/49 Werkzeugtests** bestehen. Die Gesamtquote der Rekonstruktion bleibt unbekannt.
+
+## Shiny-Prädikat im Binärvergleich
+
+Ein begrenzter Thumb-Interpreter prüft die Shiny-Erkennung aus beiden ROMs einschließlich XOR-Berechnung und Grenzwert. **65.536/65.536 XOR-Werte (100 %)** stimmen für die jeweils getestete Eingabekombination überein. Die tatsächliche Verteilung der erzeugten Persönlichkeiten bleibt davon unberührt. **52/52 Werkzeugtests** bestehen. Die ROM ist byteidentisch zum vorherigen Build. Die Gesamtquote bleibt unbekannt.

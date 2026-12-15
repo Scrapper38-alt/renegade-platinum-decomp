@@ -2640,3 +2640,13 @@ Mit einem vorbereiteten Spielstand wurde Roarks Kampf in der Erzählung beider R
 Nach dem Kampf und der Vergabe von TM76 wurde in beiden Versionen gespeichert. Beide Spielstände enthalten den Kohle-Orden, 99 Exemplare von TM76 und das Flag für die TM-Vergabe. **9/9 geprüfte Spielstand-Kategorien (100 %)** stimmen überein. Das prüft diesen Kampf und seine unmittelbaren Belohnungen. Die übrigen sieben Arenen und alternative Kampfverläufe bleiben offen.
 
 `python3 tools/renegade/make_roark_test_fixture.py quelle.sav test.sav eingaben.json` erzeugt die lokale Testkopie und die Eingaben. Die Ausgabedateien dürfen noch nicht existieren. Benötigt wird ein Spielstand mit Chelast und Absorber an erster Teamposition. Die ROM blieb unverändert. Die Gesamtumsetzungsquote bleibt offen.
+
+## Acht Arenaleiter und ihre Belohnungen (2026-12-15)
+
+Die Kämpfe gegen Roark, Gardenia, Fantina, Maylene, Crasher Wake, Byron, Candice und Volkner wurden in Build und Referenz jeweils aus einem vorbereiteten Spielstand gespielt. **8/8 Arenaleiter-Kämpfe (100 %)** erreichten den Sieg. Für jeden Kampf stimmen **9/9 geprüfte Spielstand-Kategorien (100 %)** überein. Orden, Vergabe-Flag und Belohnungsmenge wurden zusätzlich einzeln geprüft.
+
+Roark vergab 99× TM76. Gardenia vergab 99× TM86, Fantina 99× TM30, Maylene 99× TM60, Wake 1× VM07, Byron 99× TM91, Candice 99× TM72 und Volkner 99× TM57. Die Namen der Vergabe-Flags folgen teilweise den ursprünglichen Platinum-Bezeichnungen.
+
+Die Testkopien beginnen vor dem jeweiligen Arenaleiter. Roarks Chelast war auf Level 60. Für die übrigen sieben Kämpfe wurde Chelast auf Level 100 gesetzt und mit künstlich erhöhten Statuswerten, der Attacke Knirscher und der Fähigkeit Magmapanzer ausgestattet. Bei Maylene und Wake wurden die Story-Versteckflags für den Test gelöscht. Bei Byron wurde der anfängliche Zustand der Plattformen aus `PersistedMapFeatures_InitForCanalaveGym` gesetzt und die rote Plattform im Spiel benutzt. Diese Tests belegen die Kampf- und Belohnungspfade. Natürliches Erreichen, Rätsel, Trainer und sämtliche alternativen Kampfverläufe bleiben gesondert zu prüfen.
+
+`python3 tools/renegade/make_gym_test_fixture.py LEADER quelle.sav test.sav eingaben.json` erzeugt eine lokale Testkopie für die sieben weiteren Leiter. `LEADER` ist einer der englischen Namen in Kleinschreibung. `python3 tools/renegade/verify_gym_saves.py LEADER build.sav referenz.sav` prüft die gespeicherten Belohnungen und alle neun Kategorien. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.

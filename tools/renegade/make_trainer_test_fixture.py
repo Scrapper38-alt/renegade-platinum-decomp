@@ -18,7 +18,7 @@ COMMUNICATION_CLUB_ACCESSIBLE = 2406
 ROUTE_202 = 343
 
 
-def level_turtwig_for_test(mon, level=30, absorb_first=False):
+def level_turtwig_for_test(mon, level=30, absorb_first=False, first_move=None, ability=None):
     """Set a Turtwig's test level and optionally put Absorb first."""
     if not 1 <= level <= 100:
         raise ValueError("Level must be between 1 and 100")
@@ -37,6 +37,13 @@ def level_turtwig_for_test(mon, level=30, absorb_first=False):
         struct.pack_into("<4H", plain, b, *moves)
         for offset in (8, 12):
             plain[b + offset], plain[b + offset + index] = plain[b + offset + index], plain[b + offset]
+    if first_move is not None:
+        move, pp = first_move
+        struct.pack_into("<H", plain, b, move)
+        plain[b + 8] = pp
+        plain[b + 12] = 0
+    if ability is not None:
+        plain[a + 13] = ability
     experience = (6 * level ** 3) // 5 - 15 * level ** 2 + 100 * level - 140
     struct.pack_into("<I", plain, a + 8, experience)
     iv_bits = struct.unpack_from("<I", plain, b + 16)[0]

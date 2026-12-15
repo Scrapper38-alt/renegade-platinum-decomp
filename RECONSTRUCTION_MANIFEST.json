@@ -443,9 +443,11 @@
     },
     {
       "id": "save_and_rom_compatibility",
-      "status": "not_validated",
+      "status": "partial_emulator_save_roundtrips_and_eight_leader_battles_verified; hardware_and_full_playthrough_open",
       "evidence": [
-        "no runtime or save migration tests yet"
+        "VALIDATION_REPORT.md: Zweiblatt, Jubilife and eight Gym Leader runtime tests",
+        "tools/renegade/compare_save_contents.py",
+        "tools/renegade/verify_gym_saves.py"
       ]
     }
   ],
@@ -6536,6 +6538,18 @@
     "save_categories_compared": 9,
     "fixture_level": 60,
     "natural_arena_traversal": false,
+    "rom_changed": false
+  },
+  "latest_gym_leader_runtime": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "leaders_won_in_both": 8,
+    "leaders_tested": 8,
+    "save_categories_matched_each": 9,
+    "save_categories_compared_each": 9,
+    "badge_and_reward_verified": true,
+    "natural_gym_traversal": false,
+    "diagnostic_stats_modified": true,
     "rom_changed": false
   }
 }

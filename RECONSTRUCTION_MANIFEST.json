@@ -2,6 +2,15 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "saved_screen_color": {
+      "field_offset": 336,
+      "field_bytes": 2,
+      "accessors": [
+        "SetScreenColorBrightness",
+        "SetColorBrightness"
+      ],
+      "scope": "Verified literal base and halfword load/store."
+    },
     "text_printer_tasks": {
       "build_state": "0x21c0180",
       "target_state": "0x21c04e0",
@@ -20,15 +29,15 @@
       "build_state": "0x21c36d4",
       "target_state": "0x21c3a34",
       "encounter_visited": 648,
-      "encounter_matched": 553,
-      "encounter_unmatched": 95,
+      "encounter_matched": 554,
+      "encounter_unmatched": 94,
       "scope": "Normalized code and checked references. Unmatched call targets and runtime behavior remain open."
     },
     "save_table_transitive": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "visited": 557,
-      "matched": 466,
-      "unmatched": 91,
+      "matched": 467,
+      "unmatched": 90,
       "conflicts": 0,
       "mt_routine_bytes": 344,
       "mt_runtime_state_bytes": 2496,

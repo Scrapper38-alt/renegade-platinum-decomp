@@ -1,3 +1,9 @@
+## Gespeicherte Bildschirmfarbe (2026-12-15)
+
+Zwei Helligkeitsfunktionen laden dieselbe Zustandsbasis und greifen über Offset 16 auf das Farbfeld zu. Lese- und Schreibbefehle stimmen in beiden ROMs überein. Nur die belegte Adresse und das Farbfeld werden zugeordnet.
+
+Der Speichergraph ordnet **467/557 Zielpaare (83,84 %)** zu, 90 bleiben offen. Der Begegnungsgraph ordnet **554/648 (85,49 %)** zu, 94 bleiben offen. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Textdrucker-Zustand (2026-12-15)
 
 `Text_CreatePrinterTask` und `Text_ResetAllPrinters` verweisen auf dieselben 32 Byte Laufzeitspeicher. Beide Zugriffe stimmen nach Prüfung der relativen Adressen überein.

@@ -161,7 +161,7 @@ def verify_mt_state(build_arm9, target_arm9, symbols, mappings):
 
 
 def verify_literal_state(build_arm9, target_arm9, symbols, mappings, state, state_size, accessors,
-                         build_state_address=None, state_offset=0):
+                         build_state_address=None, state_offset=0, field_offset=0):
     """Resolve a RAM object through independent accessors to the same literal."""
     state_symbols = [(a, s) for a, s, n in symbols if n == state and s == state_size
                      and (build_state_address is None or a == build_state_address)]
@@ -210,12 +210,12 @@ def verify_literal_state(build_arm9, target_arm9, symbols, mappings, state, stat
             raise ValueError(f"Accessor does not load its literal: {name}")
         p = struct.unpack_from("<I", left, literal_offset)[0]
         q = struct.unpack_from("<I", right, literal_offset)[0]
-        if (p + state_offset != state_address or not 0x02000000 <= q
-                or q + state_offset + state_size > 0x02400000 or q % 4):
+        if (p + state_offset != state_address + field_offset or not 0x02000000 <= q
+                or q + state_offset - field_offset + state_size > 0x02400000 or q % 4):
             raise ValueError(f"Unexpected state pointer: {name}")
-        if target_state is not None and q + state_offset != target_state:
+        if target_state is not None and q + state_offset - field_offset != target_state:
             raise ValueError("Accessors disagree on target state")
-        target_state = q + state_offset
+        target_state = q + state_offset - field_offset
         a, b = bytearray(left), bytearray(right)
         a[literal_offset:literal_offset + 4] = b[literal_offset:literal_offset + 4] = bytes(4)
         call_pairs = []
@@ -370,11 +370,22 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
         build_arm9, target_arm9, symbols, mappings, "sTextPrinterTasks", 32,
         (("Text_CreatePrinterTask", 0x0201d67c, 0x30),
          ("Text_ResetAllPrinters", 0x0201d710, 0x10)))
+    fade, fade_evidence = verify_literal_state(
+        build_arm9, target_arm9, symbols, mappings, "sScreenFadeManager", 0x154,
+        (("SetScreenColorBrightness", 0x0200f344, 0x20),
+         ("SetColorBrightness", 0x0200f370, 0x38)), field_offset=0x140)
+    # Both routines load the base at +0x140 and access savedColor at +0x150.
+    for (base, image), read_address, write_address in ((build_arm9, 0x0200f34c, 0x0200f39e),
+                                                       (target_arm9, 0x0200f34c, 0x0200f39e)):
+        if (image[read_address - base:read_address - base + 2] != bytes.fromhex("098a")
+                or image[write_address - base:write_address - base + 2] != bytes.fromhex("0482")):
+            raise ValueError("Unexpected saved screen color access")
     anchors = {comm_system[0] - 8: (comm_system[1] - 8, "CommSys BSS base"),
                build_rng["rng"]: (target_rng["rng"], "sLCRNGState"),
                build_rng["rng"] - 4: (target_rng["rng"] - 4, "LCRNG state base")}
     # Field addresses retain their offsets within the independently located objects.
     for address, other, size, name in ((system, other_system, named["gSystem"][0][1], "gSystem"),
+                                       (fade[0] + 0x150, fade[1] + 0x150, 2, "saved screen color"),
                                        (heap[0], heap[1], 28, "sHeapInfo"),
                                        (rtc[0], rtc[1], 72, "sRTCState"),
                                        (unknown[0], unknown[1], 8, "sUnknownFlags"),
@@ -389,6 +400,7 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
         for offset in range(size):
             label = name if offset == 0 else f"{name}+{offset:#x}"
             anchors[address + offset] = (other + offset, label)
+    anchors[fade[0] + 0x140] = (fade[1] + 0x140, "saved screen color address base")
     # The error printer loads and stores its BSS lock before doing any work.
     printer = [(a, s) for a, s, n in symbols if n == "ErrorMessageReset_PrintErrorAndReset"]
     lock = [(a, s) for a, s, n in symbols if n == "sErrorMessagePrinterLock"]
@@ -415,7 +427,7 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
                      "sound_command_list": command_evidence, "save_data": save_evidence,
                      "communication_system": comm_system_evidence, "error_printer_lock": printer_evidence,
                      "graphics_layers_a": layers_a_evidence, "graphics_layers_b": layers_b_evidence,
-                     "text_printer_tasks": printers_evidence}
+                     "text_printer_tasks": printers_evidence, "saved_screen_color": fade_evidence}
 
 
 def compare_external_arm9(build_arm9, target_arm9, symbols, external):

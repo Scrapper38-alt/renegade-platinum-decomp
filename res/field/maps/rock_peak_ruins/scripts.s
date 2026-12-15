@@ -13,12 +13,16 @@
     ScriptEntry RockPeakRuins_DotSouthEast
     ScriptEntryEnd
 
+// Renegade keeps each map-local dot dispatch and its orphaned continuations
+// bytes in this order; the macro emits the repeated target sequence natively.
+.macro RockPeakRuins_DotActivation localVar
+    SetVar \localVar, 1
+    GoToIfGe VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, RockPeakRuins_DotEnd
+    GoTo RockPeakRuins_ActivateDot
+.endm
+
 RockPeakRuins_OnTransition:
     GoToIfLt VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_DID_NOT_CATCH_REGI, RockPeakRuins_ResetState
-    End
-
-RockPeakRuins_ResetState:
-    SetVar VAR_ROCK_PEAK_RUINS_STATE, 0
     End
 
 RockPeakRuins_Statue:
@@ -34,14 +38,96 @@ RockPeakRuins_Statue:
     SetVar VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_ACTIVATED_STATUE
     Message RockPeakRuins_Text_SomethingChangedInTheAir
     GoTo RockPeakRuins_StatueEnd
+
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x01
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x02
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x03
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x04
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x05
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x06
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ROCK_PEAK_RUINS_STATE, 0
     End
+
+RockPeakRuins_DotNorthWest:
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x01
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x02
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x03
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x04
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x05
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x06
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ROCK_PEAK_RUINS_STATE, 0
+    End
+
+RockPeakRuins_DotNorthEast:
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x02
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x03
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x04
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x05
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x06
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ROCK_PEAK_RUINS_STATE, 0
+    End
+
+RockPeakRuins_DotWest:
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x03
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x04
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x05
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x06
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ROCK_PEAK_RUINS_STATE, 0
+    End
+
+RockPeakRuins_DotMiddle:
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x04
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x05
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x06
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ROCK_PEAK_RUINS_STATE, 0
+    End
+
+RockPeakRuins_DotEast:
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x05
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x06
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ROCK_PEAK_RUINS_STATE, 0
+    End
+
+RockPeakRuins_DotSouthWest:
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x06
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ROCK_PEAK_RUINS_STATE, 0
+    End
+
+RockPeakRuins_DotSouthEast:
+    RockPeakRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ROCK_PEAK_RUINS_STATE, 0
+    End
+
+RockPeakRuins_ResetState:
+    SetVar VAR_ROCK_PEAK_RUINS_STATE, 0
+    End
+
+RockPeakRuins_CaughtRegirockStatueStoppedEmanatingPower:
+    Message RockPeakRuins_Text_StatueStoppedEmanatingPower
+    GoTo RockPeakRuins_StatueEnd
+
+RockPeakRuins_DidNotCatchRegirockStatueStoppedEmanatingPower:
+    SetVar VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_DID_NOT_CATCH_REGI
+    Message RockPeakRuins_Text_StatueStoppedEmanatingPower
+    GoTo RockPeakRuins_StatueEnd
+
+RockPeakRuins_FromSomewhereSomethingSpokeOut:
+    Message RockPeakRuins_Text_FromSomewhereSomethingSpokeOut
+    GoTo RockPeakRuins_StatueEnd
 
 RockPeakRuins_EncounterRegirock:
     PlayCry SPECIES_REGIROCK
     Message RockPeakRuins_Text_RegirockCry
     WaitCry
     CloseMessage
-    StartLegendaryBattle SPECIES_REGIROCK, 30
+    StartLegendaryBattle SPECIES_REGIROCK, 60
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, RockPeakRuins_BlackOut
     CheckDidNotCapture VAR_RESULT
@@ -50,73 +136,13 @@ RockPeakRuins_EncounterRegirock:
     ReleaseAll
     End
 
-RockPeakRuins_CaughtRegirockStatueStoppedEmanatingPower:
-    Message RockPeakRuins_Text_StatueStoppedEmanatingPower
-    GoTo RockPeakRuins_StatueEnd
-    End
-
-RockPeakRuins_DidNotCatchRegirockStatueStoppedEmanatingPower:
-    SetVar VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_DID_NOT_CATCH_REGI
-    Message RockPeakRuins_Text_StatueStoppedEmanatingPower
-    GoTo RockPeakRuins_StatueEnd
-    End
-
-RockPeakRuins_BlackOut:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-RockPeakRuins_FromSomewhereSomethingSpokeOut:
-    Message RockPeakRuins_Text_FromSomewhereSomethingSpokeOut
-    GoTo RockPeakRuins_StatueEnd
-    End
-
 RockPeakRuins_StatueEnd:
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-RockPeakRuins_DotNorthWest:
-    SetVar VAR_MAP_LOCAL_0x01, 1
-    GoToIfGe VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, RockPeakRuins_DotEnd
-    GoTo RockPeakRuins_ActivateDot
-    End
-
-RockPeakRuins_DotNorthEast:
-    SetVar VAR_MAP_LOCAL_0x02, 1
-    GoToIfGe VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, RockPeakRuins_DotEnd
-    GoTo RockPeakRuins_ActivateDot
-    End
-
-RockPeakRuins_DotWest:
-    SetVar VAR_MAP_LOCAL_0x03, 1
-    GoToIfGe VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, RockPeakRuins_DotEnd
-    GoTo RockPeakRuins_ActivateDot
-    End
-
-RockPeakRuins_DotMiddle:
-    SetVar VAR_MAP_LOCAL_0x04, 1
-    GoToIfGe VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, RockPeakRuins_DotEnd
-    GoTo RockPeakRuins_ActivateDot
-    End
-
-RockPeakRuins_DotEast:
-    SetVar VAR_MAP_LOCAL_0x05, 1
-    GoToIfGe VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, RockPeakRuins_DotEnd
-    GoTo RockPeakRuins_ActivateDot
-    End
-
-RockPeakRuins_DotSouthWest:
-    SetVar VAR_MAP_LOCAL_0x06, 1
-    GoToIfGe VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, RockPeakRuins_DotEnd
-    GoTo RockPeakRuins_ActivateDot
-    End
-
-RockPeakRuins_DotSouthEast:
-    SetVar VAR_MAP_LOCAL_0x07, 1
-    GoToIfGe VAR_ROCK_PEAK_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, RockPeakRuins_DotEnd
-    GoTo RockPeakRuins_ActivateDot
+RockPeakRuins_DotEnd:
     End
 
 RockPeakRuins_ActivateDot:
@@ -127,7 +153,9 @@ RockPeakRuins_ActivateDot:
     ReleaseAll
     End
 
-RockPeakRuins_DotEnd:
+RockPeakRuins_BlackOut:
+    BlackOutFromBattle
+    ReleaseAll
     End
 
 RockPeakRuins_ActivateStatue:
@@ -139,5 +167,3 @@ RockPeakRuins_ActivateStatue:
     CloseMessage
     ReleaseAll
     End
-
-    .balign 4, 0

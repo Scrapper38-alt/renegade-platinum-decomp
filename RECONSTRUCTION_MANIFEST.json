@@ -40,28 +40,29 @@
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
-    "status": "regi_ruins_activation_gates_aligned; script_archive_build_success; full_rom_rebuild_pending; runtime_and_save_validation_pending",
-    "source": "res/field/maps/iron_ruins/scripts.s; res/field/maps/iceberg_ruins/scripts.s; res/field/maps/rock_peak_ruins/scripts.s",
+    "status": "selected_map_script_members_exact; script_archive_build_success; full_rom_rebuild_blocked_by_mwccarm_sigsys; runtime_and_save_validation_pending",
+    "source": "res/field/maps/{iron_ruins,iceberg_ruins,rock_peak_ruins}/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "The script NARC builds successfully after removing the remaining FLAG_GAME_COMPLETED gate from the three Regi Ruins dot-completion helpers. Iron Ruins, Iceberg Ruins, and Rock Peak Ruins members are 516 bytes each against 1,255-byte targets and remain structurally different. Floaroma Meadow member 277 and Lake Verity member 352 are byte-identical. Full-ROM rebuild, runtime, and save validation remain pending.",
+    "build_result": "Script members 392, 394, and 396 now match the 1,255-byte target exactly with all nine entry offsets. Lake Verity member 352 and Floaroma Meadow member 277 also match exactly. The script NARC builds successfully. The full ROM build stops at mwccarm error 287/SIGSYS on src_rtc.c and src_string_template.c; runtime and save validation remain pending.",
     "latest_measured_payload_identity": {
-      "matched_members": 6454,
+      "matched_members": 6457,
       "comparable_members": 6492,
-      "percent": 99.41,
-      "matched_script_members": 177,
+      "percent": 99.46,
+      "matched_script_members": 180,
       "comparable_script_members": 215,
-      "script_percent": 82.33,
-      "mismatched_changed_narc_members": 38,
+      "script_percent": 83.72,
+      "mismatched_changed_narc_members": 35,
       "note": "Scoped byte identity among comparable changed NARC payloads and changed script members; not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-regi-gates-final.json",
+      ".toolchain/tmp/script-audit-regi-expanded.json",
+      ".toolchain/tmp/narc-coverage-regi-expanded.json",
       ".toolchain/tmp/script-audit-floaroma-movement-order.json",
       ".toolchain/tmp/script-audit-lake-verity-order3.json"
     ],
     "last_successful_full_rom_sha1": "6e9669d5e0d5b13b85d46feae40a1431c70597d7",
     "full_rom_sha1_current_source": null,
-    "full_rom_rebuild_blocker": "Bundled CodeWarrior mwccarm receives SIGSYS / Bad system call in this environment."
+    "full_rom_rebuild_blocker": "Bundled CodeWarrior mwccarm exits with error code 287 / SIGSYS while compiling src_rtc.c and src_string_template.c."
   },
   "categories": [
     {
@@ -226,7 +227,7 @@
     },
     {
       "id": "overworld_maps_scripts_and_events",
-      "status": "selected_shop_trade_move_reminder_gift_scripts_added; Battleground_target_event_roster_and_trainer_flows_added; remaining_map_story_and_NPC_reconstruction_open; Eterna_Pokecenter_Idol_Clefairy_and_v1_1_save_migration_added; event_and_text_members_exact; selected_script_members_exact; remaining_script_bytecode_open; selected_members_177_of_215_exact; Eterna_Forest_Outside_Beedrill_NPCs_and_dialogue_added;_full_US_Rev_0_build_succeeded;_runtime_test_open; Snowpoint_City_temple_events_and_Palmer_flow_added;_event_member_exact;_scripts_and_runtime_open",
+      "status": "selected_shop_trade_move_reminder_gift_scripts_added; Battleground_target_event_roster_and_trainer_flows_added; remaining_map_story_and_NPC_reconstruction_open; Eterna_Pokecenter_Idol_Clefairy_and_v1_1_save_migration_added; event_and_text_members_exact; selected_script_members_exact; remaining_script_bytecode_open; selected_members_180_of_215_exact; Eterna_Forest_Outside_Beedrill_NPCs_and_dialogue_added;_full_US_Rev_0_build_succeeded;_runtime_test_open; Snowpoint_City_temple_events_and_Palmer_flow_added;_event_member_exact;_scripts_and_runtime_open",
       "evidence": [
         "official Documentation/NPCChanges.txt",
         "official Documentation/TradeChanges.txt",
@@ -378,6 +379,15 @@
             "res/field/maps/floaroma_meadow/scripts.s"
           ],
           "validation": "Script NARC member 277 matches the 1,424-byte target and all nine entry offsets. Referenced movement routines are in target order. Runtime validation is untested."
+        },
+        {
+          "feature": "Reconstruct Iron, Iceberg, and Rock Peak Ruins dot and statue scripts byte-for-byte",
+          "source": [
+            "res/field/maps/iron_ruins/scripts.s",
+            "res/field/maps/iceberg_ruins/scripts.s",
+            "res/field/maps/rock_peak_ruins/scripts.s"
+          ],
+          "validation": "Script NARC members 392, 394, and 396 each match the 1,255-byte target. All nine entry offsets match. Runtime validation is untested."
         }
       ]
     },
@@ -570,16 +580,16 @@
   },
   "measured_coverage_metric": {
     "definition": "Exact byte identity among comparable NARC members changed by the target patch and among comparable changed script members; not overall implementation completion or whole-ROM identity.",
-    "matched_members": 6454,
+    "matched_members": 6457,
     "comparable_members": 6492,
-    "percent": 99.41,
-    "exact_changed_script_members": 177,
+    "percent": 99.46,
+    "exact_changed_script_members": 180,
     "comparable_changed_script_members": 215,
-    "script_percent": 82.33,
+    "script_percent": 83.72,
     "excluded_invalid_target_narc_members": 32,
-    "remaining_comparable_narc_mismatches": 38,
-    "latest_narc_audit": ".toolchain/tmp/narc-coverage-route209-exact.json",
-    "latest_script_audit": ".toolchain/tmp/script-audit-floaroma-movement-order.json"
+    "remaining_comparable_narc_mismatches": 35,
+    "latest_narc_audit": ".toolchain/tmp/narc-coverage-regi-expanded.json",
+    "latest_script_audit": ".toolchain/tmp/script-audit-regi-expanded.json"
   },
   "latest_source_batch": {
     "name": "Route 209 Spiritomb battle behavior correction",
@@ -1148,14 +1158,13 @@
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
   },
   "latest_narc_audit": {
-    "scope": "byte identity among comparable changed NARC payloads only",
-    "matched_members": 6444,
-    "compared_members": 6492,
-    "percent": 99.26,
-    "mismatched_members": 48,
-    "unavailable_target_indices_excluded": 32,
-    "audit": ".toolchain/tmp/narc-coverage-route210-exact.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route210-exact.json"
+    "date": "2026-12-15",
+    "report": ".toolchain/tmp/narc-coverage-regi-expanded.json",
+    "comparable_members": 6492,
+    "matched_members": 6457,
+    "mismatched_members": 35,
+    "percent": 99.46,
+    "note": "The rebuilt filesystem snapshot was updated with the current built scr_seq.narc before auditing; other archives are unchanged since the last full-ROM build."
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",
@@ -5368,7 +5377,7 @@
     "save_compatibility_tested": false
   },
   "latest_regi_ruins_gates_batch": {
-    "name": "Remove the remaining postgame gate from the three Regi Ruins dot-completion helpers",
+    "name": "Reconstruct the three Regi Ruins script members byte-for-byte",
     "date": "2026-12-15",
     "source_files": [
       "res/field/maps/iron_ruins/scripts.s",
@@ -5381,22 +5390,22 @@
       396
     ],
     "target_member_bytes": 1255,
-    "rebuilt_member_bytes": 516,
-    "differing_bytes_per_member": 1157,
-    "behavior": "Target statue paths do not require FLAG_GAME_COMPLETED or a fateful-encounter Regigigas. All three source dot-completion helpers now proceed directly to the target statue activation sequence after every dot is active.",
-    "semantic_status": "Target member 392 disassembly has no FLAG_GAME_COMPLETED branch at the shared dot-completion helper; parallel source correction applied to members 394 and 396. The three scripts remain structurally different due expanded target dot logic.",
+    "rebuilt_member_bytes": 1255,
+    "differing_bytes_per_member": 0,
+    "behavior": "Native assembler macros reproduce target per-dot entry sequences and target ordering. Statue activation requires all dots but not FLAG_GAME_COMPLETED. Registeel, Regice, and Regirock static battles are level 60.",
+    "semantic_status": "Members 392, 394, and 396 match their target payloads byte-for-byte; all nine entry offsets are verified.",
     "full_rom_build": false,
     "full_rom_sha1": null,
     "changed_narc_identity": {
       "comparable_members": 6492,
-      "matched_members": 6454,
-      "mismatched_members": 38,
+      "matched_members": 6457,
+      "mismatched_members": 35,
       "excluded_unavailable_target_members": 32,
-      "percent": 99.41
+      "percent": 99.46
     },
-    "exact_changed_script_members": 177,
+    "exact_changed_script_members": 180,
     "comparable_changed_script_members": 215,
-    "exact_changed_script_percent": 82.33,
+    "exact_changed_script_percent": 83.72,
     "whole_rom_comparison": {
       "changed_named_paths": 20,
       "changed_fat_entries": 304,
@@ -5408,10 +5417,34 @@
     },
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "narc_audit": ".toolchain/tmp/narc-coverage-regi-gates.json",
-    "script_audit": ".toolchain/tmp/script-audit-regi-gates-final.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-regi-expanded.json",
+    "script_audit": ".toolchain/tmp/script-audit-regi-expanded.json",
     "whole_rom_report": ".toolchain/tmp/current-vs-renegade-regi-gates.json",
-    "full_rom_build_blocker": "No full ROM build was attempted after the script-only batch; the prior documented mwccarm SIGSYS remains unresolved."
+    "full_rom_build_blocker": "Bundled mwccarm stops at error code 287 / SIGSYS while compiling src_rtc.c and src_string_template.c.",
+    "target_entry_offsets": [
+      38,
+      53,
+      319,
+      502,
+      660,
+      793,
+      901,
+      984,
+      1042
+    ],
+    "rebuilt_entry_offsets": [
+      38,
+      53,
+      319,
+      502,
+      660,
+      793,
+      901,
+      984,
+      1042
+    ],
+    "all_entry_offsets_match": true,
+    "script_archive_build": true
   },
   "latest_snowpoint_west_house_shop_batch": {
     "name": "Reconstruct the two-page Snowpoint City West House evolution-item shop",

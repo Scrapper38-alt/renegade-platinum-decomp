@@ -13,12 +13,16 @@
     ScriptEntry IronRuins_DotSouthEast
     ScriptEntryEnd
 
+// Renegade keeps each map-local dot dispatch and its orphaned continuations
+// bytes in this order; the macro emits the repeated target sequence natively.
+.macro IronRuins_DotActivation localVar
+    SetVar \localVar, 1
+    GoToIfGe VAR_IRON_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IronRuins_DotEnd
+    GoTo IronRuins_ActivateDot
+.endm
+
 IronRuins_OnTransition:
     GoToIfLt VAR_IRON_RUINS_STATE, RUINS_STATE_DID_NOT_CATCH_REGI, IronRuins_ResetState
-    End
-
-IronRuins_ResetState:
-    SetVar VAR_IRON_RUINS_STATE, 0
     End
 
 IronRuins_Statue:
@@ -34,14 +38,96 @@ IronRuins_Statue:
     SetVar VAR_IRON_RUINS_STATE, RUINS_STATE_ACTIVATED_STATUE
     Message IronRuins_Text_SomethingChangedInTheAir
     GoTo IronRuins_StatueEnd
+
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x01
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x02
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x03
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x04
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x05
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x06
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_IRON_RUINS_STATE, 0
     End
+
+IronRuins_DotNorthWest:
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x01
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x02
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x03
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x04
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x05
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x06
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_IRON_RUINS_STATE, 0
+    End
+
+IronRuins_DotNorthEast:
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x02
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x03
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x04
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x05
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x06
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_IRON_RUINS_STATE, 0
+    End
+
+IronRuins_DotWest:
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x03
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x04
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x05
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x06
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_IRON_RUINS_STATE, 0
+    End
+
+IronRuins_DotMiddle:
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x04
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x05
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x06
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_IRON_RUINS_STATE, 0
+    End
+
+IronRuins_DotEast:
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x05
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x06
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_IRON_RUINS_STATE, 0
+    End
+
+IronRuins_DotSouthWest:
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x06
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_IRON_RUINS_STATE, 0
+    End
+
+IronRuins_DotSouthEast:
+    IronRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_IRON_RUINS_STATE, 0
+    End
+
+IronRuins_ResetState:
+    SetVar VAR_IRON_RUINS_STATE, 0
+    End
+
+IronRuins_CaughtRegisteelStatueStoppedEmanatingPower:
+    Message IronRuins_Text_StatueStoppedEmanatingPower
+    GoTo IronRuins_StatueEnd
+
+IronRuins_DidNotCatchRegisteelStatueStoppedEmanatingPower:
+    SetVar VAR_IRON_RUINS_STATE, RUINS_STATE_DID_NOT_CATCH_REGI
+    Message IronRuins_Text_StatueStoppedEmanatingPower
+    GoTo IronRuins_StatueEnd
+
+IronRuins_ItsAStatueOfAPokemon:
+    Message IronRuins_Text_ItsAStatueOfAPokemon
+    GoTo IronRuins_StatueEnd
 
 IronRuins_EncounterRegisteel:
     PlayCry SPECIES_REGISTEEL
     Message IronRuins_Text_RegisteelCry
     WaitCry
     CloseMessage
-    StartLegendaryBattle SPECIES_REGISTEEL, 30
+    StartLegendaryBattle SPECIES_REGISTEEL, 60
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, IronRuins_BlackOut
     CheckDidNotCapture VAR_RESULT
@@ -50,73 +136,13 @@ IronRuins_EncounterRegisteel:
     ReleaseAll
     End
 
-IronRuins_CaughtRegisteelStatueStoppedEmanatingPower:
-    Message IronRuins_Text_StatueStoppedEmanatingPower
-    GoTo IronRuins_StatueEnd
-    End
-
-IronRuins_DidNotCatchRegisteelStatueStoppedEmanatingPower:
-    SetVar VAR_IRON_RUINS_STATE, RUINS_STATE_DID_NOT_CATCH_REGI
-    Message IronRuins_Text_StatueStoppedEmanatingPower
-    GoTo IronRuins_StatueEnd
-    End
-
-IronRuins_BlackOut:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-IronRuins_ItsAStatueOfAPokemon:
-    Message IronRuins_Text_ItsAStatueOfAPokemon
-    GoTo IronRuins_StatueEnd
-    End
-
 IronRuins_StatueEnd:
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-IronRuins_DotNorthWest:
-    SetVar VAR_MAP_LOCAL_0x01, 1
-    GoToIfGe VAR_IRON_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IronRuins_DotEnd
-    GoTo IronRuins_ActivateDot
-    End
-
-IronRuins_DotNorthEast:
-    SetVar VAR_MAP_LOCAL_0x02, 1
-    GoToIfGe VAR_IRON_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IronRuins_DotEnd
-    GoTo IronRuins_ActivateDot
-    End
-
-IronRuins_DotWest:
-    SetVar VAR_MAP_LOCAL_0x03, 1
-    GoToIfGe VAR_IRON_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IronRuins_DotEnd
-    GoTo IronRuins_ActivateDot
-    End
-
-IronRuins_DotMiddle:
-    SetVar VAR_MAP_LOCAL_0x04, 1
-    GoToIfGe VAR_IRON_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IronRuins_DotEnd
-    GoTo IronRuins_ActivateDot
-    End
-
-IronRuins_DotEast:
-    SetVar VAR_MAP_LOCAL_0x05, 1
-    GoToIfGe VAR_IRON_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IronRuins_DotEnd
-    GoTo IronRuins_ActivateDot
-    End
-
-IronRuins_DotSouthWest:
-    SetVar VAR_MAP_LOCAL_0x06, 1
-    GoToIfGe VAR_IRON_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IronRuins_DotEnd
-    GoTo IronRuins_ActivateDot
-    End
-
-IronRuins_DotSouthEast:
-    SetVar VAR_MAP_LOCAL_0x07, 1
-    GoToIfGe VAR_IRON_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IronRuins_DotEnd
-    GoTo IronRuins_ActivateDot
+IronRuins_DotEnd:
     End
 
 IronRuins_ActivateDot:
@@ -127,7 +153,9 @@ IronRuins_ActivateDot:
     ReleaseAll
     End
 
-IronRuins_DotEnd:
+IronRuins_BlackOut:
+    BlackOutFromBattle
+    ReleaseAll
     End
 
 IronRuins_ActivateStatue:
@@ -139,5 +167,3 @@ IronRuins_ActivateStatue:
     CloseMessage
     ReleaseAll
     End
-
-    .balign 4, 0

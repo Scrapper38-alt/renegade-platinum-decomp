@@ -2278,3 +2278,10 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Beim erneuten Vergleich fiel auf, dass der Dot-Abschlusshelfer in allen drei Ruinen noch `FLAG_GAME_COMPLETED` prüfte. Die Referenz springt nach Aktivierung aller Punkte direkt zur Statue. Diese letzte Zusatzsperre ist aus Eisen-, Eisberg- und Felsgipfelruine entfernt.
 - Der Script-NARC-Build gelingt. Die drei Member sind weiterhin strukturell verschieden: je 1.255 Zielbyte und 516 Buildbyte; der aggregierte Scriptmember-Audit bleibt **177/215 (82,33 %)**, die vergleichbare NARC-Payloadquote **6.454/6.492 (99,41 %)**. Die entfernte Sperre reduziert den Buildmember von 524 auf 516 Byte; die große Abweichung liegt weiter in der abweichenden Dot-Scriptstruktur.
 - Voll-ROM-Build nach dieser Änderung nicht ausgeführt; Laufzeit- und Speicherstandtests offen. Audit: `.toolchain/tmp/script-audit-regi-gates-final.json`.
+
+## Drei Regi-Ruinen: Dot-Scripts bytegenau rekonstruiert (2026-12-15)
+
+- Die Scriptmember 392, 394 und 396 stimmen jetzt je **1.255/1.255 Byte** mit dem Ziel überein. Alle neun Entry-Offsets matchen `[38, 53, 319, 502, 660, 793, 901, 984, 1042]`. Die wiederholten Dot-Handler und Abschlussblöcke sind über native, zustands- und variablenparametrisierte Assembler-Makros erzeugt. Die Statue aktiviert sich nach dem letzten Dot ohne Postgame-Sperre; die Regi-Kämpfe stehen auf Level 60.
+- Script-NARC-Build erfolgreich. Exakte geänderte Scripts: **180/215 (83,72 %)**; vergleichbare geänderte NARC-Payloads: **6.457/6.492 (99,46 %)**. Das sind scoped Payload-Bytequoten, keine Gesamtumsetzungsquote oder ROM-Gleichheit.
+- Der Voll-ROM-Build wurde ausgeführt, stoppt aber erneut in den unabhängigen C-Objekten `src_rtc.c` und `src_string_template.c`: `mwccarm` endet mit Fehlercode 287/SIGSYS. Laufzeit- und Speicherstandtests offen.
+- Audit: `.toolchain/tmp/script-audit-regi-expanded.json`; Buildlog: `/tmp/renegade-full-build-regi.log`.

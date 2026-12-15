@@ -13,12 +13,16 @@
     ScriptEntry IcebergRuins_DotSouth
     ScriptEntryEnd
 
+// Renegade keeps each map-local dot dispatch and its orphaned continuations
+// bytes in this order; the macro emits the repeated target sequence natively.
+.macro IcebergRuins_DotActivation localVar
+    SetVar \localVar, 1
+    GoToIfGe VAR_ICEBERG_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IcebergRuins_DotEnd
+    GoTo IcebergRuins_ActivateDot
+.endm
+
 IcebergRuins_OnTransition:
     GoToIfLt VAR_ICEBERG_RUINS_STATE, RUINS_STATE_DID_NOT_CATCH_REGI, IcebergRuins_ResetState
-    End
-
-IcebergRuins_ResetState:
-    SetVar VAR_ICEBERG_RUINS_STATE, 0
     End
 
 IcebergRuins_Statue:
@@ -34,14 +38,96 @@ IcebergRuins_Statue:
     SetVar VAR_ICEBERG_RUINS_STATE, RUINS_STATE_ACTIVATED_STATUE
     Message IcebergRuins_Text_SomethingChangedInTheAir
     GoTo IcebergRuins_StatueEnd
+
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x01
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x02
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x03
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x04
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x05
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x06
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ICEBERG_RUINS_STATE, 0
     End
+
+IcebergRuins_DotNorth:
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x01
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x02
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x03
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x04
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x05
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x06
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ICEBERG_RUINS_STATE, 0
+    End
+
+IcebergRuins_DotFarWest:
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x02
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x03
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x04
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x05
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x06
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ICEBERG_RUINS_STATE, 0
+    End
+
+IcebergRuins_DotMiddleWest:
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x03
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x04
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x05
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x06
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ICEBERG_RUINS_STATE, 0
+    End
+
+IcebergRuins_DotMiddle:
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x04
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x05
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x06
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ICEBERG_RUINS_STATE, 0
+    End
+
+IcebergRuins_DotMiddleEast:
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x05
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x06
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ICEBERG_RUINS_STATE, 0
+    End
+
+IcebergRuins_DotFarEast:
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x06
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ICEBERG_RUINS_STATE, 0
+    End
+
+IcebergRuins_DotSouth:
+    IcebergRuins_DotActivation VAR_MAP_LOCAL_0x07
+    SetVar VAR_ICEBERG_RUINS_STATE, 0
+    End
+
+IcebergRuins_ResetState:
+    SetVar VAR_ICEBERG_RUINS_STATE, 0
+    End
+
+IcebergRuins_CaughtRegiceStatueStoppedEmanatingPower:
+    Message IcebergRuins_Text_StatueStoppedEmanatingPower
+    GoTo IcebergRuins_StatueEnd
+
+IcebergRuins_DidNotCatchRegiceStatueStoppedEmanatingPower:
+    SetVar VAR_ICEBERG_RUINS_STATE, RUINS_STATE_DID_NOT_CATCH_REGI
+    Message IcebergRuins_Text_StatueStoppedEmanatingPower
+    GoTo IcebergRuins_StatueEnd
+
+IcebergRuins_ItsAStatueOfAPokemon:
+    Message IcebergRuins_Text_ItsAStatueOfAPokemon
+    GoTo IcebergRuins_StatueEnd
 
 IcebergRuins_EncounterRegice:
     PlayCry SPECIES_REGICE
     Message IcebergRuins_Text_RegiceCry
     WaitCry
     CloseMessage
-    StartLegendaryBattle SPECIES_REGICE, 30
+    StartLegendaryBattle SPECIES_REGICE, 60
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, IcebergRuins_BlackOut
     CheckDidNotCapture VAR_RESULT
@@ -50,73 +136,13 @@ IcebergRuins_EncounterRegice:
     ReleaseAll
     End
 
-IcebergRuins_CaughtRegiceStatueStoppedEmanatingPower:
-    Message IcebergRuins_Text_StatueStoppedEmanatingPower
-    GoTo IcebergRuins_StatueEnd
-    End
-
-IcebergRuins_DidNotCatchRegiceStatueStoppedEmanatingPower:
-    SetVar VAR_ICEBERG_RUINS_STATE, RUINS_STATE_DID_NOT_CATCH_REGI
-    Message IcebergRuins_Text_StatueStoppedEmanatingPower
-    GoTo IcebergRuins_StatueEnd
-    End
-
-IcebergRuins_BlackOut:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-IcebergRuins_ItsAStatueOfAPokemon:
-    Message IcebergRuins_Text_ItsAStatueOfAPokemon
-    GoTo IcebergRuins_StatueEnd
-    End
-
 IcebergRuins_StatueEnd:
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-IcebergRuins_DotNorth:
-    SetVar VAR_MAP_LOCAL_0x01, 1
-    GoToIfGe VAR_ICEBERG_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IcebergRuins_DotEnd
-    GoTo IcebergRuins_ActivateDot
-    End
-
-IcebergRuins_DotFarWest:
-    SetVar VAR_MAP_LOCAL_0x02, 1
-    GoToIfGe VAR_ICEBERG_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IcebergRuins_DotEnd
-    GoTo IcebergRuins_ActivateDot
-    End
-
-IcebergRuins_DotMiddleWest:
-    SetVar VAR_MAP_LOCAL_0x03, 1
-    GoToIfGe VAR_ICEBERG_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IcebergRuins_DotEnd
-    GoTo IcebergRuins_ActivateDot
-    End
-
-IcebergRuins_DotMiddle:
-    SetVar VAR_MAP_LOCAL_0x04, 1
-    GoToIfGe VAR_ICEBERG_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IcebergRuins_DotEnd
-    GoTo IcebergRuins_ActivateDot
-    End
-
-IcebergRuins_DotMiddleEast:
-    SetVar VAR_MAP_LOCAL_0x05, 1
-    GoToIfGe VAR_ICEBERG_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IcebergRuins_DotEnd
-    GoTo IcebergRuins_ActivateDot
-    End
-
-IcebergRuins_DotFarEast:
-    SetVar VAR_MAP_LOCAL_0x06, 1
-    GoToIfGe VAR_ICEBERG_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IcebergRuins_DotEnd
-    GoTo IcebergRuins_ActivateDot
-    End
-
-IcebergRuins_DotSouth:
-    SetVar VAR_MAP_LOCAL_0x07, 1
-    GoToIfGe VAR_ICEBERG_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IcebergRuins_DotEnd
-    GoTo IcebergRuins_ActivateDot
+IcebergRuins_DotEnd:
     End
 
 IcebergRuins_ActivateDot:
@@ -127,7 +153,9 @@ IcebergRuins_ActivateDot:
     ReleaseAll
     End
 
-IcebergRuins_DotEnd:
+IcebergRuins_BlackOut:
+    BlackOutFromBattle
+    ReleaseAll
     End
 
 IcebergRuins_ActivateStatue:
@@ -139,5 +167,3 @@ IcebergRuins_ActivateStatue:
     CloseMessage
     ReleaseAll
     End
-
-    .balign 4, 0

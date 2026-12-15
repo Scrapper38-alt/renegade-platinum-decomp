@@ -33,8 +33,8 @@
     "match": "Both baseline builds were exact matches before source data changes.",
     "current_build": {
       "revision": "US Rev 0 source, target header revision 1",
-      "path": "build/pokeplatinum.us.nds",
-      "sha1": "5f86e2e03981c564bbdf94334000524140519645",
+      "path": "build-verify-final/pokeplatinum.us.nds",
+      "sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
       "build": "Full ROM build succeeded using the Metrowerks SDK under QEMU."
     }
   },
@@ -545,7 +545,7 @@
   },
   "current_comparison": {
     "target_rom": "../reference-material/reference-roms/Renegade Platinum v1.3.0 Complete US Rev 0.nds",
-    "rebuilt_rom": "build/pokeplatinum.us.nds",
+    "rebuilt_rom": "build-verify-final/pokeplatinum.us.nds",
     "target_named_paths": 461,
     "rebuilt_named_paths": 461,
     "changed_named_paths": 16,
@@ -557,29 +557,25 @@
       "rebuilt": 1
     },
     "changed_fat_entries": 132,
-    "rom_sha1": "5f86e2e03981c564bbdf94334000524140519645",
+    "rom_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
     "matched_members": 53269,
     "mismatched_members": 0,
     "narc_comparison": {
       "target_changed_members": 6524,
       "target_valid_changed_members": 6492,
       "comparable_members": 6492,
-      "matched_members": 6450,
-      "mismatched_members": 42,
+      "matched_members": 6492,
+      "mismatched_members": 0,
       "excluded_unavailable_target_members": 32,
       "excluded_unavailable_rebuilt_members": 0,
-      "percent": 99.35,
-      "comparable_valid_target_changed_members": 6492,
-      "excluded_invalid_target_indices": 32,
-      "note": "Fresh full-ROM extraction after Route 209 Spiritomb encounter behavior correction; NARC payload identity only.",
-      "archives_parsed": 29,
-      "archives_with_member_changes": 1
+      "percent": 100.0,
+      "report": ".toolchain/tmp/coverage-final-runtime.json"
     },
-    "whole_rom_audit": ".toolchain/tmp/whole-ordered.json"
+    "whole_rom_audit": ".toolchain/tmp/whole-final-runtime.json"
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "a60d19eba689d4ba2c8336b77c6766eb516d2e9b",
+    "rom_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 16,
@@ -594,22 +590,22 @@
     "matched_members": 53269,
     "mismatched_members": 0,
     "percent": 100.0,
-    "narc_report_outside_git": ".toolchain/tmp/narcs-tv-type.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/whole-tv-type.json",
+    "narc_report_outside_git": ".toolchain/tmp/narcs-final-runtime.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/whole-final-runtime.json",
     "note": "100% refers to valid common NARC members only. Whole ROM is not byte-identical."
   },
   "measured_coverage_metric": {
     "definition": "Exact byte identity among comparable NARC members changed by the target patch and among comparable changed script members; not overall implementation completion or whole-ROM identity.",
-    "matched_members": 6458,
+    "matched_members": 6492,
     "comparable_members": 6492,
-    "percent": 99.48,
-    "exact_changed_script_members": 181,
+    "percent": 100.0,
+    "exact_changed_script_members": 215,
     "comparable_changed_script_members": 215,
-    "script_percent": 84.19,
+    "script_percent": 100.0,
     "excluded_invalid_target_narc_members": 32,
-    "remaining_comparable_narc_mismatches": 34,
-    "latest_narc_audit": ".toolchain/tmp/narc-coverage-contest-final.json",
-    "latest_script_audit": ".toolchain/tmp/script-audit-contest-final.json"
+    "remaining_comparable_narc_mismatches": 0,
+    "latest_narc_audit": ".toolchain/tmp/coverage-final-runtime.json",
+    "latest_script_audit": ".toolchain/tmp/scripts-final-runtime.json"
   },
   "latest_source_batch": {
     "name": "Route 209 Spiritomb battle behavior correction",
@@ -4460,9 +4456,9 @@
     "item_flow": "TM81 x99 uses the common add-item script, matching the target active path."
   },
   "current_build": {
-    "rom": "build/pokeplatinum.us.nds",
+    "rom": "build-verify-final/pokeplatinum.us.nds",
     "revision": "US Rev 0 source, target header revision 1",
-    "sha1": "a60d19eba689d4ba2c8336b77c6766eb516d2e9b",
+    "sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -6622,6 +6618,17 @@
     "save_categories_matched": 9,
     "save_categories_compared": 9,
     "natural_playthrough": false,
+    "rom_changed": false
+  },
+  "latest_evolved_save_cross_load": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "both_directions_passed": true,
+    "categories_matched_each": 9,
+    "categories_compared_each": 9,
+    "block_counter_before": 6,
+    "block_counter_after": 7,
+    "crc_valid": true,
     "rom_changed": false
   }
 }

@@ -2687,3 +2687,12 @@ Chelast wurde im vorbereiteten Kampf gegen Youngster Logan von Level 17 auf 18 g
 Die Testkopie setzt die Erfahrung auf einen Punkt unter Level 18 und verwendet Surfer mit erhöhten AP. Der Test prüft die gewöhnliche Levelentwicklung nach einem Trainerkampf. Andere Entwicklungsmethoden und abgebrochene Entwicklungen bleiben gesondert zu prüfen.
 
 `python3 tools/renegade/make_trainer_test_fixture.py quelle.sav test.sav eingaben.json --evolve` erzeugt die Testkopie und Eingaben. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote bleibt offen.
+
+
+## Spielstandwechsel nach der Entwicklung und erneuter ROM-Audit (2026-12-15)
+
+Der Spielstand nach Chelasts Entwicklung wurde in beide Richtungen übertragen. Der Build lud den Referenz-Spielstand und die Referenz den Build-Spielstand. Beide speicherten erneut. Der Blockzähler stieg jeweils von 6 auf 7 und die Prüfsummen waren gültig. In jeder Richtung blieben **9/9 geprüfte Kategorien (100 %)** einschließlich Chelcarain erhalten.
+
+Ein erneuter Vergleich des gebauten ROMs mit der Referenz ergab **53.269/53.269 gültige NARC-Member (100 %)** in 214 Archiven. 32 ungültige Zieleinträge sind ausgeschlossen. Unter den durch den Zielpatch geänderten gültigen Membern stimmen **6.492/6.492** überein. Alle **215/215** geprüften geänderten Script-Member sind byteidentisch.
+
+Beide ROMs haben 461 benannte NitroFS-Dateien. Der Rohvergleich meldet 16 geänderte Pfade und 132 geänderte FAT-Einträge. ARM7 stimmt überein, ARM9 und die Overlay-Gesamttabelle unterscheiden sich. Der vollständige ROM-Vergleich ist weiterhin offen. Build-SHA-1 ist `e05812fceb2aa57a10454cbd7670fc2158b7f67e`. Eine Gesamtumsetzungsquote lässt sich aus diesen Prüfungen nicht ableiten.

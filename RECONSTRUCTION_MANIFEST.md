@@ -1,3 +1,7 @@
+## Anwendung der Typentabelle (2026-12-15)
+
+`BattleSystem_ApplyTypeChart` stimmt über **812/812 Byte (100 %)** nach Auflösung der Tabellenadresse und Normalisierung der Aufrufe überein. Alle 26 Aufrufstellen haben konsistente Zuordnungen zu zehn Zielen. Die Körper dieser zehn Unterfunktionen sind durch diesen Vergleich noch nicht vollständig geprüft. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Spielrekonstruktion ist nicht belegt.
+
 ## Typenwirkung im Kampf (2026-12-15)
 
 Der Overlay-Prüfer vergleicht `BattleSystem_TypeMatchupMultiplier` über **76/76 Byte (100 %)** nach Aufrufnormalisierung. Die Tabellenadresse verweist auf die bereits verglichenen 990 Byte der Typentabelle. Die beiden Divisionsaufrufe führen jeweils zur gleichen Routine. Deren **1.008/1.008 Byte (100 %)** stimmen direkt überein. Damit sind die Befehle und ihre für diese Berechnung verwendeten Daten zugeordnet. Andere Kampfroutinen und die vollständige Kampfausführung bleiben offen. Der ROM-Build blieb unverändert.

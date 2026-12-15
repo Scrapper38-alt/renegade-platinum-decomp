@@ -2,6 +2,13 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "type_chart_application": {
+      "function": "BattleSystem_ApplyTypeChart",
+      "matched_code_and_data_bytes": 812,
+      "call_sites": 26,
+      "distinct_targets": 10,
+      "scope": "Normalized instructions and chart address, consistent call target pairs. Callee behavior remains partially unverified."
+    },
     "type_multiplier": {
       "function": "BattleSystem_TypeMatchupMultiplier",
       "matched_code_bytes": 76,

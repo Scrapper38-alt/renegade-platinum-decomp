@@ -82,6 +82,26 @@ def verify(clean_path, target_path, build_path, elf, nm):
             and a + division_size <= len(build_arm9) and b + division_size <= len(target_arm9)
             and build_arm9[a:a + division_size] == target_arm9[b:b + division_size],
             "type multiplier division implementation")
+    chart_use_address, chart_use = symbol(16, "BattleSystem_ApplyTypeChart")
+    chart_use_offset = chart_use_address - build[16][0]
+    target_chart_use_address = target[16][0] + chart_use_offset
+    target_chart_use = target[16][3][chart_use_offset:chart_use_offset + len(chart_use)]
+    require(len(chart_use) == 0x32c and normalize_thumb_calls(chart_use[:0x324])
+            == normalize_thumb_calls(target_chart_use[:0x324])
+            and struct.unpack_from("<I", chart_use, 0x324)[0] == chart_address
+            and struct.unpack_from("<I", target_chart_use, 0x324)[0] == target_chart
+            and chart_use[0x328:] == target_chart_use[0x328:], "type chart application")
+    chart_calls = dict(thumb_call_targets(chart_use[:0x324], chart_use_address))
+    target_chart_calls = dict(thumb_call_targets(target_chart_use[:0x324], target_chart_use_address))
+    require(chart_calls.keys() == target_chart_calls.keys() and len(chart_calls) == 26,
+            "type chart application call sites")
+    call_pairs = {}
+    for offset, destination in chart_calls.items():
+        other = target_chart_calls[offset]
+        require(destination not in call_pairs or call_pairs[destination] == other,
+                "type chart application call correspondence")
+        call_pairs[destination] = other
+    require(call_pairs.get(division) == target_division, "type chart application division")
     obedience = symbol(16, "BattleControllerPlayer_CheckObedience")[1]
     target_obedience = target[16][3][0x12ffc:0x12ffc + len(obedience)]
     require(len(obedience) == 796 and normalize_thumb_calls(obedience) == normalize_thumb_calls(target_obedience)
@@ -183,6 +203,8 @@ def verify(clean_path, target_path, build_path, elf, nm):
             "unchanged_overlay_payloads": inventory["unchanged_payloads"],
             "fairy_palette_bytes": len(palette), "type_chart_bytes": len(chart),
             "type_multiplier_bytes": len(type_code), "type_multiplier_division_bytes": division_size,
+            "type_chart_application_bytes": len(chart_use), "type_chart_application_calls": len(chart_calls),
+            "type_chart_application_distinct_targets": len(call_pairs),
             "type_chart_pointer_sites_per_rom": len(TYPE_POINTERS), "pokedex_types": 18,
             "intro_species_arguments": 2, "gts_requirements_bytes": len(gts),
             "gts_requirements_call_targets": len(expected_calls),

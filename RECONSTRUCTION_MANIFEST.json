@@ -6259,5 +6259,17 @@
       8500
     ],
     "whole_rom_identical": false
+  },
+  "latest_narc_packing_audit": {
+    "date": "2026-12-15",
+    "tool": "tools/renegade/audit_narc_packing.py",
+    "report": ".toolchain/tmp/narc-packing-audit.json",
+    "common_archives": 214,
+    "raw_different": 16,
+    "same_member_layout_among_different": 8,
+    "different_valid_target_members": 0,
+    "invalid_target_entries_excluded": 32,
+    "extra_rebuilt_entries": 32,
+    "runtime_equivalence_verified": false
   }
 }

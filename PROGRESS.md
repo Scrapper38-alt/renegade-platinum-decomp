@@ -2430,3 +2430,11 @@ Der Renegade-Build lässt das ungenutzte ursprüngliche Archiv `personal.narc` a
 Der Vollbuild gelang mit SHA-1 `5f86e2e03981c564bbdf94334000524140519645`. Der Audit bestätigt **461/461 Dateiplätze und 122/122 ARM9-Overlay-Datei-IDs (100 %)**. Die NARC-Prüfung bestätigt **53.269/53.269 gültige Member (100 %)**, 32 ungültige Zielindizes sind ausgeschlossen. Die drei Team-Aufnahmen nach dem Laden des Referenz-Spielstands stimmen erneut pixelgenau überein.
 
 Der Rohvergleich meldet noch 16 abweichende benannte Pfade und 132 abweichende FAT-Einträge. ARM7 stimmt, ARM9 und Overlay-Binärdateien weichen ab. Die Dateiplatzprüfung erfasst Pfade und IDs, keine Bytegleichheit aller Dateiinhalte. Berichte liegen unter `.toolchain/tmp/filesystem-id-check.json`, `.toolchain/tmp/whole-ordered.json` und `.toolchain/tmp/all-narcs-ordered.json`.
+
+## NARC-Verpackung und Bytevergleich (2026-12-15)
+
+Der zusätzliche Audit `tools/renegade/audit_narc_packing.py` vergleicht die gültigen Zielmember und prüft bei gleicher Memberanordnung die Position abweichender Bytes. Von 214 gemeinsamen Archiven unterscheiden sich 16 als Rohdatei. Bei allen 214 stimmen die 53.269 gültigen Zielmember überein. 32 ungültige Zielindizes bleiben ausgeschlossen. Der Build enthält dort 32 zusätzliche gültige Einträge.
+
+Bei acht der 16 Rohabweichungen sind die Memberbereiche gleich angeordnet. In diesen acht Archiven unterscheiden sich jeweils zwei Containerbytes und keine Memberbytes. Bei den übrigen acht ändern sich die Memberbereiche oder die Archivstruktur. Die gültigen Zielmember stimmen auch dort überein. Die Bedeutung der ungültigen Zielindizes ist ungeklärt. Der Audit bewertet keine Laufzeitwirkung der Containerdaten. Der Bericht liegt unter `.toolchain/tmp/narc-packing-audit.json`.
+
+Die Laufzeitprobe erreichte auf Route 201 den Rivalen-Folgezustand 3 aus Zustand 2. Der weitere Verlauf bis zum See wurde in dieser Probe nicht abgeschlossen.

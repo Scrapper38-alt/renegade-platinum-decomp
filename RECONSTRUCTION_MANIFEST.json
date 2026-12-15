@@ -592,7 +592,13 @@
     "percent": 100.0,
     "narc_report_outside_git": ".toolchain/tmp/narcs-final-runtime.json",
     "whole_rom_report_outside_git": ".toolchain/tmp/whole-final-runtime.json",
-    "note": "100% refers to valid common NARC members only. Whole ROM is not byte-identical."
+    "note": "100% refers to valid common NARC members only. Whole ROM is not byte-identical.",
+    "packing_audit": {
+      "common_archives": 214,
+      "raw_different": 16,
+      "different_valid_members": 0,
+      "report": ".toolchain/tmp/packing-final-runtime.json"
+    }
   },
   "measured_coverage_metric": {
     "definition": "Exact byte identity among comparable NARC members changed by the target patch and among comparable changed script members; not overall implementation completion or whole-ROM identity.",
@@ -6630,5 +6636,23 @@
     "block_counter_after": 7,
     "crc_valid": true,
     "rom_changed": false
+  },
+  "latest_arm9_patch_inventory": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "changed_bytes": 266,
+    "groups": 94,
+    "mapped_groups": 94,
+    "exact_data_symbols": [
+      "sMapHeaders",
+      "sPokemonIconPaletteIndex",
+      "sTMHMMoves",
+      "sGameCornerPrizeData",
+      "VeilstoneDeptStoreStock_3F_DOWN",
+      "VeilstoneDeptStoreStock_3F_UP"
+    ],
+    "routine": "Pokemon_IsPersonalityShiny",
+    "report": ".toolchain/tmp/arm9-patch-inventory.json",
+    "scope": "Clean-to-target patch attribution, not full engine equivalence"
   }
 }

@@ -1791,3 +1791,14 @@ Der Spielstand nach Chelasts Entwicklung wurde in beide Richtungen übertragen. 
 Ein erneuter Vergleich des gebauten ROMs mit der Referenz ergab **53.269/53.269 gültige NARC-Member (100 %)** in 214 Archiven. 32 ungültige Zieleinträge sind ausgeschlossen. Unter den durch den Zielpatch geänderten gültigen Membern stimmen **6.492/6.492** überein. Alle **215/215** geprüften geänderten Script-Member sind byteidentisch.
 
 Beide ROMs haben 461 benannte NitroFS-Dateien. Der Rohvergleich meldet 16 geänderte Pfade und 132 geänderte FAT-Einträge. ARM7 stimmt überein, ARM9 und die Overlay-Gesamttabelle unterscheiden sich. Der vollständige ROM-Vergleich ist weiterhin offen. Build-SHA-1 ist `e05812fceb2aa57a10454cbd7670fc2158b7f67e`. Eine Gesamtumsetzungsquote lässt sich aus diesen Prüfungen nicht ableiten.
+
+
+## Inventar der ARM9-Änderungen (2026-12-15)
+
+Der direkte Vergleich des ARM9-Bereichs der sauberen US-ROM mit der Referenz findet 266 geänderte Byte. Bei einem Abstand von höchstens sieben unveränderten Byte werden sie zu 94 Gruppen zusammengefasst. **94/94 Gruppen (100 %)** wurden Quellsymbolen zugeordnet.
+
+66 Gruppen liegen in den Kartenheadern, 20 in der Icon-Palettentabelle, drei in der TM-/VM-Tabelle, zwei in den Spielhallenpreisen und je eine in zwei Ladenbeständen. Die sechs vollständigen Datensymbole stimmen byteweise mit der Referenz überein. Eine Gruppe betrifft `Pokemon_IsPersonalityShiny`. Die Shiny-Schwelle wird im Engine-Audit gesondert geprüft.
+
+Die Zuordnung außerhalb der Kartenheader nutzt eindeutige unveränderte Bytefolgen und prüft bei Datensymbolen den vollständigen Inhalt. Die Zuordnung ist ein Diagnoseverfahren für die Änderungen von sauberer ROM zu Referenz. Sie beweist keine vollständige Gleichheit aller ARM9-Routinen oder Overlays.
+
+Das Werkzeug `tools/renegade/audit_arm9_patch_inventory.py` erzeugt das Inventar. Der aktuelle Engine-Audit besteht **55/55 ausgewählte Kontrollen (100 %)**. Die vollständige ROM bleibt verschieden. Der Rohvergleich der 16 unterschiedlichen NitroFS-Dateien zeigt ausschließlich NARC-Container mit identischen gültigen Zielmembern. Bei 32 ungültigen Zieleinträgen sind im Build zusätzliche gültige Einträge vorhanden. Ihre Referenzinhalte sind nicht zuverlässig bestimmbar.

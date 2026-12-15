@@ -1,7 +1,7 @@
 import struct
 import unittest
 
-from audit_gts_build import compare_external_arm9, normalize_function
+from audit_gts_build import compare_external_arm9, fp_sections, normalize_function
 
 
 class GtsBuildTest(unittest.TestCase):
@@ -31,6 +31,17 @@ class GtsBuildTest(unittest.TestCase):
         target[36] ^= 1
         result = compare_external_arm9({(base + 16, base + 16)}, symbols, base, build, base, target)
         self.assertEqual(len(result["unresolved"]), 1)
+
+    def test_arm_library_section(self):
+        map_text = "  02000010 00000008 .text   .text (FP_fastI_v5t_LE.a _f_add.o)"
+        sections = fp_sections(map_text)
+        self.assertEqual(sections, [(0x2000010, 0x2000018)])
+        build, target = bytearray(32), bytearray(32)
+        struct.pack_into("<II", build, 16, 0xeb000001, 0xe12fff1e)
+        struct.pack_into("<II", target, 16, 0xeb000002, 0xe12fff1e)
+        result = compare_external_arm9({(0x2000010, 0x2000010)}, "", 0x2000000,
+                                       build, 0x2000000, target, sections)
+        self.assertEqual(result["arm_library_matches"], 1)
 
 
 if __name__ == "__main__":

@@ -10,7 +10,7 @@ import struct
 import subprocess
 
 from audit_engine_patches import read_overlays
-from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_call_targets
+from verify_engine_reconstruction import arm9_image, normalize_arm_calls, normalize_thumb_calls, thumb_call_targets
 
 
 def overlay_bss(path, ident):
@@ -38,7 +38,68 @@ def normalize_function(data, offset, size, base, memory_size, external):
     return code
 
 
-def compare_external_arm9(pairs, symbols, build_base, build, target_base, target):
+def compare_network_overlays(pairs, symbols, build, target, rebuilt_path, target_path, system, target_system):
+    """Check GTS callees exported by the Nintendo WFC and HTTP overlays."""
+    by_address = defaultdict(list)
+    for line in symbols.splitlines():
+        fields = line.split()
+        if len(fields) == 4 and fields[2] in ("T", "t"):
+            by_address[int(fields[0], 16) & ~1].append((int(fields[1], 16), fields[3]))
+    memory = {i: (len(build[i][3]) + overlay_bss(rebuilt_path, i),
+                  len(target[i][3]) + overlay_bss(target_path, i)) for i in (4, 60)}
+    matched, unresolved = [], []
+    for address, other in pairs:
+        found = False
+        for size, name in by_address.get(address, ()):
+            if name.startswith(("NintendoWFC_", "DWC_", "WCM_")):
+                ident = 4
+            elif name.startswith("HTTP_"):
+                ident = 60
+            else:
+                continue
+            left, right = build[ident], target[ident]
+            offset = address - left[0]
+            if (offset < 0 or offset != other - right[0] or offset + size > len(left[3])
+                    or offset + size > len(right[3])):
+                continue
+            for mode in ("thumb", "arm"):
+                def normalized(overlay, memory_size, system_address):
+                    if mode == "thumb":
+                        return normalize_function(overlay[3], offset, size, overlay[0], memory_size,
+                                                  {system_address: 0x10000000})
+                    if size % 4 or offset % 4:
+                        return None
+                    code = bytearray(normalize_arm_calls(overlay[3][offset:offset + size]))
+                    for pos in range(0, size - 3, 4):
+                        value = struct.unpack_from("<I", code, pos)[0]
+                        if overlay[0] <= value < overlay[0] + memory_size:
+                            struct.pack_into("<I", code, pos, value - overlay[0])
+                        elif value == system_address:
+                            struct.pack_into("<I", code, pos, 0x10000000)
+                    return code
+
+                a = normalized(left, memory[ident][0], system)
+                b = normalized(right, memory[ident][1], target_system)
+                if a is not None and a == b:
+                    matched.append({"symbol": name, "overlay": ident, "mode": mode})
+                    found = True
+                    break
+            if found:
+                break
+        if not found:
+            unresolved.append([hex(address), hex(other)])
+    return {"normalized_matches": len(matched), "matches": matched, "unresolved": unresolved}
+
+
+def fp_sections(map_text):
+    """Return ARM floating-point library section bounds from the linker map."""
+    rows = re.findall(r"^\s*([0-9A-Fa-f]{8}) ([0-9A-Fa-f]{8}) \.text\s+\.text\s+\(FP_fastI_v5t_LE\.a [^)]*\)",
+                      map_text, re.MULTILINE)
+    return [(int(address, 16), int(address, 16) + int(size, 16))
+            for address, size in rows if int(size, 16)]
+
+
+def compare_external_arm9(pairs, symbols, build_base, build, target_base, target, arm_sections=()):
     """Compare candidate ARM9 callees by symbol size, masking Thumb calls."""
     by_address = defaultdict(list)
     for line in symbols.splitlines():
@@ -46,8 +107,22 @@ def compare_external_arm9(pairs, symbols, build_base, build, target_base, target
         if len(fields) == 4 and fields[2] in ("T", "t"):
             by_address[int(fields[0], 16) & ~1].append((int(fields[1], 16), fields[3]))
 
+    def arm_match(address, other):
+        if not (build_base <= address < build_base + len(build)
+                and target_base <= other < target_base + len(target)):
+            return False
+        for start, end in arm_sections:
+            if start <= address < end and address % 4 == 0:
+                size = end - address
+                a, b = address - build_base, other - target_base
+                if size % 4 == 0 and a + size <= len(build) and b + size <= len(target):
+                    return normalize_arm_calls(build[a:a + size]) == normalize_arm_calls(target[b:b + size])
+        return False
+
     def matches(address, other, seen):
         if (address, other) in seen:
+            return True
+        if arm_match(address, other):
             return True
         if len(seen) >= 8 or not (build_base <= address < build_base + len(build)
                                    and target_base <= other < target_base + len(target)):
@@ -70,7 +145,7 @@ def compare_external_arm9(pairs, symbols, build_base, build, target_base, target
         return False
 
     matched, unresolved, outside = [], [], []
-    literal_matches = 0
+    literal_matches = arm_matches = 0
     for address, other in sorted(pairs):
         if not (build_base <= address < build_base + len(build)
                 and target_base <= other < target_base + len(target)):
@@ -85,18 +160,23 @@ def compare_external_arm9(pairs, symbols, build_base, build, target_base, target
                 matched.append(name)
                 break
         else:
-            if matches(address, other, set()):
+            if arm_match(address, other):
+                arm_matches += 1
+            elif matches(address, other, set()):
                 literal_matches += 1
             else:
                 unresolved.append({"build": hex(address), "target": hex(other),
                                    "symbols": [name for _, name in candidates]})
-    return {"normalized_matches": len(matched), "referenced_symbol_matches": literal_matches,
+    return {"normalized_matches": len(matched), "arm_library_matches": arm_matches,
+            "referenced_symbol_matches": literal_matches,
             "unresolved": unresolved, "outside_arm9": outside}
 
 
 def audit(target, rebuilt, map_path, elf, nm):
-    build = read_overlays(rebuilt)[94]
-    reference = read_overlays(target)[94]
+    build_overlays = read_overlays(rebuilt)
+    target_overlays = read_overlays(target)
+    build = build_overlays[94]
+    reference = target_overlays[94]
     build_memory = len(build[3]) + overlay_bss(rebuilt, 94)
     target_memory = len(reference[3]) + overlay_bss(target, 94)
     symbols = subprocess.check_output([nm, "-S", str(elf)], text=True)
@@ -137,8 +217,9 @@ def audit(target, rebuilt, map_path, elf, nm):
 
     build_external = {system: 0x10000000, summary: 0x10000004}
     target_external = {target_system: 0x10000000, target_summary: 0x10000004}
+    map_text = map_path.read_text(errors="replace")
     rows = re.findall(r"^\s*([0-9A-Fa-f]{8}) ([0-9A-Fa-f]{8}) \.text\s+(\w+)\s+\(src_gts_application_[^)]*\)",
-                      map_path.read_text(errors="replace"), re.MULTILINE)
+                      map_text, re.MULTILINE)
     if not rows:
         raise ValueError("No GTS functions in linker map")
     failures = []
@@ -171,11 +252,15 @@ def audit(target, rebuilt, map_path, elf, nm):
     conflicts = [hex(address) for address, values in external_pairs.items() if len(values) != 1]
     pairs = {(address, other) for address, values in external_pairs.items() for other in values}
     external_arm9 = compare_external_arm9(pairs, symbols, build_arm_base, build_arm,
-                                          target_arm_base, target_arm)
+                                          target_arm_base, target_arm, fp_sections(map_text))
+    network_pairs = [(int(a, 16), int(b, 16)) for a, b in external_arm9["outside_arm9"]]
+    network = compare_network_overlays(network_pairs, symbols, build_overlays, target_overlays,
+                                       rebuilt, target, system, target_system)
     return {"functions": len(rows), "normalized_matches": matched, "internal_calls": internal_calls,
             "external_calls": external_calls, "external_destination_pairs": len(external_pairs),
             "conflicting_external_destinations": conflicts, "failures": failures,
             "external_arm9": external_arm9,
+            "network_overlays": network,
             "scope": "Same-offset GTS functions from the build linker map. Calls and known relocated "
                      "literals are normalized. Internal call destinations are checked. External "
                      "destinations are checked for consistency, not full behavioral equivalence."}
@@ -192,6 +277,8 @@ def main():
     if not args.details:
         for key in ("unresolved", "outside_arm9"):
             result["external_arm9"][key] = len(result["external_arm9"][key])
+        for key in ("matches", "unresolved"):
+            result["network_overlays"][key] = len(result["network_overlays"][key])
     print(json.dumps(result, indent=2))
     if result["failures"] or result["conflicting_external_destinations"]:
         raise SystemExit(1)

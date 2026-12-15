@@ -1,6 +1,46 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "current_validation": {
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "coverage": {
+      "valid_narc_members": {
+        "matched": 53269,
+        "compared": 53269,
+        "percent": 100.0
+      },
+      "changed_narc_members": {
+        "matched": 6492,
+        "compared": 6492,
+        "percent": 100.0
+      },
+      "changed_script_members": {
+        "matched": 215,
+        "compared": 215,
+        "percent": 100.0
+      },
+      "selected_engine_checks": {
+        "matched": 58,
+        "compared": 58,
+        "percent": 100.0
+      }
+    },
+    "excluded_invalid_target_narc_entries": 32,
+    "missing_target_archives": 0,
+    "whole_rom": {
+      "changed_named_paths": 16,
+      "changed_fat_entries": 132,
+      "arm9_equal": false,
+      "arm7_equal": true,
+      "overlays_equal": false
+    },
+    "overall_implementation_percent": null,
+    "limitations": [
+      "Coverage is scoped to the listed comparisons.",
+      "Whole-ROM equivalence and complete engine behavior remain unverified.",
+      "A natural full playthrough and physical DS hardware have not been tested."
+    ]
+  },
   "language": "English",
   "base_repository": "pret/pokeplatinum",
   "base_commit": "79f40c44924565dc1e88a498db9728f633dabe01",
@@ -1025,14 +1065,6 @@
     "rom_sha1": "013609848ed12eaecf57d5176e08daf209ad2248",
     "runtime_verified": false
   },
-  "latest_fairy_effectiveness_audit": {
-    "target_overlay_id": 16,
-    "target_chart_offset": "0x33B94",
-    "target_chart_entries": 108,
-    "entries_with_type_id_9": 0,
-    "native_fairy_matchup_rows": 0,
-    "neutrality": "Inferred from target chart absence and native default lookup; runtime behavior not verified."
-  },
   "latest_daycare_flag_correction": {
     "script_archive_member": 1081,
     "gift_flag": "0x08C3",
@@ -1178,15 +1210,6 @@
     "trainer_id": null,
     "runtime_verified": false,
     "summary": "Added the target portal object and postgame Ho-Oh flow. Checks the Rainbow Wing and Raikou, Entei, and Suicune; consumes the Red Chain; starts level-70 Ho-Oh; removes the portal after capture. Event member 347 is exact; script member 446 is still different."
-  },
-  "latest_narc_audit": {
-    "date": "2026-12-15",
-    "report": ".toolchain/tmp/narc-coverage-regi-expanded.json",
-    "comparable_members": 6492,
-    "matched_members": 6457,
-    "mismatched_members": 35,
-    "percent": 99.46,
-    "note": "The rebuilt filesystem snapshot was updated with the current built scr_seq.narc before auditing; other archives are unchanged since the last full-ROM build."
   },
   "latest_veilstone_deoxys_batch": {
     "name": "Veilstone City Deoxys postgame encounter",
@@ -6261,37 +6284,6 @@
     "engine_checks_passed": 18,
     "engine_checks_total": 18
   },
-  "latest_engine_reconstruction_checks": {
-    "date": "2026-12-15",
-    "passed": 18,
-    "total": 18,
-    "scope": "Selected reference patch sites and rebuilt symbols/instructions",
-    "tool": "tools/renegade/verify_engine_reconstruction.py",
-    "tv_animation_observed_states_equal": 2,
-    "tv_animation_observed_states_per_rom": 2,
-    "frame_region_tool": "tools/renegade/compare_frame_regions.py",
-    "full_engine_equivalence_verified": false,
-    "move_tester_chart_bytes_exact": 324,
-    "move_tester_chart_bytes_compared": 324,
-    "report": ".toolchain/tmp/engine-ai.json",
-    "move_tester_runtime_tested": false,
-    "conversion_normalized_thumb_instructions_equal": true,
-    "conversion_call_targets_verified": false,
-    "conversion_runtime_tested": false,
-    "battle_hall_grid_bytes_exact": 20,
-    "tv_group_type_skips_9": true,
-    "tv_group_runtime_tested": false,
-    "pokedex_type_animations_exact": 18,
-    "shiny_threshold": 128,
-    "hidden_power_battle_normalized_equal": true,
-    "hidden_power_field_normalized_equal": true,
-    "hidden_power_call_targets_verified": false,
-    "hidden_power_runtime_tested": false,
-    "trainer_ai_move_type_normalized_equal": true,
-    "trainer_ai_damage_normalized_equal": true,
-    "trainer_ai_call_targets_verified": false,
-    "trainer_ai_runtime_tested": false
-  },
   "latest_filesystem_batch": {
     "date": "2026-12-15",
     "rom_sha1": "a60d19eba689d4ba2c8336b77c6766eb516d2e9b",
@@ -6781,5 +6773,53 @@
     "save_categories_matched_each": 9,
     "save_categories_compared_each": 9,
     "rom_changed": false
+  },
+  "historical_narc_audit_regi_expanded": {
+    "date": "2026-12-15",
+    "report": ".toolchain/tmp/narc-coverage-regi-expanded.json",
+    "comparable_members": 6492,
+    "matched_members": 6457,
+    "mismatched_members": 35,
+    "percent": 99.46,
+    "note": "The rebuilt filesystem snapshot was updated with the current built scr_seq.narc before auditing; other archives are unchanged since the last full-ROM build."
+  },
+  "historical_fairy_audit_before_complete_table": {
+    "target_overlay_id": 16,
+    "target_chart_offset": "0x33B94",
+    "target_chart_entries": 108,
+    "entries_with_type_id_9": 0,
+    "native_fairy_matchup_rows": 0,
+    "neutrality": "Inferred from target chart absence and native default lookup; runtime behavior not verified."
+  },
+  "historical_initial_engine_checks": {
+    "date": "2026-12-15",
+    "passed": 18,
+    "total": 18,
+    "scope": "Selected reference patch sites and rebuilt symbols/instructions",
+    "tool": "tools/renegade/verify_engine_reconstruction.py",
+    "tv_animation_observed_states_equal": 2,
+    "tv_animation_observed_states_per_rom": 2,
+    "frame_region_tool": "tools/renegade/compare_frame_regions.py",
+    "full_engine_equivalence_verified": false,
+    "move_tester_chart_bytes_exact": 324,
+    "move_tester_chart_bytes_compared": 324,
+    "report": ".toolchain/tmp/engine-ai.json",
+    "move_tester_runtime_tested": false,
+    "conversion_normalized_thumb_instructions_equal": true,
+    "conversion_call_targets_verified": false,
+    "conversion_runtime_tested": false,
+    "battle_hall_grid_bytes_exact": 20,
+    "tv_group_type_skips_9": true,
+    "tv_group_runtime_tested": false,
+    "pokedex_type_animations_exact": 18,
+    "shiny_threshold": 128,
+    "hidden_power_battle_normalized_equal": true,
+    "hidden_power_field_normalized_equal": true,
+    "hidden_power_call_targets_verified": false,
+    "hidden_power_runtime_tested": false,
+    "trainer_ai_move_type_normalized_equal": true,
+    "trainer_ai_damage_normalized_equal": true,
+    "trainer_ai_call_targets_verified": false,
+    "trainer_ai_runtime_tested": false
   }
 }

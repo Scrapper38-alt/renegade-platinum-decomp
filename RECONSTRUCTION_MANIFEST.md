@@ -1873,3 +1873,12 @@ Knospi wurde im vorbereiteten Logan-Kampf von Level 17 auf 18 gebracht. Bei anf�
 Die Testkopien verwenden Knospi mit Surfer für den Kampf. Für andere Karten oder Freundschaftsboni kann der Zuwachs abweichen. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.
 
 `python3 tools/renegade/make_friendship_evolution_fixture.py quelle.sav test.sav eingaben.json 218` erzeugt die Testkopie. `python3 tools/renegade/verify_friendship_evolution_saves.py test.sav build.sav referenz.sav` prüft die beiden getesteten Schwellenfälle.
+
+
+## Zusammenfassung der aktuellen Messungen (2026-12-15)
+
+Der aktuelle, maschinenlesbare Stand steht am Anfang von `RECONSTRUCTION_MANIFEST.json` unter `current_validation`. Ältere Prüfungen und Implementierungsbatches bleiben im Manifest als Verlauf erhalten. Frühere Typentabellen- und Engine-Erstprüfungen sind als historische Einträge gekennzeichnet.
+
+Die Messung bestätigt **53.269/53.269 gültige NARC-Member (100 %)**, **6.492/6.492 geänderte gültige Member (100 %)**, **215/215 geänderte Script-Member (100 %)** und **58/58 ausgewählte Engine-Kontrollen (100 %)**. 32 ungültige Zieleinträge sind ausgeschlossen. Die Gesamtumsetzungsquote bleibt unbekannt. Die ROMs unterscheiden sich weiterhin in ARM9 und Overlays.
+
+`tools/renegade/summarize_reconstruction.py` fasst die lokalen JSON-Berichte zusammen. Die Berichte müssen aus demselben Build stammen. Das Werkzeug berechnet die Prüfsumme der angegebenen ROM, prüft die Herkunft der einzelnen Berichte jedoch nicht automatisch.

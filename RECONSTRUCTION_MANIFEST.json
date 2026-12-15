@@ -2,6 +2,14 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "fresh_checkout_build": {
+      "source_commit": "70b18bd776024f8bcbf345498e11419cdb895e6f",
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "fresh_checkout_build": true,
+      "byte_identical_to_previous_build": true,
+      "reference_rom_required": false,
+      "scope": "Local dependencies and Metrowerks SDK supplied to a fresh checkout. Comparison is between builds."
+    },
     "obedience_helpers": {
       "direct_targets": 15,
       "verified_direct_targets": 15,

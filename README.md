@@ -19,6 +19,17 @@ ninja -C build-qemu pokeplatinum.us.nds
 
 `MW_SYSROOT` muss die Verzeichnisstruktur des i686-Userspace enthalten. Standardmäßig sucht der Runner QEMU unter `.toolchain/qemu/usr/bin/qemu-i386-static` und den Userspace unter `.toolchain/i686`. Die Metroskrew-SDK-Dateien müssen unter `tools/metroskrew` installiert sein. Der Generator vor `meson setup` erstellt die von Meson benötigten lokalen Quelldateilisten. Bei einem lokalen Host-Toolchain-Verzeichnis können außerdem die üblichen Meson- und pkg-config-Pfade erforderlich sein.
 
+## Build aus einer frischen Kopie
+
+Nach Einrichtung der oben beschriebenen Werkzeuge, des Metroskrew-SDK und der Meson-Subprojekte lassen sich die generierten Quelldateilisten und der Build neu erstellen. Für die QEMU-Umgebung gelten die oben genannten `MW_*`-Variablen. Falls `libpng` nur in einem lokalen Präfix installiert ist, muss dessen `pkgconfig`-Verzeichnis über `-Dbuild.pkg_config_path` angegeben werden.
+
+~~~bash
+python3 tools/scripts/lsfgen.py platinum.us/main.lsf.in --prefix-dir main.nef.p/ \
+  --dest-lsf platinum.us/main.lsf --dest-c src/meson.build
+meson setup build-clean --cross-file meson/cross_qemu.ini --native-file meson/native.ini -Drevision=0
+ninja -C build-clean pokeplatinum.us.nds
+~~~
+
 ## Stand und Vergleich
 
 [PROGRESS.md](PROGRESS.md) hält die Arbeitsschritte fest. [RECONSTRUCTION_MANIFEST.md](RECONSTRUCTION_MANIFEST.md) und das zugehörige JSON erfassen Änderungen und Nachweise. [VALIDATION_REPORT.md](VALIDATION_REPORT.md) enthält die Ergebnisse und offenen Prüfungen. Die aktuellen Quoten beziehen sich auf bytegleiche Archivmitglieder. Für die gesamte ROM ist bisher keine Gleichheit nachgewiesen.

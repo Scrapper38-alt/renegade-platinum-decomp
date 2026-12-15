@@ -1,3 +1,7 @@
+## Frischer Quellbuild (2026-12-15)
+
+Eine neue lokale Kopie von `70b18bd77` wurde mit bereitgestelltem Metrowerks-SDK und den lokalen Meson-Subprojekten vollständig gebaut. Der Build lief ohne Zugriff auf eine Renegade-ROM oder einen Renegade-Patch. `cmp` bestätigt **100 % Bytegleichheit** mit dem bisherigen Build. Beide ROMs haben SHA-1 `6d42e4f7c67bbefc4b364e22d0142fe16113211c`. Dies belegt die Reproduzierbarkeit mit den verwendeten lokalen Abhängigkeiten. Die Gleichheit zur Referenz-ROM und vollständige Spielbarkeit sind damit weiterhin nicht bewiesen.
+
 ## Gehorsamsprüfung und ihre direkten Helfer (2026-12-15)
 
 Alle **15/15 direkten Ziele (100 %)** der Gehorsamsprüfung sind anhand ihrer Funktionskörper zugeordnet. 14 zusätzliche Helfer umfassen **2.006/2.006 Byte** nach Aufrufnormalisierung und Prüfung eines versetzten Funktionszeigers. Das fünfzehnte Ziel ist die geprüfte Schadensberechnung. Die Prüfung umfasst die 23 Aufrufstellen der Gehorsamsroutine. Weitere Unterfunktionen sind teilweise ungeprüft. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.

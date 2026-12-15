@@ -34,58 +34,33 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "0baf826bac9f63bb134cd4afb2730d5ff5f40020",
-      "build": "Latest successful full US Rev 0 build after Route 209 NPC, Honey Tree, Mew and Spiritomb corrections."
+      "sha1": "94fceb7e996165961ce0f1989ff3d13bf8aaec47",
+      "build": "Latest successful full build after Floaroma Meadow party-size branch."
     }
   },
   "current_worktree_checkpoint": {
-    "date": "2026-12-14",
-    "status": "route_210_north_script_exact; full_rom_build_success; runtime_and_save_validation_pending",
-    "source": "res/field/maps/route_210_north/scripts.s",
+    "date": "2026-12-15",
+    "status": "floaroma_meadow_one_pokemon_branch; full_rom_build_success; runtime_and_save_validation_pending",
+    "source": "res/field/maps/floaroma_meadow/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full build succeeds. Route 210 North script member 449 matches target byte-for-byte, including all six entry offsets. Runtime and save compatibility remain untested.",
-    "last_assembled_snapshot": {
-      "script_member": 449,
-      "target_bytes": 1324,
-      "assembled_bytes": 1324,
-      "differing_bytes": 0,
-      "common_prefix_bytes": 1324,
-      "target_entry_offsets": [
-        26,
-        45,
-        68,
-        91,
-        147,
-        333
-      ],
-      "assembled_entry_offsets": [
-        26,
-        45,
-        68,
-        91,
-        147,
-        333
-      ],
-      "behavior": "Reconstructed the nurse healing sequence, counterpart reveal, player-position-dependent approach and retreat, gender/starter-based rival teams, progression flags, and Honey Tree species distribution.",
-      "member_payload_byte_identical": true
-    },
+    "build_result": "Full build succeeds. Floaroma Meadow script member 277 contains the target one-Pokémon branch, text, actor movements, and no-battle exit. Runtime and save compatibility remain untested.",
     "latest_measured_payload_identity": {
-      "matched_members": 6444,
+      "matched_members": 6451,
       "comparable_members": 6492,
-      "percent": 99.26,
-      "matched_script_members": 167,
+      "percent": 99.37,
+      "matched_script_members": 174,
       "comparable_script_members": 215,
-      "script_percent": 77.67,
-      "mismatched_changed_narc_members": 48,
-      "note": "Byte identity among comparable changed NARC payloads only; not overall implementation completion or whole-ROM identity."
+      "script_percent": 80.93,
+      "mismatched_changed_narc_members": 41,
+      "note": "Scoped byte identity among comparable changed NARC payloads and changed script members; not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-route210-exact.json",
-      ".toolchain/tmp/narc-coverage-route210-exact.json",
-      ".toolchain/tmp/current-vs-renegade-route210-exact.json"
+      ".toolchain/tmp/script-audit-floaroma-one-pokemon.json",
+      ".toolchain/tmp/narc-coverage-floaroma-one-pokemon.json",
+      ".toolchain/tmp/current-vs-renegade-floaroma-one-pokemon.json"
     ],
-    "last_successful_full_rom_sha1": "bc86ee7b18699db65bf49804da13adeb146d1736",
-    "full_rom_sha1_current_source": "bc86ee7b18699db65bf49804da13adeb146d1736",
+    "last_successful_full_rom_sha1": "94fceb7e996165961ce0f1989ff3d13bf8aaec47",
+    "full_rom_sha1_current_source": "94fceb7e996165961ce0f1989ff3d13bf8aaec47",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -560,7 +535,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "30959a5acd69b35dc548cc366a3db5c8dee75b26",
+    "rom_sha1": "94fceb7e996165961ce0f1989ff3d13bf8aaec47",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -572,25 +547,25 @@
     "build_revision": "US Rev 0",
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6450,
-    "mismatched_members": 42,
-    "percent": 99.35,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-route209-partial.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-route209-partial.json",
-    "note": "Percent is byte identity among valid target-changed NARC payloads only; not overall implementation completion. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
+    "matched_members": 6451,
+    "mismatched_members": 41,
+    "percent": 99.37,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-floaroma-one-pokemon.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-floaroma-one-pokemon.json",
+    "note": "Percent is byte identity among comparable target-changed NARC payloads, not overall implementation completion. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
-    "definition": "Exact byte identity among comparable NARC members changed by the target patch; not overall implementation completion or whole-ROM identity.",
-    "matched_members": 6450,
+    "definition": "Exact byte identity among comparable NARC members changed by the target patch and among comparable changed script members; not overall implementation completion or whole-ROM identity.",
+    "matched_members": 6451,
     "comparable_members": 6492,
-    "percent": 99.35,
-    "exact_changed_script_members": 173,
+    "percent": 99.37,
+    "exact_changed_script_members": 174,
     "comparable_changed_script_members": 215,
-    "script_percent": 80.47,
+    "script_percent": 80.93,
     "excluded_invalid_target_narc_members": 32,
-    "remaining_comparable_narc_mismatches": 42,
-    "latest_narc_audit": ".toolchain/tmp/narc-coverage-route209-partial.json",
-    "latest_script_audit": ".toolchain/tmp/script-audit-route209-v1.json"
+    "remaining_comparable_narc_mismatches": 41,
+    "latest_narc_audit": ".toolchain/tmp/narc-coverage-floaroma-one-pokemon.json",
+    "latest_script_audit": ".toolchain/tmp/script-audit-floaroma-one-pokemon.json"
   },
   "latest_source_batch": {
     "name": "Route 209 Spiritomb battle behavior correction",
@@ -4418,7 +4393,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0",
-    "sha1": "0baf826bac9f63bb134cd4afb2730d5ff5f40020",
+    "sha1": "94fceb7e996165961ce0f1989ff3d13bf8aaec47",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -5469,5 +5444,42 @@
     "narc_audit": ".toolchain/tmp/narc-coverage-snowpoint-shop.json",
     "script_audit": ".toolchain/tmp/script-audit-snowpoint-shop-final.json",
     "whole_rom_report": ".toolchain/tmp/current-vs-renegade-snowpoint-shop.json"
+  },
+  "latest_floaroma_meadow_one_pokemon_batch": {
+    "name": "Add Floaroma Meadow one-Pokémon story branch",
+    "date": "2026-12-15",
+    "source_file": "res/field/maps/floaroma_meadow/scripts.s",
+    "script_archive_member": 277,
+    "target_member_bytes": 1424,
+    "rebuilt_member_bytes": 1468,
+    "member_payload_byte_identical": false,
+    "behavior": "Checks party count after the opening dialogue. Exactly one Pokémon follows the target warning dialogue, actor movements, lock release, and no-battle exit; larger parties proceed to the existing double battle.",
+    "semantic_status": "Target behavior reconstructed from target script bytecode; runtime behavior is not emulator-tested.",
+    "full_rom_build": true,
+    "full_rom_sha1": "94fceb7e996165961ce0f1989ff3d13bf8aaec47",
+    "changed_narc_identity": {
+      "comparable_members": 6492,
+      "matched_members": 6451,
+      "mismatched_members": 41,
+      "excluded_unavailable_target_members": 32,
+      "percent": 99.37
+    },
+    "exact_changed_script_members": 174,
+    "comparable_changed_script_members": 215,
+    "exact_changed_script_percent": 80.93,
+    "whole_rom_comparison": {
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm9_equal": false,
+      "arm7_equal": true,
+      "overlays_equal": false,
+      "build_revision": 0,
+      "target_revision": 1
+    },
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "narc_audit": ".toolchain/tmp/narc-coverage-floaroma-one-pokemon.json",
+    "script_audit": ".toolchain/tmp/script-audit-floaroma-one-pokemon.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-floaroma-one-pokemon.json"
   }
 }

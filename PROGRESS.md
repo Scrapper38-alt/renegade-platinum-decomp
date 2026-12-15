@@ -1,4 +1,6 @@
-## Aktueller Stand (2026-12-14)
+## Aktueller Stand (2026-12-15)
+
+Der neueste abgeschlossene Batch ist der Ein-Pokémon-Pfad in Floaroma-Wiese; siehe den aktuellen Eintrag am Dateiende.
 
 - Route 208 Gate (Member 111), Eterna City Condominiums 1F (Member 84) und Eterna City Pokécenter 1F (Member 75) stimmen bytegenau mit ihren Ziel-Script-Membern überein. Pokécenter-Entry-Offsets `[34, 46, 65, 95, 126, 382, 548, 579]` stimmen ebenfalls.
 - Letzter Vollbuild erfolgreich; SHA-1 `06cc45b21011ba36ae87e2e0769499a94b880645`. Byteidentität: **6.442/6.492 (99,23 %) vergleichbarer geänderter NARC-Member** und **165/215 (76,74 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
@@ -2195,3 +2197,11 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Exakte geänderte Scripts: **174/215 (80,93 %)**; vergleichbare geänderte NARC-Member: **6.451/6.492 (99,37 %)**. Das sind Payload-Byteidentitätswerte und keine Gesamtumsetzungsquote.
 - Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `12d1f8434893d6fa08a864b92bde88fdced76cee`. ROM-Vergleich weiterhin 20 benannte Pfade/304 FAT-Einträge abweichend; ARM7 identisch, ARM9 und Overlays verschieden. Laufzeit- und Speicherstandtests offen.
 - Audits: `.toolchain/tmp/script-audit-snowpoint-shop-final.json`, `.toolchain/tmp/narc-coverage-snowpoint-shop.json`, `.toolchain/tmp/current-vs-renegade-snowpoint-shop.json`.
+
+
+## Floaroma-Wiese: Ein-Pokémon-Sonderpfad ergänzt (2026-12-15)
+
+- Der Ziel-Scriptmember 277 prüft nach dem Eröffnungsdialog die Teamgröße. Bei genau einem Pokémon folgen die beiden Zieltexte, eine Spielerbewegung nach Süden und die Zielbewegungen der Grunts; der Kampf wird ausgelassen und alle Sperren werden freigegeben. Bei größeren Teams bleibt der bestehende Doppelkampf erhalten.
+- Der relevante Zweig samt Texten, Actor-IDs, Bewegungen und Endpfad ist im nativen Script abgebildet. Der Member ist noch nicht byteidentisch: Build 1.468 Byte, Ziel 1.424 Byte; die Script-Memberquote bleibt **174/215 (80,93 %)**. Die vergleichbare geänderte NARC-Byteidentität bleibt **6.451/6.492 (99,37 %)**. Das sind Payload-Bytequoten und keine Gesamtumsetzungsquote.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `94fceb7e996165961ce0f1989ff3d13bf8aaec47`. Gesamt-ROM nicht byteidentisch (20 benannte Pfade, 304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden; Referenz Rev 1, Build Rev 0). Laufzeit- und Speicherstandtests offen. Honigbaum-Prüfung: 20/20.
+- Audits: `.toolchain/tmp/script-audit-floaroma-one-pokemon.json`, `.toolchain/tmp/narc-coverage-floaroma-one-pokemon.json`, `.toolchain/tmp/current-vs-renegade-floaroma-one-pokemon.json`.

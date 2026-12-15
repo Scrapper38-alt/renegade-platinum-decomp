@@ -21,6 +21,8 @@ FloaromaMeadow_OnTransition:
 FloaromaMeadow_CoordEvent_Grunts:
     LockAll
     Call FloaromaMeadow_GruntsNoticePlayer
+    GetPartyCount VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, FloaromaMeadow_OnePokemon
     StartTrainerBattle TRAINER_GALACTIC_GRUNT_FLOAROMA_MEADOW_1
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, FloaromaMeadow_BlackOut
@@ -37,6 +39,36 @@ FloaromaMeadow_BlackOut:
     BlackOutFromBattle
     ReleaseAll
     End
+
+FloaromaMeadow_OnePokemon:
+    ApplyMovement LOCALID_GRUNT_M_WEST, FloaromaMeadow_Movement_GruntExclaim
+    ApplyMovement LOCALID_GRUNT_M_EAST, FloaromaMeadow_Movement_GruntExclaim
+    WaitMovement
+    Message FloaromaMeadow_Text_Imported_031
+    Message FloaromaMeadow_Text_Imported_032
+    CloseMessage
+    ApplyMovement LOCALID_PLAYER, FloaromaMeadow_Movement_PlayerRetreat
+    WaitMovement
+    ApplyMovement LOCALID_GRUNT_M_WEST, FloaromaMeadow_Movement_GruntsRetreat
+    ApplyMovement LOCALID_GRUNT_M_EAST, FloaromaMeadow_Movement_GruntsRetreat
+    WaitMovement
+    ReleaseAll
+    End
+
+    .balign 4, 0
+FloaromaMeadow_Movement_GruntExclaim:
+    EmoteExclamationMark
+    EndMovement
+
+    .balign 4, 0
+FloaromaMeadow_Movement_PlayerRetreat:
+    WalkNormalSouth
+    EndMovement
+
+    .balign 4, 0
+FloaromaMeadow_Movement_GruntsRetreat:
+    WalkOnSpotNormalNorth
+    EndMovement
 
     .balign 4, 0
 FloaromaMeadow_Movement_GruntNoticePlayer:

@@ -7,8 +7,11 @@
       "build_bytes": 81440,
       "target_bytes": 82720,
       "build_short_by": 1280,
+      "target_matches_clean_platinum_byte_for_byte": true,
+      "gap_classification": "base_decompilation_size_difference_not_a_renegade_specific_patch",
+      "renegade_specific_overlay_bytes_added": 0,
       "gbasave_migration_semantics_verified": false,
-      "related_equal_length_overlays": [
+      "other_base_build_only_overlays": [
         61,
         66
       ],
@@ -23,6 +26,11 @@
         61,
         66,
         97
+      ],
+      "base_build_only_differences": [
+        {"id": 61, "build_minus_clean_bytes": -96},
+        {"id": 66, "build_minus_clean_bytes": -32},
+        {"id": 97, "build_minus_clean_bytes": -1280}
       ],
       "equal_bytes": 2190252,
       "candidate_internal_pointer_bytes": 51832,

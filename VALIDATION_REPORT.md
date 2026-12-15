@@ -8,7 +8,7 @@ Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist n
 
 ## Overlay-Adressen im Rohvergleich (2026-12-16)
 
-Der Diagnosevergleich betrachtet die **117 Overlays**, die zwischen sauberem Platinum und der Referenz unverändert sind. Bei 114 davon sind die Dateilängen im Build und in der Referenz gleich. Die Overlays 61, 66 und 97 haben unterschiedliche Längen und werden gesondert ausgewiesen.
+Der Diagnosevergleich betrachtet die **117 Overlays**, die zwischen sauberem Platinum und der Referenz unverändert sind. Bei 114 davon sind die Dateilängen im Build und in der Referenz gleich. Die Overlays 61, 66 und 97 sind im Build 96, 32 beziehungsweise 1.280 Bytes kürzer als in beiden ROMs. Die Größenabweichungen gehören damit zum Platinum-Decomp-Build und nicht zu Renegade-spezifischen Änderungen. Die GBA-Migration in Overlay 97 ist semantisch noch nicht geprüft.
 
 Im gleich langen Bestand erkennt das Werkzeug 51.832 Bytes möglicher interner Zeigerverschiebungen und 167.052 Bytes Thumb-Aufrufe mit identischer absoluter Zieladresse. Weitere 34.564 Bytes entfallen auf nicht zugeordnete Aufrufmuster und 10.892 Bytes auf sonstige ungeklärte Unterschiede. 2.190.252 Bytes sind direkt gleich. Die Analyse arbeitet auf gemischten Code- und Datenbereichen. Die erkannten Muster belegen keine vollständige semantische Gleichheit.
 

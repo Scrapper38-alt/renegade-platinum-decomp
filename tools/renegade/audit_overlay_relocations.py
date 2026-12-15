@@ -71,14 +71,23 @@ def audit(clean, build, target):
     if clean.keys() != build.keys() or clean.keys() != target.keys():
         raise ValueError("Overlay IDs differ")
     rows = {}
+    base_build_only = []
     totals = Counter()
     for ident in sorted(clean):
         if clean[ident][3] != target[ident][3]:
             continue
+        if len(build[ident][3]) != len(clean[ident][3]):
+            base_build_only.append({
+                "id": ident,
+                "clean_length": len(clean[ident][3]),
+                "build_length": len(build[ident][3]),
+                "build_minus_clean_bytes": len(build[ident][3]) - len(clean[ident][3]),
+            })
         row = classify(build[ident][0], build[ident][3], target[ident][0], target[ident][3])
         rows[str(ident)] = row
         totals.update(row.get("counts", {}))
     return {"clean_unchanged_overlays": len(rows),
+            "base_build_only_differences": base_build_only,
             "different_length_overlays": [int(k) for k, v in rows.items() if v.get("skipped")],
             "pattern_byte_counts": dict(totals), "overlays": rows,
             "scope": "Halfword patterns in mixed code and data. Candidate relocations are not "

@@ -1,9 +1,10 @@
 import ctypes as C
+import argparse
 from pathlib import Path
 import tempfile
 import unittest
 
-from run_libretro import restore_inputs
+from run_libretro import parse_memory_write, restore_inputs, write_memory_word
 
 
 class FakeCore:
@@ -45,6 +46,31 @@ class RestoreInputsTests(unittest.TestCase):
             save.write_bytes(b"short")
             with self.assertRaisesRegex(SystemExit, "does not match"):
                 restore_inputs(FakeCore(), None, save)
+
+
+class DiagnosticMemoryTests(unittest.TestCase):
+    def test_parse_word(self):
+        self.assertEqual(parse_memory_write("6500:0x021bf914:0x12345678"),
+                         (6500, 0x021bf914, 0x12345678))
+
+    def test_reject_invalid_specs(self):
+        for spec in ("1:2", "-1:0x02000000:0", "1:0x02000001:0", "1:0x02000000:0x100000000"):
+            with self.subTest(spec=spec), self.assertRaises(argparse.ArgumentTypeError):
+                parse_memory_write(spec)
+
+    def test_write_and_bounds(self):
+        class RamCore(FakeCore):
+            def retro_get_memory_data(self, kind):
+                return C.addressof(self.memory) if kind == 2 else None
+
+            def retro_get_memory_size(self, kind):
+                return 4 if kind == 2 else 0
+
+        core = RamCore()
+        write_memory_word(core, 0x02000000, 0x12345678)
+        self.assertEqual(core.memory.raw, bytes.fromhex("78563412"))
+        with self.assertRaisesRegex(ValueError, "outside"):
+            write_memory_word(core, 0x02000004, 0)
 
 
 if __name__ == "__main__":

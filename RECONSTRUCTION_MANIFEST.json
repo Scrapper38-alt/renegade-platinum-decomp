@@ -6360,5 +6360,19 @@
     "observed_rng_frame_5200_reference": 469766989,
     "divergence_cause_verified": false,
     "rom_changed": false
+  },
+  "latest_controlled_rng_test": {
+    "date": "2026-12-15",
+    "diagnostic_option": "--write-memory",
+    "frame_zero_based": 6500,
+    "value": 305419896,
+    "post_write_equal_rng_samples": 13,
+    "post_write_compared_rng_samples": 13,
+    "equal_full_frames": 10,
+    "compared_full_frames": 14,
+    "equal_text_regions": 13,
+    "compared_text_regions": 14,
+    "uncontrolled_rng_cause_verified": false,
+    "rom_changed": false
   }
 }

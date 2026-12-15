@@ -2524,3 +2524,11 @@ Der Audit dekodiert Thumb-BL/BLX-Ziele und prüft zusätzlich die direkten Aufru
 ## Zufallsstart und Laufzeitbeobachtung (2026-12-15)
 
 Die Initialisierung des Zufallszustands stimmt in 68/68 Byte nach Normalisierung relativer Aufrufe und der um 0x200 verschobenen Systemdatenadresse überein. Der Engine-Audit besteht **26/26 ausgewählte Kontrollen (100 %)**. Beim Start mit fester Emulatorzeit war der beobachtete LCRNG-Zustand in Frame 4800 gleich. In Frame 5200 betrug er im Build `0x1c001351` und in der Referenz `0x1c00134d`. Die native Initialisierung bezieht den VBlank-Zähler ein. Die beobachtete Differenz ist damit vereinbar, ihre genaue Ursache wurde noch nicht nachgewiesen. Die unterschiedlichen späteren wilden Begegnungen bleiben ungeklärt. Der ROM-Build ist unverändert. Bericht `.toolchain/tmp/engine-rng-init.json`.
+
+## Kontrollierter Zufallszustand im Verity-Test (2026-12-15)
+
+Der Libretro-Runner unterstützt mit `--write-memory FRAME:ADRESSE:WERT` gezielte diagnostische 32-Bit-Schreibzugriffe in den emulierten Hauptspeicher. Die Zugriffe werden in `run.json` protokolliert. Der Frame ist nullbasiert. Die ROM-Datei wird dabei nicht verändert.
+
+Im Verity-Vergleich wurde vor Frame 6500 in beiden Versionen der LCRNG-Zustand auf `0x12345678` gesetzt. Die für diese ROMs ermittelten Adressen sind `0x021bf914` im Build und `0x021bfb14` in der Referenz. Danach stimmten **13/13 beobachtete Zufallszustände (100 %)** überein. **10/14 Vollbilder (71,43 %)** und **13/14 Textbereiche (92,86 %)** stimmten im selben Versuch überein. Die verbleibenden Bildabweichungen sind offen. Die ursprüngliche Abweichung im spontanen Zufallsstart bleibt ungeklärt. Dieser Versuch verändert den emulierten Zustand und belegt keine allgemeine Gleichheit unkontrollierter Spielverläufe.
+
+Für die Wiederholung erzeugt `python3 tools/renegade/make_lake_return_inputs.py` die Eingabedatei. Verwendet wurden der lokal dokumentierte See-Spielstand, melonDS mit `melonds_start_time_mode=absolute` und `melonds_threaded_renderer=disabled` sowie die Snapshots 6500,6501,7000,12000,18000,18800,19400,20200,20800,21128,21200,22000,23000,24500. Der Spielstand ist nicht im Repository enthalten. Der ROM-Build blieb unverändert.

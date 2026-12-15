@@ -40,6 +40,25 @@ def restore_inputs(core, state_in, save):
         C.memmove(ptr, saved, size)
 
 
+def parse_memory_write(spec):
+    """Parse a diagnostic write as zero-based frame:address:32-bit value."""
+    try:
+        frame, address, value = (int(part, 0) for part in spec.split(":"))
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("Expected frame:address:value") from exc
+    if frame < 0 or address % 4 or not 0 <= value <= 0xffffffff:
+        raise argparse.ArgumentTypeError("Expected a nonnegative frame, aligned address and 32-bit value")
+    return frame, address, value
+
+
+def write_memory_word(core, address, value):
+    """Write a diagnostic word to DS main RAM through the libretro API."""
+    ram, size = core.retro_get_memory_data(2), core.retro_get_memory_size(2)
+    if not ram or not 0x02000000 <= address <= 0x02000000 + size - 4:
+        raise ValueError(f"Address outside DS main RAM: {address:#x}")
+    C.memmove(ram + address - 0x02000000, struct.pack("<I", value), 4)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("core", type=Path)
@@ -50,6 +69,8 @@ def main():
     parser.add_argument("--snapshots", help="comma-separated frame numbers to capture")
     parser.add_argument("--option", action="append", default=[], help="core option as key=value")
     parser.add_argument("--watch", action="append", default=[], help="read name=address,offset,... pointer chain from DS main RAM at snapshots")
+    parser.add_argument("--write-memory", action="append", default=[], type=parse_memory_write,
+                        help="diagnostic DS RAM word write before frame:address:value (zero-based frame)")
     parser.add_argument("--trace-inputs", action="store_true")
     parser.add_argument("--save", type=Path, help="initial raw cartridge save")
     parser.add_argument("--state-in", type=Path, help="load a core save state for the same ROM and core")
@@ -245,8 +266,18 @@ def main():
         return hashlib.sha256(image).hexdigest()
 
     hashes = {}
+    writes_by_frame = {}
+    for frame, address, value in args.write_memory:
+        if frame >= args.frames:
+            parser.error("--write-memory frame must be smaller than --frames")
+        writes_by_frame.setdefault(frame, []).append((address, value))
     for frame in range(args.frames):
         state["frame"] = frame
+        for address, value in writes_by_frame.get(frame, []):
+            try:
+                write_memory_word(core, address, value)
+            except ValueError as exc:
+                raise SystemExit(str(exc)) from exc
         core.retro_run()
         if frame + 1 in captures or frame + 1 == args.frames:
             hashes[str(frame + 1)] = snapshot(frame + 1)
@@ -263,7 +294,8 @@ def main():
         (args.output / "cartridge.sav").write_bytes(C.string_at(ptr, size))
     result = {"core": (info.name or b"").decode(), "version": (info.version or b"").decode(),
               "frames": frame + 1, "shutdown": state["shutdown"], "video_sha256": hashes,
-              "save_size": size, "memory_observations": observations, "input_counts": {str(k): v for k, v in counts.items()}, "core_options": {k.decode(): v.decode() for k, v in state["options"].items()}}
+              "save_size": size, "memory_observations": observations, "memory_writes": args.write_memory,
+              "input_counts": {str(k): v for k, v in counts.items()}, "core_options": {k.decode(): v.decode() for k, v in state["options"].items()}}
     (args.output / "run.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({key: value for key, value in result.items() if key != "core_options"}))
     core.retro_unload_game()

@@ -1,3 +1,9 @@
+## Positionierung von Testspielständen mit gespeicherter Spielfigur (2026-12-15)
+
+Beim Laden eines gespeicherten Felds verwendet das Spiel den Eintrag der Spielfigur in den gespeicherten Kartenobjekten. Eine Änderung der Ortsdaten allein reicht deshalb für diese Teststände nicht aus. `make_player_position_fixture.py QUELLE ZIEL KARTEN_ID X Z RICHTUNG` setzt beide Ortsangaben und die Koordinaten des Spielerobjekts innerhalb derselben Karte. Die Prüfsumme wird neu berechnet. Richtungen 0 bis 3 entsprechen Nord, Süd, West und Ost.
+
+Der vorbereitete Stand auf Karte 73 wurde im Build an x 4, z 4 geladen. Die Positionsmessung bestätigte **1/1 geprüfte Startposition (100 %)**. Drei Werkzeugtests bestanden. Der weitere Weg zur dritten Etage ist noch offen. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Erste Treppe im Galaktik-Gebäude (2026-12-15)
 
 Vom vorbereiteten Zwischenstand im Erdgeschoss wurde in beiden ROMs die zweite Etage erreicht. **1/1 geprüfter Etagenwechsel (100 %)** führte auf Karte 73 an dieselbe Position. Alle gefundenen Prüfsummen sind gültig. **8/9 Spielstand-Kategorien** stimmen exakt überein. Chelast hatte 999 KP im Build und 998 KP in der Referenz. Die Ursache des Unterschieds wurde nicht gesondert geprüft.

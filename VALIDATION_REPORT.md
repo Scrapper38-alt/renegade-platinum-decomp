@@ -2009,3 +2009,12 @@ Der inkrementelle ROM-Build lief erfolgreich und erzeugte erneut SHA-1 `e05812fc
 Ein frischer lokaler Git-Clone von `a74906df925584c1d25907267029ea151df04ac6` wurde mit den dokumentierten Metroskrew-, QEMU- und Host-Werkzeugen gebaut. Die externen Meson-Abhängigkeiten wurden lokal bereitgestellt. Nach der Quelldateigenerierung und Meson-Konfiguration lief der vollständige Ninja-1.13.2-Build einschließlich Karten-Unterbuild erfolgreich durch.
 
 **2/2 geprüfte Builds (100 %)** erzeugten byteidentische ROMs mit SHA-1 `e05812fceb2aa57a10454cbd7670fc2158b7f67e`. Ein direkter Bytevergleich bestätigt die Gleichheit. Der Engine-Audit des frischen Builds besteht **58/58 Kontrollen (100 %)**. Die Referenz-ROM wird beim Build nicht angewendet. Die Gleichheit mit der Referenz-ROM und der gesamte Spielverlauf bleiben gesondert zu prüfen.
+
+
+## Evoli mit Sonnen- und Mondstein (2026-12-15)
+
+Evoli entwickelte sich mit dem Sonnenstein in beiden ROMs zu Psiana und mit dem Mondstein zu Nachtara. Beide Steine wurden jeweils verbraucht. Die entwickelten Arten wurden im Pokédex gespeichert. **2/2 zusätzliche Entwicklungswege (100 %)** bestanden. Für jeden Weg stimmen **9/9 Spielstand-Kategorien (100 %)** überein. Die Blockzähler stiegen von 5 auf 6.
+
+Die Testkopien verwenden ein vorbereitetes Evoli und jeweils einen Stein. Zusammen mit dem Feuerstein sind drei der sieben in den Quelldaten definierten Evoli-Entwicklungswege im Spiel geprüft. Die übrigen vier Wege bleiben für eigene Laufzeittests offen.
+
+Die lokalen Werkzeuge akzeptieren `--stone sun`, `--stone moon` und `--stone fire`. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.

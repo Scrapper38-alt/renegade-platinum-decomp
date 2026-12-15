@@ -6705,5 +6705,27 @@
     "clean_checkout_commit": "a74906df925584c1d25907267029ea151df04ac6",
     "clean_build_byte_identical": true,
     "clean_build_engine_checks_passed": 58
+  },
+  "latest_eevee_stone_branches": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "branches": {
+      "sun": {
+        "item": 80,
+        "species": 196
+      },
+      "moon": {
+        "item": 81,
+        "species": 197
+      }
+    },
+    "save_categories_matched_each": 9,
+    "save_categories_compared_each": 9,
+    "stone_consumed": true,
+    "block_counter_before": 5,
+    "block_counter_after": 6,
+    "tested_eevee_branches_total": 3,
+    "defined_eevee_branches_total": 7,
+    "rom_changed": false
   }
 }

@@ -14,9 +14,11 @@ from make_hooh_test_fixture import add_test_item
 
 FIRE_STONE = 82
 EEVEE = 133
+STONE_EVOLUTIONS = {"fire": (FIRE_STONE, 136), "sun": (80, 196), "moon": (81, 197)}
 
 
-def stone_fixture(source):
+def stone_fixture(source, stone="fire"):
+    item, _ = STONE_EVOLUTIONS[stone]
     data = bytearray(source)
     block = active_block_info(data, 0)
     start = block["start"]
@@ -38,7 +40,7 @@ def stone_fixture(source):
     checksum = sum(word for (word,) in struct.iter_unpack("<H", plain)) & 0xffff
     struct.pack_into("<H", data, pos + 6, checksum)
     data[pos + 8:pos + 0x88] = crypt_words(plain, checksum)
-    add_test_item(data, start, 0, FIRE_STONE, 1)
+    add_test_item(data, start, 0, item, 1)
     checksum = binascii.crc_hqx(data[start:block["footer"]], 0xffff)
     struct.pack_into("<H", data, block["footer"] + 18, checksum)
     return bytes(data)
@@ -68,9 +70,10 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("save", type=Path)
     parser.add_argument("inputs", type=Path)
+    parser.add_argument("--stone", choices=STONE_EVOLUTIONS, default="fire")
     args = parser.parse_args()
     with args.save.open("xb") as output:
-        output.write(stone_fixture(args.source.read_bytes()))
+        output.write(stone_fixture(args.source.read_bytes(), args.stone))
     with args.inputs.open("x") as output:
         json.dump(stone_inputs(), output)
         output.write("\n")

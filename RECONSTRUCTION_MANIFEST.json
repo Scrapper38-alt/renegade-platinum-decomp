@@ -6176,5 +6176,22 @@
     "early_save_cross_load": "both directions passed at initial bedroom position",
     "intro_frame_comparison": "5 of 7 sampled frames match exactly; two frames show Eevee palette differences",
     "remaining": "Full playthrough, battle behavior, later saves and hardware untested."
+  },
+  "engine_overlay_audit": {
+    "clean_to_target_changed_overlay_ids": [
+      11,
+      16,
+      21,
+      73,
+      94
+    ],
+    "known_reference_patch_checks": {
+      "obedience_compare": true,
+      "type_chart_pointers": true,
+      "intro_species_literals": true
+    },
+    "gts_overlay_94": "level_window_source_adjusted; remaining_semantic_audit_pending",
+    "runtime": "first_rival_battle_completed_in_build; post_battle_build_save_loaded_in_target_with_turtwig_level_6",
+    "limitations": "No complete engine equivalence or full save audit established."
   }
 }

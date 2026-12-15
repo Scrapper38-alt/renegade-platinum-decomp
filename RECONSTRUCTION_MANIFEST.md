@@ -1476,3 +1476,9 @@ Der Vollbuild unter QEMU gelang mit SHA-1 `6ecaf44ba11d3edf778e5c2bb3c0a06c4d58c
 Die Typentabelle in `src/battle/type_matchups.inc` bildet die 330 Einträge aus Overlay 21 einschließlich neutraler Treffer und Sondermarkierungen symbolisch ab. `verify_type_matchups.py` prüft die Einträge gegen die Referenz. Die Feen-Bewegungspalette in `src/overlay011/move_palettes.c` und die Evoli-Auswahl in `src/applications/rowan_intro/rowan_intro_app.c` wurden angepasst. Zwei Bildmesspunkte der Evoli-Animation zeigen weiterhin Farbabweichungen. Die GTS-Levelanzeige verwendet das Referenzfenster. `platinum.us/rom_renegade.ini` setzt den Header-Revisionswert 1 für den US-Rev-0-Quellstand.
 
 Der Vollbuild und die frühe Laufzeitprüfung gelangen. Die vollständige NARC-Prüfung bestätigt 53.269/53.269 gültige Member in 214 Archiven. 32 ungültige Zielindizes sind ausgeschlossen. Die beiden frühen Spielstände ließen sich wechselseitig laden. Weitere Laufzeit- und Speicherstandprüfungen stehen aus.
+
+## Engine-Referenzstellen und weiterer Spieltest
+
+`tools/renegade/audit_engine_patches.py` inventarisiert die Unterschiede der rohen Overlays zwischen sauberer ROM und Referenz. Die Gehorsamsinstruktion in Overlay 16, zehn Zeiger auf die Typentabelle und zwei Evoli-Literale in Overlay 73 wurden geprüft. Overlay 94 enthält zusätzlich Änderungen der GTS-Anwendung. Die Levelanzeige ist im Quellcode angepasst. Eine vollständige semantische Prüfung dieses Overlays steht aus.
+
+Der erste Rivalenkampf wurde im Build ausgeführt. Ein danach gespeicherter Build-Spielstand ließ sich in der Referenz mit Turtwig im Team öffnen. Der Testumfang ist in `VALIDATION_REPORT.md` beschrieben.

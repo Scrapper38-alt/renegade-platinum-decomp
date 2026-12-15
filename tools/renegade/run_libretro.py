@@ -6,6 +6,7 @@ from collections import Counter
 import ctypes as C
 import hashlib
 import json
+import struct
 from pathlib import Path
 
 
@@ -33,8 +34,11 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--snapshots", help="comma-separated frame numbers to capture")
     parser.add_argument("--option", action="append", default=[], help="core option as key=value")
+    parser.add_argument("--watch", action="append", default=[], help="read name=address,offset,... pointer chain from DS main RAM at snapshots")
     parser.add_argument("--trace-inputs", action="store_true")
     parser.add_argument("--save", type=Path, help="initial raw cartridge save")
+    parser.add_argument("--state-in", type=Path, help="load a core save state for the same ROM and core")
+    parser.add_argument("--state-out", type=Path, help="write a core save state after the last frame")
     args = parser.parse_args()
     if args.frames < 1:
         parser.error("--frames must be positive")
@@ -176,8 +180,44 @@ def main():
         if not ptr or len(saved) != size:
             raise SystemExit(f"Save size {len(saved)} does not match core memory size {size}")
         C.memmove(ptr, saved, size)
+    if args.state_in or args.state_out:
+        core.retro_serialize_size.restype = C.c_size_t
+        core.retro_serialize.argtypes = [C.c_void_p, C.c_size_t]
+        core.retro_serialize.restype = C.c_bool
+        core.retro_unserialize.argtypes = [C.c_void_p, C.c_size_t]
+        core.retro_unserialize.restype = C.c_bool
+    if args.state_in:
+        saved = args.state_in.read_bytes()
+        state_buffer = C.create_string_buffer(saved)
+        if not core.retro_unserialize(state_buffer, len(saved)):
+            raise SystemExit("Core could not load the save state")
+
+    watches = {}
+    for spec in args.watch:
+        name, chain = spec.split("=", 1)
+        watches[name] = [int(value, 0) for value in chain.split(",")]
+    observations = {}
+
+    def inspect_memory(frame):
+        if not watches:
+            return
+        ram, size = core.retro_get_memory_data(2), core.retro_get_memory_size(2)
+        values = {}
+        for name, chain in watches.items():
+            address = chain[0]
+            value = None
+            for offset in [*chain[1:], None]:
+                if not ram or not 0x02000000 <= address <= 0x02000000 + size - 4:
+                    value = None
+                    break
+                value = struct.unpack("<I", C.string_at(ram + address - 0x02000000, 4))[0]
+                if offset is not None:
+                    address = value + offset
+            values[name] = value
+        observations[str(frame)] = values
 
     def snapshot(frame):
+        inspect_memory(frame)
         if state["video"] is None:
             return None
         raw, width, height, pitch, fmt = state["video"]
@@ -208,11 +248,17 @@ def main():
         if state["shutdown"]:
             break
     ptr, size = core.retro_get_memory_data(0), core.retro_get_memory_size(0)
+    if args.state_out:
+        state_size = core.retro_serialize_size()
+        state_buffer = C.create_string_buffer(state_size)
+        if not state_size or not core.retro_serialize(state_buffer, state_size):
+            raise SystemExit("Core could not create the save state")
+        args.state_out.write_bytes(state_buffer.raw)
     if ptr and size:
         (args.output / "cartridge.sav").write_bytes(C.string_at(ptr, size))
     result = {"core": (info.name or b"").decode(), "version": (info.version or b"").decode(),
               "frames": frame + 1, "shutdown": state["shutdown"], "video_sha256": hashes,
-              "save_size": size, "input_counts": {str(k): v for k, v in counts.items()}, "core_options": {k.decode(): v.decode() for k, v in state["options"].items()}}
+              "save_size": size, "memory_observations": observations, "input_counts": {str(k): v for k, v in counts.items()}, "core_options": {k.decode(): v.decode() for k, v in state["options"].items()}}
     (args.output / "run.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({key: value for key, value in result.items() if key != "core_options"}))
     core.retro_unload_game()

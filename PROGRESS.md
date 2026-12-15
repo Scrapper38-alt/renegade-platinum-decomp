@@ -2381,3 +2381,9 @@ Der Vollbuild gelang mit SHA-1 `c89a346879ec110709f78cc4b86f9d69aba19cea`. Der v
 melonDS DS 1.4.0 startete den Build und die Referenz. Die Titelmesspunkte bis Frame 4.800 stimmen überein. Ein automatisierter Durchlauf der Einleitung erreichte das Spielerzimmer. Fünf von sieben späteren Bildmesspunkten waren identisch, zwei zeigten Farbunterschiede während der Evoli-Animation. Im Zimmer erstellte Speicherstände ließen sich in beiden Richtungen laden. Ab Frame 5.600 waren die sechs geprüften Bilder nach dem gegenseitigen Laden identisch. Team, PC, spätere Story und Hardware bleiben ungeprüft.
 
 Prüfwerkzeuge und Eingabefolgen liegen unter `tools/renegade`. Berichte liegen unter `.toolchain/tmp/all-narcs-header.json`, `map-headers-header.json` und `target-vs-current-header.json`.
+
+## Engine-Audit und Laufzeit bis zum ersten Rivalenkampf
+
+Der Build erreichte die Starterauswahl und den ersten Rivalenkampf. Ein nach dem Kampf gespeicherter Spielstand wurde in der Referenz geladen. Das Teamfenster zeigte Turtwig auf Level 6 mit 22/22 KP. Weitere Speicherbereiche und die Gegenrichtung für diesen Spielstand bleiben ungeprüft.
+
+Der neue Overlay-Audit bestätigt drei Gruppen bekannter Referenzstellen. Der Vergleich erfasst zusätzlich Overlay 94 der GTS-Anwendung. Die semantische Prüfung der übrigen Engine-Unterschiede und die Laufzeitprüfungen späterer Spielabschnitte stehen aus. Die **100 %** beziehen sich weiterhin auf 53.269 von 53.269 gültigen NARC-Membern.

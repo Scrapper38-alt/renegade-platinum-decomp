@@ -1642,3 +1642,13 @@ Mit dem frei verfügbaren melonDS-DS-Libretro-Kern 1.4.0 und dessen FreeBIOS wur
 Im Spielerzimmer wurde in beiden ROMs gespeichert. Der Referenzspielstand wurde im Build geladen und der Build-Spielstand in der Referenz. Ab Frame 5.600 stimmten sechs geprüfte Bilder überein. Diese Prüfung umfasst den frühen Spielstand und die sichtbare Position. Team, PC, Pokédex, spätere Story-Flags, vollständige Prüfsummenprüfung aller Speicherblöcke und Hardware wurden noch nicht geprüft.
 
 Die Testeingaben sind in `tools/renegade/intro_smoke_inputs.json`, `early_save_inputs.json` und `continue_smoke_inputs.json` enthalten. `run_libretro.py` benötigt einen lokal installierten Libretro-Kern. Beispiel für den Build mit `--frames 16000 --inputs tools/renegade/intro_smoke_inputs.json --output <testverzeichnis>`. Die Option `--save` lädt einen rohen 524288-Byte-Spielstand. Ausgabedateien sind Bildaufnahmen, ein JSON-Bericht und der rohe Cartridge-Speicher.
+
+## Engine-Patches und erster Rivalenkampf
+
+Der Vergleich mit der sauberen US-ROM findet rohe Unterschiede in den Overlays 11, 16, 21, 73 und 94. Overlay 94 gehört zur GTS-Anwendung. Für diese Anwendung wurde bereits das Fenster für die Levelanzeige angepasst. Die übrigen Binärunterschiede dieses Overlays sind noch nicht vollständig semantisch eingeordnet.
+
+`audit_engine_patches.py CLEAN_ROM TARGET_ROM` prüft die Gehorsamsinstruktion, zehn Verweise auf die Typentabelle und zwei Evoli-Literale in der Referenz. Alle drei Prüfgruppen bestanden. Die Prüfung der Referenzstellen belegt für sich allein keine Gleichheit des gebauten Engine-Codes.
+
+Im Build wurden über die regulären Eingaben die Rivalenszene in Zweiblattdorf, die Rückkehr zur Mutter, die Szene im Rivalenhaus, die Starterauswahl und der erste Rivalenkampf ausgeführt. Turtwig wurde gewählt. Nach dem Kampf wurde im Haus gespeichert. Die Referenz konnte diesen Build-Spielstand laden und zeigte Turtwig auf Level 6 mit 22/22 KP im Team an. Ein anschließendes Speichern in der Referenz und erneutes Laden im Build wurde für diesen Spielstand noch nicht bestätigt.
+
+`run_libretro.py` unterstützt mit `--watch name=0xadresse,offset,...` das Lesen von 32-Bit-Werten über Zeigerketten im DS-Hauptspeicher. Die Werte hängen vom jeweiligen Build ab. `--state-in` und `--state-out` ermöglichen kurze Testabschnitte mit demselben ROM und Libretro-Kern. Solche Emulatorzustände ersetzen keine portablen Spielstände.

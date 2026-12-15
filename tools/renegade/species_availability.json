@@ -1,0 +1,2595 @@
+{
+  "scope": "Candidate paths only. Script reachability, progression, item access and breeding conditions are unverified.",
+  "species_count": 493,
+  "candidate_count": 493,
+  "unresolved": [],
+  "paths": {
+    "SPECIES_ABOMASNOW": {
+      "method": "wild",
+      "source": "res/field/maps/acuity_lakefront/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_ABRA": {
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_ABSOL": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_outside_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_AERODACTYL": {
+      "method": "fossil revival",
+      "source": "src/scrcmd_fossil.c",
+      "condition": "ITEM_OLD_AMBER must be obtained and revived"
+    },
+    "SPECIES_AGGRON": {
+      "method": "evolution",
+      "source": "res/pokemon/lairon/data.json",
+      "condition": "EVO_LEVEL 40",
+      "requires": "SPECIES_LAIRON"
+    },
+    "SPECIES_AIPOM": {
+      "method": "special encounter table",
+      "source": "res/field/maps/encounters_honey_tree.json",
+      "condition": "table selection and progression require verification"
+    },
+    "SPECIES_ALAKAZAM": {
+      "method": "evolution",
+      "source": "res/pokemon/kadabra/data.json",
+      "condition": "EVO_TRADE",
+      "requires": "SPECIES_KADABRA"
+    },
+    "SPECIES_ALTARIA": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_north/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_AMBIPOM": {
+      "method": "evolution",
+      "source": "res/pokemon/aipom/data.json",
+      "condition": "EVO_LEVEL_KNOW_MOVE MOVE_DOUBLE_HIT",
+      "requires": "SPECIES_AIPOM"
+    },
+    "SPECIES_AMPHAROS": {
+      "method": "evolution",
+      "source": "res/pokemon/flaaffy/data.json",
+      "condition": "EVO_LEVEL 30",
+      "requires": "SPECIES_FLAAFFY"
+    },
+    "SPECIES_ANORITH": {
+      "method": "fossil revival",
+      "source": "src/scrcmd_fossil.c",
+      "condition": "ITEM_CLAW_FOSSIL must be obtained and revived"
+    },
+    "SPECIES_ARBOK": {
+      "method": "wild",
+      "source": "res/field/maps/route_212_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_ARCANINE": {
+      "method": "evolution",
+      "source": "res/pokemon/growlithe/data.json",
+      "condition": "EVO_USE_ITEM ITEM_FIRE_STONE",
+      "requires": "SPECIES_GROWLITHE"
+    },
+    "SPECIES_ARCEUS": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/hall_of_origin/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_ARIADOS": {
+      "method": "wild",
+      "source": "res/field/maps/route_229/encounters.json",
+      "condition": "night"
+    },
+    "SPECIES_ARMALDO": {
+      "method": "evolution",
+      "source": "res/pokemon/anorith/data.json",
+      "condition": "EVO_LEVEL 30",
+      "requires": "SPECIES_ANORITH"
+    },
+    "SPECIES_ARON": {
+      "method": "wild",
+      "source": "res/field/maps/oreburgh_mine_b1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_ARTICUNO": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/everywhere/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_AZELF": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/valor_cavern/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_AZUMARILL": {
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_AZURILL": {
+      "method": "wild",
+      "source": "res/field/maps/lake_verity_low_water/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BAGON": {
+      "method": "wild",
+      "source": "res/field/maps/route_211_east/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BALTOY": {
+      "method": "wild",
+      "source": "res/field/maps/wayward_cave_1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BANETTE": {
+      "method": "wild",
+      "source": "res/field/maps/route_209_lost_tower_1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BARBOACH": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_1/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_BASTIODON": {
+      "method": "evolution",
+      "source": "res/pokemon/shieldon/data.json",
+      "condition": "EVO_LEVEL 30",
+      "requires": "SPECIES_SHIELDON"
+    },
+    "SPECIES_BAYLEEF": {
+      "method": "evolution",
+      "source": "res/pokemon/chikorita/data.json",
+      "condition": "EVO_LEVEL 16",
+      "requires": "SPECIES_CHIKORITA"
+    },
+    "SPECIES_BEAUTIFLY": {
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_BEEDRILL": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/eterna_forest_outside/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_BELDUM": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_north_room_1/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BELLOSSOM": {
+      "method": "evolution",
+      "source": "res/pokemon/gloom/data.json",
+      "condition": "EVO_USE_ITEM ITEM_SUN_STONE",
+      "requires": "SPECIES_GLOOM"
+    },
+    "SPECIES_BELLSPROUT": {
+      "method": "wild",
+      "source": "res/field/maps/route_204_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BIBAREL": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_1/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BIDOOF": {
+      "method": "wild",
+      "source": "res/field/maps/lake_verity/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BLASTOISE": {
+      "method": "evolution",
+      "source": "res/pokemon/wartortle/data.json",
+      "condition": "EVO_LEVEL 36",
+      "requires": "SPECIES_WARTORTLE"
+    },
+    "SPECIES_BLAZIKEN": {
+      "method": "evolution",
+      "source": "res/pokemon/combusken/data.json",
+      "condition": "EVO_LEVEL 36",
+      "requires": "SPECIES_COMBUSKEN"
+    },
+    "SPECIES_BLISSEY": {
+      "method": "evolution",
+      "source": "res/pokemon/chansey/data.json",
+      "condition": "EVO_LEVEL_HAPPINESS",
+      "requires": "SPECIES_CHANSEY"
+    },
+    "SPECIES_BONSLY": {
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BRELOOM": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_5/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BRONZONG": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_2f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BRONZOR": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_north_room_1/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BUDEW": {
+      "method": "wild",
+      "source": "res/field/maps/route_204_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BUIZEL": {
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BULBASAUR": {
+      "method": "GivePokemon",
+      "source": "res/field/maps/jubilife_city_pokecenter_1f/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_BUNEARY": {
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BURMY": {
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_BUTTERFREE": {
+      "method": "evolution",
+      "source": "res/pokemon/metapod/data.json",
+      "condition": "EVO_LEVEL 10",
+      "requires": "SPECIES_METAPOD"
+    },
+    "SPECIES_CACNEA": {
+      "method": "wild",
+      "source": "res/field/maps/route_214/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_CACTURNE": {
+      "method": "wild",
+      "source": "res/field/maps/route_228/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_CAMERUPT": {
+      "method": "wild",
+      "source": "res/field/maps/route_227/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_CARNIVINE": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_1/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_CARVANHA": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_1/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_CASCOON": {
+      "method": "evolution",
+      "source": "res/pokemon/wurmple/data.json",
+      "condition": "EVO_LEVEL_PID_HIGH 7",
+      "requires": "SPECIES_WURMPLE"
+    },
+    "SPECIES_CASTFORM": {
+      "method": "wild",
+      "source": "res/field/maps/trophy_garden/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_CATERPIE": {
+      "method": "wild",
+      "source": "res/field/maps/route_204_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_CELEBI": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/eterna_forest/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_CHANSEY": {
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_CHARIZARD": {
+      "method": "evolution",
+      "source": "res/pokemon/charmeleon/data.json",
+      "condition": "EVO_LEVEL 36",
+      "requires": "SPECIES_CHARMELEON"
+    },
+    "SPECIES_CHARMANDER": {
+      "method": "GivePokemon",
+      "source": "res/field/maps/jubilife_city_pokecenter_1f/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_CHARMELEON": {
+      "method": "evolution",
+      "source": "res/pokemon/charmander/data.json",
+      "condition": "EVO_LEVEL 16",
+      "requires": "SPECIES_CHARMANDER"
+    },
+    "SPECIES_CHATOT": {
+      "method": "wild",
+      "source": "res/field/maps/route_213/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_CHERRIM": {
+      "method": "evolution",
+      "source": "res/pokemon/cherubi/data.json",
+      "condition": "EVO_LEVEL 25",
+      "requires": "SPECIES_CHERUBI"
+    },
+    "SPECIES_CHERUBI": {
+      "method": "special encounter table",
+      "source": "res/field/maps/encounters_honey_tree.json",
+      "condition": "table selection and progression require verification"
+    },
+    "SPECIES_CHIKORITA": {
+      "method": "GivePokemon",
+      "source": "res/field/maps/floaroma_town_pokecenter_1f/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_CHIMCHAR": {
+      "method": "GivePokemon",
+      "source": "res/field/maps/sandgem_town_pokemon_research_lab/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_CHIMECHO": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_north_room_2/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_CHINCHOU": {
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_CHINGLING": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_north_room_1/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_CLAMPERL": {
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_CLAYDOL": {
+      "method": "wild",
+      "source": "res/field/maps/route_228/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_CLEFABLE": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_outside_north/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_CLEFAIRY": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_north_room_2/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_CLEFFA": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_north_room_1/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_CLOYSTER": {
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_COMBEE": {
+      "method": "special encounter table",
+      "source": "res/field/maps/encounters_honey_tree.json",
+      "condition": "table selection and progression require verification"
+    },
+    "SPECIES_COMBUSKEN": {
+      "method": "evolution",
+      "source": "res/pokemon/torchic/data.json",
+      "condition": "EVO_LEVEL 16",
+      "requires": "SPECIES_TORCHIC"
+    },
+    "SPECIES_CORPHISH": {
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_CORSOLA": {
+      "method": "wild",
+      "source": "res/field/maps/pokemon_league/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_CRADILY": {
+      "method": "evolution",
+      "source": "res/pokemon/lileep/data.json",
+      "condition": "EVO_LEVEL 30",
+      "requires": "SPECIES_LILEEP"
+    },
+    "SPECIES_CRANIDOS": {
+      "method": "fossil revival",
+      "source": "src/scrcmd_fossil.c",
+      "condition": "ITEM_SKULL_FOSSIL must be obtained and revived"
+    },
+    "SPECIES_CRAWDAUNT": {
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_CRESSELIA": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/fullmoon_island_forest/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_CROAGUNK": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_3/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_CROBAT": {
+      "method": "evolution",
+      "source": "res/pokemon/golbat/data.json",
+      "condition": "EVO_LEVEL_HAPPINESS",
+      "requires": "SPECIES_GOLBAT"
+    },
+    "SPECIES_CROCONAW": {
+      "method": "evolution",
+      "source": "res/pokemon/totodile/data.json",
+      "condition": "EVO_LEVEL 18",
+      "requires": "SPECIES_TOTODILE"
+    },
+    "SPECIES_CUBONE": {
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_CYNDAQUIL": {
+      "method": "GivePokemon",
+      "source": "res/field/maps/floaroma_town_pokecenter_1f/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_DARKRAI": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/newmoon_island_forest/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_DELCATTY": {
+      "method": "wild",
+      "source": "res/field/maps/route_222/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_DELIBIRD": {
+      "method": "wild",
+      "source": "res/field/maps/acuity_lakefront/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_DEOXYS": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/veilstone_city/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_DEWGONG": {
+      "method": "wild",
+      "source": "res/field/maps/lake_acuity/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_DIALGA": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/spear_pillar_dialga/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_DIGLETT": {
+      "method": "wild",
+      "source": "res/field/maps/maniac_tunnel/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_DITTO": {
+      "method": "wild",
+      "source": "res/field/maps/maniac_tunnel/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_DODRIO": {
+      "method": "wild",
+      "source": "res/field/maps/route_221/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_DODUO": {
+      "method": "wild",
+      "source": "res/field/maps/route_201/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_DONPHAN": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_outside_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_DRAGONAIR": {
+      "method": "wild",
+      "source": "res/field/maps/eterna_city/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_DRAGONITE": {
+      "method": "evolution",
+      "source": "res/pokemon/dragonair/data.json",
+      "condition": "EVO_LEVEL 55",
+      "requires": "SPECIES_DRAGONAIR"
+    },
+    "SPECIES_DRAPION": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_5/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_DRATINI": {
+      "method": "wild",
+      "source": "res/field/maps/eterna_city/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_DRIFBLIM": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_DRIFLOON": {
+      "method": "wild",
+      "source": "res/field/maps/valley_windworks_outside/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_DROWZEE": {
+      "method": "wild",
+      "source": "res/field/maps/route_215/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_DUGTRIO": {
+      "method": "wild",
+      "source": "res/field/maps/maniac_tunnel/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_DUNSPARCE": {
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_DUSCLOPS": {
+      "method": "wild",
+      "source": "res/field/maps/route_209_lost_tower_1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_DUSKNOIR": {
+      "method": "evolution",
+      "source": "res/pokemon/dusclops/data.json",
+      "condition": "EVO_TRADE_WITH_HELD_ITEM ITEM_REAPER_CLOTH",
+      "requires": "SPECIES_DUSCLOPS"
+    },
+    "SPECIES_DUSKULL": {
+      "method": "wild",
+      "source": "res/field/maps/old_chateau/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_DUSTOX": {
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_EEVEE": {
+      "method": "wild",
+      "source": "res/field/maps/trophy_garden/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_EKANS": {
+      "method": "wild",
+      "source": "res/field/maps/route_212_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_ELECTABUZZ": {
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_ELECTIVIRE": {
+      "method": "evolution",
+      "source": "res/pokemon/electabuzz/data.json",
+      "condition": "EVO_TRADE_WITH_HELD_ITEM ITEM_ELECTIRIZER",
+      "requires": "SPECIES_ELECTABUZZ"
+    },
+    "SPECIES_ELECTRIKE": {
+      "method": "wild",
+      "source": "res/field/maps/valley_windworks_outside/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_ELECTRODE": {
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_ELEKID": {
+      "method": "wild",
+      "source": "res/field/maps/valley_windworks_outside/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_EMPOLEON": {
+      "method": "evolution",
+      "source": "res/pokemon/prinplup/data.json",
+      "condition": "EVO_LEVEL 36",
+      "requires": "SPECIES_PRINPLUP"
+    },
+    "SPECIES_ENTEI": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/route_211_east/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_ESPEON": {
+      "method": "evolution",
+      "source": "res/pokemon/eevee/data.json",
+      "condition": "EVO_USE_ITEM ITEM_SUN_STONE",
+      "requires": "SPECIES_EEVEE"
+    },
+    "SPECIES_EXEGGCUTE": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_3/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_EXEGGUTOR": {
+      "method": "evolution",
+      "source": "res/pokemon/exeggcute/data.json",
+      "condition": "EVO_USE_ITEM ITEM_LEAF_STONE",
+      "requires": "SPECIES_EXEGGCUTE"
+    },
+    "SPECIES_EXPLOUD": {
+      "method": "evolution",
+      "source": "res/pokemon/loudred/data.json",
+      "condition": "EVO_LEVEL 40",
+      "requires": "SPECIES_LOUDRED"
+    },
+    "SPECIES_FARFETCHD": {
+      "method": "wild",
+      "source": "res/field/maps/route_212_north/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_FEAROW": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_FEEBAS": {
+      "method": "wild",
+      "source": "res/field/maps/lake_verity_low_water/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_FERALIGATR": {
+      "method": "evolution",
+      "source": "res/pokemon/croconaw/data.json",
+      "condition": "EVO_LEVEL 30",
+      "requires": "SPECIES_CROCONAW"
+    },
+    "SPECIES_FINNEON": {
+      "method": "wild",
+      "source": "res/field/maps/canalave_city/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_FLAAFFY": {
+      "method": "wild",
+      "source": "res/field/maps/route_222/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_FLAREON": {
+      "method": "evolution",
+      "source": "res/pokemon/eevee/data.json",
+      "condition": "EVO_USE_ITEM ITEM_FIRE_STONE",
+      "requires": "SPECIES_EEVEE"
+    },
+    "SPECIES_FLOATZEL": {
+      "method": "wild",
+      "source": "res/field/maps/route_213/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_FLYGON": {
+      "method": "evolution",
+      "source": "res/pokemon/vibrava/data.json",
+      "condition": "EVO_LEVEL 45",
+      "requires": "SPECIES_VIBRAVA"
+    },
+    "SPECIES_FORRETRESS": {
+      "method": "wild",
+      "source": "res/field/maps/fuego_ironworks_outside/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_FROSLASS": {
+      "method": "wild",
+      "source": "res/field/maps/acuity_lakefront/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_FURRET": {
+      "method": "evolution",
+      "source": "res/pokemon/sentret/data.json",
+      "condition": "EVO_LEVEL 15",
+      "requires": "SPECIES_SENTRET"
+    },
+    "SPECIES_GABITE": {
+      "method": "wild",
+      "source": "res/field/maps/route_228/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GALLADE": {
+      "method": "evolution",
+      "source": "res/pokemon/kirlia/data.json",
+      "condition": "EVO_USE_ITEM_MALE ITEM_DAWN_STONE",
+      "requires": "SPECIES_KIRLIA"
+    },
+    "SPECIES_GARCHOMP": {
+      "method": "evolution",
+      "source": "res/pokemon/gabite/data.json",
+      "condition": "EVO_LEVEL 48",
+      "requires": "SPECIES_GABITE"
+    },
+    "SPECIES_GARDEVOIR": {
+      "method": "evolution",
+      "source": "res/pokemon/kirlia/data.json",
+      "condition": "EVO_LEVEL 30",
+      "requires": "SPECIES_KIRLIA"
+    },
+    "SPECIES_GASTLY": {
+      "method": "wild",
+      "source": "res/field/maps/old_chateau/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GASTRODON": {
+      "method": "wild",
+      "source": "res/field/maps/canalave_city/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_GENGAR": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/old_chateau_back_middle_east_room/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_GEODUDE": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_north_room_1/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GIBLE": {
+      "method": "wild",
+      "source": "res/field/maps/wayward_cave_1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GIRAFARIG": {
+      "method": "wild",
+      "source": "res/field/maps/route_221/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GIRATINA": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/turnback_cave_giratina_room/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_GLACEON": {
+      "method": "evolution",
+      "source": "res/pokemon/eevee/data.json",
+      "condition": "EVO_USE_ITEM ITEM_CONTEST_PASS",
+      "requires": "SPECIES_EEVEE"
+    },
+    "SPECIES_GLALIE": {
+      "method": "wild",
+      "source": "res/field/maps/acuity_lakefront/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GLAMEOW": {
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GLIGAR": {
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GLISCOR": {
+      "method": "evolution",
+      "source": "res/pokemon/gligar/data.json",
+      "condition": "EVO_LEVEL_WITH_HELD_ITEM_NIGHT ITEM_RAZOR_FANG",
+      "requires": "SPECIES_GLIGAR"
+    },
+    "SPECIES_GLOOM": {
+      "method": "wild",
+      "source": "res/field/maps/route_212_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GOLBAT": {
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GOLDEEN": {
+      "method": "wild",
+      "source": "res/field/maps/lake_verity/encounters.json",
+      "condition": "good_rod_encounters"
+    },
+    "SPECIES_GOLDUCK": {
+      "method": "wild",
+      "source": "res/field/maps/celestic_town/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_GOLEM": {
+      "method": "evolution",
+      "source": "res/pokemon/graveler/data.json",
+      "condition": "EVO_TRADE",
+      "requires": "SPECIES_GRAVELER"
+    },
+    "SPECIES_GOREBYSS": {
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_GRANBULL": {
+      "method": "evolution",
+      "source": "res/pokemon/snubbull/data.json",
+      "condition": "EVO_LEVEL 23",
+      "requires": "SPECIES_SNUBBULL"
+    },
+    "SPECIES_GRAVELER": {
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GRIMER": {
+      "method": "wild",
+      "source": "res/field/maps/route_212_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GROTLE": {
+      "method": "evolution",
+      "source": "res/pokemon/turtwig/data.json",
+      "condition": "EVO_LEVEL 18",
+      "requires": "SPECIES_TURTWIG"
+    },
+    "SPECIES_GROUDON": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/stark_mountain_room_1/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_GROVYLE": {
+      "method": "evolution",
+      "source": "res/pokemon/treecko/data.json",
+      "condition": "EVO_LEVEL 16",
+      "requires": "SPECIES_TREECKO"
+    },
+    "SPECIES_GROWLITHE": {
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GRUMPIG": {
+      "method": "wild",
+      "source": "res/field/maps/route_225/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GULPIN": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_5/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_GYARADOS": {
+      "method": "wild",
+      "source": "res/field/maps/canalave_city/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_HAPPINY": {
+      "method": "wild",
+      "source": "res/field/maps/trophy_garden/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_HARIYAMA": {
+      "method": "wild",
+      "source": "res/field/maps/route_225/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_HAUNTER": {
+      "method": "wild",
+      "source": "res/field/maps/old_chateau/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_HEATRAN": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/stark_mountain_room_3/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_HERACROSS": {
+      "method": "special encounter table",
+      "source": "res/field/maps/encounters_honey_tree.json",
+      "condition": "table selection and progression require verification"
+    },
+    "SPECIES_HIPPOPOTAS": {
+      "method": "wild",
+      "source": "res/field/maps/maniac_tunnel/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_HIPPOWDON": {
+      "method": "wild",
+      "source": "res/field/maps/route_228/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_HITMONCHAN": {
+      "method": "evolution",
+      "source": "res/pokemon/tyrogue/data.json",
+      "condition": "EVO_LEVEL_ATK_LT_DEF 20",
+      "requires": "SPECIES_TYROGUE"
+    },
+    "SPECIES_HITMONLEE": {
+      "method": "evolution",
+      "source": "res/pokemon/tyrogue/data.json",
+      "condition": "EVO_LEVEL_ATK_GT_DEF 20",
+      "requires": "SPECIES_TYROGUE"
+    },
+    "SPECIES_HITMONTOP": {
+      "method": "evolution",
+      "source": "res/pokemon/tyrogue/data.json",
+      "condition": "EVO_LEVEL_ATK_EQ_DEF 20",
+      "requires": "SPECIES_TYROGUE"
+    },
+    "SPECIES_HONCHKROW": {
+      "method": "evolution",
+      "source": "res/pokemon/murkrow/data.json",
+      "condition": "EVO_USE_ITEM ITEM_DUSK_STONE",
+      "requires": "SPECIES_MURKROW"
+    },
+    "SPECIES_HOOTHOOT": {
+      "method": "wild",
+      "source": "res/field/maps/route_201/encounters.json",
+      "condition": "night"
+    },
+    "SPECIES_HOPPIP": {
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_HORSEA": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_4f_rooms_1_and_2/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_HOUNDOOM": {
+      "method": "evolution",
+      "source": "res/pokemon/houndour/data.json",
+      "condition": "EVO_LEVEL 24",
+      "requires": "SPECIES_HOUNDOUR"
+    },
+    "SPECIES_HOUNDOUR": {
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_HO_OH": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/route_209_lost_tower_5f/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_HUNTAIL": {
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_HYPNO": {
+      "method": "wild",
+      "source": "res/field/maps/route_215/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_IGGLYBUFF": {
+      "method": "wild",
+      "source": "res/field/maps/trophy_garden/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_ILLUMISE": {
+      "method": "wild",
+      "source": "res/field/maps/route_205_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_INFERNAPE": {
+      "method": "evolution",
+      "source": "res/pokemon/monferno/data.json",
+      "condition": "EVO_LEVEL 36",
+      "requires": "SPECIES_MONFERNO"
+    },
+    "SPECIES_IVYSAUR": {
+      "method": "evolution",
+      "source": "res/pokemon/bulbasaur/data.json",
+      "condition": "EVO_LEVEL 16",
+      "requires": "SPECIES_BULBASAUR"
+    },
+    "SPECIES_JIGGLYPUFF": {
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_JIRACHI": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/solaceon_ruins_room_7/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_JOLTEON": {
+      "method": "evolution",
+      "source": "res/pokemon/eevee/data.json",
+      "condition": "EVO_USE_ITEM ITEM_THUNDERSTONE",
+      "requires": "SPECIES_EEVEE"
+    },
+    "SPECIES_JUMPLUFF": {
+      "method": "evolution",
+      "source": "res/pokemon/skiploom/data.json",
+      "condition": "EVO_LEVEL 27",
+      "requires": "SPECIES_SKIPLOOM"
+    },
+    "SPECIES_JYNX": {
+      "method": "wild",
+      "source": "res/field/maps/acuity_lakefront/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_KABUTO": {
+      "method": "fossil revival",
+      "source": "src/scrcmd_fossil.c",
+      "condition": "ITEM_DOME_FOSSIL must be obtained and revived"
+    },
+    "SPECIES_KABUTOPS": {
+      "method": "evolution",
+      "source": "res/pokemon/kabuto/data.json",
+      "condition": "EVO_LEVEL 30",
+      "requires": "SPECIES_KABUTO"
+    },
+    "SPECIES_KADABRA": {
+      "method": "wild",
+      "source": "res/field/maps/route_215/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_KAKUNA": {
+      "method": "evolution",
+      "source": "res/pokemon/weedle/data.json",
+      "condition": "EVO_LEVEL 7",
+      "requires": "SPECIES_WEEDLE"
+    },
+    "SPECIES_KANGASKHAN": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_3/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_KECLEON": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_KINGDRA": {
+      "method": "evolution",
+      "source": "res/pokemon/seadra/data.json",
+      "condition": "EVO_TRADE_WITH_HELD_ITEM ITEM_DRAGON_SCALE",
+      "requires": "SPECIES_SEADRA"
+    },
+    "SPECIES_KINGLER": {
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_KIRLIA": {
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_KOFFING": {
+      "method": "wild",
+      "source": "res/field/maps/route_212_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_KRABBY": {
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_KRICKETOT": {
+      "method": "wild",
+      "source": "res/field/maps/route_201/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_KRICKETUNE": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_KYOGRE": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/everywhere/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_LAIRON": {
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_LANTURN": {
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_LAPRAS": {
+      "method": "wild",
+      "source": "res/field/maps/lake_acuity/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_LARVITAR": {
+      "method": "wild",
+      "source": "res/field/maps/route_207/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_LATIAS": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/fullmoon_island_forest/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_LATIOS": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/fullmoon_island_forest/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_LEAFEON": {
+      "method": "evolution",
+      "source": "res/pokemon/eevee/data.json",
+      "condition": "EVO_USE_ITEM ITEM_LEAF_STONE",
+      "requires": "SPECIES_EEVEE"
+    },
+    "SPECIES_LEDIAN": {
+      "method": "wild",
+      "source": "res/field/maps/route_229/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_LEDYBA": {
+      "method": "wild",
+      "source": "res/field/maps/route_204_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_LICKILICKY": {
+      "method": "evolution",
+      "source": "res/pokemon/lickitung/data.json",
+      "condition": "EVO_LEVEL_KNOW_MOVE MOVE_ROLLOUT",
+      "requires": "SPECIES_LICKITUNG"
+    },
+    "SPECIES_LICKITUNG": {
+      "method": "wild",
+      "source": "res/field/maps/lake_valor/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_LILEEP": {
+      "method": "fossil revival",
+      "source": "src/scrcmd_fossil.c",
+      "condition": "ITEM_ROOT_FOSSIL must be obtained and revived"
+    },
+    "SPECIES_LINOONE": {
+      "method": "wild",
+      "source": "res/field/maps/route_215/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_LOMBRE": {
+      "method": "wild",
+      "source": "res/field/maps/route_212_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_LOPUNNY": {
+      "method": "evolution",
+      "source": "res/pokemon/buneary/data.json",
+      "condition": "EVO_LEVEL_HAPPINESS",
+      "requires": "SPECIES_BUNEARY"
+    },
+    "SPECIES_LOTAD": {
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_LOUDRED": {
+      "method": "wild",
+      "source": "res/field/maps/maniac_tunnel/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_LUCARIO": {
+      "method": "evolution",
+      "source": "res/pokemon/riolu/data.json",
+      "condition": "EVO_LEVEL_HAPPINESS",
+      "requires": "SPECIES_RIOLU"
+    },
+    "SPECIES_LUDICOLO": {
+      "method": "evolution",
+      "source": "res/pokemon/lombre/data.json",
+      "condition": "EVO_USE_ITEM ITEM_WATER_STONE",
+      "requires": "SPECIES_LOMBRE"
+    },
+    "SPECIES_LUGIA": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/everywhere/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_LUMINEON": {
+      "method": "wild",
+      "source": "res/field/maps/canalave_city/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_LUNATONE": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_north_room_1/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_LUVDISC": {
+      "method": "wild",
+      "source": "res/field/maps/pokemon_league/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_LUXIO": {
+      "method": "wild",
+      "source": "res/field/maps/route_222/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_LUXRAY": {
+      "method": "evolution",
+      "source": "res/pokemon/luxio/data.json",
+      "condition": "EVO_LEVEL 30",
+      "requires": "SPECIES_LUXIO"
+    },
+    "SPECIES_MACHAMP": {
+      "method": "evolution",
+      "source": "res/pokemon/machoke/data.json",
+      "condition": "EVO_TRADE",
+      "requires": "SPECIES_MACHOKE"
+    },
+    "SPECIES_MACHOKE": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MACHOP": {
+      "method": "wild",
+      "source": "res/field/maps/route_207/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MAGBY": {
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MAGCARGO": {
+      "method": "wild",
+      "source": "res/field/maps/stark_mountain_room_1/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MAGIKARP": {
+      "method": "wild",
+      "source": "res/field/maps/canalave_city/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_MAGMAR": {
+      "method": "wild",
+      "source": "res/field/maps/fuego_ironworks_outside/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MAGMORTAR": {
+      "method": "evolution",
+      "source": "res/pokemon/magmar/data.json",
+      "condition": "EVO_TRADE_WITH_HELD_ITEM ITEM_MAGMARIZER",
+      "requires": "SPECIES_MAGMAR"
+    },
+    "SPECIES_MAGNEMITE": {
+      "method": "wild",
+      "source": "res/field/maps/fuego_ironworks_outside/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MAGNETON": {
+      "method": "wild",
+      "source": "res/field/maps/fuego_ironworks_outside/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MAGNEZONE": {
+      "method": "evolution",
+      "source": "res/pokemon/magneton/data.json",
+      "condition": "EVO_LEVEL_MAGNETIC_FIELD",
+      "requires": "SPECIES_MAGNETON"
+    },
+    "SPECIES_MAKUHITA": {
+      "method": "wild",
+      "source": "res/field/maps/ravaged_path/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MAMOSWINE": {
+      "method": "evolution",
+      "source": "res/pokemon/piloswine/data.json",
+      "condition": "EVO_LEVEL_KNOW_MOVE MOVE_ANCIENT_POWER",
+      "requires": "SPECIES_PILOSWINE"
+    },
+    "SPECIES_MANAPHY": {
+      "method": "GiveEgg",
+      "source": "res/field/maps/pokemon_mansion_office/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_MANECTRIC": {
+      "method": "wild",
+      "source": "res/field/maps/fuego_ironworks_outside/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MANKEY": {
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MANTINE": {
+      "method": "wild",
+      "source": "res/field/maps/pokemon_league/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_MANTYKE": {
+      "method": "wild",
+      "source": "res/field/maps/route_220/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_MAREEP": {
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MARILL": {
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_MAROWAK": {
+      "method": "wild",
+      "source": "res/field/maps/victory_road_2f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MARSHTOMP": {
+      "method": "evolution",
+      "source": "res/pokemon/mudkip/data.json",
+      "condition": "EVO_LEVEL 16",
+      "requires": "SPECIES_MUDKIP"
+    },
+    "SPECIES_MASQUERAIN": {
+      "method": "wild",
+      "source": "res/field/maps/lake_valor/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MAWILE": {
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MEDICHAM": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_outside_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MEDITITE": {
+      "method": "wild",
+      "source": "res/field/maps/route_211_east/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MEGANIUM": {
+      "method": "evolution",
+      "source": "res/pokemon/bayleef/data.json",
+      "condition": "EVO_LEVEL 32",
+      "requires": "SPECIES_BAYLEEF"
+    },
+    "SPECIES_MEOWTH": {
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MESPRIT": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/verity_cavern/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_METAGROSS": {
+      "method": "evolution",
+      "source": "res/pokemon/metang/data.json",
+      "condition": "EVO_LEVEL 45",
+      "requires": "SPECIES_METANG"
+    },
+    "SPECIES_METANG": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_METAPOD": {
+      "method": "evolution",
+      "source": "res/pokemon/caterpie/data.json",
+      "condition": "EVO_LEVEL 7",
+      "requires": "SPECIES_CATERPIE"
+    },
+    "SPECIES_MEW": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/route_201/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_MEWTWO": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/oreburgh_gate_b1f/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_MIGHTYENA": {
+      "method": "wild",
+      "source": "res/field/maps/route_215/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MILOTIC": {
+      "method": "evolution",
+      "source": "res/pokemon/feebas/data.json",
+      "condition": "EVO_LEVEL_BEAUTY 170",
+      "requires": "SPECIES_FEEBAS"
+    },
+    "SPECIES_MILTANK": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MIME_JR": {
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MINUN": {
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_MISDREAVUS": {
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json",
+      "condition": "night"
+    },
+    "SPECIES_MISMAGIUS": {
+      "method": "evolution",
+      "source": "res/pokemon/misdreavus/data.json",
+      "condition": "EVO_USE_ITEM ITEM_DUSK_STONE",
+      "requires": "SPECIES_MISDREAVUS"
+    },
+    "SPECIES_MOLTRES": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/everywhere/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_MONFERNO": {
+      "method": "evolution",
+      "source": "res/pokemon/chimchar/data.json",
+      "condition": "EVO_LEVEL 14",
+      "requires": "SPECIES_CHIMCHAR"
+    },
+    "SPECIES_MOTHIM": {
+      "method": "evolution",
+      "source": "res/pokemon/burmy/data.json",
+      "condition": "EVO_LEVEL_MALE 20",
+      "requires": "SPECIES_BURMY"
+    },
+    "SPECIES_MR_MIME": {
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_MUDKIP": {
+      "method": "GivePokemon",
+      "source": "res/field/maps/oreburgh_city_pokecenter_1f/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_MUK": {
+      "method": "wild",
+      "source": "res/field/maps/route_212_south/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_MUNCHLAX": {
+      "method": "special encounter table",
+      "source": "res/field/maps/encounters_honey_tree.json",
+      "condition": "table selection and progression require verification"
+    },
+    "SPECIES_MURKROW": {
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json",
+      "condition": "night"
+    },
+    "SPECIES_NATU": {
+      "method": "wild",
+      "source": "res/field/maps/route_211_east/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_NIDOKING": {
+      "method": "evolution",
+      "source": "res/pokemon/nidorino/data.json",
+      "condition": "EVO_USE_ITEM ITEM_MOON_STONE",
+      "requires": "SPECIES_NIDORINO"
+    },
+    "SPECIES_NIDOQUEEN": {
+      "method": "evolution",
+      "source": "res/pokemon/nidorina/data.json",
+      "condition": "EVO_USE_ITEM ITEM_MOON_STONE",
+      "requires": "SPECIES_NIDORINA"
+    },
+    "SPECIES_NIDORAN_F": {
+      "method": "wild",
+      "source": "res/field/maps/route_201/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_NIDORAN_M": {
+      "method": "wild",
+      "source": "res/field/maps/route_201/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_NIDORINA": {
+      "method": "wild",
+      "source": "res/field/maps/route_221/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_NIDORINO": {
+      "method": "wild",
+      "source": "res/field/maps/route_221/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_NINCADA": {
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_NINETALES": {
+      "method": "evolution",
+      "source": "res/pokemon/vulpix/data.json",
+      "condition": "EVO_USE_ITEM ITEM_FIRE_STONE",
+      "requires": "SPECIES_VULPIX"
+    },
+    "SPECIES_NINJASK": {
+      "method": "evolution",
+      "source": "res/pokemon/nincada/data.json",
+      "condition": "EVO_LEVEL_NINJASK 20",
+      "requires": "SPECIES_NINCADA"
+    },
+    "SPECIES_NOCTOWL": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json",
+      "condition": "night"
+    },
+    "SPECIES_NOSEPASS": {
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_NUMEL": {
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_NUZLEAF": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_OCTILLERY": {
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_ODDISH": {
+      "method": "wild",
+      "source": "res/field/maps/route_204_north/encounters.json",
+      "condition": "night"
+    },
+    "SPECIES_OMANYTE": {
+      "method": "fossil revival",
+      "source": "src/scrcmd_fossil.c",
+      "condition": "ITEM_HELIX_FOSSIL must be obtained and revived"
+    },
+    "SPECIES_OMASTAR": {
+      "method": "evolution",
+      "source": "res/pokemon/omanyte/data.json",
+      "condition": "EVO_LEVEL 30",
+      "requires": "SPECIES_OMANYTE"
+    },
+    "SPECIES_ONIX": {
+      "method": "wild",
+      "source": "res/field/maps/oreburgh_mine_b1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_PACHIRISU": {
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_PALKIA": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/spear_pillar_palkia/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_PARAS": {
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_PARASECT": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_3/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_PELIPPER": {
+      "method": "wild",
+      "source": "res/field/maps/iron_island/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_PERSIAN": {
+      "method": "evolution",
+      "source": "res/pokemon/meowth/data.json",
+      "condition": "EVO_LEVEL 28",
+      "requires": "SPECIES_MEOWTH"
+    },
+    "SPECIES_PHANPY": {
+      "method": "wild",
+      "source": "res/field/maps/route_207/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_PHIONE": {
+      "method": "breeding",
+      "source": "src/overlay005/daycare.c",
+      "condition": "compatible partner and daycare",
+      "requires": "SPECIES_MANAPHY"
+    },
+    "SPECIES_PICHU": {
+      "method": "wild",
+      "source": "res/field/maps/trophy_garden/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_PIDGEOT": {
+      "method": "evolution",
+      "source": "res/pokemon/pidgeotto/data.json",
+      "condition": "EVO_LEVEL 36",
+      "requires": "SPECIES_PIDGEOTTO"
+    },
+    "SPECIES_PIDGEOTTO": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_PIDGEY": {
+      "method": "wild",
+      "source": "res/field/maps/route_201/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_PIKACHU": {
+      "method": "wild",
+      "source": "res/field/maps/trophy_garden/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_PILOSWINE": {
+      "method": "wild",
+      "source": "res/field/maps/acuity_lakefront/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_PINECO": {
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_PINSIR": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_PIPLUP": {
+      "method": "GivePokemon",
+      "source": "res/field/maps/sandgem_town_pokemon_research_lab/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_PLUSLE": {
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_POLITOED": {
+      "method": "evolution",
+      "source": "res/pokemon/poliwhirl/data.json",
+      "condition": "EVO_TRADE_WITH_HELD_ITEM ITEM_KINGS_ROCK",
+      "requires": "SPECIES_POLIWHIRL"
+    },
+    "SPECIES_POLIWAG": {
+      "method": "wild",
+      "source": "res/field/maps/eterna_city/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_POLIWHIRL": {
+      "method": "wild",
+      "source": "res/field/maps/eterna_city/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_POLIWRATH": {
+      "method": "evolution",
+      "source": "res/pokemon/poliwhirl/data.json",
+      "condition": "EVO_USE_ITEM ITEM_WATER_STONE",
+      "requires": "SPECIES_POLIWHIRL"
+    },
+    "SPECIES_PONYTA": {
+      "method": "wild",
+      "source": "res/field/maps/route_207/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_POOCHYENA": {
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_PORYGON": {
+      "method": "wild",
+      "source": "res/field/maps/trophy_garden/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_PORYGON2": {
+      "method": "evolution",
+      "source": "res/pokemon/porygon/data.json",
+      "condition": "EVO_TRADE_WITH_HELD_ITEM ITEM_UPGRADE",
+      "requires": "SPECIES_PORYGON"
+    },
+    "SPECIES_PORYGON_Z": {
+      "method": "evolution",
+      "source": "res/pokemon/porygon2/data.json",
+      "condition": "EVO_TRADE_WITH_HELD_ITEM ITEM_DUBIOUS_DISC",
+      "requires": "SPECIES_PORYGON2"
+    },
+    "SPECIES_PRIMEAPE": {
+      "method": "wild",
+      "source": "res/field/maps/route_225/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_PRINPLUP": {
+      "method": "evolution",
+      "source": "res/pokemon/piplup/data.json",
+      "condition": "EVO_LEVEL 16",
+      "requires": "SPECIES_PIPLUP"
+    },
+    "SPECIES_PROBOPASS": {
+      "method": "evolution",
+      "source": "res/pokemon/nosepass/data.json",
+      "condition": "EVO_LEVEL_MAGNETIC_FIELD",
+      "requires": "SPECIES_NOSEPASS"
+    },
+    "SPECIES_PSYDUCK": {
+      "method": "wild",
+      "source": "res/field/maps/celestic_town/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_PUPITAR": {
+      "method": "evolution",
+      "source": "res/pokemon/larvitar/data.json",
+      "condition": "EVO_LEVEL 30",
+      "requires": "SPECIES_LARVITAR"
+    },
+    "SPECIES_PURUGLY": {
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_QUAGSIRE": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_1/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_QUILAVA": {
+      "method": "evolution",
+      "source": "res/pokemon/cyndaquil/data.json",
+      "condition": "EVO_LEVEL 14",
+      "requires": "SPECIES_CYNDAQUIL"
+    },
+    "SPECIES_QWILFISH": {
+      "method": "wild",
+      "source": "res/field/maps/iron_island/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_RAICHU": {
+      "method": "evolution",
+      "source": "res/pokemon/pikachu/data.json",
+      "condition": "EVO_USE_ITEM ITEM_THUNDERSTONE",
+      "requires": "SPECIES_PIKACHU"
+    },
+    "SPECIES_RAIKOU": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/route_208/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_RALTS": {
+      "method": "wild",
+      "source": "res/field/maps/route_204_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_RAMPARDOS": {
+      "method": "evolution",
+      "source": "res/pokemon/cranidos/data.json",
+      "condition": "EVO_LEVEL 30",
+      "requires": "SPECIES_CRANIDOS"
+    },
+    "SPECIES_RAPIDASH": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_RATICATE": {
+      "method": "wild",
+      "source": "res/field/maps/old_chateau/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_RATTATA": {
+      "method": "wild",
+      "source": "res/field/maps/old_chateau/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_RAYQUAZA": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/pokemon_league/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_REGICE": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/iceberg_ruins/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_REGIGIGAS": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/snowpoint_temple_b5f/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_REGIROCK": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/rock_peak_ruins/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_REGISTEEL": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/iron_ruins/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_RELICANTH": {
+      "method": "wild",
+      "source": "res/field/maps/celestic_town/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_REMORAID": {
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_RHYDON": {
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_RHYHORN": {
+      "method": "wild",
+      "source": "res/field/maps/route_207/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_RHYPERIOR": {
+      "method": "evolution",
+      "source": "res/pokemon/rhydon/data.json",
+      "condition": "EVO_TRADE_WITH_HELD_ITEM ITEM_PROTECTOR",
+      "requires": "SPECIES_RHYDON"
+    },
+    "SPECIES_RIOLU": {
+      "method": "wild",
+      "source": "res/field/maps/oreburgh_gate_1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_ROSELIA": {
+      "method": "wild",
+      "source": "res/field/maps/route_204_north/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_ROSERADE": {
+      "method": "evolution",
+      "source": "res/pokemon/roselia/data.json",
+      "condition": "EVO_USE_ITEM ITEM_SHINY_STONE",
+      "requires": "SPECIES_ROSELIA"
+    },
+    "SPECIES_ROTOM": {
+      "method": "StartWildBattle",
+      "source": "res/field/maps/old_chateau_back_middle_west_room/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_SABLEYE": {
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SALAMENCE": {
+      "method": "evolution",
+      "source": "res/pokemon/shelgon/data.json",
+      "condition": "EVO_LEVEL 50",
+      "requires": "SPECIES_SHELGON"
+    },
+    "SPECIES_SANDSHREW": {
+      "method": "wild",
+      "source": "res/field/maps/ravaged_path/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SANDSLASH": {
+      "method": "wild",
+      "source": "res/field/maps/route_226/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SCEPTILE": {
+      "method": "evolution",
+      "source": "res/pokemon/grovyle/data.json",
+      "condition": "EVO_LEVEL 36",
+      "requires": "SPECIES_GROVYLE"
+    },
+    "SPECIES_SCIZOR": {
+      "method": "evolution",
+      "source": "res/pokemon/scyther/data.json",
+      "condition": "EVO_TRADE_WITH_HELD_ITEM ITEM_METAL_COAT",
+      "requires": "SPECIES_SCYTHER"
+    },
+    "SPECIES_SCYTHER": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SEADRA": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_4f_rooms_1_and_2/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_SEAKING": {
+      "method": "wild",
+      "source": "res/field/maps/lake_verity/encounters.json",
+      "condition": "good_rod_encounters"
+    },
+    "SPECIES_SEALEO": {
+      "method": "wild",
+      "source": "res/field/maps/lake_acuity/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_SEEDOT": {
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SEEL": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_b1f/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_SENTRET": {
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SEVIPER": {
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SHARPEDO": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_1/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_SHAYMIN": {
+      "method": "StartFatefulEncounter",
+      "source": "res/field/maps/flower_paradise/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_SHEDINJA": {
+      "method": "evolution",
+      "source": "res/pokemon/nincada/data.json",
+      "condition": "EVO_LEVEL_SHEDINJA 20",
+      "requires": "SPECIES_NINCADA"
+    },
+    "SPECIES_SHELGON": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SHELLDER": {
+      "method": "wild",
+      "source": "res/field/maps/fuego_ironworks_outside/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_SHELLOS": {
+      "method": "wild",
+      "source": "res/field/maps/canalave_city/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_SHIELDON": {
+      "method": "fossil revival",
+      "source": "src/scrcmd_fossil.c",
+      "condition": "ITEM_ARMOR_FOSSIL must be obtained and revived"
+    },
+    "SPECIES_SHIFTRY": {
+      "method": "evolution",
+      "source": "res/pokemon/nuzleaf/data.json",
+      "condition": "EVO_USE_ITEM ITEM_LEAF_STONE",
+      "requires": "SPECIES_NUZLEAF"
+    },
+    "SPECIES_SHINX": {
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SHROOMISH": {
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SHUCKLE": {
+      "method": "wild",
+      "source": "res/field/maps/route_213/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SHUPPET": {
+      "method": "wild",
+      "source": "res/field/maps/old_chateau/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SILCOON": {
+      "method": "evolution",
+      "source": "res/pokemon/wurmple/data.json",
+      "condition": "EVO_LEVEL_PID_LOW 7",
+      "requires": "SPECIES_WURMPLE"
+    },
+    "SPECIES_SKARMORY": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SKIPLOOM": {
+      "method": "evolution",
+      "source": "res/pokemon/hoppip/data.json",
+      "condition": "EVO_LEVEL 18",
+      "requires": "SPECIES_HOPPIP"
+    },
+    "SPECIES_SKITTY": {
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SKORUPI": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_5/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SKUNTANK": {
+      "method": "wild",
+      "source": "res/field/maps/route_221/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SLAKING": {
+      "method": "evolution",
+      "source": "res/pokemon/vigoroth/data.json",
+      "condition": "EVO_LEVEL 36",
+      "requires": "SPECIES_VIGOROTH"
+    },
+    "SPECIES_SLAKOTH": {
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SLOWBRO": {
+      "method": "evolution",
+      "source": "res/pokemon/slowpoke/data.json",
+      "condition": "EVO_LEVEL 33",
+      "requires": "SPECIES_SLOWPOKE"
+    },
+    "SPECIES_SLOWKING": {
+      "method": "evolution",
+      "source": "res/pokemon/slowpoke/data.json",
+      "condition": "EVO_TRADE_WITH_HELD_ITEM ITEM_KINGS_ROCK",
+      "requires": "SPECIES_SLOWPOKE"
+    },
+    "SPECIES_SLOWPOKE": {
+      "method": "wild",
+      "source": "res/field/maps/route_205_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SLUGMA": {
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SMEARGLE": {
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SMOOCHUM": {
+      "method": "wild",
+      "source": "res/field/maps/route_216/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SNEASEL": {
+      "method": "wild",
+      "source": "res/field/maps/acuity_lakefront/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SNORLAX": {
+      "method": "evolution",
+      "source": "res/pokemon/munchlax/data.json",
+      "condition": "EVO_LEVEL_HAPPINESS",
+      "requires": "SPECIES_MUNCHLAX"
+    },
+    "SPECIES_SNORUNT": {
+      "method": "wild",
+      "source": "res/field/maps/acuity_lakefront/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SNOVER": {
+      "method": "wild",
+      "source": "res/field/maps/route_216/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SNUBBULL": {
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SOLROCK": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_north_room_1/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SPEAROW": {
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SPHEAL": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_b1f/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_SPINARAK": {
+      "method": "wild",
+      "source": "res/field/maps/route_204_north/encounters.json",
+      "condition": "night"
+    },
+    "SPECIES_SPINDA": {
+      "method": "wild",
+      "source": "res/field/maps/route_214/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_SPIRITOMB": {
+      "method": "StartWildBattle",
+      "source": "res/field/maps/route_209/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_SPOINK": {
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SQUIRTLE": {
+      "method": "GivePokemon",
+      "source": "res/field/maps/jubilife_city_pokecenter_1f/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_STANTLER": {
+      "method": "wild",
+      "source": "res/field/maps/route_207/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_STARAPTOR": {
+      "method": "evolution",
+      "source": "res/pokemon/staravia/data.json",
+      "condition": "EVO_LEVEL 34",
+      "requires": "SPECIES_STARAVIA"
+    },
+    "SPECIES_STARAVIA": {
+      "method": "wild",
+      "source": "res/field/maps/lake_valor/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_STARLY": {
+      "method": "wild",
+      "source": "res/field/maps/lake_verity/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_STARMIE": {
+      "method": "wild",
+      "source": "res/field/maps/canalave_city/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_STARYU": {
+      "method": "wild",
+      "source": "res/field/maps/canalave_city/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_STEELIX": {
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_STUNKY": {
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SUDOWOODO": {
+      "method": "wild",
+      "source": "res/field/maps/route_221/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SUICUNE": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/route_213/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_SUNFLORA": {
+      "method": "evolution",
+      "source": "res/pokemon/sunkern/data.json",
+      "condition": "EVO_USE_ITEM ITEM_SUN_STONE",
+      "requires": "SPECIES_SUNKERN"
+    },
+    "SPECIES_SUNKERN": {
+      "method": "wild",
+      "source": "res/field/maps/route_204_north/encounters.json",
+      "condition": "day"
+    },
+    "SPECIES_SURSKIT": {
+      "method": "wild",
+      "source": "res/field/maps/lake_valor/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_SWABLU": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SWALOT": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_5/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SWAMPERT": {
+      "method": "evolution",
+      "source": "res/pokemon/marshtomp/data.json",
+      "condition": "EVO_LEVEL 36",
+      "requires": "SPECIES_MARSHTOMP"
+    },
+    "SPECIES_SWELLOW": {
+      "method": "wild",
+      "source": "res/field/maps/route_213/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_SWINUB": {
+      "method": "wild",
+      "source": "res/field/maps/route_216/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_TAILLOW": {
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_TANGELA": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_1/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_TANGROWTH": {
+      "method": "evolution",
+      "source": "res/pokemon/tangela/data.json",
+      "condition": "EVO_LEVEL_KNOW_MOVE MOVE_ANCIENT_POWER",
+      "requires": "SPECIES_TANGELA"
+    },
+    "SPECIES_TAUROS": {
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_TEDDIURSA": {
+      "method": "wild",
+      "source": "res/field/maps/route_211_east/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_TENTACOOL": {
+      "method": "wild",
+      "source": "res/field/maps/canalave_city/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_TENTACRUEL": {
+      "method": "wild",
+      "source": "res/field/maps/canalave_city/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_TOGEKISS": {
+      "method": "evolution",
+      "source": "res/pokemon/togetic/data.json",
+      "condition": "EVO_USE_ITEM ITEM_SHINY_STONE",
+      "requires": "SPECIES_TOGETIC"
+    },
+    "SPECIES_TOGEPI": {
+      "method": "wild",
+      "source": "res/field/maps/trophy_garden/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_TOGETIC": {
+      "method": "wild",
+      "source": "res/field/maps/route_230/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_TORCHIC": {
+      "method": "GivePokemon",
+      "source": "res/field/maps/oreburgh_city_pokecenter_1f/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_TORKOAL": {
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_TORTERRA": {
+      "method": "evolution",
+      "source": "res/pokemon/grotle/data.json",
+      "condition": "EVO_LEVEL 32",
+      "requires": "SPECIES_GROTLE"
+    },
+    "SPECIES_TOTODILE": {
+      "method": "GivePokemon",
+      "source": "res/field/maps/floaroma_town_pokecenter_1f/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_TOXICROAK": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_3/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_TRAPINCH": {
+      "method": "wild",
+      "source": "res/field/maps/maniac_tunnel/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_TREECKO": {
+      "method": "GivePokemon",
+      "source": "res/field/maps/oreburgh_city_pokecenter_1f/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_TROPIUS": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_1/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_TURTWIG": {
+      "method": "GivePokemon",
+      "source": "res/field/maps/sandgem_town_pokemon_research_lab/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_TYPHLOSION": {
+      "method": "evolution",
+      "source": "res/pokemon/quilava/data.json",
+      "condition": "EVO_LEVEL 36",
+      "requires": "SPECIES_QUILAVA"
+    },
+    "SPECIES_TYRANITAR": {
+      "method": "evolution",
+      "source": "res/pokemon/pupitar/data.json",
+      "condition": "EVO_LEVEL 55",
+      "requires": "SPECIES_PUPITAR"
+    },
+    "SPECIES_TYROGUE": {
+      "method": "wild",
+      "source": "res/field/maps/route_211_east/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_UMBREON": {
+      "method": "evolution",
+      "source": "res/pokemon/eevee/data.json",
+      "condition": "EVO_USE_ITEM ITEM_MOON_STONE",
+      "requires": "SPECIES_EEVEE"
+    },
+    "SPECIES_UNOWN": {
+      "method": "wild",
+      "source": "res/field/maps/solaceon_ruins_maniac_tunnel_room/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_URSARING": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_outside_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_UXIE": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/acuity_cavern/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_VAPOREON": {
+      "method": "evolution",
+      "source": "res/pokemon/eevee/data.json",
+      "condition": "EVO_USE_ITEM ITEM_WATER_STONE",
+      "requires": "SPECIES_EEVEE"
+    },
+    "SPECIES_VENOMOTH": {
+      "method": "wild",
+      "source": "res/field/maps/route_229/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_VENONAT": {
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json",
+      "condition": "night"
+    },
+    "SPECIES_VENUSAUR": {
+      "method": "evolution",
+      "source": "res/pokemon/ivysaur/data.json",
+      "condition": "EVO_LEVEL 32",
+      "requires": "SPECIES_IVYSAUR"
+    },
+    "SPECIES_VESPIQUEN": {
+      "method": "evolution",
+      "source": "res/pokemon/combee/data.json",
+      "condition": "EVO_LEVEL_FEMALE 21",
+      "requires": "SPECIES_COMBEE"
+    },
+    "SPECIES_VIBRAVA": {
+      "method": "wild",
+      "source": "res/field/maps/route_228/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_VICTREEBEL": {
+      "method": "evolution",
+      "source": "res/pokemon/weepinbell/data.json",
+      "condition": "EVO_USE_ITEM ITEM_LEAF_STONE",
+      "requires": "SPECIES_WEEPINBELL"
+    },
+    "SPECIES_VIGOROTH": {
+      "method": "evolution",
+      "source": "res/pokemon/slakoth/data.json",
+      "condition": "EVO_LEVEL 18",
+      "requires": "SPECIES_SLAKOTH"
+    },
+    "SPECIES_VILEPLUME": {
+      "method": "evolution",
+      "source": "res/pokemon/gloom/data.json",
+      "condition": "EVO_USE_ITEM ITEM_LEAF_STONE",
+      "requires": "SPECIES_GLOOM"
+    },
+    "SPECIES_VOLBEAT": {
+      "method": "wild",
+      "source": "res/field/maps/route_205_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_VOLTORB": {
+      "method": "wild",
+      "source": "res/field/maps/valley_windworks_outside/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_VULPIX": {
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_WAILMER": {
+      "method": "wild",
+      "source": "res/field/maps/route_213/encounters.json",
+      "condition": "old_rod_encounters"
+    },
+    "SPECIES_WAILORD": {
+      "method": "wild",
+      "source": "res/field/maps/route_213/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_WALREIN": {
+      "method": "evolution",
+      "source": "res/pokemon/sealeo/data.json",
+      "condition": "EVO_LEVEL 40",
+      "requires": "SPECIES_SEALEO"
+    },
+    "SPECIES_WARTORTLE": {
+      "method": "evolution",
+      "source": "res/pokemon/squirtle/data.json",
+      "condition": "EVO_LEVEL 16",
+      "requires": "SPECIES_SQUIRTLE"
+    },
+    "SPECIES_WEAVILE": {
+      "method": "wild",
+      "source": "res/field/maps/snowpoint_temple_1f/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_WEEDLE": {
+      "method": "wild",
+      "source": "res/field/maps/route_204_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_WEEPINBELL": {
+      "method": "wild",
+      "source": "res/field/maps/route_212_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_WEEZING": {
+      "method": "wild",
+      "source": "res/field/maps/fuego_ironworks_outside/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_WHISCASH": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_1/encounters.json",
+      "condition": "super_rod_encounters"
+    },
+    "SPECIES_WHISMUR": {
+      "method": "wild",
+      "source": "res/field/maps/maniac_tunnel/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_WIGGLYTUFF": {
+      "method": "evolution",
+      "source": "res/pokemon/jigglypuff/data.json",
+      "condition": "EVO_USE_ITEM ITEM_MOON_STONE",
+      "requires": "SPECIES_JIGGLYPUFF"
+    },
+    "SPECIES_WINGULL": {
+      "method": "wild",
+      "source": "res/field/maps/iron_island/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_WOBBUFFET": {
+      "method": "wild",
+      "source": "res/field/maps/lake_acuity/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_WOOPER": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_1/encounters.json",
+      "condition": "surf_encounters"
+    },
+    "SPECIES_WORMADAM": {
+      "method": "evolution",
+      "source": "res/pokemon/burmy/data.json",
+      "condition": "EVO_LEVEL_FEMALE 20",
+      "requires": "SPECIES_BURMY"
+    },
+    "SPECIES_WURMPLE": {
+      "method": "wild",
+      "source": "res/field/maps/route_204_north/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_WYNAUT": {
+      "method": "wild",
+      "source": "res/field/maps/lake_verity_low_water/encounters.json",
+      "condition": "radar"
+    },
+    "SPECIES_XATU": {
+      "method": "wild",
+      "source": "res/field/maps/route_224/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_YANMA": {
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_3/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_YANMEGA": {
+      "method": "evolution",
+      "source": "res/pokemon/yanma/data.json",
+      "condition": "EVO_LEVEL_KNOW_MOVE MOVE_ANCIENT_POWER",
+      "requires": "SPECIES_YANMA"
+    },
+    "SPECIES_ZANGOOSE": {
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_ZAPDOS": {
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/valley_windworks_outside/scripts.s",
+      "condition": "script branch and progression require verification"
+    },
+    "SPECIES_ZIGZAGOON": {
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json",
+      "condition": "land_encounters"
+    },
+    "SPECIES_ZUBAT": {
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_north_room_1/encounters.json",
+      "condition": "land_encounters"
+    }
+  }
+}

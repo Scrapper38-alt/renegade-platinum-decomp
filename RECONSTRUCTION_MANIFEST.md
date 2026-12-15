@@ -1898,3 +1898,7 @@ Das Werkzeug `tools/renegade/audit_gts_overlay_relocation.py` untersucht die bek
 Der saubere US-Build und die Referenz unterscheiden sich bei **5/122 Overlay-Payloads**. Die übrigen 117 sind byteidentisch. Die fünf geänderten Payloads enthalten die Feen-Attackenpalette (11), Gehorsamsprüfung und Typentabellenzeiger (16), Pokédex-Typanimation und angehängte Typentabelle (21), Evoli in der Professor-Einleitung (73) sowie die GTS-Levelanzeige mit Layoutverschiebungen (94).
 
 `tools/renegade/audit_changed_overlays.py` prüft die bekannten Änderungsregionen aller **5/5 geänderten Overlays (100 %)**. Für den Build prüft `verify_engine_reconstruction.py` weiterhin **58/58 ausgewählte Kontrollen (100 %)**. Die vollständige semantische Gleichheit aller Overlay-Routinen bleibt unbewiesen. **46/46 Werkzeugtests** bestehen. Die ROM blieb unverändert.
+
+## Pokémon-Verfügbarkeit
+
+Die statische Prüfung in `tools/renegade/audit_species_availability.py` findet für 493/493 Arten mögliche Erwerbswege. Einzelbelege stehen in `tools/renegade/species_availability.json`. Die Erreichbarkeit bedingter Wege und die Übereinstimmung der Fortschrittspunkte bleiben offen.

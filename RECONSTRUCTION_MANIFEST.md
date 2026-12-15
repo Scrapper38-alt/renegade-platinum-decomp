@@ -1,6 +1,6 @@
 ## Aktueller Stand (2026-12-15)
 
-- Route 209 Scriptmember 441 stimmt bytegenau mit dem Ziel überein. Floaroma verwendet den Zieldoppelkampf gegen beide Grunts; Member 277 weicht noch in Bewegungsdaten und einem angehängten Scriptbereich ab. In Lake Verity stimmen nach einer ersten Umordnung die ersten drei Entry-Offsets; Trainer-Szenen und restliche Zielreihenfolge sind offen.
+- Route 209 Scriptmember 441 stimmt bytegenau mit dem Ziel überein. Floaroma verwendet den Zieldoppelkampf gegen beide Grunts; Member 277 weicht noch in Bewegungsdaten und einem angehängten Scriptbereich ab. In Lake Verity stimmen Eventmember 312 und die fünf betroffenen Trainerdatensätze bytegenau; im Scriptmember stimmen nach der ersten Umordnung die ersten drei Entry-Offsets, spätere Szenenblöcke sind offen.
 - Letzter erfolgreicher Vollbuild vor dem aktuellen Source-Stand; SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`. Der Script-Archiv-Build gelingt; der Vollbuild ist aktuell durch `mwccarm` SIGSYS blockiert. Byteidentität: **6.452/6.492 (99,38 %) vergleichbarer geänderter NARC-Member** und **175/215 (81,40 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquoten.
 - Noch 40 vergleichbare NARC-Member und 40 Scriptmember weichen ab. Der letzte Gesamt-ROM-Abgleich vor dem aktuellen Floaroma-Source-Stand zeigte 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Ein aktueller Vergleich, Laufzeit-, Hardware- und Speicherstandtests sind offen.
 - Aktuelles Script-Audit: `.toolchain/tmp/script-audit-floaroma-after-goto-alt.json`.
@@ -1377,3 +1377,8 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Member 352: Ziel 1.392 Byte, rekonstruiert 800 Byte; 1.122 Bytes weichen ab (vorher 1.148). Vier spätere Entry-Offsets und mehrere Trainer-Szenen sind noch offen.
 - Geänderte Script-Member byteidentisch: **175/215 (81,40 %)**; vergleichbare geänderte NARC-Member byteidentisch: **6.452/6.492 (99,38 %)**. Der Script-Archiv-Build gelingt; der Vollbuild ist aktuell durch `mwccarm` SIGSYS blockiert.
 - Audit: `.toolchain/tmp/script-audit-lake-verity-order1.json`.
+
+
+## Lake Verity: Event- und Trainerdaten verifiziert (2026-12-15)
+
+Eventmember 312 stimmt mit **592/592 Byte** überein. Mars (Trainer 405) und Grunts (508–511) stimmen in `trdata.narc` und `trpoke.narc` ebenfalls bytegenau. Die verbleibende Abweichung ist Scriptmember 352 (1.392 Zielbyte, 800 Buildbyte, 1.122 abweichende Bytes); die ersten drei Entry-Offsets stimmen. Gesamtquoten bleiben **175/215 Scripts (81,40 %)** und **6.452/6.492 vergleichbare geänderte NARC-Member (99,38 %)**.

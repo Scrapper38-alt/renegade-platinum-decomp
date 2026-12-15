@@ -1533,3 +1533,8 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 ## Lake Verity initial entry alignment (2026-12-15)
 
 Moving setup helper scripts after the entry scripts made target entry offsets 30, 97, and 99 match exactly. Script member 352 remains incomplete: target 1,392 bytes, rebuilt 800 bytes, and 1,122 differing bytes (down from 1,148). Four later entry offsets and repeated trainer scenes remain unresolved. Exact changed-script coverage remains **175/215 (81.40%)** and comparable changed-NARC identity remains **6,452/6,492 (99.38%)**. The script archive built; full ROM rebuild remains blocked by `mwccarm` terminating with SIGSYS. Evidence: `.toolchain/tmp/script-audit-lake-verity-order1.json`.
+
+
+## Lake Verity event and trainer data verification (2026-12-15)
+
+The target and rebuilt Lake Verity event archive member 312 match byte-for-byte (592/592 bytes). Mars trainer record 405 and the four Grunts (508–511) also match exactly in both `trdata.narc` and `trpoke.narc`. The remaining Lake Verity discrepancy is the map script member 352: 1,392 target bytes, 800 rebuilt bytes, and 1,122 differing bytes; its first three entry offsets match. Overall scoped byte identity remains **175/215 changed scripts (81.40%)** and **6,452/6,492 comparable changed NARC members (99.38%)**. Evidence was read directly from the target filesystem extraction and built NARCs.

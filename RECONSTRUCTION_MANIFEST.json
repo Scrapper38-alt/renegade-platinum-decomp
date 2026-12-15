@@ -43,7 +43,7 @@
     "status": "lake_verity_entry_order_partially_aligned; script_archive_build_success; full_rom_rebuild_blocked_by_sigsys; runtime_and_save_validation_pending",
     "source": "res/field/maps/floaroma_meadow/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "The field script NARC builds successfully. A full ROM rebuild currently stops when the bundled CodeWarrior compiler mwccarm is terminated with Bad system call (SIGSYS) while compiling unrelated C sources; invoking mwccarm -version reproduces the failure. The current Floaroma member 277 is 1,456 bytes vs 1,424 target bytes, with 75 differing bytes and all nine entry offsets matching. Lake Verity script member 352 now matches the first three target entry offsets after moving setup helpers behind the entry scripts; differing bytes fell from 1,148 to 1,122.",
+    "build_result": "The field script NARC builds successfully. A full ROM rebuild currently stops when the bundled CodeWarrior compiler mwccarm is terminated with Bad system call (SIGSYS) while compiling unrelated C sources; invoking mwccarm -version reproduces the failure. The current Floaroma member 277 is 1,456 bytes vs 1,424 target bytes, with 75 differing bytes and all nine entry offsets matching. Lake Verity script member 352 now matches the first three target entry offsets after moving setup helpers behind the entry scripts; differing bytes fell from 1,148 to 1,122. Lake Verity event NARC member 312 (592 bytes) and trainer records 405, 508–511 in trdata/trpoke are byte-identical to target; the remaining Lake Verity discrepancy is in script member 352.",
     "latest_measured_payload_identity": {
       "matched_members": 6452,
       "comparable_members": 6492,
@@ -5742,6 +5742,18 @@
     "exact_changed_script_members": 175,
     "comparable_changed_script_members": 215,
     "exact_changed_script_percent": 81.4,
-    "script_audit": ".toolchain/tmp/script-audit-lake-verity-order1.json"
+    "script_audit": ".toolchain/tmp/script-audit-lake-verity-order1.json",
+    "event_archive_member": 312,
+    "target_rebuilt_event_member_bytes": 592,
+    "event_member_byte_identical": true,
+    "trainer_record_indices": [
+      405,
+      508,
+      509,
+      510,
+      511
+    ],
+    "trainer_trdata_and_trpoke_byte_identical": true,
+    "remaining_scope": "Only the map script member remains structurally different; map event data and the relevant five trainer records match the target."
   }
 }

@@ -1340,3 +1340,11 @@ Script member 277 now checks party size before the two Galactic battles. With ex
 - Member 441 schrumpfte von 1.504 auf 1.372 Byte gegenüber 1.368 Zielbytes; alle 13 Entry-Offsets stimmen. Die Byteabweichungen sanken von 650 auf 501, der Member bleibt jedoch nicht byteidentisch. Geänderte Scriptquote: **174/215 (80,93 %)**; vergleichbare geänderte NARC-Byteidentität: **6.451/6.492 (99,37 %)**. Das sind keine Gesamtumsetzungsquoten.
 - Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `303edf6785f6e8203e3d42273901eb5bd760219f`. Gesamt-ROM bleibt verschieden (20 benannte Pfade, 304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden; Ziel Rev 1, Build Rev 0). Laufzeit- und Speicherstandtests offen. Honigbaumprüfung: 20/20.
 - Audits: `.toolchain/tmp/script-audit-route209-counter-removal.json`, `.toolchain/tmp/narc-coverage-route209-counter-removal.json`, `.toolchain/tmp/current-vs-renegade-route209-counter-removal.json`.
+
+
+## Route 209: gemeinsamer Mew-Abbruchpfad (2026-12-15)
+
+- Die Zielpfade „keine Sitrusbeere“ und „Angebot abgelehnt“ springen beide zum selben Close/Release/End-Block. Das native Script nutzt nun ebenfalls einen gemeinsamen Block.
+- Member 441 hat jetzt genau die Ziellänge **1.368 Byte**; alle 13 Entry-Offsets stimmen. Abweichende Bytes: **471** (vorher 501 nach Entfernen des nicht vorhandenen Spiritomb-Zählerpfads). Die Scriptquote ist **174/215 (80,93 %)**, die vergleichbare geänderte NARC-Quote **6.451/6.492 (99,37 %)**. Keine davon ist eine Gesamtumsetzungsquote.
+- Vollständiger Build erfolgreich; SHA-1 `7e175b29edf5f38dcab49bd00a6774e0a0b22b6f`. ROM weiterhin nicht byteidentisch; Laufzeit- und Save-Tests offen. Honigbaumprüfung 20/20.
+- Audits: `.toolchain/tmp/script-audit-route209-cancel-merge.json`, `.toolchain/tmp/narc-coverage-route209-cancel-merge.json`, `.toolchain/tmp/current-vs-renegade-route209-cancel-merge.json`.

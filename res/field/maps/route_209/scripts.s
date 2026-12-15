@@ -124,10 +124,10 @@ Route209_MewBuneary:
     WaitCry
     Message Route209_Text_Imported_027
     CheckItem ITEM_SITRUS_BERRY, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, Route209_MewBuneary_NoBerry
+    GoToIfEq VAR_RESULT, FALSE, Route209_MewBuneary_Cancel
     Message Route209_Text_Imported_032
     ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, Route209_MewBuneary_Declined
+    GoToIfEq VAR_RESULT, MENU_NO, Route209_MewBuneary_Cancel
     RemoveItem ITEM_SITRUS_BERRY, 1, VAR_RESULT
     PlayCry SPECIES_BUNEARY
     Message Route209_Text_Imported_028
@@ -166,12 +166,7 @@ Route209_MewBuneary:
     ReleaseAll
     End
 
-Route209_MewBuneary_NoBerry:
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_MewBuneary_Declined:
+Route209_MewBuneary_Cancel:
     CloseMessage
     ReleaseAll
     End

@@ -1,0 +1,2683 @@
+{
+  "scope": "Selected evolution edges only. Item map candidates omit shops, hidden items, story gates, tile collision and trade availability. Script branches are overapproximated. An empty list does not establish that an item is unavailable.",
+  "species_with_selected_evolution": 121,
+  "evolution_methods": 135,
+  "method_counts": {
+    "EVO_LEVEL": 61,
+    "EVO_TRADE": 3,
+    "EVO_LEVEL_KNOW_MOVE": 5,
+    "EVO_USE_ITEM": 36,
+    "EVO_LEVEL_HAPPINESS": 5,
+    "EVO_LEVEL_PID_HIGH": 1,
+    "EVO_TRADE_WITH_HELD_ITEM": 10,
+    "EVO_USE_ITEM_MALE": 1,
+    "EVO_LEVEL_WITH_HELD_ITEM_NIGHT": 1,
+    "EVO_LEVEL_ATK_LT_DEF": 1,
+    "EVO_LEVEL_ATK_GT_DEF": 1,
+    "EVO_LEVEL_ATK_EQ_DEF": 1,
+    "EVO_LEVEL_MAGNETIC_FIELD": 2,
+    "EVO_LEVEL_BEAUTY": 1,
+    "EVO_LEVEL_MALE": 1,
+    "EVO_LEVEL_NINJASK": 1,
+    "EVO_LEVEL_SHEDINJA": 1,
+    "EVO_LEVEL_PID_LOW": 1,
+    "EVO_LEVEL_FEMALE": 2
+  },
+  "item_edges": 48,
+  "item_edges_with_visible_map_candidate": 41,
+  "item_edges_with_visible_or_scripted_candidate": 48,
+  "species": {
+    "SPECIES_AGGRON": {
+      "parent": "SPECIES_LAIRON",
+      "source": "res/pokemon/lairon/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            40
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_ALAKAZAM": {
+      "parent": "SPECIES_KADABRA",
+      "source": "res/pokemon/kadabra/data.json",
+      "methods": [
+        {
+          "method": "EVO_TRADE",
+          "parameters": [],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        },
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            36
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_AMBIPOM": {
+      "parent": "SPECIES_AIPOM",
+      "source": "res/pokemon/aipom/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_KNOW_MOVE",
+          "parameters": [
+            "MOVE_DOUBLE_HIT"
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_AMPHAROS": {
+      "parent": "SPECIES_FLAAFFY",
+      "source": "res/pokemon/flaaffy/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            30
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_ARCANINE": {
+      "parent": "SPECIES_GROWLITHE",
+      "source": "res/pokemon/growlithe/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_FIRE_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_FIRE_STONE": [
+              {
+                "map": "MAP_HEADER_FUEGO_IRONWORKS_BUILDING",
+                "script": "VisibleItems_FuegoIronworksBuilding_FireStone",
+                "x": 51,
+                "z": 6
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_211_EAST",
+                "script": "VisibleItems_Route211East_Carbos",
+                "x": 433,
+                "z": 535
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_FIRE_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_ARMALDO": {
+      "parent": "SPECIES_ANORITH",
+      "source": "res/pokemon/anorith/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            30
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_BASTIODON": {
+      "parent": "SPECIES_SHIELDON",
+      "source": "res/pokemon/shieldon/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            30
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_BAYLEEF": {
+      "parent": "SPECIES_CHIKORITA",
+      "source": "res/pokemon/chikorita/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            16
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_BELLOSSOM": {
+      "parent": "SPECIES_GLOOM",
+      "source": "res/pokemon/gloom/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_SUN_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_SUN_STONE": [
+              {
+                "map": "MAP_HEADER_ETERNA_CITY",
+                "script": "VisibleItems_EternaCity_SuperPotion",
+                "x": 317,
+                "z": 558
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_SUN_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_BLASTOISE": {
+      "parent": "SPECIES_WARTORTLE",
+      "source": "res/pokemon/wartortle/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            36
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_BLAZIKEN": {
+      "parent": "SPECIES_COMBUSKEN",
+      "source": "res/pokemon/combusken/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            36
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_BLISSEY": {
+      "parent": "SPECIES_CHANSEY",
+      "source": "res/pokemon/chansey/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_HAPPINESS",
+          "parameters": [],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_BUTTERFREE": {
+      "parent": "SPECIES_METAPOD",
+      "source": "res/pokemon/metapod/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            10
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_CASCOON": {
+      "parent": "SPECIES_WURMPLE",
+      "source": "res/pokemon/wurmple/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_PID_HIGH",
+          "parameters": [
+            7
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_CHARIZARD": {
+      "parent": "SPECIES_CHARMELEON",
+      "source": "res/pokemon/charmeleon/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            36
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_CHARMELEON": {
+      "parent": "SPECIES_CHARMANDER",
+      "source": "res/pokemon/charmander/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            16
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_CHERRIM": {
+      "parent": "SPECIES_CHERUBI",
+      "source": "res/pokemon/cherubi/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            25
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_COMBUSKEN": {
+      "parent": "SPECIES_TORCHIC",
+      "source": "res/pokemon/torchic/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            16
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_CRADILY": {
+      "parent": "SPECIES_LILEEP",
+      "source": "res/pokemon/lileep/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            30
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_CROBAT": {
+      "parent": "SPECIES_GOLBAT",
+      "source": "res/pokemon/golbat/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_HAPPINESS",
+          "parameters": [],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_CROCONAW": {
+      "parent": "SPECIES_TOTODILE",
+      "source": "res/pokemon/totodile/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            18
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_DRAGONITE": {
+      "parent": "SPECIES_DRAGONAIR",
+      "source": "res/pokemon/dragonair/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            55
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_DUSKNOIR": {
+      "parent": "SPECIES_DUSCLOPS",
+      "source": "res/pokemon/dusclops/data.json",
+      "methods": [
+        {
+          "method": "EVO_TRADE_WITH_HELD_ITEM",
+          "parameters": [
+            "ITEM_REAPER_CLOTH"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_REAPER_CLOTH": [
+              {
+                "map": "MAP_HEADER_ACUITY_LAKEFRONT",
+                "script": "VisibleItems_AcuityLakefront_ReaperCloth",
+                "x": 323,
+                "z": 235
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_229",
+                "script": "VisibleItems_Route229_ReaperCloth",
+                "x": 816,
+                "z": 426
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_REAPER_CLOTH": [
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_209_LOST_TOWER_1F",
+                "source": "res/field/maps/route_209_lost_tower_1f/scripts.s"
+              }
+            ]
+          }
+        },
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_REAPER_CLOTH"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_REAPER_CLOTH": [
+              {
+                "map": "MAP_HEADER_ACUITY_LAKEFRONT",
+                "script": "VisibleItems_AcuityLakefront_ReaperCloth",
+                "x": 323,
+                "z": 235
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_229",
+                "script": "VisibleItems_Route229_ReaperCloth",
+                "x": 816,
+                "z": 426
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_REAPER_CLOTH": [
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_209_LOST_TOWER_1F",
+                "source": "res/field/maps/route_209_lost_tower_1f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_ELECTIVIRE": {
+      "parent": "SPECIES_ELECTABUZZ",
+      "source": "res/pokemon/electabuzz/data.json",
+      "methods": [
+        {
+          "method": "EVO_TRADE_WITH_HELD_ITEM",
+          "parameters": [
+            "ITEM_ELECTIRIZER"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_ELECTIRIZER": []
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_ELECTIRIZER": [
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              }
+            ]
+          }
+        },
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_ELECTIRIZER"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_ELECTIRIZER": []
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_ELECTIRIZER": [
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_EMPOLEON": {
+      "parent": "SPECIES_PRINPLUP",
+      "source": "res/pokemon/prinplup/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            36
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_ESPEON": {
+      "parent": "SPECIES_EEVEE",
+      "source": "res/pokemon/eevee/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_SUN_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_SUN_STONE": [
+              {
+                "map": "MAP_HEADER_ETERNA_CITY",
+                "script": "VisibleItems_EternaCity_SuperPotion",
+                "x": 317,
+                "z": 558
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_SUN_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_EXEGGUTOR": {
+      "parent": "SPECIES_EXEGGCUTE",
+      "source": "res/pokemon/exeggcute/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_LEAF_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_LEAF_STONE": [
+              {
+                "map": "MAP_HEADER_ETERNA_FOREST",
+                "script": "VisibleItems_EternaForest_GreenShard",
+                "x": 0,
+                "z": 0
+              },
+              {
+                "map": "MAP_HEADER_FLOAROMA_MEADOW",
+                "script": "VisibleItems_FloaromaMeadow_LeafStone",
+                "x": 46,
+                "z": 28
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_LEAF_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_EXPLOUD": {
+      "parent": "SPECIES_LOUDRED",
+      "source": "res/pokemon/loudred/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            40
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_FERALIGATR": {
+      "parent": "SPECIES_CROCONAW",
+      "source": "res/pokemon/croconaw/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            30
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_FLAREON": {
+      "parent": "SPECIES_EEVEE",
+      "source": "res/pokemon/eevee/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_FIRE_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_FIRE_STONE": [
+              {
+                "map": "MAP_HEADER_FUEGO_IRONWORKS_BUILDING",
+                "script": "VisibleItems_FuegoIronworksBuilding_FireStone",
+                "x": 51,
+                "z": 6
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_211_EAST",
+                "script": "VisibleItems_Route211East_Carbos",
+                "x": 433,
+                "z": 535
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_FIRE_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_FLYGON": {
+      "parent": "SPECIES_VIBRAVA",
+      "source": "res/pokemon/vibrava/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            45
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_FURRET": {
+      "parent": "SPECIES_SENTRET",
+      "source": "res/pokemon/sentret/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            15
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_GALLADE": {
+      "parent": "SPECIES_KIRLIA",
+      "source": "res/pokemon/kirlia/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM_MALE",
+          "parameters": [
+            "ITEM_DAWN_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_DAWN_STONE": [
+              {
+                "map": "MAP_HEADER_MT_CORONET_1F_SOUTH",
+                "script": "VisibleItems_MtCoronet1FSouth_DawnStone",
+                "x": 28,
+                "z": 28
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_225",
+                "script": "VisibleItems_Route225_DawnStone",
+                "x": 628,
+                "z": 321
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_DAWN_STONE": [
+              {
+                "map": "MAP_HEADER_CYCLE_SHOP",
+                "source": "res/field/maps/cycle_shop/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_GARCHOMP": {
+      "parent": "SPECIES_GABITE",
+      "source": "res/pokemon/gabite/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            48
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_GARDEVOIR": {
+      "parent": "SPECIES_KIRLIA",
+      "source": "res/pokemon/kirlia/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            30
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_GLACEON": {
+      "parent": "SPECIES_EEVEE",
+      "source": "res/pokemon/eevee/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_CONTEST_PASS"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_CONTEST_PASS": [
+              {
+                "map": "MAP_HEADER_ROUTE_216",
+                "script": "VisibleItems_Route216_FullHeal",
+                "x": 342,
+                "z": 396
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_CONTEST_PASS": []
+          }
+        }
+      ]
+    },
+    "SPECIES_GLISCOR": {
+      "parent": "SPECIES_GLIGAR",
+      "source": "res/pokemon/gligar/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_WITH_HELD_ITEM_NIGHT",
+          "parameters": [
+            "ITEM_RAZOR_FANG"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_RAZOR_FANG": [
+              {
+                "map": "MAP_HEADER_ROUTE_215",
+                "script": "VisibleItems_Route215_HyperPotion",
+                "x": 626,
+                "z": 599
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_225",
+                "script": "VisibleItems_Route225_RazorFang",
+                "x": 611,
+                "z": 410
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_RAZOR_FANG": [
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_GOLEM": {
+      "parent": "SPECIES_GRAVELER",
+      "source": "res/pokemon/graveler/data.json",
+      "methods": [
+        {
+          "method": "EVO_TRADE",
+          "parameters": [],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        },
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            36
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_GRANBULL": {
+      "parent": "SPECIES_SNUBBULL",
+      "source": "res/pokemon/snubbull/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            23
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_GROTLE": {
+      "parent": "SPECIES_TURTWIG",
+      "source": "res/pokemon/turtwig/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            18
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_GROVYLE": {
+      "parent": "SPECIES_TREECKO",
+      "source": "res/pokemon/treecko/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            16
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_HITMONCHAN": {
+      "parent": "SPECIES_TYROGUE",
+      "source": "res/pokemon/tyrogue/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_ATK_LT_DEF",
+          "parameters": [
+            20
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_HITMONLEE": {
+      "parent": "SPECIES_TYROGUE",
+      "source": "res/pokemon/tyrogue/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_ATK_GT_DEF",
+          "parameters": [
+            20
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_HITMONTOP": {
+      "parent": "SPECIES_TYROGUE",
+      "source": "res/pokemon/tyrogue/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_ATK_EQ_DEF",
+          "parameters": [
+            20
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_HONCHKROW": {
+      "parent": "SPECIES_MURKROW",
+      "source": "res/pokemon/murkrow/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_DUSK_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_DUSK_STONE": [
+              {
+                "map": "MAP_HEADER_VEILSTONE_CITY_GALACTIC_WAREHOUSE",
+                "script": "VisibleItems_VeilstoneCityGalacticWarehouse_DuskStone",
+                "x": 7,
+                "z": 4
+              },
+              {
+                "map": "MAP_HEADER_VICTORY_ROAD_1F_ROOM_2",
+                "script": "VisibleItems_VictoryRoad1FRoom2_DuskStone",
+                "x": 14,
+                "z": 4
+              },
+              {
+                "map": "MAP_HEADER_WAYWARD_CAVE_1F",
+                "script": "VisibleItems_WaywardCave1F_EscapeRope",
+                "x": 44,
+                "z": 15
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_DUSK_STONE": []
+          }
+        }
+      ]
+    },
+    "SPECIES_HOUNDOOM": {
+      "parent": "SPECIES_HOUNDOUR",
+      "source": "res/pokemon/houndour/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            24
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_INFERNAPE": {
+      "parent": "SPECIES_MONFERNO",
+      "source": "res/pokemon/monferno/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            36
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_IVYSAUR": {
+      "parent": "SPECIES_BULBASAUR",
+      "source": "res/pokemon/bulbasaur/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            16
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_JOLTEON": {
+      "parent": "SPECIES_EEVEE",
+      "source": "res/pokemon/eevee/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_THUNDERSTONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_THUNDERSTONE": [
+              {
+                "map": "MAP_HEADER_SUNYSHORE_CITY",
+                "script": "VisibleItems_SunyshoreCity_Thunderstone",
+                "x": 881,
+                "z": 779
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_206",
+                "script": "VisibleItems_Route206_SuperRepel",
+                "x": 314,
+                "z": 631
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_THUNDERSTONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_JUMPLUFF": {
+      "parent": "SPECIES_SKIPLOOM",
+      "source": "res/pokemon/skiploom/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            27
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_KABUTOPS": {
+      "parent": "SPECIES_KABUTO",
+      "source": "res/pokemon/kabuto/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            30
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_KAKUNA": {
+      "parent": "SPECIES_WEEDLE",
+      "source": "res/pokemon/weedle/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            7
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_KINGDRA": {
+      "parent": "SPECIES_SEADRA",
+      "source": "res/pokemon/seadra/data.json",
+      "methods": [
+        {
+          "method": "EVO_TRADE_WITH_HELD_ITEM",
+          "parameters": [
+            "ITEM_DRAGON_SCALE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_DRAGON_SCALE": []
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_DRAGON_SCALE": [
+              {
+                "map": "MAP_HEADER_VEILSTONE_CITY_POKECENTER_1F",
+                "source": "res/field/maps/veilstone_city_pokecenter_1f/scripts.s"
+              },
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              }
+            ]
+          }
+        },
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_DRAGON_SCALE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_DRAGON_SCALE": []
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_DRAGON_SCALE": [
+              {
+                "map": "MAP_HEADER_VEILSTONE_CITY_POKECENTER_1F",
+                "source": "res/field/maps/veilstone_city_pokecenter_1f/scripts.s"
+              },
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_LEAFEON": {
+      "parent": "SPECIES_EEVEE",
+      "source": "res/pokemon/eevee/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_LEAF_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_LEAF_STONE": [
+              {
+                "map": "MAP_HEADER_ETERNA_FOREST",
+                "script": "VisibleItems_EternaForest_GreenShard",
+                "x": 0,
+                "z": 0
+              },
+              {
+                "map": "MAP_HEADER_FLOAROMA_MEADOW",
+                "script": "VisibleItems_FloaromaMeadow_LeafStone",
+                "x": 46,
+                "z": 28
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_LEAF_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_LICKILICKY": {
+      "parent": "SPECIES_LICKITUNG",
+      "source": "res/pokemon/lickitung/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_KNOW_MOVE",
+          "parameters": [
+            "MOVE_ROLLOUT"
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_LOPUNNY": {
+      "parent": "SPECIES_BUNEARY",
+      "source": "res/pokemon/buneary/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_HAPPINESS",
+          "parameters": [],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_LUCARIO": {
+      "parent": "SPECIES_RIOLU",
+      "source": "res/pokemon/riolu/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_HAPPINESS",
+          "parameters": [],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_LUDICOLO": {
+      "parent": "SPECIES_LOMBRE",
+      "source": "res/pokemon/lombre/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_WATER_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_WATER_STONE": [
+              {
+                "map": "MAP_HEADER_ROUTE_205_NORTH",
+                "script": "VisibleItems_Route205North_GuardSpec",
+                "x": 274,
+                "z": 541
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_213",
+                "script": "VisibleItems_Route213_WaterStone",
+                "x": 726,
+                "z": 837
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_WATER_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_LUXRAY": {
+      "parent": "SPECIES_LUXIO",
+      "source": "res/pokemon/luxio/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            30
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_MACHAMP": {
+      "parent": "SPECIES_MACHOKE",
+      "source": "res/pokemon/machoke/data.json",
+      "methods": [
+        {
+          "method": "EVO_TRADE",
+          "parameters": [],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        },
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            36
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_MAGMORTAR": {
+      "parent": "SPECIES_MAGMAR",
+      "source": "res/pokemon/magmar/data.json",
+      "methods": [
+        {
+          "method": "EVO_TRADE_WITH_HELD_ITEM",
+          "parameters": [
+            "ITEM_MAGMARIZER"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_MAGMARIZER": []
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_MAGMARIZER": [
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              }
+            ]
+          }
+        },
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_MAGMARIZER"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_MAGMARIZER": []
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_MAGMARIZER": [
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_MAGNEZONE": {
+      "parent": "SPECIES_MAGNETON",
+      "source": "res/pokemon/magneton/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_MAGNETIC_FIELD",
+          "parameters": [],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_MAMOSWINE": {
+      "parent": "SPECIES_PILOSWINE",
+      "source": "res/pokemon/piloswine/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_KNOW_MOVE",
+          "parameters": [
+            "MOVE_ANCIENT_POWER"
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_MARSHTOMP": {
+      "parent": "SPECIES_MUDKIP",
+      "source": "res/pokemon/mudkip/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            16
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_MEGANIUM": {
+      "parent": "SPECIES_BAYLEEF",
+      "source": "res/pokemon/bayleef/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            32
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_METAGROSS": {
+      "parent": "SPECIES_METANG",
+      "source": "res/pokemon/metang/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            45
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_METAPOD": {
+      "parent": "SPECIES_CATERPIE",
+      "source": "res/pokemon/caterpie/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            7
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_MILOTIC": {
+      "parent": "SPECIES_FEEBAS",
+      "source": "res/pokemon/feebas/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_BEAUTY",
+          "parameters": [
+            170
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        },
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_LOOT_SACK"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_LOOT_SACK": []
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_LOOT_SACK": [
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_MISMAGIUS": {
+      "parent": "SPECIES_MISDREAVUS",
+      "source": "res/pokemon/misdreavus/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_DUSK_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_DUSK_STONE": [
+              {
+                "map": "MAP_HEADER_VEILSTONE_CITY_GALACTIC_WAREHOUSE",
+                "script": "VisibleItems_VeilstoneCityGalacticWarehouse_DuskStone",
+                "x": 7,
+                "z": 4
+              },
+              {
+                "map": "MAP_HEADER_VICTORY_ROAD_1F_ROOM_2",
+                "script": "VisibleItems_VictoryRoad1FRoom2_DuskStone",
+                "x": 14,
+                "z": 4
+              },
+              {
+                "map": "MAP_HEADER_WAYWARD_CAVE_1F",
+                "script": "VisibleItems_WaywardCave1F_EscapeRope",
+                "x": 44,
+                "z": 15
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_DUSK_STONE": []
+          }
+        }
+      ]
+    },
+    "SPECIES_MONFERNO": {
+      "parent": "SPECIES_CHIMCHAR",
+      "source": "res/pokemon/chimchar/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            14
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_MOTHIM": {
+      "parent": "SPECIES_BURMY",
+      "source": "res/pokemon/burmy/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_MALE",
+          "parameters": [
+            20
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_NIDOKING": {
+      "parent": "SPECIES_NIDORINO",
+      "source": "res/pokemon/nidorino/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_MOON_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_MOON_STONE": [
+              {
+                "map": "MAP_HEADER_MT_CORONET_1F_NORTH_ROOM_1",
+                "script": "VisibleItems_MtCoronet1FNorthRoom1_IceHeal",
+                "x": 12,
+                "z": 37
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_MOON_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_NIDOQUEEN": {
+      "parent": "SPECIES_NIDORINA",
+      "source": "res/pokemon/nidorina/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_MOON_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_MOON_STONE": [
+              {
+                "map": "MAP_HEADER_MT_CORONET_1F_NORTH_ROOM_1",
+                "script": "VisibleItems_MtCoronet1FNorthRoom1_IceHeal",
+                "x": 12,
+                "z": 37
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_MOON_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_NINETALES": {
+      "parent": "SPECIES_VULPIX",
+      "source": "res/pokemon/vulpix/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_FIRE_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_FIRE_STONE": [
+              {
+                "map": "MAP_HEADER_FUEGO_IRONWORKS_BUILDING",
+                "script": "VisibleItems_FuegoIronworksBuilding_FireStone",
+                "x": 51,
+                "z": 6
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_211_EAST",
+                "script": "VisibleItems_Route211East_Carbos",
+                "x": 433,
+                "z": 535
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_FIRE_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_NINJASK": {
+      "parent": "SPECIES_NINCADA",
+      "source": "res/pokemon/nincada/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_NINJASK",
+          "parameters": [
+            20
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_OMASTAR": {
+      "parent": "SPECIES_OMANYTE",
+      "source": "res/pokemon/omanyte/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            30
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_PERSIAN": {
+      "parent": "SPECIES_MEOWTH",
+      "source": "res/pokemon/meowth/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            28
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_PIDGEOT": {
+      "parent": "SPECIES_PIDGEOTTO",
+      "source": "res/pokemon/pidgeotto/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            36
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_POLITOED": {
+      "parent": "SPECIES_POLIWHIRL",
+      "source": "res/pokemon/poliwhirl/data.json",
+      "methods": [
+        {
+          "method": "EVO_TRADE_WITH_HELD_ITEM",
+          "parameters": [
+            "ITEM_KINGS_ROCK"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_KINGS_ROCK": [
+              {
+                "map": "MAP_HEADER_WAYWARD_CAVE_1F",
+                "script": "VisibleItems_WaywardCave1F_TM26",
+                "x": 57,
+                "z": 53
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_KINGS_ROCK": []
+          }
+        },
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_KINGS_ROCK"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_KINGS_ROCK": [
+              {
+                "map": "MAP_HEADER_WAYWARD_CAVE_1F",
+                "script": "VisibleItems_WaywardCave1F_TM26",
+                "x": 57,
+                "z": 53
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_KINGS_ROCK": []
+          }
+        }
+      ]
+    },
+    "SPECIES_POLIWRATH": {
+      "parent": "SPECIES_POLIWHIRL",
+      "source": "res/pokemon/poliwhirl/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_WATER_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_WATER_STONE": [
+              {
+                "map": "MAP_HEADER_ROUTE_205_NORTH",
+                "script": "VisibleItems_Route205North_GuardSpec",
+                "x": 274,
+                "z": 541
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_213",
+                "script": "VisibleItems_Route213_WaterStone",
+                "x": 726,
+                "z": 837
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_WATER_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_PORYGON2": {
+      "parent": "SPECIES_PORYGON",
+      "source": "res/pokemon/porygon/data.json",
+      "methods": [
+        {
+          "method": "EVO_TRADE_WITH_HELD_ITEM",
+          "parameters": [
+            "ITEM_UPGRADE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_UPGRADE": [
+              {
+                "map": "MAP_HEADER_ROUTE_224",
+                "script": "VisibleItems_Route224_Upgrade",
+                "x": 877,
+                "z": 541
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_UPGRADE": [
+              {
+                "map": "MAP_HEADER_HEARTHOME_CITY_NORTHWEST_HOUSE",
+                "source": "res/field/maps/hearthome_city_northwest_house/scripts.s"
+              },
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              }
+            ]
+          }
+        },
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_UPGRADE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_UPGRADE": [
+              {
+                "map": "MAP_HEADER_ROUTE_224",
+                "script": "VisibleItems_Route224_Upgrade",
+                "x": 877,
+                "z": 541
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_UPGRADE": [
+              {
+                "map": "MAP_HEADER_HEARTHOME_CITY_NORTHWEST_HOUSE",
+                "source": "res/field/maps/hearthome_city_northwest_house/scripts.s"
+              },
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_PORYGON_Z": {
+      "parent": "SPECIES_PORYGON2",
+      "source": "res/pokemon/porygon2/data.json",
+      "methods": [
+        {
+          "method": "EVO_TRADE_WITH_HELD_ITEM",
+          "parameters": [
+            "ITEM_DUBIOUS_DISC"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_DUBIOUS_DISC": [
+              {
+                "map": "MAP_HEADER_GALACTIC_HQ_1F",
+                "script": "VisibleItems_GalacticHQ1F_DubiousDisc",
+                "x": 16,
+                "z": 6
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_225",
+                "script": "VisibleItems_Route225_DubiousDisc",
+                "x": 610,
+                "z": 350
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_DUBIOUS_DISC": [
+              {
+                "map": "MAP_HEADER_VEILSTONE_CITY_NORTHEAST_HOUSE",
+                "source": "res/field/maps/veilstone_city_northeast_house/scripts.s"
+              },
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              }
+            ]
+          }
+        },
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_DUBIOUS_DISC"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_DUBIOUS_DISC": [
+              {
+                "map": "MAP_HEADER_GALACTIC_HQ_1F",
+                "script": "VisibleItems_GalacticHQ1F_DubiousDisc",
+                "x": 16,
+                "z": 6
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_225",
+                "script": "VisibleItems_Route225_DubiousDisc",
+                "x": 610,
+                "z": 350
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_DUBIOUS_DISC": [
+              {
+                "map": "MAP_HEADER_VEILSTONE_CITY_NORTHEAST_HOUSE",
+                "source": "res/field/maps/veilstone_city_northeast_house/scripts.s"
+              },
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_PRINPLUP": {
+      "parent": "SPECIES_PIPLUP",
+      "source": "res/pokemon/piplup/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            16
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_PROBOPASS": {
+      "parent": "SPECIES_NOSEPASS",
+      "source": "res/pokemon/nosepass/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_MAGNETIC_FIELD",
+          "parameters": [],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_PUPITAR": {
+      "parent": "SPECIES_LARVITAR",
+      "source": "res/pokemon/larvitar/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            30
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_QUILAVA": {
+      "parent": "SPECIES_CYNDAQUIL",
+      "source": "res/pokemon/cyndaquil/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            14
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_RAICHU": {
+      "parent": "SPECIES_PIKACHU",
+      "source": "res/pokemon/pikachu/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_THUNDERSTONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_THUNDERSTONE": [
+              {
+                "map": "MAP_HEADER_SUNYSHORE_CITY",
+                "script": "VisibleItems_SunyshoreCity_Thunderstone",
+                "x": 881,
+                "z": 779
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_206",
+                "script": "VisibleItems_Route206_SuperRepel",
+                "x": 314,
+                "z": 631
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_THUNDERSTONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_RAMPARDOS": {
+      "parent": "SPECIES_CRANIDOS",
+      "source": "res/pokemon/cranidos/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            30
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_RHYPERIOR": {
+      "parent": "SPECIES_RHYDON",
+      "source": "res/pokemon/rhydon/data.json",
+      "methods": [
+        {
+          "method": "EVO_TRADE_WITH_HELD_ITEM",
+          "parameters": [
+            "ITEM_PROTECTOR"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_PROTECTOR": [
+              {
+                "map": "MAP_HEADER_ROUTE_228",
+                "script": "VisibleItems_Route228_Protector",
+                "x": 786,
+                "z": 333
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_PROTECTOR": [
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              }
+            ]
+          }
+        },
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_PROTECTOR"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_PROTECTOR": [
+              {
+                "map": "MAP_HEADER_ROUTE_228",
+                "script": "VisibleItems_Route228_Protector",
+                "x": 786,
+                "z": 333
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_PROTECTOR": [
+              {
+                "map": "MAP_HEADER_SNOWPOINT_CITY_WEST_HOUSE",
+                "source": "res/field/maps/snowpoint_city_west_house/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_ROSERADE": {
+      "parent": "SPECIES_ROSELIA",
+      "source": "res/pokemon/roselia/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_SHINY_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_SHINY_STONE": [
+              {
+                "map": "MAP_HEADER_IRON_ISLAND_B3F",
+                "script": "VisibleItems_IronIslandB3F_ShinyStone",
+                "x": 14,
+                "z": 7
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_228",
+                "script": "VisibleItems_Route228_ShinyStone",
+                "x": 794,
+                "z": 385
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_SHINY_STONE": [
+              {
+                "map": "MAP_HEADER_CONTEST_HALL_LOBBY",
+                "source": "res/field/maps/contest_hall_lobby/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_SALAMENCE": {
+      "parent": "SPECIES_SHELGON",
+      "source": "res/pokemon/shelgon/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            50
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_SCEPTILE": {
+      "parent": "SPECIES_GROVYLE",
+      "source": "res/pokemon/grovyle/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            36
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_SCIZOR": {
+      "parent": "SPECIES_SCYTHER",
+      "source": "res/pokemon/scyther/data.json",
+      "methods": [
+        {
+          "method": "EVO_TRADE_WITH_HELD_ITEM",
+          "parameters": [
+            "ITEM_METAL_COAT"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_METAL_COAT": [
+              {
+                "map": "MAP_HEADER_ROUTE_207",
+                "script": "VisibleItems_Route207_Revive",
+                "x": 323,
+                "z": 730
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_METAL_COAT": [
+              {
+                "map": "MAP_HEADER_IRON_ISLAND_HOUSE",
+                "source": "res/field/maps/iron_island_house/scripts.s"
+              }
+            ]
+          }
+        },
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_METAL_COAT"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_METAL_COAT": [
+              {
+                "map": "MAP_HEADER_ROUTE_207",
+                "script": "VisibleItems_Route207_Revive",
+                "x": 323,
+                "z": 730
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_METAL_COAT": [
+              {
+                "map": "MAP_HEADER_IRON_ISLAND_HOUSE",
+                "source": "res/field/maps/iron_island_house/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_SHEDINJA": {
+      "parent": "SPECIES_NINCADA",
+      "source": "res/pokemon/nincada/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_SHEDINJA",
+          "parameters": [
+            20
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_SHIFTRY": {
+      "parent": "SPECIES_NUZLEAF",
+      "source": "res/pokemon/nuzleaf/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_LEAF_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_LEAF_STONE": [
+              {
+                "map": "MAP_HEADER_ETERNA_FOREST",
+                "script": "VisibleItems_EternaForest_GreenShard",
+                "x": 0,
+                "z": 0
+              },
+              {
+                "map": "MAP_HEADER_FLOAROMA_MEADOW",
+                "script": "VisibleItems_FloaromaMeadow_LeafStone",
+                "x": 46,
+                "z": 28
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_LEAF_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_SILCOON": {
+      "parent": "SPECIES_WURMPLE",
+      "source": "res/pokemon/wurmple/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_PID_LOW",
+          "parameters": [
+            7
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_SKIPLOOM": {
+      "parent": "SPECIES_HOPPIP",
+      "source": "res/pokemon/hoppip/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            18
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_SLAKING": {
+      "parent": "SPECIES_VIGOROTH",
+      "source": "res/pokemon/vigoroth/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            36
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_SLOWBRO": {
+      "parent": "SPECIES_SLOWPOKE",
+      "source": "res/pokemon/slowpoke/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            33
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_SLOWKING": {
+      "parent": "SPECIES_SLOWPOKE",
+      "source": "res/pokemon/slowpoke/data.json",
+      "methods": [
+        {
+          "method": "EVO_TRADE_WITH_HELD_ITEM",
+          "parameters": [
+            "ITEM_KINGS_ROCK"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_KINGS_ROCK": [
+              {
+                "map": "MAP_HEADER_WAYWARD_CAVE_1F",
+                "script": "VisibleItems_WaywardCave1F_TM26",
+                "x": 57,
+                "z": 53
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_KINGS_ROCK": []
+          }
+        },
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_KINGS_ROCK"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_KINGS_ROCK": [
+              {
+                "map": "MAP_HEADER_WAYWARD_CAVE_1F",
+                "script": "VisibleItems_WaywardCave1F_TM26",
+                "x": 57,
+                "z": 53
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_KINGS_ROCK": []
+          }
+        }
+      ]
+    },
+    "SPECIES_SNORLAX": {
+      "parent": "SPECIES_MUNCHLAX",
+      "source": "res/pokemon/munchlax/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_HAPPINESS",
+          "parameters": [],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_STARAPTOR": {
+      "parent": "SPECIES_STARAVIA",
+      "source": "res/pokemon/staravia/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            34
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_SUNFLORA": {
+      "parent": "SPECIES_SUNKERN",
+      "source": "res/pokemon/sunkern/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_SUN_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_SUN_STONE": [
+              {
+                "map": "MAP_HEADER_ETERNA_CITY",
+                "script": "VisibleItems_EternaCity_SuperPotion",
+                "x": 317,
+                "z": 558
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_SUN_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_SWAMPERT": {
+      "parent": "SPECIES_MARSHTOMP",
+      "source": "res/pokemon/marshtomp/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            36
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_TANGROWTH": {
+      "parent": "SPECIES_TANGELA",
+      "source": "res/pokemon/tangela/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_KNOW_MOVE",
+          "parameters": [
+            "MOVE_ANCIENT_POWER"
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_TOGEKISS": {
+      "parent": "SPECIES_TOGETIC",
+      "source": "res/pokemon/togetic/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_SHINY_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_SHINY_STONE": [
+              {
+                "map": "MAP_HEADER_IRON_ISLAND_B3F",
+                "script": "VisibleItems_IronIslandB3F_ShinyStone",
+                "x": 14,
+                "z": 7
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_228",
+                "script": "VisibleItems_Route228_ShinyStone",
+                "x": 794,
+                "z": 385
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_SHINY_STONE": [
+              {
+                "map": "MAP_HEADER_CONTEST_HALL_LOBBY",
+                "source": "res/field/maps/contest_hall_lobby/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_TORTERRA": {
+      "parent": "SPECIES_GROTLE",
+      "source": "res/pokemon/grotle/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            32
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_TYPHLOSION": {
+      "parent": "SPECIES_QUILAVA",
+      "source": "res/pokemon/quilava/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            36
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_TYRANITAR": {
+      "parent": "SPECIES_PUPITAR",
+      "source": "res/pokemon/pupitar/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            55
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_UMBREON": {
+      "parent": "SPECIES_EEVEE",
+      "source": "res/pokemon/eevee/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_MOON_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_MOON_STONE": [
+              {
+                "map": "MAP_HEADER_MT_CORONET_1F_NORTH_ROOM_1",
+                "script": "VisibleItems_MtCoronet1FNorthRoom1_IceHeal",
+                "x": 12,
+                "z": 37
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_MOON_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_VAPOREON": {
+      "parent": "SPECIES_EEVEE",
+      "source": "res/pokemon/eevee/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_WATER_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_WATER_STONE": [
+              {
+                "map": "MAP_HEADER_ROUTE_205_NORTH",
+                "script": "VisibleItems_Route205North_GuardSpec",
+                "x": 274,
+                "z": 541
+              },
+              {
+                "map": "MAP_HEADER_ROUTE_213",
+                "script": "VisibleItems_Route213_WaterStone",
+                "x": 726,
+                "z": 837
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_WATER_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_VENUSAUR": {
+      "parent": "SPECIES_IVYSAUR",
+      "source": "res/pokemon/ivysaur/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            32
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_VESPIQUEN": {
+      "parent": "SPECIES_COMBEE",
+      "source": "res/pokemon/combee/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_FEMALE",
+          "parameters": [
+            21
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_VICTREEBEL": {
+      "parent": "SPECIES_WEEPINBELL",
+      "source": "res/pokemon/weepinbell/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_LEAF_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_LEAF_STONE": [
+              {
+                "map": "MAP_HEADER_ETERNA_FOREST",
+                "script": "VisibleItems_EternaForest_GreenShard",
+                "x": 0,
+                "z": 0
+              },
+              {
+                "map": "MAP_HEADER_FLOAROMA_MEADOW",
+                "script": "VisibleItems_FloaromaMeadow_LeafStone",
+                "x": 46,
+                "z": 28
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_LEAF_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_VIGOROTH": {
+      "parent": "SPECIES_SLAKOTH",
+      "source": "res/pokemon/slakoth/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            18
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_VILEPLUME": {
+      "parent": "SPECIES_GLOOM",
+      "source": "res/pokemon/gloom/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_LEAF_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_LEAF_STONE": [
+              {
+                "map": "MAP_HEADER_ETERNA_FOREST",
+                "script": "VisibleItems_EternaForest_GreenShard",
+                "x": 0,
+                "z": 0
+              },
+              {
+                "map": "MAP_HEADER_FLOAROMA_MEADOW",
+                "script": "VisibleItems_FloaromaMeadow_LeafStone",
+                "x": 46,
+                "z": 28
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_LEAF_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_WALREIN": {
+      "parent": "SPECIES_SEALEO",
+      "source": "res/pokemon/sealeo/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            40
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_WARTORTLE": {
+      "parent": "SPECIES_SQUIRTLE",
+      "source": "res/pokemon/squirtle/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL",
+          "parameters": [
+            16
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_WIGGLYTUFF": {
+      "parent": "SPECIES_JIGGLYPUFF",
+      "source": "res/pokemon/jigglypuff/data.json",
+      "methods": [
+        {
+          "method": "EVO_USE_ITEM",
+          "parameters": [
+            "ITEM_MOON_STONE"
+          ],
+          "visible_item_map_candidates": {
+            "ITEM_MOON_STONE": [
+              {
+                "map": "MAP_HEADER_MT_CORONET_1F_NORTH_ROOM_1",
+                "script": "VisibleItems_MtCoronet1FNorthRoom1_IceHeal",
+                "x": 12,
+                "z": 37
+              }
+            ]
+          },
+          "scripted_item_map_candidates": {
+            "ITEM_MOON_STONE": [
+              {
+                "map": "MAP_HEADER_OREBURGH_MINE_B2F",
+                "source": "res/field/maps/oreburgh_mine_b2f/scripts.s"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "SPECIES_WORMADAM": {
+      "parent": "SPECIES_BURMY",
+      "source": "res/pokemon/burmy/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_FEMALE",
+          "parameters": [
+            20
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    },
+    "SPECIES_YANMEGA": {
+      "parent": "SPECIES_YANMA",
+      "source": "res/pokemon/yanma/data.json",
+      "methods": [
+        {
+          "method": "EVO_LEVEL_KNOW_MOVE",
+          "parameters": [
+            "MOVE_ANCIENT_POWER"
+          ],
+          "visible_item_map_candidates": {},
+          "scripted_item_map_candidates": {}
+        }
+      ]
+    }
+  }
+}

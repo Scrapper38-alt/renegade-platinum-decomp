@@ -2126,3 +2126,9 @@ Für alle sieben Fossilien wurden vorbereitete Spielstände im Build und in der 
 Die gemeinsamen Dataproc-Werkzeuge schreiben Pfade in Abhängigkeitsdateien nun mit der für Ninja erforderlichen Maskierung. Zuvor zerlegte Ninja den Projektpfad in mehrere nicht vorhandene Eingaben und wiederholte große Teile des Builds.
 
 Der vollständige Build und ein anschließender inkrementeller Build waren erfolgreich. Ein weiterer Ninja-Aufruf meldete keine Arbeit. Der neue Test prüft außerdem Pfade mit Leerzeichen, `#` und `$` sowie die erneute Ausführung nach einer Eingabeänderung. Die ROM-Prüfsumme blieb unverändert. **72/72 Werkzeugtests (100 %)** bestanden. Die Gesamtumsetzungsquote bleibt unbekannt.
+
+## Bedingungen ausgewählter Entwicklungen
+
+`audit_evolution_dependencies.py` liest für 121 Arten die 135 Entwicklungsvarianten der ausgewählten Elternarten aus den nativen Daten. Bei 48 Varianten mit Itemparameter gibt es für 41 einen sichtbaren Item-Kartenkandidaten und für **48/48 (100 %)** einen sichtbaren oder geskripteten Kandidaten. Dazu zählt ITEM_LOOT_SACK als Prism Scale.
+
+Der Skriptvergleich verfolgt lokale Sprünge und bekannte Itemvariablen bis zur Itemvergabe. Er wertet Bedingungen und Unterprogrammwirkungen nicht vollständig aus. Die Kandidaten beweisen weder die Erreichbarkeit auf Kachelebene noch die Verfügbarkeit zum richtigen Storyzeitpunkt. Tausch- und Zuchtbedingungen bleiben separat zu prüfen. Der Bericht steht in `tools/renegade/evolution_dependencies.json`. **75/75 Werkzeugtests (100 %)** bestehen. Der Build ist unverändert. Die Gesamtquote bleibt unbekannt.

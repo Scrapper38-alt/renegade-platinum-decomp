@@ -80,6 +80,17 @@
       "ninja_no_work_after_incremental_build": true,
       "rom_unchanged": true,
       "scope": "Dataproc dependency escaping and incremental build only."
+    },
+    "evolution_dependencies": {
+      "selected_species": 121,
+      "methods": 135,
+      "item_methods": 48,
+      "visible_item_candidates": 41,
+      "visible_or_scripted_candidates": 48,
+      "tool_tests_passed": 75,
+      "tool_tests_total": 75,
+      "report": "tools/renegade/evolution_dependencies.json",
+      "scope": "Candidate item sources only; story conditions, collision, trade and breeding are unverified."
     }
   },
   "language": "English",

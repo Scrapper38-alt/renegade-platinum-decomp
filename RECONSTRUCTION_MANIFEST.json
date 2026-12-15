@@ -2,6 +2,15 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "canalave_gate_runtime": {
+      "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
+      "scope": "Route 218 Canalave gate, prepared position and ticket present/absent. Checks saved gate variable, item consumption, categories and video checkpoints.",
+      "cases": 2,
+      "matching_video_checkpoints": 6,
+      "video_checkpoints": 6,
+      "checks_per_case": 17,
+      "tool": "tools/renegade/verify_canalave_gate_saves.py"
+    },
     "boot_header": {
       "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
       "passed": 29,

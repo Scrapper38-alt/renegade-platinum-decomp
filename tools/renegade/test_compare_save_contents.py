@@ -9,6 +9,7 @@ from compare_save_contents import (
 from check_save_blocks import SIGNATURE
 from make_box_save_fixture import make_fixture
 from make_box_stress_fixture import make_fixture as make_stress_fixture
+from make_canalave_gate_fixture import make_fixture as make_gate_fixture, GATE_VAR, TICKET
 from make_trainer_test_fixture import (
     evolution_save_inputs, level_turtwig_for_test, near_evolution_turtwig, save_inputs,
 )
@@ -110,6 +111,18 @@ class SaveContentsTests(unittest.TestCase):
         self.assertEqual(len(boxes), 540)
         self.assertEqual(boxes["18:30"]["personality"], 1 << 13)
         self.assertEqual(boxes["1:1"]["personality"], 0)
+
+    def test_canalave_gate_fixture_sets_ticket_and_resets_gate(self):
+        normal = bytearray(0x2000)
+        struct.pack_into("<ii", normal, PARTY_OFFSET, 6, 0)
+        struct.pack_into("<I", normal, POKEDEX_OFFSET, 0xbeefcafe)
+        empty_box = bytes(8) + crypt_words(bytes(128), 0)
+        data = make_block(normal, 0, 1) + make_block(bytes(4) + empty_box * 540, 1, 1)
+        with_ticket = inspect_contents(make_gate_fixture(data, True))
+        without_ticket = inspect_contents(make_gate_fixture(data, False))
+        self.assertEqual(with_ticket["variables"][GATE_VAR - 0x4000], 0)
+        self.assertEqual(sum(q for p in with_ticket["bag"] for i, q in p if i == TICKET), 1)
+        self.assertEqual(sum(q for p in without_ticket["bag"] for i, q in p if i == TICKET), 0)
 
     def test_trainer_fixture_levels_turtwig_and_preserves_moves(self):
         mon = make_box(14 << 13) + crypt_words(bytes(0x64), 14 << 13)

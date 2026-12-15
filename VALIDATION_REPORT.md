@@ -1,3 +1,9 @@
+## Route 218: Einlass nach Canalave (2026-12-15)
+
+Der koordinatengesteuerte Polizeikontakt wurde mit zwei vorbereiteten Spielständen in Build und Referenz ausgelöst. Mit Tee wurde Gegenstand 456 entfernt und die Freigabevariable `0x406C` auf 1 gesetzt. Ohne Tee blieb sie 0. Die gespeicherten Kategorien und Prüfsummen bestanden in beiden Fällen den Vergleich.
+
+**2/2 Fälle und 6/6 Bildmesspunkte (100 %)** stimmten überein. `make_canalave_gate_fixture.py` erzeugt die Teststände, `verify_canalave_gate_saves.py` prüft die gespeicherten Ergebnisse. Der Weg zum Tor und die Beschaffung des Tees wurden in diesem Test nicht durchgespielt. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist daraus nicht ableitbar.
+
 ## DS-Startkonfiguration (2026-12-15)
 
 `verify_boot_header.py` prüft die Startkonfiguration gegen die Referenz. **29/29 Kontrollen (100 %)** bestanden. Dazu gehören die Header- und Logo-Prüfsummen, ARM7- und ARM9-Ladeadressen, Einsprungpunkte, Kartensteuerung sowie die Grenzen der Dateitabellen.

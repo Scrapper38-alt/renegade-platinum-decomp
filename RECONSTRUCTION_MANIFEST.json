@@ -34,14 +34,14 @@
     "current_build": {
       "revision": "US Rev 0 source, target header revision 1",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "4ef20a928c05e9141884f1568ec2e8fb23dc9919",
+      "sha1": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
       "build": "Full ROM build succeeded using the Metrowerks SDK under QEMU."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
     "status": "all_valid_narc_members_and_map_headers_exact; early_emulator_and_save_smoke_tests_passed; full_runtime_validation_pending",
-    "source": "Native species icon palette indices, battle type chart, intro Eevee, move palette, GTS window and ROM header",
+    "source": "Native specialty shop inventories and Game Corner prizes; prior icon palettes and battle data",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
     "build_result": "Full ROM build succeeded under QEMU. Early boot and bidirectional early-save loading tested in melonDS DS.",
     "latest_measured_payload_identity": {
@@ -53,17 +53,17 @@
       "matching_map_headers": 596,
       "type_chart_entries": 330,
       "note": "Scoped NARC payload identity and map header checks only. Overall completion and whole-ROM equivalence remain unmeasured.",
-      "icon_palette_entries": 540
+      "icon_palette_entries": 540,
+      "specialty_shops": 20,
+      "game_corner_prizes": 19
     },
     "audits": [
-      ".toolchain/tmp/all-narcs-header.json",
-      ".toolchain/tmp/map-headers-header.json",
-      ".toolchain/tmp/target-vs-current-header.json",
-      ".toolchain/tmp/all-narcs-icon-palettes.json",
-      ".toolchain/tmp/icon-palette-audit.json"
+      ".toolchain/tmp/economy-final.json",
+      ".toolchain/tmp/all-narcs-economy.json",
+      ".toolchain/tmp/whole-economy.json"
     ],
-    "last_successful_full_rom_sha1": "4ef20a928c05e9141884f1568ec2e8fb23dc9919",
-    "full_rom_sha1_current_source": "4ef20a928c05e9141884f1568ec2e8fb23dc9919",
+    "last_successful_full_rom_sha1": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
+    "full_rom_sha1_current_source": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -530,18 +530,18 @@
     "rebuilt_rom": "build/pokeplatinum.us.nds",
     "target_named_paths": 461,
     "rebuilt_named_paths": 462,
-    "changed_named_paths": 20,
+    "changed_named_paths": 17,
     "arm7_equal": true,
     "arm9_equal": false,
     "overlays_equal": false,
     "header_revisions": {
       "target": 1,
-      "rebuilt": 0
+      "rebuilt": 1
     },
-    "changed_fat_entries": 304,
-    "rom_sha1": "30959a5acd69b35dc548cc366a3db5c8dee75b26",
-    "matched_members": 6450,
-    "mismatched_members": 42,
+    "changed_fat_entries": 302,
+    "rom_sha1": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
+    "matched_members": 53269,
+    "mismatched_members": 0,
     "narc_comparison": {
       "target_changed_members": 6524,
       "target_valid_changed_members": 6492,
@@ -557,28 +557,28 @@
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
-    "whole_rom_audit": ".toolchain/tmp/current-vs-renegade-route209-partial.json"
+    "whole_rom_audit": ".toolchain/tmp/whole-economy.json"
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "eb1e9ec6b23bc6055303c05a6dff2c77d221b4e7",
+    "rom_sha1": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
-    "changed_named_paths": 20,
-    "changed_fat_entries": 304,
+    "changed_named_paths": 17,
+    "changed_fat_entries": 302,
     "arm7_equal": true,
     "arm9_equal": false,
     "overlays_equal": false,
     "target_revision": "US Rev 1",
-    "build_revision": "US Rev 0",
+    "build_revision": "US Rev 0 source with header revision 1",
     "invalid_or_unavailable_target_indices_excluded": 32,
-    "compared_members": 6492,
-    "matched_members": 6452,
-    "mismatched_members": 40,
-    "percent": 99.38,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-route209-exact.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-route209-exact.json",
-    "note": "Percent is byte identity among comparable target-changed NARC payloads, not overall implementation completion. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
+    "compared_members": 53269,
+    "matched_members": 53269,
+    "mismatched_members": 0,
+    "percent": 100.0,
+    "narc_report_outside_git": ".toolchain/tmp/all-narcs-economy.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/whole-economy.json",
+    "note": "100% refers to valid common NARC members only. Whole ROM is not byte-identical."
   },
   "measured_coverage_metric": {
     "definition": "Exact byte identity among comparable NARC members changed by the target patch and among comparable changed script members; not overall implementation completion or whole-ROM identity.",
@@ -4444,7 +4444,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0 source, target header revision 1",
-    "sha1": "c89a346879ec110709f78cc4b86f9d69aba19cea",
+    "sha1": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -6196,5 +6196,17 @@
     "gts_overlay_94": "level_window_source_adjusted; remaining_semantic_audit_pending",
     "runtime": "first_rival_battle_completed_in_build; post_battle_build_save_loaded_in_target_with_turtwig_level_6",
     "limitations": "No complete engine equivalence or full save audit established."
+  },
+  "latest_economy_table_batch": {
+    "date": "2026-12-15",
+    "source_files": [
+      "include/data/mart_items.h",
+      "src/scrcmd_game_corner_prize.c"
+    ],
+    "specialty_shops_exact": 20,
+    "game_corner_prizes_exact": 19,
+    "audit": "tools/renegade/verify_economy_tables.py",
+    "rom_sha1": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
+    "runtime_verified": false
   }
 }

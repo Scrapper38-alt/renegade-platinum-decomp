@@ -1488,3 +1488,12 @@ Der erste Rivalenkampf wurde im Build ausgeführt. Ein danach gespeicherter Buil
 86 Artendateien enthalten nun die Palettenindizes der Referenz. Die vorhandene Generierung erzeugt daraus die native Tabelle `sPokemonIconPaletteIndex`. Der Vollbuild unter QEMU gelang mit SHA-1 `4ef20a928c05e9141884f1568ec2e8fb23dc9919`.
 
 `verify_icon_palettes.py` bestätigt **540/540 Tabellenbytes (100,00 %)** einschließlich der Formeinträge und Ausrichtung. Der erneute NARC-Audit bestätigt **53.269/53.269 gültige Member (100,00 %)** in 214 Archiven. 32 ungültige Zielindizes bleiben ausgeschlossen. Eine Gesamtquote für die ROM und die Engine lässt sich daraus nicht ableiten.
+
+
+## Spezialsortimente und Spielhalle (2026-12-15)
+
+Die beiden leeren Kaufhauslisten für 3F oben und unten enthalten jetzt die Referenzartikel. Die Liste der Spielhallenpreise übernimmt die 19 Referenzpaare aus Item und Preis. Der Vollbuild gelang mit SHA-1 `c5c4b1ccf526daeb106b1c2ba22d20d209da7edb`.
+
+Der zeigerbasierte Vergleich bestätigt **20/20 Spezialsortimente und 19/19 Spielhallenpreise (je 100 %)**. Der NARC-Vergleich bestätigt weiterhin **53.269/53.269 gültige Member (100 %)** in 214 Archiven. 32 ungültige Zielindizes sind ausgeschlossen. Die Gesamt-ROM ist nicht byteidentisch. Der Rohvergleich meldet 17 abweichende benannte Pfade und 302 abweichende FAT-Einträge. ARM7 stimmt überein, ARM9 und Overlays weichen ab. Ein Laufzeittest der Läden steht aus.
+
+Das Prüfwerkzeug `tools/renegade/verify_economy_tables.py` folgt den Sortimentszeigern und liest die Preistabelle über das ELF-Symbol. Die Zieladressen gelten für v1.3.0 Complete US. Berichte liegen unter `.toolchain/tmp/economy-final.json`, `.toolchain/tmp/all-narcs-economy.json` und `.toolchain/tmp/whole-economy.json`.

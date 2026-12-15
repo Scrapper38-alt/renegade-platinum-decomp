@@ -147,10 +147,23 @@ const u16 VeilstoneDeptStoreStock_2F_MID[] = {
 };
 
 const u16 VeilstoneDeptStoreStock_3F_UP[] = {
+    ITEM_FIRE_STONE,
+    ITEM_CONTEST_PASS,
+    ITEM_LEAF_STONE,
+    ITEM_MOON_STONE,
+    ITEM_SUN_STONE,
+    ITEM_THUNDERSTONE,
+    ITEM_WATER_STONE,
     SHOP_ITEM_END
 };
 
 const u16 VeilstoneDeptStoreStock_3F_DOWN[] = {
+    ITEM_DAWN_STONE,
+    ITEM_DUSK_STONE,
+    ITEM_EVERSTONE,
+    ITEM_HARD_STONE,
+    ITEM_OVAL_STONE,
+    ITEM_SHINY_STONE,
     SHOP_ITEM_END
 };
 

@@ -1986,3 +1986,12 @@ Build und Referenz liefen jeweils 70.450 Frames ab dem eigenen frischen Zimmer-S
 Beide gespeicherten Turtwig waren auf Level 6. Alle drei geprüften Blockprüfsummen waren je Spielstand gültig. Von neun verglichenen Inhaltskategorien waren **6/9** roh identisch. Nach gesonderter Behandlung der Trainer-ID, der zugehörigen Besitzer-ID im Pokémon sowie der Zufallsvariablen `0x403c` und `0x4041` stimmen **9/9 (100 %)** überein. Der Vergleich prüft alle entschlüsselten Box-Bytes des Starters nach Entfernung ausschließlich seiner Besitzer-ID. Weitere Abweichungen werden gemeldet.
 
 Mit `python3 tools/renegade/make_first_starter_inputs.py eingaben.json` lassen sich die Eingaben erzeugen. Sie gelten für den beschriebenen Startspielstand, den absoluten Zeitmodus mit Jahr 2004 und deaktivierten Thread-Renderer. `compare_first_starter_saves.py build.sav referenz.sav` prüft den Speicherpunkt. Der Lauf deckt eine Starterwahl ab. Die weitere Geschichte und ein vollständiger Durchlauf bleiben ungeprüft. Die Spiel-ROM blieb unverändert. **110/110 Werkzeugtests (100 %)** bestehen.
+
+
+## Weg vom ersten Rivalenkampf nach Sandgem
+
+Die Eingaben in `make_sandgem_inputs.py` starten mit dem jeweils eigenen Spielstand nach dem ersten Rivalenkampf. Der Build erreicht damit Dawn in Sandgem. Die Referenz erreicht auf Route 201 eine Zufallsbegegnung. Von 14 gemeinsamen Bildmesspunkten waren 8 identisch. Bis einschließlich des Kartenwechsels nach dem See waren es 8 von 9. Der Messpunkt während der See-Handlung unterschied sich.
+
+Der optionale Schalter `--auto-escape-wild` pausiert die geplanten Feldtasten und bedient das Kampfmenü anhand von Bildpunkten. Im Referenzversuch wurden 3 von 3 erkannten Begegnungen beendet. Bei 24.190 geplanten Frames waren dafür 27.977 tatsächliche Frames nötig. Die Referenz erreichte mit diesem Ablauf Dawn weiterhin nicht. Die Steuerung ist für den geprüften Feldabschnitt vorgesehen und erkennt Trainerkämpfe nicht zuverlässig. Die Fluchtsteuerung verändert keine RAM-Werte.
+
+Die ROM blieb unverändert. **113 von 115 Werkzeugtests** bestanden, 2 wurden übersprungen. Eine Gesamtquote der Rekonstruktion ist aus diesen Messungen nicht ableitbar.

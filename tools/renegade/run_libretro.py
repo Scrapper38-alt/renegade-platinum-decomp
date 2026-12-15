@@ -7,6 +7,7 @@ import ctypes as C
 import hashlib
 import json
 import struct
+from wild_battle_control import WildBattleControl
 from pathlib import Path
 
 
@@ -93,6 +94,8 @@ def main():
     parser.add_argument("--write-memory", action="append", default=[], type=parse_memory_write,
                         help="diagnostic DS RAM word write before frame:address:value (zero-based frame)")
     parser.add_argument("--trace-inputs", action="store_true")
+    parser.add_argument("--auto-escape-wild", action="store_true",
+                        help="pause field inputs and use Run in wild battles only")
     parser.add_argument("--save", type=Path, help="initial raw cartridge save")
     parser.add_argument("--state-in", type=Path, help="load a core save state for the same ROM and core")
     parser.add_argument("--state-out", type=Path, help="write a core save state after the last frame")
@@ -193,8 +196,12 @@ def main():
         if args.trace_inputs:
             counts[(device, button)] += 1
         if device == 1 and port == 0:
+            if state.get("override_buttons") is not None:
+                return int(any(names.get(name) == button for name in state["override_buttons"]))
             return int(any(names.get(name.upper()) == button for event in active for name in event.get("buttons", [])))
         if device == 6 and port == 0:
+            if state.get("override_buttons") is not None:
+                return 0
             touch = next((event["touch"] for event in active if "touch" in event), None)
             if touch is None:
                 return 0
@@ -297,18 +304,31 @@ def main():
         if frame >= args.frames:
             parser.error("--write-memory frame must be smaller than --frames")
         writes_by_frame.setdefault(frame, []).append((address, value))
-    for frame in range(args.frames):
+    controller = WildBattleControl() if args.auto_escape_wild else None
+    frame = 0
+    physical_frames = 0
+    while frame < args.frames:
         state["frame"] = frame
+        override = controller.update(state["video"]) if controller else None
+        state["override_buttons"] = override
+        if override is not None:
+            core.retro_run()
+            physical_frames += 1
+            if state["shutdown"]:
+                break
+            continue
         for address, value in writes_by_frame.get(frame, []):
             try:
                 write_memory_word(core, address, value)
             except ValueError as exc:
                 raise SystemExit(str(exc)) from exc
         core.retro_run()
-        if args.watch_interval and (frame + 1) % args.watch_interval == 0:
-            inspect_memory(frame + 1)
-        if frame + 1 in captures or frame + 1 == args.frames:
-            hashes[str(frame + 1)] = snapshot(frame + 1)
+        physical_frames += 1
+        frame += 1
+        if args.watch_interval and frame % args.watch_interval == 0:
+            inspect_memory(frame)
+        if frame in captures or frame == args.frames:
+            hashes[str(frame)] = snapshot(frame)
         if state["shutdown"]:
             break
     ptr, size = core.retro_get_memory_data(0), core.retro_get_memory_size(0)
@@ -321,7 +341,9 @@ def main():
     if ptr and size:
         (args.output / "cartridge.sav").write_bytes(C.string_at(ptr, size))
     result = {"core": (info.name or b"").decode(), "version": (info.version or b"").decode(),
-              "frames": frame + 1, "shutdown": state["shutdown"], "video_sha256": hashes,
+              "frames": frame, "physical_frames": physical_frames,
+              "escaped_encounters": controller.encounters if controller else 0,
+              "shutdown": state["shutdown"], "video_sha256": hashes,
               "save_size": size, "memory_observations": observations, "memory_writes": args.write_memory,
               "input_counts": {str(k): v for k, v in counts.items()}, "core_options": {k.decode(): v.decode() for k, v in state["options"].items()}}
     (args.output / "run.json").write_text(json.dumps(result, indent=2) + "\n")

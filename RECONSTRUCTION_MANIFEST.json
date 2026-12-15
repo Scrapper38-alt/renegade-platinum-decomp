@@ -9666,5 +9666,24 @@
     "full_playthrough_verified": false,
     "input_tool": "tools/renegade/make_first_starter_inputs.py",
     "comparison_tool": "tools/renegade/compare_first_starter_saves.py"
+  },
+  "latest_sandgem_route_runtime": {
+    "date": "2026-12-15",
+    "start": "own save after first rival battle",
+    "core": "melonDS DS 1.4.0",
+    "shared_snapshots": 14,
+    "matching_snapshots": 8,
+    "shared_snapshots_through_lake_exit": 9,
+    "matching_through_lake_exit": 8,
+    "build_reached_dawn": true,
+    "reference_reached_dawn": false,
+    "reference_adaptive_encounters_handled": 3,
+    "reference_adaptive_physical_frames": 27977,
+    "reference_adaptive_virtual_frames": 24190,
+    "ram_writes": false,
+    "full_playthrough_verified": false,
+    "input_tool": "tools/renegade/make_sandgem_inputs.py",
+    "battle_control": "tools/renegade/wild_battle_control.py",
+    "rom_changed": false
   }
 }

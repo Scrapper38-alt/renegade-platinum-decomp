@@ -6349,5 +6349,16 @@
     "rom_changed": false,
     "known_internal_call_targets_verified": true,
     "other_call_targets_verified": false
+  },
+  "latest_rng_initialization_audit": {
+    "date": "2026-12-15",
+    "selected_checks_passed": 26,
+    "selected_checks_total": 26,
+    "rng_init_normalized_equal": true,
+    "observed_rng_frame_4800_equal": true,
+    "observed_rng_frame_5200_build": 469766993,
+    "observed_rng_frame_5200_reference": 469766989,
+    "divergence_cause_verified": false,
+    "rom_changed": false
   }
 }

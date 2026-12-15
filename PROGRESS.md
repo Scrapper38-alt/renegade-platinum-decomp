@@ -2520,3 +2520,7 @@ Sechs vollständige Thumb-Routinen für die Auslösung und Erzeugung wilder Bege
 ## Direkte Aufrufe der Begegnungsroutinen (2026-12-15)
 
 Der Audit dekodiert Thumb-BL/BLX-Ziele und prüft zusätzlich die direkten Aufrufe zwischen den sechs bereits zugeordneten Begegnungsroutinen. Die drei gefundenen Zielzuordnungen stimmen überein. **25/25 ausgewählte Kontrollen (100 %)** bestehen, ebenso 10/10 Werkzeugtests. Weitere externe Aufrufziele bleiben ungeprüft. Der ROM-Build blieb unverändert. Bericht `.toolchain/tmp/engine-encounter-call-edges.json`.
+
+## Zufallsstart und Laufzeitbeobachtung (2026-12-15)
+
+Die Initialisierung des Zufallszustands stimmt in 68/68 Byte nach Normalisierung relativer Aufrufe und der um 0x200 verschobenen Systemdatenadresse überein. Der Engine-Audit besteht **26/26 ausgewählte Kontrollen (100 %)**. Beim Start mit fester Emulatorzeit war der beobachtete LCRNG-Zustand in Frame 4800 gleich. In Frame 5200 betrug er im Build `0x1c001351` und in der Referenz `0x1c00134d`. Die native Initialisierung bezieht den VBlank-Zähler ein. Die beobachtete Differenz ist damit vereinbar, ihre genaue Ursache wurde noch nicht nachgewiesen. Die unterschiedlichen späteren wilden Begegnungen bleiben ungeklärt. Der ROM-Build ist unverändert. Bericht `.toolchain/tmp/engine-rng-init.json`.

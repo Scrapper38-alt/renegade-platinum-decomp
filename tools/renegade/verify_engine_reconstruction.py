@@ -120,6 +120,8 @@ def main():
     pokedex_animations = function(21, "PokedexGraphics_GetAnimIDfromType")
     tv_groups = function(None, "TVSegment_LoadMessage_DiscoveringGroups")
     shiny = function(None, "Pokemon_IsPersonalityShiny")
+    rng_init = function(None, "InitRNG")
+    target_rng_init = target_arm9[0x1028:0x106c]
     target_tv_groups = target_arm9[0x6e870:0x6e924]
     conversion = function(16, "BtlCmd_TryConversion")
     target_conversion = target[16][3][0x844c:0x85c8]
@@ -145,6 +147,13 @@ def main():
         "GetGrassEncounterRate": (0x400c, 10),
     }
     checks = {
+        # The final literal points into gSystem and relocates with the data.
+        "rng_init_except_relocated_system_literal": (
+            len(rng_init) == len(target_rng_init) == 68
+            and normalize_thumb_calls(rng_init[:-4]) == normalize_thumb_calls(target_rng_init[:-4])
+            and struct.unpack_from("<I", target_rng_init, 64)[0]
+            - struct.unpack_from("<I", rng_init, 64)[0] == 0x200
+        ),
         "trainer_ai_move_type_except_arm_call_offsets": (
             len(ai_move_type) == 376
             and normalize_arm_calls(ai_move_type)

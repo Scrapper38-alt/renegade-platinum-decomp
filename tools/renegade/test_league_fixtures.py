@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import unittest
 
-from make_league_test_fixture import LEAGUE_ROOMS, league_inputs
+from make_league_test_fixture import LEAGUE_ROOMS, cynthia_fixed_clock_inputs, league_inputs
 from verify_league_saves import DEFEAT_FLAGS
 
 
@@ -25,6 +25,12 @@ class LeagueFixtureTests(unittest.TestCase):
             events = league_inputs(opponent)
             self.assertTrue(all(a["end"] <= b["start"] for a, b in zip(events, events[1:])))
         self.assertEqual(set(DEFEAT_FLAGS), set(LEAGUE_ROOMS))
+
+    def test_fixed_clock_cynthia_inputs(self):
+        events = cynthia_fixed_clock_inputs()
+        self.assertTrue(all(a["end"] <= b["start"] for a, b in zip(events, events[1:])))
+        self.assertEqual(events[-1], {"start": 65500, "end": 65506, "buttons": ["A"]})
+        self.assertIn({"start": 64100, "end": 64106, "buttons": ["X"]}, events)
 
 
 if __name__ == "__main__":

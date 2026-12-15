@@ -48,6 +48,14 @@
       "unresolved_segments": 0,
       "scope": "One diagnostic Cynthia battle, framewise sampled turn and battle RNG state. The differing intermediate states lie on the same RNG trajectory. This does not establish full battle equivalence.",
       "tool": "tools/renegade/compare_battle_traces.py"
+    },
+    "cynthia_fixed_clock_save": {
+      "matching_categories": 9,
+      "total_categories": 9,
+      "percent": 100.0,
+      "whole_sram_equal": true,
+      "both_defeated": true,
+      "scope": "One prepared Cynthia battle using the fixed-clock input sequence and Ice Beam. Both output saves differ from the input save."
     }
   },
   "language": "English",

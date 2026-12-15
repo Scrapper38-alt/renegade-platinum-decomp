@@ -2829,3 +2829,5 @@ Die zusätzliche GTS-Prüfung untersucht 792 Aufrufmuster aus 269 ARM9-Bereichen
 ## Cynthia-Runden und Zufallszustände (2026-12-15)
 
 Der neue frameweise Speichervergleich erfasst die Kampfrunde und den Zustand des Kampfgenerators. Im vorbereiteten Cynthia-Versuch stimmen **89/90 geordneten Messwerte (98,89 %)** überein. Das eine abweichende Zwischenpaar liegt auf derselben Zufallsfolge und kann durch den Zeitpunkt innerhalb eines Frames entstehen. Die Ursache des früheren Unterschieds bei AP und Rundenzähler ist damit noch nicht abschließend geklärt. Der ROM-Build ist unverändert. Die Gesamtumsetzungsquote bleibt unbekannt.
+
+Der anschließende Cynthia-Test mit fester Uhrzeit ergibt **9/9 gleiche Spielstand-Kategorien (100 %)** und byteidentische ausgegebene SRAM-Dateien. Die Eingabefolge ist über `--cynthia-fixed-clock` reproduzierbar. Die ROM blieb unverändert. Die Gesamtumsetzungsquote bleibt unbekannt.

@@ -1906,3 +1906,5 @@ Die statische Prüfung in `tools/renegade/audit_species_availability.py` findet 
 ## Cynthia-Kampfverlauf
 
 Die Laufzeitdiagnose vergleicht bei einem vorbereiteten Cynthia-Kampf die Runden und Zustände des Kampfgenerators. **89/90 Messwerte (98,89 %)** stimmen in der Reihenfolge überein. Ein Zwischenpaar passt zur gleichen Zufallsfolge und bleibt als mögliche Abtastabweichung eingeordnet. Die frühere AP-Differenz und vollständige Kampfähnlichkeit bleiben offen. Die Diagnose verändert die ROM nicht.
+
+Im anschließenden Versuch mit fester Uhrzeit stimmen Cynthias gespeicherte Ergebnisse in **9/9 Kategorien (100 %)** und über die gesamte ausgegebene SRAM-Datei überein. Der Test verwendet eine vorbereitete Kampfsituation mit Ice Beam.

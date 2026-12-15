@@ -1977,3 +1977,12 @@ Von sechs Bildmesspunkten waren **4/6** bytegleich. Bei Frame 4.800 und 22.000 u
 Die native Lotterie-Schreibroutine verwendet in beiden ROMs zweimal die Variable für die untere Hälfte. Die nach Aufrufnormalisierung übereinstimmenden 36 Code-Bytes bestätigen, dass dieses Verhalten zur Vorlage gehört. Es wurde beibehalten.
 
 `compare_new_game_saves.py build.sav referenz.sav` prüft diesen frühen Speicherpunkt und meldet jede unerwartete Abweichung. Der Lauf endet vor der Starterwahl. Eine vollständige Spielstrecke bleibt ungeprüft. Die Spiel-ROM blieb unverändert. **105/105 Werkzeugtests (100 %)** bestehen.
+
+
+## Starterwahl und erster Rivalenkampf
+
+Build und Referenz liefen jeweils 70.450 Frames ab dem eigenen frischen Zimmer-Spielstand in melonDS DS 1.4.0 durch. Die Eingaben führten über das Rivalenhaus zur Professor-Szene auf Route 201, zur Wahl von Turtwig, durch den ersten Rivalenkampf und zurück zur Speicherung im Elternhaus. Es wurden ausschließlich normale Tasten verwendet. **23/23 ausgewählte Vollbilder (100 %)** waren identisch.
+
+Beide gespeicherten Turtwig waren auf Level 6. Alle drei geprüften Blockprüfsummen waren je Spielstand gültig. Von neun verglichenen Inhaltskategorien waren **6/9** roh identisch. Nach gesonderter Behandlung der Trainer-ID, der zugehörigen Besitzer-ID im Pokémon sowie der Zufallsvariablen `0x403c` und `0x4041` stimmen **9/9 (100 %)** überein. Der Vergleich prüft alle entschlüsselten Box-Bytes des Starters nach Entfernung ausschließlich seiner Besitzer-ID. Weitere Abweichungen werden gemeldet.
+
+Mit `python3 tools/renegade/make_first_starter_inputs.py eingaben.json` lassen sich die Eingaben erzeugen. Sie gelten für den beschriebenen Startspielstand, den absoluten Zeitmodus mit Jahr 2004 und deaktivierten Thread-Renderer. `compare_first_starter_saves.py build.sav referenz.sav` prüft den Speicherpunkt. Der Lauf deckt eine Starterwahl ab. Die weitere Geschichte und ein vollständiger Durchlauf bleiben ungeprüft. Die Spiel-ROM blieb unverändert. **110/110 Werkzeugtests (100 %)** bestehen.

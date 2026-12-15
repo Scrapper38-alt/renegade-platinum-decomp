@@ -9642,5 +9642,29 @@
     "selected_engine_checks_total": 58,
     "full_overlay_semantics_verified": false,
     "tool": "tools/renegade/audit_changed_overlays.py"
+  },
+  "latest_first_starter_runtime": {
+    "date": "2026-12-15",
+    "start": "fresh bedroom cartridge save",
+    "end": "first rival battle and save at player house",
+    "continuous_frames": 70450,
+    "matching_video_snapshots": 23,
+    "video_snapshots": 23,
+    "strict_save_categories": 6,
+    "normalized_save_categories": 9,
+    "total_save_categories": 9,
+    "starter_species": 387,
+    "starter_level": 6,
+    "valid_blocks_per_save": 3,
+    "normalization": [
+      "trainer_id",
+      "starter_original_trainer_id",
+      "lottery_variable_0x403c",
+      "daily_variable_0x4041"
+    ],
+    "ram_writes": false,
+    "full_playthrough_verified": false,
+    "input_tool": "tools/renegade/make_first_starter_inputs.py",
+    "comparison_tool": "tools/renegade/compare_first_starter_saves.py"
   }
 }

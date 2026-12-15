@@ -2,6 +2,15 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "gts_text_paths": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "scope": "GTS result screen level lookup and text drawing paths, normalized calls and checked tables. No network runtime validation.",
+      "code_bytes_matched": 278,
+      "code_bytes_checked": 278,
+      "table_bytes_matched": 216,
+      "table_bytes_checked": 216,
+      "tool": "tools/renegade/verify_overlay_patch_coverage.py"
+    },
     "extended_header": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "passed": 30,

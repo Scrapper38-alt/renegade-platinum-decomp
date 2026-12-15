@@ -1,3 +1,7 @@
+## GTS-Anzeige und Levelauswahl (2026-12-15)
+
+Der Overlay-Prüfer folgt den Aufrufen der geänderten GTS-Ergebnisanzeige bis zur Levelsuche sowie zur Anzeige von Level, Art und Geschlecht. **278/278 geprüfte Codebytes (100 %)** stimmen nach Normalisierung der Aufrufadressen überein. Die drei Level- und Geschlechtstabellen stimmen über **216/216 Bytes (100 %)** überein. Die Aufrufziele der Levelanzeige und der beiden weiteren Textpfade werden geprüft. Der Prüfer erwartet jetzt auch den wiederhergestellten vollständigen Gehorsamspfad. Der ROM-Build blieb unverändert. Eine vollständige GTS- oder Netzwerkprüfung ist damit nicht erfolgt. Eine Gesamtquote für die Spielrekonstruktion lässt sich daraus nicht ableiten.
+
 ## Erweiterter DS-Header (2026-12-15)
 
 Die offizielle Complete-3541-Patchdatei wurde erneut auf die saubere US-ROM angewendet. Das Ergebnis ist bytegleich mit der Referenz. Die Renegade-Buildoption übernimmt jetzt auch die 128 erweiterten Headerbytes von `0x180` bis `0x1FF` in die erzeugte Header-Vorlage. **30/30 Headerkontrollen (100 %)** bestanden. Die normale Buildoption bleibt unverändert.

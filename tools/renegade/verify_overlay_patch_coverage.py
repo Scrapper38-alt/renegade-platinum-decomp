@@ -4,6 +4,7 @@
 import argparse
 import json
 from pathlib import Path
+import struct
 import subprocess
 
 from audit_changed_overlays import TYPE_COLUMNS, TYPE_POINTERS, audit
@@ -51,8 +52,10 @@ def verify(clean_path, target_path, build_path, elf, nm):
         require([column for _, column in pointers] == expected_columns, label + " chart pointers")
     require([offset for offset, _ in table_pointer_offsets(target[16][3], target_chart)]
             == list(TYPE_POINTERS), "target pointer sites")
-    require(symbol(16, "BattleControllerPlayer_CheckObedience")[1] == bytes.fromhex("00207047"),
-            "obedience")
+    obedience = symbol(16, "BattleControllerPlayer_CheckObedience")[1]
+    target_obedience = target[16][3][0x12ffc:0x12ffc + len(obedience)]
+    require(len(obedience) == 796 and normalize_thumb_calls(obedience) == normalize_thumb_calls(target_obedience)
+            and obedience[0x94:0x96] == bytes.fromhex("0028"), "obedience")
     animations = symbol(21, "PokedexGraphics_GetAnimIDfromType")[1]
     require(pokedex_type_animations(animations) == pokedex_type_animations(target[21][3][0xe400:0xe478]),
             "Pokédex type animations")
@@ -84,12 +87,79 @@ def verify(clean_path, target_path, build_path, elf, nm):
         address = symbol(94, name)[0] if internal else symbol_record(name)[0]
         expected = target[94][0] + address - build[94][0] if internal else address
         require(build_calls[offset] == address and target_calls[offset] == expected, "GTS call " + name)
+
+    # Follow the changed screen's level lookup into its implementation and
+    # both tables. The instructions match directly, while literal addresses
+    # change with the overlay's link address.
+    _, lookup = symbol(94, "GTS_FindLevelMessageIndex")
+    target_lookup_offset = target_calls[0x4a] - target[94][0]
+    target_lookup = target[94][3][target_lookup_offset:target_lookup_offset + len(lookup)]
+    require(len(lookup) == 0x44 and lookup[:0x3c] == target_lookup[:0x3c], "GTS level lookup code")
+    build_tables = struct.unpack_from("<II", lookup, 0x3c)
+    target_tables = struct.unpack_from("<II", target_lookup, 0x3c)
+    table_bytes = 0
+    for build_pointer, target_pointer, name in zip(
+            build_tables, target_tables, ("gtsLevelPreferenceMessages", "gtsLevelRangeMessages")):
+        address, data = symbol(94, name)
+        offset = target_pointer - target[94][0]
+        require(build_pointer == address and offset >= 0
+                and data == target[94][3][offset:offset + len(data)], "GTS level table " + name)
+        table_bytes += len(data)
+
+    draw_address, draw = symbol(94, "GTSDeposit_DrawLevelText")
+    target_draw_offset = target_calls[0x64] - target[94][0]
+    target_draw = target[94][3][target_draw_offset:target_draw_offset + len(draw)]
+    require(len(draw) == 0x4c and normalize_thumb_calls(draw[:0x44])
+            == normalize_thumb_calls(target_draw[:0x44]), "GTS level drawing code")
+    require(struct.unpack_from("<II", draw, 0x44) == build_tables
+            and struct.unpack_from("<II", target_draw, 0x44) == target_tables, "GTS drawing tables")
+    draw_calls = dict(thumb_call_targets(draw, draw_address))
+    target_draw_calls = dict(thumb_call_targets(target_draw, target_calls[0x64]))
+    for offset, name in ((0x22, "MessageLoader_GetNewString"),
+                         (0x36, "Window_DrawAlignedSystemText"), (0x3c, "String_Free")):
+        address = symbol_record(name)[0]
+        expected = target[94][0] + address - build[94][0] if name == "Window_DrawAlignedSystemText" else address
+        require(draw_calls.get(offset) == address and target_draw_calls.get(offset) == expected,
+                "GTS drawing call " + name)
+    require(len(draw_calls) == len(target_draw_calls) == 3, "GTS drawing call count")
+
+    # Check the other two text paths called by the changed requirements screen.
+    for call_offset, name, code_size in ((0x22, "GTSDeposit_DrawSpeciesText", 0x32),
+                                         (0x3c, "GTSDeposit_DrawGenderText", 0x64)):
+        address, code = symbol(94, name)
+        target_offset = target_calls[call_offset] - target[94][0]
+        target_code = target[94][3][target_offset:target_offset + len(code)]
+        require(normalize_thumb_calls(code[:code_size]) == normalize_thumb_calls(target_code[:code_size]),
+                "GTS text code " + name)
+        calls = dict(thumb_call_targets(code[:code_size], address))
+        other_calls = dict(thumb_call_targets(target_code[:code_size], target_calls[call_offset]))
+        require(calls.keys() == other_calls.keys(), "GTS text call positions " + name)
+        for offset, destination in calls.items():
+            if destination == symbol_record("Window_DrawAlignedSystemText")[0]:
+                expected = target[94][0] + destination - build[94][0]
+            elif destination == symbol_record("GTSDeposit_GetGenderTextColor")[0]:
+                expected = target[94][0] + destination - build[94][0]
+            else:
+                expected = destination
+            require(other_calls[offset] == expected, "GTS text call " + name)
+        if name == "GTSDeposit_DrawGenderText":
+            table_address, table = symbol(94, "gGTSGenderPreferenceMessages")
+            build_ptr = struct.unpack_from("<I", code, 0x64)[0]
+            target_ptr = struct.unpack_from("<I", target_code, 0x64)[0]
+            offset = target_ptr - target[94][0]
+            require(build_ptr == table_address and offset >= 0
+                    and table == target[94][3][offset:offset + len(table)], "GTS gender text table")
     return {"changed_overlays": len(inventory["changed_payloads"]),
             "unchanged_overlay_payloads": inventory["unchanged_payloads"],
             "fairy_palette_bytes": len(palette), "type_chart_bytes": len(chart),
             "type_chart_pointer_sites_per_rom": len(TYPE_POINTERS), "pokedex_types": 18,
             "intro_species_arguments": 2, "gts_requirements_bytes": len(gts),
             "gts_requirements_call_targets": len(expected_calls),
+            "gts_level_lookup_code_bytes": len(lookup) - 8,
+            "gts_level_table_bytes": table_bytes,
+            "gts_level_draw_code_bytes": len(draw) - 8,
+            "gts_level_draw_calls": len(draw_calls),
+            "gts_species_gender_code_bytes": 0x32 + 0x64,
             "gts_clean_to_target_layout_unexplained": len(inventory["changed_payloads"]["94"]["layout"]["unexplained"]),
             "scope": "Identified clean-to-target overlay patches and selected native counterparts. "
                      "Complete battle behavior and external GTS callees require separate checks."}

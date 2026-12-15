@@ -2080,3 +2080,9 @@ Der Lauf von `python3 tools/renegade/audit_species_availability.py --output tool
 Der Test erfasst alle XOR-Werte mit jeweils einer Eingabekombination. Er prüft die tatsächliche Zufallsverteilung der erzeugten Pokémon und andere Erzeugungspfade nicht. Der Interpreter unterstützt nur die hier benötigten Instruktionen. Die ROM blieb unverändert.
 
 Die zusätzliche Prüfung des Generators für erzwungene Shiny-Persönlichkeiten bestätigt die Instruktionen nach Normalisierung relativer Aufrufe sowie **9/9 direkte Aufrufziele (100 %)**. Die beiden Hilfsroutinen für Zufallszahlen und Bitmasken werden gesondert verglichen. Dies misst keine zufällige Shiny-Quote beim natürlichen Fang.
+
+## GTS-Funktionen im Build
+
+`audit_gts_build.py` vergleicht die 409 im Linker-Map als GTS-Funktionen ausgewiesenen Bereiche mit Overlay 94 der US-Referenz. **409/409 (100 %)** stimmen nach Normalisierung relativer Thumb-Aufrufe und bekannter verschobener Adressen überein. Für **644/644 interne Aufrufe (100 %)** stimmen auch die Zieloffsets. Die 1.473 externen Aufrufe ergeben 296 eindeutige Zielpaare ohne widersprüchliche Zuordnung. Die vollständige Funktion der externen Ziele wurde dabei nicht bewiesen.
+
+Der Aufruf benötigt ROMs, ELF und die Linker-Map desselben Builds. Die Normalisierung behandelt auch Daten in den Funktionsbereichen. Sie liefert keinen vollständigen semantischen Beweis für alle GTS-Pfade.

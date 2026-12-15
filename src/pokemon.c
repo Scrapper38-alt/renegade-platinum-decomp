@@ -265,6 +265,9 @@ static u32 Pokemon_GetExpRateBaseExpAt(enum ExpRate monExpRate, int monLevel);
 static u16 Pokemon_GetNatureStatValue(u8 monNature, u16 monStatValue, u8 statType);
 static u8 BoxPokemon_IsShiny(BoxPokemon *boxMon);
 static inline BOOL Pokemon_InlineIsPersonalityShiny(u32 monOTID, u32 monPersonality);
+
+// The reference retains the original threshold when generating a non-shiny OT ID.
+#define OTID_GENERATION_SHINY_THRESHOLD 8
 static void BuildPokemonSpriteTemplateDP(PokemonSpriteTemplate *spriteTemplate, u16 species, u8 gender, u8 face, u8 shiny, u8 form, u32 personality);
 static u8 LoadPokemonDPSpriteHeight(u16 species, u8 gender, u8 face, u8 form, u32 personality);
 static void BoxPokemon_SetDefaultMoves(BoxPokemon *boxMon);
@@ -417,7 +420,8 @@ static void sub_02073E18(BoxPokemon *boxMon, int monSpecies, int monLevel, int m
     if (monOTIDSource == OTID_NOT_SHINY) {
         do {
             monOTID = (LCRNG_Next() | (LCRNG_Next() << 16));
-        } while (Pokemon_InlineIsPersonalityShiny(monOTID, monPersonality));
+        } while ((((monOTID >> 16) ^ monOTID ^ (monPersonality >> 16) ^ monPersonality) & 0xFFFF)
+                 < OTID_GENERATION_SHINY_THRESHOLD);
     } else if (monOTIDSource != OTID_SET) {
         monOTID = 0;
     }

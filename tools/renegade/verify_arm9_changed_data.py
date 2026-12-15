@@ -4,10 +4,11 @@
 import argparse
 import json
 from pathlib import Path
+import struct
 import subprocess
 
 from audit_arm9_patch_inventory import patch_groups
-from verify_engine_reconstruction import arm9_image
+from verify_engine_reconstruction import arm9_image, thumb_call_targets
 from verify_shiny_thumb import verify as verify_shiny
 
 
@@ -28,6 +29,41 @@ def unique_offset(image, payload):
 
 def covers(group, spans):
     return any(start <= group[0] and group[-1] < end for start, end in spans)
+
+
+def verify_otid_loop(code, address, rng_address):
+    """Check that the OT-ID retry uses XOR < 8 and returns to the RNG draws."""
+    calls = dict(thumb_call_targets(code, address))
+    matches = []
+    for offset in range(0, len(code) - 3, 2):
+        compare, branch = struct.unpack_from("<HH", code, offset)
+        if compare != 0x2808 or branch & 0xff00 != 0xd300:
+            continue
+        displacement = branch & 255
+        if displacement >= 128:
+            displacement -= 256
+        retry = offset + 6 + displacement * 2
+        if calls.get(retry) == rng_address and calls.get(retry + 6) == rng_address:
+            matches.append(offset)
+    if len(matches) != 1:
+        raise ValueError("Missing or ambiguous OT-ID retry threshold")
+    return matches[0]
+
+
+def verify_otid_generation(build_base, build, target_base, target, elf, nm):
+    rows = subprocess.check_output([nm, "-S", str(elf)], text=True).splitlines()
+    def symbol(name):
+        matches = [r.split() for r in rows if r.split()[-1:] == [name]]
+        if len(matches) != 1:
+            raise ValueError(f"Missing or ambiguous symbol {name}")
+        return int(matches[0][0], 16) & ~1
+    address = symbol("sub_02073E18")
+    start = address - build_base
+    target_start = 0x02073e18 - target_base
+    if min(start, target_start) < 0:
+        raise ValueError("OT-ID routine outside ARM9")
+    verify_otid_loop(build[start:start + 0x80], address, symbol("LCRNG_Next"))
+    verify_otid_loop(target[target_start:target_start + 0x80], 0x02073e18, 0x0201d2e8)
 
 
 def verify(clean, target, built, elf, nm):
@@ -65,9 +101,11 @@ def verify(clean, target, built, elf, nm):
             or target_image[0x75e50:0x75e52] != bytes.fromhex("8028")):
         raise ValueError("Unaccounted ARM9 patch groups: " + str([hex(g[0]) for g in remaining]))
     shiny_cases = verify_shiny(target, built, elf, nm)
+    verify_otid_generation(built_base, built_image, target_base, target_image, elf, nm)
     return {"data_symbols": rows, "data_bytes_compared": sum(row["bytes"] for row in rows),
             "patch_groups": len(groups), "data_patch_groups": len(data_groups),
             "shiny_patch_groups": len(remaining), "shiny_xor_cases": shiny_cases,
+            "otid_retry_threshold": 8,
             "unaccounted_patch_groups": 0,
             "scope": "Clean-to-target ARM9 changed groups. Data is matched in full by unique payload. "
                      "This does not establish equivalence of all compiled ARM9 code."}

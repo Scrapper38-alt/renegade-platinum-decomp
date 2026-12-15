@@ -2002,3 +2002,10 @@ Die ROM blieb unverändert. **113 von 115 Werkzeugtests** bestanden, 2 wurden ü
 Die Prüfroutine ordnet zusätzlich den unbekannten Flag-Bereich über `VarsFlags_GetFlagChunk` sowie drei Zustände der Sound- und Kommunikationsverwaltung über jeweils zwei unabhängige Zugriffe zu. Bei diesen Zugriffen werden die PC-relativen Ladebefehle, die vollständigen Instruktionen und die übereinstimmenden Zieladressen des jeweiligen Zustands geprüft.
 
 Im selben transitiven ARM9-Aufrufgraphen sind jetzt **1.157/1.260 Zielpaare (91,83 %)** zugeordnet. 103 bleiben offen. Zuvor waren es 1.137. Diese Zahlen beschreiben den Aufrufgraphen, die ROM blieb unverändert. **117/117 Werkzeugtests** bestanden. Die Gesamtquote der Spielrekonstruktion lässt sich daraus nicht bestimmen.
+
+
+## Korrektur der Besitzer-ID-Erzeugung
+
+Die Referenz verwirft bei `OTID_NOT_SHINY` einen zufälligen Besitzer-ID-Wert nur bei einem XOR-Wert unter 8. Der Build verwendete hier bisher die allgemeine Shiny-Schwelle 128. Der native Pfad verwendet jetzt wie die Referenz 8. Die allgemeine Shiny-Prüfung bleibt bei 128 und damit bei 1/512.
+
+Der ROM-Build lief erfolgreich durch. Der gezielte Thumb-Abgleich bestätigte in beiden ROMs die Schwelle 8 und den Rücksprung zu beiden RNG-Aufrufen. Der neue Build hat SHA-1 `1bc6cbdf15ff6f8f57e705ecead704fb60c26657`. Der gesamte Spielverlauf wurde für diese Änderung nicht erneut ausgeführt. Die bisherigen Laufzeitmessungen beziehen sich auf den vorherigen Build. Eine Gesamtquote von 99 % ist weiterhin nicht nachgewiesen.

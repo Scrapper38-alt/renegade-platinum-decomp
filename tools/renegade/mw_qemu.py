@@ -21,7 +21,8 @@ def main():
     if args[:1] != ["-wrap:sdk"] or len(args) < 2:
         raise SystemExit("expected -wrap:sdk VERSION")
     # Nested subprojects may request SDK include sets. NitroSDK PCH files
-    # require the sp1p2 compiler. Legacy crypto SDK selections only affect
+    # require the sp1p2 compiler. The NitroSystem sp2 selection also uses
+    # a distinct compiler. Legacy crypto SDK selections only affect
     # library headers, so retain the primary compiler for those.
     sdk_args = []
     remaining = []
@@ -40,7 +41,7 @@ def main():
             raise SystemExit("unsupported wrapper option")
         else:
             remaining.append(arg)
-    version = sdk_args[-1] if sdk_args[-1] == "2.0/sp1p2" else sdk_args[0]
+    version = sdk_args[-1] if sdk_args[-1] in ("2.0/sp1p2", "2.0/sp2") else sdk_args[0]
     args = remaining
     config = tools / "share/metroskrew/sdk/ds" / version
     executable = tools / "bin" / (config / f"{tool}.exe.txt").read_text().strip()

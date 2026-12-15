@@ -2492,3 +2492,9 @@ Der Engine-Audit vergleicht nun auch die vollständigen ARM-Routinen für die At
 ## Zuordnung der Emulatorbilder zum Testlauf (2026-12-15)
 
 Der Bildvergleich liest bei vorhandener Laufmetadatei nur die dort aufgeführten Aufnahmen und prüft ihre SHA-256-Prüfsummen. Ältere Aufnahmen im selben Ausgabeordner fließen dadurch nicht mehr versehentlich in den Vergleich ein. Ohne Metadatei bleibt der bisherige Verzeichnisvergleich verfügbar. Drei automatisierte Tests bestehen (100 %). Der erneut geprüfte Startvergleich enthält 16 Aufnahmen, davon sind vier Vollbilder zwischen Build und Referenz identisch. Bericht `.toolchain/tmp/boot-repeat-comparison-verified.json`.
+
+## Vollständiger Neubau und SDK-Auswahl (2026-12-15)
+
+Ein separater Neubau deckte eine abweichende SDK-Compiler-Auswahl im QEMU-Runner auf. Bei einer zusätzlichen Anforderung von `2.0/sp2` verwendet der Runner nun den dazugehörigen Compiler. Zuvor wurde der Compiler von `2.0/sp2p2` verwendet. Nach der Korrektur gelang ein weiterer vollständiger Build aus einem leeren Build-Verzeichnis. Die ROM stimmt mit dem bisherigen Build bytegenau überein. Beide haben SHA-1 `a60d19eba689d4ba2c8336b77c6766eb516d2e9b`.
+
+Die Prüfung bestätigt **1/1 identische Build-Paare (100 %)** für diese Umgebung. Sie bestätigt keine Bytegleichheit mit Renegade Platinum. Der Engine-Audit besteht auch mit dem Neubau **18/18 ausgewählte Kontrollen**. Für die lokale Toolchain waren ein pkg-config-Pfad für die Build-Maschine sowie `BISON_PKGDATADIR` und `M4` erforderlich. Die vollständigen lokalen Build-Protokolle liegen unter `/tmp/renegade-final-setup.log` und `/tmp/renegade-final-build.log`.

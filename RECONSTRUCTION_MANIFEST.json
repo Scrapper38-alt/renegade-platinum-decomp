@@ -6246,6 +6246,17 @@
       "tools/renegade/late_party_roundtrip_inputs.json"
     ]
   },
+  "clean_build_verification": {
+    "date": "2026-12-15",
+    "configuration": "US revision 0 source, Renegade header, Meson cross_qemu.ini",
+    "empty_build_directory": true,
+    "matches_previous_build_byte_for_byte": true,
+    "sha1": "a60d19eba689d4ba2c8336b77c6766eb516d2e9b",
+    "matches_reference_rom_byte_for_byte": false,
+    "sdk_selection_fix": "Use the requested 2.0/sp2 compiler for nested NitroSystem builds",
+    "engine_checks_passed": 18,
+    "engine_checks_total": 18
+  },
   "latest_engine_reconstruction_checks": {
     "date": "2026-12-15",
     "passed": 18,

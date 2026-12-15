@@ -1,5 +1,7 @@
 ## Aktuelle Validierung (2026-12-15)
 
+Der erneute Voll-ROM-Abgleich ordnet alle 16 abweichenden benannten Pfade NARC-Archiven zu. Von 214 gemeinsamen Archiven sind 198 byteidentisch. Bei den übrigen 16 findet der Membervergleich **0 abweichende gültige Zielmember**. Containeraufbau, Padding und ungültige Zieleinträge können abweichen. Die 32 ungültigen Zieleinträge bleiben ausgeschlossen. Beide ROM-Header haben Revision 1. ARM9 und Overlay-Verhalten sind weiterhin nicht vollständig gleichgeprüft.
+
 Vollbuild erfolgreich, SHA-1 `e05812fceb2aa57a10454cbd7670fc2158b7f67e`. Die **6.492/6.492 (100 %)** vergleichbaren geänderten NARC-Member und **215/215 (100 %)** geänderten Script-Member sind byteidentisch. 32 ungültige Zielmember sind ausgeschlossen. Die ausgewählten Engine-Prüfungen bestehen zu **58/58 (100 %)**. ARM9 und Overlays bleiben verschieden. Eine Gesamtquote und vollständige Spielgleichheit sind nicht nachgewiesen.
 
 ## Historischer Stand (2026-12-14)

@@ -27,6 +27,16 @@
     },
     "excluded_invalid_target_narc_entries": 32,
     "missing_target_archives": 0,
+    "container_audit": {
+      "common_narc_archives": 214,
+      "raw_equal_archives": 198,
+      "raw_different_archives": 16,
+      "different_valid_target_members": 0,
+      "all_changed_named_paths_are_narc_archives": true,
+      "header_revision_equal": true,
+      "tool": "tools/renegade/audit_narc_packing.py",
+      "scope": "Valid target members only. Container layout, padding and invalid target entries may differ. ARM9 and overlays require separate verification."
+    },
     "whole_rom": {
       "changed_named_paths": 16,
       "changed_fat_entries": 132,

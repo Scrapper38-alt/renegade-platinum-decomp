@@ -6664,5 +6664,21 @@
     "save_categories_matched": 9,
     "save_categories_compared": 9,
     "rom_changed": false
+  },
+  "latest_stone_evolution_runtime": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "from_species": 133,
+    "to_species": 136,
+    "item": 82,
+    "stone_consumed_both": true,
+    "pokedex_registered_both": true,
+    "save_categories_matched": 9,
+    "save_categories_compared": 9,
+    "block_counter_before": 6,
+    "block_counter_after": 7,
+    "fixture": "tools/renegade/make_stone_evolution_fixture.py",
+    "verifier": "tools/renegade/verify_stone_evolution_saves.py",
+    "rom_changed": false
   }
 }

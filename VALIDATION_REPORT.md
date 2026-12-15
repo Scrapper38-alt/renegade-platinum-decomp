@@ -1979,3 +1979,12 @@ Das Werkzeug `tools/renegade/audit_arm9_patch_inventory.py` erzeugt das Inventar
 Im vorbereiteten Logan-Kampf wurde die Entwicklung von Chelast mit der B-Taste abgebrochen. In **2/2 Läufen (100 %)** blieb Chelast auf Level 18. Der Pokédex erhielt keinen Chelcarain-Eintrag. **9/9 Spielstand-Kategorien (100 %)** stimmen zwischen Build und Referenz überein.
 
 `python3 tools/renegade/make_trainer_test_fixture.py quelle.sav test.sav eingaben.json --cancel-evolution` erzeugt die Testkopie und die Eingaben. Die ROM blieb unverändert. Andere Entwicklungsmethoden bleiben gesondert zu prüfen.
+
+
+## Entwicklung mit Feuerstein (2026-12-15)
+
+Eevee wurde in beiden ROMs mit einem Feuerstein zu Flamara entwickelt. Der Stein wurde verbraucht und Flamara im Pokédex registriert. Nach dem Speichern stimmen **9/9 geprüfte Spielstand-Kategorien (100 %)** überein. Beide Speichervorgänge erhöhten den Blockzähler von 6 auf 7.
+
+Die Testkopie setzt Eevee auf die erste Teamposition und fügt einen Feuerstein hinzu. Der Ablauf prüft die Anwendung aus dem Beutel. Weitere Entwicklungssteine und andere Methoden bleiben gesondert zu prüfen.
+
+`python3 tools/renegade/make_stone_evolution_fixture.py quelle.sav test.sav eingaben.json` erzeugt die lokale Testkopie und Eingaben. `python3 tools/renegade/verify_stone_evolution_saves.py test.sav build.sav referenz.sav` prüft die gespeicherten Ergebnisse. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.

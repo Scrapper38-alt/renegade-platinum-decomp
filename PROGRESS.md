@@ -1,3 +1,11 @@
+## Vollständiger PC-Speichertest (2026-12-15)
+
+Ein vorbereiteter Spielstand nach der Champion-Sequenz wurde mit 540 PC-Einträgen gefüllt. Die Testdaten verwenden 62 unterschiedliche geprüfte Pokémon-Datensätze aus 61 Arten, die sich über die Plätze wiederholen. Die Referenz speicherte den Stand im Spiel. Der Build lud ihn und speicherte erneut.
+
+In beiden Ausgaben blieben **540/540 PC-Plätze (100 %)** erhalten. Zwischen den Ausgaben stimmten **9/9 geprüfte Spielstand-Kategorien (100 %)** überein. Jeweils **4/4 Speicherblöcke** hatten gültige Prüfsummen. Der Test verwendete keine diagnostischen RAM-Schreibzugriffe.
+
+`make_box_stress_fixture.py` erzeugt eine lokale Testkopie aus einem Basisstand und Spender-Spielständen. `late_champion_resave_inputs.json` enthält die Menüeingaben. Die Spiel-ROM blieb unverändert. Die Prozentwerte gelten für diesen Speichertest. Eine Gesamtquote für die Rekonstruktion bleibt unbestimmt.
+
 ## Spielstand-Rundtest nach der Liga (2026-12-15)
 
 Ein lokal vorbereiteter Spielstand nach der Champion-Sequenz wurde mit einem Pokémon in PC-Fach 18, Platz 30 ergänzt. Der Build lud ihn und speicherte über das Spielmenü. Die Referenz lud und speicherte diesen Stand erneut. Anschließend lud und speicherte der Build den Referenzstand.

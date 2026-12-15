@@ -8,6 +8,7 @@ from compare_save_contents import (
 )
 from check_save_blocks import SIGNATURE
 from make_box_save_fixture import make_fixture
+from make_box_stress_fixture import make_fixture as make_stress_fixture
 from make_trainer_test_fixture import (
     evolution_save_inputs, level_turtwig_for_test, near_evolution_turtwig, save_inputs,
 )
@@ -92,6 +93,23 @@ class SaveContentsTests(unittest.TestCase):
         self.assertEqual(inspect_contents(fixture)["pc_boxes"]["2:2"]["species"], 387)
         with self.assertRaises(ValueError):
             make_fixture(fixture, box=2, slot=2)
+
+    def test_full_pc_fixture_preserves_distinct_donor_records(self):
+        normal = bytearray(0x2000)
+        struct.pack_into("<ii", normal, PARTY_OFFSET, 6, 2)
+        struct.pack_into("<I", normal, POKEDEX_OFFSET, 0xbeefcafe)
+        for i, personality in enumerate((0, 1 << 13)):
+            start = PARTY_OFFSET + 8 + i * 0xec
+            normal[start:start + 0xec] = make_box(personality) + crypt_words(bytes(0x64), personality)
+        empty_box = bytes(8) + crypt_words(bytes(128), 0)
+        data = make_block(normal, 0, 1) + make_block(bytes(4) + empty_box * 540, 1, 1)
+        result, count = make_stress_fixture(data, [data])
+        self.assertEqual(count, 2)
+        self.assertEqual(inspect_contents(data)["pc_boxes"], {})
+        boxes = inspect_contents(result)["pc_boxes"]
+        self.assertEqual(len(boxes), 540)
+        self.assertEqual(boxes["18:30"]["personality"], 1 << 13)
+        self.assertEqual(boxes["1:1"]["personality"], 0)
 
     def test_trainer_fixture_levels_turtwig_and_preserves_moves(self):
         mon = make_box(14 << 13) + crypt_words(bytes(0x64), 14 << 13)

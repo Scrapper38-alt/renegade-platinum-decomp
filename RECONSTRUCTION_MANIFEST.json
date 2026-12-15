@@ -2,6 +2,17 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "full_pc_save_roundtrip": {
+      "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
+      "pc_slots_preserved": 540,
+      "pc_slots_tested": 540,
+      "distinct_donor_records": 62,
+      "donor_species": 61,
+      "matching_categories": 9,
+      "total_categories": 9,
+      "scope": "Prepared full PC fixture, reference save then build reload and resave. Donor records repeat to fill all slots.",
+      "tool": "tools/renegade/make_box_stress_fixture.py"
+    },
     "late_save_roundtrip": {
       "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
       "core": "melonDS DS 1.4.0",

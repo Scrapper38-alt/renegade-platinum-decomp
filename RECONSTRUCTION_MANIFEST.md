@@ -1750,8 +1750,17 @@ Die Testkopien beginnen vor dem jeweiligen Arenaleiter. Roarks Chelast war auf L
 
 Die Einzelkämpfe gegen Aaron, Bertha, Flint, Lucian und Cynthia wurden in beiden ROMs mit vorbereiteten Spielständen gewonnen. **5/5 geprüfte Siege (100 %)** setzten jeweils das entsprechende Besiegt-Flag. Für Aaron, Bertha, Flint und Lucian stimmen **9/9 Spielstand-Kategorien** überein.
 
-Bei Cynthia stimmen **7/9 Kategorien (77,78 %)** vollständig überein. Alle Flags stimmen überein. Im Team unterscheidet sich der verbleibende AP-Wert der Testattacke. Eine gespeicherte Variable unterscheidet sich ebenfalls. Die Ursache der Variablendifferenz ist offen. Beide Versionen erreichten die Hall-of-Fame-/Abspann-Sequenz.
+Bei Cynthia stimmen **7/9 Kategorien (77,78 %)** vollständig überein. Alle Flags stimmen überein. Im Team hat die Testattacke im Build 91 AP und in der Referenz 89 AP. Die Variable `VAR_TOTAL_TURNS_LAST_BATTLE` (Index 77) enthält 7 im Build und 9 in der Referenz. Sie wird aus der Kampfrundenzahl plus eins gebildet. Die Ursache der unterschiedlichen Kampfdauer ist offen. Beide Versionen erreichten die Hall-of-Fame-/Abspann-Sequenz.
 
 Die Testkopien verwenden ein künstlich verstärktes Chelast und erhöhte AP. Sie starten in den jeweiligen Räumen und prüfen einzelne Kämpfe. Ein durchgehender Ligadurchlauf, natürliche Teamzusammenstellungen und die Rückkehr nach dem Abspann wurden hier nicht geprüft.
 
 `python3 tools/renegade/make_league_test_fixture.py LEADER quelle.sav test.sav eingaben.json` erzeugt die Testkopie. `python3 tools/renegade/verify_league_saves.py LEADER build.sav referenz.sav` prüft die Siegflags und listet abweichende Kategorien auf. Die ROM blieb unverändert. Die Gesamtumsetzungsquote bleibt offen.
+
+
+## Ho-Oh am verlorenen Turm (2026-12-15)
+
+Mit vorbereiteten Spielständen wurde das Portal im fünften Stock des verlorenen Turms in beiden ROMs geprüft. Ohne Rainbow Wing startete kein Kampf. Mit Rainbow Wing startete Ho-Oh auf Level 70. Nach einem K. o. blieb das Portal für einen weiteren Versuch vorhanden. Beim Fang mit dem Meisterball verschwand es in beiden Versionen. Das Rainbow Wing blieb im Beutel und Ho-Oh wurde im Team und im Pokédex gespeichert.
+
+Nach dem Fang stimmen **9/9 geprüfte Spielstand-Kategorien (100 %)** überein. Die Tests verwenden künstlich erhöhte Statuswerte und einen vorbereiteten Standort. Der natürliche Weg zum Portal und alle weiteren Voraussetzungen wurden in diesem Lauf nicht vollständig durchgespielt.
+
+`python3 tools/renegade/make_hooh_test_fixture.py quelle.sav test.sav eingaben.json --capture` erzeugt die lokale Testkopie und die Eingaben für den Fang. Ohne `--capture` wird der Ablauf für den Nichtfang-Test erzeugt. `--without-wing` erstellt eine Kopie ohne Rainbow Wing. `python3 tools/renegade/verify_hooh_saves.py build.sav referenz.sav` prüft die gespeicherten Fangfolgen und vergleicht die Kategorien. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.

@@ -6571,6 +6571,32 @@
     ],
     "all_defeat_flags_match": true,
     "natural_league_run": false,
+    "rom_changed": false,
+    "cynthia_variable_difference": {
+      "index": 77,
+      "name": "VAR_TOTAL_TURNS_LAST_BATTLE",
+      "build": 7,
+      "reference": 9,
+      "cause_verified": false
+    },
+    "cynthia_test_move_pp": {
+      "build": 91,
+      "reference": 89
+    }
+  },
+  "latest_hooh_runtime": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "without_wing_no_battle_both": true,
+    "with_wing_level_70_both": true,
+    "portal_retained_after_ko_both": true,
+    "capture_both": true,
+    "portal_hidden_after_capture_both": true,
+    "wing_retained_both": true,
+    "master_ball_used_both": true,
+    "save_categories_matched": 9,
+    "save_categories_compared": 9,
+    "natural_playthrough": false,
     "rom_changed": false
   }
 }

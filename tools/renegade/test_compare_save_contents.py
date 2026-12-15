@@ -1,0 +1,76 @@
+import binascii
+import struct
+import unittest
+
+from compare_save_contents import (
+    BLOCK_POSITIONS, crypt_words, decode_box_mon, decode_party_mon,
+    inspect_contents, newer_counter,
+)
+from check_save_blocks import SIGNATURE
+
+
+def make_box(personality):
+    blocks = [bytearray(32) for _ in range(4)]
+    struct.pack_into("<HHII", blocks[0], 0, 387, 17, 123, 456)
+    blocks[0][13] = 65
+    struct.pack_into("<4H", blocks[1], 0, 33, 110, 71, 0)
+    blocks[1][8:12] = bytes([35, 40, 25, 0])
+    physical = [None] * 4
+    for block, position in zip(blocks, BLOCK_POSITIONS[((personality >> 13) & 31) % 24]):
+        physical[position] = block
+    plain = b"".join(physical)
+    checksum = sum(word for (word,) in struct.iter_unpack("<H", plain)) & 0xffff
+    return struct.pack("<IHH", personality, 0, checksum) + crypt_words(plain, checksum)
+
+
+def make_block(body, block_id, counter):
+    footer = bytearray(20)
+    struct.pack_into("<III", footer, 0, counter, counter, len(body) + 20)
+    footer[12:16] = SIGNATURE
+    footer[16] = block_id
+    struct.pack_into("<H", footer, 18, binascii.crc_hqx(body, 0xffff))
+    return body + footer
+
+
+class SaveContentsTests(unittest.TestCase):
+    def test_all_block_orders_and_party_decryption(self):
+        for order in range(32):
+            personality = order << 13
+            box = make_box(personality)
+            party = bytearray(0x64)
+            party[4] = 7
+            struct.pack_into("<HH", party, 6, 25, 30)
+            mon = decode_party_mon(box + crypt_words(party, personality))
+            self.assertEqual((mon["species"], mon["held_item"], mon["moves"]),
+                             (387, 17, [33, 110, 71, 0]))
+            self.assertEqual((mon["level"], mon["hp"], mon["max_hp"]), (7, 25, 30))
+
+    def test_bad_checksum_and_decrypted_flag_rejected(self):
+        box = bytearray(make_box(0))
+        box[8] ^= 1
+        with self.assertRaises(ValueError):
+            decode_box_mon(box)
+        box = bytearray(make_box(0))
+        box[4] = 2
+        with self.assertRaises(ValueError):
+            decode_box_mon(box)
+
+    def test_counter_wrap(self):
+        self.assertTrue(newer_counter(0, 0xffffffff))
+        self.assertFalse(newer_counter(0xffffffff, 0))
+        self.assertTrue(newer_counter(8, 7))
+
+    def test_box_slots_are_checked(self):
+        normal = bytearray(0x2000)
+        struct.pack_into("<ii", normal, 0x98, 6, 0)
+        empty_box = bytes(8) + crypt_words(bytes(128), 0)
+        boxes = bytearray(bytes(4) + empty_box * 540)
+        boxes[4 + 31 * 0x88:4 + 32 * 0x88] = make_box(0)
+        data = make_block(normal, 0, 1) + make_block(boxes, 1, 1)
+        contents = inspect_contents(data)
+        self.assertEqual(contents["pc_boxes"]["2:2"]["species"], 387)
+        self.assertEqual(len(contents["pc_boxes"]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

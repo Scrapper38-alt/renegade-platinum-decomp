@@ -1831,3 +1831,15 @@ Der Build mit der korrigierten Trainer-Flag-Berechnung wurde zusätzlich in melo
 Die Referenz prüft vor der Erfolgsrückgabe die von `TrainerInfo_BadgeCount` ermittelte Ordenzahl auf einen negativen Wert. Die Routine zählt die gesetzten Bits eines Bytes und liefert damit 0 bis 8. Der Audit prüft jetzt den direkten Aufruf, die anschließende Verzweigung und alle 26 Byte der Zählroutine. Der Build gibt in der rekonstruierten Gehorsamsroutine ebenfalls Erfolg zurück.
 
 **51/51 ausgewählte Engine-Kontrollen (100 %)** und **13/13 Werkzeugtests** bestehen. Die ROM bleibt bei SHA-1 `e05812fceb2aa57a10454cbd7670fc2158b7f67e`. Diese Prüfung deckt den statischen Gehorsamspfad ab. Ein Kampf mit einem getauschten Pokémon wurde hier nicht ausgeführt. Eine Gesamtumsetzungsquote lässt sich daraus nicht ableiten.
+
+## Inhalt der Spielstände in beide Richtungen (2026-12-15)
+
+`tools/renegade/compare_save_contents.py` liest gültige US-Platinum-Speicherblöcke und wählt die neueren Kopien aus. Es entschlüsselt die Team- und PC-Pokémon, prüft deren Prüfsummen und vergleicht die entschlüsselten Daten. Dazu kommen Beuteltaschen, registrierter Gegenstand, Variablen und Flags.
+
+Beim zuvor in Zweiblatt ausgeführten Hin- und Rückladen stimmen jeweils **6/6 geprüfte Kategorien (100 %)** überein. Das Team enthält ein Chelast und der Beutel fünf Einträge. Alle 540 PC-Plätze waren leer. Die Belegung wurde zusätzlich mit synthetischen Testdaten geprüft. Die Prüfung umfasst keine Pokédex-Daten, Boxnamen, Spielereinstellungen oder Spielerposition. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht bestimmbar.
+
+Aufruf mit zwei lokalen Rohspielständen
+
+`python3 tools/renegade/compare_save_contents.py erster.sav zweiter.sav`
+
+**17/17 Werkzeugtests** bestehen. Die verwendeten Spielstände bleiben außerhalb von Git.

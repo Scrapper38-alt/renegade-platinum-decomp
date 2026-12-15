@@ -10,7 +10,7 @@ import subprocess
 from audit_changed_overlays import TYPE_COLUMNS, TYPE_POINTERS, audit
 from audit_engine_patches import read_overlays
 from verify_engine_reconstruction import (
-    normalize_thumb_calls, pokedex_type_animations, table_pointer_offsets, thumb_call_targets,
+    arm9_image, normalize_thumb_calls, pokedex_type_animations, table_pointer_offsets, thumb_call_targets,
     thumb_literal_load,
 )
 
@@ -52,6 +52,36 @@ def verify(clean_path, target_path, build_path, elf, nm):
         require([column for _, column in pointers] == expected_columns, label + " chart pointers")
     require([offset for offset, _ in table_pointer_offsets(target[16][3], target_chart)]
             == list(TYPE_POINTERS), "target pointer sites")
+    # Compare the actual damage-type multiplier routine, including its division
+    # implementation, after resolving the relocated chart and BLX targets.
+    type_address, type_code = symbol(16, "BattleSystem_TypeMatchupMultiplier")
+    target_type_offset = TYPE_POINTERS[-1] - 0x48
+    target_type_address = target[16][0] + target_type_offset
+    target_type = target[16][3][target_type_offset:target_type_offset + len(type_code)]
+    require(len(type_code) == 0x4c and thumb_literal_load(type_code, 2) == (4, chart_address)
+            and thumb_literal_load(target_type, 2) == (4, target_chart), "type multiplier chart")
+    require(normalize_thumb_calls(type_code[:0x48]) == normalize_thumb_calls(target_type[:0x48]),
+            "type multiplier instructions")
+    type_calls = dict(thumb_call_targets(type_code[:0x48], type_address))
+    target_type_calls = dict(thumb_call_targets(target_type[:0x48], target_type_address))
+    require(type_calls.keys() == target_type_calls.keys() == {0x20, 0x34}
+            and len(set(type_calls.values())) == len(set(target_type_calls.values())) == 1,
+            "type multiplier division calls")
+    division = next(iter(type_calls.values()))
+    target_division = next(iter(target_type_calls.values()))
+    def assembly_symbol(name):
+        rows = [r.split() for r in symbols.splitlines() if r.split()[-1:] == [name]]
+        require(len(rows) == 1, "assembly symbol " + name)
+        return int(rows[0][0], 16)
+    require(division == assembly_symbol("_s32_div_f"), "type multiplier division entry")
+    division_size = assembly_symbol("_drdiv") - division
+    build_base, build_arm9 = arm9_image(build_path)
+    target_base, target_arm9 = arm9_image(target_path)
+    a, b = division - build_base, target_division - target_base
+    require(division_size > 0 and a >= 0 and b >= 0
+            and a + division_size <= len(build_arm9) and b + division_size <= len(target_arm9)
+            and build_arm9[a:a + division_size] == target_arm9[b:b + division_size],
+            "type multiplier division implementation")
     obedience = symbol(16, "BattleControllerPlayer_CheckObedience")[1]
     target_obedience = target[16][3][0x12ffc:0x12ffc + len(obedience)]
     require(len(obedience) == 796 and normalize_thumb_calls(obedience) == normalize_thumb_calls(target_obedience)
@@ -152,6 +182,7 @@ def verify(clean_path, target_path, build_path, elf, nm):
     return {"changed_overlays": len(inventory["changed_payloads"]),
             "unchanged_overlay_payloads": inventory["unchanged_payloads"],
             "fairy_palette_bytes": len(palette), "type_chart_bytes": len(chart),
+            "type_multiplier_bytes": len(type_code), "type_multiplier_division_bytes": division_size,
             "type_chart_pointer_sites_per_rom": len(TYPE_POINTERS), "pokedex_types": 18,
             "intro_species_arguments": 2, "gts_requirements_bytes": len(gts),
             "gts_requirements_call_targets": len(expected_calls),

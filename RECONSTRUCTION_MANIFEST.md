@@ -1,3 +1,7 @@
+## Typenwirkung im Kampf (2026-12-15)
+
+Der Overlay-Prüfer vergleicht `BattleSystem_TypeMatchupMultiplier` über **76/76 Byte (100 %)** nach Aufrufnormalisierung. Die Tabellenadresse verweist auf die bereits verglichenen 990 Byte der Typentabelle. Die beiden Divisionsaufrufe führen jeweils zur gleichen Routine. Deren **1.008/1.008 Byte (100 %)** stimmen direkt überein. Damit sind die Befehle und ihre für diese Berechnung verwendeten Daten zugeordnet. Andere Kampfroutinen und die vollständige Kampfausführung bleiben offen. Der ROM-Build blieb unverändert.
+
 ## Gespeicherte Bildschirmfarbe (2026-12-15)
 
 Zwei Helligkeitsfunktionen laden dieselbe Zustandsbasis und greifen über Offset 16 auf das Farbfeld zu. Lese- und Schreibbefehle stimmen in beiden ROMs überein. Nur die belegte Adresse und das Farbfeld werden zugeordnet.

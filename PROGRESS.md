@@ -2387,3 +2387,9 @@ Prüfwerkzeuge und Eingabefolgen liegen unter `tools/renegade`. Berichte liegen 
 Der Build erreichte die Starterauswahl und den ersten Rivalenkampf. Ein nach dem Kampf gespeicherter Spielstand wurde in der Referenz geladen. Das Teamfenster zeigte Turtwig auf Level 6 mit 22/22 KP. Weitere Speicherbereiche und die Gegenrichtung für diesen Spielstand bleiben ungeprüft.
 
 Der neue Overlay-Audit bestätigt drei Gruppen bekannter Referenzstellen. Der Vergleich erfasst zusätzlich Overlay 94 der GTS-Anwendung. Die semantische Prüfung der übrigen Engine-Unterschiede und die Laufzeitprüfungen späterer Spielabschnitte stehen aus. Die **100 %** beziehen sich weiterhin auf 53.269 von 53.269 gültigen NARC-Membern.
+
+## Pokémon-Icon-Paletten im ARM9
+
+86 Artendateien enthalten nun die Palettenindizes der Referenz. Die vorhandene Generierung erzeugt daraus die native Tabelle `sPokemonIconPaletteIndex`. Der Vollbuild unter QEMU gelang mit SHA-1 `4ef20a928c05e9141884f1568ec2e8fb23dc9919`.
+
+`verify_icon_palettes.py` bestätigt **540/540 Tabellenbytes (100,00 %)** einschließlich der Formeinträge und Ausrichtung. Der erneute NARC-Audit bestätigt **53.269/53.269 gültige Member (100,00 %)** in 214 Archiven. 32 ungültige Zielindizes bleiben ausgeschlossen. Eine Gesamtquote für die ROM und die Engine lässt sich daraus nicht ableiten.

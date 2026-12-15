@@ -1652,3 +1652,9 @@ Der Vergleich mit der sauberen US-ROM findet rohe Unterschiede in den Overlays 1
 Im Build wurden über die regulären Eingaben die Rivalenszene in Zweiblattdorf, die Rückkehr zur Mutter, die Szene im Rivalenhaus, die Starterauswahl und der erste Rivalenkampf ausgeführt. Turtwig wurde gewählt. Nach dem Kampf wurde im Haus gespeichert. Die Referenz konnte diesen Build-Spielstand laden und zeigte Turtwig auf Level 6 mit 22/22 KP im Team an. Ein anschließendes Speichern in der Referenz und erneutes Laden im Build wurde für diesen Spielstand noch nicht bestätigt.
 
 `run_libretro.py` unterstützt mit `--watch name=0xadresse,offset,...` das Lesen von 32-Bit-Werten über Zeigerketten im DS-Hauptspeicher. Die Werte hängen vom jeweiligen Build ab. `--state-in` und `--state-out` ermöglichen kurze Testabschnitte mit demselben ROM und Libretro-Kern. Solche Emulatorzustände ersetzen keine portablen Spielstände.
+
+## Pokémon-Icon-Paletten im ARM9
+
+86 Artendateien enthalten nun die Palettenindizes der Referenz. Die vorhandene Generierung erzeugt daraus die native Tabelle `sPokemonIconPaletteIndex`. Der Vollbuild unter QEMU gelang mit SHA-1 `4ef20a928c05e9141884f1568ec2e8fb23dc9919`.
+
+`verify_icon_palettes.py` bestätigt **540/540 Tabellenbytes (100,00 %)** einschließlich der Formeinträge und Ausrichtung. Der erneute NARC-Audit bestätigt **53.269/53.269 gültige Member (100,00 %)** in 214 Archiven. 32 ungültige Zielindizes bleiben ausgeschlossen. Eine Gesamtquote für die ROM und die Engine lässt sich daraus nicht ableiten.

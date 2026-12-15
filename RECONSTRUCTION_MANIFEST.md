@@ -1482,3 +1482,9 @@ Der Vollbuild und die frühe Laufzeitprüfung gelangen. Die vollständige NARC-P
 `tools/renegade/audit_engine_patches.py` inventarisiert die Unterschiede der rohen Overlays zwischen sauberer ROM und Referenz. Die Gehorsamsinstruktion in Overlay 16, zehn Zeiger auf die Typentabelle und zwei Evoli-Literale in Overlay 73 wurden geprüft. Overlay 94 enthält zusätzlich Änderungen der GTS-Anwendung. Die Levelanzeige ist im Quellcode angepasst. Eine vollständige semantische Prüfung dieses Overlays steht aus.
 
 Der erste Rivalenkampf wurde im Build ausgeführt. Ein danach gespeicherter Build-Spielstand ließ sich in der Referenz mit Turtwig im Team öffnen. Der Testumfang ist in `VALIDATION_REPORT.md` beschrieben.
+
+## Pokémon-Icon-Paletten im ARM9
+
+86 Artendateien enthalten nun die Palettenindizes der Referenz. Die vorhandene Generierung erzeugt daraus die native Tabelle `sPokemonIconPaletteIndex`. Der Vollbuild unter QEMU gelang mit SHA-1 `4ef20a928c05e9141884f1568ec2e8fb23dc9919`.
+
+`verify_icon_palettes.py` bestätigt **540/540 Tabellenbytes (100,00 %)** einschließlich der Formeinträge und Ausrichtung. Der erneute NARC-Audit bestätigt **53.269/53.269 gültige Member (100,00 %)** in 214 Archiven. 32 ungültige Zielindizes bleiben ausgeschlossen. Eine Gesamtquote für die ROM und die Engine lässt sich daraus nicht ableiten.

@@ -34,14 +34,14 @@
     "current_build": {
       "revision": "US Rev 0 source, target header revision 1",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "c89a346879ec110709f78cc4b86f9d69aba19cea",
+      "sha1": "4ef20a928c05e9141884f1568ec2e8fb23dc9919",
       "build": "Full ROM build succeeded using the Metrowerks SDK under QEMU."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
     "status": "all_valid_narc_members_and_map_headers_exact; early_emulator_and_save_smoke_tests_passed; full_runtime_validation_pending",
-    "source": "Battle type chart, intro Eevee, move palette, GTS window and ROM header",
+    "source": "Native species icon palette indices, battle type chart, intro Eevee, move palette, GTS window and ROM header",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
     "build_result": "Full ROM build succeeded under QEMU. Early boot and bidirectional early-save loading tested in melonDS DS.",
     "latest_measured_payload_identity": {
@@ -52,15 +52,18 @@
       "invalid_target_entries_excluded": 32,
       "matching_map_headers": 596,
       "type_chart_entries": 330,
-      "note": "Scoped NARC payload identity and map header checks only. Overall completion and whole-ROM equivalence remain unmeasured."
+      "note": "Scoped NARC payload identity and map header checks only. Overall completion and whole-ROM equivalence remain unmeasured.",
+      "icon_palette_entries": 540
     },
     "audits": [
       ".toolchain/tmp/all-narcs-header.json",
       ".toolchain/tmp/map-headers-header.json",
-      ".toolchain/tmp/target-vs-current-header.json"
+      ".toolchain/tmp/target-vs-current-header.json",
+      ".toolchain/tmp/all-narcs-icon-palettes.json",
+      ".toolchain/tmp/icon-palette-audit.json"
     ],
-    "last_successful_full_rom_sha1": "c89a346879ec110709f78cc4b86f9d69aba19cea",
-    "full_rom_sha1_current_source": "c89a346879ec110709f78cc4b86f9d69aba19cea",
+    "last_successful_full_rom_sha1": "4ef20a928c05e9141884f1568ec2e8fb23dc9919",
+    "full_rom_sha1_current_source": "4ef20a928c05e9141884f1568ec2e8fb23dc9919",
     "full_rom_rebuild_blocker": null
   },
   "categories": [

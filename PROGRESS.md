@@ -1,3 +1,9 @@
+## Grafik-Ebenen im Aufrufgraphen (2026-12-15)
+
+Die Registerzustände beider Grafik-Engines sind über unabhängige Schreib- und Umschaltfunktionen zugeordnet. Engine A verwendet dabei die Basis von Engine B mit vier Byte Versatz. Die geprüften Zugriffe stimmen in beiden ROMs überein.
+
+Der Speichergraph ordnet **465/557 Zielpaare (83,48 %)** zu, 92 bleiben offen. Der Begegnungsgraph ordnet **552/648 (85,19 %)** zu, 96 bleiben offen. 15 Werkzeugtests bestanden. Die Quoten beschreiben die erreichten Aufrufgraphen. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Fehleranzeige und erweiterte Aufrufgraphen (2026-12-15)
 
 Der Fehlerdialog stimmt über **604/604 Codebytes (100 %)** nach Aufrufnormalisierung und Prüfung der Datenreferenzen überein. Das gilt auch für die referenzierten VBlank- und DMA-Routinen. Der vier Byte große Laufzeit-Lock wird über seine Lade- und Schreibzugriffe zugeordnet.

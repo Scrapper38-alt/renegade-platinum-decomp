@@ -349,6 +349,23 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
         build_arm9, target_arm9, symbols, mappings, "sCommunicationSystem", 4,
         (("CommSys_IsInitialized", 0x02035e38, 32),
          ("CommSys_CurNetId", 0x0203608c, 64)), state_offset=8)
+    layers_b, layers_b_evidence = verify_literal_state(
+        build_arm9, target_arm9, symbols, mappings, "sEngineBLayers", 4,
+        (("GXLayers_DisableEngineBLayers", 0x0201ff68, 8),
+         ("GXLayers_EngineBToggleLayers", 0x0201ff74, 0x30)))
+    # The A accessor uses the adjacent B variable as its literal base.
+    layer_a_symbols = [(a, s) for a, s, n in symbols if n == "sEngineALayers"]
+    disable_a = [(a, s) for a, s, n in symbols if n == "GXLayers_DisableEngineALayers"]
+    if len(layer_a_symbols) != 1 or layer_a_symbols[0] != (layers_b[0] + 4, 4) or len(disable_a) != 1:
+        raise ValueError("Unexpected graphics layer state layout")
+    for (base, image), address, pointer in ((build_arm9, disable_a[0][0], layers_b[0]),
+                                           (target_arm9, 0x0201ff00, layers_b[1])):
+        code = image[address - base:address - base + 12]
+        if code[:8] != bytes.fromhex("0148002141607047") or thumb_literal_load(code, 0) != (0, pointer):
+            raise ValueError("Unexpected graphics layer A store")
+    layers_a = (layers_b[0] + 4, layers_b[1] + 4)
+    layers_a_evidence = {"build_state": hex(layers_a[0]), "target_state": hex(layers_a[1]),
+                         "reference_kind": "adjacent base plus four, verified store"}
     anchors = {comm_system[0] - 8: (comm_system[1] - 8, "CommSys BSS base"),
                build_rng["rng"]: (target_rng["rng"], "sLCRNGState"),
                build_rng["rng"] - 4: (target_rng["rng"] - 4, "LCRNG state base")}
@@ -361,6 +378,8 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
                                        (comm[0], comm[1], 4, "sCommMan"),
                                        (commands[0], commands[1], 4, "sFreeList"),
                                        (save[0], save[1], 4, "sSaveDataPtr"),
+                                       (layers_a[0], layers_a[1], 4, "sEngineALayers"),
+                                       (layers_b[0], layers_b[1], 4, "sEngineBLayers"),
                                        (comm_system[0], comm_system[1], 4, "sCommunicationSystem")):
         for offset in range(size):
             label = name if offset == 0 else f"{name}+{offset:#x}"
@@ -389,7 +408,8 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
     return anchors, {"heap": heap_evidence, "rtc": rtc_evidence, "unknown_flags": unknown_evidence,
                      "sound_archive_current": sound_evidence, "communication": comm_evidence,
                      "sound_command_list": command_evidence, "save_data": save_evidence,
-                     "communication_system": comm_system_evidence, "error_printer_lock": printer_evidence}
+                     "communication_system": comm_system_evidence, "error_printer_lock": printer_evidence,
+                     "graphics_layers_a": layers_a_evidence, "graphics_layers_b": layers_b_evidence}
 
 
 def compare_external_arm9(build_arm9, target_arm9, symbols, external):

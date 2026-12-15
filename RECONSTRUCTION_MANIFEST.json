@@ -2,6 +2,24 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "direct_rom_audit": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "common_narcs": 214,
+      "matching_members": 53301,
+      "target_valid_members": 53301,
+      "members_beyond_declared_image": 32,
+      "invalid_target_entries_within_file": 0,
+      "missing_file_ids": 0,
+      "path_mismatches": 0,
+      "non_narc_differences": 0,
+      "raw_overlay_differences": 116,
+      "raw_arm9_equal": false,
+      "raw_arm7_equal": true,
+      "header_revision_both": 1,
+      "full_engine_equivalence_verified": false,
+      "rom_changed": false,
+      "tool": "tools/renegade/audit_rom_equivalence.py"
+    },
     "roark_traded_runtime": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "leader": "roark",

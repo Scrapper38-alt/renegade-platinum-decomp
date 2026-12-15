@@ -1,3 +1,11 @@
+## Direkter ROM-Vergleich (2026-12-16)
+
+Der Vergleich liest beide ROMs direkt. **53.301/53.301 gültige NARC-Mitglieder (100 %)** stimmen in 214 Archiven überein. 32 Mitglieder liegen außerhalb der deklarierten GMIF-Größe und innerhalb der tatsächlichen Datei. Sie sind in dieser Quote enthalten. Es gibt keine fehlenden FAT-IDs, keine abweichenden Pfadzuordnungen und keine abweichenden sonstigen Nicht-NARC-Dateien.
+
+ARM7 stimmt bytegenau überein. ARM9 und 116/122 Overlay-Dateien unterscheiden sich roh. Die Overlay-Metadaten enthalten unter anderem unterschiedliche Ladeadressen. Der Rohvergleich weist diese Unterschiede aus und bewertet sie nicht als Spielmechanikfehler. Beide Header melden Revision 1, unabhängig vom Dateinamen der Referenz.
+
+`audit_rom_equivalence.py BUILD_ROM REFERENZ_ROM --output bericht.json` erstellt den Bericht und liefert bei ungeklärten Binärunterschieden einen Fehlerstatus. Der aktuelle Lauf liefert deshalb Status 1. Engine-Äquivalenz und vollständige Laufzeit bleiben offen. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Gehorsam eines fremden Pokémon bei Roark (2026-12-16)
 
 Ein vorbereiteter Spielstand enthält ein Chelast auf Level 60 mit abweichender Besitzer-ID und ohne Orden. Build und Referenz gewannen den Roark-Kampf in jeweils 36.000 Frames und erhielten den Kohle-Orden, 99× TM76 und das Vergabe-Flag. **8/9 Kategorien stimmen direkt überein**. Nach gesonderter Ausweisung der drei Zufallsvariablen stimmen **9/9 Kategorien** im geprüften Umfang überein. Beide Spielstände haben gültige Prüfsummen.

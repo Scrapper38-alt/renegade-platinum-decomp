@@ -2173,14 +2173,11 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 
 ## Route 209: Spiritomb-Kampf an das Zielverhalten angepasst (2026-12-15)
 
-- Spiritomb startet nun mit `StartLegendaryBattle` auf Level 27; das lokale Ereignisflag wird wie im Ziel vor der Siegesprüfung gelöscht. Script-Member 441 bleibt teilweise abweichend: Ziel 1.368 Byte, Build 1.276 Byte, 1.093 abweichende Bytes; die Einstiegsoffsets stimmen noch nicht.
-- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `30959a5acd69b35dc548cc366a3db5c8dee75b26`. Exakte geänderte Scripts bleiben **173/215 (80,47 %)**. Vergleichbare geänderte NARC-Member: **6.450/6.492 (99,35 %)**.
-- Gesamt-ROM bleibt verschieden: 20 benannte Pfade/304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden; Referenz US Rev 1, Build US Rev 0. Laufzeit- und Speicherstandtests offen.
-- Audits: `.toolchain/tmp/script-audit-route209-v1.json`, `.toolchain/tmp/narc-coverage-route209-partial.json`, `.toolchain/tmp/current-vs-renegade-route209-partial.json`.
+- Der Zielbytecode zeigt `StartWildBattle SPECIES_SPIRITOMB, 30`; die frühere Level-27-Annahme gehörte zur Honigbaum-Begegnung und wurde verworfen. Member 441 hat jetzt alle 13 Ziel-Einstiegsoffsets, ist aber noch verschieden (1.504 Buildbytes/1.368 Zielbytes, 650 Differenzen).
+- Vollbuild SHA-1 `0baf826bac9f63bb134cd4afb2730d5ff5f40020`. Byteidentität der geänderten Inhalte: **173/215 Scripts (80,47 %)** und **6.450/6.492 vergleichbare NARC-Member (99,35 %)**. Gesamt-ROM nicht byteidentisch; Laufzeit- und Speicherstandtests offen. Audit: `.toolchain/tmp/script-audit-route209-final.json`.
 
-## Route 209: NPC-Zuordnung und Honigbaum-Script rekonstruiert (2026-12-15)
+## Route 209: NPC-, Honigbaum-, Mew- und Spiritomb-Abläufe (2026-12-15)
 
-- Der NPC am blockierten Mansion-Zugang zeigt jetzt den Ziel-Anglerhinweis. Der Honigbaum-Hintergrundevent nutzt wieder seinen eigenen Kampfablauf; Pokémon-Auswahl liegt in einem Rücksprung-Helper. Species-Verteilung, Level 27, Eventflag und Spiritomb-Level 27 sind mit Zielbytecode abgeglichen. Der Honey-Tree-Validator prüft die Quellroutinen nun einzeln statt über den restlichen Dateitext.
-- Script-Member 441: alle 13 Einstiegsoffsets stimmen mit dem Ziel überein; Member bleibt verschieden (1.296 Buildbytes, 1.368 Zielbytes, 697 abweichende Bytes). Das Route-209-Zone-Event-Member 342 ist byteidentisch.
-- Vollbuild erfolgreich; SHA-1 `81546841971c9bfb84998b5b9e7f5a55976acf1b`. Geänderte Script-Member byteidentisch: **173/215 (80,47 %)**; vergleichbare geänderte NARC-Member: **6.450/6.492 (99,35 %)**. Diese Bytequoten sind keine Gesamtumsetzungsquote; die ROM ist nicht byteidentisch. Ziel Rev 1, Build Rev 0; 20 benannte Pfade/304 FAT-Einträge weichen ab. Laufzeit- und Speicherstandtests offen.
-- Verifikation: `python3 tools/renegade/verify_honey_trees.py ../reference-material/rom-diff/target-filesystem` meldet **20/20**; Auditdateien: `.toolchain/tmp/script-audit-route209-v7.json`, `.toolchain/tmp/narc-coverage-route209-reordered.json`, `.toolchain/tmp/current-vs-renegade-route209-reordered.json`.
+- Der Mansion-Blockadepolizist zeigt die Zielmeldung aus Textbankeintrag 21. Der Honigbaum nutzt seinen eigenen BG-Event-Kampfeintrag, die Zielverteilung auf Level 27 und die lokale Flaglöschung. Spiritomb startet als normaler Level-30-Wildkampf. Die Buneary/Mew-Sequenz enthält jetzt Ziel-Cry-Wartepunkte, Bewegungen, Objekt-Neupositionierung und weiße Fades.
+- Script-Member 441: alle 13 Einstiegsoffsets stimmen; noch 650 Byteunterschiede (1.504 Buildbyte/1.368 Zielbyte). Eventmember 342 ist byteidentisch. Vollbuild SHA-1 `0baf826bac9f63bb134cd4afb2730d5ff5f40020`.
+- Der Verifier meldet **20/20** Honigbaumtabellen und Trigger; geänderte Scripts **173/215 (80,47 %)** und vergleichbare geänderte NARC-Member **6.450/6.492 (99,35 %)** byteidentisch. Das sind keine Gesamtumsetzungsquote, und die Gesamt-ROM ist nicht byteidentisch. Laufzeit- und Speicherstandtests offen. Audits: `.toolchain/tmp/script-audit-route209-final.json`, `.toolchain/tmp/narc-coverage-route209-mew-complete.json`, `.toolchain/tmp/current-vs-renegade-route209-mew-complete.json`.

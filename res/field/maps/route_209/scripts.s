@@ -76,7 +76,7 @@ Route209_JoggerRaul:
 
 
 RenegadeHoneyTree_route_209:
-    NPCMessage Route209_Text_WhenYouReelYouBattle
+    NPCMessage Route209_Text_Imported_021
     End
 
 Route209_MansionGuard:
@@ -121,31 +121,44 @@ Route209_MewBuneary:
     FacePlayer
     PlayCry SPECIES_BUNEARY
     Message Route209_Text_Imported_026
+    WaitCry
+    Message Route209_Text_Imported_027
     CheckItem ITEM_SITRUS_BERRY, 1, VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, Route209_MewBuneary_NoBerry
-    Message Route209_Text_Imported_027
     Message Route209_Text_Imported_032
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, Route209_MewBuneary_Declined
     RemoveItem ITEM_SITRUS_BERRY, 1, VAR_RESULT
     PlayCry SPECIES_BUNEARY
     Message Route209_Text_Imported_028
+    WaitCry
     Message Route209_Text_Imported_029
     CloseMessage
-    FadeScreenOut
+    Call Route209_MewBuneary_BunearyDirections
+    ApplyMovement LOCALID_PLAYER, Route209_MewBuneary_PlayerStall
+    WaitMovement
+    WaitTime 5, VAR_RESULT
+    FadeScreenOut FADE_SCREEN_SPEED_FAST, COLOR_WHITE
     WaitFadeScreen
     RemoveObject LOCALID_MEW_BUNEARY
     SetFlag 0x0A1B
+    RemoveObject LOCALID_MEW_ROUTE_209
     SetObjectEventPos LOCALID_MEW_ROUTE_209, 553, 675
     AddObject LOCALID_MEW_ROUTE_209
-    FadeScreenIn
+    FadeScreenIn FADE_SCREEN_SPEED_FAST, COLOR_WHITE
     WaitFadeScreen
+    ApplyMovement LOCALID_PLAYER, Route209_MewBuneary_PlayerResume
+    ApplyMovement LOCALID_MEW_ROUTE_209, Route209_MewBuneary_MewJump
     PlayCry SPECIES_MEW
     Message Route209_Text_Imported_030
     WaitCry
-    WaitButton
+    WaitMovement
     CloseMessage
+    FadeScreenOut FADE_SCREEN_SPEED_FAST, COLOR_WHITE
+    WaitFadeScreen
     RemoveObject LOCALID_MEW_ROUTE_209
+    FadeScreenIn FADE_SCREEN_SPEED_FAST, COLOR_WHITE
+    WaitTime 15, VAR_RESULT
     Message Route209_Text_Imported_031
     WaitButton
     CloseMessage
@@ -162,6 +175,24 @@ Route209_MewBuneary_Declined:
     CloseMessage
     ReleaseAll
     End
+
+Route209_MewBuneary_BunearyDirections:
+    GetPlayerDir VAR_RESULT
+    CallIfEq VAR_RESULT, DIR_NORTH, Route209_MewBuneary_BunearyWalkEastThenSouth
+    CallIfEq VAR_RESULT, DIR_SOUTH, Route209_MewBuneary_BunearyWalkSouthThenEast
+    CallIfEq VAR_RESULT, DIR_WEST, Route209_MewBuneary_BunearyWalkSouthThenEast
+    CallIfEq VAR_RESULT, DIR_EAST, Route209_MewBuneary_BunearyWalkSouthThenEast
+    Return
+
+Route209_MewBuneary_BunearyWalkEastThenSouth:
+    ApplyMovement LOCALID_MEW_BUNEARY, Route209_MewBuneary_BunearyEastThenSouth
+    WaitMovement
+    Return
+
+Route209_MewBuneary_BunearyWalkSouthThenEast:
+    ApplyMovement LOCALID_MEW_BUNEARY, Route209_MewBuneary_BunearySouthThenEast
+    WaitMovement
+    Return
 
 Route209_HoneyTreeBattle_NoHoney:
     Message Route209_Text_Imported_025
@@ -237,8 +268,7 @@ Route209_EncounterSpiritomb:
     Message Route209_Text_SpiritombCry
     WaitCry
     CloseMessage
-    StartLegendaryBattle SPECIES_SPIRITOMB, 27
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
+    StartWildBattle SPECIES_SPIRITOMB, 30
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, Route209_BlackOut
     End
@@ -337,4 +367,33 @@ Route209_MansionGuard_Movement_Guard:
     .balign 4, 0
 Route209_MansionGuard_Movement_Player:
     WalkNormalWest
+    EndMovement
+
+    .balign 4, 0
+Route209_MewBuneary_BunearyEastThenSouth:
+    WalkFastEast 5
+    WalkFastSouth
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+Route209_MewBuneary_BunearySouthThenEast:
+    WalkFastSouth
+    WalkFastEast 5
+    WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+Route209_MewBuneary_PlayerStall:
+    WalkOnSpotNormalEast
+    EndMovement
+
+    .balign 4, 0
+Route209_MewBuneary_PlayerResume:
+    ResumeAnimation
+    EndMovement
+
+    .balign 4, 0
+Route209_MewBuneary_MewJump:
+    JumpOnSpotFastWest 3
     EndMovement

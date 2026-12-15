@@ -101,7 +101,19 @@ def main():
                 assert re.findall(r'SetVar VAR_0x8004, (SPECIES_\w+)', species_body) == row['rolls']
                 assert re.search(r'StartLegendaryBattle VAR_0x8004, (\d+)', family).group(1) == str(level)
             if name == 'route_209':
-                assert re.search(r'NPCMessage Route209_Text_WhenYouReelYouBattle', script_body(source, 'RenegadeHoneyTree_route_209'))
+                assert re.search(r'NPCMessage Route209_Text_Imported_021', script_body(source, 'RenegadeHoneyTree_route_209'))
+                mew = script_body(source, 'Route209_MewBuneary')
+                sequence = [
+                    mew.index('Message Route209_Text_Imported_026'),
+                    mew.index('WaitCry'),
+                    mew.index('Message Route209_Text_Imported_027'),
+                    mew.index('CheckItem ITEM_SITRUS_BERRY'),
+                    mew.index('Call Route209_MewBuneary_BunearyDirections'),
+                    mew.index('FadeScreenOut FADE_SCREEN_SPEED_FAST, COLOR_WHITE'),
+                    mew.index('Message Route209_Text_Imported_031'),
+                ]
+                assert sequence == sorted(sequence)
+                assert re.search(r'StartWildBattle SPECIES_SPIRITOMB, 30', script_body(source, 'Route209_EncounterSpiritomb'))
             names = re.findall(r'^\s*ScriptEntry\s+(\w+)', source, re.M)
             map_events = json.loads((root / 'res/field/maps' / name / 'events.json').read_text())
             for x, z in row['coordinates']:

@@ -203,6 +203,29 @@ def verify(clean_path, target_path, build_path, elf, nm):
         other = target_damage_calls[pos]
         require(destination not in damage_pairs or damage_pairs[destination] == other, "damage call correspondence")
         damage_pairs[destination] = other
+    damage_helpers = ("BattleSystem_GetBattleType", "BattleSystem_CountAliveBattlers", "BattleSystem_CountAbility",
+                      "BattleSystem_AnyBattlersWithMoveEffect", "BattleContext_Get")
+    damage_helper_bytes = 0
+    for name in damage_helpers:
+        address, code = symbol(16, name)
+        require(address in damage_pairs, "damage helper target " + name)
+        other_address = damage_pairs[address]
+        offset = other_address - target[16][0]
+        require(offset >= 0 and offset + len(code) <= len(target[16][3]), "damage helper range " + name)
+        other_code = target[16][3][offset:offset + len(code)]
+        require(normalize_thumb_calls(code) == normalize_thumb_calls(other_code), "damage helper code " + name)
+        calls = dict(thumb_call_targets(code, address))
+        other_calls = dict(thumb_call_targets(other_code, other_address))
+        require(calls.keys() == other_calls.keys(), "damage helper calls " + name)
+        for pos, destination in calls.items():
+            other = other_calls[pos]
+            require(destination not in damage_pairs or damage_pairs[destination] == other,
+                    "damage helper call correspondence " + name)
+            damage_pairs[destination] = other
+        damage_helper_bytes += len(code)
+    checked_damage_targets = {symbol_record(name)[0] for name in
+                              helper_names + nested_helper_names + arm9_helpers + damage_helpers} | {division}
+    require(set(damage_calls.values()) <= checked_damage_targets, "unverified direct damage helper")
     animations = symbol(21, "PokedexGraphics_GetAnimIDfromType")[1]
     require(pokedex_type_animations(animations) == pokedex_type_animations(target[21][3][0xe400:0xe478]),
             "Pokédex type animations")
@@ -301,6 +324,8 @@ def verify(clean_path, target_path, build_path, elf, nm):
             "fairy_palette_bytes": len(palette), "type_chart_bytes": len(chart),
             "obedience_call_sites": len(obedience_calls), "damage_calculation_bytes": len(damage),
             "damage_call_sites": len(damage_calls),
+            "damage_direct_targets": len(set(damage_calls.values())),
+            "damage_additional_helpers": len(damage_helpers), "damage_additional_helper_bytes": damage_helper_bytes,
             "damage_table_bytes": sum(len(data) for _, data in damage_tables.values()),
             "type_multiplier_bytes": len(type_code), "type_multiplier_division_bytes": division_size,
             "type_chart_application_bytes": len(chart_use), "type_chart_application_calls": len(chart_calls),

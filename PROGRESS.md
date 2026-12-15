@@ -1,3 +1,7 @@
+## Direkte Helfer der Schadensberechnung (2026-12-15)
+
+Alle **12/12 direkten Aufrufziele (100 %)** von `BattleSystem_CalcMoveDamage` sind nun anhand der jeweiligen Funktionskörper zugeordnet. Fünf zusätzliche Routinen umfassen **1.052/1.052 Byte** nach Aufrufnormalisierung. Die übrigen sieben wurden bereits bei der Typenberechnung oder im ARM9 geprüft. Die 112 Aufrufstellen der Schadensberechnung sind konsistent zugeordnet. Tiefere Unterfunktionen bleiben teilweise ungeprüft. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Schadensberechnung im Kampf (2026-12-15)
 
 `BattleSystem_CalcMoveDamage` stimmt über **3.128/3.128 Byte (100 %)** nach Aufrufnormalisierung und Prüfung der Tabellenadressen überein. Die drei referenzierten Tabellen stimmen über 122 Byte direkt überein. Die 112 Aufrufstellen sind konsistent zugeordnet. Auch die 23 Aufrufstellen der Gehorsamsprüfung wurden zugeordnet. Die Schadens-Unterfunktionen sind damit noch nicht vollständig inhaltlich geprüft. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.

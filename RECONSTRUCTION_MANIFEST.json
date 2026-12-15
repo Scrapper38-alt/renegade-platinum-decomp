@@ -2,6 +2,13 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "damage_direct_helpers": {
+      "direct_targets": 12,
+      "verified_direct_targets": 12,
+      "additional_helpers": 5,
+      "additional_helper_bytes": 1052,
+      "scope": "Direct damage callees, normalized instructions and call correspondence. Deeper behavior remains partially unverified."
+    },
     "damage_calculation": {
       "function": "BattleSystem_CalcMoveDamage",
       "matched_bytes": 3128,

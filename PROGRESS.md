@@ -1,3 +1,9 @@
+## Direkte Helfer der Schadensberechnung (2026-12-15)
+
+Die **12/12 direkten Aufrufziele (100 % dieses Bestands)** wurden über 3.266 Bytes mit der Referenz verglichen. Dazu gehören die Fähigkeitshäufigkeit, die Anzahl lebender Kampfteilnehmer, die Pokémon-Datenabfrage und die Divisionsbibliothek. Die Bibliothek wurde über die Symbolgrenzen verglichen.
+
+Die 28 Zielpaare der drei Schadensroutinen sind auf konsistente Zuordnung geprüft. Weitere verschachtelte Aufrufziele und die vollständige Kampflaufzeit bleiben offen. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Schadensberechnung und Trainer-KI (2026-12-15)
 
 Die native Schadensberechnung stimmt in **3.128/3.128 Bytes (100 % dieses Routinenkörpers)** nach Normalisierung der Aufrufadressen und gesonderter Prüfung von vier verschobenen Zeigern überein. Die drei Tabellen mit zusammen 122 Bytes stimmen direkt überein.

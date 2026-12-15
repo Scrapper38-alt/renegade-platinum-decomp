@@ -7,7 +7,7 @@ import struct
 
 from audit_engine_patches import read_overlays
 from verify_critical_hits import symbols
-from verify_engine_reconstruction import normalize_thumb_calls, thumb_call_targets
+from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_call_targets
 
 
 def verify(build_path, reference_path, elf, nm):
@@ -60,6 +60,35 @@ def verify(build_path, reference_path, elf, nm):
         if destination in pairs and pairs[destination] != b[offset]:
             raise ValueError("Inconsistent damage calculation call target")
         pairs[destination] = b[offset]
+    direct_helpers = []
+    for name in (
+        "BattleSystem_GetBattleType", "BattleMon_Get", "Battler_Ability",
+        "Battler_HeldItem", "BattleSystem_GetItemData", "BattleContext_Get",
+        "Battler_IgnorableAbility", "BattleSystem_CountAbility",
+        "BattleSystem_AnyBattlersWithMoveEffect", "BattleSystem_CountAliveBattlers",
+    ):
+        start, length = syms[name]
+        native = read(build, start, length)
+        original = read(target, pairs[start], length)
+        if normalize_thumb_calls(native) != normalize_thumb_calls(original):
+            raise ValueError("Helper instructions differ: " + name)
+        direct_helpers.append({"name": name, "bytes": length})
+
+    build_base, build_arm9 = arm9_image(build_path)
+    target_base, target_arm9 = arm9_image(reference_path)
+    for name, length in (
+        ("ErrorHandling_AssertFail", syms["ErrorHandling_AssertFail"][1]),
+        ("_s32_div_f", syms["_drdiv"][0] - syms["_s32_div_f"][0]),
+    ):
+        start = syms[name][0]
+        x, y = start - build_base, pairs[start] - target_base
+        if min(x, y) < 0 or y + length > len(target_arm9):
+            raise ValueError("ARM9 helper outside image: " + name)
+        if normalize_thumb_calls(build_arm9[x:x + length]) != normalize_thumb_calls(target_arm9[y:y + length]):
+            raise ValueError("ARM9 helper instructions differ: " + name)
+        direct_helpers.append({"name": name, "bytes": length})
+    if len(direct_helpers) != len(pairs):
+        raise ValueError("Unaccounted damage calculation helper")
     related = []
     for name, overlay, offset in (("BattleScript_CalcMoveDamage", 16, 0x6234),
                                   ("TrainerAI_CalcDamage", 13, 0x3264)):
@@ -80,8 +109,10 @@ def verify(build_path, reference_path, elf, nm):
         related.append({"name": name, "bytes": length, "call_sites": len(calls)})
     return {"routine_bytes": size, "relocated_pointer_bytes": 16,
             "tables": tables, "call_sites": len(a), "related_routines": related,
+            "direct_helpers": direct_helpers,
             "shared_target_pairs": len(pairs),
-            "scope": "Normalized instructions and table payloads; callee bodies and runtime are not verified."}
+            "scope": "Damage routine and direct helper bodies, table payloads and shared call-site mapping. "
+                     "Further helper targets and runtime are not verified."}
 
 
 def main():

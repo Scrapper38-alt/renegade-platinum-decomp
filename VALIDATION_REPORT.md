@@ -1,3 +1,9 @@
+## Geldverlust und Schadensschwankung im Kampf (2026-12-15)
+
+Die Geldverlust-Routine stimmt in **48/48 Instruktionsbytes (100 %)** nach Adressnormalisierung überein. Alle neun Orden-Multiplikatoren stimmen direkt überein. Die drei direkten Helfer und drei weitere Routinen zur Levelabfrage ergeben zusammen 280 übereinstimmende normalisierte Bytes.
+
+Die Schadensschwankung stimmt in **42/42 Instruktionsbytes (100 %)** nach Normalisierung überein. Der Zufallshelfer und die Divisionsroutine wurden ebenfalls verglichen. `verify_battle_penalties.py BUILD_ROM REFERENZ_ROM MAIN_NEF --nm ARM_NM` wiederholt die Prüfung. Weitere verschachtelte Aufrufe und das Laufzeitverhalten sind damit noch nicht vollständig geprüft. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Item-Abfragen für kritische Treffer
 
 Die Prüfung verfolgt die Item-Abfrage bis zu vier ARM9-Routinen. Ihre normalisierten Instruktionen stimmen mit der Referenz überein. Alle **3.744/3.744 Bytes (100 %)** der Item-Archiv-ID-Tabelle stimmen ebenfalls direkt überein. Die verschobenen Tabellenzeiger werden einzeln geprüft. Die ROM blieb unverändert. Die Laufzeit aller Item-Effekte ist damit noch nicht belegt.

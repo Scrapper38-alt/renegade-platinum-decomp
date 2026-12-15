@@ -2,6 +2,18 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "battle_penalties": {
+      "money_normalized_instruction_bytes": 48,
+      "money_matching_instruction_bytes": 48,
+      "badge_multiplier_values": 9,
+      "money_helper_bytes": 280,
+      "variance_instruction_bytes": 42,
+      "variance_rng_bytes": 44,
+      "division_bytes": 1008,
+      "nested_runtime_fully_verified": false,
+      "rom_changed": false,
+      "tool": "tools/renegade/verify_battle_penalties.py"
+    },
     "critical_hit_routine": {
       "routine_bytes": 272,
       "normalized_instruction_bytes": 268,

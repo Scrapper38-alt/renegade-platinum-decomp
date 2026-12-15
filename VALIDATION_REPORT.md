@@ -2018,3 +2018,10 @@ Evoli entwickelte sich mit dem Sonnenstein in beiden ROMs zu Psiana und mit dem 
 Die Testkopien verwenden ein vorbereitetes Evoli und jeweils einen Stein. Zusammen mit dem Feuerstein sind drei der sieben in den Quelldaten definierten Evoli-Entwicklungswege im Spiel geprüft. Die übrigen vier Wege bleiben für eigene Laufzeittests offen.
 
 Die lokalen Werkzeuge akzeptieren `--stone sun`, `--stone moon` und `--stone fire`. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.
+
+
+## Alle sieben Evoli-Entwicklungswege (2026-12-15)
+
+Die weiteren Tests mit Donnerstein, Wasserstein, Blattstein und Eisstein ergaben in beiden ROMs jeweils die erwartete Entwicklung. Die verwendeten Steine wurden verbraucht und die entwickelten Arten im Pokédex registriert. **7/7 Evoli-Entwicklungswege (100 %)** sind damit im Spiel geprüft. Für jeden Weg stimmen **9/9 Spielstand-Kategorien (100 %)** überein.
+
+Die Tests verwenden vorbereitete Spielstände. Der Eisstein nutzt intern die Item-ID `ITEM_CONTEST_PASS`. Die Optionen des Testwerkzeugs umfassen `fire`, `sun`, `moon`, `thunder`, `water`, `leaf` und `ice`. Andere Pokémon und Entwicklungsmethoden bleiben gesondert zu prüfen. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.

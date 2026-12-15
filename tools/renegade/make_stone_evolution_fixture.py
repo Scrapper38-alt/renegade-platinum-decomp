@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare a local Eevee and Fire Stone test for the in-game bag."""
+"""Prepare a local Eevee and evolution stone test for the in-game bag."""
 
 import argparse
 import binascii
@@ -14,7 +14,11 @@ from make_hooh_test_fixture import add_test_item
 
 FIRE_STONE = 82
 EEVEE = 133
-STONE_EVOLUTIONS = {"fire": (FIRE_STONE, 136), "sun": (80, 196), "moon": (81, 197)}
+STONE_EVOLUTIONS = {
+    "fire": (FIRE_STONE, 136), "sun": (80, 196), "moon": (81, 197),
+    "thunder": (83, 135), "water": (84, 134), "leaf": (85, 470),
+    "ice": (457, 471),
+}
 
 
 def stone_fixture(source, stone="fire"):

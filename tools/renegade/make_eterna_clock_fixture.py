@@ -8,7 +8,7 @@ from pathlib import Path
 import struct
 
 from compare_save_contents import FLAGS_OFFSET
-from make_gym_test_fixture import gym_fixture, PERSISTED_MAP_FEATURES_OFFSET
+from make_gym_test_fixture import gym_fixture, gym_inputs, PERSISTED_MAP_FEATURES_OFFSET
 from make_trainer_test_fixture import active_block_info, FIELD_OFFSET
 
 
@@ -51,9 +51,15 @@ def eterna_entrance_inputs():
 
 
 def eterna_route_inputs(state):
-    """Continue from the previous trainer's saved position, for state 1 or 2."""
+    """Continue from the previous trainer's saved position."""
+    if state == 3:
+        events = [{"start": f, "end": f + 6, "buttons": ["A"]} for f in (4800, 4920, 5040, 5160)]
+        events += [{"start": f, "end": f + 5, "buttons": ["B"]} for f in range(5280, 6400, 20)]
+        events += [{"start": a, "end": b, "buttons": [key]} for a, b, key in
+                   ((6500, 6580, "DOWN"), (6700, 6844, "RIGHT"), (6950, 7094, "UP"), (7200, 7230, "UP"))]
+        return events + [event for event in gym_inputs("gardenia") if event["start"] >= 7300]
     if state not in (1, 2):
-        raise ValueError("Route state must be 1 or 2")
+        raise ValueError("Route state must be 1, 2 or 3")
     if state == 1:
         events = [{"start": f, "end": f + 6, "buttons": ["A"]} for f in range(4800, 6400, 120)]
         moves = ((6500, 6548, "LEFT"), (6600, 6760, "UP"), (6820, 6964, "RIGHT"),
@@ -91,7 +97,7 @@ def eterna_clock_inputs():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("state", type=int, choices=range(3))
+    parser.add_argument("state", type=int, choices=range(4))
     parser.add_argument("source", type=Path)
     parser.add_argument("save", type=Path)
     parser.add_argument("inputs", type=Path)
@@ -101,8 +107,10 @@ def main():
     args = parser.parse_args()
     if args.entrance and args.state != 0:
         parser.error("--entrance requires state 0")
-    if args.route and args.state not in (1, 2):
-        parser.error("--route requires state 1 or 2")
+    if args.route and args.state not in (1, 2, 3):
+        parser.error("--route requires state 1, 2 or 3")
+    if args.state == 3 and not args.route:
+        parser.error("state 3 requires --route")
     source = args.source.read_bytes()
     fixture = source if args.route else eterna_entrance_fixture(source) if args.entrance else eterna_clock_fixture(source, args.state)
     with args.save.open("xb") as output:

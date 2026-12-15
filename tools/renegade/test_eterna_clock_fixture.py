@@ -16,10 +16,11 @@ class EternaClockFixtureTests(unittest.TestCase):
                          ["RIGHT", "LEFT", "UP", "RIGHT"])
 
     def test_linked_routes_have_no_overlapping_inputs(self):
-        for state in (1, 2):
+        for state in (1, 2, 3):
             events = eterna_route_inputs(state)
             self.assertTrue(all(a["end"] <= b["start"] for a, b in zip(events, events[1:])))
-            self.assertEqual(next(e for e in events if e["start"] == 32000)["buttons"], ["X"])
+            save_frame = 36100 if state == 3 else 32000
+            self.assertEqual(next(e for e in events if e["start"] == save_frame)["buttons"], ["X"])
 
     def test_save_sequence_contains_menu_and_confirmation(self):
         events = eterna_clock_inputs()

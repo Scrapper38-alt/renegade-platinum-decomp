@@ -2,6 +2,20 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "eterna_linked_gym_completion": {
+      "trainer_clock_transitions": 3,
+      "trainer_clock_transitions_tested": 3,
+      "gardenia_victory": true,
+      "badge_verified": true,
+      "tm86_quantity": 99,
+      "receipt_flag": true,
+      "matching_save_categories": 9,
+      "valid_checksums": true,
+      "save_reload_between_segments": true,
+      "prepared_level_100_party": true,
+      "ram_writes": 0,
+      "rom_changed": false
+    },
     "eterna_linked_routes": {
       "sequential_clock_transitions": 3,
       "total_trainer_clock_transitions": 3,

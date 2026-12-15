@@ -8,6 +8,7 @@ import hashlib
 import json
 import struct
 from wild_battle_control import WildBattleControl
+from battle_move_control import BattleMoveControl
 from pathlib import Path
 
 
@@ -94,6 +95,8 @@ def main():
     parser.add_argument("--write-memory", action="append", default=[], type=parse_memory_write,
                         help="diagnostic DS RAM word write before frame:address:value (zero-based frame)")
     parser.add_argument("--trace-inputs", action="store_true")
+    parser.add_argument("--battle-move-slot", type=int, choices=range(4),
+                        help="touch this zero-based move slot when the battle move panel appears")
     parser.add_argument("--auto-escape-wild", action="store_true",
                         help="pause field inputs and use Run in wild battles only")
     parser.add_argument("--save", type=Path, help="initial raw cartridge save")
@@ -200,9 +203,12 @@ def main():
                 return int(any(names.get(name) == button for name in state["override_buttons"]))
             return int(any(names.get(name.upper()) == button for event in active for name in event.get("buttons", [])))
         if device == 6 and port == 0:
-            if state.get("override_buttons") is not None:
+            if state.get("move_panel_active"):
+                touch = state.get("override_touch")
+            elif state.get("override_buttons") is not None:
                 return 0
-            touch = next((event["touch"] for event in active if "touch" in event), None)
+            else:
+                touch = next((event["touch"] for event in active if "touch" in event), None)
             if touch is None:
                 return 0
             if button == 0:
@@ -305,12 +311,19 @@ def main():
             parser.error("--write-memory frame must be smaller than --frames")
         writes_by_frame.setdefault(frame, []).append((address, value))
     controller = WildBattleControl() if args.auto_escape_wild else None
+    move_control = BattleMoveControl(args.battle_move_slot) if args.battle_move_slot is not None else None
     frame = 0
     physical_frames = 0
     while frame < args.frames:
         state["frame"] = frame
         override = controller.update(state["video"]) if controller else None
         state["override_buttons"] = override
+        if move_control:
+            active, touch = move_control.update(state["video"])
+            state["move_panel_active"] = active
+            state["override_touch"] = touch
+            if active:
+                state["override_buttons"] = []
         if override is not None:
             core.retro_run()
             physical_frames += 1

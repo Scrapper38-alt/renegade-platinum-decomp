@@ -1,3 +1,11 @@
+## Ewigen-Arena bis zum Orden (2026-12-15)
+
+Der verknüpfte Weg vom vorbereiteten Eingang über Caroline, Jenna und Angela führte in beiden ROMs zu Gardenia und ihrem Sieg. **3/3 Uhrübergänge und 1/1 Leiterin (100 % dieses Arenapfads)** sind bestätigt. Nach dem Sieg stimmen **9/9 Spielstand-Kategorien** überein. Orden, TM86 mit 99 Exemplaren und Vergabe-Flag wurden einzeln geprüft. Die Speicherprüfsummen sind gültig.
+
+Zwischen den Abschnitten wurden die jeweiligen Spielstände gespeichert und erneut geladen. Der Startstand enthält ein auf Level 100 gesetztes Chelast. Crunch hatte nach den drei Trainern nur noch 5 AP. Der Emulator-Prüfer wählte für Gardenia per Touchscreen die dritte Attacke Tackle. Die Option `--battle-move-slot 2` verwendet dazu die sichtbare Attackenauswahl. Es gab keine RAM-Schreibzugriffe.
+
+`make_eterna_clock_fixture.py 3 VORHER NEU EINGABEN --route` erzeugt die Eingaben für den Weg von Angela zu Gardenia und kopiert den vorherigen Spielstand. Beim Emulatorlauf ist `--battle-move-slot 2` zu setzen. `verify_gym_saves.py gardenia BUILD REFERENZ` prüft die gespeicherten Belohnungen. Die ROM selbst blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Zusammenhängende Trainerwege der Ewigen-Arena (2026-12-15)
 
 Vom vorbereiteten Eingang aus wurden Caroline, Jenna und Angela in beiden ROMs über die Uhrwege erreicht und besiegt. Die jeweiligen Spielstände wurden zwischen den Abschnitten gespeichert und erneut geladen. Alle **3/3 Trainer-Uhr-Übergänge (100 %)** stimmen überein. Nach jedem Abschnitt stimmen **9/9 Spielstand-Kategorien** überein und die gefundenen Prüfsummen sind gültig.

@@ -2272,3 +2272,9 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Der Script-NARC-Build war erfolgreich. Exakte geänderte Scripts: **177/215 (82,33 %)**; vergleichbare geänderte NARC-Payloads: **6.454/6.492 (99,41 %)**. Das sind scoped Byteidentitätswerte, keine Gesamtumsetzungsquote oder ROM-Gleichheit.
 - Kein Voll-ROM-Build nach diesem Batch: der dokumentierte `mwccarm`-SIGSYS-Fehler besteht; letzter erfolgreicher Vollbuild SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`. Laufzeit- und Speicherstandtests offen.
 - Audit: `.toolchain/tmp/script-audit-floaroma-movement-order.json`.
+
+## Regi-Ruinen: letzte Abschlussflag-Sperre entfernt (2026-12-15)
+
+- Beim erneuten Vergleich fiel auf, dass der Dot-Abschlusshelfer in allen drei Ruinen noch `FLAG_GAME_COMPLETED` prüfte. Die Referenz springt nach Aktivierung aller Punkte direkt zur Statue. Diese letzte Zusatzsperre ist aus Eisen-, Eisberg- und Felsgipfelruine entfernt.
+- Der Script-NARC-Build gelingt. Die drei Member sind weiterhin strukturell verschieden: je 1.255 Zielbyte und 516 Buildbyte; der aggregierte Scriptmember-Audit bleibt **177/215 (82,33 %)**, die vergleichbare NARC-Payloadquote **6.454/6.492 (99,41 %)**. Die entfernte Sperre reduziert den Buildmember von 524 auf 516 Byte; die große Abweichung liegt weiter in der abweichenden Dot-Scriptstruktur.
+- Voll-ROM-Build nach dieser Änderung nicht ausgeführt; Laufzeit- und Speicherstandtests offen. Audit: `.toolchain/tmp/script-audit-regi-gates-final.json`.

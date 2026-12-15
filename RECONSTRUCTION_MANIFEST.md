@@ -1392,3 +1392,7 @@ Nach diesem Batch sind **176/215 geänderte Scriptmember (81,86 %)** und **6.453
 ## Floaroma-Wiese: Scriptmember bytegenau rekonstruiert (2026-12-15)
 
 Scriptmember 277 stimmt **1.424/1.424 Byte** mit dem Renegade-Ziel überein; alle neun Entry-Offsets matchen. Die verwendeten Bewegungsroutinen folgen der Zielreihenfolge; nicht referenzierte Bewegungsfragmente sind entfernt. Der Script-NARC-Build war erfolgreich. Damit stimmen **177/215 geänderte Scripts (82,33 %)** und **6.454/6.492 vergleichbare geänderte NARC-Payloads (99,41 %)** bytegenau. Keine dieser Payload-Quoten ist eine Gesamtumsetzungsquote oder ROM-Gleichheit. Voll-ROM-, Laufzeit- und Speicherstandvalidierung bleiben offen; der Vollbuild ist weiterhin durch `mwccarm` SIGSYS blockiert. Audit: `.toolchain/tmp/script-audit-floaroma-movement-order.json`.
+
+## Regi-Ruinen: Dot-Abschluss ohne Postgame-Sperre (2026-12-15)
+
+Die abschließenden Dot-Helfer in Eisen-, Eisberg- und Felsgipfelruine prüfen jetzt ebenfalls nicht mehr `FLAG_GAME_COMPLETED`: Nach allen aktivierten Punkten führt der Ablauf direkt zur Statue, wie im Referenzbytecode. Die drei Member bleiben strukturell verschieden (je 1.255 Zielbyte, 516 Buildbyte, 1.157 abweichende Bytes). Geänderte Scriptmember stehen weiterhin bei **177/215 (82,33 %)** und vergleichbare NARC-Payloads bei **6.454/6.492 (99,41 %)**. Script-NARC-Build erfolgreich; Voll-ROM-, Runtime- und Speicherstandvalidierung offen. Audit: `.toolchain/tmp/script-audit-regi-gates-final.json`.

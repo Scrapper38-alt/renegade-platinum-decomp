@@ -131,7 +131,6 @@ IcebergRuins_DotEnd:
     End
 
 IcebergRuins_ActivateStatue:
-    GoToIfUnset FLAG_GAME_COMPLETED, IcebergRuins_DotEnd
     WaitSE SE_CONFIRM_sseq_3
     ScrCmd_29F 1
     SetVar VAR_ICEBERG_RUINS_STATE, RUINS_STATE_ACTIVATED_STATUE

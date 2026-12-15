@@ -40,10 +40,10 @@
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
-    "status": "lake_verity_and_floaroma_script_members_exact; script_archive_build_success; full_rom_rebuild_blocked_by_sigsys; runtime_and_save_validation_pending",
-    "source": "res/field/maps/floaroma_meadow/scripts.s",
+    "status": "regi_ruins_activation_gates_aligned; script_archive_build_success; full_rom_rebuild_pending; runtime_and_save_validation_pending",
+    "source": "res/field/maps/iron_ruins/scripts.s; res/field/maps/iceberg_ruins/scripts.s; res/field/maps/rock_peak_ruins/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "The script NARC builds successfully. Floaroma Meadow member 277 matches the 1,424-byte target exactly with all nine entry offsets. Lake Verity member 352 also matches its 1,392-byte target; event member 312 and trainer records 405, 508–511 in trdata/trpoke match. Full-ROM rebuild remains blocked by bundled mwccarm SIGSYS; runtime and save validation remain pending.",
+    "build_result": "The script NARC builds successfully after removing the remaining FLAG_GAME_COMPLETED gate from the three Regi Ruins dot-completion helpers. Iron Ruins, Iceberg Ruins, and Rock Peak Ruins members are 516 bytes each against 1,255-byte targets and remain structurally different. Floaroma Meadow member 277 and Lake Verity member 352 are byte-identical. Full-ROM rebuild, runtime, and save validation remain pending.",
     "latest_measured_payload_identity": {
       "matched_members": 6454,
       "comparable_members": 6492,
@@ -55,6 +55,7 @@
       "note": "Scoped byte identity among comparable changed NARC payloads and changed script members; not overall implementation completion or whole-ROM identity."
     },
     "audits": [
+      ".toolchain/tmp/script-audit-regi-gates-final.json",
       ".toolchain/tmp/script-audit-floaroma-movement-order.json",
       ".toolchain/tmp/script-audit-lake-verity-order3.json"
     ],
@@ -5367,7 +5368,7 @@
     "save_compatibility_tested": false
   },
   "latest_regi_ruins_gates_batch": {
-    "name": "Remove extra postgame and party checks from the three Regi Ruins statue interactions",
+    "name": "Remove the remaining postgame gate from the three Regi Ruins dot-completion helpers",
     "date": "2026-12-15",
     "source_files": [
       "res/field/maps/iron_ruins/scripts.s",
@@ -5380,22 +5381,22 @@
       396
     ],
     "target_member_bytes": 1255,
-    "rebuilt_member_bytes": 524,
+    "rebuilt_member_bytes": 516,
     "differing_bytes_per_member": 1157,
-    "behavior": "Target statue paths do not require FLAG_GAME_COMPLETED or a fateful-encounter Regigigas. Those additional source checks and their exclusive text paths were removed; dot and state logic remains.",
-    "semantic_status": "Confirmed by target and rebuilt Iron Ruins disassembly; Iceberg and Rock Peak source received the parallel change. Full runtime behavior not emulator-tested.",
-    "full_rom_build": true,
-    "full_rom_sha1": "7f68da6031dc1bc6db4901a538f758df9d61b2b0",
+    "behavior": "Target statue paths do not require FLAG_GAME_COMPLETED or a fateful-encounter Regigigas. All three source dot-completion helpers now proceed directly to the target statue activation sequence after every dot is active.",
+    "semantic_status": "Target member 392 disassembly has no FLAG_GAME_COMPLETED branch at the shared dot-completion helper; parallel source correction applied to members 394 and 396. The three scripts remain structurally different due expanded target dot logic.",
+    "full_rom_build": false,
+    "full_rom_sha1": null,
     "changed_narc_identity": {
       "comparable_members": 6492,
-      "matched_members": 6450,
-      "mismatched_members": 42,
+      "matched_members": 6454,
+      "mismatched_members": 38,
       "excluded_unavailable_target_members": 32,
-      "percent": 99.35
+      "percent": 99.41
     },
-    "exact_changed_script_members": 173,
+    "exact_changed_script_members": 177,
     "comparable_changed_script_members": 215,
-    "exact_changed_script_percent": 80.47,
+    "exact_changed_script_percent": 82.33,
     "whole_rom_comparison": {
       "changed_named_paths": 20,
       "changed_fat_entries": 304,
@@ -5408,8 +5409,9 @@
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "narc_audit": ".toolchain/tmp/narc-coverage-regi-gates.json",
-    "script_audit": ".toolchain/tmp/script-audit-regi-gates.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-regi-gates.json"
+    "script_audit": ".toolchain/tmp/script-audit-regi-gates-final.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-regi-gates.json",
+    "full_rom_build_blocker": "No full ROM build was attempted after the script-only batch; the prior documented mwccarm SIGSYS remains unresolved."
   },
   "latest_snowpoint_west_house_shop_batch": {
     "name": "Reconstruct the two-page Snowpoint City West House evolution-item shop",

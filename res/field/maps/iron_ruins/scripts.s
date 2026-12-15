@@ -131,7 +131,6 @@ IronRuins_DotEnd:
     End
 
 IronRuins_ActivateStatue:
-    GoToIfUnset FLAG_GAME_COMPLETED, IronRuins_DotEnd
     WaitSE SE_CONFIRM_sseq_3
     ScrCmd_29F 1
     SetVar VAR_IRON_RUINS_STATE, RUINS_STATE_ACTIVATED_STATUE

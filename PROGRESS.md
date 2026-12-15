@@ -1,3 +1,9 @@
+## Direkte Helfer des Kampfbestands (2026-12-15)
+
+Der Vergleich verfolgt jetzt die **32/32 direkten externen Zielpaare (100 % dieses Bestands)** bis zu ihren Routinenkörpern. Dabei wurden 4.560 Bytes verglichen. Verschobene Zeiger auf die Typen-, Heilblock- und Schwerkrafttabellen sowie auf den Rückruf zur Typabfrage werden gesondert geprüft.
+
+Die 78 Aufrufstellen dieser Helfer wurden zusätzlich auf konsistente Zielzuordnung geprüft. Es bleiben 22 weitere Zielpaare, deren Routinenkörper dieser Vergleich noch nicht prüft. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Bestand ausgewählter Kampfroutinen (2026-12-15)
 
 Der neue Vergleich ordnet **37/37 ausgewählte Routinen (100 %)** eindeutigen Referenzkörpern zu. Die Routinen umfassen 5.124 Bytes. Zwölf Bytes enthalten drei verschobene Datenzeiger, die gesondert geprüft werden. Die übrigen 5.112 Bytes stimmen nach Normalisierung der Aufrufadressen überein.

@@ -2,6 +2,15 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "battle_inventory_external_helpers": {
+      "direct_external_helpers": 32,
+      "external_helpers_compared": 32,
+      "external_body_bytes": 4560,
+      "external_call_sites": 78,
+      "further_target_pairs_unverified": 22,
+      "rom_changed": false,
+      "tool": "tools/renegade/verify_battle_routine_inventory.py"
+    },
     "battle_routine_inventory": {
       "routines": 37,
       "matching_routines": 37,

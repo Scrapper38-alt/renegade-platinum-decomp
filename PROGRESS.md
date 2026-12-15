@@ -1,3 +1,7 @@
+## Pal Park: Darach und Teevergabe (2026-12-15)
+
+Ein vorbereiteter Spielstand vor Darach übersprang die erste Oak-Szene und ermöglichte den Kampf. Build und Referenz vergaben jeweils Gegenstand 456 und setzten Flag `0x0A0C`. **17/17 Kontrollen (100 %) und 4/4 Bildmesspunkte (100 %)** stimmten überein. Die Prüfsummen aller vorhandenen Speicherblöcke waren gültig. `make_pal_park_tea_fixture.py` und `verify_pal_park_tea_saves.py` bereiten den Stand vor und prüfen ihn. Der natürliche Weg zum Pal Park und Hardware wurden hier nicht geprüft. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist daraus nicht ableitbar.
+
 ## Route 218: Einlass nach Canalave (2026-12-15)
 
 Der koordinatengesteuerte Polizeikontakt wurde mit zwei vorbereiteten Spielständen in Build und Referenz ausgelöst. Mit Tee wurde Gegenstand 456 entfernt und die Freigabevariable `0x406C` auf 1 gesetzt. Ohne Tee blieb sie 0. Die gespeicherten Kategorien und Prüfsummen bestanden in beiden Fällen den Vergleich.

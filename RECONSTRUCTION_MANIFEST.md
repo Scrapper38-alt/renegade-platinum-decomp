@@ -1,3 +1,7 @@
+## ARM9-Helfer der Typenwirkung (2026-12-15)
+
+`ErrorHandling_AssertFail`, `String_CopyChars` und `MoveTable_CalcMaxPP` stimmen über **164/164 Byte (100 %)** nach Aufrufnormalisierung überein. Die Aufrufziele wurden auf konsistente Zuordnung geprüft. Die vollständige Ausführung der weiteren Unterfunktionen bleibt offen. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Spielrekonstruktion ist nicht belegt.
+
 ## Weitere Helfer der Typenwirkung (2026-12-15)
 
 `Battler_HeldItem`, `BattleSystem_GetItemData` und `Battler_MonType` stimmen zusammen über **300/300 Byte (100 %)** nach Aufrufnormalisierung überein. Damit sind zwölf Kampfroutinen unterhalb der Typenberechnung geprüft. Ihre 21 Aufrufstellen wurden auf konsistente Zielzuordnung geprüft. Weitere Unterfunktionen bleiben teilweise ungeprüft. Der ROM-Build blieb unverändert.

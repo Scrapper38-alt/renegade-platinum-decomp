@@ -2,6 +2,11 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "type_chart_arm9_helpers": {
+      "arm9_helpers": 3,
+      "matched_bytes": 164,
+      "scope": "Normalized helper instructions and consistent call target pairs."
+    },
     "type_chart_nested_helpers": {
       "nested_helpers": 3,
       "nested_helper_bytes": 300,

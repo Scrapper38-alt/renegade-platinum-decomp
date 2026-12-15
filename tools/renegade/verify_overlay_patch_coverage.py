@@ -132,6 +132,27 @@ def verify(clean_path, target_path, build_path, elf, nm):
             nested_pairs[destination] = other
         helper_bytes += len(code)
         helper_calls += len(left_calls)
+    # These three reached helpers live in ARM9 rather than the battle overlay.
+    arm9_helpers = ("ErrorHandling_AssertFail", "String_CopyChars", "MoveTable_CalcMaxPP")
+    arm9_helper_bytes = 0
+    for name in arm9_helpers:
+        address, size = symbol_record(name)
+        require(address in nested_pairs, "ARM9 type helper target " + name)
+        other_address = nested_pairs[address]
+        a, b = address - build_base, other_address - target_base
+        require(size > 0 and a >= 0 and b >= 0 and a + size <= len(build_arm9)
+                and b + size <= len(target_arm9), "ARM9 type helper range " + name)
+        left, right = build_arm9[a:a + size], target_arm9[b:b + size]
+        require(normalize_thumb_calls(left) == normalize_thumb_calls(right), "ARM9 type helper code " + name)
+        left_calls = dict(thumb_call_targets(left, address))
+        right_calls = dict(thumb_call_targets(right, other_address))
+        require(left_calls.keys() == right_calls.keys(), "ARM9 type helper calls " + name)
+        for pos, destination in left_calls.items():
+            other = right_calls[pos]
+            require(destination not in nested_pairs or nested_pairs[destination] == other,
+                    "ARM9 type helper call correspondence " + name)
+            nested_pairs[destination] = other
+        arm9_helper_bytes += size
     obedience = symbol(16, "BattleControllerPlayer_CheckObedience")[1]
     target_obedience = target[16][3][0x12ffc:0x12ffc + len(obedience)]
     require(len(obedience) == 796 and normalize_thumb_calls(obedience) == normalize_thumb_calls(target_obedience)
@@ -237,6 +258,7 @@ def verify(clean_path, target_path, build_path, elf, nm):
             "type_chart_application_distinct_targets": len(call_pairs),
             "type_helper_count": len(helper_names), "type_helper_bytes": helper_bytes,
             "type_nested_helper_count": len(nested_helper_names),
+            "type_arm9_helper_count": len(arm9_helpers), "type_arm9_helper_bytes": arm9_helper_bytes,
             "type_helper_call_sites": helper_calls,
             "type_chart_pointer_sites_per_rom": len(TYPE_POINTERS), "pokedex_types": 18,
             "intro_species_arguments": 2, "gts_requirements_bytes": len(gts),

@@ -9637,6 +9637,7 @@
     "change": "OTID_NOT_SHINY retry uses the reference threshold of 8; general shiny threshold remains 128.",
     "validation": "Compiled Thumb retry comparison and both RNG call targets checked against reference; incremental ROM build succeeded.",
     "tool": "tools/renegade/verify_arm9_changed_data.py",
-    "full_runtime_retested": false
+    "full_runtime_retested": false,
+    "initialization_call_pairs_consistent": 41
   }
 }

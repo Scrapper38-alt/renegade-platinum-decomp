@@ -52,18 +52,36 @@ def verify_otid_loop(code, address, rng_address):
 
 def verify_otid_generation(build_base, build, target_base, target, elf, nm):
     rows = subprocess.check_output([nm, "-S", str(elf)], text=True).splitlines()
-    def symbol(name):
+    def symbol_row(name):
         matches = [r.split() for r in rows if r.split()[-1:] == [name]]
-        if len(matches) != 1:
+        if len(matches) != 1 or len(matches[0]) != 4:
             raise ValueError(f"Missing or ambiguous symbol {name}")
-        return int(matches[0][0], 16) & ~1
-    address = symbol("sub_02073E18")
+        return matches[0]
+    def symbol(name):
+        return int(symbol_row(name)[0], 16) & ~1
+    row = symbol_row("sub_02073E18")
+    address, size = int(row[0], 16) & ~1, int(row[1], 16)
     start = address - build_base
     target_start = 0x02073e18 - target_base
     if min(start, target_start) < 0:
         raise ValueError("OT-ID routine outside ARM9")
     verify_otid_loop(build[start:start + 0x80], address, symbol("LCRNG_Next"))
     verify_otid_loop(target[target_start:target_start + 0x80], 0x02073e18, 0x0201d2e8)
+    # The compiler uses different register allocation in this routine. Check
+    # corresponding call sites and require repeated callees to map consistently.
+    build_calls = list(thumb_call_targets(build[start:start + size], address))
+    target_calls = list(thumb_call_targets(target[target_start:target_start + 0x22c], 0x02073e18))
+    if len(build_calls) != len(target_calls) or len(build_calls) != 41:
+        raise ValueError("Unexpected Pokémon initialization call count")
+    destinations = {}
+    for (_, left), (_, right) in zip(build_calls, target_calls):
+        if left in destinations and destinations[left] != right:
+            raise ValueError("Conflicting Pokémon initialization call targets")
+        destinations[left] = right
+    for name, reference in (("LCRNG_Next", 0x0201d2e8), ("BoxPokemon_SetValue", 0x02074c60)):
+        if destinations.get(symbol(name)) != reference:
+            raise ValueError(f"Unexpected Pokémon initialization call: {name}")
+    return len(build_calls)
 
 
 def verify(clean, target, built, elf, nm):
@@ -101,11 +119,11 @@ def verify(clean, target, built, elf, nm):
             or target_image[0x75e50:0x75e52] != bytes.fromhex("8028")):
         raise ValueError("Unaccounted ARM9 patch groups: " + str([hex(g[0]) for g in remaining]))
     shiny_cases = verify_shiny(target, built, elf, nm)
-    verify_otid_generation(built_base, built_image, target_base, target_image, elf, nm)
+    otid_calls = verify_otid_generation(built_base, built_image, target_base, target_image, elf, nm)
     return {"data_symbols": rows, "data_bytes_compared": sum(row["bytes"] for row in rows),
             "patch_groups": len(groups), "data_patch_groups": len(data_groups),
             "shiny_patch_groups": len(remaining), "shiny_xor_cases": shiny_cases,
-            "otid_retry_threshold": 8,
+            "otid_retry_threshold": 8, "pokemon_init_call_pairs": otid_calls,
             "unaccounted_patch_groups": 0,
             "scope": "Clean-to-target ARM9 changed groups. Data is matched in full by unique payload. "
                      "This does not establish equivalence of all compiled ARM9 code."}

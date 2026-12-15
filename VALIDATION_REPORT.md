@@ -1569,3 +1569,10 @@ Member 119 stimmt **1.684/1.684 Byte** mit der Referenz überein; alle elf Entry
 - In `scripts_snowpoint_city` (Member 174) sind jetzt die Flag-Dialoge der fünf Snowpoint-NPCs in nativer Form ergänzt. Direkte `CallIf`-Bedingungen vermeiden je NPC die zwei überflüssigen Vergleichsbefehle; die physischen Einstiegsoffsets 0–15 stimmen mit der Referenz überein.
 - Script-NARC-Build erfolgreich. Der Member ist noch **1.736 statt 1.640 Byte** groß und weist 961 abweichende Bytes auf. Die Ice-Master- und folgenden Palmer-Einstiege liegen noch falsch; die Temple- und Ice-Master-Abläufe müssen weiter an die Referenz angepasst werden.
 - Byteidentität bleibt **181/215 Scripts = 84,19 %** und **6.458/6.492 vergleichbare NARC-Payloads = 99,48 %**. Beide Werte sind ausschließlich Bytevergleichsquoten, keine Gesamtumsetzungsquote. Kein vollständiger ROM-Build und kein Laufzeittest in diesem Schritt. Audit: `.toolchain/tmp/script-audit-snowpoint.json`.
+
+
+## Snowpoint City: Temple- und Ice-Master-Script, Layoutstand
+
+- Der Temple-Challenge-Ablauf enthält nun die Ziel-Partyprüfung, Fade-Sequenzen, Trainerflag- und Objektfolgen. Der Ice-Master-Handler nutzt den Ziel-Flag `0x08EC`, die Einzel-Pokémon-/Eistyp-Prüfung, Hazel-Kampf, Icicle-Plate-Belohnung und Referenzpfade für Wiederholung und Niederlage.
+- Die Script-NARC wurde erfolgreich gebaut. Alle **21/21 Einstiegsoffsets** von Member 174 stimmen jetzt mit dem Ziel überein. Der Member selbst ist noch **1.780 statt 1.640 Byte** groß und weist 816 abweichende Bytes auf; besonders Palmers Entry-Inhalt und die nachgelagerten Handler brauchen weitere bytegenaue Anpassung.
+- Die aggregierten Bytequoten bleiben **181/215 Scripts = 84,19 %** und **6.458/6.492 vergleichbare NARC-Payloads = 99,48 %**. Das sind keine Gesamtumsetzungsquoten. Kein vollständiger ROM-Build und kein Laufzeittest in diesem Schritt. Audit: `.toolchain/tmp/script-audit-snowpoint-v2.json`.

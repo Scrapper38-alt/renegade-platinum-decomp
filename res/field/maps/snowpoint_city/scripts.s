@@ -181,32 +181,25 @@ SnowpointCity_Unused15:
 SnowpointCity_TempleStrengthChallenge:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
-    FacePlayer
     Message SnowpointCity_Text_Imported_036
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_NO, SnowpointCity_TempleStrengthDeclined
-    CloseMessage
+    GetPartyCount VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, SnowpointCity_TempleStrengthNeedsTwoPokemon
     Message SnowpointCity_Text_Imported_037
     CloseMessage
     StartTrainerBattle TRAINER_RENEGADE_0936_ARAN, TRAINER_RENEGADE_0937_NEPHENEE
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, SnowpointCity_TempleStrengthLost
     Message SnowpointCity_Text_Imported_038
-    WaitButton
-    SetFlag FLAG_UNK_0x0A17
+    CloseMessage
+    FadeScreen 6, 1, 0, 0
+    WaitFadeScreen
     RemoveObject LOCALID_ACE_TRAINER_SNOW_M_1
     RemoveObject LOCALID_ACE_TRAINER_SNOW_M_2
-    CloseMessage
-    ReleaseAll
-    End
-
-SnowpointCity_TempleStrengthDeclined:
-    CloseMessage
-    ReleaseAll
-    End
-
-SnowpointCity_TempleStrengthLost:
-    BlackOutFromBattle
+    SetFlag FLAG_UNK_0x0A17
+    FadeScreen 6, 1, 1, 0
+    WaitFadeScreen
     ReleaseAll
     End
 
@@ -214,70 +207,17 @@ SnowpointCity_IceMaster:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckTrainerFlag TRAINER_RENEGADE_1049_HAZEL
-    GoToIfDefeated TRAINER_RENEGADE_1049_HAZEL, SnowpointCity_IceMasterRepeat
+    CheckFlag 0x08EC
+    GoToIf 1, SnowpointCity_IceMasterRepeat
     Message SnowpointCity_Text_Imported_039
-    WaitButton
-    Message SnowpointCity_Text_Imported_040
-    CloseMessage
     GetPartyCount VAR_RESULT
-    GoToIfNe VAR_RESULT, 1, SnowpointCity_IceMasterInvalidParty
-    GetPartyMonType VAR_0x8004, VAR_0x8005, 0
-    GoToIfEq VAR_0x8004, TYPE_ICE, SnowpointCity_IceMasterReady
-    GoToIfEq VAR_0x8005, TYPE_ICE, SnowpointCity_IceMasterReady
+    GoToIfEq VAR_RESULT, 1, SnowpointCity_IceMasterCheckType
+    GoTo SnowpointCity_IceMasterInvalidParty
 
-SnowpointCity_IceMasterInvalidParty:
-    Message SnowpointCity_Text_Imported_046
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SnowpointCity_IceMasterReady:
-    Message SnowpointCity_Text_Imported_041
-    ShowYesNoMenu VAR_RESULT
-    GoToIfEq VAR_RESULT, MENU_NO, SnowpointCity_IceMasterDeclined
-    CloseMessage
-    Message SnowpointCity_Text_Imported_042
-    CloseMessage
-    StartTrainerBattle TRAINER_RENEGADE_1049_HAZEL
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, SnowpointCity_IceMasterLost
-    Message SnowpointCity_Text_Imported_043
-    WaitButton
-    SetVar VAR_0x8004, ITEM_ICICLE_PLATE
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SnowpointCity_IceMasterBagFull
-    CallCommonScript CommonScript_AddItemQuantity
-    SetTrainerFlag TRAINER_RENEGADE_1049_HAZEL
-    Message SnowpointCity_Text_Imported_045
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SnowpointCity_IceMasterBagFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
-    End
-
-SnowpointCity_IceMasterDeclined:
-    Message SnowpointCity_Text_Imported_046
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SnowpointCity_IceMasterRepeat:
-    Message SnowpointCity_Text_Imported_044
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SnowpointCity_IceMasterLost:
-    BlackOutFromBattle
+SnowpointCity_PalmerState2_PreEntry:
+    LockAll
+    ScrCmd_29F 1
+    SetVar VAR_WIFI_FRONTIER_CLEARED, 2
     ReleaseAll
     End
 
@@ -347,6 +287,78 @@ SnowpointCity_PalmerEventEnd:
     End
 
     .balign 4, 0
+SnowpointCity_TempleStrengthDeclined:
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_TempleStrengthLost:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+SnowpointCity_TempleStrengthNeedsTwoPokemon:
+    Message SnowpointCity_Text_Imported_047
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_IceMasterRepeat:
+    Message SnowpointCity_Text_Imported_044
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_IceMasterCheckType:
+    GetPartyMonType VAR_0x8004, VAR_0x8005, 0
+    GoToIfEq VAR_0x8004, TYPE_ICE, SnowpointCity_IceMasterReady
+    GoToIfEq VAR_0x8005, TYPE_ICE, SnowpointCity_IceMasterReady
+    GoTo SnowpointCity_IceMasterInvalidParty
+
+SnowpointCity_IceMasterInvalidParty:
+    Message SnowpointCity_Text_Imported_040
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_IceMasterReady:
+    Message SnowpointCity_Text_Imported_041
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, SnowpointCity_IceMasterDeclined
+    CloseMessage
+    Message SnowpointCity_Text_Imported_042
+    CloseMessage
+    StartTrainerBattle TRAINER_RENEGADE_1049_HAZEL
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SnowpointCity_IceMasterLost
+    Message SnowpointCity_Text_Imported_043
+    SetVar VAR_0x8004, ITEM_ICICLE_PLATE
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag 0x08EC
+    GoTo SnowpointCity_IceMasterRepeat
+
+SnowpointCity_IceMasterDeclined:
+    Message SnowpointCity_Text_Imported_046
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SnowpointCity_IceMasterLost:
+    ReturnToField
+    FadeScreen 6, 3, 1, 0
+    WaitFadeScreen
+    HealParty
+    Message SnowpointCity_Text_Imported_045
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 SnowpointCity_ILookForwardToAGreatTrainer:
     Message SnowpointCity_Text_ILookForwardToAGreatTrainer
     WaitButton

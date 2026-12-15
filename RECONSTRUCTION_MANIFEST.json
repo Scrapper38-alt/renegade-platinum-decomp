@@ -5422,5 +5422,52 @@
     "narc_audit": ".toolchain/tmp/narc-coverage-regi-gates.json",
     "script_audit": ".toolchain/tmp/script-audit-regi-gates.json",
     "whole_rom_report": ".toolchain/tmp/current-vs-renegade-regi-gates.json"
+  },
+  "latest_snowpoint_west_house_shop_batch": {
+    "name": "Reconstruct the two-page Snowpoint City West House evolution-item shop",
+    "date": "2026-12-15",
+    "source_file": "res/field/maps/snowpoint_city_west_house/scripts.s",
+    "script_archive_member": 180,
+    "target_member_bytes": 473,
+    "rebuilt_member_bytes": 473,
+    "differing_bytes": 0,
+    "member_payload_byte_identical": true,
+    "entry_offsets_match": true,
+    "target_entry_offsets": [
+      10,
+      29
+    ],
+    "rebuilt_entry_offsets": [
+      10,
+      29
+    ],
+    "behavior": "Two pages of five evolution items. More Items switches pages; No Thanks displays the target explanatory message. Purchase flow uses target money timing, price handling, and item-quantity common script.",
+    "semantic_status": "Byte-identical script member; runtime behavior is not emulator-tested.",
+    "full_rom_build": true,
+    "full_rom_sha1": "12d1f8434893d6fa08a864b92bde88fdced76cee",
+    "changed_narc_identity": {
+      "comparable_members": 6492,
+      "matched_members": 6451,
+      "mismatched_members": 41,
+      "excluded_unavailable_target_members": 32,
+      "percent": 99.37
+    },
+    "exact_changed_script_members": 174,
+    "comparable_changed_script_members": 215,
+    "exact_changed_script_percent": 80.93,
+    "whole_rom_comparison": {
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm9_equal": false,
+      "arm7_equal": true,
+      "overlays_equal": false,
+      "build_revision": 0,
+      "target_revision": 1
+    },
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "narc_audit": ".toolchain/tmp/narc-coverage-snowpoint-shop.json",
+    "script_audit": ".toolchain/tmp/script-audit-snowpoint-shop-final.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-snowpoint-shop.json"
   }
 }

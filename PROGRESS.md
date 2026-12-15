@@ -2188,3 +2188,10 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Der Script-Audit bestätigt die Verhaltensänderung, aber die drei langen Zielmember bleiben strukturell verschieden. Exakte Memberquote unverändert: **173/215 Scripts (80,47 %)**; vergleichbare geänderte NARC-Member: **6.450/6.492 (99,35 %)**. Diese Werte messen Byteidentität der Payloads, nicht den Gesamtfortschritt.
 - Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `7f68da6031dc1bc6db4901a538f758df9d61b2b0`. ROM-Vergleich weiterhin 20 benannte Pfade und 304 FAT-Einträge abweichend; ARM7 identisch, ARM9 und Overlays verschieden. Laufzeit- und Speicherstandtests offen.
 - Audits: `.toolchain/tmp/script-audit-regi-gates.json`, `.toolchain/tmp/iron-target-regi-gates.txt`, `.toolchain/tmp/iron-built-regi-gates.txt`, `.toolchain/tmp/narc-coverage-regi-gates.json`, `.toolchain/tmp/current-vs-renegade-regi-gates.json`.
+
+## Snowpoint City West House: Evolutionsitem-Shop exakt rekonstruiert (2026-12-15)
+
+- Scriptmember 180 stimmt jetzt **473/473 Byte** mit dem Ziel überein; beide Einstiegsoffsets `[10, 29]` sind identisch. Der Shop zeigt die zehn Items in zwei Ziel-Menüseiten, wechselt mit „More Items“ zwischen den Seiten und verwendet bei „No Thanks“ den Zielhinweis zu weiteren Evolutionsitems. Kaufbestätigung, Geldanzeige und Ziel-Common-Script zum Übergeben des Items sind ebenfalls rekonstruiert.
+- Exakte geänderte Scripts: **174/215 (80,93 %)**; vergleichbare geänderte NARC-Member: **6.451/6.492 (99,37 %)**. Das sind Payload-Byteidentitätswerte und keine Gesamtumsetzungsquote.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `12d1f8434893d6fa08a864b92bde88fdced76cee`. ROM-Vergleich weiterhin 20 benannte Pfade/304 FAT-Einträge abweichend; ARM7 identisch, ARM9 und Overlays verschieden. Laufzeit- und Speicherstandtests offen.
+- Audits: `.toolchain/tmp/script-audit-snowpoint-shop-final.json`, `.toolchain/tmp/narc-coverage-snowpoint-shop.json`, `.toolchain/tmp/current-vs-renegade-snowpoint-shop.json`.

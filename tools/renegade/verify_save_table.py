@@ -8,11 +8,14 @@ import struct
 
 from compare_startup_rng import rng_addresses
 from elf_code_compare import is_data_range, main_mapping_symbols, mapping_mode
-from verify_encounter_call_graph import compare_mapped_external_arm9, text_symbols
+from verify_encounter_call_graph import (
+    compare_mapped_external_arm9, compare_rng_routine, compare_transitive_arm9, text_symbols,
+    verified_state_anchors, verify_level_scratch_table, verify_mt_state,
+)
 from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_literal_load
 
 
-def verify(build_path, target_path, elf, nm):
+def verify(build_path, target_path, elf, nm, transitive=False):
     build, target = arm9_image(build_path), arm9_image(target_path)
     symbols = text_symbols(nm, elf)
     raw_symbols = text_symbols(nm, elf, clear_thumb=False)
@@ -63,7 +66,9 @@ def verify(build_path, target_path, elf, nm):
             if mapping_mode(mappings, p) != "t" or (p in callbacks and callbacks[p] != {q}):
                 raise ValueError(f"Conflicting save table callback at {i}")
             callbacks[p] = {q}
-    data_symbols = [(a, s, n) for a, s, n in raw_symbols if s >= 4 and is_data_range(mappings, a, s)]
+    data_symbols = [(a, s, n) for a, s, n in raw_symbols
+                    if (s >= 4 or (s == 1 and n in ("gGameLanguage", "gGameVersion")))
+                    and is_data_range(mappings, a, s)]
     # Locate the system object through the independently checked startup RNG.
     system = symbol("gSystem", 0x74)
     build_system = rng_addresses(build[1], build[0])["vblank"] - 0x2c
@@ -91,7 +96,7 @@ def verify(build_path, target_path, elf, nm):
     bodies, nested = compare_mapped_external_arm9(build, target, symbols, callbacks, mappings, data_symbols, anchors)
     if bodies["target_mapping_conflicts"]:
         raise ValueError("Conflicting save table callback destinations")
-    return {"entries": count, "matching_id_and_block_pairs": count,
+    result = {"entries": count, "matching_id_and_block_pairs": count,
             "callback_slots": count * 2, "distinct_callbacks": len(callbacks),
             "matched_callback_bodies": len(bodies["matched_bodies"]),
             "nested_target_pairs": len(nested),
@@ -99,6 +104,34 @@ def verify(build_path, target_path, elf, nm):
             "scope": "Entry IDs, block IDs and callback pointer correspondence are checked. Body matching "
                      "normalizes calls and verified data references. Nested callees and runtime behavior "
                      "are not verified by this tool."}
+    if transitive:
+        rng = symbol("LCRNG_Next", 36)
+        compare_rng_routine(build, target, rng, 0x0201d2e8)
+        more_anchors, _ = verified_state_anchors(build, target, symbols, rng, 0x0201d2e8, mappings)
+        for address, value in more_anchors.items():
+            if address in anchors and anchors[address][0] != value[0]:
+                raise ValueError("Conflicting save table state anchors")
+            anchors[address] = value
+        anchors[build_count] = (target_count, "gSaveTableSize")
+        anchors[build_table] = (target_table, "gSaveTable")
+        level_anchors, _ = verify_level_scratch_table(build, target, symbols)
+        anchors.update(level_anchors)
+        mt_anchors, mt_evidence = verify_mt_state(build, target, symbols, mappings)
+        for address, value in mt_anchors.items():
+            if address in anchors and anchors[address][0] != value[0]:
+                raise ValueError("Conflicting Mersenne Twister state anchors")
+            anchors[address] = value
+        graph = compare_transitive_arm9(build, target, symbols, callbacks, mappings, data_symbols, anchors)
+        if graph["mapping_conflicts"] or any(layer["target_mapping_conflicts"] for layer in graph["layers"]):
+            raise ValueError("Conflicting transitive save callback destinations")
+        result["transitive"] = {
+            "visited": graph["visited_targets"],
+            "matched": sum(len(layer["matched_bodies"]) for layer in graph["layers"]),
+            "unmatched_targets": [item for layer in graph["layers"] for item in layer["unmatched_targets"]],
+            "mersenne_twister": mt_evidence,
+            "scope": graph["scope"],
+        }
+    return result
 
 
 def main():
@@ -106,8 +139,9 @@ def main():
     for name in ("build", "target", "elf"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--nm", default="arm-none-eabi-nm")
+    parser.add_argument("--transitive", action="store_true", help="follow matched callback call targets")
     args = parser.parse_args()
-    print(json.dumps(verify(args.build, args.target, args.elf, args.nm), indent=2))
+    print(json.dumps(verify(args.build, args.target, args.elf, args.nm, args.transitive), indent=2))
 
 
 if __name__ == "__main__":

@@ -1,3 +1,9 @@
+## Weiterführende Speicherstand-Aufrufe (2026-12-15)
+
+Der Speicherprüfer kann mit `--transitive` die Aufrufe der 76 Tabellenfunktionen verfolgen. Von **261 erreichten Zielpaaren** wurden **252 (96,55 %)** zugeordnet. Neun bleiben offen. Ungeklärte Ziele werden nicht weiter verfolgt. Es gab keine widersprüchlichen Zielzuordnungen.
+
+Der Abgleich prüft zusätzlich die beiden Mersenne-Twister-Routinen über **344/344 Codebytes (100 %)** nach Aufrufnormalisierung und Prüfung der Datenadressen. Der 2.496-Byte-Zustand ist Laufzeitspeicher. Die 12 initialisierten Bytes für Index und XOR-Tabelle stimmen überein. Die Prüfung erfasst keine vollständige Ausführung der Unterfunktionen. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist daraus nicht ableitbar.
+
 ## Speichertabelle und Initialisierungsfunktionen (2026-12-15)
 
 Der neue Prüfer `verify_save_table.py` vergleicht alle 38 Einträge der Speichertabelle. **38/38 IDs und Blockzuordnungen (100 %)** stimmen überein. Alle 76 Funktionszeiger wurden zugeordnet. **76/76 Funktionskörper (100 %)** stimmen nach Aufrufnormalisierung und Prüfung der zugehörigen Datenadressen überein. Für den Systemzustand und den gespeicherten Zufallszustand werden die referenzierten Adressen gesondert geprüft.

@@ -100,6 +100,66 @@ def verify_level_scratch_table(build_arm9, target_arm9, symbols):
         "routine_code_bytes": 0x28, "checked_pointer_offsets": [0, 4]}
 
 
+def verify_mt_state(build_arm9, target_arm9, symbols, mappings):
+    """Check the Mersenne Twister state references in both routines."""
+    def symbol(name, size):
+        rows = [a for a, s, n in symbols if n == name and s == size]
+        if len(rows) != 1:
+            raise ValueError(f"Missing or ambiguous {name}")
+        return rows[0]
+
+    index = symbol("sMTRNGIndex", 4)
+    state = symbol("sMTRNGState", 0x9c0)
+    xor = symbol("sMTRNGXor", 8)
+    routines = (("MTRNG_SetSeed", 0x0201d318, 0x44, (0x34, 0x38, 0x3c)),
+                ("MTRNG_Next", 0x0201d35c, 0x114, (0xe4, 0xec, 0xf0, 0x100, 0x104, 0x108)))
+    build_pointers, target_pointers = [], []
+    for name, target_address, size, offsets in routines:
+        address = symbol(name, size)
+        bodies = []
+        for image, start, pointers in ((build_arm9, address, build_pointers),
+                                       (target_arm9, target_address, target_pointers)):
+            base, data = image
+            offset = start - base
+            code = bytearray(data[offset:offset + size])
+            if offset < 0 or len(code) != size:
+                raise ValueError("Mersenne Twister routine outside ARM9")
+            if name == "MTRNG_Next":
+                expected_seed = symbol("MTRNG_SetSeed", 0x44) if image is build_arm9 else 0x0201d318
+                if dict(thumb_call_targets(code[:0xe4], start)).get(0x16) != expected_seed:
+                    raise ValueError("Unexpected Mersenne Twister seed call")
+            for literal in offsets:
+                if not is_data_range(mappings, address + literal, 4):
+                    raise ValueError("Mersenne Twister literal outside data")
+                pointers.append(struct.unpack_from("<I", code, literal)[0])
+                code[literal:literal + 4] = bytes(4)
+            bodies.append(normalize_thumb_calls(code))
+        if bodies[0] != bodies[1]:
+            raise ValueError(f"Mersenne Twister instructions differ: {name}")
+    # The optimizer also uses pointers into the state array and to its base - 8.
+    expected = [state - 8, index, state + 4, index, state, xor,
+                state + 0x978, state - 8, state + 0x5f8]
+    if build_pointers != expected:
+        raise ValueError("Unexpected Mersenne Twister build references")
+    target_state, target_index, target_xor = target_pointers[0] + 8, target_pointers[1], target_pointers[5]
+    expected_target = [target_state - 8, target_index, target_state + 4, target_index, target_state,
+                       target_xor, target_state + 0x978, target_state - 8, target_state + 0x5f8]
+    if (target_pointers != expected_target or target_state % 4
+            or not 0x02000008 <= target_state <= 0x02400000 - 0x9c0):
+        raise ValueError("Unexpected Mersenne Twister target references")
+    for left, right, size in ((index, target_index, 4), (xor, target_xor, 8)):
+        a, b = left - build_arm9[0], right - target_arm9[0]
+        if a < 0 or b < 0 or build_arm9[1][a:a + size] != target_arm9[1][b:b + size]:
+            raise ValueError("Mersenne Twister initial data differs")
+        if len(build_arm9[1][a:a + size]) != size:
+            raise ValueError("Mersenne Twister initial data outside ARM9")
+    anchors = {state + i: (target_state + i, f"sMTRNGState+{i:#x}") for i in range(-8, 0x9c0)}
+    anchors[index] = (target_index, "sMTRNGIndex")
+    anchors[xor] = (target_xor, "sMTRNGXor")
+    return anchors, {"routine_bytes": sum(r[2] for r in routines), "state_bytes": 0x9c0,
+                     "initial_data_bytes": 12}
+
+
 def verify_literal_state(build_arm9, target_arm9, symbols, mappings, state, state_size, accessors,
                          build_state_address=None, state_offset=0):
     """Resolve a RAM object through independent accessors to the same literal."""
@@ -603,6 +663,12 @@ def verify(build_path, target_path, elf, obj, nm, transitive=False):
         raise ValueError("Conflicting experience buffer anchors")
     state_anchors.update(level_anchors)
     state_evidence["experience_buffer"] = level_evidence
+    mt_anchors, mt_evidence = verify_mt_state(build_arm9, target_arm9, symbols, mappings)
+    for address, value in mt_anchors.items():
+        if address in state_anchors and state_anchors[address][0] != value[0]:
+            raise ValueError("Conflicting Mersenne Twister state anchors")
+        state_anchors[address] = value
+    state_evidence["mersenne_twister"] = mt_evidence
     data_symbols = [(a, s, n) for a, s, n in text_symbols(nm, elf, clear_thumb=False)
                     if (s >= 4 or (s == 1 and n in ("gGameLanguage", "gGameVersion")))
                     and is_data_range(mappings, a, s)]

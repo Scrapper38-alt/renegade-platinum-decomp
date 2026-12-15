@@ -2,6 +2,17 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "save_table_transitive": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "visited": 261,
+      "matched": 252,
+      "unmatched": 9,
+      "conflicts": 0,
+      "mt_routine_bytes": 344,
+      "mt_runtime_state_bytes": 2496,
+      "scope": "Reached save table callback graph. Unmatched targets are not traversed. Runtime behavior remains unverified.",
+      "tool": "tools/renegade/verify_save_table.py --transitive"
+    },
     "save_table_callbacks": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "entries": 38,

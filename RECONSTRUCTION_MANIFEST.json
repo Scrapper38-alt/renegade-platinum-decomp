@@ -33,6 +33,21 @@
       "archives": 3,
       "scope": "The game seeks from the GMIF start using FAT offsets without checking the GMIF size. All referenced bytes are present within the NitroFS file."
     },
+    "encounter_call_graph": {
+      "root_functions": 6,
+      "matched_functions": 37,
+      "internal_call_sites": 54,
+      "external_call_sites": 195,
+      "distinct_external_targets": 75,
+      "relocated_literals": 2,
+      "unown_table": {
+        "groups": 8,
+        "form_entries": 28
+      },
+      "rng_routine_bytes": 36,
+      "scope": "Thumb calls and the two Unown table literals are normalized. Internal callees are compared recursively within wild_encounters.c. LCRNG_Next is compared with its verified seed relocation. Other external target pairs are checked for consistency, not for callee equivalence.",
+      "tool": "tools/renegade/verify_encounter_call_graph.py"
+    },
     "overlay_patch_counterparts": {
       "changed_overlays": 5,
       "unchanged_overlay_payloads": 117,

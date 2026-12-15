@@ -2245,3 +2245,14 @@ Der Abgleich `verify_overlay_patch_coverage.py` prüft die fünf gegenüber der 
 Das belegt die untersuchten Änderungen und die Zuordnung der GTS-Aufrufe. Die vollständige semantische Gleichheit aller Overlay-Routinen und der externen GTS-Funktionen ist damit nicht nachgewiesen. Die Spiel-ROM blieb unverändert. **90/90 Werkzeugtests (100 %)** bestehen. Eine belastbare Gesamtquote der Rekonstruktion liegt weiterhin nicht vor.
 
 Aufruf mit aktivierter Toolchain: `python3 tools/renegade/verify_overlay_patch_coverage.py clean.nds referenz.nds build/pokeplatinum.us.nds build/main.nef`.
+
+
+## Aufrufgraph der wilden Begegnungen
+
+Der Abgleich `verify_encounter_call_graph.py` verfolgt sechs bekannte Einstiegspunkte in `wild_encounters.c` und vergleicht **37/37 erreichte Funktionen (100 %)** mit der Referenz. Die Thumb-Aufrufverschiebungen werden normalisiert. **54/54 interne Aufrufstellen** führen zu konsistent zugeordneten Funktionen. Bei 195 externen Aufrufen ergeben sich 75 widerspruchsfreie Zielpaare.
+
+Zwei verschobene Zeiger in der Unown-Behandlung verweisen in beiden ROMs auf dieselbe Tabelle. **8/8 Gruppen mit 28 Formeinträgen (100 %)** stimmen einschließlich der referenzierten Formen überein. Für `LCRNG_Next` stimmen die 36 Byte nach Prüfung des verschobenen Zeigers auf den von `InitRNG` verwendeten Zustand überein.
+
+Die übrigen externen Funktionen sind durch diesen Abgleich noch nicht inhaltlich verifiziert. Die Ursache der unterschiedlichen Zeitpunkte späterer Zufallsaufrufe bleibt offen. Der ROM-Build blieb unverändert. **92/92 Werkzeugtests (100 %)** bestehen.
+
+Aufruf mit aktivierter Toolchain: `python3 tools/renegade/verify_encounter_call_graph.py build/pokeplatinum.us.nds referenz.nds build/main.nef build/main.nef.p/src_overlay006_wild_encounters.c.o`.

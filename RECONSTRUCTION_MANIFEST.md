@@ -1,3 +1,11 @@
+## Cynthia übergibt VM01 in Ewigenau (2026-12-15)
+
+In beiden ROMs löste der Weg nach Gardenia die Cut-Szene aus. **1/1 geprüftes Geschenk (100 %)** wurde vergeben. Der Stadtzustand wechselte von 1 auf 2. Die Spielstände enthalten jeweils einmal VM01. Alle gefundenen Prüfsummen sind gültig.
+
+Der Startstand wurde für den bereits abgeschlossenen Statuenabschnitt auf Stadtzustand 1 gesetzt. Der Statuenablauf wurde separat im Build ausgeführt. Der Startstand enthält ein vorbereitetes Chelast. Es gab keine RAM-Schreibzugriffe. **8/9 Spielstand-Kategorien** stimmen exakt überein. Bei Chelast beträgt die Zuneigung im Build 86 und in der Referenz 85. Die übrigen geprüften Partywerte stimmen überein. Die Ursache der Abweichung ist offen.
+
+`make_eterna_cut_fixture.py QUELLE START EINGABEN` erzeugt den Teststand und die Eingaben aus einem Stand nach Gardenia. `verify_eterna_cut_saves.py START BUILD REFERENZ` prüft die Vergabe. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Ewigen-Arena bis zum Orden (2026-12-15)
 
 Der verknüpfte Weg vom vorbereiteten Eingang über Caroline, Jenna und Angela führte in beiden ROMs zu Gardenia und ihrem Sieg. **3/3 Uhrübergänge und 1/1 Leiterin (100 % dieses Arenapfads)** sind bestätigt. Nach dem Sieg stimmen **9/9 Spielstand-Kategorien** überein. Orden, TM86 mit 99 Exemplaren und Vergabe-Flag wurden einzeln geprüft. Die Speicherprüfsummen sind gültig.

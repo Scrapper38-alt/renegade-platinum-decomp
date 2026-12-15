@@ -33,6 +33,258 @@
       "archives": 3,
       "scope": "The game seeks from the GMIF start using FAT offsets without checking the GMIF size. All referenced bytes are present within the NitroFS file."
     },
+    "encounter_overlay6": {
+      "tool": "tools/renegade/verify_encounter_overlay.py",
+      "root_targets": 6,
+      "visited_targets": 10,
+      "matched_bodies": [
+        {
+          "symbol": "RoamerAfterBattle_UpdateRoamers",
+          "build": "0x2245d14",
+          "target": "0x2246034",
+          "bytes": 220,
+          "call_sites": 19,
+          "references": []
+        },
+        {
+          "symbol": "MoveRoamersOffMap",
+          "build": "0x2245df0",
+          "target": "0x2246110",
+          "bytes": 56,
+          "call_sites": 4,
+          "references": []
+        },
+        {
+          "symbol": "GetBattledRoamer",
+          "build": "0x2245e28",
+          "target": "0x2246148",
+          "bytes": 58,
+          "call_sites": 3,
+          "references": []
+        },
+        {
+          "symbol": "RadarChainRecords_SortSavedRecords",
+          "build": "0x2242e40",
+          "target": "0x2243160",
+          "bytes": 64,
+          "call_sites": 1,
+          "references": []
+        },
+        {
+          "symbol": "SortChainRecords",
+          "build": "0x2242e80",
+          "target": "0x22431a0",
+          "bytes": 118,
+          "call_sites": 0,
+          "references": []
+        },
+        {
+          "symbol": "WildEncounters_ReplaceDualSlotEncounters",
+          "build": "0x2247498",
+          "target": "0x22477b8",
+          "bytes": 120,
+          "call_sites": 0,
+          "references": [
+            {
+              "symbol": "gSystem",
+              "offset": 96,
+              "kind": "state"
+            }
+          ]
+        },
+        {
+          "symbol": "SpecialDates_ModifyEncounterRate",
+          "build": "0x2246854",
+          "target": "0x2246b74",
+          "bytes": 128,
+          "call_sites": 3,
+          "references": [
+            {
+              "symbol": "sSpecialDates",
+              "months": 12,
+              "day_entries": 43,
+              "kind": "structured_data"
+            },
+            {
+              "symbol": "sEncounterRateModifiers",
+              "bytes": 20,
+              "offset": 0
+            }
+          ]
+        },
+        {
+          "symbol": "Swarm_GetMapId",
+          "build": "0x2242ef8",
+          "target": "0x2243218",
+          "bytes": 20,
+          "call_sites": 1,
+          "references": [
+            {
+              "symbol": "sSwarmMapIdTable",
+              "bytes": 88,
+              "offset": 0
+            }
+          ]
+        },
+        {
+          "symbol": "ReplaceGreatMarshDailyEncounters",
+          "build": "0x2242c54",
+          "target": "0x2242f74",
+          "bytes": 74,
+          "call_sites": 3,
+          "references": []
+        },
+        {
+          "symbol": "GreatMarsh_GetAreaNumFromMapId",
+          "build": "0x2242ca0",
+          "target": "0x2242fc0",
+          "bytes": 68,
+          "call_sites": 1,
+          "references": []
+        }
+      ],
+      "unmatched_targets": [],
+      "mapping_conflicts": [],
+      "external_target_count": 20,
+      "external_mapping_conflicts": [],
+      "external_arm9_matched": [
+        {
+          "symbol": "LCRNG_Next",
+          "bytes": 36,
+          "call_sites": 0,
+          "data_relocations": [
+            {
+              "symbol": "LCRNG state base",
+              "kind": "state_anchor"
+            }
+          ]
+        },
+        {
+          "symbol": "ErrorHandling_AssertFail",
+          "bytes": 24,
+          "call_sites": 3,
+          "data_relocations": []
+        },
+        {
+          "symbol": "SaveData_GetSpecialEncounters",
+          "bytes": 12,
+          "call_sites": 0,
+          "data_relocations": []
+        },
+        {
+          "symbol": "SpecialEncounter_GetRoamerRouteIndex",
+          "bytes": 24,
+          "call_sites": 1,
+          "data_relocations": []
+        },
+        {
+          "symbol": "SpecialEncounter_IsRoamerActive",
+          "bytes": 26,
+          "call_sites": 1,
+          "data_relocations": []
+        },
+        {
+          "symbol": "SpecialEncounter_ZeroRoamerData",
+          "bytes": 16,
+          "call_sites": 0,
+          "data_relocations": []
+        },
+        {
+          "symbol": "SpecialEncounter_GetRoamer",
+          "bytes": 24,
+          "call_sites": 1,
+          "data_relocations": []
+        },
+        {
+          "symbol": "Roamer_GetData",
+          "bytes": 66,
+          "call_sites": 0,
+          "data_relocations": []
+        },
+        {
+          "symbol": "Roamer_SetData",
+          "bytes": 66,
+          "call_sites": 0,
+          "data_relocations": []
+        },
+        {
+          "symbol": "SaveData_GetVarsFlags",
+          "bytes": 12,
+          "call_sites": 0,
+          "data_relocations": []
+        },
+        {
+          "symbol": "SystemVars_SetRoamingSpeciesState",
+          "bytes": 84,
+          "call_sites": 5,
+          "data_relocations": []
+        },
+        {
+          "symbol": "RoamingPokemon_MoveToRandomMap",
+          "bytes": 22,
+          "call_sites": 2,
+          "data_relocations": []
+        },
+        {
+          "symbol": "RoamingPokemon_GetRouteFromId",
+          "bytes": 24,
+          "call_sites": 1,
+          "data_relocations": [
+            {
+              "symbol": "RoamingPokemonRoutes",
+              "bytes": 116,
+              "offset": 0
+            }
+          ]
+        },
+        {
+          "symbol": "Pokemon_GetValue",
+          "bytes": 120,
+          "call_sites": 7,
+          "data_relocations": []
+        },
+        {
+          "symbol": "Party_GetPokemonBySlotIndex",
+          "bytes": 42,
+          "call_sites": 3,
+          "data_relocations": []
+        }
+      ],
+      "external_arm9_unmatched": [
+        {
+          "build": "0x2006adc",
+          "target": "0x2006adc",
+          "symbols": [
+            "NARC_AllocAtEndAndReadWholeMemberByIndexPair"
+          ]
+        },
+        {
+          "build": "0x20138a4",
+          "target": "0x20138a4",
+          "symbols": [
+            "GetCurrentDate"
+          ]
+        },
+        {
+          "build": "0x20181c4",
+          "target": "0x20181c4",
+          "symbols": [
+            "Heap_Free"
+          ]
+        },
+        {
+          "build": "0x20e1c44",
+          "target": "0x20e1f6c",
+          "symbols": []
+        },
+        {
+          "build": "0x20e1e50",
+          "target": "0x20e2178",
+          "symbols": []
+        }
+      ],
+      "scope": "Overlay 6 bodies, call displacements, referenced objects and anchored state references are compared. External callees and runtime behavior remain separate."
+    },
     "encounter_transitive_arm9": {
       "tool": "tools/renegade/verify_encounter_call_graph.py --transitive",
       "visited_targets": 1242,

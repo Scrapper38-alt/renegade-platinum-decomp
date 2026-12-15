@@ -12,6 +12,7 @@ from audit_engine_patches import read_overlays
 from compare_startup_rng import rng_addresses
 from elf_code_compare import is_data_range, main_mapping_symbols, mapping_mode, normalize_mapped_calls
 from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_call_targets
+from verify_encounter_overlay import compare_overlay6
 
 
 # Entry points already identified in the reference by verify_engine_reconstruction.
@@ -361,8 +362,26 @@ def verify(build_path, target_path, elf, obj, nm, transitive=False):
                      "relocated data references against complete referenced objects. "
                      "Full runtime behavior remains unverified."}
     if transitive:
-        result["transitive_arm9"] = compare_transitive_arm9(
+        graph = compare_transitive_arm9(
             build_arm9, target_arm9, symbols, external, mappings, data_symbols, state_anchors)
+        result["transitive_arm9"] = graph
+        candidates = {}
+        for layer in graph["layers"]:
+            for item in layer["unmatched_targets"]:
+                address, destination = int(item["build"], 16), int(item["target"], 16)
+                if build[0] <= address < build[0] + len(build[3]):
+                    candidates[address] = destination
+        system_size = next(size for _, size, name in symbols if name == "gSystem")
+        overlay_report = compare_overlay6(
+            elf, build, target, candidates, state_anchors, system_size)
+        result["overlay6_callees"] = overlay_report
+        if overlay_report["mapping_conflicts"] or overlay_report["external_mapping_conflicts"]:
+            raise ValueError("Conflicting encounter overlay call targets")
+        overlay_external = {int(item["build"], 16): {int(v, 16) for v in item["targets"]}
+                            for item in overlay_report["external_targets"]}
+        overlay_arm9, _ = compare_mapped_external_arm9(
+            build_arm9, target_arm9, symbols, overlay_external, mappings, data_symbols, state_anchors)
+        result["overlay6_external_arm9"] = overlay_arm9
     return result
 
 

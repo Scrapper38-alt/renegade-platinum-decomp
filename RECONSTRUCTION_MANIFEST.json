@@ -80,6 +80,20 @@
       "radar_runtime_verified": false,
       "scope": "Source formula audit and compiled shiny-threshold check; no Poké Radar battle was run."
     },
+    "older_renegade_save_migration": {
+      "official_source": "Documentation/FrequentlyAskedQuestions.txt",
+      "source_versions": ["1.0.0", "1.0.1", "1.0.2", "1.0.3"],
+      "required_pokecenters": ["Jubilife", "Eterna", "Hearthome", "Veilstone"],
+      "native_migration_script_handlers_present": true,
+      "current_rom_valid_narc_members_exact": "53301/53301",
+      "older_version_battery_save_runtime_verified": false,
+      "current_v1_3_cross_version_save_roundtrip": {
+        "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
+        "save_categories_matched": "9/9",
+        "scope": "v1.3.0 target/build roundtrip, not a v1.0.0-v1.0.3 migration"
+      },
+      "scope": "The four documented NPC scripts are in the exact current NARC build. An older-version battery save has not been run through the migration."
+    },
     "roark_traded_runtime": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "leader": "roark",
@@ -3780,7 +3794,7 @@
     },
     {
       "id": "quality_of_life",
-      "status": "shiny_rate_1_512_verified; Poké_Radar_independent_chain_rate_preserved; TM_HM_stack_limit_99_inherited_from_base; old_version_save_migration_runtime_open",
+      "status": "shiny_rate_1_512_verified; Poké_Radar_independent_chain_rate_preserved; TM_HM_stack_limit_99_inherited_from_base; old_version_migration_scripts_exact_battery_save_runtime_open",
       "evidence": [
         "official Documentation/NPCChanges.txt",
         "official Documentation/FrequentlyAskedQuestions.txt",

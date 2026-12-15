@@ -6492,5 +6492,27 @@
     "natural_playthrough": false,
     "fixture_sha256": "3a5439174d947f21e0315e15e70a082a0ab69a9c69d0626693e75fe2f384c7b5",
     "rom_changed": false
+  },
+  "latest_jubilife_runtime": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "arrival_and_looker_scene_reached_both": true,
+    "saved_location": [
+      3,
+      -1,
+      175,
+      775,
+      1
+    ],
+    "save_categories_matched": 8,
+    "save_categories_compared": 9,
+    "party_friendship": {
+      "build": 82,
+      "reference": 81
+    },
+    "friendship_difference_cause_verified": false,
+    "natural_playthrough": false,
+    "tool_tests_passed": 21,
+    "rom_changed": false
   }
 }

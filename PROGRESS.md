@@ -2618,3 +2618,11 @@ Die Testkopie wurde über den Sonderziel-Ladepfad erstellt, damit das Spiel die 
 `python3 tools/renegade/make_trainer_test_fixture.py quelle.sav test.sav inputs.json --save-inputs`
 
 Die Ausgabedateien dürfen noch nicht existieren. Die Eingaben wurden mit der Echtzeituhr und dem Standard-Renderer von melonDS DS ausgeführt. Die Testkopie und die Emulatorausgaben bleiben lokal. Die ROM blieb unverändert. Die Gesamtumsetzungsquote bleibt offen.
+
+## Jubilife-Erstankunft und Looker (2026-12-15)
+
+Der vorbereitete Spielstand nach Youngster Logan wurde in Build und Referenz geladen. Mit einem Schutz- und Eingabeablauf erreichten beide die Jubilife-Erstankunft, spielten die Dawn-/Looker-Szene ab und speicherten in Jubilife. Die beobachteten Szenen und die gespeicherte Position stimmen überein.
+
+Der Spielstandvergleich meldet **8/9 vollständig identische Kategorien (88,89 %)**. Die verbleibende Kategorie ist das Team. Bei Chelast unterscheidet sich im entschlüsselten Datensatz nur die Freundschaft (Build 82, Referenz 81). Die Laufzeitursache dieses Unterschieds wurde nicht nachgewiesen. Die Laufbewegungen und der Echtzeitbetrieb können die Zufallsfolge beeinflussen.
+
+`make_jubilife_inputs.py neue-eingaben.json` erzeugt die Eingaben für `run_libretro.py` ab dem gespeicherten Zustand nach dem Trainerkampf. Der Ablauf verwendet eine vorbereitete Testkopie mit erhöhtem Chelast-Level und ist kein natürlicher Spieldurchlauf. Die ROM blieb unverändert. Die Gesamtumsetzungsquote bleibt offen.

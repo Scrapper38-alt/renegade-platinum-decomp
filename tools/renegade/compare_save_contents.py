@@ -65,6 +65,7 @@ def decode_box_mon(data):
         "held_item": struct.unpack_from("<H", a, 2)[0],
         "ot_id": struct.unpack_from("<I", a, 4)[0],
         "experience": struct.unpack_from("<I", a, 8)[0],
+        "friendship": a[12],
         "ability": a[13],
         "moves": list(struct.unpack_from("<4H", b)),
         "pp": list(b[8:12]),

@@ -14,6 +14,7 @@ from make_trainer_test_fixture import level_turtwig_for_test, save_inputs
 def make_box(personality):
     blocks = [bytearray(32) for _ in range(4)]
     struct.pack_into("<HHII", blocks[0], 0, 387, 17, 123, 456)
+    blocks[0][12] = 81
     blocks[0][13] = 65
     struct.pack_into("<4H", blocks[1], 0, 33, 110, 71, 0)
     blocks[1][8:12] = bytes([35, 40, 25, 0])
@@ -46,6 +47,7 @@ class SaveContentsTests(unittest.TestCase):
             self.assertEqual((mon["species"], mon["held_item"], mon["moves"]),
                              (387, 17, [33, 110, 71, 0]))
             self.assertEqual((mon["level"], mon["hp"], mon["max_hp"]), (7, 25, 30))
+            self.assertEqual(mon["friendship"], 81)
 
     def test_bad_checksum_and_decrypted_flag_rejected(self):
         box = bytearray(make_box(0))

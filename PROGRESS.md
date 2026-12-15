@@ -2205,3 +2205,11 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Der relevante Zweig samt Texten, Actor-IDs, Bewegungen und Endpfad ist im nativen Script abgebildet. Der Member ist noch nicht byteidentisch: Build 1.468 Byte, Ziel 1.424 Byte; die Script-Memberquote bleibt **174/215 (80,93 %)**. Die vergleichbare geänderte NARC-Byteidentität bleibt **6.451/6.492 (99,37 %)**. Das sind Payload-Bytequoten und keine Gesamtumsetzungsquote.
 - Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `94fceb7e996165961ce0f1989ff3d13bf8aaec47`. Gesamt-ROM nicht byteidentisch (20 benannte Pfade, 304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden; Referenz Rev 1, Build Rev 0). Laufzeit- und Speicherstandtests offen. Honigbaum-Prüfung: 20/20.
 - Audits: `.toolchain/tmp/script-audit-floaroma-one-pokemon.json`, `.toolchain/tmp/narc-coverage-floaroma-one-pokemon.json`, `.toolchain/tmp/current-vs-renegade-floaroma-one-pokemon.json`.
+
+
+## Route 209: nicht vorhandenen Spiritomb-Zählerpfad entfernt (2026-12-15)
+
+- Der Zielbytecode in Scriptmember 441 enthält keinen `GetSpiritombCounter`-Befehl und keine fünf Zwischenmeldungsroutinen. Diese unreferenzierten Vanilla-Scriptabschnitte wurden aus dem nativen Script entfernt; der Zielablauf nach Verbrauch des Odd Keystone bleibt erhalten.
+- Member 441 schrumpfte von 1.504 auf 1.372 Byte gegenüber 1.368 Zielbytes; alle 13 Entry-Offsets stimmen. Die Byteabweichungen sanken von 650 auf 501, der Member bleibt jedoch nicht byteidentisch. Geänderte Scriptquote: **174/215 (80,93 %)**; vergleichbare geänderte NARC-Byteidentität: **6.451/6.492 (99,37 %)**. Das sind keine Gesamtumsetzungsquoten.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `303edf6785f6e8203e3d42273901eb5bd760219f`. Gesamt-ROM bleibt verschieden (20 benannte Pfade, 304 FAT-Einträge; ARM7 identisch, ARM9 und Overlays verschieden; Ziel Rev 1, Build Rev 0). Laufzeit- und Speicherstandtests offen. Honigbaumprüfung: 20/20.
+- Audits: `.toolchain/tmp/script-audit-route209-counter-removal.json`, `.toolchain/tmp/narc-coverage-route209-counter-removal.json`, `.toolchain/tmp/current-vs-renegade-route209-counter-removal.json`.

@@ -253,15 +253,6 @@ Route209_UseOddKeystone:
     WaitTime 30, VAR_RESULT
     GoTo Route209_EncounterSpiritomb
 
-Route209_CheckSpiritombCounter:
-    GetSpiritombCounter VAR_RESULT
-    GoToIfGe VAR_RESULT, 32, Route209_EncounterSpiritomb
-    GoToIfGe VAR_RESULT, 29, Route209_SomeSortOfPresence
-    GoToIfGe VAR_RESULT, 22, Route209_IsThatTowerShaking
-    GoToIfGe VAR_RESULT, 15, Route209_CryingComingFromInside
-    GoToIfGe VAR_RESULT, 8, Route209_StonesAppearToHaveShifted
-    GoTo Route209_BuiltManyYearsAgo
-
 Route209_EncounterSpiritomb:
     WaitSE SE_CONFIRM_sseq_3
     PlayCry SPECIES_SPIRITOMB
@@ -275,41 +266,6 @@ Route209_EncounterSpiritomb:
 
 Route209_BlackOut:
     BlackOutFromBattle
-    ReleaseAll
-    End
-
-Route209_BuiltManyYearsAgo:
-    Message Route209_Text_BuiltManyYearsAgo
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_StonesAppearToHaveShifted:
-    Message Route209_Text_StonesAppearToHaveShifted
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_CryingComingFromInside:
-    Message Route209_Text_CryingComingFromInside
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_IsThatTowerShaking:
-    Message Route209_Text_IsTheTowerShaking
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_SomeSortOfPresence:
-    Message Route209_Text_SomeSortOfPresence
-    WaitButton
-    CloseMessage
     ReleaseAll
     End
 

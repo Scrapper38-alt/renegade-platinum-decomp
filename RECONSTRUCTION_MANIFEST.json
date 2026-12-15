@@ -34,16 +34,16 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "94fceb7e996165961ce0f1989ff3d13bf8aaec47",
-      "build": "Latest successful full build after Floaroma Meadow party-size branch."
+      "sha1": "303edf6785f6e8203e3d42273901eb5bd760219f",
+      "build": "Latest successful full build after removing the Route 209 Spiritomb counter dialogue block absent from target bytecode."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
-    "status": "floaroma_meadow_one_pokemon_branch; full_rom_build_success; runtime_and_save_validation_pending",
-    "source": "res/field/maps/floaroma_meadow/scripts.s",
+    "status": "route209_spiritomb_counter_aligned_to_target; full_rom_build_success; runtime_and_save_validation_pending",
+    "source": "res/field/maps/route_209/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full build succeeds. Floaroma Meadow script member 277 contains the target one-Pokémon branch, text, actor movements, and no-battle exit. Runtime and save compatibility remain untested.",
+    "build_result": "Full build succeeds. Route 209 script member 441 no longer contains the unreferenced Spiritomb counter and intermediate dialogue block absent from target bytecode; member is 1,372 bytes versus 1,368 target bytes. Runtime and save compatibility remain untested.",
     "latest_measured_payload_identity": {
       "matched_members": 6451,
       "comparable_members": 6492,
@@ -55,12 +55,12 @@
       "note": "Scoped byte identity among comparable changed NARC payloads and changed script members; not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-floaroma-one-pokemon.json",
-      ".toolchain/tmp/narc-coverage-floaroma-one-pokemon.json",
-      ".toolchain/tmp/current-vs-renegade-floaroma-one-pokemon.json"
+      ".toolchain/tmp/script-audit-route209-counter-removal.json",
+      ".toolchain/tmp/narc-coverage-route209-counter-removal.json",
+      ".toolchain/tmp/current-vs-renegade-route209-counter-removal.json"
     ],
-    "last_successful_full_rom_sha1": "94fceb7e996165961ce0f1989ff3d13bf8aaec47",
-    "full_rom_sha1_current_source": "94fceb7e996165961ce0f1989ff3d13bf8aaec47",
+    "last_successful_full_rom_sha1": "303edf6785f6e8203e3d42273901eb5bd760219f",
+    "full_rom_sha1_current_source": "303edf6785f6e8203e3d42273901eb5bd760219f",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -535,7 +535,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "94fceb7e996165961ce0f1989ff3d13bf8aaec47",
+    "rom_sha1": "303edf6785f6e8203e3d42273901eb5bd760219f",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -550,8 +550,8 @@
     "matched_members": 6451,
     "mismatched_members": 41,
     "percent": 99.37,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-floaroma-one-pokemon.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-floaroma-one-pokemon.json",
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-route209-counter-removal.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-route209-counter-removal.json",
     "note": "Percent is byte identity among comparable target-changed NARC payloads, not overall implementation completion. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
@@ -564,8 +564,8 @@
     "script_percent": 80.93,
     "excluded_invalid_target_narc_members": 32,
     "remaining_comparable_narc_mismatches": 41,
-    "latest_narc_audit": ".toolchain/tmp/narc-coverage-floaroma-one-pokemon.json",
-    "latest_script_audit": ".toolchain/tmp/script-audit-floaroma-one-pokemon.json"
+    "latest_narc_audit": ".toolchain/tmp/narc-coverage-route209-counter-removal.json",
+    "latest_script_audit": ".toolchain/tmp/script-audit-route209-counter-removal.json"
   },
   "latest_source_batch": {
     "name": "Route 209 Spiritomb battle behavior correction",
@@ -4393,7 +4393,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0",
-    "sha1": "94fceb7e996165961ce0f1989ff3d13bf8aaec47",
+    "sha1": "303edf6785f6e8203e3d42273901eb5bd760219f",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -5481,5 +5481,43 @@
     "narc_audit": ".toolchain/tmp/narc-coverage-floaroma-one-pokemon.json",
     "script_audit": ".toolchain/tmp/script-audit-floaroma-one-pokemon.json",
     "whole_rom_report": ".toolchain/tmp/current-vs-renegade-floaroma-one-pokemon.json"
+  },
+  "latest_route209_spiritomb_counter_alignment_batch": {
+    "name": "Remove Route 209 Spiritomb counter path absent from target bytecode",
+    "date": "2026-12-15",
+    "source_file": "res/field/maps/route_209/scripts.s",
+    "script_archive_member": 441,
+    "target_member_bytes": 1368,
+    "rebuilt_member_bytes": 1372,
+    "differing_bytes": 501,
+    "target_entry_offsets_match": true,
+    "behavior": "Removed the unreferenced GetSpiritombCounter check and five intermediate dialogue blocks. Target Odd Keystone flow remains unchanged.",
+    "semantic_status": "Source aligned to inspected target member; not byte-identical and runtime behavior is not emulator-tested.",
+    "full_rom_build": true,
+    "full_rom_sha1": "303edf6785f6e8203e3d42273901eb5bd760219f",
+    "changed_narc_identity": {
+      "comparable_members": 6492,
+      "matched_members": 6451,
+      "mismatched_members": 41,
+      "excluded_unavailable_target_members": 32,
+      "percent": 99.37
+    },
+    "exact_changed_script_members": 174,
+    "comparable_changed_script_members": 215,
+    "exact_changed_script_percent": 80.93,
+    "whole_rom_comparison": {
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm9_equal": false,
+      "arm7_equal": true,
+      "overlays_equal": false,
+      "build_revision": 0,
+      "target_revision": 1
+    },
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "narc_audit": ".toolchain/tmp/narc-coverage-route209-counter-removal.json",
+    "script_audit": ".toolchain/tmp/script-audit-route209-counter-removal.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route209-counter-removal.json"
   }
 }

@@ -5377,5 +5377,50 @@
     "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route209-mew-complete.json",
     "runtime_tested": false,
     "save_compatibility_tested": false
+  },
+  "latest_regi_ruins_gates_batch": {
+    "name": "Remove extra postgame and party checks from the three Regi Ruins statue interactions",
+    "date": "2026-12-15",
+    "source_files": [
+      "res/field/maps/iron_ruins/scripts.s",
+      "res/field/maps/iceberg_ruins/scripts.s",
+      "res/field/maps/rock_peak_ruins/scripts.s"
+    ],
+    "script_archive_members": [
+      392,
+      394,
+      396
+    ],
+    "target_member_bytes": 1255,
+    "rebuilt_member_bytes": 524,
+    "differing_bytes_per_member": 1157,
+    "behavior": "Target statue paths do not require FLAG_GAME_COMPLETED or a fateful-encounter Regigigas. Those additional source checks and their exclusive text paths were removed; dot and state logic remains.",
+    "semantic_status": "Confirmed by target and rebuilt Iron Ruins disassembly; Iceberg and Rock Peak source received the parallel change. Full runtime behavior not emulator-tested.",
+    "full_rom_build": true,
+    "full_rom_sha1": "7f68da6031dc1bc6db4901a538f758df9d61b2b0",
+    "changed_narc_identity": {
+      "comparable_members": 6492,
+      "matched_members": 6450,
+      "mismatched_members": 42,
+      "excluded_unavailable_target_members": 32,
+      "percent": 99.35
+    },
+    "exact_changed_script_members": 173,
+    "comparable_changed_script_members": 215,
+    "exact_changed_script_percent": 80.47,
+    "whole_rom_comparison": {
+      "changed_named_paths": 20,
+      "changed_fat_entries": 304,
+      "arm9_equal": false,
+      "arm7_equal": true,
+      "overlays_equal": false,
+      "build_revision": 0,
+      "target_revision": 1
+    },
+    "runtime_tested": false,
+    "save_compatibility_tested": false,
+    "narc_audit": ".toolchain/tmp/narc-coverage-regi-gates.json",
+    "script_audit": ".toolchain/tmp/script-audit-regi-gates.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-regi-gates.json"
   }
 }

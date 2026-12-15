@@ -27,9 +27,6 @@ IcebergRuins_Statue:
     FacePlayer
     GoToIfEq VAR_ICEBERG_RUINS_STATE, RUINS_STATE_CAUGHT_REGI, IcebergRuins_CaughtRegiceStatueStoppedEmanatingPower
     GoToIfEq VAR_ICEBERG_RUINS_STATE, RUINS_STATE_DID_NOT_CATCH_REGI, IcebergRuins_DidNotCatchRegiceStatueStoppedEmanatingPower
-    GoToIfUnset FLAG_GAME_COMPLETED, IcebergRuins_BecomeStrongerYouMust
-    CheckPartyHasFatefulEncounterRegigigas VAR_RESULT
-    GoToIfEq VAR_RESULT, 0, IcebergRuins_ItsAStatueOfAPokemon
     GoToIfEq VAR_ICEBERG_RUINS_STATE, RUINS_STATE_ACTIVATED_STATUE, IcebergRuins_EncounterRegice
     GoToIfLt VAR_ICEBERG_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IcebergRuins_ItsAStatueOfAPokemon
     WaitSE SE_CONFIRM_sseq_3
@@ -67,11 +64,6 @@ IcebergRuins_DidNotCatchRegiceStatueStoppedEmanatingPower:
 IcebergRuins_BlackOut:
     BlackOutFromBattle
     ReleaseAll
-    End
-
-IcebergRuins_BecomeStrongerYouMust:
-    Message IcebergRuins_Text_BecomeStrongerYouMust
-    GoTo IcebergRuins_StatueEnd
     End
 
 IcebergRuins_ItsAStatueOfAPokemon:

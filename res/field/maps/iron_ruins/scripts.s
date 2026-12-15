@@ -27,9 +27,6 @@ IronRuins_Statue:
     FacePlayer
     GoToIfEq VAR_IRON_RUINS_STATE, RUINS_STATE_CAUGHT_REGI, IronRuins_CaughtRegisteelStatueStoppedEmanatingPower
     GoToIfEq VAR_IRON_RUINS_STATE, RUINS_STATE_DID_NOT_CATCH_REGI, IronRuins_DidNotCatchRegisteelStatueStoppedEmanatingPower
-    GoToIfUnset FLAG_GAME_COMPLETED, IronRuins_BecomeStrongerYouMust
-    CheckPartyHasFatefulEncounterRegigigas VAR_RESULT
-    GoToIfEq VAR_RESULT, 0, IronRuins_ItsAStatueOfAPokemon
     GoToIfEq VAR_IRON_RUINS_STATE, RUINS_STATE_ACTIVATED_STATUE, IronRuins_EncounterRegisteel
     GoToIfLt VAR_IRON_RUINS_STATE, RUINS_STATE_ACTIVATED_ALL_DOTS, IronRuins_ItsAStatueOfAPokemon
     WaitSE SE_CONFIRM_sseq_3
@@ -67,11 +64,6 @@ IronRuins_DidNotCatchRegisteelStatueStoppedEmanatingPower:
 IronRuins_BlackOut:
     BlackOutFromBattle
     ReleaseAll
-    End
-
-IronRuins_BecomeStrongerYouMust:
-    Message IronRuins_Text_BecomeStrongerYouMust
-    GoTo IronRuins_StatueEnd
     End
 
 IronRuins_ItsAStatueOfAPokemon:

@@ -1,3 +1,7 @@
+## Direkte Helfer der Typenwirkung (2026-12-15)
+
+Die zehn direkten Ziele von `BattleSystem_ApplyTypeChart` sind nun zugeordnet. Neun Kampfroutinen stimmen über **1.650/1.650 Byte (100 %)** nach Aufrufnormalisierung und Prüfung der Tabellenadressen überein. Das zehnte Ziel ist die zuvor byteweise geprüfte Division. Die 15 Aufrufstellen der neun Routinen wurden auf konsistente Zielzuordnung geprüft. Die vollständige Ausführung der Unterfunktionen bleibt ungeprüft. Der ROM-Build blieb unverändert.
+
 ## Anwendung der Typentabelle (2026-12-15)
 
 `BattleSystem_ApplyTypeChart` stimmt über **812/812 Byte (100 %)** nach Auflösung der Tabellenadresse und Normalisierung der Aufrufe überein. Alle 26 Aufrufstellen haben konsistente Zuordnungen zu zehn Zielen. Die Körper dieser zehn Unterfunktionen sind durch diesen Vergleich noch nicht vollständig geprüft. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Spielrekonstruktion ist nicht belegt.

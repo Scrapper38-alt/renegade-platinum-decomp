@@ -2,6 +2,14 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "type_chart_helpers": {
+      "direct_targets": 10,
+      "matched_direct_targets": 10,
+      "battle_helper_bytes": 1650,
+      "division_library_bytes": 1008,
+      "nested_call_sites": 15,
+      "scope": "Normalized helper bodies and chart relocations. Nested call targets are paired, not fully verified."
+    },
     "type_chart_application": {
       "function": "BattleSystem_ApplyTypeChart",
       "matched_code_and_data_bytes": 812,

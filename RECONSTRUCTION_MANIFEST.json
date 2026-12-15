@@ -2,6 +2,19 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "critical_hit_routine": {
+      "routine_bytes": 272,
+      "normalized_instruction_bytes": 268,
+      "matching_normalized_instruction_bytes": 268,
+      "rate_table_bytes": 5,
+      "direct_call_sites": 7,
+      "direct_overlay_helpers": 5,
+      "overlay_helper_bytes": 324,
+      "division_helper_bytes": 1008,
+      "nested_semantics_fully_verified": false,
+      "rom_changed": false,
+      "tool": "tools/renegade/verify_critical_hits.py"
+    },
     "saved_avatar_position_fixture": {
       "saved_avatar_position_verified": true,
       "map": 73,

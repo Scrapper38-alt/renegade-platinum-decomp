@@ -1,3 +1,9 @@
+## Kritische Treffer im Kampfsystem (2026-12-15)
+
+Der neue Vergleich bestätigt **268/268 Instruktionsbytes (100 %)** der Routine für kritische Treffer nach Normalisierung der Aufrufadressen. Der Tabellenzeiger wurde separat aufgelöst. Alle fünf Raten stimmen überein. Die sieben direkten Aufrufstellen wurden den Build-Symbolen zugeordnet. Die fünf direkten Overlay-Helfer stimmen in 324/324 normalisierten Bytes überein. Die 1.008 Bytes des Divisionshelfers stimmen direkt überein.
+
+`verify_critical_hits.py BUILD_ROM REFERENZ_ROM MAIN_NEF --nm ARM_NM` wiederholt den Vergleich. Die Prüfung deckt die genannten Routinen ab. Die verschachtelten Aufrufziele der Helfer und das Laufzeitverhalten sind damit noch nicht vollständig geprüft. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Positionierung von Testspielständen mit gespeicherter Spielfigur (2026-12-15)
 
 Beim Laden eines gespeicherten Felds verwendet das Spiel den Eintrag der Spielfigur in den gespeicherten Kartenobjekten. Eine Änderung der Ortsdaten allein reicht deshalb für diese Teststände nicht aus. `make_player_position_fixture.py QUELLE ZIEL KARTEN_ID X Z RICHTUNG` setzt beide Ortsangaben und die Koordinaten des Spielerobjekts innerhalb derselben Karte. Die Prüfsumme wird neu berechnet. Richtungen 0 bis 3 entsprechen Nord, Süd, West und Ost.

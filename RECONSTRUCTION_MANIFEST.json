@@ -1498,8 +1498,8 @@
       "archive": "scr_seq.narc",
       "member": 174,
       "target_bytes": 1640,
-      "rebuilt_bytes": 1780,
-      "differing_bytes": 816,
+      "rebuilt_bytes": 1644,
+      "differing_bytes": 668,
       "entry_offsets_match": true,
       "entry_offsets": [
         86,
@@ -1524,7 +1524,7 @@
         797,
         813
       ],
-      "status": "in progress; all entry pointers match, but member content/size remains different"
+      "status": "in progress; all entry pointers match; Palmer trigger now matches target state update; remaining helper layout differs"
     },
     "script_narc_build_passed": true,
     "full_rom_built_this_batch": false,
@@ -1541,8 +1541,9 @@
       "percent": 99.48,
       "note": "NARC payload byte identity only, not overall game completion"
     },
-    "script_audit": ".toolchain/tmp/script-audit-snowpoint-v2.json",
-    "narc_audit": ".toolchain/tmp/narc-coverage-contest-final.json"
+    "script_audit": ".toolchain/tmp/script-audit-snowpoint-v3.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-contest-final.json",
+    "unsupported_palmer_battle_handler_removed": true
   },
   "latest_mt_coronet_2f_cleanup_batch": {
     "source_files": [

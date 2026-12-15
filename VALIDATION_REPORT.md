@@ -1576,3 +1576,8 @@ Member 119 stimmt **1.684/1.684 Byte** mit der Referenz überein; alle elf Entry
 - Der Temple-Challenge-Ablauf enthält nun die Ziel-Partyprüfung, Fade-Sequenzen, Trainerflag- und Objektfolgen. Der Ice-Master-Handler nutzt den Ziel-Flag `0x08EC`, die Einzel-Pokémon-/Eistyp-Prüfung, Hazel-Kampf, Icicle-Plate-Belohnung und Referenzpfade für Wiederholung und Niederlage.
 - Die Script-NARC wurde erfolgreich gebaut. Alle **21/21 Einstiegsoffsets** von Member 174 stimmen jetzt mit dem Ziel überein. Der Member selbst ist noch **1.780 statt 1.640 Byte** groß und weist 816 abweichende Bytes auf; besonders Palmers Entry-Inhalt und die nachgelagerten Handler brauchen weitere bytegenaue Anpassung.
 - Die aggregierten Bytequoten bleiben **181/215 Scripts = 84,19 %** und **6.458/6.492 vergleichbare NARC-Payloads = 99,48 %**. Das sind keine Gesamtumsetzungsquoten. Kein vollständiger ROM-Build und kein Laufzeittest in diesem Schritt. Audit: `.toolchain/tmp/script-audit-snowpoint-v2.json`.
+
+
+## Snowpoint City: Palmer-Trigger an Referenz angepasst
+
+Der zuvor rekonstruierte Palmer-Kampfhandler gehörte nicht zum Ziel-Scriptmember und wurde entfernt. Der Map-Trigger führt jetzt den Zielablauf aus: `ScrCmd_29F 1`, `VAR_WIFI_FRONTIER_CLEARED = 5`, Freigabe und Ende. Der Script-NARC-Build ist erfolgreich. Alle 21 Einstiegsoffsets stimmen; Member 174 liegt bei 1.644 statt 1.640 Byte und hat 668 unterschiedliche Bytes. Die vollständige Script-Byteidentität bleibt ausstehend. Die Gesamt-Audits bleiben bei **181/215 Scripts = 84,19 %** und **6.458/6.492 NARC-Payloads = 99,48 %**; dies sind keine Gesamtumsetzungsquoten. Kein vollständiger ROM-Build und kein Laufzeittest. Audit: `.toolchain/tmp/script-audit-snowpoint-v3.json`.

@@ -243,50 +243,12 @@ SnowpointCity_PalmerState4:
     End
 
 SnowpointCity_PalmerEvent:
-    GoToIfNe VAR_WIFI_FRONTIER_CLEARED, 4, SnowpointCity_PalmerEventEnd
     LockAll
-    SetObjectEventPos LOCALID_PALMER, 366, 202
-    AddObject LOCALID_PALMER
-    FacePlayer
-    Message SnowpointCity_Text_Imported_021
-    WaitButton
-    Message SnowpointCity_Text_Imported_022
-    ShowYesNoMenu VAR_RESULT
-    CloseMessage
-    GoToIfEq VAR_RESULT, MENU_YES, SnowpointCity_PalmerEventReady
-    Message SnowpointCity_Text_Imported_024
-    GoTo SnowpointCity_PalmerEventBattle
-SnowpointCity_PalmerEventReady:
-    Message SnowpointCity_Text_Imported_023
-SnowpointCity_PalmerEventBattle:
-    CloseMessage
-    StartTrainerBattle TRAINER_RENEGADE_0971_PALMER
-    CheckWonBattle VAR_RESULT
-    GoToIfEq VAR_RESULT, FALSE, SnowpointCity_PalmerEventLost
-    Message SnowpointCity_Text_Imported_026
-    WaitButton
-    Message SnowpointCity_Text_Imported_029
-    WaitButton
-    Message SnowpointCity_Text_Imported_030
-    WaitButton
+    ScrCmd_29F 1
     SetVar VAR_WIFI_FRONTIER_CLEARED, 5
-    SetFlag FLAG_UNK_0x0A0F
-    RemoveObject LOCALID_PALMER
-    CloseMessage
     ReleaseAll
-    End
-SnowpointCity_PalmerEventLost:
-    Message SnowpointCity_Text_Imported_025
-    WaitButton
-    SetVar VAR_WIFI_FRONTIER_CLEARED, 5
-    RemoveObject LOCALID_PALMER
-    CloseMessage
-    ReleaseAll
-    End
-SnowpointCity_PalmerEventEnd:
     End
 
-    .balign 4, 0
 SnowpointCity_TempleStrengthDeclined:
     CloseMessage
     ReleaseAll

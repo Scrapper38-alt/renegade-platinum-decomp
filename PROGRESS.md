@@ -1490,7 +1490,7 @@ Added the hidden male Scientist at `(116,505)`, facing south under flag `0x0A27`
 
 ## Snowpoint City temple event and Ice-type Master
 
-Restored the Gym Guide and Palmer objects, both hidden Ace Trainer objects, and all six target coordinate-event slots. The temple gate challenge uses Renegade trainers 936 Aran and 937 Nephenee; stage triggers use target variable `VAR_WIFI_FRONTIER_CLEARED`. Palmer has a new state-gated dialogue/battle handler, and the existing Ice Master Hazel event remains at local ID 17. Zone-event member 164 matches all 760 target bytes exactly. Script entries 13–15 and 18–20 match their target bodies; entries 16 and 21 remain non-identical and their complete target behavior is not established. Full US Rev 0 build succeeded; SHA-1 `29d81a00ef8d79d4803fe2a7918a661ea4f6340d`. Changed-NARC identity is 6,284/6,492 (**96.80%**), with 208 mismatches and 32 unavailable target entries excluded. This is NARC byte identity, not overall completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json`.
+Restored the Gym Guide and Palmer objects, both hidden Ace Trainer objects, and all six target coordinate-event slots. The temple gate challenge uses Renegade trainers 936 Aran and 937 Nephenee; stage triggers use target variable `VAR_WIFI_FRONTIER_CLEARED`. The Palmer coordinate trigger advances `VAR_WIFI_FRONTIER_CLEARED`; the former source-side battle handler was removed after comparison showed the target entry only advances the state. The Ice Master Hazel event remains at local ID 17. Zone-event member 164 matches all 760 target bytes exactly. At this earlier checkpoint, only the noted entry bodies were validated. The latest audit now confirms all 21 entry offsets, while the full member remains different. Full US Rev 0 build succeeded; SHA-1 `29d81a00ef8d79d4803fe2a7918a661ea4f6340d`. Changed-NARC identity is 6,284/6,492 (**96.80%**), with 208 mismatches and 32 unavailable target entries excluded. This is NARC byte identity, not overall completion. Runtime is untested. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json`.
 
 ## Iron Island Riley exterior battle
 
@@ -1630,7 +1630,7 @@ Added all four official Mew event stages: Shroomish consumes an Oran Berry on Ro
 
 ## Latest batch: Snowpoint City temple sequence
 
-- Restored the target Gym Guide and Palmer objects, both hidden Ace Trainers, and all six coordinate-event slots. The temple gate challenge uses Renegade trainers 936 Aran and 937 Nephenee; stage scripts set `VAR_WIFI_FRONTIER_CLEARED` to 1–4. Palmer's postgame state-gated dialogue/battle handler and the existing Hazel Ice Master are present.
+- Restored the target Gym Guide and Palmer objects, both hidden Ace Trainers, and all six coordinate-event slots. The temple gate challenge uses Renegade trainers 936 Aran and 937 Nephenee; stage scripts set `VAR_WIFI_FRONTIER_CLEARED` to 1–4. The Palmer coordinate trigger advances the target frontier state; an earlier dialogue/battle handler was removed because it does not match the target entry. The Hazel Ice Master remains.
 - Zone-event member 164 matches all 760 target bytes. Script entries 13–15 and 18–20 match the target bodies; entries 16 and 21 remain non-identical and their complete target behavior is not established. Runtime is untested.
 - Full US Rev 0 build succeeded; SHA-1 `29d81a00ef8d79d4803fe2a7918a661ea4f6340d`. Fresh changed-NARC byte identity is 6,284/6,492 (**96.80%**), with 208 valid mismatches and 32 unavailable target entries excluded. This does not measure total game completion. Audit: `.toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json`.
 
@@ -2311,5 +2311,10 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 ## Snowpoint City: Temple- und Ice-Master-Script, Layoutstand
 
 - Der Temple-Challenge-Ablauf enthält nun die Ziel-Partyprüfung, Fade-Sequenzen, Trainerflag- und Objektfolgen. Der Ice-Master-Handler nutzt den Ziel-Flag `0x08EC`, die Einzel-Pokémon-/Eistyp-Prüfung, Hazel-Kampf, Icicle-Plate-Belohnung und Referenzpfade für Wiederholung und Niederlage.
-- Die Script-NARC wurde erfolgreich gebaut. Alle **21/21 Einstiegsoffsets** von Member 174 stimmen jetzt mit dem Ziel überein. Der Member selbst ist noch **1.780 statt 1.640 Byte** groß und weist 816 abweichende Bytes auf; besonders Palmers Entry-Inhalt und die nachgelagerten Handler brauchen weitere bytegenaue Anpassung.
+- Die Script-NARC wurde erfolgreich gebaut. Alle **21/21 Einstiegsoffsets** von Member 174 stimmen jetzt mit dem Ziel überein. Der Member selbst ist noch **1.644 statt 1.640 Byte** groß und weist 668 abweichende Bytes auf. Der Palmer-Entry entspricht nun dem Ziel-State-Setter; nachgelagerte Handler und Sprungziele brauchen weitere bytegenaue Anpassung.
 - Die aggregierten Bytequoten bleiben **181/215 Scripts = 84,19 %** und **6.458/6.492 vergleichbare NARC-Payloads = 99,48 %**. Das sind keine Gesamtumsetzungsquoten. Kein vollständiger ROM-Build und kein Laufzeittest in diesem Schritt. Audit: `.toolchain/tmp/script-audit-snowpoint-v2.json`.
+
+
+## Snowpoint City: Palmer-Trigger an Referenz angepasst
+
+Der zuvor rekonstruierte Palmer-Kampfhandler gehörte nicht zum Ziel-Scriptmember und wurde entfernt. Der Map-Trigger führt jetzt den Zielablauf aus: `ScrCmd_29F 1`, `VAR_WIFI_FRONTIER_CLEARED = 5`, Freigabe und Ende. Der Script-NARC-Build ist erfolgreich. Alle 21 Einstiegsoffsets stimmen; Member 174 liegt bei 1.644 statt 1.640 Byte und hat 668 unterschiedliche Bytes. Die vollständige Script-Byteidentität bleibt ausstehend. Die Gesamt-Audits bleiben bei **181/215 Scripts = 84,19 %** und **6.458/6.492 NARC-Payloads = 99,48 %**; dies sind keine Gesamtumsetzungsquoten. Kein vollständiger ROM-Build und kein Laufzeittest. Audit: `.toolchain/tmp/script-audit-snowpoint-v3.json`.

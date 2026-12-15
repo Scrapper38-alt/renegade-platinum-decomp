@@ -1,3 +1,9 @@
+## Blumenuhr der Ewigen-Arena (2026-12-15)
+
+Drei vorbereitete Spielstände starten jeweils vor einem der Trainer. In beiden ROMs wechseln Uhr und Trainerzähler nach dem Kampf wie erwartet von 0 auf 1, 1 auf 2 und 2 auf 3. Damit stimmen **3/3 geprüfte Übergänge (100 %)** überein. Je Lauf stimmen **9/9 Spielstand-Kategorien (100 %)** überein, alle gefundenen Block-Prüfsummen sind gültig.
+
+Die Läufe verwenden ein auf Level 100 gesetztes Chelast und starten an getrennten Positionen. Es gab keine diagnostischen RAM-Schreibzugriffe. Der gesamte Weg durch das Rätsel wurde damit nicht geprüft. Die Skripte `make_eterna_clock_fixture.py` und `verify_eterna_clock_saves.py` erzeugen die Eingaben und vergleichen die gespeicherten Ergebnisse. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Weg durch die Arena von Erzelingen (2026-12-15)
 
 Ein Lauf begann am Eingang der Arena von Erzelingen. In Build und Referenz wurden beide gewöhnlichen Trainer auf dem Weg besiegt. **2/2 Trainer-Flags (100 %)** wechselten gegenüber dem vorbereiteten Startstand auf besiegt. Nach dem Speichern stimmen **9/9 Spielstand-Kategorien (100 %)** überein. Alle gefundenen Block-Prüfsummen sind gültig. Es gab keine diagnostischen RAM-Schreibzugriffe.

@@ -32,35 +32,35 @@
     },
     "match": "Both baseline builds were exact matches before source data changes.",
     "current_build": {
-      "revision": "US Rev 0",
+      "revision": "US Rev 0 source, target header revision 1",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "6ecaf44ba11d3edf778e5c2bb3c0a06c4d58cb1d",
+      "sha1": "c89a346879ec110709f78cc4b86f9d69aba19cea",
       "build": "Full ROM build succeeded using the Metrowerks SDK under QEMU."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
-    "status": "changed_narc_and_map_headers_exact; runtime_and_save_validation_pending",
-    "source": "Map header and shared script archive correction",
+    "status": "all_valid_narc_members_and_map_headers_exact; early_emulator_and_save_smoke_tests_passed; full_runtime_validation_pending",
+    "source": "Battle type chart, intro Eevee, move palette, GTS window and ROM header",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full ROM build succeeded under QEMU. All 596 map headers match.",
+    "build_result": "Full ROM build succeeded under QEMU. Early boot and bidirectional early-save loading tested in melonDS DS.",
     "latest_measured_payload_identity": {
-      "matched_members": 6492,
-      "comparable_members": 6492,
+      "matched_members": 53269,
+      "comparable_members": 53269,
       "percent": 100.0,
-      "matched_script_members": 215,
-      "comparable_script_members": 215,
-      "script_percent": 100.0,
-      "mismatched_changed_narc_members": 0,
-      "note": "Scoped byte identity among comparable changed NARC payloads; 32 unavailable target indices excluded. Not whole-ROM identity or overall completion."
+      "common_archives": 214,
+      "invalid_target_entries_excluded": 32,
+      "matching_map_headers": 596,
+      "type_chart_entries": 330,
+      "note": "Scoped NARC payload identity and map header checks only. Overall completion and whole-ROM equivalence remain unmeasured."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-resources.json",
-      ".toolchain/tmp/narc-coverage-resources.json",
-      ".toolchain/tmp/target-vs-current-resources.json"
+      ".toolchain/tmp/all-narcs-header.json",
+      ".toolchain/tmp/map-headers-header.json",
+      ".toolchain/tmp/target-vs-current-header.json"
     ],
-    "last_successful_full_rom_sha1": "6ecaf44ba11d3edf778e5c2bb3c0a06c4d58cb1d",
-    "full_rom_sha1_current_source": "6ecaf44ba11d3edf778e5c2bb3c0a06c4d58cb1d",
+    "last_successful_full_rom_sha1": "c89a346879ec110709f78cc4b86f9d69aba19cea",
+    "full_rom_sha1_current_source": "c89a346879ec110709f78cc4b86f9d69aba19cea",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -4440,8 +4440,8 @@
   },
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
-    "revision": "US Rev 0",
-    "sha1": "eb1e9ec6b23bc6055303c05a6dff2c77d221b4e7",
+    "revision": "US Rev 0 source, target header revision 1",
+    "sha1": "c89a346879ec110709f78cc4b86f9d69aba19cea",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -6163,5 +6163,18 @@
     "full_rom_build": true,
     "audit": ".toolchain/tmp/map-headers-final.json",
     "runtime_tested": false
+  },
+  "latest_battle_and_runtime_batch": {
+    "type_chart_entries_exact": 330,
+    "intro_species": "Eevee",
+    "gts_window": "current window",
+    "header_revision": 1,
+    "narc_valid_members_exact": 53269,
+    "narc_common_archives": 214,
+    "invalid_target_entries": 32,
+    "runtime_core": "melonDS DS 1.4.0",
+    "early_save_cross_load": "both directions passed at initial bedroom position",
+    "intro_frame_comparison": "5 of 7 sampled frames match exactly; two frames show Eevee palette differences",
+    "remaining": "Full playthrough, battle behavior, later saves and hardware untested."
   }
 }

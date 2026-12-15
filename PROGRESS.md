@@ -2371,3 +2371,13 @@ Audits liegen unter `.toolchain/tmp/script-audit-resources.json`, `.toolchain/tm
 Die Kartenheader übernehmen jetzt die Referenzwerte für Wetter, Musik, Textbanken und gemeinsam genutzte Begegnungstabellen. Drei Karten verwenden wieder das gemeinsame Skriptarchiv `everywhere`. Alle **1.124 Skriptmember** und **534 Kartenevent-Member** stimmen bytegenau überein.
 
 Der Vollbuild unter QEMU gelang mit SHA-1 `6ecaf44ba11d3edf778e5c2bb3c0a06c4d58cb1d`. Der neue ARM9-Headervergleich bestätigt **596/596 Kartenheader (100,00 %)**. Die geänderten vergleichbaren NARC-Payloads liegen weiterhin bei **6.492/6.492 (100,00 %)**. Die 32 ungültigen Zielindizes sind ausgeschlossen. Engine, Overlays, Laufzeit und Save-Kompatibilität bleiben offen. Auditwerkzeug `tools/renegade/audit_map_headers.py`, Bericht `.toolchain/tmp/map-headers-final.json`.
+
+## Kampftabelle, ROM-Header und erste Laufzeittests (2026-12-15)
+
+Die native Kampftabelle enthält jetzt alle 330 Referenzeinträge einschließlich neutraler Treffer und Sondermarkierungen. Die Feen-Palette, Evoli in der Professor-Einleitung und das GTS-Fenster sind angepasst. Der US-Rev-0-Quellstand erzeugt den von der Referenz verwendeten Header-Revisionswert 1. Mit `-Drenegade_header=false` lässt sich für diesen Quellstand der ursprüngliche Header wählen.
+
+Der Vollbuild gelang mit SHA-1 `c89a346879ec110709f78cc4b86f9d69aba19cea`. Der vollständige NARC-Vergleich bestätigt **53.269/53.269 gültige Member in 214 Archiven (100,00 %)**. 32 ungültige Zielindizes sind ausgeschlossen. Alle 596 Kartenheader stimmen überein. Diese Werte beschreiben die jeweiligen Prüfungen und erlauben keine Gesamtquote für das Spiel.
+
+melonDS DS 1.4.0 startete den Build und die Referenz. Die Titelmesspunkte bis Frame 4.800 stimmen überein. Ein automatisierter Durchlauf der Einleitung erreichte das Spielerzimmer. Fünf von sieben späteren Bildmesspunkten waren identisch, zwei zeigten Farbunterschiede während der Evoli-Animation. Im Zimmer erstellte Speicherstände ließen sich in beiden Richtungen laden. Ab Frame 5.600 waren die sechs geprüften Bilder nach dem gegenseitigen Laden identisch. Team, PC, spätere Story und Hardware bleiben ungeprüft.
+
+Prüfwerkzeuge und Eingabefolgen liegen unter `tools/renegade`. Berichte liegen unter `.toolchain/tmp/all-narcs-header.json`, `map-headers-header.json` und `target-vs-current-header.json`.

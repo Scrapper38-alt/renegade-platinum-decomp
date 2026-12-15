@@ -422,11 +422,8 @@ static void GTSSearchListing_DrawRequirementsInfo(Window *window, MessageLoader 
 
     GTSDeposit_DrawSpeciesText(window, speciesMessageLoader, requirements->species, 0, 3, TEXT_COLOR(15, 2, 0));
     GTSDeposit_DrawGenderText(window, gtsMessageLoader, requirements->gender, 0, 3, 70, TEXT_COLOR(15, 2, 0));
-#if POKEPLATINUM_REVISION == 0
-    GTSDeposit_DrawLevelText(window + 1, gtsMessageLoader, GTS_FindLevelMessageIndex(requirements->level, requirements->level2, 0), 0, 19, TEXT_COLOR(15, 2, 0), 0, 8);
-#else
+// The reference uses the current window for the level text.
     GTSDeposit_DrawLevelText(window, gtsMessageLoader, GTS_FindLevelMessageIndex(requirements->level, requirements->level2, 0), 0, 19, TEXT_COLOR(15, 2, 0), 0, 8);
-#endif
 }
 
 static void GTSSearchListing_DrawTrainerLocationText(Window *window, String *countryString, String *cityString)

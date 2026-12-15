@@ -22,3 +22,9 @@ ninja -C build-qemu pokeplatinum.us.nds
 [PROGRESS.md](PROGRESS.md) hält die Arbeitsschritte fest. [RECONSTRUCTION_MANIFEST.md](RECONSTRUCTION_MANIFEST.md) und das zugehörige JSON erfassen Änderungen und Nachweise. [VALIDATION_REPORT.md](VALIDATION_REPORT.md) enthält die Ergebnisse und offenen Prüfungen. Die aktuellen Quoten beziehen sich auf bytegleiche Archivmitglieder. Für die gesamte ROM ist bisher keine Gleichheit nachgewiesen.
 
 Die Vergleichswerkzeuge liegen unter `tools/renegade/`. Die Architektur beschreibt [ARCHITECTURE.md](ARCHITECTURE.md). Basis-ROMs, Referenz-ROMs und lokale Buildausgaben gehören nicht in die Versionsverwaltung. Für die Referenz wird eine rechtmäßig bereitgestellte saubere Platinum-ROM mit dem offiziellen Patch verwendet.
+
+## Renegade reconstruction checks
+
+For the US Rev 0 source build, configure Meson with `-Drevision=0`. The default `-Drenegade_header=true` selects the reference header revision. Set it to false to use the original Rev 0 header. The optional `meson/cross_qemu.ini` runs the Metrowerks tools through `tools/renegade/mw_qemu.py` when native i386 execution is unavailable. The runner expects the installed Metroskrew SDK, qemu-i386-static and an i386 sysroot. Its paths can be overridden using `MW_TOOLCHAIN`, `MW_QEMU` and `MW_SYSROOT`.
+
+`tools/renegade/audit_all_narcs.py TARGET_NITROFS REBUILT_NITROFS --output report.json` compares valid NARC members. `tools/renegade/run_libretro.py CORE_SO ROM --frames 16000 --inputs tools/renegade/intro_smoke_inputs.json --output test-output` runs the introductory smoke test with a separately installed DS libretro core. Use `--save` to load a raw cartridge save. See `VALIDATION_REPORT.md` for the tested scope.

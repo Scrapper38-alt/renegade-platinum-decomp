@@ -20,11 +20,28 @@ def main():
         raise SystemExit("expected mwccarm, mwasmarm or mwldarm")
     if args[:1] != ["-wrap:sdk"] or len(args) < 2:
         raise SystemExit("expected -wrap:sdk VERSION")
-    version, *args = args[1:]
-    if version != "2.0/sp2p2":
-        raise SystemExit("only SDK 2.0/sp2p2 is supported")
-    if any(arg.startswith("-wrap:") for arg in args):
-        raise SystemExit("additional wrapper options are unsupported")
+    # Nested subprojects may request SDK include sets. NitroSDK PCH files
+    # require the sp1p2 compiler. Legacy crypto SDK selections only affect
+    # library headers, so retain the primary compiler for those.
+    sdk_args = []
+    remaining = []
+    while args:
+        arg, *args = args
+        if arg == "-wrap:sdk":
+            if not args:
+                raise SystemExit("missing SDK version")
+            version, *args = args
+            if not version or any(char not in "0123456789abcdefghijklmnopqrstuvwxyz/._-" for char in version) or ".." in version:
+                raise SystemExit("invalid SDK version")
+            sdk_args.append(version)
+        elif arg == "-wrap:noipa":
+            continue
+        elif arg.startswith("-wrap:"):
+            raise SystemExit("unsupported wrapper option")
+        else:
+            remaining.append(arg)
+    version = sdk_args[-1] if sdk_args[-1] == "2.0/sp1p2" else sdk_args[0]
+    args = remaining
     config = tools / "share/metroskrew/sdk/ds" / version
     executable = tools / "bin" / (config / f"{tool}.exe.txt").read_text().strip()
     sdk = tools / "lib/metroskrew/sdk" / (config / "lib.txt").read_text().strip()

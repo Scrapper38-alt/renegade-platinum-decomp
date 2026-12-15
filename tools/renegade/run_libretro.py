@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""Run a DS libretro core headlessly with deterministic frame-based inputs."""
+
+import argparse
+from collections import Counter
+import ctypes as C
+import hashlib
+import json
+from pathlib import Path
+
+
+class GameInfo(C.Structure):
+    _fields_ = [("path", C.c_char_p), ("data", C.c_void_p),
+                ("size", C.c_size_t), ("meta", C.c_char_p)]
+
+
+class SystemInfo(C.Structure):
+    _fields_ = [("name", C.c_char_p), ("version", C.c_char_p),
+                ("extensions", C.c_char_p), ("need_fullpath", C.c_bool),
+                ("block_extract", C.c_bool)]
+
+
+class Variable(C.Structure):
+    _fields_ = [("key", C.c_char_p), ("value", C.c_char_p)]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("core", type=Path)
+    parser.add_argument("rom", type=Path)
+    parser.add_argument("--frames", type=int, default=600)
+    parser.add_argument("--inputs", type=Path, help="JSON list of frame/start, end, buttons and optional touch")
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--snapshots", help="comma-separated frame numbers to capture")
+    parser.add_argument("--option", action="append", default=[], help="core option as key=value")
+    parser.add_argument("--trace-inputs", action="store_true")
+    parser.add_argument("--save", type=Path, help="initial raw cartridge save")
+    args = parser.parse_args()
+    if args.frames < 1:
+        parser.error("--frames must be positive")
+    args.output.mkdir(parents=True, exist_ok=True)
+    events = json.loads(args.inputs.read_text()) if args.inputs else []
+    events_by_frame = {}
+    for event in events:
+        for frame in range(event["start"], event["end"]):
+            events_by_frame.setdefault(frame, []).append(event)
+    overrides = dict(item.encode().split(b"=", 1) for item in args.option)
+    captures = {int(n) for n in args.snapshots.split(",")} if args.snapshots else {1, 60, 180, 300, 600, 1200, 2400}
+    core = C.CDLL(str(args.core.resolve()))
+    env_type = C.CFUNCTYPE(C.c_bool, C.c_uint, C.c_void_p)
+    video_type = C.CFUNCTYPE(None, C.c_void_p, C.c_uint, C.c_uint, C.c_size_t)
+    audio_type = C.CFUNCTYPE(None, C.c_int16, C.c_int16)
+    batch_type = C.CFUNCTYPE(C.c_size_t, C.c_void_p, C.c_size_t)
+    poll_type = C.CFUNCTYPE(None)
+    input_type = C.CFUNCTYPE(C.c_int16, C.c_uint, C.c_uint, C.c_uint, C.c_uint)
+    state = {"format": 0, "frame": 0, "video": None, "options": {}, "shutdown": False}
+    directory = str(args.output.resolve()).encode()
+    names = {"B": 0, "Y": 1, "SELECT": 2, "START": 3, "UP": 4,
+             "DOWN": 5, "LEFT": 6, "RIGHT": 7, "A": 8, "X": 9, "L": 10, "R": 11, "L2": 12, "R2": 13}
+
+    @env_type
+    def environment(command, ptr):
+        command &= 0xffff
+        if command in (9, 31):  # system and save directories
+            C.cast(ptr, C.POINTER(C.c_char_p))[0] = directory
+            return True
+        if command == 3:
+            C.cast(ptr, C.POINTER(C.c_bool))[0] = True
+            return True
+        if command == 10:
+            state["format"] = C.cast(ptr, C.POINTER(C.c_int))[0]
+            return state["format"] in (0, 1, 2)
+        if command == 16:
+            variables = C.cast(ptr, C.POINTER(Variable))
+            i = 0
+            while variables[i].key:
+                key, value = variables[i].key, variables[i].value
+                if value and b";" in value:
+                    state["options"][key] = overrides.get(key, value.split(b";", 1)[1].strip().split(b"|", 1)[0])
+                i += 1
+            return True
+        if command == 15:
+            var = C.cast(ptr, C.POINTER(Variable))
+            value = state["options"].get(var[0].key)
+            if value is None:
+                return False
+            var[0].value = value
+            return True
+        if command == 17:
+            C.cast(ptr, C.POINTER(C.c_bool))[0] = False
+            return True
+        if command == 7:
+            state["shutdown"] = True
+            return True
+        if command == 24:
+            C.cast(ptr, C.POINTER(C.c_uint64))[0] = (1 << 1) | (1 << 6)
+            return True
+        if command == 59:
+            C.cast(ptr, C.POINTER(C.c_uint))[0] = 1
+            return True
+        if command == 39:
+            C.cast(ptr, C.POINTER(C.c_uint))[0] = 0
+            return True
+        if command in (18, 32, 35, 36, 37):
+            return True
+        return False
+
+    @video_type
+    def video(data, width, height, pitch):
+        if data and data != C.c_void_p(-1).value:
+            state["video"] = (C.string_at(data, pitch * height), width, height, pitch, state["format"])
+
+    @audio_type
+    def audio(left, right):
+        pass
+
+    @batch_type
+    def audio_batch(data, frames):
+        return frames
+
+    @poll_type
+    def poll():
+        pass
+
+    counts = Counter()
+    @input_type
+    def input_state(port, device, index, button):
+        active = events_by_frame.get(state["frame"], ())
+        device &= 0xff
+        if args.trace_inputs:
+            counts[(device, button)] += 1
+        if device == 1 and port == 0:
+            return int(any(names.get(name.upper()) == button for event in active for name in event.get("buttons", [])))
+        if device == 6 and port == 0:
+            touch = next((event["touch"] for event in active if "touch" in event), None)
+            if touch is None:
+                return 0
+            if button == 0:
+                return int(touch[0])
+            if button == 1:
+                return int(touch[1])
+            if button in (2, 3):
+                return 1
+        return 0
+
+    for name, callback, typ in (
+        ("retro_set_environment", environment, env_type),
+        ("retro_set_video_refresh", video, video_type),
+        ("retro_set_audio_sample", audio, audio_type),
+        ("retro_set_audio_sample_batch", audio_batch, batch_type),
+        ("retro_set_input_poll", poll, poll_type),
+        ("retro_set_input_state", input_state, input_type),
+    ):
+        fn = getattr(core, name)
+        fn.argtypes = [typ]
+        fn(callback)
+    core.retro_get_system_info.argtypes = [C.POINTER(SystemInfo)]
+    info = SystemInfo()
+    core.retro_get_system_info(C.byref(info))
+    core.retro_init()
+    core.retro_load_game.argtypes = [C.POINTER(GameInfo)]
+    core.retro_load_game.restype = C.c_bool
+    rom_bytes = None if info.need_fullpath else args.rom.read_bytes()
+    buffer = C.create_string_buffer(rom_bytes) if rom_bytes is not None else None
+    game = GameInfo(str(args.rom.resolve()).encode(), C.cast(buffer, C.c_void_p) if buffer else None,
+                    len(rom_bytes) if rom_bytes else 0, None)
+    if not core.retro_load_game(C.byref(game)):
+        raise SystemExit("Core could not load the ROM")
+    core.retro_get_memory_data.argtypes = [C.c_uint]
+    core.retro_get_memory_data.restype = C.c_void_p
+    core.retro_get_memory_size.argtypes = [C.c_uint]
+    core.retro_get_memory_size.restype = C.c_size_t
+    if args.save:
+        saved = args.save.read_bytes()
+        ptr, size = core.retro_get_memory_data(0), core.retro_get_memory_size(0)
+        if not ptr or len(saved) != size:
+            raise SystemExit(f"Save size {len(saved)} does not match core memory size {size}")
+        C.memmove(ptr, saved, size)
+
+    def snapshot(frame):
+        if state["video"] is None:
+            return None
+        raw, width, height, pitch, fmt = state["video"]
+        pixels = bytearray()
+        for y in range(height):
+            for x in range(width):
+                offset = y * pitch + x * (4 if fmt == 1 else 2)
+                value = int.from_bytes(raw[offset:offset + (4 if fmt == 1 else 2)], "little")
+                if fmt == 1:
+                    rgb = ((value >> 16) & 255, (value >> 8) & 255, value & 255)
+                else:
+                    bits = 6 if fmt == 2 else 5
+                    red = (value >> (bits + 5)) & 31
+                    green = (value >> 5) & ((1 << bits) - 1)
+                    blue = value & 31
+                    rgb = (red * 255 // 31, green * 255 // ((1 << bits) - 1), blue * 255 // 31)
+                pixels.extend(rgb)
+        image = f"P6\n{width} {height}\n255\n".encode() + pixels
+        (args.output / f"frame-{frame:06}.ppm").write_bytes(image)
+        return hashlib.sha256(image).hexdigest()
+
+    hashes = {}
+    for frame in range(args.frames):
+        state["frame"] = frame
+        core.retro_run()
+        if frame + 1 in captures or frame + 1 == args.frames:
+            hashes[str(frame + 1)] = snapshot(frame + 1)
+        if state["shutdown"]:
+            break
+    ptr, size = core.retro_get_memory_data(0), core.retro_get_memory_size(0)
+    if ptr and size:
+        (args.output / "cartridge.sav").write_bytes(C.string_at(ptr, size))
+    result = {"core": (info.name or b"").decode(), "version": (info.version or b"").decode(),
+              "frames": frame + 1, "shutdown": state["shutdown"], "video_sha256": hashes,
+              "save_size": size, "input_counts": {str(k): v for k, v in counts.items()}, "core_options": {k.decode(): v.decode() for k, v in state["options"].items()}}
+    (args.output / "run.json").write_text(json.dumps(result, indent=2) + "\n")
+    print(json.dumps({key: value for key, value in result.items() if key != "core_options"}))
+    core.retro_unload_game()
+    core.retro_deinit()
+
+
+if __name__ == "__main__":
+    main()

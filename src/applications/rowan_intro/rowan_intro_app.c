@@ -188,7 +188,7 @@ enum DisplayMessageState {
     DM_STATE_END,
 };
 
-enum BunearyAnimState {
+enum EeveeAnimState {
     BA_STATE_INIT = 0,
     BA_STATE_MOVE_UP_BOTTOM_SCREEN,
     BA_STATE_SHOW_ON_TOP_SCREEN,
@@ -262,16 +262,16 @@ typedef struct RowanIntro {
     int delayUpdateCounter;
     union {
         int progressCounter;
-        enum BunearyAnimState bunearyAnimState;
+        enum EeveeAnimState eeveeAnimState;
     } animData;
     int animDelayUpdateCounter;
     int unused2[3];
-    int bunearyAnimCarryover;
-    int bunearyParabolaCoeff;
-    int bunearyAnimUpdateCounter;
-    int bunearyPaletteBlendUpdateCounter;
-    u16 *bunearyPalette;
-    u16 *bunearyBlendedPalette;
+    int eeveeAnimCarryover;
+    int eeveeParabolaCoeff;
+    int eeveeAnimUpdateCounter;
+    int eeveePaletteBlendUpdateCounter;
+    u16 *eeveePalette;
+    u16 *eeveeBlendedPalette;
 } RowanIntro;
 
 static void RowanIntro_VBlankCallback(void *manager);
@@ -328,8 +328,8 @@ BOOL RowanIntro_Init(ApplicationManager *appMan, int *unusedState)
     manager->bgLayer2TilemapIndex = 0;
     manager->bgSubLayer3TilemapIndex = 0;
     manager->delayUpdateCounter = 0;
-    manager->bunearyPalette = Heap_Alloc(HEAP_ID_ROWAN_INTRO, 0x20);
-    manager->bunearyBlendedPalette = Heap_Alloc(HEAP_ID_ROWAN_INTRO, 0x20);
+    manager->eeveePalette = Heap_Alloc(HEAP_ID_ROWAN_INTRO, 0x20);
+    manager->eeveeBlendedPalette = Heap_Alloc(HEAP_ID_ROWAN_INTRO, 0x20);
 
     return TRUE;
 }
@@ -427,8 +427,8 @@ BOOL RowanIntro_Exit(ApplicationManager *appMan, int *unusedState)
     RowanIntro *manager = ApplicationManager_Data(appMan);
     enum HeapID heapID = manager->heapID;
 
-    Heap_Free(manager->bunearyPalette);
-    Heap_Free(manager->bunearyBlendedPalette);
+    Heap_Free(manager->eeveePalette);
+    Heap_Free(manager->eeveeBlendedPalette);
 
     TrainerInfo_SetNameFromString(
         SaveData_GetTrainerInfo(manager->saveData),
@@ -1439,7 +1439,7 @@ static void RowanIntro_LoadSubLayer3Tilemap(RowanIntro *manager)
     }
 }
 
-static const u8 sBunearyLoadTilemapRectRawData[] = {
+static const u8 sEeveeLoadTilemapRectRawData[] = {
     0x0,
     0x1,
     0x2,
@@ -1542,7 +1542,7 @@ static const u8 sBunearyLoadTilemapRectRawData[] = {
     0x63
 };
 
-static void RowanIntro_LoadBunearySprite(RowanIntro *manager)
+static void RowanIntro_LoadEeveeSprite(RowanIntro *manager)
 {
     PokemonSpriteTemplate spriteTemplate;
     u16 *rawData;
@@ -1556,7 +1556,7 @@ static void RowanIntro_LoadBunearySprite(RowanIntro *manager)
 
     BuildPokemonSpriteTemplate(
         &spriteTemplate,
-        SPECIES_BUNEARY,
+        SPECIES_EEVEE,
         GENDER_MALE,
         FACE_FRONT,
         FALSE,
@@ -1569,7 +1569,7 @@ static void RowanIntro_LoadBunearySprite(RowanIntro *manager)
         int i;
 
         for (i = 0; i < (10 * 10); i++) {
-            rawData[i] = sBunearyLoadTilemapRectRawData[i] + 1;
+            rawData[i] = sEeveeLoadTilemapRectRawData[i] + 1;
         }
     }
 
@@ -1582,9 +1582,9 @@ static void RowanIntro_LoadBunearySprite(RowanIntro *manager)
         spriteTemplate.palette,
         manager->heapID);
 
-    MI_CpuCopy32(paletteBuffer, manager->bunearyPalette, 0x20);
+    MI_CpuCopy32(paletteBuffer, manager->eeveePalette, 0x20);
 
-    BlendPalettes(manager->bunearyPalette, paletteBuffer, 1, 16, 0x6a3c);
+    BlendPalettes(manager->eeveePalette, paletteBuffer, 1, 16, 0x6a3c);
     Bg_FillTilemapRect(
         manager->bgConfig,
         mainBgLayer,
@@ -1815,31 +1815,31 @@ static BOOL RowanIntro_AnimateAvatarShrink(RowanIntro *manager)
     return isFinished;
 }
 
-static void RowanIntro_AnimateBuneary_BlendSpritePalette(RowanIntro *manager)
+static void RowanIntro_AnimateEevee_BlendSpritePalette(RowanIntro *manager)
 {
-    if (manager->bunearyPaletteBlendUpdateCounter > 0) {
-        manager->bunearyPaletteBlendUpdateCounter--;
+    if (manager->eeveePaletteBlendUpdateCounter > 0) {
+        manager->eeveePaletteBlendUpdateCounter--;
 
         BlendPalettes(
-            manager->bunearyPalette,
-            manager->bunearyBlendedPalette,
+            manager->eeveePalette,
+            manager->eeveeBlendedPalette,
             1,
-            manager->bunearyPaletteBlendUpdateCounter / 3,
+            manager->eeveePaletteBlendUpdateCounter / 3,
             0x6a3c);
         Bg_LoadPalette(
             BG_LAYER_MAIN_2,
-            manager->bunearyBlendedPalette,
+            manager->eeveeBlendedPalette,
             PALETTE_SIZE_BYTES,
             (2 * 16) * 8);
         Bg_LoadPalette(
             BG_LAYER_SUB_1,
-            manager->bunearyBlendedPalette,
+            manager->eeveeBlendedPalette,
             PALETTE_SIZE_BYTES,
             (2 * 16) * 10);
     }
 }
 
-static BOOL RowanIntro_AnimateBuneary(RowanIntro *manager, enum BunearyAnimState *state)
+static BOOL RowanIntro_AnimateEevee(RowanIntro *manager, enum EeveeAnimState *state)
 {
     BOOL isFinished = FALSE;
 
@@ -1858,21 +1858,21 @@ static BOOL RowanIntro_AnimateBuneary(RowanIntro *manager, enum BunearyAnimState
         Bg_SetPriority(BG_LAYER_MAIN_2, 0);
         Bg_ToggleLayer(BG_LAYER_SUB_1, TRUE);
 
-        manager->bunearyAnimCarryover = 0;
-        manager->bunearyParabolaCoeff = 8;
-        manager->bunearyAnimUpdateCounter = 0;
-        manager->bunearyPaletteBlendUpdateCounter = (16 * 3);
+        manager->eeveeAnimCarryover = 0;
+        manager->eeveeParabolaCoeff = 8;
+        manager->eeveeAnimUpdateCounter = 0;
+        manager->eeveePaletteBlendUpdateCounter = (16 * 3);
         *state = BA_STATE_MOVE_UP_BOTTOM_SCREEN;
         break;
     case BA_STATE_MOVE_UP_BOTTOM_SCREEN: {
         Bg_GetXOffset(manager->bgConfig, 2);
         int yOffset = Bg_GetYOffset(manager->bgConfig, 5);
-        int linearTerm = manager->bunearyParabolaCoeff * 9 * manager->bunearyAnimUpdateCounter;
-        int quadraticTerm = 9 * manager->bunearyAnimUpdateCounter * manager->bunearyAnimUpdateCounter / 2;
+        int linearTerm = manager->eeveeParabolaCoeff * 9 * manager->eeveeAnimUpdateCounter;
+        int quadraticTerm = 9 * manager->eeveeAnimUpdateCounter * manager->eeveeAnimUpdateCounter / 2;
         int newYOffset = linearTerm - quadraticTerm;
 
         if (yOffset < 8 * 11) {
-            manager->bunearyAnimUpdateCounter++;
+            manager->eeveeAnimUpdateCounter++;
             Bg_SetOffset(
                 manager->bgConfig,
                 BG_LAYER_MAIN_2,
@@ -1890,41 +1890,41 @@ static BOOL RowanIntro_AnimateBuneary(RowanIntro *manager, enum BunearyAnimState
                 newYOffset);
         } else {
             Bg_ToggleLayer(BG_LAYER_SUB_1, FALSE);
-            manager->bunearyAnimUpdateCounter = 0;
+            manager->eeveeAnimUpdateCounter = 0;
             *state = BA_STATE_SHOW_ON_TOP_SCREEN;
         }
     } break;
     case BA_STATE_SHOW_ON_TOP_SCREEN:
-        if (manager->bunearyAnimUpdateCounter) {
-            manager->bunearyAnimUpdateCounter--;
+        if (manager->eeveeAnimUpdateCounter) {
+            manager->eeveeAnimUpdateCounter--;
         } else {
             Bg_ToggleLayer(BG_LAYER_MAIN_2, TRUE);
-            manager->bunearyAnimCarryover = 0;
-            manager->bunearyParabolaCoeff = 9;
-            manager->bunearyAnimUpdateCounter = 0;
+            manager->eeveeAnimCarryover = 0;
+            manager->eeveeParabolaCoeff = 9;
+            manager->eeveeAnimUpdateCounter = 0;
             *state = BA_STATE_JUMP_UP_AND_DOWN;
         }
         break;
     case BA_STATE_JUMP_UP_AND_DOWN: {
         Bg_GetXOffset(manager->bgConfig, 2);
         Bg_GetYOffset(manager->bgConfig, 2);
-        int linearTerm = manager->bunearyParabolaCoeff * 9 * manager->bunearyAnimUpdateCounter;
-        int quadraticTerm = 9 * manager->bunearyAnimUpdateCounter * manager->bunearyAnimUpdateCounter / 2;
+        int linearTerm = manager->eeveeParabolaCoeff * 9 * manager->eeveeAnimUpdateCounter;
+        int quadraticTerm = 9 * manager->eeveeAnimUpdateCounter * manager->eeveeAnimUpdateCounter / 2;
         int newYOffset = (-8 * 13) + linearTerm - quadraticTerm;
 
-        if ((manager->bunearyAnimCarryover > 0) && (newYOffset <= 0)) {
+        if ((manager->eeveeAnimCarryover > 0) && (newYOffset <= 0)) {
             Bg_SetOffset(
                 manager->bgConfig,
                 BG_LAYER_MAIN_2,
                 BG_OFFSET_UPDATE_SET_Y,
                 0);
-            manager->bunearyAnimCarryover = 0;
-            manager->bunearyParabolaCoeff = 3;
-            manager->bunearyAnimUpdateCounter = 0;
+            manager->eeveeAnimCarryover = 0;
+            manager->eeveeParabolaCoeff = 3;
+            manager->eeveeAnimUpdateCounter = 0;
             *state = BA_STATE_JUMP_RIGHT;
         } else {
-            manager->bunearyAnimUpdateCounter++;
-            manager->bunearyAnimCarryover = newYOffset;
+            manager->eeveeAnimUpdateCounter++;
+            manager->eeveeAnimCarryover = newYOffset;
             Bg_SetOffset(
                 manager->bgConfig,
                 BG_LAYER_MAIN_2,
@@ -1946,22 +1946,22 @@ static BOOL RowanIntro_AnimateBuneary(RowanIntro *manager, enum BunearyAnimState
     case BA_STATE_JUMP_RIGHT: {
         Bg_GetXOffset(manager->bgConfig, 2);
         Bg_GetYOffset(manager->bgConfig, 2);
-        int linearTerm = manager->bunearyParabolaCoeff * 9 * manager->bunearyAnimUpdateCounter;
-        int quadraticTerm = 9 * manager->bunearyAnimUpdateCounter * manager->bunearyAnimUpdateCounter / 3;
+        int linearTerm = manager->eeveeParabolaCoeff * 9 * manager->eeveeAnimUpdateCounter;
+        int quadraticTerm = 9 * manager->eeveeAnimUpdateCounter * manager->eeveeAnimUpdateCounter / 3;
         int newYOffset = linearTerm - quadraticTerm;
 
-        if ((manager->bunearyAnimCarryover > 0) && (newYOffset <= 0)) {
+        if ((manager->eeveeAnimCarryover > 0) && (newYOffset <= 0)) {
             Bg_SetOffset(
                 manager->bgConfig,
                 BG_LAYER_MAIN_2,
                 BG_OFFSET_UPDATE_SET_Y,
                 0);
-            manager->bunearyAnimCarryover = 0;
-            manager->bunearyParabolaCoeff = 3;
-            manager->bunearyAnimUpdateCounter = 0;
+            manager->eeveeAnimCarryover = 0;
+            manager->eeveeParabolaCoeff = 3;
+            manager->eeveeAnimUpdateCounter = 0;
             *state = BA_STATE_JUMP_LEFT;
         } else {
-            manager->bunearyAnimUpdateCounter++;
+            manager->eeveeAnimUpdateCounter++;
             Bg_SetOffset(
                 manager->bgConfig,
                 BG_LAYER_MAIN_2,
@@ -1972,17 +1972,17 @@ static BOOL RowanIntro_AnimateBuneary(RowanIntro *manager, enum BunearyAnimState
                 BG_LAYER_MAIN_2,
                 BG_OFFSET_UPDATE_SET_Y,
                 newYOffset);
-            manager->bunearyAnimCarryover = newYOffset;
+            manager->eeveeAnimCarryover = newYOffset;
         }
     } break;
     case BA_STATE_JUMP_LEFT: {
         Bg_GetXOffset(manager->bgConfig, 2);
         Bg_GetYOffset(manager->bgConfig, 2);
-        int linearTerm = manager->bunearyParabolaCoeff * 9 * manager->bunearyAnimUpdateCounter;
-        int quadraticTerm = 9 * manager->bunearyAnimUpdateCounter * manager->bunearyAnimUpdateCounter / 3;
+        int linearTerm = manager->eeveeParabolaCoeff * 9 * manager->eeveeAnimUpdateCounter;
+        int quadraticTerm = 9 * manager->eeveeAnimUpdateCounter * manager->eeveeAnimUpdateCounter / 3;
         int newYOffset = linearTerm - quadraticTerm;
 
-        if ((manager->bunearyAnimCarryover > 0) && (newYOffset <= 0)) {
+        if ((manager->eeveeAnimCarryover > 0) && (newYOffset <= 0)) {
             Bg_SetOffset(
                 manager->bgConfig,
                 BG_LAYER_MAIN_2,
@@ -1990,7 +1990,7 @@ static BOOL RowanIntro_AnimateBuneary(RowanIntro *manager, enum BunearyAnimState
                 0);
             *state = BA_STATE_END;
         } else {
-            manager->bunearyAnimUpdateCounter++;
+            manager->eeveeAnimUpdateCounter++;
             Bg_SetOffset(
                 manager->bgConfig,
                 BG_LAYER_MAIN_2,
@@ -2001,21 +2001,21 @@ static BOOL RowanIntro_AnimateBuneary(RowanIntro *manager, enum BunearyAnimState
                 BG_LAYER_MAIN_2,
                 BG_OFFSET_UPDATE_SET_Y,
                 newYOffset);
-            manager->bunearyAnimCarryover = newYOffset;
+            manager->eeveeAnimCarryover = newYOffset;
         }
     } break;
     case BA_STATE_END:
-        Sound_PlayPokemonCry(SPECIES_BUNEARY, 0);
+        Sound_PlayPokemonCry(SPECIES_EEVEE, 0);
         isFinished = TRUE;
         break;
     }
 
-    RowanIntro_AnimateBuneary_BlendSpritePalette(manager);
+    RowanIntro_AnimateEevee_BlendSpritePalette(manager);
 
     return isFinished;
 }
 
-static void RowanIntro_SetBunearyLayerPriority(RowanIntro *manager)
+static void RowanIntro_SetEeveeLayerPriority(RowanIntro *manager)
 {
     Bg_SetPriority(BG_LAYER_MAIN_2, 1);
 }
@@ -2503,10 +2503,10 @@ static BOOL RowanIntro_Run(RowanIntro *manager)
         }
         break;
     case RI_STATE_PKBL_ANIM_SPAWN_PKM_AND_FLASH_4:
-        RowanIntro_LoadBunearySprite(manager);
+        RowanIntro_LoadEeveeSprite(manager);
         Bg_ToggleLayer(BG_LAYER_SUB_2, FALSE);
-        manager->animData.bunearyAnimState = BA_STATE_INIT;
-        RowanIntro_AnimateBuneary(manager, &manager->animData.bunearyAnimState);
+        manager->animData.eeveeAnimState = BA_STATE_INIT;
+        RowanIntro_AnimateEevee(manager, &manager->animData.eeveeAnimState);
         manager->bgSubLayer3TilemapIndex = 0;
         RowanIntro_LoadSubLayer3Tilemap(manager);
         BrightnessController_StartTransition(
@@ -2524,14 +2524,14 @@ static BOOL RowanIntro_Run(RowanIntro *manager)
         manager->state = RI_STATE_PKBL_ANIM_MV_PKM_UP_AND_FLASH_END;
         break;
     case RI_STATE_PKBL_ANIM_MV_PKM_UP_AND_FLASH_END:
-        RowanIntro_AnimateBuneary(manager, &manager->animData.bunearyAnimState);
+        RowanIntro_AnimateEevee(manager, &manager->animData.eeveeAnimState);
 
         if ((BrightnessController_IsTransitionComplete(BRIGHTNESS_MAIN_SCREEN) == TRUE) && (BrightnessController_IsTransitionComplete(BRIGHTNESS_SUB_SCREEN) == TRUE)) {
             manager->state = RI_STATE_PKBL_ANIM_MV_PKM_DOWN_AND_BOUNCE;
         }
         break;
     case RI_STATE_PKBL_ANIM_MV_PKM_DOWN_AND_BOUNCE:
-        if (RowanIntro_AnimateBuneary(manager, &manager->animData.bunearyAnimState) == TRUE) {
+        if (RowanIntro_AnimateEevee(manager, &manager->animData.eeveeAnimState) == TRUE) {
             manager->state = RI_STATE_PKBL_ANIM_END_DELAY;
         }
         break;
@@ -2550,7 +2550,7 @@ static BOOL RowanIntro_Run(RowanIntro *manager)
         break;
     case RI_STATE_PKBL_PUT_AWAY_PKM:
         if (RowanIntro_FadeBgLayer(manager, BG_LAYER_MAIN_2, FADE_OUT) == TRUE) {
-            RowanIntro_SetBunearyLayerPriority(manager);
+            RowanIntro_SetEeveeLayerPriority(manager);
             manager->state = RI_STATE_BETWEEN_DIALOGUE_DELAY;
         }
         break;

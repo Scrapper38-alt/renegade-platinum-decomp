@@ -18,7 +18,11 @@ sbins_arm7_sha1 = files('sbins_arm7.sha1')
 
 if get_option('revision') == '0'
     rom_header_template = files('rom_header_template_rev0.sbin')
-    rom_ini = files('rom_rev0.ini')
+    if get_option('renegade_header')
+        rom_ini = files('rom_renegade.ini')
+    else
+        rom_ini = files('rom_rev0.ini')
+    endif
     sbins_for_rev_sha1 = files('sbins_rev0.sha1')
     rom_sha1 = files('rom_rev0.sha1')
 else

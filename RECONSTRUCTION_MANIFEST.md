@@ -1470,3 +1470,9 @@ Audits liegen unter `.toolchain/tmp/script-audit-resources.json`, `.toolchain/tm
 Die Kartenheader übernehmen jetzt die Referenzwerte für Wetter, Musik, Textbanken und gemeinsam genutzte Begegnungstabellen. Drei Karten verwenden wieder das gemeinsame Skriptarchiv `everywhere`. Alle **1.124 Skriptmember** und **534 Kartenevent-Member** stimmen bytegenau überein.
 
 Der Vollbuild unter QEMU gelang mit SHA-1 `6ecaf44ba11d3edf778e5c2bb3c0a06c4d58cb1d`. Der neue ARM9-Headervergleich bestätigt **596/596 Kartenheader (100,00 %)**. Die geänderten vergleichbaren NARC-Payloads liegen weiterhin bei **6.492/6.492 (100,00 %)**. Die 32 ungültigen Zielindizes sind ausgeschlossen. Engine, Overlays, Laufzeit und Save-Kompatibilität bleiben offen. Auditwerkzeug `tools/renegade/audit_map_headers.py`, Bericht `.toolchain/tmp/map-headers-final.json`.
+
+## Kampftypen, Darstellung und Header
+
+Die Typentabelle in `src/battle/type_matchups.inc` bildet die 330 Einträge aus Overlay 21 einschließlich neutraler Treffer und Sondermarkierungen symbolisch ab. `verify_type_matchups.py` prüft die Einträge gegen die Referenz. Die Feen-Bewegungspalette in `src/overlay011/move_palettes.c` und die Evoli-Auswahl in `src/applications/rowan_intro/rowan_intro_app.c` wurden angepasst. Zwei Bildmesspunkte der Evoli-Animation zeigen weiterhin Farbabweichungen. Die GTS-Levelanzeige verwendet das Referenzfenster. `platinum.us/rom_renegade.ini` setzt den Header-Revisionswert 1 für den US-Rev-0-Quellstand.
+
+Der Vollbuild und die frühe Laufzeitprüfung gelangen. Die vollständige NARC-Prüfung bestätigt 53.269/53.269 gültige Member in 214 Archiven. 32 ungültige Zielindizes sind ausgeschlossen. Die beiden frühen Spielstände ließen sich wechselseitig laden. Weitere Laufzeit- und Speicherstandprüfungen stehen aus.

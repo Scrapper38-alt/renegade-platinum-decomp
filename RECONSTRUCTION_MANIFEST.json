@@ -2,6 +2,15 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "save_table_callbacks": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "entries": 38,
+      "matching_entries": 38,
+      "direct_callback_bodies": 76,
+      "matched_callback_bodies": 76,
+      "scope": "Save table IDs, block IDs, callback correspondence and normalized direct bodies. Nested callees and runtime behavior remain unverified.",
+      "tool": "tools/renegade/verify_save_table.py"
+    },
     "encounter_save_comm_state": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "visited": 369,

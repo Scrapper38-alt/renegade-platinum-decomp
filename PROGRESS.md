@@ -1,3 +1,9 @@
+## Speichertabelle und Initialisierungsfunktionen (2026-12-15)
+
+Der neue Prüfer `verify_save_table.py` vergleicht alle 38 Einträge der Speichertabelle. **38/38 IDs und Blockzuordnungen (100 %)** stimmen überein. Alle 76 Funktionszeiger wurden zugeordnet. **76/76 Funktionskörper (100 %)** stimmen nach Aufrufnormalisierung und Prüfung der zugehörigen Datenadressen überein. Für den Systemzustand und den gespeicherten Zufallszustand werden die referenzierten Adressen gesondert geprüft.
+
+Die Prüfung erfasst die direkten Funktionen der Tabelle. Ihre aufgerufenen Unterfunktionen und das Laufzeitverhalten sind damit noch nicht vollständig bestätigt. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Spielrekonstruktion lässt sich daraus nicht ableiten.
+
 ## Speicherstand und Kommunikationszustand (2026-12-15)
 
 Der Begegnungsprüfer ordnet den globalen Speicherstand-Zeiger über zwei unabhängige Zugriffe zu. Für den Kommunikationszustand prüft er zusätzlich den Feldzugriff bei Offset 8 auf eine gemeinsam geladene Basisadresse. Die vier erreichten Kommunikationsroutinen stimmen nach Normalisierung der Aufrufe und Prüfung der Datenadressen überein. Die Aufrufziele werden im transitiven Graphen weiterverfolgt, soweit sie zugeordnet werden können.

@@ -1562,3 +1562,10 @@ Der Script-NARC-Build gelingt. Alle elf Entry-Offsets stimmen mit dem Renegade-R
 ## Contest Hall Lobby, Scriptmember 119, abschließender Audit
 
 Member 119 stimmt **1.684/1.684 Byte** mit der Referenz überein; alle elf Entry-Offsets matchen. Das native Script bildet die Shiny-Stone- und Accessory-Geschenke, geschlechtsspezifischen Outfit-Dialoge sowie Rich-Boy- und Fantina-Pfade ab. Der Script-NARC-Build gelingt. Byteidentität der geprüften Bereiche: **181/215 geänderte Scripts (84,19 %)** und **6.458/6.492 vergleichbare geänderte NARC-Payloads (99,48 %)**. Diese Werte messen keine Gesamtumsetzung oder ROM-Gleichheit. Voll-ROM-, Laufzeit- und Save-Kompatibilität wurden in diesem Batch nicht geprüft. Audits: `.toolchain/tmp/script-audit-contest-final.json` und `.toolchain/tmp/narc-coverage-contest-final.json`.
+
+
+## Snowpoint City: laufende Script-Rekonstruktion
+
+- In `scripts_snowpoint_city` (Member 174) sind jetzt die Flag-Dialoge der fünf Snowpoint-NPCs in nativer Form ergänzt. Direkte `CallIf`-Bedingungen vermeiden je NPC die zwei überflüssigen Vergleichsbefehle; die physischen Einstiegsoffsets 0–15 stimmen mit der Referenz überein.
+- Script-NARC-Build erfolgreich. Der Member ist noch **1.736 statt 1.640 Byte** groß und weist 961 abweichende Bytes auf. Die Ice-Master- und folgenden Palmer-Einstiege liegen noch falsch; die Temple- und Ice-Master-Abläufe müssen weiter an die Referenz angepasst werden.
+- Byteidentität bleibt **181/215 Scripts = 84,19 %** und **6.458/6.492 vergleichbare NARC-Payloads = 99,48 %**. Beide Werte sind ausschließlich Bytevergleichsquoten, keine Gesamtumsetzungsquote. Kein vollständiger ROM-Build und kein Laufzeittest in diesem Schritt. Audit: `.toolchain/tmp/script-audit-snowpoint.json`.

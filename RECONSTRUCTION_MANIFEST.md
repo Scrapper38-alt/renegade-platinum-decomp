@@ -1406,3 +1406,10 @@ Der Script-NARC-Build gelingt. Damit sind **180/215 geänderte Scripts (83,72 %)
 ## Contest Hall Lobby
 
 Scriptmember 119 stimmt **1.684/1.684 Byte** mit dem Ziel überein; alle elf Entry-Offsets matchen. Das native Intro-Script vergibt Shiny Stone und Accessory, zeigt die Outfit-Dialoge nach Spielergeschlecht und bildet Rich-Boy- und Fantina-Abläufe ab. Die Bewegungsdaten stehen in Zielreihenfolge; vier unreferenzierte Vanilla-Bewegungsblöcke sind entfernt. Der Script-NARC-Build gelingt. Damit sind **181/215 geänderte Scripts (84,19 %)** und **6.458/6.492 vergleichbare geänderte NARC-Payloads (99,48 %)** byteidentisch. Diese Quoten messen Payload-Byteidentität, keine Gesamtumsetzungsquote oder ROM-Gleichheit. Audits: `.toolchain/tmp/script-audit-contest-final.json`, `.toolchain/tmp/narc-coverage-contest-final.json`.
+
+
+## Snowpoint City: laufende Script-Rekonstruktion
+
+- In `scripts_snowpoint_city` (Member 174) sind jetzt die Flag-Dialoge der fünf Snowpoint-NPCs in nativer Form ergänzt. Direkte `CallIf`-Bedingungen vermeiden je NPC die zwei überflüssigen Vergleichsbefehle; die physischen Einstiegsoffsets 0–15 stimmen mit der Referenz überein.
+- Script-NARC-Build erfolgreich. Der Member ist noch **1.736 statt 1.640 Byte** groß und weist 961 abweichende Bytes auf. Die Ice-Master- und folgenden Palmer-Einstiege liegen noch falsch; die Temple- und Ice-Master-Abläufe müssen weiter an die Referenz angepasst werden.
+- Byteidentität bleibt **181/215 Scripts = 84,19 %** und **6.458/6.492 vergleichbare NARC-Payloads = 99,48 %**. Beide Werte sind ausschließlich Bytevergleichsquoten, keine Gesamtumsetzungsquote. Kein vollständiger ROM-Build und kein Laufzeittest in diesem Schritt. Audit: `.toolchain/tmp/script-audit-snowpoint.json`.

@@ -1497,29 +1497,75 @@
     "script_member": {
       "archive": "scr_seq.narc",
       "member": 174,
-      "target_entry_lengths": {
-        "13": 16,
-        "14": 19,
-        "15": 2,
-        "18": 16,
-        "19": 16,
-        "20": 16
-      },
-      "these_entries_match": true,
-      "entries_still_different": [
-        16,
-        21
-      ]
+      "target_bytes": 1640,
+      "rebuilt_bytes": 1736,
+      "differing_bytes": 961,
+      "target_entry_offsets": [
+        86,
+        193,
+        101,
+        244,
+        263,
+        301,
+        339,
+        377,
+        415,
+        453,
+        476,
+        497,
+        551,
+        567,
+        586,
+        588,
+        704,
+        765,
+        781,
+        797,
+        813
+      ],
+      "rebuilt_entry_offsets": [
+        86,
+        193,
+        101,
+        244,
+        263,
+        301,
+        339,
+        377,
+        415,
+        453,
+        476,
+        497,
+        551,
+        567,
+        586,
+        588,
+        681,
+        921,
+        937,
+        953,
+        969
+      ],
+      "entry_offsets_matching": 16,
+      "status": "in progress; Ice Master and later Palmer sequence still differ"
     },
+    "script_narc_build_passed": true,
+    "full_rom_built_this_batch": false,
     "runtime_tested": false,
-    "rom_sha1": "29d81a00ef8d79d4803fe2a7918a661ea4f6340d",
-    "narc_identity": {
-      "matched": 6284,
-      "comparable": 6492,
-      "percent": 96.8,
-      "note": "NARC payload identity only, not total game completion."
+    "scoped_script_identity": {
+      "matched": 181,
+      "comparable": 215,
+      "percent": 84.19,
+      "note": "script-member byte identity only"
     },
-    "narc_audit": ".toolchain/tmp/narc-coverage-after-snowpoint-city-temple.json"
+    "scoped_changed_narc_identity": {
+      "matched": 6458,
+      "comparable": 6492,
+      "percent": 99.48,
+      "note": "NARC payload byte identity only, not overall game completion"
+    },
+    "script_audit": ".toolchain/tmp/script-audit-snowpoint.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-contest-final.json"
   },
   "latest_mt_coronet_2f_cleanup_batch": {
     "source_files": [

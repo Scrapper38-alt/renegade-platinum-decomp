@@ -2299,3 +2299,10 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Script-NARC-Build erfolgreich. Exakte geänderte Scripts: **181/215 (84,19 %)**; vergleichbare geänderte NARC-Payloads: **6.458/6.492 (99,48 %)**. Das sind Bytequoten der Audits, keine globale Umsetzungsquote oder ROM-Gleichheit.
 - Der Voll-ROM-Build wurde in diesem Batch nicht ausgeführt; der dokumentierte `mwccarm`-SIGSYS-Fehler bleibt bestehen. Laufzeit- und Speicherstandtests offen.
 - Audits: `.toolchain/tmp/script-audit-contest-final.json` und `.toolchain/tmp/narc-coverage-contest-final.json`.
+
+
+## Snowpoint City: laufende Script-Rekonstruktion
+
+- In `scripts_snowpoint_city` (Member 174) sind jetzt die Flag-Dialoge der fünf Snowpoint-NPCs in nativer Form ergänzt. Direkte `CallIf`-Bedingungen vermeiden je NPC die zwei überflüssigen Vergleichsbefehle; die physischen Einstiegsoffsets 0–15 stimmen mit der Referenz überein.
+- Script-NARC-Build erfolgreich. Der Member ist noch **1.736 statt 1.640 Byte** groß und weist 961 abweichende Bytes auf. Die Ice-Master- und folgenden Palmer-Einstiege liegen noch falsch; die Temple- und Ice-Master-Abläufe müssen weiter an die Referenz angepasst werden.
+- Byteidentität bleibt **181/215 Scripts = 84,19 %** und **6.458/6.492 vergleichbare NARC-Payloads = 99,48 %**. Beide Werte sind ausschließlich Bytevergleichsquoten, keine Gesamtumsetzungsquote. Kein vollständiger ROM-Build und kein Laufzeittest in diesem Schritt. Audit: `.toolchain/tmp/script-audit-snowpoint.json`.

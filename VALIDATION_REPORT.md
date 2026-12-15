@@ -1,3 +1,11 @@
+## Typenwirkung und Umleitung von Attacken (2026-12-15)
+
+Die Berechnung der Typenwirkung und die Prüfung von Umleitungsfähigkeiten stimmen in **708/708 Instruktionsbytes (100 %)** nach Adressnormalisierung überein. Der Zeiger auf die Typentabelle wurde aufgelöst. Die 990 Tabellenbytes stimmen direkt überein.
+
+Die acht direkten Helfer stimmen in 1.422 normalisierten Bytes überein. Weitere sieben ausgewählte Helfer wurden über 1.176 Bytes verglichen. Dazu gehören die Item-Abfrage und die Abfrage des Pokémon-Typs. Weitere verschachtelte Aufrufziele und die vollständige Kampflaufzeit bleiben offen.
+
+`verify_type_effectiveness.py BUILD_ROM REFERENZ_ROM MAIN_NEF --nm ARM_NM` wiederholt den Vergleich. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Geldverlust und Schadensschwankung im Kampf (2026-12-15)
 
 Die Geldverlust-Routine stimmt in **48/48 Instruktionsbytes (100 %)** nach Adressnormalisierung überein. Alle neun Orden-Multiplikatoren stimmen direkt überein. Die drei direkten Helfer und drei weitere Routinen zur Levelabfrage ergeben zusammen 280 übereinstimmende normalisierte Bytes.

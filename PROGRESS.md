@@ -2626,3 +2626,9 @@ Der vorbereitete Spielstand nach Youngster Logan wurde in Build und Referenz gel
 Der Spielstandvergleich meldet **8/9 vollständig identische Kategorien (88,89 %)**. Die verbleibende Kategorie ist das Team. Bei Chelast unterscheidet sich im entschlüsselten Datensatz nur die Freundschaft (Build 82, Referenz 81). Die Laufzeitursache dieses Unterschieds wurde nicht nachgewiesen. Die Laufbewegungen und der Echtzeitbetrieb können die Zufallsfolge beeinflussen.
 
 `make_jubilife_inputs.py neue-eingaben.json` erzeugt die Eingaben für `run_libretro.py` ab dem gespeicherten Zustand nach dem Trainerkampf. Der Ablauf verwendet eine vorbereitete Testkopie mit erhöhtem Chelast-Level und ist kein natürlicher Spieldurchlauf. Die ROM blieb unverändert. Die Gesamtumsetzungsquote bleibt offen.
+
+## Jubilife-Spielstand erneut geladen (2026-12-15)
+
+Der in der Referenz gespeicherte Jubilife-Spielstand wurde in beiden ROMs geladen und ohne Laufbewegung erneut gespeichert. Die aktive normale Speicherkopie wechselte in beiden Versionen von Blockzähler 7 auf 8. **9/9 geprüfte Kategorien (100 %)** stimmen überein. Damit ist das Laden dieses Referenz-Spielstands im Build geprüft. Die zuvor beobachtete Freundschaftsdifferenz bleibt ungeklärt.
+
+Die Eingaben lassen sich mit `python3 tools/renegade/make_jubilife_inputs.py neue-eingaben.json --resave` erzeugen. Die Zieldatei darf noch nicht existieren. Die ROM blieb unverändert. Die Gesamtumsetzungsquote bleibt offen.

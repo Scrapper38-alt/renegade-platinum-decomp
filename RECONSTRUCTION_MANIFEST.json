@@ -6514,5 +6514,14 @@
     "natural_playthrough": false,
     "tool_tests_passed": 21,
     "rom_changed": false
+  },
+  "latest_jubilife_resave": {
+    "date": "2026-12-15",
+    "reference_save_loaded_in_build": true,
+    "normal_block_counter_before": 7,
+    "normal_block_counter_after": 8,
+    "categories_matched": 9,
+    "categories_compared": 9,
+    "rom_changed": false
   }
 }

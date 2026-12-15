@@ -35,12 +35,25 @@ def jubilife_inputs():
     return events
 
 
+def resave_inputs():
+    """Load a Jubilife save and confirm overwriting it without moving."""
+    events = [{"start": f, "end": f + 6, "buttons": ["A"]}
+              for f in range(4800, 6600, 120)]
+    events.append({"start": 7000, "end": 7006, "buttons": ["X"]})
+    for frame in (7100, 7200, 7300, 7400):
+        events.append({"start": frame, "end": frame + 6, "buttons": ["DOWN"]})
+    for frame in (7600, 7800, 8000, 8200, 8400):
+        events.append({"start": frame, "end": frame + 6, "buttons": ["A"]})
+    return events
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New input JSON file")
+    parser.add_argument("--resave", action="store_true", help="Load and resave in Jubilife")
     args = parser.parse_args()
     with args.output.open("x") as output:
-        json.dump(jubilife_inputs(), output)
+        json.dump(resave_inputs() if args.resave else jubilife_inputs(), output)
         output.write("\n")
 
 

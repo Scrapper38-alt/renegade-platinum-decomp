@@ -6208,5 +6208,23 @@
     "audit": "tools/renegade/verify_economy_tables.py",
     "rom_sha1": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
     "runtime_verified": false
+  },
+  "latest_save_roundtrip_test": {
+    "date": "2026-12-15",
+    "rom_sha1": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
+    "core": "melonDS DS 1.4.0",
+    "scenario": "Post-rival save built -> reference load and save -> rebuilt load",
+    "party_screen_matching_frames": [
+      7600,
+      8000,
+      8500
+    ],
+    "map_frame_7200_different_pixels": 171,
+    "party": "Turtwig level 6",
+    "remaining": "PC, Pokédex, later story flags and other saves not verified",
+    "inputs": [
+      "tools/renegade/late_save_reference_inputs.json",
+      "tools/renegade/late_party_roundtrip_inputs.json"
+    ]
   }
 }

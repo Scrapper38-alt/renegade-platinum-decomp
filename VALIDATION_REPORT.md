@@ -1667,3 +1667,10 @@ Die beiden leeren Kaufhauslisten für 3F oben und unten enthalten jetzt die Refe
 Der zeigerbasierte Vergleich bestätigt **20/20 Spezialsortimente und 19/19 Spielhallenpreise (je 100 %)**. Der NARC-Vergleich bestätigt weiterhin **53.269/53.269 gültige Member (100 %)** in 214 Archiven. 32 ungültige Zielindizes sind ausgeschlossen. Die Gesamt-ROM ist nicht byteidentisch. Der Rohvergleich meldet 17 abweichende benannte Pfade und 302 abweichende FAT-Einträge. ARM7 stimmt überein, ARM9 und Overlays weichen ab. Ein Laufzeittest der Läden steht aus.
 
 Das Prüfwerkzeug `tools/renegade/verify_economy_tables.py` folgt den Sortimentszeigern und liest die Preistabelle über das ELF-Symbol. Die Zieladressen gelten für v1.3.0 Complete US. Berichte liegen unter `.toolchain/tmp/economy-final.json`, `.toolchain/tmp/all-narcs-economy.json` und `.toolchain/tmp/whole-economy.json`.
+
+
+## Spielstand-Rundtest nach dem ersten Rivalenkampf (2026-12-15)
+
+Der zuvor im Build gespeicherte Spielstand wurde in der Referenz geladen und über das Spielmenü erneut gespeichert. Die neue Speicherdatei unterscheidet sich von der Eingabe. Der Build lud diese Datei und öffnete das Teamfenster mit Turtwig. Die Aufnahmen bei Frame 7.600, 8.000 und 8.500 stimmen mit der Referenz pixelgenau überein. Das sind **3/3 geprüfte Team-Aufnahmen (100 %)**. Bei Frame 7.200 weichen 171 Pixel eines kleinen Kartenbereichs ab. Die Ursache ist noch ungeklärt.
+
+Die Eingabefolgen stehen in `tools/renegade/late_save_reference_inputs.json` und `tools/renegade/late_party_roundtrip_inputs.json`. Die Tests bestätigen diesen frühen Spielstand. PC, Pokédex, spätere Storyflags und weitere Spielstände sind weiterhin ungeprüft.

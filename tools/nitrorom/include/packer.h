@@ -54,6 +54,7 @@ typedef struct rompacker {
     unsigned int filltail : 1;
     unsigned int fillwith : 8;
     unsigned int prom     : 1;
+    unsigned int case_sensitive_paths : 1;
 
     unsigned int tailsize;
 

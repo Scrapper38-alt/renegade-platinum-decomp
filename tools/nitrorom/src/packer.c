@@ -93,7 +93,7 @@ static uint16_t crc16(string data, uint16_t crc)
     return crc;
 }
 
-static int comparefnames(const void *a, const void *b) // NOLINT
+static int comparefnames_impl(const void *a, const void *b, int case_sensitive) // NOLINT
 {
     const romfile *file1 = a;
     const romfile *file2 = b;
@@ -111,12 +111,32 @@ static int comparefnames(const void *a, const void *b) // NOLINT
         unsigned char tterm1 = tcomp1.tail.len > 0 ? tcomp1.head.s[tcomp1.head.len] : '\0';
         unsigned char tterm2 = tcomp2.tail.len > 0 ? tcomp2.head.s[tcomp2.head.len] : '\0';
 
-        result = tterm1 == tterm2 ? stricmp(tcomp1.head, tcomp2.head) : tterm1 == '\0' ? -1 : 1;
+        if (tterm1 != tterm2) {
+            result = tterm1 == '\0' ? -1 : 1;
+        } else if (case_sensitive) {
+            long length = tcomp1.head.len < tcomp2.head.len ? tcomp1.head.len : tcomp2.head.len;
+            result = memcmp(tcomp1.head.s, tcomp2.head.s, length);
+            if (result == 0) {
+                result = (tcomp1.head.len > tcomp2.head.len) - (tcomp1.head.len < tcomp2.head.len);
+            }
+        } else {
+            result = stricmp(tcomp1.head, tcomp2.head);
+        }
         tpath1 = tcomp1.tail;
         tpath2 = tcomp2.tail;
     } while (tpath1.len > 0 && tpath2.len > 0 && result == 0);
 
     return result;
+}
+
+static int comparefnames(const void *a, const void *b)
+{
+    return comparefnames_impl(a, b, 0);
+}
+
+static int comparefnames_case_sensitive(const void *a, const void *b)
+{
+    return comparefnames_impl(a, b, 1);
 }
 
 #define fatb_begin(__fatb, __i) ((__fatb) + ((ptrdiff_t)((__i) * 8)))
@@ -402,7 +422,8 @@ int rompacker_seal(rompacker *packer)
     if (packer->filesys.len > 0) {
         romfile *sorted = malloc(sizeof(romfile) * packer->filesys.len);
         memcpy(sorted, packer->filesys.data, sizeof(romfile) * packer->filesys.len);
-        qsort(sorted, packer->filesys.len, sizeof(romfile), comparefnames);
+        qsort(sorted, packer->filesys.len, sizeof(romfile),
+              packer->case_sensitive_paths ? comparefnames_case_sensitive : comparefnames);
         sealfntb(packer, sorted, numovys);
         free(sorted);
     }

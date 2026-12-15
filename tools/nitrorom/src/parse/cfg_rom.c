@@ -118,10 +118,23 @@ static cfgresult cfg_rom_fillwith(rompacker *packer, string val, long line)
     return configok;
 }
 
+static cfgresult cfg_rom_case_sensitive_paths(rompacker *packer, string val, long line)
+{
+    varsub(val, packer);
+    const strkeyval *match = &booleans[0];
+    for (; match->smatch.len > 0 && !strequ(val, match->smatch); match++);
+    if (match->smatch.len <= 0) {
+        configerr("expected boolean-literal, but found “%.*s”", fmtstring(val));
+    }
+    packer->case_sensitive_paths = match->val;
+    return configok;
+}
+
 // clang-format off
 static const keyvalueparser kvparsers[] = {
     { .key = string("storage-type"), .parser = cfg_rom_storagetype  },
     { .key = string("fill-tail"),    .parser = cfg_rom_filltail     },
+    { .key = string("case-sensitive-paths"), .parser = cfg_rom_case_sensitive_paths },
     { .key = string("fill-with"),    .parser = cfg_rom_fillwith     },
     { .key = stringZ,                .parser = NULL                 },
 };

@@ -34,14 +34,14 @@
     "current_build": {
       "revision": "US Rev 0 source, target header revision 1",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
+      "sha1": "5f86e2e03981c564bbdf94334000524140519645",
       "build": "Full ROM build succeeded using the Metrowerks SDK under QEMU."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
     "status": "all_valid_narc_members_and_map_headers_exact; early_emulator_and_save_smoke_tests_passed; full_runtime_validation_pending",
-    "source": "Native specialty shop inventories and Game Corner prizes; prior icon palettes and battle data",
+    "source": "Renegade filesystem file order and removal of unused personal archive; native gameplay and economy reconstruction",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
     "build_result": "Full ROM build succeeded under QEMU. Early boot and bidirectional early-save loading tested in melonDS DS.",
     "latest_measured_payload_identity": {
@@ -55,15 +55,19 @@
       "note": "Scoped NARC payload identity and map header checks only. Overall completion and whole-ROM equivalence remain unmeasured.",
       "icon_palette_entries": 540,
       "specialty_shops": 20,
-      "game_corner_prizes": 19
+      "game_corner_prizes": 19,
+      "filesystem_slots": 461,
+      "overlay_file_ids": 122
     },
     "audits": [
-      ".toolchain/tmp/economy-final.json",
-      ".toolchain/tmp/all-narcs-economy.json",
-      ".toolchain/tmp/whole-economy.json"
+      ".toolchain/tmp/filesystem-id-check.json",
+      ".toolchain/tmp/all-narcs-ordered.json",
+      ".toolchain/tmp/whole-ordered.json",
+      ".toolchain/tmp/economy-ordered.json",
+      ".toolchain/tmp/engine-ordered.json"
     ],
-    "last_successful_full_rom_sha1": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
-    "full_rom_sha1_current_source": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
+    "last_successful_full_rom_sha1": "5f86e2e03981c564bbdf94334000524140519645",
+    "full_rom_sha1_current_source": "5f86e2e03981c564bbdf94334000524140519645",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -529,8 +533,8 @@
     "target_rom": "../reference-material/reference-roms/Renegade Platinum v1.3.0 Complete US Rev 0.nds",
     "rebuilt_rom": "build/pokeplatinum.us.nds",
     "target_named_paths": 461,
-    "rebuilt_named_paths": 462,
-    "changed_named_paths": 17,
+    "rebuilt_named_paths": 461,
+    "changed_named_paths": 16,
     "arm7_equal": true,
     "arm9_equal": false,
     "overlays_equal": false,
@@ -538,8 +542,8 @@
       "target": 1,
       "rebuilt": 1
     },
-    "changed_fat_entries": 302,
-    "rom_sha1": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
+    "changed_fat_entries": 132,
+    "rom_sha1": "5f86e2e03981c564bbdf94334000524140519645",
     "matched_members": 53269,
     "mismatched_members": 0,
     "narc_comparison": {
@@ -557,15 +561,15 @@
       "archives_parsed": 29,
       "archives_with_member_changes": 1
     },
-    "whole_rom_audit": ".toolchain/tmp/whole-economy.json"
+    "whole_rom_audit": ".toolchain/tmp/whole-ordered.json"
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
+    "rom_sha1": "5f86e2e03981c564bbdf94334000524140519645",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
-    "changed_named_paths": 17,
-    "changed_fat_entries": 302,
+    "changed_named_paths": 16,
+    "changed_fat_entries": 132,
     "arm7_equal": true,
     "arm9_equal": false,
     "overlays_equal": false,
@@ -576,8 +580,8 @@
     "matched_members": 53269,
     "mismatched_members": 0,
     "percent": 100.0,
-    "narc_report_outside_git": ".toolchain/tmp/all-narcs-economy.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/whole-economy.json",
+    "narc_report_outside_git": ".toolchain/tmp/all-narcs-ordered.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/whole-ordered.json",
     "note": "100% refers to valid common NARC members only. Whole ROM is not byte-identical."
   },
   "measured_coverage_metric": {
@@ -4444,7 +4448,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0 source, target header revision 1",
-    "sha1": "c5c4b1ccf526daeb106b1c2ba22d20d209da7edb",
+    "sha1": "5f86e2e03981c564bbdf94334000524140519645",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -6240,5 +6244,20 @@
     "tv_animation_observed_states_per_rom": 2,
     "frame_region_tool": "tools/renegade/compare_frame_regions.py",
     "full_engine_equivalence_verified": false
+  },
+  "latest_filesystem_batch": {
+    "date": "2026-12-15",
+    "rom_sha1": "5f86e2e03981c564bbdf94334000524140519645",
+    "matching_file_slots": 461,
+    "total_file_slots": 461,
+    "matching_arm9_overlay_file_ids": 122,
+    "total_arm9_overlay_file_ids": 122,
+    "audit": "tools/renegade/verify_filesystem_ids.py",
+    "party_frames_equal": [
+      7600,
+      8000,
+      8500
+    ],
+    "whole_rom_identical": false
   }
 }

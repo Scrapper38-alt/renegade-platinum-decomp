@@ -11,6 +11,19 @@ main_lcf = custom_target('main.lcf',
 
 # Collect ROM inputs and SHA-sums for later use
 filesys_csv = files('filesys.csv')
+if get_option('revision') == '0' and get_option('renegade_header')
+    # The reference omits the unused original personal archive.
+    original_personal = 'res/prebuilt/poketool/personal/personal.narc,/poketool/personal/personal.narc'
+    filesystem_contents = fs.read('filesys.csv')
+    assert(filesystem_contents.contains(original_personal), 'Missing original personal archive entry')
+    filesystem_config = configuration_data()
+    filesystem_config.set('FILESYS_CONTENT', filesystem_contents.replace(original_personal + '\n', ''))
+    filesys_csv = configure_file(
+        input: 'filesys_renegade.csv.in',
+        output: 'filesys_renegade.csv',
+        configuration: filesystem_config,
+    )
+endif
 filesys_sha1 = files('filesys.sha1')
 icon_png = files('icon.png')
 sbins_sha1 = files('sbins_shared.sha1')

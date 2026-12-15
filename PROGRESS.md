@@ -2421,3 +2421,12 @@ Der zuvor beobachtete Unterschied im kleinen Kartenbereich stammt aus den wechse
 ## Weitere Ladenprüfungen (2026-12-15)
 
 Der erweiterte Vergleich bestätigt **19/19 Standardartikel samt Abzeichenanforderung, 2/2 Deko-Sortimente und 7/7 Tageslisten**. Die Listen stimmen mit der Referenz überein. Das Prüfwerkzeug liest die Bestände über die jeweiligen Zeigertabellen. Der Bericht liegt unter `.toolchain/tmp/economy-extended.json`. Die Ladenabläufe wurden dabei nicht im Emulator ausgeführt.
+
+
+## NitroFS-Dateireihenfolge (2026-12-15)
+
+Der Renegade-Build lässt das ungenutzte ursprüngliche Archiv `personal.narc` aus. Die Pokémon-Daten stammen aus `pl_personal.narc`. Der ROM-Packer verwendet für diese Konfiguration eine Groß-/Kleinschreibung beachtende Sortierung. Damit steht `UTF16.dat` an derselben Stelle wie in der Referenz. Die ursprüngliche Sortierung bleibt für die übrigen Konfigurationen verfügbar.
+
+Der Vollbuild gelang mit SHA-1 `5f86e2e03981c564bbdf94334000524140519645`. Der Audit bestätigt **461/461 Dateiplätze und 122/122 ARM9-Overlay-Datei-IDs (100 %)**. Die NARC-Prüfung bestätigt **53.269/53.269 gültige Member (100 %)**, 32 ungültige Zielindizes sind ausgeschlossen. Die drei Team-Aufnahmen nach dem Laden des Referenz-Spielstands stimmen erneut pixelgenau überein.
+
+Der Rohvergleich meldet noch 16 abweichende benannte Pfade und 132 abweichende FAT-Einträge. ARM7 stimmt, ARM9 und Overlay-Binärdateien weichen ab. Die Dateiplatzprüfung erfasst Pfade und IDs, keine Bytegleichheit aller Dateiinhalte. Berichte liegen unter `.toolchain/tmp/filesystem-id-check.json`, `.toolchain/tmp/whole-ordered.json` und `.toolchain/tmp/all-narcs-ordered.json`.

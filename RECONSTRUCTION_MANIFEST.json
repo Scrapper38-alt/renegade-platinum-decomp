@@ -2,6 +2,16 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "battle_inventory_nested_helpers_current": {
+      "nested_target_pairs": 22,
+      "nested_helpers_compared": 22,
+      "nested_helper_bytes": 1970,
+      "nested_call_sites": 104,
+      "error_screen_config_data_compared": true,
+      "ram_state_pointers": "range checked only",
+      "rom_changed": false,
+      "tool": "tools/renegade/verify_battle_routine_inventory.py"
+    },
     "battle_inventory_nested_helpers": {
       "nested_target_pairs": 22,
       "nested_helpers_compared": 21,

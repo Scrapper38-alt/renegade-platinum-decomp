@@ -1,3 +1,9 @@
+## Fehleranzeige im verschachtelten Routinenvergleich (2026-12-15)
+
+Der Vergleich erreicht jetzt **22/22 weitere Helfer (100 % dieses Bestands)** mit 1.970 Bytes und 104 Aufrufstellen. Die zuvor ausgelassene Fehleranzeige wird einschließlich ihrer vier statischen Konfigurationsstrukturen verglichen. Der Interrupt-Rückruf wird mit gesonderter Behandlung seines verschobenen RAM-Zeigers geprüft.
+
+Die RAM-Zeiger für Sperr- und Systemzustände werden auf gültige Adressbereiche geprüft. Ihre Identität im Referenz-BSS ist damit nicht bewiesen. Weitere Aufrufziele und das Laufzeitverhalten bleiben offen. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Weitere Helfer der Kampfroutinen (2026-12-15)
 
 Von den 22 weiteren Zielpaaren wurden **21/22 (95,45 %)** bis zu den Routinenkörpern verglichen. Sie umfassen 1.366 Bytes und 52 Aufrufstellen. Die Prüfung berücksichtigt verschobene Tabellenzeiger und vergleicht alle 195 NARC-Pfadzeichenfolgen sowie die Item-Archiv-ID-Tabelle. Beim Kommunikationszustand wird der verschobene RAM-Zeiger auf seinen gültigen Adressbereich geprüft.

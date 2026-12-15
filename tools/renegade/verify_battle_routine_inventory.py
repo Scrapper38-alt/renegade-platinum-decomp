@@ -188,8 +188,7 @@ def verify(build_path, reference_path, elf, nm):
                 further[dest] = bc[pos]
         external_bytes += size
 
-    # Follow the next layer. The error-reset screen contains a separate
-    # pointer-rich configuration and is reported as unverified here.
+    # Follow the next layer, including the error screen's configuration.
     nested_bytes = nested_calls = 0
     unverified = []
     next_pairs = {**all_pairs, **further}
@@ -197,9 +196,6 @@ def verify(build_path, reference_path, elf, nm):
         candidates = reverse.get(address, [])
         require(bool(candidates), "nested symbol " + hex(address))
         name, size = max(candidates, key=lambda pair: pair[1])
-        if name == "ErrorMessageReset_PrintErrorAndReset":
-            unverified.append(name)
-            continue
         if build_base <= address < build_base + len(build_arm9):
             x, y = address - build_base, ref - target_base
             require(y >= 0 and x + size <= len(build_arm9) and y + size <= len(target_arm9),
@@ -208,6 +204,38 @@ def verify(build_path, reference_path, elf, nm):
         else:
             a, b = extract(build, address, size), extract(target, ref, size)
         original_a, original_b = bytes(a), bytes(b)
+        if name == "ErrorMessageReset_PrintErrorAndReset":
+            configs = {
+                0x210: ("sErrorMessagePrinterLock", False),
+                0x214: ("sErrorMessageHeapParams", True),
+                0x234: ("sErrorMessageBanksConfig", True),
+                0x238: ("sErrorMessageBgModeSet", True),
+                0x23c: ("sErrorMessageBgTemplate", True),
+                0x248: ("sErrorMessageWindowTemplate", True),
+            }
+            for pos, (symbol, compare_data) in configs.items():
+                pa, pb = struct.unpack_from("<I", a, pos)[0], struct.unpack_from("<I", b, pos)[0]
+                expected, length = syms[symbol]
+                require(pa == expected and 0x02000000 <= pb < 0x02400000, symbol + " pointer")
+                if compare_data:
+                    x, y = pa - build_base, pb - target_base
+                    require(x >= 0 and y >= 0 and len(target_arm9[y:y + length]) == length
+                            and build_arm9[x:x + length] == target_arm9[y:y + length], symbol + " data")
+                a[pos:pos + 4] = b[pos:pos + 4] = bytes(4)
+            pa, pb = struct.unpack_from("<I", a, 0x218)[0], struct.unpack_from("<I", b, 0x218)[0]
+            require(pa & 1 and pb & 1, "error screen interrupt callback mode")
+            x, y = (pa & ~1) - build_base, (pb & ~1) - target_base
+            require(x >= 0 and y >= 0 and build_arm9[x:x + 28] == target_arm9[y:y + 28]
+                    and len(target_arm9[y:y + 32]) == 32, "error screen interrupt callback")
+            irq_a = struct.unpack_from("<I", build_arm9, x + 28)[0]
+            irq_b = struct.unpack_from("<I", target_arm9, y + 28)[0]
+            require(0x02000000 <= irq_a < 0x02400000 and 0x02000000 <= irq_b < 0x02400000,
+                    "error screen interrupt state pointer")
+            a[0x218:0x21c] = b[0x218:0x21c] = bytes(4)
+            pa, pb = struct.unpack_from("<I", a, 0x224)[0], struct.unpack_from("<I", b, 0x224)[0]
+            require(pa == syms["gSystem"][0] + 0x60 and 0x02000060 <= pb < 0x02400000,
+                    "error screen system state")
+            a[0x224:0x228] = b[0x224:0x228] = bytes(4)
         narc_offsets = {"NARC_ReadFromMemberByIndexPair": 0x18,
                         "NARC_GetMemberSizeByIndexPair": 0xc8, "NARC_ctor": 0x80}
         if name in narc_offsets:

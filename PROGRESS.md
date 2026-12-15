@@ -2817,3 +2817,5 @@ Ein begrenzter Thumb-Interpreter prüft die Shiny-Erkennung aus beiden ROMs eins
 Der Generator für erzwungene Shiny-Persönlichkeiten stimmt nach Normalisierung der relativen Aufrufe mit der Referenz überein. Alle **9/9 direkten Aufrufziele (100 %)** passen zu den zugeordneten Hilfsroutinen. Der ROM-Build blieb unverändert.
 
 Der GTS-Build-Audit bestätigt **409/409 normalisierte Funktionsbereiche** und **644/644 interne Aufrufziele**, jeweils 100 %. Externe Aufrufziele sind auf widerspruchsfreie Zuordnung geprüft. Ihre vollständige Verhaltensgleichheit bleibt offen. Der ROM-Build blieb unverändert.
+
+Die GTS-Prüfung untersucht zusätzlich die externen Ziele. Von 269 ARM9-Zielpaaren stimmen 200 nach Aufrufnormalisierung überein, weitere 24 nach Verfolgung referenzierter Symbole. 45 ARM9-Paare und 27 Ziele außerhalb von ARM9 bleiben offen. **55/55 Werkzeugtests** bestehen. Die ROM blieb unverändert. Eine Gesamtquote ist weiterhin nicht belastbar.

@@ -38,6 +38,62 @@ def normalize_function(data, offset, size, base, memory_size, external):
     return code
 
 
+def compare_external_arm9(pairs, symbols, build_base, build, target_base, target):
+    """Compare candidate ARM9 callees by symbol size, masking Thumb calls."""
+    by_address = defaultdict(list)
+    for line in symbols.splitlines():
+        fields = line.split()
+        if len(fields) == 4 and fields[2] in ("T", "t"):
+            by_address[int(fields[0], 16) & ~1].append((int(fields[1], 16), fields[3]))
+
+    def matches(address, other, seen):
+        if (address, other) in seen:
+            return True
+        if len(seen) >= 8 or not (build_base <= address < build_base + len(build)
+                                   and target_base <= other < target_base + len(target)):
+            return False
+        for size, _ in by_address.get(address, ()):
+            a, b = address - build_base, other - target_base
+            if size < 2 or a + size > len(build) or b + size > len(target):
+                continue
+            left = bytearray(normalize_thumb_calls(build[a:a + size]))
+            right = bytearray(normalize_thumb_calls(target[b:b + size]))
+            for pos in range((-address) % 4, size - 3, 4):
+                x = struct.unpack_from("<I", left, pos)[0]
+                y = struct.unpack_from("<I", right, pos)[0]
+                if (x != y and (x & 1) == (y & 1)
+                        and matches(x & ~1, y & ~1, seen | {(address, other)})):
+                    struct.pack_into("<I", left, pos, 0)
+                    struct.pack_into("<I", right, pos, 0)
+            if left == right:
+                return True
+        return False
+
+    matched, unresolved, outside = [], [], []
+    literal_matches = 0
+    for address, other in sorted(pairs):
+        if not (build_base <= address < build_base + len(build)
+                and target_base <= other < target_base + len(target)):
+            outside.append([hex(address), hex(other)])
+            continue
+        candidates = by_address[address]
+        for size, name in candidates:
+            a, b = address - build_base, other - target_base
+            if (size >= 2 and a + size <= len(build) and b + size <= len(target)
+                    and normalize_thumb_calls(build[a:a + size])
+                    == normalize_thumb_calls(target[b:b + size])):
+                matched.append(name)
+                break
+        else:
+            if matches(address, other, set()):
+                literal_matches += 1
+            else:
+                unresolved.append({"build": hex(address), "target": hex(other),
+                                   "symbols": [name for _, name in candidates]})
+    return {"normalized_matches": len(matched), "referenced_symbol_matches": literal_matches,
+            "unresolved": unresolved, "outside_arm9": outside}
+
+
 def audit(target, rebuilt, map_path, elf, nm):
     build = read_overlays(rebuilt)[94]
     reference = read_overlays(target)[94]
@@ -113,9 +169,13 @@ def audit(target, rebuilt, map_path, elf, nm):
                 external_calls += 1
                 external_pairs[destination].add(other)
     conflicts = [hex(address) for address, values in external_pairs.items() if len(values) != 1]
+    pairs = {(address, other) for address, values in external_pairs.items() for other in values}
+    external_arm9 = compare_external_arm9(pairs, symbols, build_arm_base, build_arm,
+                                          target_arm_base, target_arm)
     return {"functions": len(rows), "normalized_matches": matched, "internal_calls": internal_calls,
             "external_calls": external_calls, "external_destination_pairs": len(external_pairs),
             "conflicting_external_destinations": conflicts, "failures": failures,
+            "external_arm9": external_arm9,
             "scope": "Same-offset GTS functions from the build linker map. Calls and known relocated "
                      "literals are normalized. Internal call destinations are checked. External "
                      "destinations are checked for consistency, not full behavioral equivalence."}
@@ -126,8 +186,12 @@ def main():
     for name in ("target", "rebuilt", "map", "elf"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--nm", default="arm-none-eabi-nm")
+    parser.add_argument("--details", action="store_true", help="Include unresolved external destinations")
     args = parser.parse_args()
     result = audit(args.target, args.rebuilt, args.map, args.elf, args.nm)
+    if not args.details:
+        for key in ("unresolved", "outside_arm9"):
+            result["external_arm9"][key] = len(result["external_arm9"][key])
     print(json.dumps(result, indent=2))
     if result["failures"] or result["conflicting_external_destinations"]:
         raise SystemExit(1)

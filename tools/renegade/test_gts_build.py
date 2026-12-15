@@ -1,7 +1,7 @@
 import struct
 import unittest
 
-from audit_gts_build import normalize_function
+from audit_gts_build import compare_external_arm9, normalize_function
 
 
 class GtsBuildTest(unittest.TestCase):
@@ -18,6 +18,19 @@ class GtsBuildTest(unittest.TestCase):
                             normalize_function(second, 0, 4, 0, 0, {}))
         self.assertEqual(normalize_function(first, 0, 4, 0, 0, {0x21bf35c: 7}),
                          normalize_function(second, 0, 4, 0, 0, {0x21bf67c: 7}))
+
+    def test_external_symbol_reference_requires_matching_body(self):
+        base = 0x2000000
+        build, target = bytearray(64), bytearray(64)
+        struct.pack_into("<I", build, 16, base + 33)
+        struct.pack_into("<I", target, 16, base + 37)
+        build[32:36] = target[36:40] = bytes.fromhex("01207047")
+        symbols = "02000010 00000004 T Root\n02000020 00000004 T Child"
+        result = compare_external_arm9({(base + 16, base + 16)}, symbols, base, build, base, target)
+        self.assertEqual(result["referenced_symbol_matches"], 1)
+        target[36] ^= 1
+        result = compare_external_arm9({(base + 16, base + 16)}, symbols, base, build, base, target)
+        self.assertEqual(len(result["unresolved"]), 1)
 
 
 if __name__ == "__main__":

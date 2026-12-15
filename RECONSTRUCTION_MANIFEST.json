@@ -141,6 +141,18 @@
       "total_categories_per_case": 9,
       "whole_saves_equal": true,
       "scope": "Prepared evolution with and without a Poké Ball, plus a full party with a ball. All three save pairs are byte-identical."
+    },
+    "rowan_starter_gift_runtime": {
+      "tested_cases": 9,
+      "successful_cases": 9,
+      "matching_categories_per_case": 9,
+      "total_categories_per_case": 9,
+      "starting_party_counts": [1, 5, 6],
+      "starter_choices": ["Turtwig", "Chimchar", "Piplup"],
+      "whole_save_equal_cases": 4,
+      "scope": "Prepared postgame gifts. Random gift personalities and dependent hashes are excluded from category comparison. No natural progression was tested.",
+      "fixture": "tools/renegade/make_starter_gift_fixture.py",
+      "validator": "tools/renegade/verify_starter_gift_saves.py"
     }
   },
   "language": "English",

@@ -1,4 +1,8 @@
-## Aktueller Stand (2026-12-14)
+## Aktuelle Validierung (2026-12-15)
+
+Vollbuild erfolgreich, SHA-1 `e05812fceb2aa57a10454cbd7670fc2158b7f67e`. Die **6.492/6.492 (100 %)** vergleichbaren geänderten NARC-Member und **215/215 (100 %)** geänderten Script-Member sind byteidentisch. 32 ungültige Zielmember sind ausgeschlossen. Die ausgewählten Engine-Prüfungen bestehen zu **58/58 (100 %)**. ARM9 und Overlays bleiben verschieden. Eine Gesamtquote und vollständige Spielgleichheit sind nicht nachgewiesen.
+
+## Historischer Stand (2026-12-14)
 
 - Route 208 Gate (Member 111), Eterna City Condominiums 1F (Member 84) und Eterna City Pokécenter 1F (Member 75) stimmen bytegenau mit ihren Ziel-Script-Membern überein. Pokécenter-Entry-Offsets `[34, 46, 65, 95, 126, 382, 548, 579]` stimmen ebenfalls.
 - Letzter Vollbuild erfolgreich; SHA-1 `06cc45b21011ba36ae87e2e0769499a94b880645`. Byteidentität: **6.442/6.492 (99,23 %) vergleichbarer geänderter NARC-Member** und **165/215 (76,74 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquote und keine Gesamt-ROM-Gleichheit.
@@ -2182,3 +2186,9 @@ Die Testkopien verwenden ein vorbereitetes Nincada kurz vor Level 21 und ein Son
 Mit sechs Team-Pokémon und einem Pokéball entwickelten sich beide Teststände zu Ninjask. Ninjatom wurde nicht hinzugefügt und der Pokéball blieb erhalten. **9/9 gespeicherte Kategorien (100 %)** sowie die vollständigen SRAM-Dateien stimmen überein. Zusammen mit den vorherigen Fällen sind **3/3 geprüfte Platz- und Ballbedingungen (100 %)** erfolgreich.
 
 Die Testkopie lässt sich mit `make_nincada_evolution_fixture.py quelle.sav test.sav eingaben.json --full-party` erzeugen und mit `verify_nincada_evolution_saves.py test.sav build.sav referenz.sav --full-party` prüfen. Der Test benötigt genau ein Pokémon im Ausgangsstand. Die übrigen fünf Plätze werden mit Kopien dieses Pokémon gefüllt. Die ROM blieb unverändert. **77/77 Werkzeugtests (100 %)** bestehen. Die Gesamtquote bleibt unbekannt.
+
+## Rowan-Startergeschenke im Emulator
+
+Alle drei Starterwahlen wurden mit einem, fünf und sechs belegten Teamplätzen in beiden ROMs geprüft. **9/9 Fälle (100 %)** lieferten die erwarteten Geschenke und Flags. Je Fall stimmen **9/9 ausgewertete Kategorien (100 %)** überein. Zufällige Persönlichkeitswerte und abhängige Hashes neuer Geschenke sind ausgeschlossen. **4/9** vollständige SRAM-Paare sind byteidentisch. Die Voraussetzungen wurden in Testkopien gesetzt, der natürliche Storyweg wurde nicht durchgespielt.
+
+Die Testkopie erzeugt `make_starter_gift_fixture.py quelle.sav test.sav eingaben.json --starter turtwig --party-count 5`. Weitere Starter sind `chimchar` und `piplup`. Die Quelle muss genau ein Team-Pokémon enthalten. Die Eingaben wurden bis Frame 30.000 ausgeführt. `verify_starter_gift_saves.py test.sav build.sav referenz.sav turtwig` prüft die Ergebnisse. **80/80 Werkzeugtests (100 %)** bestehen.

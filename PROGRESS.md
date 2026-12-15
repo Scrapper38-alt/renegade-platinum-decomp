@@ -1,5 +1,9 @@
 ## Aktueller Stand (2026-12-15)
 
+Vollbuild erfolgreich, SHA-1 `e05812fceb2aa57a10454cbd7670fc2158b7f67e`. **6.492/6.492 (100 %)** vergleichbare geänderte NARC-Member und **215/215 (100 %)** geänderte Script-Member sind byteidentisch. **58/58 (100 %)** ausgewählte Engine-Prüfungen bestehen. 32 ungültige Zielmember sind ausgeschlossen. ARM9 und Overlays weichen weiterhin ab. Eine Gesamtquote ist nicht belegt.
+
+## Historischer Zwischenstand vor dem erfolgreichen Vollbuild (2026-12-15)
+
 Floaroma verwendet jetzt den Zieldoppelkampf gegen beide Grunts. Lake-Verity-Eventmember 312 und die Trainerdatensätze für Mars sowie vier Grunts sind byteidentisch. Im Scriptmember stimmen die ersten drei Entry-Offsets; spätere Szenenblöcke sind noch offen. Script-Archiv-Build gelingt, der Vollbuild ist durch SIGSYS beim gebündelten CodeWarrior-Compiler blockiert.
 
 - Letzter erfolgreicher Vollbuild vor dem aktuellen Source-Stand: SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`. Der Script-Archiv-Build gelingt; der aktuelle Vollbuild bricht ab, weil `mwccarm` mit `Bad system call` (SIGSYS) beendet wird.
@@ -2901,3 +2905,10 @@ Die Testkopien verwenden ein vorbereitetes Nincada kurz vor Level 21 und ein Son
 Mit sechs Team-Pokémon und einem Pokéball entwickelten sich beide Teststände zu Ninjask. Ninjatom wurde nicht hinzugefügt und der Pokéball blieb erhalten. **9/9 gespeicherte Kategorien (100 %)** sowie die vollständigen SRAM-Dateien stimmen überein. Zusammen mit den vorherigen Fällen sind **3/3 geprüfte Platz- und Ballbedingungen (100 %)** erfolgreich.
 
 Die Testkopie lässt sich mit `make_nincada_evolution_fixture.py quelle.sav test.sav eingaben.json --full-party` erzeugen und mit `verify_nincada_evolution_saves.py test.sav build.sav referenz.sav --full-party` prüfen. Der Test benötigt genau ein Pokémon im Ausgangsstand. Die übrigen fünf Plätze werden mit Kopien dieses Pokémon gefüllt. Die ROM blieb unverändert. **77/77 Werkzeugtests (100 %)** bestehen. Die Gesamtquote bleibt unbekannt.
+## Rowan schenkt die übrigen Starter
+
+Für alle drei Starterwahlen wurden die Geschenke mit einem, fünf und sechs belegten Teamplätzen in beiden ROMs geprüft. **9/9 Fälle (100 %)** lieferten die erwarteten Arten, Level und Ereignisflags. Bei fünf Plätzen bleibt das zweite Geschenk aus, bei sechs Plätzen werden keine Pokémon hinzugefügt.
+
+Je Fall stimmen **9/9 gespeicherte Kategorien (100 %)** im ausgewerteten Umfang überein. Zufällige Persönlichkeitswerte und die davon betroffenen Hashes neuer Geschenke sind vom Kategorienvergleich ausgenommen. **4/9** vollständige SRAM-Paare sind byteidentisch. Die Teststände setzen die Ereignisvoraussetzungen direkt und prüfen den natürlichen Weg durch die Geschichte nicht. Die Gesamtquote der Rekonstruktion bleibt unbekannt.
+
+Die Testkopie erzeugt `make_starter_gift_fixture.py quelle.sav test.sav eingaben.json --starter turtwig --party-count 5`. Weitere Starter sind `chimchar` und `piplup`. Die Quelle muss genau ein Team-Pokémon enthalten. Die Eingaben wurden bis Frame 30.000 ausgeführt. `verify_starter_gift_saves.py test.sav build.sav referenz.sav turtwig` prüft die Ergebnisse. Der ROM-Build blieb unverändert. **80/80 Werkzeugtests (100 %)** bestehen.

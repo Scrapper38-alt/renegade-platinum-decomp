@@ -30,6 +30,25 @@ def eterna_clock_fixture(source, state):
     return bytes(data)
 
 
+
+def eterna_entrance_fixture(source):
+    """Start at the entrance with the clock in its initial state."""
+    data = bytearray(eterna_clock_fixture(source, 0))
+    block = active_block_info(data, 0)
+    start = block["start"]
+    struct.pack_into("<5i", data, start + FIELD_OFFSET + 0x3c, 67, -1, 11, 26, 0)
+    checksum = binascii.crc_hqx(data[start:block["footer"]], 0xffff)
+    struct.pack_into("<H", data, block["footer"] + 18, checksum)
+    return bytes(data)
+
+
+def eterna_entrance_inputs():
+    events = [{"start": f, "end": f + 6, "buttons": ["A"]} for f in range(4800, 6400, 120)]
+    for start, end, key in ((6500, 6548, "RIGHT"), (6580, 6596, "LEFT"),
+                            (6630, 6678, "UP"), (6710, 6726, "RIGHT")):
+        events.append({"start": start, "end": end, "buttons": [key]})
+    return events + [event for event in eterna_clock_inputs() if event["start"] >= 7000]
+
 def eterna_clock_inputs():
     events = [{"start": f, "end": f + 6, "buttons": ["A"]} for f in range(4800, 6600, 120)]
     events += [{"start": 7000, "end": 7030, "buttons": ["UP"]},
@@ -47,12 +66,16 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("save", type=Path)
     parser.add_argument("inputs", type=Path)
+    parser.add_argument("--entrance", action="store_true", help="walk from the entrance to Caroline")
     args = parser.parse_args()
-    fixture = eterna_clock_fixture(args.source.read_bytes(), args.state)
+    if args.entrance and args.state != 0:
+        parser.error("--entrance requires state 0")
+    source = args.source.read_bytes()
+    fixture = eterna_entrance_fixture(source) if args.entrance else eterna_clock_fixture(source, args.state)
     with args.save.open("xb") as output:
         output.write(fixture)
     with args.inputs.open("x") as output:
-        json.dump(eterna_clock_inputs(), output)
+        json.dump(eterna_entrance_inputs() if args.entrance else eterna_clock_inputs(), output)
         output.write("\n")
 
 

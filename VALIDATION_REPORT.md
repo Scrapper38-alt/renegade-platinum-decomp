@@ -1,3 +1,11 @@
+## Weg vom Eingang zu Caroline in der Ewigen-Arena (2026-12-15)
+
+Mit einem vorbereiteten Startstand am Eingang (Karte 67, x 11, z 26) führten normale Tasten in beiden ROMs über x 14, z 26 und x 13, z 23 zu Caroline. Der Kampf und die Uhränderung von 0 auf 1 wurden ausgeführt und gespeichert. **1/3 der Trainer-Uhr-Übergänge (33,33 %) wurde damit vom Eingang aus durchgehend erreicht.** Alle 9/9 verglichenen Spielstand-Kategorien und alle gefundenen Prüfsummen stimmen überein.
+
+Der Startstand verwendet ein auf Level 100 gesetztes Chelast. Es gab keine RAM-Schreibzugriffe. Der Build erreichte in einem weiteren Versuch über den Uhrsprung x 20, z 16, der zweite Übergang wurde in diesem Lauf noch nicht gespeichert. Der gesamte Weg durch die Arena bleibt offen.
+
+`make_eterna_clock_fixture.py 0 QUELLE START EINGABEN --entrance` erzeugt den Startstand und die geprüften Eingaben. `verify_eterna_clock_saves.py 0 START BUILD REFERENZ` prüft das Ergebnis. Die ROM selbst blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Dateigrenzen der Archive erneut geprüft (2026-12-15)
 
 Aus den beiden aktuellen ROMs wurden die NitroFS-Dateien erneut extrahiert. Der vollständige Abgleich bestätigt **53.301/53.301 Mitglieder (100 %)**. Alle 32 Einträge hinter der deklarierten GMIF-Grenze liegen innerhalb ihrer tatsächlichen Dateien und stimmen überein. Kein Zieleintrag liegt außerhalb der Datei.

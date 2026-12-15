@@ -67,6 +67,19 @@
       "incremental_build_result": "ninja_no_work",
       "runtime_scope": "Current artifact is built and audited; only runtime entries with this exact SHA apply to it."
     },
+    "shiny_rate_and_radar_source_audit": {
+      "tool": "tools/renegade/verify_shiny_mechanics.py",
+      "general_shiny_threshold": 128,
+      "accepted_xor_values": 128,
+      "total_xor_values": 65536,
+      "general_shiny_rate": "1/512",
+      "radar_chain_rate_formula": "max(8200 - chainCount * 200, 200)",
+      "radar_rates": {"chain_1": 8000, "chain_39": 400, "chain_40_and_above": 200},
+      "pokeradar_source_unchanged_from_base": true,
+      "compiled_general_threshold_verified": true,
+      "radar_runtime_verified": false,
+      "scope": "Source formula audit and compiled shiny-threshold check; no Poké Radar battle was run."
+    },
     "roark_traded_runtime": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "leader": "roark",
@@ -3767,7 +3780,7 @@
     },
     {
       "id": "quality_of_life",
-      "status": "shiny_rate_1_512_and_selected_tm_stack_changes_implemented; remaining_features_open",
+      "status": "shiny_rate_1_512_verified; Poké_Radar_independent_chain_rate_preserved; TM_HM_stack_limit_99_inherited_from_base; old_version_save_migration_runtime_open",
       "evidence": [
         "official Documentation/NPCChanges.txt",
         "official Documentation/FrequentlyAskedQuestions.txt",

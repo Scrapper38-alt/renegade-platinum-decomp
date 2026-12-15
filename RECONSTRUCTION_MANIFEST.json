@@ -6429,5 +6429,16 @@
     "report": ".toolchain/tmp/engine-trainer-flags.json",
     "older_save_loaded_in_emulator": true,
     "valid_save_crc_blocks": 3
+  },
+  "latest_obedience_audit": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "selected_engine_checks_passed": 51,
+    "selected_engine_checks_total": 51,
+    "tool_tests_passed": 13,
+    "reference_badge_count_routine_bytes": 26,
+    "traded_pokemon_battle_runtime_verified": false,
+    "rom_changed": false,
+    "report": ".toolchain/tmp/engine-obedience-flow.json"
   }
 }

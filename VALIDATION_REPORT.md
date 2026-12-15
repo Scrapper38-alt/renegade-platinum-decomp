@@ -1825,3 +1825,9 @@ Der neue Build hat SHA-1 `e05812fceb2aa57a10454cbd7670fc2158b7f67e`. **51/51 aus
 Spielstände aus früheren Builds können für über die alte Zuordnung gesetzte zusätzliche Trainer-Flags abweichen. Eine automatische Migration wurde wegen der möglichen Überschneidung mit expliziten Story-Flags nicht eingeführt. Für diese alten Spielstände ist eine gesonderte Prüfung erforderlich.
 
 Der Build mit der korrigierten Trainer-Flag-Berechnung wurde zusätzlich in melonDS gestartet. Ein zuvor in Zweiblatt erstellter Spielstand ließ sich laden und zeigte das Haus in Zweiblatt. 3/3 gefundene Blockprüfsummen waren gültig. Die zusätzlichen Trainer-Flags wurden dabei nicht im Spiel ausgelöst.
+
+## Gehorsam und Ordenzahl im Engine-Audit (2026-12-15)
+
+Die Referenz prüft vor der Erfolgsrückgabe die von `TrainerInfo_BadgeCount` ermittelte Ordenzahl auf einen negativen Wert. Die Routine zählt die gesetzten Bits eines Bytes und liefert damit 0 bis 8. Der Audit prüft jetzt den direkten Aufruf, die anschließende Verzweigung und alle 26 Byte der Zählroutine. Der Build gibt in der rekonstruierten Gehorsamsroutine ebenfalls Erfolg zurück.
+
+**51/51 ausgewählte Engine-Kontrollen (100 %)** und **13/13 Werkzeugtests** bestehen. Die ROM bleibt bei SHA-1 `e05812fceb2aa57a10454cbd7670fc2158b7f67e`. Diese Prüfung deckt den statischen Gehorsamspfad ab. Ein Kampf mit einem getauschten Pokémon wurde hier nicht ausgeführt. Eine Gesamtumsetzungsquote lässt sich daraus nicht ableiten.

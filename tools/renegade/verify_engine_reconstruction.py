@@ -131,6 +131,7 @@ def main():
     ai_damage = function(18, "TrainerAI_CalcDamage")
     palette = function(11, "sMovePaletteFairy")
     obedience = function(16, "BattleControllerPlayer_CheckObedience")
+    badge_count = function(None, "TrainerInfo_BadgeCount")
     sprite = function(73, "RowanIntro_LoadEeveeSprite")
     cry = function(73, "RowanIntro_AnimateEevee")
     gts = function(94, "GTSSearchListing_DrawRequirementsInfo")
@@ -194,7 +195,14 @@ def main():
         ),
         "move_tester_chart_324_bytes": move_tester == target[43][3][0x8f0:0xa34],
         "fairy_move_palette_32_bytes": palette == target[11][3][0x28c:0x2ac],
-        "target_obedience_compare_zero": target[16][3][0x13090:0x13092] == bytes.fromhex("0028"),
+        "target_obedience_badge_count_returns_success": (
+            dict(thumb_call_targets(target[16][3][0x1308c:0x13090], target[16][0] + 0x1308c)).get(0)
+            == target_arm9_base + 0x25f58
+            and target[16][3][0x13090:0x1309a] == bytes.fromhex("0028 02db 0cb0 0020 f8bd")
+            and badge_count == target_arm9[0x25f58:0x25f72]
+            and badge_count == bytes.fromhex(
+                "837e0022002b06d00120191c014200d0521c5b08f9d1101c7047")
+        ),
         "rebuilt_obedience_returns_success": obedience == bytes.fromhex("00207047"),
         "target_intro_eevee_literals": all(target[73][3][o:o + 4] == bytes.fromhex("85000000")
                                           for o in (0xf54, 0x1588)),

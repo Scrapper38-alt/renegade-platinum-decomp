@@ -25,6 +25,12 @@ def normalize_thumb_calls(code):
     return bytes(result)
 
 
+def arm9_image(path):
+    rom = path.read_bytes()
+    offset, _, base, size = struct.unpack_from("<4I", rom, 0x20)
+    return base, rom[offset:offset + size]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", type=Path)
@@ -35,6 +41,8 @@ def main():
     args = parser.parse_args()
     target = read_overlays(args.target)
     rebuilt = read_overlays(args.rebuilt)
+    arm9_base, arm9 = arm9_image(args.rebuilt)
+    _, target_arm9 = arm9_image(args.target)
     symbols = subprocess.check_output([args.nm, "-S", "-a", str(args.elf)], text=True)
 
     def function(overlay, name):
@@ -42,7 +50,10 @@ def main():
         if not match:
             raise ValueError(f"Missing ELF symbol {name}")
         address, size = int(match[1], 16), int(match[2], 16)
-        base, _, _, data = rebuilt[overlay]
+        if overlay is None:
+            base, data = arm9_base, arm9
+        else:
+            base, _, _, data = rebuilt[overlay]
         offset = (address & ~1) - base
         if offset < 0 or offset + size > len(data):
             raise ValueError(f"Symbol outside overlay {overlay}: {name}")
@@ -50,6 +61,8 @@ def main():
 
     move_tester = function(43, "sMoveTesterTypeChart")
     hall_grid = function(104, "sBattleHallAppGridOrder")
+    tv_groups = function(None, "TVSegment_LoadMessage_DiscoveringGroups")
+    target_tv_groups = target_arm9[0x6e870:0x6e924]
     conversion = function(16, "BtlCmd_TryConversion")
     target_conversion = target[16][3][0x844c:0x85c8]
     palette = function(11, "sMovePaletteFairy")
@@ -60,6 +73,10 @@ def main():
     target_gts = target[94][3][0x3270:0x32e0]
     level_arguments = bytes.fromhex("08200390281c311c")
     checks = {
+        "tv_group_type_skips_9": all(
+            bytes.fromhex("112c01d3") in code and bytes.fromhex("092c00db641c") in code
+            for code in (tv_groups, target_tv_groups)
+        ),
         "battle_hall_grid_20_bytes": hall_grid == target[104][3][0x13564:0x13578],
         "conversion_instructions_except_call_offsets": (
             len(conversion) == len(target_conversion)

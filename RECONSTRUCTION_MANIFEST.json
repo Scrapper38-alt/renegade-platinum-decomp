@@ -41,7 +41,7 @@
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
     "status": "all_valid_narc_members_and_map_headers_exact; early_emulator_and_save_smoke_tests_passed; full_runtime_validation_pending",
-    "source": "Native Battle Hall cursor grid restored to reference; Conversion and Pokétch Move Tester retained",
+    "source": "Reference TV group type selection restored; previous engine corrections retained",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
     "build_result": "Full ROM build succeeded under QEMU. Early boot and bidirectional early-save loading tested in melonDS DS.",
     "latest_measured_payload_identity": {
@@ -73,10 +73,13 @@
       ".toolchain/tmp/whole-conversion.json",
       ".toolchain/tmp/engine-hall.json",
       ".toolchain/tmp/narcs-hall.json",
-      ".toolchain/tmp/whole-hall.json"
+      ".toolchain/tmp/whole-hall.json",
+      ".toolchain/tmp/engine-tv-type.json",
+      ".toolchain/tmp/narcs-tv-type.json",
+      ".toolchain/tmp/whole-tv-type.json"
     ],
-    "last_successful_full_rom_sha1": "335483b7ffdfa878e75f2625832ec84c00d910fd",
-    "full_rom_sha1_current_source": "335483b7ffdfa878e75f2625832ec84c00d910fd",
+    "last_successful_full_rom_sha1": "a60d19eba689d4ba2c8336b77c6766eb516d2e9b",
+    "full_rom_sha1_current_source": "a60d19eba689d4ba2c8336b77c6766eb516d2e9b",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -574,7 +577,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "335483b7ffdfa878e75f2625832ec84c00d910fd",
+    "rom_sha1": "a60d19eba689d4ba2c8336b77c6766eb516d2e9b",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 16,
@@ -589,8 +592,8 @@
     "matched_members": 53269,
     "mismatched_members": 0,
     "percent": 100.0,
-    "narc_report_outside_git": ".toolchain/tmp/narcs-hall.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/whole-hall.json",
+    "narc_report_outside_git": ".toolchain/tmp/narcs-tv-type.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/whole-tv-type.json",
     "note": "100% refers to valid common NARC members only. Whole ROM is not byte-identical."
   },
   "measured_coverage_metric": {
@@ -4457,7 +4460,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0 source, target header revision 1",
-    "sha1": "335483b7ffdfa878e75f2625832ec84c00d910fd",
+    "sha1": "a60d19eba689d4ba2c8336b77c6766eb516d2e9b",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -6245,8 +6248,8 @@
   },
   "latest_engine_reconstruction_checks": {
     "date": "2026-12-15",
-    "passed": 11,
-    "total": 11,
+    "passed": 12,
+    "total": 12,
     "scope": "Selected reference patch sites and rebuilt symbols/instructions",
     "tool": "tools/renegade/verify_engine_reconstruction.py",
     "tv_animation_observed_states_equal": 2,
@@ -6255,16 +6258,18 @@
     "full_engine_equivalence_verified": false,
     "move_tester_chart_bytes_exact": 324,
     "move_tester_chart_bytes_compared": 324,
-    "report": ".toolchain/tmp/engine-hall.json",
+    "report": ".toolchain/tmp/engine-tv-type.json",
     "move_tester_runtime_tested": false,
     "conversion_normalized_thumb_instructions_equal": true,
     "conversion_call_targets_verified": false,
     "conversion_runtime_tested": false,
-    "battle_hall_grid_bytes_exact": 20
+    "battle_hall_grid_bytes_exact": 20,
+    "tv_group_type_skips_9": true,
+    "tv_group_runtime_tested": false
   },
   "latest_filesystem_batch": {
     "date": "2026-12-15",
-    "rom_sha1": "335483b7ffdfa878e75f2625832ec84c00d910fd",
+    "rom_sha1": "a60d19eba689d4ba2c8336b77c6766eb516d2e9b",
     "matching_file_slots": 461,
     "total_file_slots": 461,
     "matching_arm9_overlay_file_ids": 122,

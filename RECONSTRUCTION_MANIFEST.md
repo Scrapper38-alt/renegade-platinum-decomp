@@ -1557,3 +1557,11 @@ Overlay 104 ist zwischen sauberer ROM und Referenz unverändert. Die Referenz ve
 Der Vollbuild gelang mit SHA-1 `335483b7ffdfa878e75f2625832ec84c00d910fd`. Der Vergleich bestätigt **20/20 Cursor-Einträge (100 %)**. Der Engine-Audit besteht **11/11 ausgewählte Kontrollen**. Der NARC-Audit bestätigt weiterhin **53.269/53.269 gültige Zielmember (100 %)**. Ein Laufzeittest des Kampfsaals steht aus.
 
 Berichte liegen unter `.toolchain/tmp/engine-hall.json`, `.toolchain/tmp/narcs-hall.json`, `.toolchain/tmp/fs-hall.json` und `.toolchain/tmp/whole-hall.json`.
+
+## TV-Gruppen und Typauswahl (2026-12-15)
+
+Die Referenz überspringt Typ 9 bei der zufälligen Typauswahl für die TV-Sendung über Gruppen. Die native Auswahl verwendet wieder 17 mögliche Typen und überspringt Typ 9. Die Änderung folgt der geprüften Thumb-Befehlsfolge im ARM9.
+
+Der Vollbuild gelang mit SHA-1 `a60d19eba689d4ba2c8336b77c6766eb516d2e9b`. Der Engine-Audit besteht **12/12 ausgewählte Kontrollen**. Der NARC-Audit bestätigt **53.269/53.269 gültige Zielmember (100 %)**. Ein Laufzeittest der TV-Sendung steht aus.
+
+Berichte liegen unter `.toolchain/tmp/engine-tv-type.json`, `.toolchain/tmp/narcs-tv-type.json`, `.toolchain/tmp/fs-tv-type.json` und `.toolchain/tmp/whole-tv-type.json`.

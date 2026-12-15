@@ -6654,5 +6654,15 @@
     "routine": "Pokemon_IsPersonalityShiny",
     "report": ".toolchain/tmp/arm9-patch-inventory.json",
     "scope": "Clean-to-target patch attribution, not full engine equivalence"
+  },
+  "latest_cancel_evolution_runtime": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "species": 387,
+    "level": 18,
+    "cancelled_both": true,
+    "save_categories_matched": 9,
+    "save_categories_compared": 9,
+    "rom_changed": false
   }
 }

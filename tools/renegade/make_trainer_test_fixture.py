@@ -127,7 +127,7 @@ def save_inputs():
     return events
 
 
-def evolution_save_inputs():
+def evolution_save_inputs(cancel=False):
     """Finish Logan's battle and evolution, then save without reinteracting."""
     # Surf is in the first slot in the evolution fixture.
     events = [event for event in battle_inputs() if event["start"] < 18000
@@ -139,6 +139,11 @@ def evolution_save_inputs():
                for f in (21200, 21300, 21400, 21500)]
     events += [{"start": f, "end": f + 6, "buttons": ["A"]}
                for f in (21700, 21900, 22100, 22300, 22500)]
+    if cancel:
+        events = [event for event in events if not 15700 <= event["start"] < 17500]
+        events += [{"start": f, "end": f + 4, "buttons": ["B"]}
+                   for f in range(15700, 17500, 20)]
+        events.sort(key=lambda event: event["start"])
     return events
 
 
@@ -149,13 +154,14 @@ def main():
     parser.add_argument("inputs", type=Path, help="New input JSON file")
     parser.add_argument("--save-inputs", action="store_true", help="Include the post-battle save sequence")
     parser.add_argument("--evolve", action="store_true", help="Prepare Turtwig for a level evolution")
+    parser.add_argument("--cancel-evolution", action="store_true", help="Prepare and cancel the level evolution")
     args = parser.parse_args()
-    fixture = make_fixture(args.source.read_bytes(), args.evolve)
+    fixture = make_fixture(args.source.read_bytes(), args.evolve or args.cancel_evolution)
     # Exclusive creation protects existing saves and input files.
     with args.output.open("xb") as f:
         f.write(fixture)
     with args.inputs.open("x") as f:
-        inputs = evolution_save_inputs() if args.evolve else (
+        inputs = evolution_save_inputs(args.cancel_evolution) if args.evolve or args.cancel_evolution else (
             save_inputs() if args.save_inputs else battle_inputs())
         json.dump(inputs, f)
         f.write("\n")

@@ -1972,3 +1972,10 @@ Der direkte Vergleich des ARM9-Bereichs der sauberen US-ROM mit der Referenz fin
 Die Zuordnung außerhalb der Kartenheader nutzt eindeutige unveränderte Bytefolgen und prüft bei Datensymbolen den vollständigen Inhalt. Die Zuordnung ist ein Diagnoseverfahren für die Änderungen von sauberer ROM zu Referenz. Sie beweist keine vollständige Gleichheit aller ARM9-Routinen oder Overlays.
 
 Das Werkzeug `tools/renegade/audit_arm9_patch_inventory.py` erzeugt das Inventar. Der aktuelle Engine-Audit besteht **55/55 ausgewählte Kontrollen (100 %)**. Die vollständige ROM bleibt verschieden. Der Rohvergleich der 16 unterschiedlichen NitroFS-Dateien zeigt ausschließlich NARC-Container mit identischen gültigen Zielmembern. Bei 32 ungültigen Zieleinträgen sind im Build zusätzliche gültige Einträge vorhanden. Ihre Referenzinhalte sind nicht zuverlässig bestimmbar.
+
+
+## Abbruch der Levelentwicklung (2026-12-15)
+
+Im vorbereiteten Logan-Kampf wurde die Entwicklung von Chelast mit der B-Taste abgebrochen. In **2/2 Läufen (100 %)** blieb Chelast auf Level 18. Der Pokédex erhielt keinen Chelcarain-Eintrag. **9/9 Spielstand-Kategorien (100 %)** stimmen zwischen Build und Referenz überein.
+
+`python3 tools/renegade/make_trainer_test_fixture.py quelle.sav test.sav eingaben.json --cancel-evolution` erzeugt die Testkopie und die Eingaben. Die ROM blieb unverändert. Andere Entwicklungsmethoden bleiben gesondert zu prüfen.

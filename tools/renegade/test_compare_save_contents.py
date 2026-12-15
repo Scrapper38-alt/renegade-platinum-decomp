@@ -111,6 +111,9 @@ class SaveContentsTests(unittest.TestCase):
             self.assertEqual((info["moves"][0], info["pp"][0]), (57, 99))
         events = evolution_save_inputs()
         self.assertTrue(all(a["end"] <= b["start"] for a, b in zip(events, events[1:])))
+        cancelled = evolution_save_inputs(cancel=True)
+        self.assertIn({"start": 15700, "end": 15704, "buttons": ["B"]}, cancelled)
+        self.assertTrue(all(a["end"] <= b["start"] for a, b in zip(cancelled, cancelled[1:])))
 
     def test_roark_fixture_places_player_and_prioritizes_absorb(self):
         normal = bytearray(0x2000)

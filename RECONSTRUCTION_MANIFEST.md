@@ -1,3 +1,11 @@
+## Wiederprüfung der Overlay-Diagnose (2026-12-16)
+
+Die Neuprüfung vergleicht den Build, die saubere US-Rev.-0-ROM und die Renegade-Referenz. 117 Overlays sind zwischen sauberer ROM und Ziel unverändert. Drei davon, 61, 66 und 97, haben im Build andere Dateilängen. Overlay 97 enthält das Hauptmenü mit GBA-Migration. Seine Datei ist im Build um 1.280 Bytes kürzer. Die Prüfroutine kann diese Längendifferenz derzeit nicht auf einzelne Funktionen oder Datenbereiche zurückführen.
+
+Für die 114 gleich langen Overlay-Dateien wurden 167.052 Bytes Thumb-Aufrufe mit identischen absoluten Zielen und 51.832 Bytes mögliche interne Zeigerverschiebungen gefunden. 34.564 Bytes Aufrufmuster sowie 10.892 weitere Bytes bleiben ungeklärt. Diese Musteranalyse ist eine Diagnose über gemischte Code- und Datenbereiche. Sie ersetzt keinen Funktionsvergleich. GBA-Save-Migration und die übrigen Funktionen der drei Overlays brauchen gezielte Prüfung.
+
+Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Overlay-Adressen im Rohvergleich (2026-12-16)
 
 Der Diagnosevergleich betrachtet die **117 Overlays**, die zwischen sauberem Platinum und der Referenz unverändert sind. Bei 114 davon sind die Dateilängen im Build und in der Referenz gleich. Die Overlays 61, 66 und 97 haben unterschiedliche Längen und werden gesondert ausgewiesen.

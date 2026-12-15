@@ -2,6 +2,20 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "main_menu_overlay_gap": {
+      "main_menu_overlay_id": 97,
+      "build_bytes": 81440,
+      "target_bytes": 82720,
+      "build_short_by": 1280,
+      "gbasave_migration_semantics_verified": false,
+      "related_equal_length_overlays": [
+        61,
+        66
+      ],
+      "call_target_bytes_unresolved": 34564,
+      "other_unexplained_bytes": 10892,
+      "rom_changed": false
+    },
     "overlay_relocation_diagnostics": {
       "clean_unchanged_overlays": 117,
       "equal_length_overlays": 114,

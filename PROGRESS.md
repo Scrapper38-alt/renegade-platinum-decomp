@@ -2678,3 +2678,12 @@ Dazzling Gleam (Attacken-ID 295) wurde in einem vorbereiteten Cynthia-Kampf gege
 Der Test verwendet ein künstlich verstärktes Chelast mit Dazzling Gleam und erhöhten AP. Die übrigen Feen-Typkombinationen wurden hier nicht im Kampf geprüft. Die statische Typentabelle wurde gesondert mit 330/330 identischen Einträgen gegen die Referenz geprüft.
 
 `python3 tools/renegade/make_league_test_fixture.py cynthia quelle.sav test.sav eingaben.json --move 295` erzeugt die Testkopie für diesen Versuch. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote bleibt offen.
+
+
+## Levelentwicklung von Chelast (2026-12-15)
+
+Chelast wurde im vorbereiteten Kampf gegen Youngster Logan von Level 17 auf 18 gebracht und entwickelte sich in beiden ROMs zu Chelcarain. Der Fangregistereintrag für beide Arten ist im gespeicherten Spielstand vorhanden. **2/2 Entwicklungsabläufe (100 %)** und **9/9 Spielstand-Kategorien (100 %)** stimmen für diesen Test überein.
+
+Die Testkopie setzt die Erfahrung auf einen Punkt unter Level 18 und verwendet Surfer mit erhöhten AP. Der Test prüft die gewöhnliche Levelentwicklung nach einem Trainerkampf. Andere Entwicklungsmethoden und abgebrochene Entwicklungen bleiben gesondert zu prüfen.
+
+`python3 tools/renegade/make_trainer_test_fixture.py quelle.sav test.sav eingaben.json --evolve` erzeugt die Testkopie und Eingaben. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote bleibt offen.

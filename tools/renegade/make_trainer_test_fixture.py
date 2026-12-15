@@ -72,7 +72,21 @@ def level_turtwig_for_test(mon, level=30, absorb_first=False, first_move=None, a
     return bytes(result)
 
 
-def make_fixture(data):
+def near_evolution_turtwig(mon):
+    """Place Turtwig one experience point below level 18 for a battle test."""
+    result = bytearray(level_turtwig_for_test(mon, 17, True, (57, 99)))
+    personality, _, checksum = struct.unpack_from("<IHH", result)
+    plain = bytearray(crypt_words(result[8:0x88], checksum))
+    order = BLOCK_POSITIONS[((personality >> 13) & 31) % 24]
+    struct.pack_into("<I", plain, order[0] * 32 + 8,
+                     (6 * 18 ** 3) // 5 - 15 * 18 ** 2 + 100 * 18 - 140 - 1)
+    checksum = sum(word for (word,) in struct.iter_unpack("<H", plain)) & 0xffff
+    struct.pack_into("<H", result, 6, checksum)
+    result[8:0x88] = crypt_words(plain, checksum)
+    return bytes(result)
+
+
+def make_fixture(data, evolve=False):
     data = bytearray(data)
     block = active_block_info(data, 0)
     start = block["start"]
@@ -84,7 +98,8 @@ def make_fixture(data):
     if not 1 <= count <= capacity <= 6:
         raise ValueError("Expected a nonempty party")
     mon = start + PARTY_OFFSET + 8
-    data[mon:mon + 0xec] = level_turtwig_for_test(data[mon:mon + 0xec])
+    data[mon:mon + 0xec] = (near_evolution_turtwig(data[mon:mon + 0xec]) if evolve
+                             else level_turtwig_for_test(data[mon:mon + 0xec]))
     checksum = binascii.crc_hqx(data[start:block["footer"]], 0xffff)
     struct.pack_into("<H", data, block["footer"] + 18, checksum)
     return bytes(data)
@@ -112,19 +127,37 @@ def save_inputs():
     return events
 
 
+def evolution_save_inputs():
+    """Finish Logan's battle and evolution, then save without reinteracting."""
+    # Surf is in the first slot in the evolution fixture.
+    events = [event for event in battle_inputs() if event["start"] < 18000
+              and event["start"] != 9400]
+    events += [{"start": f, "end": f + 6, "buttons": ["B"]}
+               for f in range(18000, 21000, 100)]
+    events.append({"start": 21100, "end": 21106, "buttons": ["X"]})
+    events += [{"start": f, "end": f + 6, "buttons": ["DOWN"]}
+               for f in (21200, 21300, 21400, 21500)]
+    events += [{"start": f, "end": f + 6, "buttons": ["A"]}
+               for f in (21700, 21900, 22100, 22300, 22500)]
+    return events
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="Local save with Turtwig and Absorb")
     parser.add_argument("output", type=Path, help="New diagnostic save")
     parser.add_argument("inputs", type=Path, help="New input JSON file")
     parser.add_argument("--save-inputs", action="store_true", help="Include the post-battle save sequence")
+    parser.add_argument("--evolve", action="store_true", help="Prepare Turtwig for a level evolution")
     args = parser.parse_args()
-    fixture = make_fixture(args.source.read_bytes())
+    fixture = make_fixture(args.source.read_bytes(), args.evolve)
     # Exclusive creation protects existing saves and input files.
     with args.output.open("xb") as f:
         f.write(fixture)
     with args.inputs.open("x") as f:
-        json.dump(save_inputs() if args.save_inputs else battle_inputs(), f)
+        inputs = evolution_save_inputs() if args.evolve else (
+            save_inputs() if args.save_inputs else battle_inputs())
+        json.dump(inputs, f)
         f.write("\n")
 
 

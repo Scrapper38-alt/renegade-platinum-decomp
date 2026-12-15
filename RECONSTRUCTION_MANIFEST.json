@@ -6611,5 +6611,17 @@
     "save_categories_compared": 9,
     "natural_playthrough": false,
     "rom_changed": false
+  },
+  "latest_level_evolution_runtime": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "species_before": 387,
+    "species_after": 388,
+    "level": 18,
+    "evolved_both": true,
+    "save_categories_matched": 9,
+    "save_categories_compared": 9,
+    "natural_playthrough": false,
+    "rom_changed": false
   }
 }

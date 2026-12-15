@@ -8,7 +8,9 @@ from compare_save_contents import (
 )
 from check_save_blocks import SIGNATURE
 from make_box_save_fixture import make_fixture
-from make_trainer_test_fixture import level_turtwig_for_test, save_inputs
+from make_trainer_test_fixture import (
+    evolution_save_inputs, level_turtwig_for_test, near_evolution_turtwig, save_inputs,
+)
 from make_roark_test_fixture import OREBURGH_CITY_GYM, roark_fixture, roark_inputs
 from compare_save_contents import FIELD_OFFSET, PARTY_OFFSET, active_block
 
@@ -99,6 +101,16 @@ class SaveContentsTests(unittest.TestCase):
         self.assertEqual(raised["moves"], [33, 110, 71, 0])
         self.assertEqual(raised["hp"], raised["max_hp"])
         self.assertEqual(save_inputs()[-1]["start"], 34700)
+
+    def test_evolution_fixture_in_all_block_orders(self):
+        for order in range(32):
+            personality = order << 13
+            mon = make_box(personality) + crypt_words(bytes(0x64), personality)
+            info = decode_party_mon(near_evolution_turtwig(mon))
+            self.assertEqual((info["species"], info["level"], info["experience"]), (387, 17, 3797))
+            self.assertEqual((info["moves"][0], info["pp"][0]), (57, 99))
+        events = evolution_save_inputs()
+        self.assertTrue(all(a["end"] <= b["start"] for a, b in zip(events, events[1:])))
 
     def test_roark_fixture_places_player_and_prioritizes_absorb(self):
         normal = bytearray(0x2000)

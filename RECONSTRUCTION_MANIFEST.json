@@ -109,6 +109,14 @@
         ],
         "remaining_differences_fully_explained": false
       }
+    },
+    "kadabra_level_runtime": {
+      "successful_evolutions": 2,
+      "roms_tested": 2,
+      "matching_categories": 9,
+      "total_categories": 9,
+      "whole_save_equal": true,
+      "scope": "One prepared level-36 Kadabra evolution after the Logan battle, without trading."
     }
   },
   "language": "English",

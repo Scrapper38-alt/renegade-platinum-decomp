@@ -2863,3 +2863,9 @@ Ein vorbereiteter Barschwa-Spielstand auf Level 19 wurde in beiden ROMs mit der 
 Ein zweiter Lauf desselben Builds mit Standard-Emulatoruhr unterschied sich vom ersten Lauf an sieben Byte. Diese sieben Positionen liegen auch unter den acht zuvor gefundenen Unterschieden zur Referenz. Die ersten beiden Positionen bei `0x40028` und `0x4002C` gehören laut `SystemData` und `GameTime` zur RTC-Minute und -Sekunde. Die übrigen Positionen sind noch nicht vollständig erklärt. Die zusätzliche Position `0x42B0A` änderte sich in dieser Wiederholung nicht.
 
 Der Versuch mit fest eingestellter Emulatoruhr erreichte mit derselben Eingabefolge in beiden ROMs keinen neuen Spielstand. Er liefert daher keinen Nachweis für byteidentische Spielstände. Der erfolgreiche Test mit Standarduhr bleibt bei **9/9 Kategorien (100 %)**. Die Gesamtquote bleibt unbekannt.
+
+## Kadabras Level-Alternative zum Tausch
+
+Ein vorbereitetes Kadabra erreichte im Kampf gegen Logan Level 36 und entwickelte sich in beiden ROMs zu Simsala. **9/9 gespeicherte Kategorien (100 %)** stimmen überein. Die gesamten ausgegebenen SRAM-Dateien sind byteidentisch. Beide enthalten den Pokédex-Fangeintrag für Simsala. Der Test prüft den Level-Weg ohne Tausch.
+
+`make_kadabra_evolution_fixture.py quelle.sav test.sav eingaben.json` benötigt ein Ausgangssave mit Chelast und Absorber. Die Testkopie setzt Kadabra auf einen Erfahrungspunkt unter Level 36. Die Eingaben wurden bis Frame 36.000 ausgeführt. `verify_kadabra_evolution_saves.py test.sav build.sav referenz.sav` prüft die Ergebnisse. Der Build blieb unverändert. **75/75 Werkzeugtests (100 %)** bestehen. Die Gesamtquote ist weiterhin unbekannt.

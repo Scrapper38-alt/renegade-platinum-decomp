@@ -414,7 +414,7 @@ SnowpointCity_Cynthia:
     SetFlag FLAG_SAILED_TO_BATTLE_ZONE
     Return
 
-    
+
 
 SnowpointCity_SailorEnterShip:
     ApplyMovement LOCALID_SAILOR_SS_SPIRAL, SnowpointCity_Movement_SailorSSSpiralFaceSouth
@@ -432,7 +432,7 @@ SnowpointCity_PlayerEnterShip:
     WaitMovement
     Return
 
-    
+
 
 SnowpointCity_IceMasterReady:
     Message SnowpointCity_Text_Imported_041
@@ -467,7 +467,7 @@ SnowpointCity_AllowEnterTemple:
     CloseMessage
     Return
 
-    
+
 
 SnowpointCity_IceMasterDeclined:
     Message SnowpointCity_Text_Imported_046
@@ -494,18 +494,25 @@ SnowpointCity_TempleStrengthNeedsTwoPokemon:
     ReleaseAll
     End
 
-SnowpointCity_Movement_PlayerNoticeCynthia:
-    EmoteExclamationMark
-    WalkOnSpotNormalNorth
+    .balign 4, 0
+
+SnowpointCity_Movement_TempleGuardWalkOnSpotWest:
+    WalkOnSpotNormalWest
     EndMovement
 
-    
 
-SnowpointCity_Movement_PlayerWalkOnSpotSouth2:
+
+SnowpointCity_Movement_TempleGuardWalkOnSpotSOuth:
     WalkOnSpotNormalSouth
     EndMovement
 
-    
+
+
+SnowpointCity_Movement_PlayerWalkSouth:
+    WalkNormalSouth
+    EndMovement
+
+
 
 SnowpointCity_Movement_CynthiaEnter:
     WalkNormalWest 4
@@ -514,20 +521,27 @@ SnowpointCity_Movement_CynthiaEnter:
     WalkNormalSouth 2
     EndMovement
 
-    
+
+
+SnowpointCity_Movement_PlayerNoticeCynthia:
+    EmoteExclamationMark
+    WalkOnSpotNormalNorth
+    EndMovement
+
+
 
 SnowpointCity_Movement_CynthiaWalkEast:
     WalkNormalEast
     EndMovement
 
-    
+
 
 SnowpointCity_Movement_CynthiaWalkWestOnSpotSouth:
     WalkNormalWest
     WalkOnSpotNormalSouth
     EndMovement
 
-    
+
 
 SnowpointCity_Movement_CynthiaLeave:
     WalkNormalNorth 2
@@ -536,12 +550,18 @@ SnowpointCity_Movement_CynthiaLeave:
     WalkNormalEast 7
     EndMovement
 
+SnowpointCity_Movement_PlayerWalkOnSpotSouth2:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+
+
 SnowpointCity_Movement_SailorSSSpiralFaceSouth:
     FaceSouth
     Delay15
     EndMovement
 
-    
+
 
 SnowpointCity_Movement_SetInvisible:
     SetInvisible
@@ -552,38 +572,18 @@ SnowpointCity_Movement_PlayerWalkToShip:
     Delay15
     EndMovement
 
-SnowpointCity_Movement_TempleGuardWalkOnSpotWest:
-    WalkOnSpotNormalWest
-    EndMovement
-
-    
-
-SnowpointCity_Movement_TempleGuardWalkOnSpotSOuth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    
-
-SnowpointCity_Movement_PlayerWalkSouth:
-    WalkNormalSouth
-    EndMovement
-
-    
-
-SnowpointCity_Movement_TempleGuardFaceSouth:
-    FaceSouth
-    EndMovement
-
-    
-
-SnowpointCity_Movement_PlayerWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    
-
 SnowpointCity_Movement_CandiceEnter:
     WalkNormalNorth 7
     EndMovement
 
     .balign 4, 0
+
+SnowpointCity_Movement_PlayerWalkOnSpotSouth:
+    WalkOnSpotNormalSouth
+    EndMovement
+
+
+
+SnowpointCity_Movement_TempleGuardFaceSouth:
+    FaceSouth
+    EndMovement

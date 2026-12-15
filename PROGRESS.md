@@ -2325,3 +2325,10 @@ Der zuvor rekonstruierte Palmer-Kampfhandler gehörte nicht zum Ziel-Scriptmembe
 - Der Ziel-Text für den männlichen NPC ist jetzt korrekt zugeordnet; der unnötige Alt-Handler wurde entfernt. Die Ice-Master-Wiederholungs- und Niederlagetexte sowie die National-Dex-Verzweigungen entsprechen den Referenzdialogen. Die Hilfsroutinen stehen nun in Referenzreihenfolge.
 - Script-NARC-Build erfolgreich. Member 174 hat exakt **1.640 Byte**, alle **21/21 Einstiegsoffsets** stimmen; im Bytevergleich bleiben **95 abweichende Bytes** (gemeinsamer Präfix 107 Byte, gemeinsamer Suffix 3 Byte). Der Member ist also noch nicht byteidentisch.
 - Gesamt-Byteidentität unverändert: **181/215 Scripts = 84,19 %** sowie **6.458/6.492 vergleichbare NARC-Payloads = 99,48 %**. Das sind keine Gesamtumsetzungsquoten. Kein vollständiger ROM-Build und kein Laufzeittest in diesem Schritt. Audit: `.toolchain/tmp/script-audit-snowpoint-v9.json`.
+
+## Snowpoint City: Scriptmember bytegenau rekonstruiert (2026-12-15)
+
+- Member 174 stimmt jetzt **1.640/1.640 Byte** mit der Renegade-Referenz überein. Alle 21 Einstiegsoffsets passen. Die Bewegungsskripte stehen in Zielreihenfolge; die fehlende 4-Byte-Ausrichtung vor den Bewegungsdaten ist ergänzt.
+- Script-NARC-Build erfolgreich. Die gemessene Byteidentität liegt jetzt bei **182/215 geänderten Scripts (84,65 %)** und **6.459/6.492 vergleichbaren geänderten NARC-Payloads (99,49 %)**. Das sind Payload-Bytequoten, keine Gesamtumsetzungsquote oder ROM-Gleichheit.
+- In diesem Batch kein Voll-ROM-Build und kein Laufzeittest. Der zuletzt dokumentierte Voll-ROM-Build scheitert weiterhin an `mwccarm`/SIGSYS in `src_rtc.c` und `src_string_template.c`; Laufzeit und Save-Kompatibilität sind offen.
+- Audits: `.toolchain/tmp/script-audit-snowpoint-v11.json` und `.toolchain/tmp/narc-coverage-snowpoint-v11.json`.

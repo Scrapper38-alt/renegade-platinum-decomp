@@ -2,7 +2,7 @@
 
 - Route 209 Scriptmember 441 stimmt bytegenau mit dem Ziel überein. Auf der Floaroma-Wiese sind Doppelkampf gegen beide Grunts, Honigbaum-Artenwahl und Grass-Master-Sieg/Niederlage an den Zielablauf angeglichen; Member 277 weicht noch in Bewegungsdaten und einem angehängten Scriptbereich ab.
 - Letzter erfolgreicher Vollbuild vor dem aktuellen Source-Stand; SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`. Der Script-Archiv-Build gelingt; der Vollbuild ist aktuell durch `mwccarm` SIGSYS blockiert. Byteidentität: **6.452/6.492 (99,38 %) vergleichbarer geänderter NARC-Member** und **175/215 (81,40 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquoten.
-- Noch 40 vergleichbare NARC-Member und 40 Scriptmember weichen ab. Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Laufzeit-, Hardware- und Speicherstandtests sind offen.
+- Noch 40 vergleichbare NARC-Member und 40 Scriptmember weichen ab. Der letzte Gesamt-ROM-Abgleich vor dem aktuellen Floaroma-Source-Stand zeigte 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Ein aktueller Vergleich, Laufzeit-, Hardware- und Speicherstandtests sind offen.
 - Aktuelles Script-Audit: `.toolchain/tmp/script-audit-floaroma-after-goto-alt.json`.
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 

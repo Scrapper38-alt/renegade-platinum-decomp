@@ -5,7 +5,7 @@ Der aktuelle Floaroma-Batch rekonstruiert den Doppelkampf gegen beide Grunts (Tr
 - Letzter erfolgreicher Vollbuild vor dem aktuellen Source-Stand: SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`. Der Script-Archiv-Build gelingt; der aktuelle Vollbuild bricht ab, weil `mwccarm` mit `Bad system call` (SIGSYS) beendet wird.
 - Geänderte Script-Member byteidentisch: **175/215 (81,40 %)**. Vergleichbare geänderte NARC-Member byteidentisch: **6.452/6.492 (99,38 %)**. Das sind Payload-Bytequoten, keine Gesamtumsetzungsquote.
 - Noch 40 geänderte Script-Member sind byteverschieden. Floaroma-Wiesen-Member 277 ist 1.456 statt 1.424 Byte lang und weicht an 75 Bytes ab; alle neun Entry-Offsets stimmen. Bewegungsdaten und ein angehängter Scriptbereich weichen noch ab. Zusätzlich 32 ungültige/nicht verfügbare Zielmember ausgeschlossen.
-- ROM ist nicht byteidentisch: 20 benannte Pfade und 304 FAT-Einträge weichen ab; ARM7 ist identisch, ARM9 und Overlays weichen ab; Ziel Rev 1, Build Rev 0. Laufzeit-, Hardware- und Save-Tests sind offen.
+- Der letzte erfolgreiche ROM-Vergleich (vor dem aktuellen Floaroma-Source-Stand) zeigte 20 abweichende benannte Pfade und 304 FAT-Einträge; ARM7 war identisch, ARM9 und Overlays wichen ab; Ziel Rev 1, Build Rev 0. Ein aktueller Voll-ROM-Vergleich ist wegen des Compiler-SIGSYS noch offen. Laufzeit-, Hardware- und Save-Tests sind ebenfalls offen.
 - Honigbaumprüfung: 20/20. Audits: `.toolchain/tmp/script-audit-floaroma-grassmaster.json`, `.toolchain/tmp/narc-coverage-floaroma-grassmaster.json`, `.toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json`.
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 

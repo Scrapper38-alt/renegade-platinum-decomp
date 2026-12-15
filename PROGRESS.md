@@ -2265,3 +2265,10 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Der Script-NARC-Build war erfolgreich. Exakte geänderte Scripts: **176/215 (81,86 %)**; vergleichbare geänderte NARC-Payloads: **6.453/6.492 (99,40 %)**. Das sind Byteidentitätswerte innerhalb dieser Audits, keine Gesamtumsetzungsquote und keine Byteidentität der ROM.
 - Kein Voll-ROM-Build nach diesem Batch: der dokumentierte `mwccarm`-SIGSYS-Fehler besteht; der letzte erfolgreiche Vollbuild ist weiterhin SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`. Laufzeit- und Speicherstandtests offen.
 - Audit: `.toolchain/tmp/script-audit-lake-verity-order3.json`.
+
+## Floaroma-Wiese: Bewegungen und Scriptmember bytegenau rekonstruiert (2026-12-15)
+
+- Scriptmember 277 stimmt jetzt **1.424/1.424 Byte** mit dem Ziel überein; alle neun Entry-Offsets matchen. Die Bewegungsroutinen sind in Zielreihenfolge angeordnet; zwei nicht referenzierte Bewegungsfragmente und zwei unreferenzierte alte Grunt-Bewegungen wurden aus dem NARC-Payload entfernt.
+- Der Script-NARC-Build war erfolgreich. Exakte geänderte Scripts: **177/215 (82,33 %)**; vergleichbare geänderte NARC-Payloads: **6.454/6.492 (99,41 %)**. Das sind scoped Byteidentitätswerte, keine Gesamtumsetzungsquote oder ROM-Gleichheit.
+- Kein Voll-ROM-Build nach diesem Batch: der dokumentierte `mwccarm`-SIGSYS-Fehler besteht; letzter erfolgreicher Vollbuild SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`. Laufzeit- und Speicherstandtests offen.
+- Audit: `.toolchain/tmp/script-audit-floaroma-movement-order.json`.

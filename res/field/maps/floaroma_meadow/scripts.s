@@ -359,49 +359,10 @@ FloaromaMeadow_OnePokemon:
 
 
     .balign 4, 0
-FloaromaMeadow_Movement_GruntExclaim:
-    EmoteExclamationMark
-    EndMovement
-
-
-    .balign 4, 0
-FloaromaMeadow_Movement_PlayerRetreat:
-    WalkNormalSouth
-    EndMovement
-
-
-    .balign 4, 0
-FloaromaMeadow_Movement_GruntsRetreat:
-    WalkOnSpotNormalNorth
-    EndMovement
-
-
-    .balign 4, 0
 FloaromaMeadow_Movement_GruntNoticePlayer:
     WalkOnSpotNormalSouth
     EmoteExclamationMark
     EndMovement
-
-
-    .balign 4, 0
-FloaromaMeadow_Movement_GruntWestWalkOnSpotEast:
-    WalkOnSpotNormalEast
-    EndMovement
-
-
-    .balign 4, 0
-FloaromaMeadow_Movement_GruntWestWalkOnSpotSouth:
-    WalkOnSpotNormalSouth
-    EndMovement
-
-FloaromaMeadow_Movement_Unused:
-    WalkNormalNorth 9
-    EndMovement
-
-FloaromaMeadow_Movement_Unused2:
-    WalkNormalNorth 9
-    EndMovement
-
 
     .balign 4, 0
 FloaromaMeadow_Movement_PokefanMWalkToPlayerX12:
@@ -411,7 +372,6 @@ FloaromaMeadow_Movement_PokefanMWalkToPlayerX12:
     WalkOnSpotNormalSouth
     EndMovement
 
-
     .balign 4, 0
 FloaromaMeadow_Movement_PokefanMWalkToPlayerX13:
     WalkNormalSouth
@@ -419,4 +379,19 @@ FloaromaMeadow_Movement_PokefanMWalkToPlayerX13:
     Delay8 3
     WalkNormalEast
     WalkOnSpotNormalSouth
+    EndMovement
+
+    .balign 4, 0
+FloaromaMeadow_Movement_PlayerRetreat:
+    WalkNormalSouth
+    EndMovement
+
+    .balign 4, 0
+FloaromaMeadow_Movement_GruntsRetreat:
+    WalkOnSpotNormalNorth
+    EndMovement
+
+    .balign 4, 0
+FloaromaMeadow_Movement_GruntExclaim:
+    EmoteExclamationMark
     EndMovement

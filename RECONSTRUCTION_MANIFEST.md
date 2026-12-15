@@ -1,3 +1,11 @@
+## Schadensberechnung und Trainer-KI (2026-12-15)
+
+Die native Schadensberechnung stimmt in **3.128/3.128 Bytes (100 % dieses Routinenkörpers)** nach Normalisierung der Aufrufadressen und gesonderter Prüfung von vier verschobenen Zeigern überein. Die drei Tabellen mit zusammen 122 Bytes stimmen direkt überein.
+
+Die Skript- und Trainer-KI-Routinen stimmen zusätzlich in 364 beziehungsweise 1.016 normalisierten Bytes überein. Über die drei Routinen wurden 183 Aufrufstellen auf konsistente Zuordnung zu 28 Zielpaaren geprüft. Die Körper dieser Aufrufziele und das Laufzeitverhalten sind damit nicht vollständig bestätigt.
+
+`verify_move_damage.py BUILD_ROM REFERENZ_ROM MAIN_NEF --nm ARM_NM` wiederholt den Vergleich. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Fehleranzeige im verschachtelten Routinenvergleich (2026-12-15)
 
 Der Vergleich erreicht jetzt **22/22 weitere Helfer (100 % dieses Bestands)** mit 1.970 Bytes und 104 Aufrufstellen. Die zuvor ausgelassene Fehleranzeige wird einschließlich ihrer vier statischen Konfigurationsstrukturen verglichen. Der Interrupt-Rückruf wird mit gesonderter Behandlung seines verschobenen RAM-Zeigers geprüft.

@@ -2,6 +2,21 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "move_damage": {
+      "damage_routine_bytes": 3128,
+      "relocated_pointer_bytes": 16,
+      "table_bytes": 122,
+      "related_routine_bytes": [
+        364,
+        1016
+      ],
+      "call_sites": 183,
+      "consistent_target_pairs": 28,
+      "callee_bodies_verified": false,
+      "runtime_verified": false,
+      "rom_changed": false,
+      "tool": "tools/renegade/verify_move_damage.py"
+    },
     "battle_inventory_nested_helpers_current": {
       "nested_target_pairs": 22,
       "nested_helpers_compared": 22,

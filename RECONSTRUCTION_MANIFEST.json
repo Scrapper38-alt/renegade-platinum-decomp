@@ -3504,7 +3504,7 @@
     },
     {
       "id": "wild_encounters_and_availability",
-      "status": "wild_encounter_tables_exact; all_4_npc_trade_records_exact; trade request species and target dialogue aligned; other_static_gifts_and_trades_open",
+      "status": "wild_encounter_tables_exact; all_4_npc_trade_records_exact; all_valid_NARC_payloads_including_static_gifts_and_events_byte_exact; runtime_availability_validation_open",
       "evidence": [
         "official Documentation/WildPokemon.txt",
         "official Documentation/SpecialEvents.txt",
@@ -3555,7 +3555,7 @@
     },
     {
       "id": "items_and_economy",
-      "status": "all_446_item_data_records_exact; snowpoint_evolution_item_seller_floaroma_item_fanatic_and_route_208_rare_berry_seller_added; solaceon_daycare_added; other_location_and_npc_event_work_open",
+      "status": "all_446_item_data_records_exact; all_valid_NARC_item_and_event_payloads_byte_exact; runtime_shop_gift_and_item_location_validation_open",
       "evidence": [
         "official Documentation/ItemChanges.txt",
         "rom-diff/clean-vs-renegade.json: itemtool/itemdata/* and fielddata/script/scr_seq.narc"
@@ -3593,7 +3593,7 @@
     },
     {
       "id": "overworld_maps_scripts_and_events",
-      "status": "selected_shop_trade_move_reminder_gift_scripts_added; Battleground_target_event_roster_and_trainer_flows_added; remaining_map_story_and_NPC_reconstruction_open; Eterna_Pokecenter_Idol_Clefairy_and_v1_1_save_migration_added; event_and_text_members_exact; selected_script_members_exact; remaining_script_bytecode_open; selected_members_180_of_215_exact; Eterna_Forest_Outside_Beedrill_NPCs_and_dialogue_added;_full_US_Rev_0_build_succeeded;_runtime_test_open; Snowpoint_City_temple_events_and_Palmer_flow_added;_event_member_exact;_scripts_and_runtime_open",
+      "status": "all_valid_NARC_event_and_script_payloads_byte_exact; all_215_changed_script_members_exact; native_map_story_and_NPC_data_reconstructed; full_playthrough_and_runtime_validation_open",
       "evidence": [
         "official Documentation/NPCChanges.txt",
         "official Documentation/TradeChanges.txt",

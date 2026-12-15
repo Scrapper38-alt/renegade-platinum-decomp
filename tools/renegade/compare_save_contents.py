@@ -20,6 +20,11 @@ BAG_SIZE = sum(BAG_POCKETS) * 4 + 4
 FLAGS_OFFSET = BAG_OFFSET + BAG_SIZE + 8
 VARIABLE_COUNT = 16672 - 16384
 FLAG_COUNT = 2912
+PLAYER_OFFSET = 0x64
+# The next two save entries are Poketch and FieldOverworldState.
+FIELD_OFFSET = FLAGS_OFFSET + (VARIABLE_COUNT * 2 + FLAG_COUNT // 8) + 8 + 0x120
+POKEDEX_OFFSET = FIELD_OFFSET + 0xa8
+POKEDEX_SIZE = 0x324
 
 # Each tuple gives the physical positions of blocks A, B, C and D,
 # as in BoxPokemon_GetDataBlock.
@@ -120,6 +125,17 @@ def inspect_contents(data):
     registered = struct.unpack_from("<I", block, pos)[0]
     variables = list(struct.unpack_from(f"<{VARIABLE_COUNT}H", block, FLAGS_OFFSET))
     flags = block[FLAGS_OFFSET + VARIABLE_COUNT * 2:FLAGS_OFFSET + VARIABLE_COUNT * 2 + FLAG_COUNT // 8]
+    if len(block) < POKEDEX_OFFSET + POKEDEX_SIZE:
+        raise ValueError("Normal block too small for Pokédex")
+    dex = block[POKEDEX_OFFSET:POKEDEX_OFFSET + POKEDEX_SIZE]
+    if struct.unpack_from("<I", dex)[0] != 0xbeefcafe:
+        raise ValueError("Invalid Pokédex signature")
+    def dex_species(offset):
+        return [species for species in range(1, 494)
+                if dex[offset + (species - 1) // 8] & (1 << ((species - 1) % 8))]
+
+    player = block[PLAYER_OFFSET:PLAYER_OFFSET + 0x26]
+    location = list(struct.unpack_from("<5i", block, FIELD_OFFSET))
     boxes = active_block(data, 1)
     if len(boxes) < 4 + 540 * 0x88:
         raise ValueError("Box save block too small for US Platinum layout")
@@ -130,7 +146,10 @@ def inspect_contents(data):
         if mon["species"]:
             boxed[f"{slot // 30 + 1}:{slot % 30 + 1}"] = mon
     return {"party": party, "bag": pockets, "registered_item": registered,
-            "variables": variables, "flags": flags.hex(), "pc_boxes": boxed}
+            "variables": variables, "flags": flags.hex(), "pc_boxes": boxed,
+            "player": player.hex(), "location": location,
+            "pokedex": {"caught": dex_species(4), "seen": dex_species(68),
+                       "data_sha256": hashlib.sha256(dex).hexdigest()}}
 
 
 def main():

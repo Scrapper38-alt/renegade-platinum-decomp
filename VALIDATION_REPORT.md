@@ -1843,3 +1843,9 @@ Aufruf mit zwei lokalen Rohspielständen
 `python3 tools/renegade/compare_save_contents.py erster.sav zweiter.sav`
 
 **17/17 Werkzeugtests** bestehen. Die verwendeten Spielstände bleiben außerhalb von Git.
+
+## Trainer, Position und Pokédex im Spielstandvergleich (2026-12-15)
+
+Der Spielstandvergleich prüft nun zusätzlich Trainerinformationen mit Optionen und Münzen, die gespeicherte Spielerposition und die vollständigen Pokédex-Daten. Die Ausgabe nennt auch die gesehenen und gefangenen Arten. Nicht verwendete Bits oberhalb von 493 werden bei den Artenlisten ignoriert. Der vollständige Pokédex-Datenbereich wird weiterhin per SHA-256 verglichen.
+
+Bei den Zweiblatt-Spielständen stimmen in beiden Richtungen **9/9 geprüfte Kategorien (100 %)** überein. Der Pokédex enthält 5 gesehene und 1 gefangene Art. Die Position lautet Karten-ID 414, x 7, z 9. Die 540 PC-Plätze sind in diesen Spielständen leer. Weitere Spielstände mit belegten Boxen und späterem Storyfortschritt bleiben zu prüfen. Die ROM blieb unverändert und die Gesamtumsetzungsquote bleibt offen.

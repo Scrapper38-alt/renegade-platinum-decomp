@@ -3,7 +3,7 @@ import struct
 import unittest
 
 from compare_save_contents import (
-    BLOCK_POSITIONS, crypt_words, decode_box_mon, decode_party_mon,
+    BLOCK_POSITIONS, POKEDEX_OFFSET, crypt_words, decode_box_mon, decode_party_mon,
     inspect_contents, newer_counter,
 )
 from check_save_blocks import SIGNATURE
@@ -63,6 +63,7 @@ class SaveContentsTests(unittest.TestCase):
     def test_box_slots_are_checked(self):
         normal = bytearray(0x2000)
         struct.pack_into("<ii", normal, 0x98, 6, 0)
+        struct.pack_into("<I", normal, POKEDEX_OFFSET, 0xbeefcafe)
         empty_box = bytes(8) + crypt_words(bytes(128), 0)
         boxes = bytearray(bytes(4) + empty_box * 540)
         boxes[4 + 31 * 0x88:4 + 32 * 0x88] = make_box(0)

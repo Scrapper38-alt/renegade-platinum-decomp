@@ -6444,15 +6444,18 @@
   "latest_save_content_audit": {
     "date": "2026-12-15",
     "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
-    "categories_matched_each_direction": 6,
-    "categories_compared": 6,
+    "categories_matched_each_direction": 9,
+    "categories_compared": 9,
     "party_members": 1,
     "pc_occupied_slots": 0,
     "pc_slots_checked": 540,
     "bag_entries": 5,
     "populated_pc_test": "synthetic",
     "tool_tests_passed": 17,
-    "pokedex_and_position_checked": false,
-    "rom_changed": false
+    "pokedex_and_position_checked": true,
+    "rom_changed": false,
+    "pokedex_seen": 5,
+    "pokedex_caught": 1,
+    "player_info_checked": true
   }
 }

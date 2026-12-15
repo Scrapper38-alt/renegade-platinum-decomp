@@ -9,13 +9,14 @@ import struct
 
 from make_trainer_test_fixture import (
     FIELD_OFFSET, PARTY_OFFSET, active_block_info, level_turtwig_for_test, make_fixture,
+    traded_party_mon_for_test,
 )
 
 # MAP_HEADER_OREBURGH_CITY_GYM in include/constants/fieldmap.h.
 OREBURGH_CITY_GYM = 47
 
 
-def roark_fixture(source):
+def roark_fixture(source, traded=False):
     data = bytearray(make_fixture(source))
     block = active_block_info(data, 0)
     start = block["start"]
@@ -24,6 +25,8 @@ def roark_fixture(source):
                      OREBURGH_CITY_GYM, -1, 5, 4, 0)
     mon = start + PARTY_OFFSET + 8
     data[mon:mon + 0xec] = level_turtwig_for_test(data[mon:mon + 0xec], 60, True)
+    if traded:
+        data[mon:mon + 0xec] = traded_party_mon_for_test(data[mon:mon + 0xec])
     checksum = binascii.crc_hqx(data[start:block["footer"]], 0xffff)
     struct.pack_into("<H", data, block["footer"] + 18, checksum)
     return bytes(data)
@@ -76,8 +79,12 @@ def main():
     parser.add_argument("save", type=Path)
     parser.add_argument("inputs", type=Path)
     parser.add_argument("--approach", action="store_true", help="start at the entrance and battle the gym trainers")
+    parser.add_argument("--traded", action="store_true", help="give the first Pokémon a different original trainer ID")
     args = parser.parse_args()
-    fixture = (roark_approach_fixture if args.approach else roark_fixture)(args.source.read_bytes())
+    if args.approach and args.traded:
+        parser.error("--traded is supported for the direct Roark battle")
+    fixture = (roark_approach_fixture(args.source.read_bytes()) if args.approach
+               else roark_fixture(args.source.read_bytes(), args.traded))
     with args.save.open("xb") as output:
         output.write(fixture)
     with args.inputs.open("x") as output:

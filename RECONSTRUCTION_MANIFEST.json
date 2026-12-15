@@ -2,6 +2,25 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "roark_traded_runtime": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "leader": "roark",
+      "frames_each": 36000,
+      "traded_level": 60,
+      "initial_badges": 0,
+      "strict_matching_categories": 8,
+      "total_categories": 9,
+      "bounded_random_variables": [
+        "0x4041",
+        "0x404e",
+        "0x405a"
+      ],
+      "matching_after_random_fields": 9,
+      "badge_and_reward_verified": true,
+      "checksums_valid": true,
+      "rom_changed": false,
+      "fixture": "tools/renegade/make_roark_test_fixture.py"
+    },
     "roark_current_runtime": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "leader": "roark",

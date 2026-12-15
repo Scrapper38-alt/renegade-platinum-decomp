@@ -12,6 +12,7 @@ from make_box_stress_fixture import make_fixture as make_stress_fixture
 from make_canalave_gate_fixture import make_fixture as make_gate_fixture, GATE_VAR, TICKET
 from make_trainer_test_fixture import (
     evolution_save_inputs, level_turtwig_for_test, near_evolution_turtwig, save_inputs,
+    traded_party_mon_for_test,
 )
 from make_roark_test_fixture import OREBURGH_CITY_GYM, roark_fixture, roark_inputs
 from compare_save_contents import FIELD_OFFSET, PARTY_OFFSET, active_block
@@ -42,6 +43,14 @@ def make_block(body, block_id, counter):
 
 
 class SaveContentsTests(unittest.TestCase):
+    def test_traded_fixture_changes_only_original_trainer_id(self):
+        mon = make_box(7 << 13) + crypt_words(bytes(0x64), 7 << 13)
+        original = decode_party_mon(mon)
+        traded = decode_party_mon(traded_party_mon_for_test(mon))
+        self.assertEqual(traded["ot_id"], original["ot_id"] ^ 0x12345678)
+        for key in original.keys() - {"ot_id", "decrypted_box_sha256"}:
+            self.assertEqual(traded[key], original[key])
+
     def test_all_block_orders_and_party_decryption(self):
         for order in range(32):
             personality = order << 13

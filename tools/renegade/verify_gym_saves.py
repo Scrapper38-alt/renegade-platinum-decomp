@@ -33,7 +33,9 @@ def compare_random_variables(first, second):
             continue
         variable = 0x4000 + index
         detail = {"variable": hex(variable), "build": a, "reference": b}
-        if variable in bounds and all(bounds[variable][0] <= v <= bounds[variable][1] for v in (a, b)):
+        villa_visitors = variable == 0x404e and all(v == 0xff or 0 <= v < 15 for v in (a, b))
+        bounded = variable in bounds and all(bounds[variable][0] <= v <= bounds[variable][1] for v in (a, b))
+        if bounded or villa_visitors:
             accepted.append(detail)
         else:
             unexpected.append(detail)
@@ -94,7 +96,7 @@ def main():
     parser.add_argument("reference_save", type=Path)
     parser.add_argument("--approach-initial", type=Path, help="verify the two Oreburgh trainers against the initial save")
     parser.add_argument("--allow-random-fields", action="store_true",
-                        help="report bounded daily level and villa message differences separately")
+                        help="report bounded daily level, villa visitor and villa message differences separately")
     args = parser.parse_args()
     if args.approach_initial:
         if args.leader != "roark":

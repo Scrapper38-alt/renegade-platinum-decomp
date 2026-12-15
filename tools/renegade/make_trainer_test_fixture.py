@@ -18,6 +18,20 @@ COMMUNICATION_CLUB_ACCESSIBLE = 2406
 ROUTE_202 = 343
 
 
+def traded_party_mon_for_test(mon):
+    """Change only the original trainer ID of an encrypted party Pokémon."""
+    info = decode_party_mon(mon)
+    result = bytearray(mon)
+    personality, _, checksum = struct.unpack_from("<IHH", result)
+    plain = bytearray(crypt_words(result[8:0x88], checksum))
+    position = BLOCK_POSITIONS[((personality >> 13) & 31) % 24][0] * 32
+    struct.pack_into("<I", plain, position + 4, info["ot_id"] ^ 0x12345678)
+    checksum = sum(word for (word,) in struct.iter_unpack("<H", plain)) & 0xffff
+    struct.pack_into("<H", result, 6, checksum)
+    result[8:0x88] = crypt_words(plain, checksum)
+    return bytes(result)
+
+
 def level_turtwig_for_test(mon, level=30, absorb_first=False, first_move=None, ability=None):
     """Set a Turtwig's test level and optionally put Absorb first."""
     if not 1 <= level <= 100:

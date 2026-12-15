@@ -1,3 +1,11 @@
+## Gehorsam eines fremden Pokémon bei Roark (2026-12-16)
+
+Ein vorbereiteter Spielstand enthält ein Chelast auf Level 60 mit abweichender Besitzer-ID und ohne Orden. Build und Referenz gewannen den Roark-Kampf in jeweils 36.000 Frames und erhielten den Kohle-Orden, 99× TM76 und das Vergabe-Flag. **8/9 Kategorien stimmen direkt überein**. Nach gesonderter Ausweisung der drei Zufallsvariablen stimmen **9/9 Kategorien** im geprüften Umfang überein. Beide Spielstände haben gültige Prüfsummen.
+
+Die Variablen betreffen das tägliche Level, den Villa-Besucher und dessen Nachricht. Die Besucherberechnung liefert Werte von 0 bis 14 oder 255 für keinen Besucher. Die Vergleichsoption prüft diese Grenzen. Die Routinen zur Besucherinitialisierung und täglichen Auswahl stimmen nach Aufrufnormalisierung überein. Die beiden Besuchertabellen wurden an ihren verschobenen Adressen verglichen.
+
+`make_roark_test_fixture.py QUELLE SAV EINGABEN --traded` erzeugt eine Testkopie mit fremder Besitzer-ID. Die Referenz und der Build erlaubten in diesem Versuch den Kampf mit dem hochstufigen Pokémon. Die Spiel-ROM blieb unverändert. Alternative Kampfverläufe und alle möglichen Besitzerkonstellationen sind damit nicht geprüft. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Roark mit aktuellem Build im Emulator (2026-12-16)
 
 Build und Referenz liefen mit demselben vorbereiteten Spielstand und denselben Eingaben jeweils 36.000 Frames in melonDS DS 1.4.0. Beide erhielten den Kohle-Orden, 99× TM76 und das Vergabe-Flag. **8/9 Kategorien stimmen direkt überein**. Die beiden Unterschiede innerhalb der Variablentabelle betreffen das tägliche Zufallslevel (60 gegenüber 86) und die zufällige Villa-Nachricht (4 gegenüber 0). Beide Wertepaare liegen im jeweiligen Bereich. Nach gesonderter Ausweisung stimmen **9/9 Kategorien** im geprüften Umfang überein. Beide Spielstände haben gültige Prüfsummen.

@@ -1520,3 +1520,11 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Full US Rev 0 build succeeded (SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`). Member 277 is 1,408 bytes versus 1,424 target bytes and remains mismatched. Exact changed-script coverage remains **175/215 (81.40%)** and comparable changed-NARC identity remains **6,452/6,492 (99.38%)**. These measure complete byte matches within the compared members only.
 - Whole ROM comparison remains 20 named paths and 304 FAT entries; runtime and save compatibility are untested. Honey Tree verification remains 20/20.
 - Evidence: `.toolchain/tmp/script-audit-floaroma-grassmaster.json`, `.toolchain/tmp/narc-coverage-floaroma-grassmaster.json`, and `.toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json`.
+
+
+## Floaroma Meadow control-flow alignment update (2026-12-15)
+
+- Target bytecode starts a double battle with Trainer IDs `0x0128` and `0x0129`. The Grass Master reads/writes target flag `0x08E9`; this differs from the Floaroma Grunts progress flag. The Honey Tree species-selection routine returns the selected species separately.
+- Script member 277 now measures 1,456 bytes against 1,424 target bytes, with 75 differing bytes and all nine entry offsets matching. Changed-script exact identity remains **175/215 (81.40%)**; comparable changed-NARC identity remains **6,452/6,492 (99.38%)**. These are scoped byte matches, not overall implementation percentages.
+- The script NARC build succeeded. The full ROM rebuild did not complete: bundled `mwccarm` exits with `Bad system call` (SIGSYS) during C compilation; running `mwccarm -version` reproduces it. The last successful full ROM SHA-1 remains `6e9669d5e0d5b13b85d46feae40a1431c70597d7` from before this source update.
+- Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/script-audit-floaroma-after-goto-alt.json`.

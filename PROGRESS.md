@@ -1,10 +1,10 @@
 ## Aktueller Stand (2026-12-15)
 
-Der neueste Batch rekonstruiert weitere Floaroma-Wiesen-Pfade: ein einzelner Grunt-Kampf, eine separat aufgerufene Honigbaum-Artenwahl und die Zielpfade für Meadow-Plate-Sieg und Niederlage.
+Der aktuelle Floaroma-Batch rekonstruiert den Doppelkampf gegen beide Grunts (Trainer 0x0128 und 0x0129), die Honigbaum-Artenwahl und die Grass-Master-Pfade. Das Script-Archiv baut; der Vollbuild ist durch SIGSYS beim gebündelten CodeWarrior-Compiler blockiert.
 
-- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`.
+- Letzter erfolgreicher Vollbuild vor dem aktuellen Source-Stand: SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`. Der Script-Archiv-Build gelingt; der aktuelle Vollbuild bricht ab, weil `mwccarm` mit `Bad system call` (SIGSYS) beendet wird.
 - Geänderte Script-Member byteidentisch: **175/215 (81,40 %)**. Vergleichbare geänderte NARC-Member byteidentisch: **6.452/6.492 (99,38 %)**. Das sind Payload-Bytequoten, keine Gesamtumsetzungsquote.
-- Noch 40 geänderte Script-Member sind byteverschieden. Floaroma-Wiesen-Member 277 ist 1.408 statt 1.424 Byte lang und bleibt abweichend; Blockanordnung und übrige Unterschiede sind noch offen. Zusätzlich 32 ungültige/nicht verfügbare Zielmember ausgeschlossen.
+- Noch 40 geänderte Script-Member sind byteverschieden. Floaroma-Wiesen-Member 277 ist 1.456 statt 1.424 Byte lang und weicht an 75 Bytes ab; alle neun Entry-Offsets stimmen. Bewegungsdaten und ein angehängter Scriptbereich weichen noch ab. Zusätzlich 32 ungültige/nicht verfügbare Zielmember ausgeschlossen.
 - ROM ist nicht byteidentisch: 20 benannte Pfade und 304 FAT-Einträge weichen ab; ARM7 ist identisch, ARM9 und Overlays weichen ab; Ziel Rev 1, Build Rev 0. Laufzeit-, Hardware- und Save-Tests sind offen.
 - Honigbaumprüfung: 20/20. Audits: `.toolchain/tmp/script-audit-floaroma-grassmaster.json`, `.toolchain/tmp/narc-coverage-floaroma-grassmaster.json`, `.toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json`.
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)

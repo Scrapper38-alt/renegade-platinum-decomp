@@ -40,10 +40,10 @@
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
-    "status": "floaroma_meadow_target_flows_reconstructed; full_rom_build_success; runtime_and_save_validation_pending",
+    "status": "floaroma_meadow_control_flow_reconstructed; script_archive_build_success; full_rom_rebuild_blocked_by_sigsys; runtime_and_save_validation_pending",
     "source": "res/field/maps/floaroma_meadow/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full build succeeds. The Floaroma Meadow event uses the target single Grunt trainer battle (ID 0x0129), a separate Honey Tree species-selection routine, and the target Grass Master reward/loss paths. Script member 277 is 1,408 bytes versus 1,424 target bytes and remains mismatched. Runtime and save compatibility remain untested.",
+    "build_result": "The field script NARC builds successfully. A full ROM rebuild currently stops when the bundled CodeWarrior compiler mwccarm is terminated with Bad system call (SIGSYS) while compiling unrelated C sources; invoking mwccarm -version reproduces the failure. The current Floaroma member 277 is 1,456 bytes vs 1,424 target bytes, with 75 differing bytes and all nine entry offsets matching.",
     "latest_measured_payload_identity": {
       "matched_members": 6452,
       "comparable_members": 6492,
@@ -52,16 +52,14 @@
       "comparable_script_members": 215,
       "script_percent": 81.4,
       "mismatched_changed_narc_members": 40,
-      "note": "Scoped byte identity among comparable changed NARC payloads and changed script members; not overall implementation completion or whole-ROM identity. Floaroma Meadow member 277 remains mismatched."
+      "note": "Scoped byte identity among comparable changed NARC payloads and changed script members; not overall implementation completion or whole-ROM identity. Floaroma Meadow member 277 remains mismatched at 75 differing bytes."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-floaroma-grassmaster.json",
-      ".toolchain/tmp/narc-coverage-floaroma-grassmaster.json",
-      ".toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json"
+      ".toolchain/tmp/script-audit-floaroma-after-goto-alt.json"
     ],
     "last_successful_full_rom_sha1": "6e9669d5e0d5b13b85d46feae40a1431c70597d7",
-    "full_rom_sha1_current_source": "6e9669d5e0d5b13b85d46feae40a1431c70597d7",
-    "full_rom_rebuild_blocker": null
+    "full_rom_sha1_current_source": null,
+    "full_rom_rebuild_blocker": "Bundled CodeWarrior mwccarm receives SIGSYS / Bad system call in this environment."
   },
   "categories": [
     {
@@ -5671,13 +5669,13 @@
     "source_file": "res/field/maps/floaroma_meadow/scripts.s",
     "script_archive_member": 277,
     "target_member_bytes": 1424,
-    "rebuilt_member_bytes": 1408,
-    "differing_bytes": 1110,
+    "rebuilt_member_bytes": 1456,
+    "differing_bytes": 75,
     "member_payload_byte_identical": false,
-    "target_entry_offsets_match": false,
-    "behavior": "Target starts one trainer battle with trainer ID 0x0129 and calls the shared defeated-grunts routine after victory. Honey Tree species selection is a separate return routine. Grass Master victory gives the Meadow Plate and jumps to the repeat dialogue; loss returns directly to the field. Full block order remains to be reconstructed.",
-    "full_rom_build": true,
-    "full_rom_sha1": "6e9669d5e0d5b13b85d46feae40a1431c70597d7",
+    "target_entry_offsets_match": true,
+    "behavior": "Target uses a double battle with Trainer IDs 0x0128 and 0x0129. Honey Tree species selection is a separate return routine. Grass Master target state uses flag 0x08E9; victory awards the Meadow Plate and jumps to the repeat dialogue, while loss returns directly to the field.",
+    "full_rom_build": false,
+    "full_rom_sha1": null,
     "changed_narc_identity": {
       "comparable_members": 6492,
       "matched_members": 6452,
@@ -5699,8 +5697,9 @@
     },
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "script_audit": ".toolchain/tmp/script-audit-floaroma-grassmaster.json",
+    "script_audit": ".toolchain/tmp/script-audit-floaroma-after-goto-alt.json",
     "narc_audit": ".toolchain/tmp/narc-coverage-floaroma-grassmaster.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json"
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json",
+    "full_rom_build_blocker": "mwccarm exits with Bad system call (SIGSYS) while compiling C sources; the script archive build succeeds."
   }
 }

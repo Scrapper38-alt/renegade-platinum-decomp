@@ -1,9 +1,9 @@
 ## Aktueller Stand (2026-12-15)
 
-- Route 209 Scriptmember 441 stimmt bytegenau mit dem Ziel überein. Auf der Floaroma-Wiese sind Grunt-Kampf, Honigbaum-Artenwahl und Grass-Master-Sieg/Niederlage an den Zielablauf angeglichen; Member 277 braucht noch die Ziel-Blockanordnung.
-- Letzter Vollbuild erfolgreich; SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`. Byteidentität: **6.452/6.492 (99,38 %) vergleichbarer geänderter NARC-Member** und **175/215 (81,40 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquoten.
+- Route 209 Scriptmember 441 stimmt bytegenau mit dem Ziel überein. Auf der Floaroma-Wiese sind Doppelkampf gegen beide Grunts, Honigbaum-Artenwahl und Grass-Master-Sieg/Niederlage an den Zielablauf angeglichen; Member 277 weicht noch in Bewegungsdaten und einem angehängten Scriptbereich ab.
+- Letzter erfolgreicher Vollbuild vor dem aktuellen Source-Stand; SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`. Der Script-Archiv-Build gelingt; der Vollbuild ist aktuell durch `mwccarm` SIGSYS blockiert. Byteidentität: **6.452/6.492 (99,38 %) vergleichbarer geänderter NARC-Member** und **175/215 (81,40 %) geänderter Scripts**. Das sind keine Gesamtumsetzungsquoten.
 - Noch 40 vergleichbare NARC-Member und 40 Scriptmember weichen ab. Gesamt-ROM-Abgleich: 20 benannte Pfade und 304 FAT-Einträge verschieden; ARM7 identisch, ARM9 und Overlays verschieden. Ziel Rev 1, Build Rev 0. Laufzeit-, Hardware- und Speicherstandtests sind offen.
-- Aktuelle Audits: `.toolchain/tmp/script-audit-floaroma-grassmaster.json`, `.toolchain/tmp/narc-coverage-floaroma-grassmaster.json`, `.toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json`.
+- Aktuelles Script-Audit: `.toolchain/tmp/script-audit-floaroma-after-goto-alt.json`.
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
 - Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
@@ -1363,9 +1363,9 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Audits: `.toolchain/tmp/script-audit-route209-exact.json`, `.toolchain/tmp/narc-coverage-route209-exact.json`, `.toolchain/tmp/current-vs-renegade-route209-exact.json`.
 
 
-## Floaroma-Wiese: weitere Zielpfade rekonstruiert (2026-12-15)
+## Floaroma-Wiese: Ziel-Kontrollfluss weiter angeglichen (2026-12-15)
 
-- Der Zielbytecode startet einen Kampf mit Trainer-ID `0x0129` und ruft nach dem Sieg direkt `FloaromaMeadow_DefeatedGrunts` auf. Die Honigbaum-Artenwahl ist eine eigene Rückgabe-Routine. Der Grass Master vergibt die Meadow Plate mit direktem Sprung in den Wiederholungsdialog; bei Niederlage kehrt das Script direkt ins Feld zurück.
-- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`. Member 277 hat 1.408 statt 1.424 Zielbyte und bleibt byteverschieden; die Script-Quote bleibt **175/215 (81,40 %)**, die NARC-Quote **6.452/6.492 (99,38 %)**. Beide messen nur vollständige Byteübereinstimmung innerhalb ihrer verglichenen Member.
-- ROM-Vergleich weiterhin 20 benannte Pfade/304 FAT-Einträge; Laufzeit- und Speicherstandtests sind offen. Honigbaumprüfung 20/20.
-- Audits: `.toolchain/tmp/script-audit-floaroma-grassmaster.json`, `.toolchain/tmp/narc-coverage-floaroma-grassmaster.json` und `.toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json`.
+- Der Zielbytecode startet einen Doppelkampf mit Trainer-IDs `0x0128` und `0x0129`; nach dem Sieg folgt `FloaromaMeadow_DefeatedGrunts`. Die Honigbaum-Artenwahl ist eine eigene Rückgabe-Routine. Grass-Master-Flags, Wiederholungs-, Ablehnungs- und Niederlagenpfade folgen den Zielsequenzen.
+- Member 277 ist 1.456 statt 1.424 Byte lang, weicht an **75 Bytes** ab und hat alle neun Entry-Offsets passend. Die Scriptquote bleibt **175/215 (81,40 %)**; die vergleichbare NARC-Quote **6.452/6.492 (99,38 %)**. Das sind Byteidentitätsquoten, keine Gesamtumsetzungsquoten.
+- Script-Archiv-Build erfolgreich. Vollbuild aktuell blockiert: `mwccarm` wird beim C-Compile mit `Bad system call` (SIGSYS) beendet. Letzter erfolgreicher Vollbuild-SHA-1: `6e9669d5e0d5b13b85d46feae40a1431c70597d7`.
+- Audit: `.toolchain/tmp/script-audit-floaroma-after-goto-alt.json`.

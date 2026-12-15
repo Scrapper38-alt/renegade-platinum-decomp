@@ -59,6 +59,14 @@
       "rom_changed": false,
       "tool": "tools/renegade/audit_rom_equivalence.py"
     },
+    "current_build_snapshot": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "rom_path": "build-verify-final/pokeplatinum.us.nds",
+      "source_revision": "b558becb5",
+      "latest_code_source_commit": "359253183",
+      "incremental_build_result": "ninja_no_work",
+      "runtime_scope": "Current artifact is built and audited; only runtime entries with this exact SHA apply to it."
+    },
     "roark_traded_runtime": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "leader": "roark",
@@ -573,7 +581,7 @@
       ],
       "scope": "Five video checkpoints match the reference. The input did not complete a new in-game save in this run."
     },
-    "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
+    "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
     "coverage": {
       "valid_narc_members": {
         "matched": 53301,
@@ -3382,7 +3390,7 @@
     "current_build": {
       "revision": "US Rev 0 source, target header revision 1",
       "path": "build-verify-final/pokeplatinum.us.nds",
-      "sha1": "af818ac30738fb12f685803999caa43be66b97db",
+      "sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "build": "Full ROM build succeeded using the Metrowerks SDK under QEMU."
     }
   },

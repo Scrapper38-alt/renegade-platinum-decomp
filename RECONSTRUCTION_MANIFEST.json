@@ -149,6 +149,45 @@
       "external_mapping_conflicts": [],
       "external_arm9_matched": [
         {
+          "symbol": "NARC_AllocAtEndAndReadWholeMemberByIndexPair",
+          "bytes": 32,
+          "call_sites": 1,
+          "data_relocations": [
+            {
+              "symbol": "sNarcPaths",
+              "kind": "structured_data",
+              "entries": 195,
+              "string_bytes_including_terminators": 5780
+            }
+          ]
+        },
+        {
+          "symbol": "GetCurrentDate",
+          "bytes": 36,
+          "call_sites": 1,
+          "data_relocations": [
+            {
+              "symbol": "sRTCState",
+              "kind": "state_anchor"
+            },
+            {
+              "symbol": "sRTCState+0x10",
+              "kind": "state_anchor"
+            }
+          ]
+        },
+        {
+          "symbol": "Heap_Free",
+          "bytes": 116,
+          "call_sites": 7,
+          "data_relocations": [
+            {
+              "symbol": "sHeapInfo",
+              "kind": "state_anchor"
+            }
+          ]
+        },
+        {
           "symbol": "LCRNG_Next",
           "bytes": 36,
           "call_sites": 0,
@@ -248,89 +287,69 @@
           "bytes": 42,
           "call_sites": 3,
           "data_relocations": []
+        },
+        {
+          "symbol": "_s32_div_f",
+          "bytes": 524,
+          "call_sites": 0,
+          "data_relocations": []
+        },
+        {
+          "symbol": "_u32_div_f",
+          "bytes": 484,
+          "call_sites": 0,
+          "data_relocations": []
         }
       ],
-      "external_arm9_unmatched": [
-        {
-          "build": "0x2006adc",
-          "target": "0x2006adc",
-          "symbols": [
-            "NARC_AllocAtEndAndReadWholeMemberByIndexPair"
-          ]
-        },
-        {
-          "build": "0x20138a4",
-          "target": "0x20138a4",
-          "symbols": [
-            "GetCurrentDate"
-          ]
-        },
-        {
-          "build": "0x20181c4",
-          "target": "0x20181c4",
-          "symbols": [
-            "Heap_Free"
-          ]
-        },
-        {
-          "build": "0x20e1c44",
-          "target": "0x20e1f6c",
-          "symbols": []
-        },
-        {
-          "build": "0x20e1e50",
-          "target": "0x20e2178",
-          "symbols": []
-        }
-      ],
+      "external_arm9_unmatched": [],
       "scope": "Overlay 6 bodies, call displacements, referenced objects and anchored state references are compared. External callees and runtime behavior remain separate."
     },
     "encounter_transitive_arm9": {
       "tool": "tools/renegade/verify_encounter_call_graph.py --transitive",
-      "visited_targets": 1242,
-      "matched_bodies": 1105,
-      "unmatched_targets": 137,
+      "visited_targets": 1260,
+      "matched_bodies": 1137,
+      "unmatched_targets": 123,
       "mapping_conflicts": [],
       "layers": [
         {
           "targets": 75,
-          "matched": 67,
-          "unmatched": 8
+          "matched": 71,
+          "unmatched": 4
         },
         {
-          "targets": 77,
-          "matched": 68,
-          "unmatched": 9
-        },
-        {
-          "targets": 125,
-          "matched": 118,
-          "unmatched": 7
-        },
-        {
-          "targets": 108,
-          "matched": 102,
+          "targets": 81,
+          "matched": 75,
           "unmatched": 6
         },
         {
-          "targets": 99,
-          "matched": 90,
+          "targets": 135,
+          "matched": 130,
+          "unmatched": 5
+        },
+        {
+          "targets": 114,
+          "matched": 108,
+          "unmatched": 6
+        },
+        {
+          "targets": 104,
+          "matched": 95,
           "unmatched": 9
         },
         {
-          "targets": 147,
+          "targets": 145,
           "matched": 115,
-          "unmatched": 32
+          "unmatched": 30
         },
         {
-          "targets": 85,
-          "matched": 79,
+          "targets": 83,
+          "matched": 77,
           "unmatched": 6
         },
         {
-          "targets": 92,
+          "targets": 89,
           "matched": 85,
-          "unmatched": 7
+          "unmatched": 4
         },
         {
           "targets": 90,
@@ -380,30 +399,6 @@
       ],
       "unmatched_details": [
         {
-          "build": "0x2006adc",
-          "target": "0x2006adc",
-          "symbols": [
-            "NARC_AllocAtEndAndReadWholeMemberByIndexPair"
-          ]
-        },
-        {
-          "build": "0x20181c4",
-          "target": "0x20181c4",
-          "symbols": [
-            "Heap_Free"
-          ]
-        },
-        {
-          "build": "0x20e1c44",
-          "target": "0x20e1f6c",
-          "symbols": []
-        },
-        {
-          "build": "0x20e1e50",
-          "target": "0x20e2178",
-          "symbols": []
-        },
-        {
           "build": "0x2242c54",
           "target": "0x2242f74",
           "symbols": [
@@ -433,27 +428,6 @@
             "Trade3DModel_Render",
             "WildEncounters_ReplaceDualSlotEncounters",
             "ov17_022477B8"
-          ]
-        },
-        {
-          "build": "0x201384c",
-          "target": "0x201384c",
-          "symbols": [
-            "GetCurrentDateTime"
-          ]
-        },
-        {
-          "build": "0x2013880",
-          "target": "0x2013880",
-          "symbols": [
-            "RTC_GetCurrentTime"
-          ]
-        },
-        {
-          "build": "0x2018144",
-          "target": "0x2018144",
-          "symbols": [
-            "Heap_Alloc"
           ]
         },
         {
@@ -496,20 +470,6 @@
           "target": "0x209b49c",
           "symbols": [
             "ErrorMessageReset_PrintErrorAndReset"
-          ]
-        },
-        {
-          "build": "0x2006c24",
-          "target": "0x2006c24",
-          "symbols": [
-            "NARC_ctor"
-          ]
-        },
-        {
-          "build": "0x2018184",
-          "target": "0x2018184",
-          "symbols": [
-            "Heap_AllocAtEnd"
           ]
         },
         {
@@ -596,24 +556,10 @@
           ]
         },
         {
-          "build": "0x2006aa4",
-          "target": "0x2006aa4",
-          "symbols": [
-            "NARC_ReadWholeMemberByIndexPair"
-          ]
-        },
-        {
           "build": "0x200f2ac",
           "target": "0x200f2ac",
           "symbols": [
             "IsScreenFadeDone"
-          ]
-        },
-        {
-          "build": "0x2018238",
-          "target": "0x2018238",
-          "symbols": [
-            "Heap_FreeExplicit"
           ]
         },
         {
@@ -645,24 +591,24 @@
           ]
         },
         {
+          "build": "0x20c1ef0",
+          "target": "0x20c2218",
+          "symbols": [
+            "OS_SleepThread"
+          ]
+        },
+        {
+          "build": "0x20c7aa0",
+          "target": "0x20c7dc8",
+          "symbols": [
+            "FSi_FindPath"
+          ]
+        },
+        {
           "build": "0x21dd8c8",
           "target": "0x21ddbe8",
           "symbols": [
             "EncounterEffect_Start"
-          ]
-        },
-        {
-          "build": "0x2006ac0",
-          "target": "0x2006ac0",
-          "symbols": [
-            "NARC_AllocAndReadWholeMemberByIndexPair"
-          ]
-        },
-        {
-          "build": "0x2006afc",
-          "target": "0x2006afc",
-          "symbols": [
-            "NARC_ReadFromMemberByIndexPair"
           ]
         },
         {
@@ -869,10 +815,10 @@
           ]
         },
         {
-          "build": "0x20c1ef0",
-          "target": "0x20c2218",
+          "build": "0x20c63a0",
+          "target": "0x20c66c8",
           "symbols": [
-            "OS_SleepThread"
+            "FSi_TranslateCommand"
           ]
         },
         {
@@ -911,24 +857,10 @@
           ]
         },
         {
-          "build": "0x20c63a0",
-          "target": "0x20c66c8",
+          "build": "0x20c19ec",
+          "target": "0x20c1d14",
           "symbols": [
-            "FSi_TranslateCommand"
-          ]
-        },
-        {
-          "build": "0x2006b58",
-          "target": "0x2006b58",
-          "symbols": [
-            "NARC_GetMemberSizeByIndexPair"
-          ]
-        },
-        {
-          "build": "0x20138a4",
-          "target": "0x20138a4",
-          "symbols": [
-            "GetCurrentDate"
+            "OSi_RescheduleThread"
           ]
         },
         {
@@ -943,13 +875,6 @@
           "target": "0x20b8ed0",
           "symbols": [
             "NNS_SndCaptureStartReverb"
-          ]
-        },
-        {
-          "build": "0x20c19ec",
-          "target": "0x20c1d14",
-          "symbols": [
-            "OSi_RescheduleThread"
           ]
         },
         {
@@ -1352,7 +1277,40 @@
         "form_entries": 28
       },
       "rng_routine_bytes": 36,
-      "byte_identical_external_arm9_functions": 36,
+      "state_initializer_anchors": {
+        "heap": {
+          "initializer": "Heap_InitSystem",
+          "state": "sHeapInfo",
+          "initializer_bytes": 300,
+          "call_sites": 6,
+          "state_references": 1,
+          "build_initializer": "0x2017e74",
+          "target_initializer": "0x2017e74",
+          "build_state": "0x21bf7d0",
+          "target_state": "0x21bfaf0"
+        },
+        "rtc": {
+          "initializer": "InitRTC",
+          "state": "sRTCState",
+          "initializer_bytes": 56,
+          "call_sites": 2,
+          "state_references": 2,
+          "build_initializer": "0x201378c",
+          "target_initializer": "0x201378c",
+          "build_state": "0x21bf2a8",
+          "target_state": "0x21bf5c8"
+        }
+      },
+      "division_library_block": {
+        "bytes": 1008,
+        "build_start": "0x20e1c44",
+        "target_start": "0x20e1f6c",
+        "entry_points": [
+          "_s32_div_f",
+          "_u32_div_f"
+        ]
+      },
+      "byte_identical_external_arm9_functions": 38,
       "byte_identical_external_arm9_bodies": [
         {
           "symbol": "GetTimeOfDay",
@@ -1497,15 +1455,47 @@
         {
           "symbol": "SaveData_GetParty",
           "bytes": 12
+        },
+        {
+          "symbol": "_s32_div_f",
+          "bytes": 524
+        },
+        {
+          "symbol": "_u32_div_f",
+          "bytes": 484
         }
       ],
       "mapped_external_arm9": {
         "matched_bodies": [
           {
+            "symbol": "NARC_AllocAtEndAndReadWholeMemberByIndexPair",
+            "bytes": 32,
+            "call_sites": 1,
+            "data_relocations": [
+              {
+                "symbol": "sNarcPaths",
+                "kind": "structured_data",
+                "entries": 195,
+                "string_bytes_including_terminators": 5780
+              }
+            ]
+          },
+          {
             "symbol": "GetTimeOfDay",
             "bytes": 20,
             "call_sites": 2,
             "data_relocations": []
+          },
+          {
+            "symbol": "Heap_Free",
+            "bytes": 116,
+            "call_sites": 7,
+            "data_relocations": [
+              {
+                "symbol": "sHeapInfo",
+                "kind": "state_anchor"
+              }
+            ]
           },
           {
             "symbol": "GF_heap_c_dummy_return_true",
@@ -2015,36 +2005,24 @@
             "bytes": 12,
             "call_sites": 0,
             "data_relocations": []
+          },
+          {
+            "symbol": "_s32_div_f",
+            "bytes": 524,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "_u32_div_f",
+            "bytes": 484,
+            "call_sites": 0,
+            "data_relocations": []
           }
         ],
-        "nested_call_sites": 172,
-        "distinct_nested_targets": 94,
+        "nested_call_sites": 180,
+        "distinct_nested_targets": 99,
         "target_mapping_conflicts": [],
         "unmatched_targets": [
-          {
-            "build": "0x2006adc",
-            "target": "0x2006adc",
-            "symbols": [
-              "NARC_AllocAtEndAndReadWholeMemberByIndexPair"
-            ]
-          },
-          {
-            "build": "0x20181c4",
-            "target": "0x20181c4",
-            "symbols": [
-              "Heap_Free"
-            ]
-          },
-          {
-            "build": "0x20e1c44",
-            "target": "0x20e1f6c",
-            "symbols": []
-          },
-          {
-            "build": "0x20e1e50",
-            "target": "0x20e2178",
-            "symbols": []
-          },
           {
             "build": "0x2242c54",
             "target": "0x2242f74",
@@ -2080,12 +2058,18 @@
         ]
       },
       "second_layer_arm9": {
-        "distinct_new_targets": 77,
+        "distinct_new_targets": 81,
         "matched_bodies": [
           {
             "symbol": "CharCode_Copy",
             "bytes": 32,
             "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "AllocAndReadFromNarcMemberByPathAndIndex",
+            "bytes": 252,
+            "call_sites": 19,
             "data_relocations": []
           },
           {
@@ -2107,6 +2091,40 @@
             "data_relocations": []
           },
           {
+            "symbol": "GetCurrentDateTime",
+            "bytes": 52,
+            "call_sites": 1,
+            "data_relocations": [
+              {
+                "symbol": "sRTCState",
+                "kind": "state_anchor"
+              },
+              {
+                "symbol": "sRTCState+0x10",
+                "kind": "state_anchor"
+              },
+              {
+                "symbol": "sRTCState+0x20",
+                "kind": "state_anchor"
+              }
+            ]
+          },
+          {
+            "symbol": "RTC_GetCurrentTime",
+            "bytes": 36,
+            "call_sites": 1,
+            "data_relocations": [
+              {
+                "symbol": "sRTCState",
+                "kind": "state_anchor"
+              },
+              {
+                "symbol": "sRTCState+0x20",
+                "kind": "state_anchor"
+              }
+            ]
+          },
+          {
             "symbol": "TimeOfDayForHour",
             "bytes": 24,
             "call_sites": 1,
@@ -2115,6 +2133,17 @@
                 "symbol": "lookup$19959",
                 "bytes": 24,
                 "offset": 0
+              }
+            ]
+          },
+          {
+            "symbol": "Heap_Alloc",
+            "bytes": 64,
+            "call_sites": 2,
+            "data_relocations": [
+              {
+                "symbol": "sHeapInfo",
+                "kind": "state_anchor"
               }
             ]
           },
@@ -2489,6 +2518,24 @@
             "data_relocations": []
           },
           {
+            "symbol": "NNS_FndFreeToExpHeap",
+            "bytes": 60,
+            "call_sites": 3,
+            "data_relocations": []
+          },
+          {
+            "symbol": "OS_DisableInterrupts",
+            "bytes": 20,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
+            "symbol": "OS_RestoreInterrupts",
+            "bytes": 24,
+            "call_sites": 0,
+            "data_relocations": []
+          },
+          {
             "symbol": "OS_GetProcMode",
             "bytes": 12,
             "call_sites": 0,
@@ -2513,31 +2560,10 @@
             "data_relocations": []
           }
         ],
-        "nested_call_sites": 263,
-        "distinct_nested_targets": 160,
+        "nested_call_sites": 289,
+        "distinct_nested_targets": 170,
         "target_mapping_conflicts": [],
         "unmatched_targets": [
-          {
-            "build": "0x201384c",
-            "target": "0x201384c",
-            "symbols": [
-              "GetCurrentDateTime"
-            ]
-          },
-          {
-            "build": "0x2013880",
-            "target": "0x2013880",
-            "symbols": [
-              "RTC_GetCurrentTime"
-            ]
-          },
-          {
-            "build": "0x2018144",
-            "target": "0x2018144",
-            "symbols": [
-              "Heap_Alloc"
-            ]
-          },
           {
             "build": "0x2035e38",
             "target": "0x2035e38",

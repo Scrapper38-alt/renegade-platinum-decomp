@@ -10,7 +10,9 @@ import subprocess
 
 from audit_engine_patches import read_overlays
 from compare_startup_rng import rng_addresses
-from elf_code_compare import is_data_range, main_mapping_symbols, mapping_mode, normalize_mapped_calls
+from elf_code_compare import (
+    elf_section_symbols, is_data_range, main_mapping_symbols, mapping_mode, normalize_mapped_calls,
+)
 from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_call_targets
 from verify_encounter_overlay import compare_overlay6
 
@@ -67,7 +69,58 @@ def compare_rng_routine(build_arm9, target_arm9, build_address, target_address):
         raise ValueError("LCRNG_Next instructions differ")
 
 
-def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_rng_address):
+def find_state_initializer(build_arm9, target_arm9, symbols, mappings, initializer, state, state_size):
+    """Locate an initializer and verify its references to one relocated state object."""
+    init = [(a, s) for a, s, n in symbols if n == initializer]
+    state_symbols = [(a, s) for a, s, n in symbols if n == state]
+    if len(init) != 1 or len(state_symbols) != 1 or state_symbols[0][1] != state_size:
+        raise ValueError(f"Missing or ambiguous {initializer} symbols")
+    (base, image), (other_base, other_image) = build_arm9, target_arm9
+    address, size = init[0]
+    state_address = state_symbols[0][0]
+    offset = address - base
+    if offset < 0 or offset + size > len(image) or size < 12:
+        raise ValueError(f"{initializer} outside ARM9")
+    code = image[offset:offset + size]
+    left, calls = normalize_mapped_calls(code, address, address, mappings)
+    refs = [i for i in range((-address) % 4, size - 3, 4)
+            if is_data_range(mappings, address + i, 4)
+            and struct.unpack_from("<I", left, i)[0] == state_address]
+    if not refs:
+        raise ValueError(f"No {state} references in {initializer}")
+    matches = []
+    pos = 0
+    while True:
+        pos = other_image.find(code[:2], pos)
+        if pos < 0:
+            break
+        other_address = other_base + pos
+        if other_address % 4 == address % 4 and pos + size <= len(other_image):
+            prefix, _ = normalize_mapped_calls(other_image[pos:pos + 12], other_address, address, mappings)
+            if prefix != left[:12]:
+                pos += 1
+                continue
+            right, other_calls = normalize_mapped_calls(other_image[pos:pos + size], other_address, address, mappings)
+            other_state = struct.unpack_from("<I", right, refs[0])[0]
+            x, y = bytearray(left), bytearray(right)
+            for ref in refs:
+                x[ref:ref + 4] = y[ref:ref + 4] = bytes(4)
+            if (all(struct.unpack_from("<I", right, ref)[0] == other_state for ref in refs)
+                    and 0x02000000 <= other_state < 0x02400000 and other_state % 4 == 0
+                    and x == y and [p for p, _ in calls] == [p for p, _ in other_calls]):
+                matches.append((other_address, other_state))
+        pos += 1
+    if len(matches) != 1:
+        raise ValueError(f"{initializer} has {len(matches)} matching reference candidates")
+    other_address, other_state = matches[0]
+    return (state_address, other_state), {"initializer": initializer, "state": state,
+                                        "initializer_bytes": size, "call_sites": len(calls),
+                                        "state_references": len(refs), "build_initializer": hex(address),
+                                        "target_initializer": hex(other_address),
+                                        "build_state": hex(state_address), "target_state": hex(other_state)}
+
+
+def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_rng_address, mappings):
     """Resolve the RNG state and gSystem from the matching InitRNG routine."""
     init = [(a, s) for a, s, n in symbols if n == "InitRNG"]
     named = {n: [(a, s) for a, s, symbol in symbols if symbol == n]
@@ -93,9 +146,20 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
             (target_arm9, other_rng_address, target_rng["rng"])):
         if struct.unpack_from("<I", image_data, routine - image_base + 24)[0] + 4 != seed:
             raise ValueError("Unexpected LCRNG state base")
-    return {system: (other_system, "gSystem"),
-            build_rng["rng"]: (target_rng["rng"], "sLCRNGState"),
-            build_rng["rng"] - 4: (target_rng["rng"] - 4, "LCRNG state base")}
+    heap, heap_evidence = find_state_initializer(
+        build_arm9, target_arm9, symbols, mappings, "Heap_InitSystem", "sHeapInfo", 28)
+    rtc, rtc_evidence = find_state_initializer(
+        build_arm9, target_arm9, symbols, mappings, "InitRTC", "sRTCState", 72)
+    anchors = {build_rng["rng"]: (target_rng["rng"], "sLCRNGState"),
+               build_rng["rng"] - 4: (target_rng["rng"] - 4, "LCRNG state base")}
+    # Field addresses retain their offsets within the independently located objects.
+    for address, other, size, name in ((system, other_system, named["gSystem"][0][1], "gSystem"),
+                                       (heap[0], heap[1], 28, "sHeapInfo"),
+                                       (rtc[0], rtc[1], 72, "sRTCState")):
+        for offset in range(size):
+            label = name if offset == 0 else f"{name}+{offset:#x}"
+            anchors[address + offset] = (other + offset, label)
+    return anchors, {"heap": heap_evidence, "rtc": rtc_evidence}
 
 
 def compare_external_arm9(build_arm9, target_arm9, symbols, external):
@@ -119,6 +183,51 @@ def compare_external_arm9(build_arm9, target_arm9, symbols, external):
                 matches.append({"symbol": name, "bytes": size})
                 break
     return matches
+
+
+def compare_string_pointer_table(build_arm9, target_arm9, start, other_start, size):
+    """Compare every C string referenced by a table of 32-bit pointers."""
+    (base, image), (other_base, other_image) = build_arm9, target_arm9
+    a, b = start - base, other_start - other_base
+    if (size <= 0 or size % 4 or a < 0 or b < 0 or a + size > len(image)
+            or b + size > len(other_image)):
+        return None
+    string_bytes = 0
+    for offset in range(0, size, 4):
+        p = struct.unpack_from("<I", image, a + offset)[0] - base
+        q = struct.unpack_from("<I", other_image, b + offset)[0] - other_base
+        if not (0 <= p < len(image) and 0 <= q < len(other_image)):
+            return None
+        end, other_end = image.find(b"\0", p), other_image.find(b"\0", q)
+        if end < 0 or other_end < 0 or image[p:end + 1] != other_image[q:other_end + 1]:
+            return None
+        string_bytes += end + 1 - p
+    return {"entries": size // 4, "string_bytes_including_terminators": string_bytes}
+
+
+def compare_division_library(build_arm9, target_arm9, elf, external):
+    """Verify the contiguous signed/unsigned division library block and its entry points."""
+    symbols = elf_section_symbols(elf, "main")
+    addresses = {}
+    for name in ("_s32_div_f", "_u32_div_f", "_drdiv"):
+        values = {a for a, _, n, _ in symbols if n == name}
+        if len(values) != 1:
+            raise ValueError(f"Missing or ambiguous division symbol {name}")
+        addresses[name] = values.pop()
+    start, unsigned, end = (addresses[n] for n in ("_s32_div_f", "_u32_div_f", "_drdiv"))
+    if not start < unsigned < end or any(a not in external for a in (start, unsigned)):
+        raise ValueError("Missing division entry point")
+    first, second = (next(iter(external[a])) for a in (start, unsigned))
+    if second - first != unsigned - start:
+        raise ValueError("Division entry point spacing differs")
+    (base, image), (other_base, other_image) = build_arm9, target_arm9
+    a, b, size = start - base, first - other_base, end - start
+    if (a < 0 or b < 0 or a + size > len(image) or b + size > len(other_image)
+            or image[a:a + size] != other_image[b:b + size]):
+        raise ValueError("Division library block differs")
+    return [(start, unsigned - start, "_s32_div_f"), (unsigned, end - unsigned, "_u32_div_f")], {
+        "bytes": size, "build_start": hex(start), "target_start": hex(first),
+        "entry_points": ["_s32_div_f", "_u32_div_f"]}
 
 
 def compare_data_literals(x, y, address, destination, build_arm9, target_arm9, data_symbols, mappings,
@@ -148,6 +257,12 @@ def compare_data_literals(x, y, address, destination, build_arm9, target_arm9, d
                 references.append({"symbol": name, "bytes": size, "offset": pointer - start})
                 left[offset:offset + 4] = right[offset:offset + 4] = bytes(4)
                 break
+            if name == "sNarcPaths" and pointer == start:
+                paths = compare_string_pointer_table(build_arm9, target_arm9, start, other_start, size)
+                if paths:
+                    references.append({"symbol": name, "kind": "structured_data", **paths})
+                    left[offset:offset + 4] = right[offset:offset + 4] = bytes(4)
+                    break
         else:
             if not code_symbols or (pointer & 1) != (other & 1):
                 continue
@@ -328,10 +443,12 @@ def verify(build_path, target_path, elf, obj, nm, transitive=False):
     build_arm9, target_arm9 = arm9_image(build_path), arm9_image(target_path)
     other_rng_address = next(iter(external[rng_address]))
     compare_rng_routine(build_arm9, target_arm9, rng_address, other_rng_address)
+    division_symbols, division_evidence = compare_division_library(build_arm9, target_arm9, elf, external)
+    symbols.extend(division_symbols)
     exact_external = compare_external_arm9(build_arm9, target_arm9, symbols, external)
     mappings = main_mapping_symbols(elf)
-    state_anchors = verified_state_anchors(
-        build_arm9, target_arm9, symbols, rng_address, other_rng_address)
+    state_anchors, state_evidence = verified_state_anchors(
+        build_arm9, target_arm9, symbols, rng_address, other_rng_address, mappings)
     data_symbols = [(a, s, n) for a, s, n in text_symbols(nm, elf, clear_thumb=False)
                     if s >= 4 and is_data_range(mappings, a, s)]
     mapped_external, nested = compare_mapped_external_arm9(
@@ -352,6 +469,8 @@ def verify(build_path, target_path, elf, obj, nm, transitive=False):
             "internal_call_sites": internal_calls, "external_call_sites": external_calls,
             "distinct_external_targets": len(external), "relocated_literals": relocated_literals,
             "unown_table": table_report, "rng_routine_bytes": 36,
+            "state_initializer_anchors": state_evidence,
+            "division_library_block": division_evidence,
             "byte_identical_external_arm9_functions": len(exact_external),
             "byte_identical_external_arm9_bodies": exact_external,
             "mapped_external_arm9": mapped_external,

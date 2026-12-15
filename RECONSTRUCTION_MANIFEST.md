@@ -1947,7 +1947,7 @@ Der Abgleich `verify_encounter_call_graph.py` verfolgt sechs bekannte Einstiegsp
 
 Zwei verschobene Zeiger in der Unown-Behandlung verweisen in beiden ROMs auf dieselbe Tabelle. **8/8 Gruppen mit 28 Formeinträgen (100 %)** stimmen einschließlich der referenzierten Formen überein. Für `LCRNG_Next` stimmen die 36 Byte nach Prüfung des verschobenen Zeigers auf den von `InitRNG` verwendeten Zustand überein.
 
-Von den 75 direkten externen Zielpaaren stimmen bei **36/75 (48 %)** die ARM9-Funktionsbytes ohne Normalisierung überein. Mit ELF-Befehlsgrenzen, normalisierten Aufrufen, geprüften Tabellen- und Funktionszeigern sowie den aus `InitRNG` und `LCRNG_Next` abgeleiteten Zustandsadressen stimmen **67/75 (89,33 %)** überein. Die Aufrufe und geprüften Funktionszeiger lassen sich über 17 Ebenen verfolgen. Von **1.242 Zielpaaren** wurden **1.105 (88,97 %)** auf diese Weise zugeordnet. Für 137 Ziele bleibt der Vergleich offen. Im erfassten Graphen wurden keine widersprüchlichen Zielzuordnungen gefunden. Die einzelnen offenen Ziele stehen im JSON-Manifest. Die vollständige Verhaltensgleichheit und die Ursache späterer zeitlicher Zufallsabweichungen bleiben offen. Der ROM-Build blieb unverändert. **99/99 Werkzeugtests (100 %)** bestehen. Der transitive Vergleich lässt sich mit `--transitive` aufrufen.
+Von den 75 direkten externen Zielpaaren stimmen bei **36/75 (48 %)** die ARM9-Funktionsbytes ohne Normalisierung überein. Mit ELF-Befehlsgrenzen, normalisierten Aufrufen, geprüften Tabellen- und Funktionszeigern sowie den aus `InitRNG` und `LCRNG_Next` abgeleiteten Zustandsadressen stimmen **71/75 (94,67 %)** überein. Die Aufrufe und geprüften Funktionszeiger lassen sich über 17 Ebenen verfolgen. Von **1.260 Zielpaaren** wurden **1.137 (90,24 %)** auf diese Weise zugeordnet. Für 123 Ziele bleibt der Vergleich offen. Im erfassten Graphen wurden keine widersprüchlichen Zielzuordnungen gefunden. Die einzelnen offenen Ziele stehen im JSON-Manifest. Die vollständige Verhaltensgleichheit und die Ursache späterer zeitlicher Zufallsabweichungen bleiben offen. Der ROM-Build blieb unverändert. **103/103 Werkzeugtests (100 %)** bestehen. Der transitive Vergleich lässt sich mit `--transitive` aufrufen.
 
 Aufruf mit aktivierter Toolchain: `python3 tools/renegade/verify_encounter_call_graph.py build/pokeplatinum.us.nds referenz.nds build/main.nef build/main.nef.p/src_overlay006_wild_encounters.c.o`.
 
@@ -1956,6 +1956,13 @@ Aufruf mit aktivierter Toolchain: `python3 tools/renegade/verify_encounter_call_
 
 Der Vergleich nutzt die Symbole und Befehlsgrenzen von Overlay 6 aus dem Build-ELF. Von **6/6 erkannten Einstiegspunkten** aus wurden **10/10 Routinen (100 %)** einschließlich ihrer lokalen Aufrufe zugeordnet. Verschobene Tabellen werden anhand ihrer Inhalte verglichen. Für die Sondertage stimmen **12/12 Monatsdatensätze und 43/43 Tageseinträge** überein. Die Aufrufe und Zustandsreferenzen sind separat erfasst.
 
-Von den 20 externen Zielpaaren dieser Routinen konnten **15/20 (75 %)** anhand des ARM9-Codes mit Aufruf- und Datenreferenzprüfung zugeordnet werden. Fünf bleiben offen, darunter Heap- und NARC-Routinen sowie zwei Ziele ohne passende ELF-Funktionssymbole. Die vollständige Laufzeitgleichheit ist weiterhin ungeprüft. Der ROM-Build blieb unverändert. **100/100 Werkzeugtests (100 %)** bestehen.
+Von den 20 externen Zielpaaren dieser Routinen konnten **20/20 (100 %)** anhand des ARM9-Codes mit Aufruf- und Datenreferenzprüfung zugeordnet werden. Die Zuordnung umfasst die Heap- und NARC-Routinen sowie die beiden Divisionsziele der Bibliothek. Die vollständige Laufzeitgleichheit ist weiterhin ungeprüft. Der ROM-Build blieb unverändert. **103/103 Werkzeugtests (100 %)** bestehen.
 
 Der Vergleich ist im Aufruf von `verify_encounter_call_graph.py` mit `--transitive` enthalten. Die Einzelbefunde stehen unter `current_validation.encounter_overlay6` im JSON-Manifest.
+
+
+## NARC-Pfade, Heap, Echtzeituhr und Division
+
+Alle **195/195 NARC-Pfade** stimmen einschließlich der nullterminierten Zeichenketten überein. Die verschobenen Zustandsadressen für Heap und Echtzeituhr wurden über die eindeutig passenden Initialisierungsroutinen `Heap_InitSystem` und `InitRTC` zugeordnet. Dabei stimmen 300 beziehungsweise 56 Code-Bytes nach Prüfung der Zustandsreferenzen und Normalisierung der Aufrufe überein.
+
+Die beiden Divisionsziele ohne Größenangaben im ELF wurden über ihre Symbole und den zusammenhängenden Bibliotheksbereich geprüft. **1.008/1.008 Byte** stimmen überein. Die Referenzadressen der beiden Einsprungpunkte behalten ihren Abstand bei. Die zugehörigen Prüfbelege stehen unter `current_validation.encounter_call_graph` im JSON-Manifest. Die ROM selbst blieb unverändert.

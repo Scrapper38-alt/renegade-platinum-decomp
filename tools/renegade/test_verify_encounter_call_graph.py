@@ -3,12 +3,47 @@ import unittest
 from unittest.mock import patch
 
 from verify_encounter_call_graph import (
-    compare_data_literals, compare_external_arm9, compare_rng_routine, compare_transitive_arm9,
-    compare_unown_tables,
+    compare_data_literals, compare_division_library, compare_external_arm9, compare_rng_routine,
+    compare_string_pointer_table, compare_transitive_arm9, compare_unown_tables, find_state_initializer,
 )
 
 
 class EncounterCallGraphTest(unittest.TestCase):
+    def test_string_table_compares_all_terminated_strings(self):
+        a, b = bytearray(32), bytearray(32)
+        struct.pack_into("<II", a, 0, 0x100c, 0x1014)
+        struct.pack_into("<II", b, 0, 0x200c, 0x2018)
+        a[12:16] = b[12:16] = b"abc\0"
+        a[20:24] = b[24:28] = b"def\0"
+        self.assertEqual(compare_string_pointer_table((0x1000, a), (0x2000, b),
+                                                      0x1000, 0x2000, 8),
+                         {"entries": 2, "string_bytes_including_terminators": 8})
+        b[25] = 0
+        self.assertIsNone(compare_string_pointer_table((0x1000, a), (0x2000, b), 0x1000, 0x2000, 8))
+
+    def test_initializer_requires_unique_body_and_consistent_state_references(self):
+        base = 0x02000000
+        a = b"abcdefghijkl" + struct.pack("<I", 0x02001000)
+        b = b"abcdefghijkl" + struct.pack("<I", 0x02002000)
+        symbols = [(base, 16, "Init"), (0x02001000, 4, "state")]
+        result, evidence = find_state_initializer(
+            (base, a), (base, b), symbols, [(base, "d")], "Init", "state", 4)
+        self.assertEqual(result, (0x02001000, 0x02002000))
+        self.assertEqual(evidence["state_references"], 1)
+        with self.assertRaises(ValueError):
+            find_state_initializer((base, a), (base, b + b), symbols, [(base, "d")],
+                                   "Init", "state", 4)
+
+    def test_division_library_checks_complete_block(self):
+        symbols = [(0x1000, 0, "_s32_div_f", 0), (0x1004, 0, "_u32_div_f", 0),
+                   (0x1008, 0, "_drdiv", 0)]
+        roots = {0x1000: {0x2000}, 0x1004: {0x2004}}
+        with patch("verify_encounter_call_graph.elf_section_symbols", return_value=symbols):
+            _, report = compare_division_library((0x1000, b"abcdefgh"), (0x2000, b"abcdefgh"), None, roots)
+            self.assertEqual(report["bytes"], 8)
+            with self.assertRaises(ValueError):
+                compare_division_library((0x1000, b"abcdefgh"), (0x2000, b"abcdefgX"), None, roots)
+
     def test_code_pointer_checks_state_and_referenced_instructions(self):
         a, b = bytearray(32), bytearray(32)
         a[16:18] = b[20:22] = bytes.fromhex("7047")

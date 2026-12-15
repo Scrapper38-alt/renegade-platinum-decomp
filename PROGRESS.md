@@ -1,3 +1,9 @@
+## Fehleranzeige und erweiterte Aufrufgraphen (2026-12-15)
+
+Der Fehlerdialog stimmt über **604/604 Codebytes (100 %)** nach Aufrufnormalisierung und Prüfung der Datenreferenzen überein. Das gilt auch für die referenzierten VBlank- und DMA-Routinen. Der vier Byte große Laufzeit-Lock wird über seine Lade- und Schreibzugriffe zugeordnet.
+
+Der Speichergraph erreicht nun **461/557 Zielpaare (82,76 %)**, davon bleiben 96 offen. Der Begegnungsgraph erreicht **548/648 (84,57 %)**, davon bleiben 100 offen. Die bisherige Quote ist wegen der zusätzlichen Unterfunktionen nicht direkt vergleichbar. Es wurden keine widersprüchlichen Zielzuordnungen gefunden. 15 Werkzeugtests bestanden, der ROM-Build blieb unverändert. Eine Gesamtquote für die Spielrekonstruktion ist weiterhin nicht belegt.
+
 ## Weiterführende Speicherstand-Aufrufe (2026-12-15)
 
 Der Speicherprüfer kann mit `--transitive` die Aufrufe der 76 Tabellenfunktionen verfolgen. Von **261 erreichten Zielpaaren** wurden **252 (96,55 %)** zugeordnet. Neun bleiben offen. Ungeklärte Ziele werden nicht weiter verfolgt. Es gab keine widersprüchlichen Zielzuordnungen.

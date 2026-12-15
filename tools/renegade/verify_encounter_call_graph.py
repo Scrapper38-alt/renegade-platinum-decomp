@@ -365,10 +365,31 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
         for offset in range(size):
             label = name if offset == 0 else f"{name}+{offset:#x}"
             anchors[address + offset] = (other + offset, label)
+    # The error printer loads and stores its BSS lock before doing any work.
+    printer = [(a, s) for a, s, n in symbols if n == "ErrorMessageReset_PrintErrorAndReset"]
+    lock = [(a, s) for a, s, n in symbols if n == "sErrorMessagePrinterLock"]
+    if len(printer) != 1 or printer[0][1] != 0x25c or len(lock) != 1 or lock[0][1] != 4:
+        raise ValueError("Missing or ambiguous error printer lock")
+    pointers = []
+    for (image_base, image), address in ((build_arm9, printer[0][0]), (target_arm9, 0x0209b49c)):
+        start = address - image_base
+        code = image[start:start + 0x25c]
+        if start < 0 or len(code) != 0x25c or code[6:8] != bytes.fromhex("0168") or code[16:18] != bytes.fromhex("0160"):
+            raise ValueError("Unexpected error printer lock access")
+        register, pointer = thumb_literal_load(code, 4)
+        if register != 0 or not 0x02000000 <= pointer <= 0x023ffffc or pointer % 4:
+            raise ValueError("Unexpected error printer lock pointer")
+        pointers.append(pointer)
+    if pointers[0] != lock[0][0]:
+        raise ValueError("Error printer lock symbol differs")
+    anchors[pointers[0]] = (pointers[1], "sErrorMessagePrinterLock")
+    printer_evidence = {"build_function": hex(printer[0][0]), "target_function": "0x209b49c",
+                        "build_state": hex(pointers[0]), "target_state": hex(pointers[1]),
+                        "state_bytes": 4, "reference_kind": "literal load and store"}
     return anchors, {"heap": heap_evidence, "rtc": rtc_evidence, "unknown_flags": unknown_evidence,
                      "sound_archive_current": sound_evidence, "communication": comm_evidence,
                      "sound_command_list": command_evidence, "save_data": save_evidence,
-                     "communication_system": comm_system_evidence}
+                     "communication_system": comm_system_evidence, "error_printer_lock": printer_evidence}
 
 
 def compare_external_arm9(build_arm9, target_arm9, symbols, external):

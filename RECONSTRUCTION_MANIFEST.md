@@ -1912,3 +1912,5 @@ Im anschließenden Versuch mit fester Uhrzeit stimmen Cynthias gespeicherte Erge
 ## Erreichbarkeit auf Kartenebene
 
 Für **364/493 Arten (73,83 %)** wurde ein direkter Kartenpfad als Kandidat ermittelt. Für 122 Arten sind Entwicklung oder Zucht erforderlich, sieben Arten haben bedingte Fossilquellen. Die erzeugte Datei `tools/renegade/species_map_connectivity.json` enthält die Zuordnungen und bei Fossilien die Abbaugewichte. Storybedingungen, Gegenstände und begehbare Tiles bleiben gesondert zu prüfen.
+
+Die Wiederbelebung wurde für **7/7 Fossilien (100 %)** in beiden ROMs mit vorbereiteten Spielständen geprüft. Die Bedingungen für den tatsächlichen Erwerb der Fossilien bleiben gesondert nachzuweisen.

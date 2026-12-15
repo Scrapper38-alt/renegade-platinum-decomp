@@ -2835,3 +2835,7 @@ Der anschließende Cynthia-Test mit fester Uhrzeit ergibt **9/9 gleiche Spielsta
 ## Kartenverbindungen und Erwerbswege (2026-12-15)
 
 Der neue Kartenvergleich findet für **364/493 Arten (73,83 %)** einen direkten Kandidaten auf einer auf Kartenebene verbundenen Karte. Für 122 Arten sind Entwicklungen oder Zucht als bedingte Wege erfasst. Sieben Fossilarten hängen von unterirdischem Abbau und Wiederbelebung ab. Der Bericht erfasst die Abbaugewichte vor und nach dem Nationaldex sowie nach Trainer-ID-Parität. Die vollständige Erreichbarkeit auf Tile- und Ereignisebene bleibt offen. Die Gesamtumsetzungsquote bleibt unbekannt.
+
+## Fossilien im Emulator (2026-12-15)
+
+**7/7 Fossil-Wiederbelebungen (100 %)** waren in beiden ROMs erfolgreich. Bei 62/63 gespeicherten Kategorien stimmen die Ergebnisse überein. Ein Lileep hat unterschiedliche Persönlichkeitswerte. Der Abbau selbst und die Story-Freischaltung bleiben gesondert zu prüfen. Die ROM blieb unverändert.

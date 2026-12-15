@@ -65,6 +65,14 @@
       "conditional_dependencies": 122,
       "report": "tools/renegade/species_map_connectivity.json",
       "scope": "Map-level paths and source dependencies only. Tile collision, story flags, item access and event branches remain unverified."
+    },
+    "fossil_revival_runtime": {
+      "revived_in_both": 7,
+      "tested": 7,
+      "percent": 100.0,
+      "matching_save_categories": 62,
+      "compared_save_categories": 63,
+      "scope": "Prepared Mining Museum revival tests for all seven fossils in both ROMs. One party personality differs. Underground acquisition is not runtime tested."
     }
   },
   "language": "English",

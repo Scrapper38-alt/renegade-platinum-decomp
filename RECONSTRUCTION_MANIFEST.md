@@ -1549,3 +1549,11 @@ Die Referenz behält im Conversion-Befehl die ursprüngliche Sonderbehandlung f�
 Der Vollbuild gelang mit SHA-1 `23c4262fa14d37f7e50f86101fda04330c149e2a`. Der gebaute Conversion-Befehl stimmt nach Ausblenden der relativen Thumb-Aufrufadressen mit der Referenz überein. Die Aufrufziele selbst sind durch diesen Vergleich nicht bestätigt. Der erweiterte Engine-Audit besteht **10/10 ausgewählte Kontrollen**. Der NARC-Audit bestätigt **53.269/53.269 gültige Zielmember (100 %)**. Ein Laufzeittest von Conversion steht aus.
 
 Berichte liegen unter `.toolchain/tmp/engine-conversion.json`, `.toolchain/tmp/narcs-conversion.json`, `.toolchain/tmp/fs-conversion.json` und `.toolchain/tmp/whole-conversion.json`.
+
+## Kampfsaal-Cursorbelegung (2026-12-15)
+
+Overlay 104 ist zwischen sauberer ROM und Referenz unverändert. Die Referenz verwendet zwei Einträge für die Teamübersicht und Typ 9 als Matron-Auswahl. Die native Belegung wurde auf diese Reihenfolge zurückgesetzt. Typ 9 bleibt im Kampfsaal damit für die Matron-Auswahl reserviert.
+
+Der Vollbuild gelang mit SHA-1 `335483b7ffdfa878e75f2625832ec84c00d910fd`. Der Vergleich bestätigt **20/20 Cursor-Einträge (100 %)**. Der Engine-Audit besteht **11/11 ausgewählte Kontrollen**. Der NARC-Audit bestätigt weiterhin **53.269/53.269 gültige Zielmember (100 %)**. Ein Laufzeittest des Kampfsaals steht aus.
+
+Berichte liegen unter `.toolchain/tmp/engine-hall.json`, `.toolchain/tmp/narcs-hall.json`, `.toolchain/tmp/fs-hall.json` und `.toolchain/tmp/whole-hall.json`.

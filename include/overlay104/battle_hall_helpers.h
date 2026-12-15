@@ -7,7 +7,8 @@
 #include "field_battle_data_transfer.h"
 
 #define BATTLE_HALL_MON_SUMMARY 0xfe
-#define BATTLE_HALL_MATRON 0xfd
+// The reference uses type 9 for the Matron cursor entry.
+#define BATTLE_HALL_MATRON TYPE_FAIRY
 
 void BattleHall_PickOpponentTrainerClasses(u8 selectedTypeIdx, u8 numTrainers, u8 typeRank, u8 currentBattle, u16 trainerIDs[]);
 void BattleHall_PickOpponentTrainers(u8 challengeType, u8 numTrainers, int currentRound, u8 rank, u8 currentBattle, u16 trainerIDs[]);

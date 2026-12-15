@@ -1525,7 +1525,7 @@ static const u8 sBattleHallAppGridOrder[20] = {
     TYPE_DRAGON,
     TYPE_DARK,
     TYPE_STEEL,
-    TYPE_FAIRY,
+    BATTLE_HALL_MON_SUMMARY,
     BATTLE_HALL_MON_SUMMARY,
     BATTLE_HALL_MATRON
 };

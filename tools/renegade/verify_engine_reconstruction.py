@@ -49,6 +49,7 @@ def main():
         return data[offset:offset + size]
 
     move_tester = function(43, "sMoveTesterTypeChart")
+    hall_grid = function(104, "sBattleHallAppGridOrder")
     conversion = function(16, "BtlCmd_TryConversion")
     target_conversion = target[16][3][0x844c:0x85c8]
     palette = function(11, "sMovePaletteFairy")
@@ -59,6 +60,7 @@ def main():
     target_gts = target[94][3][0x3270:0x32e0]
     level_arguments = bytes.fromhex("08200390281c311c")
     checks = {
+        "battle_hall_grid_20_bytes": hall_grid == target[104][3][0x13564:0x13578],
         "conversion_instructions_except_call_offsets": (
             len(conversion) == len(target_conversion)
             and normalize_thumb_calls(conversion) == normalize_thumb_calls(target_conversion)

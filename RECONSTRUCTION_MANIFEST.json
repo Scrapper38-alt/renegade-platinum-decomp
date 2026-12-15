@@ -2,6 +2,7 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "initializer_symbols": {"BoxPokemon_InitWith": "formerly sub_02073E18", "Pokemon_InitWithNature": "formerly sub_02074044"},
     "roark_runtime_frames": {
       "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
       "core": "melonDS DS 1.4.0",

@@ -59,7 +59,7 @@ def verify_otid_generation(build_base, build, target_base, target, elf, nm):
         return matches[0]
     def symbol(name):
         return int(symbol_row(name)[0], 16) & ~1
-    row = symbol_row("sub_02073E18")
+    row = symbol_row("BoxPokemon_InitWith")
     address, size = int(row[0], 16) & ~1, int(row[1], 16)
     start = address - build_base
     target_start = 0x02073e18 - target_base

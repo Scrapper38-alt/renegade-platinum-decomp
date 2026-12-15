@@ -1,3 +1,9 @@
+## Benannte Initialisierungsfunktionen (2026-12-15)
+
+Die bisher als `sub_02073E18` und `sub_02074044` bezeichneten Funktionen heißen im Quellcode jetzt `BoxPokemon_InitWith` und `Pokemon_InitWithNature`. Aufrufer, Deklaration und der ARM9-Prüfer wurden angepasst. Die alten Namen in historischen Graphbefunden beziehen sich auf die damaligen Symbole.
+
+Der vollständige Build ergibt weiterhin SHA1 `af818ac30738fb12f685803999caa43be66b97db`. Der ARM9-Prüfer ordnet alle 94 geänderten Gruppen zu und prüft 41 Initialisierungsaufrufe. **59/59 ausgewählte Engine-Kontrollen (100 %)** bestehen. Die Umbenennung verändert das ROM-Verhalten nicht. Eine Gesamtquote von 99 % ist damit weiterhin nicht belegt.
+
 ## Roark im aktuellen Build (2026-12-15)
 
 Mit einem vorbereiteten Arenen-Spielstand liefen Build und Referenz jeweils 29.500 Frames in melonDS DS. **5/5 Bildmesspunkte (100 %)** stimmten bytegleich überein. Es gab keine diagnostischen RAM-Schreibzugriffe. Der Eingabeablauf schloss in diesem Lauf keine neue Speicherung ab. Die früheren Nachweise für gespeicherte Belohnungen gelten für die damaligen Builds.

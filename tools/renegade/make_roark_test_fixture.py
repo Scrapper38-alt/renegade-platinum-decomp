@@ -35,12 +35,12 @@ def roark_inputs():
     events += [{"start": 7000, "end": 7030, "buttons": ["UP"]},
                {"start": 7100, "end": 7106, "buttons": ["A"]}]
     events += [{"start": f, "end": f + 6, "buttons": ["A"]}
-               for f in range(7300, 27500, 100)]
-    events.append({"start": 27600, "end": 27606, "buttons": ["X"]})
+               for f in range(7300, 33500, 100)]
+    events.append({"start": 33600, "end": 33606, "buttons": ["X"]})
     events += [{"start": f, "end": f + 6, "buttons": ["DOWN"]}
-               for f in (27700, 27800, 27900, 28000)]
+               for f in (33700, 33800, 33900, 34000)]
     events += [{"start": f, "end": f + 6, "buttons": ["A"]}
-               for f in (28200, 28400, 28600, 28800, 29000)]
+               for f in (34200, 34400, 34600, 34800, 35000, 35200, 35400, 35600)]
     return events
 
 

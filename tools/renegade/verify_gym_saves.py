@@ -22,7 +22,25 @@ REWARDS = {
 }
 
 
-def verify(leader, first, second):
+def compare_random_variables(first, second):
+    """Separate bounded daily random fields from all other variable differences."""
+    if len(first) != len(second) or len(first) != 288:
+        raise ValueError("Unexpected variable table size")
+    bounds = {0x4041: (2, 99), 0x405a: (0, 4)}
+    accepted, unexpected = [], []
+    for index, (a, b) in enumerate(zip(first, second)):
+        if a == b:
+            continue
+        variable = 0x4000 + index
+        detail = {"variable": hex(variable), "build": a, "reference": b}
+        if variable in bounds and all(bounds[variable][0] <= v <= bounds[variable][1] for v in (a, b)):
+            accepted.append(detail)
+        else:
+            unexpected.append(detail)
+    return accepted, unexpected
+
+
+def verify(leader, first, second, allow_random_fields=False):
     badge, item, quantity, flag = REWARDS[leader]
     contents = [inspect_contents(data) for data in (first, second)]
     checks = {}
@@ -37,10 +55,18 @@ def verify(leader, first, second):
             "receipt_flag": bool(flags[flag // 8] & (1 << (flag % 8))),
         }
     matching = [key for key in contents[0] if contents[0][key] == contents[1][key]]
-    passed = (len(matching) == len(contents[0]) and all(
+    accepted, unexpected = [], []
+    if allow_random_fields:
+        accepted, unexpected = compare_random_variables(contents[0]["variables"], contents[1]["variables"])
+    effective_matches = len(matching) + int(allow_random_fields and bool(accepted) and not unexpected)
+    checksums = [inspect_blocks(data) for data in (first, second)]
+    valid_checksums = [bool(blocks) and all(b["crc_valid"] for b in blocks) for blocks in checksums]
+    passed = (effective_matches == len(contents[0]) and all(valid_checksums) and all(
         check["badge"] and check["item_received"] and check["receipt_flag"]
         for check in checks.values()))
     return {"leader": leader, "checks": checks, "matching_categories": matching,
+            "expected_random_differences": accepted, "unexpected_variable_differences": unexpected,
+            "valid_checksums": valid_checksums,
             "total_categories": len(contents[0]), "passed": passed}
 
 
@@ -67,6 +93,8 @@ def main():
     parser.add_argument("build_save", type=Path)
     parser.add_argument("reference_save", type=Path)
     parser.add_argument("--approach-initial", type=Path, help="verify the two Oreburgh trainers against the initial save")
+    parser.add_argument("--allow-random-fields", action="store_true",
+                        help="report bounded daily level and villa message differences separately")
     args = parser.parse_args()
     if args.approach_initial:
         if args.leader != "roark":
@@ -74,7 +102,8 @@ def main():
         report = verify_roark_approach(args.approach_initial.read_bytes(), args.build_save.read_bytes(),
                                        args.reference_save.read_bytes())
     else:
-        report = verify(args.leader, args.build_save.read_bytes(), args.reference_save.read_bytes())
+        report = verify(args.leader, args.build_save.read_bytes(), args.reference_save.read_bytes(),
+                        args.allow_random_fields)
     print(json.dumps(report, indent=2))
     if not report["passed"]:
         raise SystemExit(1)

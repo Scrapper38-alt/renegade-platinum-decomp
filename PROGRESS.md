@@ -1,3 +1,11 @@
+## Roark mit aktuellem Build im Emulator (2026-12-16)
+
+Build und Referenz liefen mit demselben vorbereiteten Spielstand und denselben Eingaben jeweils 36.000 Frames in melonDS DS 1.4.0. Beide erhielten den Kohle-Orden, 99× TM76 und das Vergabe-Flag. **8/9 Kategorien stimmen direkt überein**. Die beiden Unterschiede innerhalb der Variablentabelle betreffen das tägliche Zufallslevel (60 gegenüber 86) und die zufällige Villa-Nachricht (4 gegenüber 0). Beide Wertepaare liegen im jeweiligen Bereich. Nach gesonderter Ausweisung stimmen **9/9 Kategorien** im geprüften Umfang überein. Beide Spielstände haben gültige Prüfsummen.
+
+`verify_gym_saves.py roark BUILD_SAV REFERENZ_SAV --allow-random-fields` prüft die begrenzten Zufallsfelder und meldet andere Variablenabweichungen weiterhin. Ohne den Schalter bleibt der Vergleich strikt. Die Eingabefolge in `make_roark_test_fixture.py` entspricht jetzt dem ausgeführten Lauf. Der vorbereitete Spielstand enthält ein Chelast auf Level 60. Der natürliche Weg zur Arena und alternative Kampfverläufe wurden hier nicht geprüft.
+
+Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Verschachtelte Helfer der Schadensberechnung (2026-12-15)
 
 Der Vergleich umfasst jetzt auch **9/9 Helfer der zweiten Ebene (100 %)** mit 730 Bytes und **3/3 Helfer der dritten Ebene (100 %)** mit 474 Bytes. Dazu gehören die Item-Parameter, Attackenparameter und die Typabfrage des Kampfteilnehmers. Die verschobene Item-Archiv-ID-Tabelle wird gesondert verglichen.

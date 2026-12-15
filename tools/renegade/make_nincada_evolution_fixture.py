@@ -24,7 +24,7 @@ def nincada_inputs():
     return events
 
 
-def nincada_fixture(source, with_ball=True):
+def nincada_fixture(source, with_ball=True, full_party=False):
     data = bytearray(make_fixture(source))
     block = active_block_info(data, 0)
     start = block["start"]
@@ -42,6 +42,16 @@ def nincada_fixture(source, with_ball=True):
     struct.pack_into("<H", mon, 6, checksum)
     mon[8:0x88] = crypt_words(plain, checksum)
     data[pos:pos + 0xec] = mon
+    if full_party:
+        _, count = struct.unpack_from("<ii", data, start + PARTY_OFFSET)
+        if count != 1:
+            raise ValueError("Full-party fixture requires exactly one starting Pokémon")
+        # Preserve the original party member in the remaining slots.
+        original = source[active_block_info(source, 0)["start"] + PARTY_OFFSET + 8:]
+        for slot in range(1, 6):
+            slot_pos = pos + slot * 0xec
+            data[slot_pos:slot_pos + 0xec] = original[:0xec]
+        struct.pack_into("<i", data, start + PARTY_OFFSET + 4, 6)
     if with_ball:
         add_test_item(data, start, 6, 4, 1)
     add_test_item(data, start, 4, 50, 1)
@@ -55,9 +65,10 @@ def main():
     for name in ("source", "save", "inputs"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--without-ball", action="store_true")
+    parser.add_argument("--full-party", action="store_true")
     args = parser.parse_args()
     with args.save.open("xb") as output:
-        output.write(nincada_fixture(args.source.read_bytes(), not args.without_ball))
+        output.write(nincada_fixture(args.source.read_bytes(), not args.without_ball, args.full_party))
     with args.inputs.open("x") as output:
         json.dump(nincada_inputs(), output)
         output.write("\n")

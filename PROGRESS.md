@@ -2895,3 +2895,9 @@ Zusammen mit den früheren Tests für 13 Tausch-Alternativen, sieben Evoli-Wege,
 Mit einem freien Teamplatz und einem Pokéball entstanden in beiden ROMs Ninjask und Ninjatom. Ohne Pokéball entstand nur Ninjask. Die 2/2 geprüften Bedingungen (100 %) lieferten die erwarteten Ergebnisse. In beiden Fällen stimmen **9/9 gespeicherte Kategorien (100 %)** und die vollständigen SRAM-Dateien byteweise überein.
 
 Die Testkopien verwenden ein vorbereitetes Nincada kurz vor Level 21 und ein Sonderbonbon. `make_nincada_evolution_fixture.py quelle.sav test.sav eingaben.json` erstellt den Fall mit Pokéball. `--without-ball` erstellt den zweiten Fall. `verify_nincada_evolution_saves.py test.sav build.sav referenz.sav` prüft die Ergebnisse. Beim zweiten Fall ist auch dort `--without-ball` anzugeben. Die Eingaben wurden bis Frame 30.000 ausgeführt. Die Bedingung eines vollen Teams wurde noch nicht getestet. Der Build blieb unverändert. **77/77 Werkzeugtests (100 %)** bestehen. Die Gesamtquote bleibt unbekannt.
+
+## Nincada mit vollem Team
+
+Mit sechs Team-Pokémon und einem Pokéball entwickelten sich beide Teststände zu Ninjask. Ninjatom wurde nicht hinzugefügt und der Pokéball blieb erhalten. **9/9 gespeicherte Kategorien (100 %)** sowie die vollständigen SRAM-Dateien stimmen überein. Zusammen mit den vorherigen Fällen sind **3/3 geprüfte Platz- und Ballbedingungen (100 %)** erfolgreich.
+
+Die Testkopie lässt sich mit `make_nincada_evolution_fixture.py quelle.sav test.sav eingaben.json --full-party` erzeugen und mit `verify_nincada_evolution_saves.py test.sav build.sav referenz.sav --full-party` prüfen. Der Test benötigt genau ein Pokémon im Ausgangsstand. Die übrigen fünf Plätze werden mit Kopien dieses Pokémon gefüllt. Die ROM blieb unverändert. **77/77 Werkzeugtests (100 %)** bestehen. Die Gesamtquote bleibt unbekannt.

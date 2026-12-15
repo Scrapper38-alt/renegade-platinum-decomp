@@ -2914,3 +2914,13 @@ Für alle drei Starterwahlen wurden die Geschenke mit einem, fünf und sechs bel
 Je Fall stimmen **9/9 gespeicherte Kategorien (100 %)** im ausgewerteten Umfang überein. Zufällige Persönlichkeitswerte und die davon betroffenen Hashes neuer Geschenke sind vom Kategorienvergleich ausgenommen. **4/9** vollständige SRAM-Paare sind byteidentisch. Die Teststände setzen die Ereignisvoraussetzungen direkt und prüfen den natürlichen Weg durch die Geschichte nicht. Die Gesamtquote der Rekonstruktion bleibt unbekannt.
 
 Die Testkopie erzeugt `make_starter_gift_fixture.py quelle.sav test.sav eingaben.json --starter turtwig --party-count 5`. Weitere Starter sind `chimchar` und `piplup`. Die Quelle muss genau ein Team-Pokémon enthalten. Die Eingaben wurden bis Frame 30.000 ausgeführt. `verify_starter_gift_saves.py test.sav build.sav referenz.sav turtwig` prüft die Ergebnisse. Der ROM-Build blieb unverändert. **80/80 Werkzeugtests (100 %)** bestehen.
+
+## Zufallszustand beim Spielstart
+
+Die Speicheradressen wurden aus dem tatsächlich gebauten ARM9-Code und der Referenzroutine `LCRNG_SetSeed` abgeleitet. Der Store-Offset gehört zur Adresse. `compare_startup_rng.py addresses ROM.nds` gibt die Adressen für `rng` und `vblank` aus.
+
+Mit melonDS DS und fester Startzeit 01.01.2004, 00:00:00 wurden beide ROMs jeweils 5.500 Frames ohne Eingaben und 9.000 Frames mit `intro_smoke_inputs.json` ausgeführt. Die RAM-Beobachtungen wurden pro Frame erfasst und anhand des VBlank-Zählers verglichen. Ohne Eingaben stimmen im Intervall 364–5.294 **198/198 Zustände (100 %)** überein. Mit Eingaben stimmen im Intervall 364–8.756 **199/199 Zustände (100 %)** überein. Die erste Stichprobe ist jeweils mitgezählt. Alle VBlank-Werte in diesen Intervallen sind in beiden Aufzeichnungen vorhanden.
+
+Der frühere Unterschied bei Frame 5.200 ließ sich mit den neu aus den Instruktionen abgeleiteten Adressen nicht reproduzieren. Die frühere Messadresse ist in diesem Bericht nicht belegt. Die Ursache der unterschiedlichen wilden Begegnungen in späteren Tests bleibt offen.
+
+`compare_startup_rng.py compare build/run.json referenz/run.json --first-vblank 364 --last-vblank 8756` vergleicht die beobachteten Zustände. Die Aufzeichnung benötigt `run_libretro.py` mit `--watch rng=ADRESSE`, `--watch vblank=ADRESSE`, `--watch-interval 1` und `--watch-changes`. Die ROM blieb unverändert. **83/83 Werkzeugtests (100 %)** bestehen mit aktivierter Build-Toolchain.

@@ -27,6 +27,15 @@
     },
     "excluded_invalid_target_narc_entries": 32,
     "missing_target_archives": 0,
+    "startup_rng_trace": {
+      "tool": "tools/renegade/compare_startup_rng.py",
+      "clock": "2004-01-01 00:00:00, melonDS DS absolute start time",
+      "no_input_matching_states": 198,
+      "no_input_compared_states": 198,
+      "intro_input_matching_states": 199,
+      "intro_input_compared_states": 199,
+      "scope": "Frame-sampled RNG state changes aligned by VBlank, including the first sample. Later wild encounter divergence remains unresolved."
+    },
     "container_audit": {
       "common_narc_archives": 214,
       "raw_equal_archives": 198,

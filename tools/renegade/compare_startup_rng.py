@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Compare startup RNG transitions at equal VBlank counts in libretro traces."""
+
+import argparse
+import json
+from pathlib import Path
+import struct
+
+from verify_engine_reconstruction import arm9_image, thumb_call_targets
+
+
+def rng_addresses(image, base, init_offset=0x1028):
+    """Resolve the US InitRNG seed store and its System literal from ARM9."""
+    init = image[init_offset:init_offset + 68]
+    if len(init) != 68:
+        raise ValueError("Truncated InitRNG")
+    calls = list(thumb_call_targets(init, base + init_offset))
+    if len(calls) != 3:
+        raise ValueError("Unexpected InitRNG call structure")
+    seed_offset = calls[-1][1] - base
+    if not 0 <= seed_offset <= len(image) - 8:
+        raise ValueError("Seed setter outside ARM9")
+    load, store, ret = struct.unpack_from("<HHH", image, seed_offset)
+    if load & 0xf800 != 0x4800 or store & 0xf800 != 0x6000 or ret != 0x4770:
+        raise ValueError("Unexpected seed setter instructions")
+    base_reg = (load >> 8) & 7
+    if (store >> 3) & 7 != base_reg or store & 7 != 0:
+        raise ValueError("Unexpected seed store registers")
+    literal = ((seed_offset + 4) & ~3) + (load & 0xff) * 4
+    seed_base = struct.unpack_from("<I", image, literal)[0]
+    seed_address = seed_base + ((store >> 6) & 31) * 4
+    system_address = struct.unpack_from("<I", init, 64)[0]
+    if not all(0x02000000 <= address < 0x02400000 and address % 4 == 0
+               for address in (seed_address, system_address)):
+        raise ValueError("Unexpected RAM address")
+    # System.vblankCounter is at offset 0x2c in include/system.h.
+    return {"rng": seed_address, "vblank": system_address + 0x2c}
+
+
+def transitions(observations, first, last):
+    """Return observed RNG changes indexed by VBlank, including the first sample."""
+    if first < 0 or last < first:
+        raise ValueError("Invalid VBlank interval")
+    result = []
+    previous = None
+    observed_vblanks = set()
+    for frame, row in sorted(observations.items(), key=lambda pair: int(pair[0])):
+        rng, vblank = row["rng"], row["vblank"]
+        if rng is None or vblank is None or not first <= vblank <= last:
+            continue
+        observed_vblanks.add(vblank)
+        if rng != previous:
+            result.append((vblank, rng))
+            previous = rng
+    if not result:
+        raise ValueError("No observations in requested interval")
+    if len(observed_vblanks) != last - first + 1:
+        raise ValueError("Trace does not cover every requested VBlank")
+    return result
+
+
+def compare(left, right, first, last):
+    a, b = (transitions(trace["memory_observations"], first, last) for trace in (left, right))
+    differences = [{"index": i, "built": a[i] if i < len(a) else None,
+                    "reference": b[i] if i < len(b) else None}
+                   for i in range(max(len(a), len(b)))
+                   if (a[i] if i < len(a) else None) != (b[i] if i < len(b) else None)]
+    return {"first_vblank": first, "last_vblank": last, "built_transitions": len(a),
+            "reference_transitions": len(b), "matching": not differences,
+            "differences": differences}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    addresses = sub.add_parser("addresses")
+    addresses.add_argument("rom", type=Path)
+    trace = sub.add_parser("compare")
+    trace.add_argument("built", type=Path)
+    trace.add_argument("reference", type=Path)
+    trace.add_argument("--first-vblank", type=int, required=True)
+    trace.add_argument("--last-vblank", type=int, required=True)
+    args = parser.parse_args()
+    if args.command == "addresses":
+        base, image = arm9_image(args.rom)
+        result = {key: hex(value) for key, value in rng_addresses(image, base).items()}
+    else:
+        result = compare(*(json.loads(path.read_text()) for path in (args.built, args.reference)),
+                         args.first_vblank, args.last_vblank)
+    print(json.dumps(result, indent=2))
+    if args.command == "compare" and not result["matching"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

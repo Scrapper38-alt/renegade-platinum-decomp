@@ -2236,3 +2236,12 @@ Der neue `verify_arm9_changed_data.py`-Abgleich vergleicht die vollständigen na
 Die letzte Gruppe ist die Shiny-Prüfung. Der vorhandene Thumb-Prüfer führt für Build und Referenz alle **65.536/65.536 XOR-Werte (100 %)** aus. Damit sind **94/94 bekannte ARM9-Änderungsgruppen (100 %)** zugeordnet. Die Gleichheit aller übrigen kompilierten ARM9-Routinen und aller Overlay-Verhaltensweisen ist weiterhin unbewiesen.
 
 `verify_arm9_changed_data.py clean.nds referenz.nds build.nds build/main.nef` erzeugt den Bericht. Die lokale Toolchain stellt `arm-none-eabi-nm` bereit. Die Spiel-ROM blieb unverändert. **90/90 Werkzeugtests (100 %)** bestehen.
+
+
+## Geänderte Overlays und native Gegenstücke
+
+Der Abgleich `verify_overlay_patch_coverage.py` prüft die fünf gegenüber der sauberen ROM geänderten Overlays. Die übrigen **117/122 Overlay-Nutzdaten** sind zwischen sauberer ROM und Referenz unverändert. Im Build wurden die Fairy-Palette mit 32 Byte, die Typentabelle mit 990 Byte und ihre zehn Zeigerstellen, die Gehorsamsprüfung, die Pokédex-Animationen für 18 Typen und die beiden Eevee-Argumente des Intros geprüft. Bei der GTS-Anzeige stimmen 112 Byte nach Normalisierung der Thumb-Aufrufe überein. Alle fünf Aufrufziele wurden zusätzlich anhand der Build-Symbole geprüft.
+
+Das belegt die untersuchten Änderungen und die Zuordnung der GTS-Aufrufe. Die vollständige semantische Gleichheit aller Overlay-Routinen und der externen GTS-Funktionen ist damit nicht nachgewiesen. Die Spiel-ROM blieb unverändert. **90/90 Werkzeugtests (100 %)** bestehen. Eine belastbare Gesamtquote der Rekonstruktion liegt weiterhin nicht vor.
+
+Aufruf mit aktivierter Toolchain: `python3 tools/renegade/verify_overlay_patch_coverage.py clean.nds referenz.nds build/pokeplatinum.us.nds build/main.nef`.

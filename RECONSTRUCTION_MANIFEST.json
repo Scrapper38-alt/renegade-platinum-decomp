@@ -33,6 +33,21 @@
       "archives": 3,
       "scope": "The game seeks from the GMIF start using FAT offsets without checking the GMIF size. All referenced bytes are present within the NitroFS file."
     },
+    "overlay_patch_counterparts": {
+      "changed_overlays": 5,
+      "unchanged_overlay_payloads": 117,
+      "fairy_palette_bytes": 32,
+      "type_chart_bytes": 990,
+      "type_chart_pointer_sites_per_rom": 10,
+      "pokedex_types": 18,
+      "intro_species_arguments": 2,
+      "gts_requirements_bytes": 112,
+      "gts_requirements_call_targets": 5,
+      "gts_clean_to_target_layout_unexplained": 0,
+      "scope": "Identified clean-to-target overlay patches and selected native counterparts. Complete battle behavior and external GTS callees require separate checks.",
+      "tool": "tools/renegade/verify_overlay_patch_coverage.py",
+      "full_overlay_semantics_verified": false
+    },
     "arm9_changed_data_audit": {
       "tool": "tools/renegade/verify_arm9_changed_data.py",
       "patch_groups": 94,

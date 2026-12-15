@@ -1,3 +1,11 @@
+## Bestand ausgewählter Kampfroutinen (2026-12-15)
+
+Der neue Vergleich ordnet **37/37 ausgewählte Routinen (100 %)** eindeutigen Referenzkörpern zu. Die Routinen umfassen 5.124 Bytes. Zwölf Bytes enthalten drei verschobene Datenzeiger, die gesondert geprüft werden. Die übrigen 5.112 Bytes stimmen nach Normalisierung der Aufrufadressen überein.
+
+Von 130 Aufrufstellen führen 23 zu einer der 37 Routinen. Ihre Ziele stimmen mit der Zuordnung überein. Für die übrigen 107 Stellen wurden 32 unterschiedliche Zielpaare auf konsistente Zuordnung geprüft. Die Routinen hinter diesen externen Zielen sind durch diese Prüfung allein nicht bestätigt.
+
+`verify_battle_routine_inventory.py BUILD_ROM REFERENZ_ROM MAIN_NEF --nm ARM_NM` wiederholt den Vergleich. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Typenwirkung und Umleitung von Attacken (2026-12-15)
 
 Die Berechnung der Typenwirkung und die Prüfung von Umleitungsfähigkeiten stimmen in **708/708 Instruktionsbytes (100 %)** nach Adressnormalisierung überein. Der Zeiger auf die Typentabelle wurde aufgelöst. Die 990 Tabellenbytes stimmen direkt überein.

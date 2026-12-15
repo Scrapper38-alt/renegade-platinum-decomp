@@ -2,6 +2,20 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "battle_routine_inventory": {
+      "routines": 37,
+      "matching_routines": 37,
+      "routine_bytes": 5124,
+      "relocated_pointer_bytes": 12,
+      "normalized_matching_bytes": 5112,
+      "call_sites": 130,
+      "calls_to_inventory": 23,
+      "external_target_pairs": 32,
+      "external_bodies_verified": false,
+      "full_runtime_verified": false,
+      "rom_changed": false,
+      "tool": "tools/renegade/verify_battle_routine_inventory.py"
+    },
     "type_effectiveness": {
       "routines": 2,
       "matching_normalized_instruction_bytes": 708,

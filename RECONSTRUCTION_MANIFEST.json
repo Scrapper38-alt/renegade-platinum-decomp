@@ -2,6 +2,17 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "encounter_level_buffer": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "visited": 358,
+      "matched": 337,
+      "unmatched": 21,
+      "conflicts": 0,
+      "level_routine_code_bytes": 40,
+      "runtime_buffer_bytes": 404,
+      "scope": "Reached encounter call graph only. Unmatched targets are not traversed. Runtime buffer addresses are checked, not RAM contents.",
+      "tool": "tools/renegade/verify_encounter_call_graph.py --transitive"
+    },
     "gts_text_paths": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "scope": "GTS result screen level lookup and text drawing paths, normalized calls and checked tables. No network runtime validation.",

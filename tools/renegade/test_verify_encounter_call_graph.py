@@ -5,11 +5,30 @@ from unittest.mock import patch
 from verify_encounter_call_graph import (
     compare_data_literals, compare_division_library, compare_external_arm9, compare_rng_routine,
     compare_string_pointer_table, compare_transitive_arm9, compare_unown_tables, find_state_initializer,
-    verify_literal_state,
+    verify_level_scratch_table, verify_literal_state,
 )
 
 
 class EncounterCallGraphTest(unittest.TestCase):
+    def test_level_buffer_requires_matching_loads_and_adjacent_pointers(self):
+        images = []
+        for pointer in (0x02101000, 0x02102000):
+            code = bytearray(0x30)
+            struct.pack_into("<H", code, 0x0a, 0x4907)
+            struct.pack_into("<H", code, 0x10, 0x4a06)
+            struct.pack_into("<II", code, 0x28, pointer, pointer + 4)
+            images.append(code)
+        symbols = [(0x02000000, 0x30, "SpeciesData_GetLevelAt"),
+                   (0x02101000, 404, "monExpTable$123")]
+        def verify():
+            return verify_level_scratch_table((0x02000000, images[0]), (0x02075b9c, images[1]), symbols)
+        anchors, evidence = verify()
+        self.assertEqual(anchors[0x02101004][0], 0x02102004)
+        self.assertEqual(evidence["bytes"], 404)
+        struct.pack_into("<I", images[1], 0x2c, 0x02102008)
+        with self.assertRaises(ValueError):
+            verify()
+
     def test_arm_state_accessors_require_real_loads_and_shared_state(self):
         left, right = bytearray(32), bytearray(32)
         for offset in (0, 16):

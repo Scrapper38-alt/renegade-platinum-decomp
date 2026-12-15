@@ -13,7 +13,7 @@ from compare_startup_rng import rng_addresses
 from elf_code_compare import (
     elf_section_symbols, is_data_range, main_mapping_symbols, mapping_mode, normalize_mapped_calls,
 )
-from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_call_targets
+from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_call_targets, thumb_literal_load
 from verify_encounter_overlay import compare_overlay6
 
 
@@ -69,10 +69,41 @@ def compare_rng_routine(build_arm9, target_arm9, build_address, target_address):
         raise ValueError("LCRNG_Next instructions differ")
 
 
+def verify_level_scratch_table(build_arm9, target_arm9, symbols):
+    """Verify the level loop's two references to its runtime experience buffer."""
+    functions = [(a, s) for a, s, n in symbols if n == "SpeciesData_GetLevelAt"]
+    tables = [(a, s) for a, s, n in symbols if n.startswith("monExpTable$")]
+    if len(functions) != 1 or len(tables) != 1 or functions[0][1] != 0x30 or tables[0][1] != 404:
+        raise ValueError("Missing or ambiguous experience buffer")
+    address, size = functions[0]
+    table, table_size = tables[0]
+    bodies, pointers = [], []
+    for (base, image), start in ((build_arm9, address), (target_arm9, 0x02075b9c)):
+        offset = start - base
+        code = image[offset:offset + size]
+        if offset < 0 or len(code) != size:
+            raise ValueError("Level routine outside ARM9")
+        # Both PC-relative loads must address the two trailing literals.
+        for instruction, register, literal in ((0x0a, 1, 0x28), (0x10, 2, 0x2c)):
+            reg, value = thumb_literal_load(code, instruction)
+            if reg != register or value != struct.unpack_from("<I", code, literal)[0]:
+                raise ValueError("Unexpected level buffer load")
+        first, second = struct.unpack_from("<II", code, 0x28)
+        if first % 4 or second != first + 4 or not 0x02000000 <= first <= 0x02400000 - table_size:
+            raise ValueError("Invalid level buffer pointers")
+        pointers.append(first)
+        bodies.append(normalize_thumb_calls(code[:0x28]))
+    if pointers[0] != table or bodies[0] != bodies[1]:
+        raise ValueError("Level buffer routine differs")
+    return {pointers[0] + i: (pointers[1] + i, f"monExpTable+{i:#x}") for i in (0, 4)}, {
+        "build": hex(pointers[0]), "target": hex(pointers[1]), "bytes": table_size,
+        "routine_code_bytes": 0x28, "checked_pointer_offsets": [0, 4]}
+
+
 def verify_literal_state(build_arm9, target_arm9, symbols, mappings, state, state_size, accessors,
                          build_state_address=None):
     """Resolve a RAM object through independent accessors to the same literal."""
-    state_symbols = [(a, s) for a, s, n in symbols if n == state
+    state_symbols = [(a, s) for a, s, n in symbols if n == state and s == state_size
                      and (build_state_address is None or a == build_state_address)]
     if len(state_symbols) != 1 or state_symbols[0][1] != state_size or len(accessors) < 2:
         raise ValueError("Missing or ambiguous state or accessors")
@@ -235,7 +266,7 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
     commands, command_evidence = verify_literal_state(
         build_arm9, target_arm9, symbols, mappings, "sFreeList", 4,
         (("SND_PushCommand", 0x020c584c, 52),
-         ("SND_GetCurrentCommandTag", 0x020c5aac, 40)), 0x021ccd20)
+         ("SND_GetCurrentCommandTag", 0x020c5aac, 40)))
     anchors = {build_rng["rng"]: (target_rng["rng"], "sLCRNGState"),
                build_rng["rng"] - 4: (target_rng["rng"] - 4, "LCRNG state base")}
     # Field addresses retain their offsets within the independently located objects.
@@ -541,6 +572,11 @@ def verify(build_path, target_path, elf, obj, nm, transitive=False):
     mappings = main_mapping_symbols(elf)
     state_anchors, state_evidence = verified_state_anchors(
         build_arm9, target_arm9, symbols, rng_address, other_rng_address, mappings)
+    level_anchors, level_evidence = verify_level_scratch_table(build_arm9, target_arm9, symbols)
+    if state_anchors.keys() & level_anchors.keys():
+        raise ValueError("Conflicting experience buffer anchors")
+    state_anchors.update(level_anchors)
+    state_evidence["experience_buffer"] = level_evidence
     data_symbols = [(a, s, n) for a, s, n in text_symbols(nm, elf, clear_thumb=False)
                     if s >= 4 and is_data_range(mappings, a, s)]
     mapped_external, nested = compare_mapped_external_arm9(

@@ -1,3 +1,9 @@
+## Erfahrungstabelle bei der Levelberechnung (2026-12-15)
+
+Der Begegnungsprüfer erkennt jetzt den Laufzeitpuffer von `SpeciesData_GetLevelAt`. Die **40/40 Befehlsbytes (100 %)** stimmen nach Normalisierung der Aufrufe überein. Beide Ladevorgänge verweisen in jeder ROM auf den Anfang desselben 404-Byte-Puffers und auf dessen zweites Wort. Der Puffer ist Laufzeitspeicher und wird hier nicht als initialisierter ROM-Inhalt verglichen.
+
+Der aktuelle transitive Lauf untersuchte 358 Zielpaare und ordnete 337 Funktionskörper zu. 21 bleiben offen, es gab keine widersprüchlichen Zielzuordnungen. Die Quote von 94,13 % gilt für diesen erreichten Graphen. Ungeklärte Ziele werden nicht weiter verfolgt. 13 Werkzeugtests bestanden. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Spielrekonstruktion ist daraus nicht ableitbar.
+
 ## GTS-Anzeige und Levelauswahl (2026-12-15)
 
 Der Overlay-Prüfer folgt den Aufrufen der geänderten GTS-Ergebnisanzeige bis zur Levelsuche sowie zur Anzeige von Level, Art und Geschlecht. **278/278 geprüfte Codebytes (100 %)** stimmen nach Normalisierung der Aufrufadressen überein. Die drei Level- und Geschlechtstabellen stimmen über **216/216 Bytes (100 %)** überein. Die Aufrufziele der Levelanzeige und der beiden weiteren Textpfade werden geprüft. Der Prüfer erwartet jetzt auch den wiederhergestellten vollständigen Gehorsamspfad. Der ROM-Build blieb unverändert. Eine vollständige GTS- oder Netzwerkprüfung ist damit nicht erfolgt. Eine Gesamtquote für die Spielrekonstruktion lässt sich daraus nicht ableiten.

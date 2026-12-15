@@ -1,10 +1,11 @@
 {
+  "encountersArchive": "encounters_turnback_cave_pillar_room",
   "areaData": "area_data_056",
   "mapGroup": "TurnbackCave_RandomRoom3",
   "locationName": "LocationNames_Text_TurnbackCave",
   "textBank": "TEXT_BANK_JUBILIFE_CITY",
   "popupStyle": "MAP_LABEL_WINDOW_CAVE",
-  "weather": "OVERWORLD_WEATHER_FOG",
+  "weather": "OVERWORLD_WEATHER_27",
   "cameraType": "CAMERA_TYPE_DEFAULT",
   "battleBackground": "BACKGROUND_CAVE_3",
   "mapType": "MAP_TYPE_CAVE",

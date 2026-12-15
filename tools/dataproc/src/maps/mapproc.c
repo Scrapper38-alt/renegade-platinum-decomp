@@ -728,7 +728,17 @@ static void ProcHeader(Entry *entry, bool hasEncounters, bool hasScripts, bool h
     bool overrideNoEncounters = dp_bool(dp_try(root, ".overrideNoEncounters"));
 
     char *encounters = NULL;
-    if (hasEncounters && !overrideNoEncounters) encounters = String_Format("encounters_%s", entry->stem);
+    dp_node encounterArchive = dp_try(root, ".encountersArchive");
+    if (!overrideNoEncounters && !dp_missing(encounterArchive)) {
+        const char *name = dp_string(encounterArchive);
+        if (name == NULL || strncmp(name, "encounters_", 11) != 0) {
+            dp_error(encounterArchive, "encounter archive must be an encounters_ symbol");
+        } else {
+            encounters = String_Dupe(name);
+        }
+    } else if (hasEncounters && !overrideNoEncounters) {
+        encounters = String_Format("encounters_%s", entry->stem);
+    }
 
     TextFile_Printf(F_HEADERS_H,
         "    [%s] = {\n"

@@ -22,7 +22,7 @@
             "movement_type": "MOVEMENT_TYPE_WANDER_WEST_AND_EAST",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_UNK_0x0A2B",
-            "script": "VictoryRoad2F_MoltresPortal",
+            "script": 6,
             "initial_dir": "DIR_NORTH",
             "data": [],
             "movement_range_x": 0,

@@ -57,7 +57,7 @@
             "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "0",
-            "script": "MtCoronetOutsideNorth_Healer",
+            "script": 3,
             "initial_dir": "DIR_SOUTH",
             "data": [],
             "movement_range_x": 2,
@@ -72,7 +72,7 @@
             "movement_type": "MOVEMENT_TYPE_WANDER_WEST_AND_EAST",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_UNK_0x0A29",
-            "script": "MtCoronetOutsideNorth_ArticunoPortal",
+            "script": 5,
             "initial_dir": "DIR_NORTH",
             "data": [],
             "movement_range_x": 0,
@@ -107,7 +107,7 @@
     ],
     "coord_events": [
         {
-            "script": "MtCoronetOutsideNorth_InitializeAtPortal",
+            "script": 4,
             "x": 49,
             "z": 36,
             "width": 1,

@@ -34,16 +34,16 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "57f04209fe110037c7bd3494eafda731398cf4f2",
+      "sha1": "6ecaf44ba11d3edf778e5c2bb3c0a06c4d58cb1d",
       "build": "Full ROM build succeeded using the Metrowerks SDK under QEMU."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
-    "status": "changed_narc_payloads_exact; full_rom_build_success_with_qemu; runtime_and_save_validation_pending",
-    "source": "Resource index, trainer tables, text generation and Route 224 event correction",
+    "status": "changed_narc_and_map_headers_exact; runtime_and_save_validation_pending",
+    "source": "Map header and shared script archive correction",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full ROM build succeeded under QEMU. All comparable changed NARC payloads match.",
+    "build_result": "Full ROM build succeeded under QEMU. All 596 map headers match.",
     "latest_measured_payload_identity": {
       "matched_members": 6492,
       "comparable_members": 6492,
@@ -59,8 +59,8 @@
       ".toolchain/tmp/narc-coverage-resources.json",
       ".toolchain/tmp/target-vs-current-resources.json"
     ],
-    "last_successful_full_rom_sha1": "57f04209fe110037c7bd3494eafda731398cf4f2",
-    "full_rom_sha1_current_source": "57f04209fe110037c7bd3494eafda731398cf4f2",
+    "last_successful_full_rom_sha1": "6ecaf44ba11d3edf778e5c2bb3c0a06c4d58cb1d",
+    "full_rom_sha1_current_source": "6ecaf44ba11d3edf778e5c2bb3c0a06c4d58cb1d",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -6152,5 +6152,16 @@
       "Three extra script archive members and map header differences require investigation",
       "Other ROM differences and runtime validation remain open"
     ]
+  },
+  "latest_map_header_batch": {
+    "date": "2026-12-15",
+    "map_headers_matched": 596,
+    "map_headers_compared": 596,
+    "script_archive_members_matched": 1124,
+    "event_archive_members_matched": 534,
+    "full_rom_sha1": "6ecaf44ba11d3edf778e5c2bb3c0a06c4d58cb1d",
+    "full_rom_build": true,
+    "audit": ".toolchain/tmp/map-headers-final.json",
+    "runtime_tested": false
   }
 }

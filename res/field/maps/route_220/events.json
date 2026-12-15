@@ -188,7 +188,7 @@
             "movement_type": "MOVEMENT_TYPE_WANDER_WEST_AND_EAST",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_UNK_0x0A33",
-            "script": "Route220_LugiaPortal",
+            "script": 7,
             "initial_dir": "DIR_NORTH",
             "data": [],
             "movement_range_x": 0,

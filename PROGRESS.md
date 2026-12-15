@@ -2365,3 +2365,9 @@ Die Pokédex-Typindizes verwenden für 49 geänderte Arten die ursprünglichen I
 Der Vollbuild unter QEMU gelang mit SHA-1 `57f04209fe110037c7bd3494eafda731398cf4f2`. Der Audit misst **6.492/6.492 vergleichbare geänderte NARC-Payloads (100,00 %)** und **215/215 geänderte Scripts (100,00 %)**. 32 ungültige Zielindizes sind ausgeschlossen. Dies sind begrenzte Payload-Vergleiche. Die ROM enthält weiterhin Abweichungen, darunter ARM9, Overlays, Header und drei zusätzliche Scriptmember. Laufzeit und Save-Kompatibilität wurden noch nicht geprüft.
 
 Audits liegen unter `.toolchain/tmp/script-audit-resources.json`, `.toolchain/tmp/narc-coverage-resources.json` und `.toolchain/tmp/target-vs-current-resources.json`.
+
+## Kartenheader und gemeinsame Skripte (2026-12-15)
+
+Die Kartenheader übernehmen jetzt die Referenzwerte für Wetter, Musik, Textbanken und gemeinsam genutzte Begegnungstabellen. Drei Karten verwenden wieder das gemeinsame Skriptarchiv `everywhere`. Alle **1.124 Skriptmember** und **534 Kartenevent-Member** stimmen bytegenau überein.
+
+Der Vollbuild unter QEMU gelang mit SHA-1 `6ecaf44ba11d3edf778e5c2bb3c0a06c4d58cb1d`. Der neue ARM9-Headervergleich bestätigt **596/596 Kartenheader (100,00 %)**. Die geänderten vergleichbaren NARC-Payloads liegen weiterhin bei **6.492/6.492 (100,00 %)**. Die 32 ungültigen Zielindizes sind ausgeschlossen. Engine, Overlays, Laufzeit und Save-Kompatibilität bleiben offen. Auditwerkzeug `tools/renegade/audit_map_headers.py`, Bericht `.toolchain/tmp/map-headers-final.json`.

@@ -6374,5 +6374,22 @@
     "compared_text_regions": 14,
     "uncontrolled_rng_cause_verified": false,
     "rom_changed": false
+  },
+  "latest_twinleaf_save_test": {
+    "date": "2026-12-15",
+    "build_story_milestones": [
+      "Sandgem laboratory",
+      "Poké Radar and Repel",
+      "Twinleaf journal"
+    ],
+    "bidirectional_save_loaded": true,
+    "valid_crc_blocks_per_save": 3,
+    "national_dex_seen": 5,
+    "national_dex_obtained": 1,
+    "reverse_equal_late_frames": 3,
+    "reverse_compared_late_frames": 3,
+    "build_save_sha256": "f63bf8afdcf10743edb740c64c2409c19ab4c2d745188fcc626f66e18a07fbb6",
+    "reference_resave_sha256": "53cc05e595e931364fc11429b3093604ec6b74eb2d634bf5d04e2d1a570529dc",
+    "rom_changed": false
   }
 }

@@ -25,6 +25,24 @@ def normalize_thumb_calls(code):
     return bytes(result)
 
 
+def thumb_call_targets(code, base):
+    """Return instruction offsets and destinations for Thumb BL/BLX."""
+    pos = 0
+    while pos + 4 <= len(code):
+        first, second = struct.unpack_from("<HH", code, pos)
+        if first & 0xF800 == 0xF000 and second & 0xF800 in (0xF800, 0xE800):
+            delta = ((first & 0x7FF) << 12) | ((second & 0x7FF) << 1)
+            if delta & 0x400000:
+                delta -= 0x800000
+            destination = base + pos + 4 + delta
+            if second & 0xF800 == 0xE800:
+                destination &= ~3
+            yield pos, destination
+            pos += 4
+        else:
+            pos += 2
+
+
 def normalize_arm_calls(code):
     """Mask ARM BL displacements, retaining the condition and link bits."""
     if len(code) % 4:
@@ -80,11 +98,14 @@ def main():
     _, target_arm9 = arm9_image(args.target)
     symbols = subprocess.check_output([args.nm, "-S", "-a", str(args.elf)], text=True)
 
-    def function(overlay, name):
+    def symbol(name):
         match = re.search(r"^([0-9a-fA-F]+)\s+([0-9a-fA-F]+)\s+\w\s+" + name + r"$", symbols, re.M)
         if not match:
             raise ValueError(f"Missing ELF symbol {name}")
-        address, size = int(match[1], 16), int(match[2], 16)
+        return int(match[1], 16) & ~1, int(match[2], 16)
+
+    def function(overlay, name):
+        address, size = symbol(name)
         if overlay is None:
             base, data = arm9_base, arm9
         else:
@@ -180,6 +201,20 @@ def main():
             len(code) == size and len(reference) == size
             and normalize_thumb_calls(code) == normalize_thumb_calls(reference)
         )
+    known_destinations = {symbol(name)[0]: target[6][0] + offset
+                          for name, (offset, _) in encounter_routines.items()}
+    checked_edges = 0
+    edges_match = True
+    for name, (offset, size) in encounter_routines.items():
+        code = function(6, name)
+        reference = target[6][3][offset:offset + size]
+        rebuilt_calls = dict(thumb_call_targets(code, symbol(name)[0]))
+        reference_calls = dict(thumb_call_targets(reference, target[6][0] + offset))
+        for position, destination in rebuilt_calls.items():
+            if destination in known_destinations:
+                checked_edges += 1
+                edges_match &= reference_calls.get(position) == known_destinations[destination]
+    checks["encounter_calls_between_known_routines"] = checked_edges >= 3 and edges_match
     report = {"checks": checks, "passed": sum(checks.values()), "total": len(checks),
               "note": "Selected patch sites only. Instruction encodings and target offsets are specific to this build architecture and US reference."}
     encoded = json.dumps(report, indent=2) + "\n"

@@ -6340,12 +6340,14 @@
   },
   "latest_encounter_engine_audit": {
     "date": "2026-12-15",
-    "selected_checks_passed": 24,
-    "selected_checks_total": 24,
+    "selected_checks_passed": 25,
+    "selected_checks_total": 25,
     "encounter_routines_normalized_equal": 6,
     "normalized_call_targets_verified": false,
     "random_encounter_runtime_divergence_resolved": false,
-    "report": ".toolchain/tmp/engine-encounters.json",
-    "rom_changed": false
+    "report": ".toolchain/tmp/engine-encounter-call-edges.json",
+    "rom_changed": false,
+    "known_internal_call_targets_verified": true,
+    "other_call_targets_verified": false
   }
 }

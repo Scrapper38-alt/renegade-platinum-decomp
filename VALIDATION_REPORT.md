@@ -1781,3 +1781,7 @@ Beim Vergleich mit der Referenz erreichten beide Versionen die See-Handlung und 
 ## Begegnungsroutinen im Engine-Audit (2026-12-15)
 
 Sechs vollständige Thumb-Routinen für die Auslösung und Erzeugung wilder Begegnungen stimmen mit der Referenz nach Normalisierung relativer Aufrufadressen überein. Dazu gehören die Prüfung der Begegnungsrate, die Auswahlroutine und die Initialisierung der Feldparameter. Der Engine-Audit besteht **24/24 ausgewählte Kontrollen (100 %)**. Die Ziele der normalisierten Aufrufe sind noch nicht verifiziert. Die unterschiedlichen Zufallsbegegnungen im Laufzeittest bleiben deshalb offen. Der ROM-Build ist unverändert. Bericht `.toolchain/tmp/engine-encounters.json`.
+
+## Direkte Aufrufe der Begegnungsroutinen (2026-12-15)
+
+Der Audit dekodiert Thumb-BL/BLX-Ziele und prüft zusätzlich die direkten Aufrufe zwischen den sechs bereits zugeordneten Begegnungsroutinen. Die drei gefundenen Zielzuordnungen stimmen überein. **25/25 ausgewählte Kontrollen (100 %)** bestehen, ebenso 10/10 Werkzeugtests. Weitere externe Aufrufziele bleiben ungeprüft. Der ROM-Build blieb unverändert. Bericht `.toolchain/tmp/engine-encounter-call-edges.json`.

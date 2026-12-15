@@ -99,7 +99,16 @@
       "total_categories": 9,
       "different_save_bytes": 8,
       "whole_save_equal": false,
-      "scope": "One prepared Feebas to Milotic evolution. Cause of eight differing save bytes remains unconfirmed."
+      "scope": "One prepared Feebas to Milotic evolution. Cause of eight differing save bytes remains unconfirmed.",
+      "same_build_repeat": {
+        "different_bytes": 7,
+        "overlap_with_reference_differences": 7,
+        "rtc_minute_second_offsets": [
+          "0x40028",
+          "0x4002C"
+        ],
+        "remaining_differences_fully_explained": false
+      }
     }
   },
   "language": "English",

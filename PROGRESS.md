@@ -2857,3 +2857,9 @@ Der Skriptvergleich verfolgt lokale Sprünge und bekannte Itemvariablen bis zur 
 Ein vorbereiteter Barschwa-Spielstand auf Level 19 wurde in beiden ROMs mit der Prismenschuppe entwickelt. Beide Ergebnisse enthalten Milotic, die Schuppe wurde verbraucht und Milotic im Pokédex registriert. **9/9 gespeicherte Kategorien (100 %)** stimmen überein. Die vollständigen SRAM-Dateien unterscheiden sich an acht Byte. Die Ursache dieser acht Byte wurde nicht abschließend bestimmt.
 
 `make_prism_scale_fixture.py quelle.sav test.sav eingaben.json` erzeugt eine Testkopie. Mit `--prepared` kann eine bereits für den Feuerstein-Test vorbereitete Evoli-Datei als Quelle dienen. Das Werkzeug setzt Level und Erfahrung passend zur erratischen Wachstumstabelle. Die Eingaben wurden mit 24.000 Frames ausgeführt. Bei früheren Versuchen blieb die Entwicklung wegen zusätzlicher Lernabfragen im Menü oder der Spielstand war noch nicht geschrieben. `verify_prism_scale_saves.py test.sav build.sav referenz.sav` prüft die gespeicherten Ergebnisse. Die ROM blieb unverändert. Eine Gesamtquote ist weiterhin unbekannt.
+
+## Wiederholung des Prismenschuppen-Vergleichs
+
+Ein zweiter Lauf desselben Builds mit Standard-Emulatoruhr unterschied sich vom ersten Lauf an sieben Byte. Diese sieben Positionen liegen auch unter den acht zuvor gefundenen Unterschieden zur Referenz. Die ersten beiden Positionen bei `0x40028` und `0x4002C` gehören laut `SystemData` und `GameTime` zur RTC-Minute und -Sekunde. Die übrigen Positionen sind noch nicht vollständig erklärt. Die zusätzliche Position `0x42B0A` änderte sich in dieser Wiederholung nicht.
+
+Der Versuch mit fest eingestellter Emulatoruhr erreichte mit derselben Eingabefolge in beiden ROMs keinen neuen Spielstand. Er liefert daher keinen Nachweis für byteidentische Spielstände. Der erfolgreiche Test mit Standarduhr bleibt bei **9/9 Kategorien (100 %)**. Die Gesamtquote bleibt unbekannt.

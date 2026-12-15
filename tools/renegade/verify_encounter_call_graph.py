@@ -69,6 +69,64 @@ def compare_rng_routine(build_arm9, target_arm9, build_address, target_address):
         raise ValueError("LCRNG_Next instructions differ")
 
 
+def verify_literal_state(build_arm9, target_arm9, symbols, mappings, state, state_size, accessors,
+                         build_state_address=None):
+    """Resolve a RAM object through independent accessors to the same literal."""
+    state_symbols = [(a, s) for a, s, n in symbols if n == state
+                     and (build_state_address is None or a == build_state_address)]
+    if len(state_symbols) != 1 or state_symbols[0][1] != state_size or len(accessors) < 2:
+        raise ValueError("Missing or ambiguous state or accessors")
+    state_address = state_symbols[0][0]
+    target_state = None
+    evidence = []
+    for name, target_address, literal_offset in accessors:
+        functions = [(a, s) for a, s, n in symbols if n == name]
+        if len(functions) != 1:
+            raise ValueError(f"Missing or ambiguous accessor {name}")
+        address, size = functions[0]
+        bodies = []
+        for (base, image), start in ((build_arm9, address), (target_arm9, target_address)):
+            offset = start - base
+            code = image[offset:offset + size]
+            if offset < 0 or len(code) != size or literal_offset + 4 > size:
+                raise ValueError(f"Invalid accessor range: {name}")
+            bodies.append(code)
+        left, right = bodies
+        if not is_data_range(mappings, address + literal_offset, 4):
+            raise ValueError(f"Accessor literal is not data: {name}")
+        # Decode PC-relative loads in the instruction mode given by the ELF.
+        loads = []
+        for i in range(0, literal_offset - 1, 2):
+            mode = mapping_mode(mappings, address + i)
+            half = struct.unpack_from("<H", left, i)[0]
+            if mode == "t" and half & 0xf800 == 0x4800:
+                if ((address + i + 4) & ~3) + (half & 255) * 4 == address + literal_offset:
+                    loads.append(i)
+            elif mode == "a" and (address + i) % 4 == 0 and i + 4 <= literal_offset:
+                word = struct.unpack_from("<I", left, i)[0]
+                if word & 0x0f7f0000 != 0x051f0000:
+                    continue
+                delta = word & 0xfff
+                if address + i + 8 + (delta if word & (1 << 23) else -delta) == address + literal_offset:
+                    loads.append(i)
+        if not loads:
+            raise ValueError(f"Accessor does not load its literal: {name}")
+        p = struct.unpack_from("<I", left, literal_offset)[0]
+        q = struct.unpack_from("<I", right, literal_offset)[0]
+        if p != state_address or not 0x02000000 <= q <= 0x02400000 - state_size or q % 4:
+            raise ValueError(f"Unexpected state pointer: {name}")
+        if target_state is not None and q != target_state:
+            raise ValueError("Accessors disagree on target state")
+        target_state = q
+        a, b = bytearray(left), bytearray(right)
+        a[literal_offset:literal_offset + 4] = b[literal_offset:literal_offset + 4] = bytes(4)
+        if a != b:
+            raise ValueError(f"Accessor instructions differ: {name}")
+        evidence.append({"name": name, "build": hex(address), "target": hex(target_address),
+                         "bytes": size, "literal_offset": literal_offset})
+    return (state_address, target_state), evidence
+
+
 def find_state_initializer(build_arm9, target_arm9, symbols, mappings, initializer, state, state_size):
     """Locate an initializer and verify its references to one relocated state object."""
     init = [(a, s) for a, s, n in symbols if n == initializer]
@@ -150,16 +208,50 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
         build_arm9, target_arm9, symbols, mappings, "Heap_InitSystem", "sHeapInfo", 28)
     rtc, rtc_evidence = find_state_initializer(
         build_arm9, target_arm9, symbols, mappings, "InitRTC", "sRTCState", 72)
+    unknown, unknown_evidence = find_state_initializer(
+        build_arm9, target_arm9, symbols, mappings, "VarsFlags_GetFlagChunk", "sUnknownFlags", 8)
+    # This accessor loads the unknown-flags array from its literal pool.
+    # Its assertion calls must also resolve to the same ARM9 target.
+    for (image_base, image), key in ((build_arm9, "build_initializer"),
+                                    (target_arm9, "target_initializer")):
+        address = int(unknown_evidence[key], 16)
+        code = image[address - image_base:address - image_base + 72]
+        if code[62:64] != bytes.fromhex("0148"):
+            raise ValueError("Unexpected unknown-flags literal load")
+        _, calls = normalize_mapped_calls(code, address, int(unknown_evidence["build_initializer"], 16), mappings)
+        if key == "build_initializer":
+            build_calls = calls
+        elif calls != build_calls:
+            raise ValueError("Unknown-flags accessor call targets differ")
+    unknown_evidence["reference_kind"] = "accessor"
+    sound, sound_evidence = verify_literal_state(
+        build_arm9, target_arm9, symbols, mappings, "sCurrent", 4,
+        (("NNS_SndArcGetCurrent", 0x020b9afc, 12),
+         ("NNS_SndArcSetCurrent", 0x020b9ae4, 20)))
+    comm, comm_evidence = verify_literal_state(
+        build_arm9, target_arm9, symbols, mappings, "sCommMan", 4,
+        (("CommManager_IsInitialized", 0x02036780, 16),
+         ("CommManager_GetCommType", 0x0203895c, 20)))
+    commands, command_evidence = verify_literal_state(
+        build_arm9, target_arm9, symbols, mappings, "sFreeList", 4,
+        (("SND_PushCommand", 0x020c584c, 52),
+         ("SND_GetCurrentCommandTag", 0x020c5aac, 40)), 0x021ccd20)
     anchors = {build_rng["rng"]: (target_rng["rng"], "sLCRNGState"),
                build_rng["rng"] - 4: (target_rng["rng"] - 4, "LCRNG state base")}
     # Field addresses retain their offsets within the independently located objects.
     for address, other, size, name in ((system, other_system, named["gSystem"][0][1], "gSystem"),
                                        (heap[0], heap[1], 28, "sHeapInfo"),
-                                       (rtc[0], rtc[1], 72, "sRTCState")):
+                                       (rtc[0], rtc[1], 72, "sRTCState"),
+                                       (unknown[0], unknown[1], 8, "sUnknownFlags"),
+                                       (sound[0], sound[1], 4, "sCurrent"),
+                                       (comm[0], comm[1], 4, "sCommMan"),
+                                       (commands[0], commands[1], 4, "sFreeList")):
         for offset in range(size):
             label = name if offset == 0 else f"{name}+{offset:#x}"
             anchors[address + offset] = (other + offset, label)
-    return anchors, {"heap": heap_evidence, "rtc": rtc_evidence}
+    return anchors, {"heap": heap_evidence, "rtc": rtc_evidence, "unknown_flags": unknown_evidence,
+                     "sound_archive_current": sound_evidence, "communication": comm_evidence,
+                     "sound_command_list": command_evidence}
 
 
 def compare_external_arm9(build_arm9, target_arm9, symbols, external):

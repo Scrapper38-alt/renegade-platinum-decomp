@@ -3021,3 +3021,10 @@ Die Eingaben in `make_sandgem_inputs.py` starten mit dem jeweils eigenen Spielst
 Der optionale Schalter `--auto-escape-wild` pausiert die geplanten Feldtasten und bedient das Kampfmenü anhand von Bildpunkten. Im Referenzversuch wurden 3 von 3 erkannten Begegnungen beendet. Bei 24.190 geplanten Frames waren dafür 27.977 tatsächliche Frames nötig. Die Referenz erreichte mit diesem Ablauf Dawn weiterhin nicht. Die Steuerung ist für den geprüften Feldabschnitt vorgesehen und erkennt Trainerkämpfe nicht zuverlässig. Die Fluchtsteuerung verändert keine RAM-Werte.
 
 Die ROM blieb unverändert. **113 von 115 Werkzeugtests** bestanden, 2 wurden übersprungen. Eine Gesamtquote der Rekonstruktion ist aus diesen Messungen nicht ableitbar.
+
+
+## Zustandsreferenzen im Begegnungs-Aufrufgraphen
+
+Die Prüfroutine ordnet zusätzlich den unbekannten Flag-Bereich über `VarsFlags_GetFlagChunk` sowie drei Zustände der Sound- und Kommunikationsverwaltung über jeweils zwei unabhängige Zugriffe zu. Bei diesen Zugriffen werden die PC-relativen Ladebefehle, die vollständigen Instruktionen und die übereinstimmenden Zieladressen des jeweiligen Zustands geprüft.
+
+Im selben transitiven ARM9-Aufrufgraphen sind jetzt **1.157/1.260 Zielpaare (91,83 %)** zugeordnet. 103 bleiben offen. Zuvor waren es 1.137. Diese Zahlen beschreiben den Aufrufgraphen, die ROM blieb unverändert. **117/117 Werkzeugtests** bestanden. Die Gesamtquote der Spielrekonstruktion lässt sich daraus nicht bestimmen.

@@ -341,8 +341,8 @@
     "encounter_transitive_arm9": {
       "tool": "tools/renegade/verify_encounter_call_graph.py --transitive",
       "visited_targets": 1260,
-      "matched_bodies": 1137,
-      "unmatched_targets": 123,
+      "matched_bodies": 1157,
+      "unmatched_targets": 103,
       "mapping_conflicts": [],
       "layers": [
         {
@@ -352,13 +352,13 @@
         },
         {
           "targets": 81,
-          "matched": 75,
-          "unmatched": 6
+          "matched": 76,
+          "unmatched": 5
         },
         {
           "targets": 135,
-          "matched": 130,
-          "unmatched": 5
+          "matched": 131,
+          "unmatched": 4
         },
         {
           "targets": 114,
@@ -372,8 +372,8 @@
         },
         {
           "targets": 145,
-          "matched": 115,
-          "unmatched": 30
+          "matched": 117,
+          "unmatched": 28
         },
         {
           "targets": 83,
@@ -387,33 +387,33 @@
         },
         {
           "targets": 90,
-          "matched": 89,
-          "unmatched": 1
+          "matched": 90,
+          "unmatched": 0
         },
         {
           "targets": 74,
-          "matched": 67,
-          "unmatched": 7
+          "matched": 69,
+          "unmatched": 5
         },
         {
           "targets": 84,
-          "matched": 69,
-          "unmatched": 15
+          "matched": 76,
+          "unmatched": 8
         },
         {
           "targets": 55,
-          "matched": 48,
-          "unmatched": 7
+          "matched": 51,
+          "unmatched": 4
         },
         {
           "targets": 33,
-          "matched": 30,
-          "unmatched": 3
+          "matched": 32,
+          "unmatched": 1
         },
         {
           "targets": 17,
-          "matched": 13,
-          "unmatched": 4
+          "matched": 14,
+          "unmatched": 3
         },
         {
           "targets": 33,
@@ -486,13 +486,6 @@
           ]
         },
         {
-          "build": "0x2036780",
-          "target": "0x2036780",
-          "symbols": [
-            "CommManager_IsInitialized"
-          ]
-        },
-        {
           "build": "0x2073e58",
           "target": "0x2073e18",
           "symbols": [
@@ -518,13 +511,6 @@
           "target": "0x2035d78",
           "symbols": [
             "CommSys_IsPlayerConnected"
-          ]
-        },
-        {
-          "build": "0x20508b0",
-          "target": "0x2050870",
-          "symbols": [
-            "VarsFlags_GetFlagChunk"
           ]
         },
         {
@@ -685,20 +671,6 @@
           "target": "0x2054f44",
           "symbols": [
             "TerrainCollisionManager_Init"
-          ]
-        },
-        {
-          "build": "0x20b97fc",
-          "target": "0x20b9b24",
-          "symbols": [
-            "NNS_SndArcGetSeqInfo"
-          ]
-        },
-        {
-          "build": "0x20b98c4",
-          "target": "0x20b9bec",
-          "symbols": [
-            "NNS_SndArcGetBankInfo"
           ]
         },
         {
@@ -924,13 +896,6 @@
           "symbols": []
         },
         {
-          "build": "0x20c5524",
-          "target": "0x20c584c",
-          "symbols": [
-            "SND_PushCommand"
-          ]
-        },
-        {
           "build": "0x206b4e4",
           "target": "0x206b4a4",
           "symbols": [
@@ -963,27 +928,6 @@
           "target": "0x20c5884",
           "symbols": [
             "SND_FlushCommand"
-          ]
-        },
-        {
-          "build": "0x20c5784",
-          "target": "0x20c5aac",
-          "symbols": [
-            "SND_GetCurrentCommandTag"
-          ]
-        },
-        {
-          "build": "0x20c5940",
-          "target": "0x20c5c68",
-          "symbols": [
-            "AllocCommand"
-          ]
-        },
-        {
-          "build": "0x203895c",
-          "target": "0x203895c",
-          "symbols": [
-            "CommManager_GetCommType"
           ]
         },
         {
@@ -1022,52 +966,10 @@
           ]
         },
         {
-          "build": "0x20b9928",
-          "target": "0x20b9c50",
-          "symbols": [
-            "NNS_SndArcGetWaveArcInfo"
-          ]
-        },
-        {
-          "build": "0x20b99f0",
-          "target": "0x20b9d18",
-          "symbols": [
-            "NNS_SndArcGetGroupInfo"
-          ]
-        },
-        {
-          "build": "0x20b9b44",
-          "target": "0x20b9e6c",
-          "symbols": [
-            "NNS_SndArcGetFileAddress"
-          ]
-        },
-        {
           "build": "0x20ba5dc",
           "target": "0x20ba904",
           "symbols": [
             "LoadWaveArcTable"
-          ]
-        },
-        {
-          "build": "0x20c57b0",
-          "target": "0x20c5ad8",
-          "symbols": [
-            "SND_IsFinishedCommandTag"
-          ]
-        },
-        {
-          "build": "0x20c5800",
-          "target": "0x20c5b28",
-          "symbols": [
-            "SND_CountFreeCommand"
-          ]
-        },
-        {
-          "build": "0x20c583c",
-          "target": "0x20c5b64",
-          "symbols": [
-            "SND_CountReservedCommand"
           ]
         },
         {
@@ -1101,27 +1003,6 @@
           ]
         },
         {
-          "build": "0x20b97d4",
-          "target": "0x20b9afc",
-          "symbols": [
-            "NNS_SndArcGetCurrent"
-          ]
-        },
-        {
-          "build": "0x20b9860",
-          "target": "0x20b9b88",
-          "symbols": [
-            "NNS_SndArcGetSeqArcInfo"
-          ]
-        },
-        {
-          "build": "0x20b9b6c",
-          "target": "0x20b9e94",
-          "symbols": [
-            "NNS_SndArcSetFileAddress"
-          ]
-        },
-        {
           "build": "0x20c5290",
           "target": "0x20c55b8",
           "symbols": [
@@ -1133,20 +1014,6 @@
           "target": "0x20c55cc",
           "symbols": [
             "SNDi_UnlockMutex"
-          ]
-        },
-        {
-          "build": "0x20b9a54",
-          "target": "0x20b9d7c",
-          "symbols": [
-            "NNS_SndArcGetFileSize"
-          ]
-        },
-        {
-          "build": "0x20b9a7c",
-          "target": "0x20b9da4",
-          "symbols": [
-            "NNS_SndArcReadFile"
           ]
         },
         {
@@ -1175,13 +1042,6 @@
           "target": "0x206741c",
           "symbols": [
             "sub_0206741C"
-          ]
-        },
-        {
-          "build": "0x20b97bc",
-          "target": "0x20b9ae4",
-          "symbols": [
-            "NNS_SndArcSetCurrent"
           ]
         },
         {
@@ -1297,7 +1157,91 @@
           ]
         }
       ],
-      "scope": "Only matched ARM9 bodies contribute further calls. Unmatched and conflicting targets are not followed. Call-target consistency does not prove runtime behavior."
+      "scope": "Only matched ARM9 bodies contribute further calls. Unmatched and conflicting targets are not followed. Call-target consistency does not prove runtime behavior.",
+      "state_anchors": {
+        "heap": {
+          "initializer": "Heap_InitSystem",
+          "state": "sHeapInfo",
+          "initializer_bytes": 300,
+          "call_sites": 6,
+          "state_references": 1,
+          "build_initializer": "0x2017e74",
+          "target_initializer": "0x2017e74",
+          "build_state": "0x21bf7d0",
+          "target_state": "0x21bfaf0"
+        },
+        "rtc": {
+          "initializer": "InitRTC",
+          "state": "sRTCState",
+          "initializer_bytes": 56,
+          "call_sites": 2,
+          "state_references": 2,
+          "build_initializer": "0x201378c",
+          "target_initializer": "0x201378c",
+          "build_state": "0x21bf2a8",
+          "target_state": "0x21bf5c8"
+        },
+        "unknown_flags": {
+          "initializer": "VarsFlags_GetFlagChunk",
+          "state": "sUnknownFlags",
+          "initializer_bytes": 72,
+          "call_sites": 2,
+          "state_references": 1,
+          "build_initializer": "0x20508b0",
+          "target_initializer": "0x2050870",
+          "build_state": "0x21c04d4",
+          "target_state": "0x21c07f4",
+          "reference_kind": "accessor"
+        },
+        "sound_archive_current": [
+          {
+            "name": "NNS_SndArcGetCurrent",
+            "build": "0x20b97d4",
+            "target": "0x20b9afc",
+            "bytes": 16,
+            "literal_offset": 12
+          },
+          {
+            "name": "NNS_SndArcSetCurrent",
+            "build": "0x20b97bc",
+            "target": "0x20b9ae4",
+            "bytes": 24,
+            "literal_offset": 20
+          }
+        ],
+        "communication": [
+          {
+            "name": "CommManager_IsInitialized",
+            "build": "0x2036780",
+            "target": "0x2036780",
+            "bytes": 20,
+            "literal_offset": 16
+          },
+          {
+            "name": "CommManager_GetCommType",
+            "build": "0x203895c",
+            "target": "0x203895c",
+            "bytes": 24,
+            "literal_offset": 20
+          }
+        ],
+        "sound_command_list": [
+          {
+            "name": "SND_PushCommand",
+            "build": "0x20c5524",
+            "target": "0x20c584c",
+            "bytes": 56,
+            "literal_offset": 52
+          },
+          {
+            "name": "SND_GetCurrentCommandTag",
+            "build": "0x20c5784",
+            "target": "0x20c5aac",
+            "bytes": 44,
+            "literal_offset": 40
+          }
+        ]
+      }
     },
     "encounter_call_graph": {
       "root_functions": 6,

@@ -2,7 +2,7 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
-    "build_sha1": "1bc6cbdf15ff6f8f57e705ecead704fb60c26657",
+    "build_sha1": "3480f858522fa8774544e4fdefefaea208c013aa",
     "coverage": {
       "valid_narc_members": {
         "matched": 53301,
@@ -9639,5 +9639,16 @@
     "tool": "tools/renegade/verify_arm9_changed_data.py",
     "full_runtime_retested": false,
     "initialization_call_pairs_consistent": 41
+  },
+  "latest_trainer_flag_fix": {
+    "date": "2026-12-15",
+    "build_sha1": "3480f858522fa8774544e4fdefefaea208c013aa",
+    "source": "src/script_manager.c",
+    "change": "Restored direct trainer flag indexing without an additional upper bound.",
+    "matching_routines": 3,
+    "compared_routines": 3,
+    "selected_engine_checks_passed": 58,
+    "selected_engine_checks_total": 58,
+    "full_runtime_retested": false
   }
 }

@@ -2011,3 +2011,10 @@ Die Referenz verwirft bei `OTID_NOT_SHINY` einen zufälligen Besitzer-ID-Wert nu
 Der ROM-Build lief erfolgreich durch. Der gezielte Thumb-Abgleich bestätigte in beiden ROMs die Schwelle 8 und den Rücksprung zu beiden RNG-Aufrufen. Der neue Build hat SHA-1 `1bc6cbdf15ff6f8f57e705ecead704fb60c26657`. Der gesamte Spielverlauf wurde für diese Änderung nicht erneut ausgeführt. Die bisherigen Laufzeitmessungen beziehen sich auf den vorherigen Build. Eine Gesamtquote von 99 % ist weiterhin nicht nachgewiesen.
 
 Der gezielte Nachvergleich der Pokémon-Erzeugungsroutine erfasst zusätzlich **41/41 Aufrufstellen (100 %)** mit konsistenter Zielzuordnung. Die RNG- und SetValue-Ziele wurden direkt gegen die Referenz geprüft. Das ist eine Aufrufprüfung, kein Nachweis aller Parameter oder des gesamten Spiels. Die ROM blieb für diesen Nachvergleich unverändert.
+
+
+## Trainer-Besiegt-Flags ohne zusätzliche ID-Grenze
+
+Die drei Skriptfunktionen prüfen, setzen und löschen jetzt wieder das Flag durch direkte Addition von `0x550` zur Trainer-ID. Die zuvor ergänzte obere ID-Grenze entfällt, da die Referenz diese Prüfung nicht ausführt.
+
+Der ROM-Build lief erfolgreich durch. **3/3 Routinen (100 %)** stimmen nach Aufrufnormalisierung einschließlich geprüfter Aufrufziele mit der Referenz überein. **58/58 ausgewählte Engine-Prüfungen** bestanden. Der neue Build hat SHA-1 `3480f858522fa8774544e4fdefefaea208c013aa`. Die bisherigen Laufzeittests wurden für diesen Build nicht wiederholt. Eine Gesamtquote von 99 % ist weiterhin nicht belegt.

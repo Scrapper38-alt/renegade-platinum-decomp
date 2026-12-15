@@ -365,15 +365,26 @@ def main():
             for index, name in enumerate(expected_tasks)
         )
     )
-    flag_lookup = function(None, "TrainerID_GetDefeatedFlag")
-    # Reference check, set and clear routines each add 0x550 to the trainer ID.
-    # The rebuilt helper applies the same addition after its bounds check.
-    checks["trainer_defeat_flag_id_base"] = (
-        all(target_arm9[offset + 10:offset + 16] == bytes.fromhex("552109016118")
-            for offset in (0x3f2a0, 0x3f2bc, 0x3f2d8))
-        and bytes.fromhex("552212018018") in flag_lookup
-        and flag_lookup[-4:] == struct.pack("<I", 1066)
-    )
+    # The reference adds 0x550 directly, including for IDs beyond the
+    # compiled trainer table. Check the complete routines and their callees.
+    flag_routines_match = True
+    for name, offset, flag_callee, reference_callee in (
+            ("Script_IsTrainerDefeated", 0x3f2a0, "VarsFlags_CheckFlag", 0x20507f0),
+            ("Script_SetTrainerDefeated", 0x3f2bc, "VarsFlags_SetFlag", 0x205081c),
+            ("Script_ClearTrainerDefeated", 0x3f2d8, "VarsFlags_ClearFlag", 0x2050844)):
+        address, size = symbol(name)
+        code = function(None, name)
+        reference = target_arm9[offset:offset + size]
+        calls = list(thumb_call_targets(code, address))
+        target_calls = list(thumb_call_targets(reference, target_arm9_base + offset))
+        flag_routines_match &= (
+            size == 26 and normalize_thumb_calls(code) == normalize_thumb_calls(reference)
+            and bytes.fromhex("552109016118") in code
+            and calls == [(6, symbol("SaveData_GetVarsFlags")[0] & ~1),
+                          (20, symbol(flag_callee)[0] & ~1)]
+            and target_calls == [(6, 0x20507e4), (20, reference_callee)]
+        )
+    checks["trainer_defeat_flag_id_base"] = flag_routines_match
     report = {"checks": checks, "passed": sum(checks.values()), "total": len(checks),
               "note": "Selected patch sites only. Instruction encodings and target offsets are specific to this build architecture and US reference."}
     encoded = json.dumps(report, indent=2) + "\n"

@@ -9,7 +9,6 @@
 #include "constants/fieldmap.h"
 #include "generated/bg_event_types.h"
 #include "generated/text_banks.h"
-#include "generated/trainers.h"
 
 #include "data/field/hidden_items.h"
 #include "field/field_system.h"
@@ -483,42 +482,19 @@ BOOL Script_IsTrainerDoubleBattle(u16 trainerID)
     return Trainer_LoadParam(trainerID, TRDATA_BATTLE_TYPE) != BATTLE_TYPE_SINGLES;
 }
 
-// The reference indexes trainer defeat flags directly by trainer ID, including
-// the additional Renegade records. Explicit story flags remain separate.
-static BOOL TrainerID_GetDefeatedFlag(u16 trainerID, u16 *flagID)
-{
-    if (trainerID >= MAX_TRAINERS) {
-        GF_ASSERT(FALSE);
-        return FALSE;
-    }
-
-    *flagID = TRAINER_DEFEATED_FLAGS_START + trainerID;
-    return TRUE;
-}
-
 BOOL Script_IsTrainerDefeated(FieldSystem *fieldSystem, u16 trainerID)
 {
-    u16 flagID;
-    if (!TrainerID_GetDefeatedFlag(trainerID, &flagID)) {
-        return FALSE;
-    }
-    return VarsFlags_CheckFlag(SaveData_GetVarsFlags(fieldSystem->saveData), flagID);
+    return VarsFlags_CheckFlag(SaveData_GetVarsFlags(fieldSystem->saveData), TRAINER_DEFEATED_FLAGS_START + trainerID);
 }
 
 void Script_SetTrainerDefeated(FieldSystem *fieldSystem, u16 trainerID)
 {
-    u16 flagID;
-    if (TrainerID_GetDefeatedFlag(trainerID, &flagID)) {
-        VarsFlags_SetFlag(SaveData_GetVarsFlags(fieldSystem->saveData), flagID);
-    }
+    VarsFlags_SetFlag(SaveData_GetVarsFlags(fieldSystem->saveData), TRAINER_DEFEATED_FLAGS_START + trainerID);
 }
 
 void Script_ClearTrainerDefeated(FieldSystem *fieldSystem, u16 trainerID)
 {
-    u16 flagID;
-    if (TrainerID_GetDefeatedFlag(trainerID, &flagID)) {
-        VarsFlags_ClearFlag(SaveData_GetVarsFlags(fieldSystem->saveData), flagID);
-    }
+    VarsFlags_ClearFlag(SaveData_GetVarsFlags(fieldSystem->saveData), TRAINER_DEFEATED_FLAGS_START + trainerID);
 }
 
 u16 Script_GetHiddenItemFlag(u16 scriptID)

@@ -34,16 +34,16 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "c42ee7a60cf4e480d00a782a84a69ad6d33b3faa",
-      "build": "Latest successful full build after Floaroma Meadow grunt battle flow reconstruction."
+      "sha1": "6e9669d5e0d5b13b85d46feae40a1431c70597d7",
+      "build": "Latest successful full build after Floaroma Meadow target-flow reconstruction."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
-    "status": "floaroma_meadow_grunt_flow_reconstructed; full_rom_build_success; runtime_and_save_validation_pending",
+    "status": "floaroma_meadow_target_flows_reconstructed; full_rom_build_success; runtime_and_save_validation_pending",
     "source": "res/field/maps/floaroma_meadow/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full build succeeds. The Floaroma Meadow event now uses the target single Grunt trainer battle (trainer ID 0x0129) and shared victory routine. Script member 277 remains 16 bytes longer than target and is not byte-identical. Runtime and save compatibility remain untested.",
+    "build_result": "Full build succeeds. The Floaroma Meadow event uses the target single Grunt trainer battle (ID 0x0129), a separate Honey Tree species-selection routine, and the target Grass Master reward/loss paths. Script member 277 is 1,408 bytes versus 1,424 target bytes and remains mismatched. Runtime and save compatibility remain untested.",
     "latest_measured_payload_identity": {
       "matched_members": 6452,
       "comparable_members": 6492,
@@ -55,12 +55,12 @@
       "note": "Scoped byte identity among comparable changed NARC payloads and changed script members; not overall implementation completion or whole-ROM identity. Floaroma Meadow member 277 remains mismatched."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-floaroma-grunt-flow.json",
-      ".toolchain/tmp/narc-coverage-floaroma-grunt-flow.json",
-      ".toolchain/tmp/current-vs-renegade-floaroma-grunt-flow.json"
+      ".toolchain/tmp/script-audit-floaroma-grassmaster.json",
+      ".toolchain/tmp/narc-coverage-floaroma-grassmaster.json",
+      ".toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json"
     ],
-    "last_successful_full_rom_sha1": "c42ee7a60cf4e480d00a782a84a69ad6d33b3faa",
-    "full_rom_sha1_current_source": "c42ee7a60cf4e480d00a782a84a69ad6d33b3faa",
+    "last_successful_full_rom_sha1": "6e9669d5e0d5b13b85d46feae40a1431c70597d7",
+    "full_rom_sha1_current_source": "6e9669d5e0d5b13b85d46feae40a1431c70597d7",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -5666,18 +5666,18 @@
     "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route209-exact.json"
   },
   "latest_floaroma_meadow_grunt_flow_batch": {
-    "name": "Align Floaroma Meadow grunt battle flow with target bytecode",
+    "name": "Reconstruct additional Floaroma Meadow target flows",
     "date": "2026-12-15",
     "source_file": "res/field/maps/floaroma_meadow/scripts.s",
     "script_archive_member": 277,
     "target_member_bytes": 1424,
-    "rebuilt_member_bytes": 1440,
-    "differing_bytes": 1126,
+    "rebuilt_member_bytes": 1408,
+    "differing_bytes": 1110,
     "member_payload_byte_identical": false,
     "target_entry_offsets_match": false,
-    "behavior": "Target starts one trainer battle with trainer ID 0x0129 and calls the shared defeated-grunts routine after victory. Native source now follows that control flow instead of running two separate grunt battles. Full block order remains to be reconstructed.",
+    "behavior": "Target starts one trainer battle with trainer ID 0x0129 and calls the shared defeated-grunts routine after victory. Honey Tree species selection is a separate return routine. Grass Master victory gives the Meadow Plate and jumps to the repeat dialogue; loss returns directly to the field. Full block order remains to be reconstructed.",
     "full_rom_build": true,
-    "full_rom_sha1": "c42ee7a60cf4e480d00a782a84a69ad6d33b3faa",
+    "full_rom_sha1": "6e9669d5e0d5b13b85d46feae40a1431c70597d7",
     "changed_narc_identity": {
       "comparable_members": 6492,
       "matched_members": 6452,
@@ -5699,8 +5699,8 @@
     },
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "script_audit": ".toolchain/tmp/script-audit-floaroma-grunt-flow.json",
-    "narc_audit": ".toolchain/tmp/narc-coverage-floaroma-grunt-flow.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-floaroma-grunt-flow.json"
+    "script_audit": ".toolchain/tmp/script-audit-floaroma-grassmaster.json",
+    "narc_audit": ".toolchain/tmp/narc-coverage-floaroma-grassmaster.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json"
   }
 }

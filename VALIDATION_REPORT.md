@@ -1514,9 +1514,9 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Audits: `.toolchain/tmp/script-audit-route209-exact.json`, `.toolchain/tmp/narc-coverage-route209-exact.json`, `.toolchain/tmp/current-vs-renegade-route209-exact.json`.
 
 
-## Floaroma Meadow grunt battle flow aligned (2026-12-15)
+## Floaroma Meadow target flows reconstructed further (2026-12-15)
 
-- The target bytecode starts one battle with trainer ID `0x0129` and calls `FloaromaMeadow_DefeatedGrunts` directly after victory. The native source previously started two separate battles; it now follows the target's single-battle flow.
-- Full US Rev 0 build succeeded (SHA-1 `c42ee7a60cf4e480d00a782a84a69ad6d33b3faa`). Member 277 is 1,440 bytes versus 1,424 target bytes and remains mismatched. Exact changed-script coverage remains **175/215 (81.40%)** and comparable changed-NARC identity remains **6,452/6,492 (99.38%)**. These measure complete byte matches within the compared members only.
+- The target bytecode starts one battle with trainer ID `0x0129` and calls `FloaromaMeadow_DefeatedGrunts` directly after victory. Honey Tree species selection is a separate return routine. Grass Master victory gives the Meadow Plate and jumps to the repeat dialogue; a loss returns directly to the field.
+- Full US Rev 0 build succeeded (SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`). Member 277 is 1,408 bytes versus 1,424 target bytes and remains mismatched. Exact changed-script coverage remains **175/215 (81.40%)** and comparable changed-NARC identity remains **6,452/6,492 (99.38%)**. These measure complete byte matches within the compared members only.
 - Whole ROM comparison remains 20 named paths and 304 FAT entries; runtime and save compatibility are untested. Honey Tree verification remains 20/20.
-- Evidence: `.toolchain/tmp/script-audit-floaroma-grunt-flow.json`, `.toolchain/tmp/narc-coverage-floaroma-grunt-flow.json`, and `.toolchain/tmp/current-vs-renegade-floaroma-grunt-flow.json`.
+- Evidence: `.toolchain/tmp/script-audit-floaroma-grassmaster.json`, `.toolchain/tmp/narc-coverage-floaroma-grassmaster.json`, and `.toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json`.

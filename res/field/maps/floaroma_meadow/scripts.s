@@ -289,26 +289,7 @@ RenegadeHoneyTree_floaroma_meadow:
     WaitButton
     CloseMessage
     WaitTime 30, VAR_RESULT
-    GetRandom VAR_RESULT, 10
-    SetVar VAR_0x8004, SPECIES_CHERUBI
-    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_floaroma_meadow_Battle
-    SetVar VAR_0x8004, SPECIES_CHERUBI
-    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_floaroma_meadow_Battle
-    SetVar VAR_0x8004, SPECIES_CHERUBI
-    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_floaroma_meadow_Battle
-    SetVar VAR_0x8004, SPECIES_SHROOMISH
-    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_floaroma_meadow_Battle
-    SetVar VAR_0x8004, SPECIES_SHROOMISH
-    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_floaroma_meadow_Battle
-    SetVar VAR_0x8004, SPECIES_EXEGGCUTE
-    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_floaroma_meadow_Battle
-    SetVar VAR_0x8004, SPECIES_EXEGGCUTE
-    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_floaroma_meadow_Battle
-    SetVar VAR_0x8004, SPECIES_SEEDOT
-    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_floaroma_meadow_Battle
-    SetVar VAR_0x8004, SPECIES_SEEDOT
-    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_floaroma_meadow_Battle
-    SetVar VAR_0x8004, SPECIES_TANGELA
+    Call RenegadeHoneyTree_floaroma_meadow_SelectSpecies
 RenegadeHoneyTree_floaroma_meadow_Battle:
     PlayCry VAR_0x8004
     WaitCry
@@ -318,6 +299,7 @@ RenegadeHoneyTree_floaroma_meadow_Battle:
     GoToIfEq VAR_RESULT, FALSE, RenegadeHoneyTree_floaroma_meadow_Blackout
     ReleaseAll
     End
+
 RenegadeHoneyTree_floaroma_meadow_NoHoney:
     Message FloaromaMeadow_Text_Imported_022
     WaitButton
@@ -325,6 +307,31 @@ RenegadeHoneyTree_floaroma_meadow_Cancel:
     CloseMessage
     ReleaseAll
     End
+
+RenegadeHoneyTree_floaroma_meadow_SelectSpecies:
+    GetRandom VAR_RESULT, 10
+    SetVar VAR_0x8004, SPECIES_CHERUBI
+    GoToIfEq VAR_RESULT, 0, RenegadeHoneyTree_floaroma_meadow_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_CHERUBI
+    GoToIfEq VAR_RESULT, 1, RenegadeHoneyTree_floaroma_meadow_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_CHERUBI
+    GoToIfEq VAR_RESULT, 2, RenegadeHoneyTree_floaroma_meadow_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_SHROOMISH
+    GoToIfEq VAR_RESULT, 3, RenegadeHoneyTree_floaroma_meadow_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_SHROOMISH
+    GoToIfEq VAR_RESULT, 4, RenegadeHoneyTree_floaroma_meadow_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_EXEGGCUTE
+    GoToIfEq VAR_RESULT, 5, RenegadeHoneyTree_floaroma_meadow_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_EXEGGCUTE
+    GoToIfEq VAR_RESULT, 6, RenegadeHoneyTree_floaroma_meadow_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_SEEDOT
+    GoToIfEq VAR_RESULT, 7, RenegadeHoneyTree_floaroma_meadow_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_SEEDOT
+    GoToIfEq VAR_RESULT, 8, RenegadeHoneyTree_floaroma_meadow_SpeciesSelected
+    SetVar VAR_0x8004, SPECIES_TANGELA
+RenegadeHoneyTree_floaroma_meadow_SpeciesSelected:
+    Return
+
 RenegadeHoneyTree_floaroma_meadow_Blackout:
     BlackOutFromBattle
     ReleaseAll
@@ -364,23 +371,11 @@ FloaromaMeadow_GrassMasterReady:
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, FloaromaMeadow_GrassMasterLost
     Message FloaromaMeadow_Text_Imported_027
-    WaitButton
     SetVar VAR_0x8004, ITEM_MEADOW_PLATE
     SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, FloaromaMeadow_GrassMasterBagFull
     CallCommonScript CommonScript_AddItemQuantity
     SetTrainerFlag TRAINER_RENEGADE_1046_SAL
-    Message FloaromaMeadow_Text_Imported_029
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-FloaromaMeadow_GrassMasterBagFull:
-    CallCommonScript CommonScript_BagIsFull
-    CloseMessage
-    ReleaseAll
-    End
+    GoTo FloaromaMeadow_GrassMasterRepeat
 
 FloaromaMeadow_GrassMasterDeclined:
     Message FloaromaMeadow_Text_Imported_030
@@ -397,6 +392,4 @@ FloaromaMeadow_GrassMasterRepeat:
     End
 
 FloaromaMeadow_GrassMasterLost:
-    BlackOutFromBattle
-    ReleaseAll
-    End
+    ReturnToField

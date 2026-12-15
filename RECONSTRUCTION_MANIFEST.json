@@ -125,6 +125,14 @@
       "matching_categories_per_case": 9,
       "total_categories_per_case": 9,
       "scope": "All native held-item trade alternatives with a matching direct item-use evolution. Actual link trades were not tested."
+    },
+    "item_evolution_runtime": {
+      "native_item_methods": 45,
+      "positive_test_cases": 45,
+      "direct_new_cases": 22,
+      "direct_matching_categories_per_case": 9,
+      "total_categories_per_case": 9,
+      "scope": "Positive prepared-save item-use tests. Includes 13 held-item trade alternatives, 7 Eevee paths, 1 Feebas path, 2 gender-dependent target species and 22 other direct paths. Does not cover all rejection conditions or actual link trades."
     }
   },
   "language": "English",

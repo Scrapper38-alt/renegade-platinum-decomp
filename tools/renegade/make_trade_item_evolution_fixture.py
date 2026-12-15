@@ -33,7 +33,11 @@ GROWTH_TABLE = Path(__file__).resolve().parents[2] / "res/pokemon/.shared/exp_ta
 
 
 def trade_item_fixture(source, case, prepared=False):
-    species, ability, item, _, growth = CASES[case]
+    return item_fixture(source, CASES[case], prepared=prepared)
+
+
+def item_fixture(source, case, prepared=False, level=18):
+    species, ability, item, _, growth = case
     if prepared:
         contents = inspect_contents(source)
         if (not contents["party"] or contents["party"][0]["species"] != 133
@@ -49,11 +53,10 @@ def trade_item_fixture(source, case, prepared=False):
     struct.pack_into("<H", plain, a, species)
     plain[a + 13] = ability
     with GROWTH_TABLE.open() as table:
-        # None of the selected evolved species learns a move at level 18.
-        experience = next(int(row[growth]) for row in csv.DictReader(table) if row["level"] == "18")
+        experience = next(int(row[growth]) for row in csv.DictReader(table) if int(row["level"]) == level)
     struct.pack_into("<I", plain, a + 8, experience)
     party = bytearray(crypt_words(data[pos + 0x88:pos + 0xec], personality))
-    party[4] = 18
+    party[4] = level
     data[pos + 0x88:pos + 0xec] = crypt_words(party, personality)
     checksum = sum(word for (word,) in struct.iter_unpack("<H", plain)) & 0xffff
     struct.pack_into("<H", data, pos + 6, checksum)

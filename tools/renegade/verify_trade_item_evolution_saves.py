@@ -10,7 +10,11 @@ from make_trade_item_evolution_fixture import CASES
 
 
 def verify(source, built, reference, case):
-    species, _, item, target, _ = CASES[case]
+    return verify_item(source, built, reference, CASES[case])
+
+
+def verify_item(source, built, reference, case):
+    species, _, item, target, _ = case
     before = inspect_contents(source)
     if not before["party"] or before["party"][0]["species"] != species:
         raise ValueError("Unexpected starting species")

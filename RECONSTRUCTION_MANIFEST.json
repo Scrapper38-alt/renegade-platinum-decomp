@@ -6248,8 +6248,8 @@
   },
   "latest_engine_reconstruction_checks": {
     "date": "2026-12-15",
-    "passed": 13,
-    "total": 13,
+    "passed": 14,
+    "total": 14,
     "scope": "Selected reference patch sites and rebuilt symbols/instructions",
     "tool": "tools/renegade/verify_engine_reconstruction.py",
     "tv_animation_observed_states_equal": 2,
@@ -6258,7 +6258,7 @@
     "full_engine_equivalence_verified": false,
     "move_tester_chart_bytes_exact": 324,
     "move_tester_chart_bytes_compared": 324,
-    "report": ".toolchain/tmp/engine-pokedex-animations.json",
+    "report": ".toolchain/tmp/engine-final-selected.json",
     "move_tester_runtime_tested": false,
     "conversion_normalized_thumb_instructions_equal": true,
     "conversion_call_targets_verified": false,
@@ -6266,7 +6266,8 @@
     "battle_hall_grid_bytes_exact": 20,
     "tv_group_type_skips_9": true,
     "tv_group_runtime_tested": false,
-    "pokedex_type_animations_exact": 18
+    "pokedex_type_animations_exact": 18,
+    "shiny_threshold": 128
   },
   "latest_filesystem_batch": {
     "date": "2026-12-15",

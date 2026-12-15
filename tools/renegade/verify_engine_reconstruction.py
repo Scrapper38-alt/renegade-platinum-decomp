@@ -86,6 +86,7 @@ def main():
     hall_grid = function(104, "sBattleHallAppGridOrder")
     pokedex_animations = function(21, "PokedexGraphics_GetAnimIDfromType")
     tv_groups = function(None, "TVSegment_LoadMessage_DiscoveringGroups")
+    shiny = function(None, "Pokemon_IsPersonalityShiny")
     target_tv_groups = target_arm9[0x6e870:0x6e924]
     conversion = function(16, "BtlCmd_TryConversion")
     target_conversion = target[16][3][0x844c:0x85c8]
@@ -97,6 +98,10 @@ def main():
     target_gts = target[94][3][0x3270:0x32e0]
     level_arguments = bytes.fromhex("08200390281c311c")
     checks = {
+        "shiny_threshold_128": (
+            bytes.fromhex("802801d2") in shiny
+            and target_arm9[0x75e50:0x75e54] == bytes.fromhex("802801d2")
+        ),
         "pokedex_type_animation_18_types": (
             pokedex_type_animations(pokedex_animations)
             == pokedex_type_animations(target[21][3][0xe400:0xe478])

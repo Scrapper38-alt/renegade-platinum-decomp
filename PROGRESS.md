@@ -2474,3 +2474,7 @@ Berichte liegen unter `.toolchain/tmp/engine-tv-type.json`, `.toolchain/tmp/narc
 ## Pokédex-Typanimationen (2026-12-15)
 
 Der Engine-Audit dekodiert jetzt die Thumb-Sprungtabelle für die Typanimationen im Pokédex. Alle 18 Typen liefern dieselbe Animations-ID wie die Referenz. Typ 9 verwendet dort Animation 18. Die bereits vorhandene native Zuordnung bleibt erhalten. Der erweiterte Audit besteht **13/13 ausgewählte Kontrollen**. Die gebaute ROM bleibt bei SHA-1 `a60d19eba689d4ba2c8336b77c6766eb516d2e9b`. Bericht `.toolchain/tmp/engine-pokedex-animations.json`.
+
+## Shiny-Grenzwert (2026-12-15)
+
+Der Engine-Audit prüft zusätzlich den Thumb-Vergleich für den Shiny-Grenzwert. Referenz und Build verwenden den Grenzwert 128. Bei gleichverteilten 16-Bit-XOR-Werten entspricht das 1/512. Der erweiterte Audit besteht **14/14 ausgewählte Kontrollen**. Eine statistische Messung über erzeugte Pokémon wurde nicht durchgeführt. Bericht `.toolchain/tmp/engine-final-selected.json`.

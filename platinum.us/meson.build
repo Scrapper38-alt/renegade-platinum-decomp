@@ -32,6 +32,11 @@ sbins_arm7_sha1 = files('sbins_arm7.sha1')
 if get_option('revision') == '0'
     rom_header_template = files('rom_header_template_rev0.sbin')
     if get_option('renegade_header')
+        rom_header_template = custom_target('renegade_header_template',
+            input: rom_header_template,
+            output: 'rom_header_template_renegade.sbin',
+            command: [find_program('python3'), files('../tools/renegade/make_header_template.py'), '@INPUT@', '@OUTPUT@'],
+        )
         rom_ini = files('rom_renegade.ini')
     else
         rom_ini = files('rom_rev0.ini')

@@ -44,7 +44,7 @@ def compare(build, reference):
             ("identity", 0, 0x20), ("arm9_load", 0x24, 0x2c),
             ("arm7_load", 0x34, 0x3c), ("card_control", 0x60, 0x68),
             ("secure_and_autoload", 0x6c, 0x80), ("header_size", 0x84, 0x88),
-            ("logo", 0xc0, 0x15c)):
+            ("logo", 0xc0, 0x15c), ("extended_header", 0x180, 0x200)):
         checks[name + "_matches"] = build[start:end] == reference[start:end]
     return checks
 

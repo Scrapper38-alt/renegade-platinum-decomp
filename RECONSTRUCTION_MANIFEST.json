@@ -2,6 +2,15 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "extended_header": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "passed": 30,
+      "total": 30,
+      "extended_header_bytes": 128,
+      "previous_build_body_identical": true,
+      "official_patch_reapplied": true,
+      "tool": "tools/renegade/verify_boot_header.py"
+    },
     "pal_park_tea_runtime": {
       "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
       "scope": "Prepared Pal Park Darach battle and Tea reward. Natural entry and physical hardware untested.",

@@ -1,3 +1,9 @@
+## Erweiterter DS-Header (2026-12-15)
+
+Die offizielle Complete-3541-Patchdatei wurde erneut auf die saubere US-ROM angewendet. Das Ergebnis ist bytegleich mit der Referenz. Die Renegade-Buildoption übernimmt jetzt auch die 128 erweiterten Headerbytes von `0x180` bis `0x1FF` in die erzeugte Header-Vorlage. **30/30 Headerkontrollen (100 %)** bestanden. Die normale Buildoption bleibt unverändert.
+
+Der neue Build hat SHA-1 `6d42e4f7c67bbefc4b364e22d0142fe16113211c`. Nach Rücksetzen ausschließlich dieser 128 Bytes im Build ergibt sich exakt der vorige SHA-1 `af818ac30738fb12f685803999caa43be66b97db`. Frühere Laufzeittests beziehen sich auf diesen vorigen Build. Die Wirkung der erweiterten Bytes auf echter Hardware wurde nicht geprüft. Eine Gesamtquote für die Spielrekonstruktion ist daraus nicht ableitbar.
+
 ## Pal Park: Darach und Teevergabe (2026-12-15)
 
 Ein vorbereiteter Spielstand vor Darach übersprang die erste Oak-Szene und ermöglichte den Kampf. Build und Referenz vergaben jeweils Gegenstand 456 und setzten Flag `0x0A0C`. **17/17 Kontrollen (100 %) und 4/4 Bildmesspunkte (100 %)** stimmten überein. Die Prüfsummen aller vorhandenen Speicherblöcke waren gültig. `make_pal_park_tea_fixture.py` und `verify_pal_park_tea_saves.py` bereiten den Stand vor und prüfen ihn. Der natürliche Weg zum Pal Park und Hardware wurden hier nicht geprüft. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist daraus nicht ableitbar.

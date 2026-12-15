@@ -1541,3 +1541,11 @@ Der Attacken-Tester besaß eine eigene Feen-Zeile mit zusätzlichen Typenwechsel
 Der Tabellenvergleich bestätigt **324/324 Bytes (100 %)** im Attacken-Tester. Der erweiterte Engine-Audit besteht **9/9 ausgewählte Kontrollen**. Der NARC-Audit bestätigt weiterhin **53.269/53.269 gültige Zielmember (100 %)** bei 32 ausgeschlossenen ungültigen Zielindizes. Ein Laufzeittest des Attacken-Testers steht aus. Die gesamte Engine und ROM sind weiterhin nicht als gleichwertig bestätigt.
 
 Berichte liegen unter `.toolchain/tmp/engine-movetester.json`, `.toolchain/tmp/narcs-movetester.json`, `.toolchain/tmp/fs-movetester.json` und `.toolchain/tmp/whole-movetester.json`.
+
+## Conversion und Typ 9 (2026-12-15)
+
+Die Referenz behält im Conversion-Befehl die ursprüngliche Sonderbehandlung für Typ 9. Der native Code berücksichtigt nun wieder beide Stellen. Typ 9 wird dort abhängig vom Geist-Typ des Anwenders als Geist oder Normal behandelt. Das betrifft damit auch als Fee gespeicherte Attacken.
+
+Der Vollbuild gelang mit SHA-1 `23c4262fa14d37f7e50f86101fda04330c149e2a`. Der gebaute Conversion-Befehl stimmt nach Ausblenden der relativen Thumb-Aufrufadressen mit der Referenz überein. Die Aufrufziele selbst sind durch diesen Vergleich nicht bestätigt. Der erweiterte Engine-Audit besteht **10/10 ausgewählte Kontrollen**. Der NARC-Audit bestätigt **53.269/53.269 gültige Zielmember (100 %)**. Ein Laufzeittest von Conversion steht aus.
+
+Berichte liegen unter `.toolchain/tmp/engine-conversion.json`, `.toolchain/tmp/narcs-conversion.json`, `.toolchain/tmp/fs-conversion.json` und `.toolchain/tmp/whole-conversion.json`.

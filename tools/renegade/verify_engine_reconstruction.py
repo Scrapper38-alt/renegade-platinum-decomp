@@ -5,9 +5,24 @@ import argparse
 import json
 from pathlib import Path
 import re
+import struct
 import subprocess
 
 from audit_engine_patches import read_overlays
+
+
+def normalize_thumb_calls(code):
+    """Mask Thumb call displacements while retaining instruction boundaries."""
+    result = bytearray(code)
+    pos = 0
+    while pos + 4 <= len(result):
+        first, second = struct.unpack_from("<HH", result, pos)
+        if first & 0xF800 == 0xF000 and second & 0xF800 in (0xF800, 0xE800):
+            struct.pack_into("<HH", result, pos, 0xF000, 0xF800 | (second & 0x0800))
+            pos += 4
+        else:
+            pos += 2
+    return bytes(result)
 
 
 def main():
@@ -34,6 +49,8 @@ def main():
         return data[offset:offset + size]
 
     move_tester = function(43, "sMoveTesterTypeChart")
+    conversion = function(16, "BtlCmd_TryConversion")
+    target_conversion = target[16][3][0x844c:0x85c8]
     palette = function(11, "sMovePaletteFairy")
     obedience = function(16, "BattleControllerPlayer_CheckObedience")
     sprite = function(73, "RowanIntro_LoadEeveeSprite")
@@ -42,6 +59,11 @@ def main():
     target_gts = target[94][3][0x3270:0x32e0]
     level_arguments = bytes.fromhex("08200390281c311c")
     checks = {
+        "conversion_instructions_except_call_offsets": (
+            len(conversion) == len(target_conversion)
+            and normalize_thumb_calls(conversion) == normalize_thumb_calls(target_conversion)
+            and target_conversion.count(bytes.fromhex("092d")) == 2
+        ),
         "move_tester_chart_324_bytes": move_tester == target[43][3][0x8f0:0xa34],
         "fairy_move_palette_32_bytes": palette == target[11][3][0x28c:0x2ac],
         "target_obedience_compare_zero": target[16][3][0x13090:0x13092] == bytes.fromhex("0028"),

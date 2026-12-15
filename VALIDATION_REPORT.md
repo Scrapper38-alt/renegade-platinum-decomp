@@ -1,3 +1,9 @@
+## Roark im aktuellen Build (2026-12-15)
+
+Mit einem vorbereiteten Arenen-Spielstand liefen Build und Referenz jeweils 29.500 Frames in melonDS DS. **5/5 Bildmesspunkte (100 %)** stimmten bytegleich überein. Es gab keine diagnostischen RAM-Schreibzugriffe. Der Eingabeablauf schloss in diesem Lauf keine neue Speicherung ab. Die früheren Nachweise für gespeicherte Belohnungen gelten für die damaligen Builds.
+
+Der geprüfte Build hat SHA1 `af818ac30738fb12f685803999caa43be66b97db`. Der Vergleich erfasst die Frames 27500, 27650, 28050, 28250 und 29500. Eine Gesamtquote für die Rekonstruktion ergibt sich daraus nicht. Die ROM blieb unverändert.
+
 ## Prüfung der Trainererkennung in Herzhofen (2026-12-15)
 
 Die vollständige Routine zur Trainererkennung in der Herzhofen-Arena stimmt nach Normalisierung der Aufrufkodierung mit der Referenz überein. Die Aufrufziele und die geladene Script-ID 3928 stimmen ebenfalls überein. Der Prüfer meldet **59/59 ausgewählte Engine-Kontrollen (100 %)**. Die Prüfung deckt diese Stellen ab. Eine Gesamtquote für die Spielimplementierung ist daraus nicht ableitbar.

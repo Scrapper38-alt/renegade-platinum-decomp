@@ -2,6 +2,23 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "roark_runtime_frames": {
+      "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
+      "core": "melonDS DS 1.4.0",
+      "frames": 29500,
+      "input": "roark-final.json",
+      "initial_save": "local prepared Roark save",
+      "clock": "real (core default)",
+      "memory_writes": 0,
+      "matching_frames": [
+        27500,
+        27650,
+        28050,
+        28250,
+        29500
+      ],
+      "scope": "Five video checkpoints match the reference. The input did not complete a new in-game save in this run."
+    },
     "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
     "coverage": {
       "valid_narc_members": {

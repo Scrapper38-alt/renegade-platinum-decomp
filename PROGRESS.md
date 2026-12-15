@@ -1,12 +1,12 @@
 ## Aktueller Stand (2026-12-15)
 
-Der neueste Batch richtet Route 209 weiter am Zielbytecode aus, einschließlich der wiederholten Good-Rod-Vergabe bei „Yes“ an der Erklärungsfrage.
+Der neueste Batch rekonstruiert Route-209-Scriptmember 441 bytegenau und korrigiert die zuvor falsch gelesenen Angel-Menübranches anhand der Zieladressen.
 
-- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `440871622008eeb3bb73e89581e1db5da05d4f39`.
-- Geänderte Script-Member byteidentisch: **174/215 (80,93 %)**. Vergleichbare geänderte NARC-Member byteidentisch: **6.451/6.492 (99,37 %)**. Das sind Payload-Bytequoten, keine Gesamtumsetzungsquote.
-- Noch 41 geänderte Script-Member sind byteverschieden. Route-209-Member 441 ist nun 1.368 Byte (Ziel ebenfalls 1.368), mit 471 abweichenden Bytes; alle 13 Entry-Offsets stimmen.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `eb1e9ec6b23bc6055303c05a6dff2c77d221b4e7`.
+- Geänderte Script-Member byteidentisch: **175/215 (81,40 %)**. Vergleichbare geänderte NARC-Member byteidentisch: **6.452/6.492 (99,38 %)**. Das sind Payload-Bytequoten, keine Gesamtumsetzungsquote.
+- Noch 40 geänderte Script-Member sind byteverschieden. Zusätzlich 32 ungültige/nicht verfügbare Zielmember ausgeschlossen.
 - ROM ist nicht byteidentisch: 20 benannte Pfade und 304 FAT-Einträge weichen ab; ARM7 ist identisch, ARM9 und Overlays weichen ab; Ziel Rev 1, Build Rev 0. Laufzeit-, Hardware- und Save-Tests sind offen.
-- Aktuelle Audits: `.toolchain/tmp/script-audit-route209-fisherman-flow.json`, `.toolchain/tmp/narc-coverage-route209-fisherman-flow.json`, `.toolchain/tmp/current-vs-renegade-route209-fisherman-flow.json`.
+- Honigbaumprüfung: 20/20. Audits: `.toolchain/tmp/script-audit-route209-exact.json`, `.toolchain/tmp/narc-coverage-route209-exact.json`, `.toolchain/tmp/current-vs-renegade-route209-exact.json`.
 ## Distortion World B7F: Script-Member bytegenau rekonstruiert (2026-12-14)
 
 - Script-NARC-Member 388 stimmt **1.032/1.032 Byte** mit der Renegade-Referenz überein; alle Einstiegsoffsets `[26, 30, 68, 114, 153, 283]` stimmen. Die positionabhängigen Cyrus-/Cynthia-Pfade teilen jetzt korrekt die Zielbewegungsroutinen; der Endmarker ist im nativen Script exakt zweibyte-kodiert.
@@ -2224,9 +2224,14 @@ Corrected the Hiker object's event pointer to the target Super Rod gift script. 
 - Audits: `.toolchain/tmp/script-audit-route209-fisherman-flow.json`, `.toolchain/tmp/narc-coverage-route209-fisherman-flow.json`, `.toolchain/tmp/current-vs-renegade-route209-fisherman-flow.json`.
 
 
-## Route 209: Good Rod-Erklärungsfrage an Ziel-Branches angepasst (2026-12-15)
+## Route 209: Good Rod-Menübranch ausgeglichen (2026-12-15)
 
-- Der Zielbytecode führt bei „Ja“ auf dem Pfad nach Erhalt der Good Rod erneut in die Good-Rod-Vergabe und springt danach zur Frage zurück. „Nein“ zeigt „You don’t like to fish?“. Die native Quelle verzweigte zuvor in die normalen Angel-Erklärungen; die Branches folgen jetzt dem beobachteten Ziel, einschließlich der wiederholten Vergabe-Eigenheit.
-- Scriptmember 441 bleibt **1.368 Byte** lang und hat 471 abweichende Bytes; alle 13 Entry-Offsets stimmen. Gesamtquoten unverändert: **174/215 Scripts (80,93 %)** und **6.451/6.492 vergleichbare NARC-Member (99,37 %)** byteidentisch. Das sind keine Gesamtumsetzungsquoten.
-- Vollständiger Build erfolgreich; SHA-1 `440871622008eeb3bb73e89581e1db5da05d4f39`. ROM nicht byteidentisch; Laufzeit- und Save-Tests offen. Honigbaumprüfung 20/20.
-- Audits: `.toolchain/tmp/script-audit-route209-fisherman-flow.json`, `.toolchain/tmp/narc-coverage-route209-fisherman-flow.json`, `.toolchain/tmp/current-vs-renegade-route209-fisherman-flow.json`.
+Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe bei „Yes“ gehört zum ersten Angebot, nicht zur Erklärungsfrage nach Erhalt der Angel. Die Zieladressen für diese Erklärungsfrage sind `0x04D5` (Erklärung) und `0x04E0` (Angelhinweis); die native Quelle folgt jetzt diesem Ablauf. Der darauffolgende Batch stellt den gesamten Member bytegenau wieder her.
+
+
+## Route 209: Scriptmember bytegenau rekonstruiert (2026-12-15)
+
+- Scriptmember 441 stimmt jetzt **1.368/1.368 Byte** mit dem Ziel überein; alle 13 Entry-Offsets stimmen. Native Scriptblöcke sind in Zielreihenfolge angeordnet. Die Good Rod-Erklärungsfrage springt korrekt zu den Zielroutinen `0x04D5`/`0x04E0`; auch der Hallowed-Tower-Flow, Honey-Tree-Helper, Spiritomb-Kampf und Bewegungsdaten stimmen bytegenau.
+- Vollständiger US-Rev.-0-Build erfolgreich; SHA-1 `eb1e9ec6b23bc6055303c05a6dff2c77d221b4e7`. Geänderte Script-Member: **175/215 (81,40 %)**; vergleichbare geänderte NARC-Member: **6.452/6.492 (99,38 %)** byteidentisch. Das sind keine Gesamtumsetzungsquoten.
+- ROM nicht byteidentisch (20 benannte Pfade, 304 FAT-Einträge; ARM7 identisch, ARM9/Overlays abweichend; Ziel Rev 1, Build Rev 0). Laufzeit- und Save-Tests offen. Honigbaumprüfung 20/20.
+- Audits: `.toolchain/tmp/script-audit-route209-exact.json`, `.toolchain/tmp/narc-coverage-route209-exact.json`, `.toolchain/tmp/current-vs-renegade-route209-exact.json`.

@@ -166,33 +166,67 @@ Route209_MewBuneary:
     ReleaseAll
     End
 
-Route209_MewBuneary_Cancel:
+Route209_SetJoggersBattle:
+    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD
+    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL
+    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD_NO_BATTLE
+    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL_NO_BATTLE
+    End
+
+Route209_SetJoggersNoBattle:
+    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD_NO_BATTLE
+    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL_NO_BATTLE
+    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD
+    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL
+    End
+
+Route209_ThereIsABrokenTower:
+    Message Route209_Text_ThereIsABrokenTower
+    WaitButton
     CloseMessage
     ReleaseAll
     End
 
-Route209_MewBuneary_BunearyDirections:
-    GetPlayerDir VAR_RESULT
-    CallIfEq VAR_RESULT, DIR_NORTH, Route209_MewBuneary_BunearyWalkEastThenSouth
-    CallIfEq VAR_RESULT, DIR_SOUTH, Route209_MewBuneary_BunearyWalkSouthThenEast
-    CallIfEq VAR_RESULT, DIR_WEST, Route209_MewBuneary_BunearyWalkSouthThenEast
-    CallIfEq VAR_RESULT, DIR_EAST, Route209_MewBuneary_BunearyWalkSouthThenEast
-    Return
+Route209_UseOddKeystone:
+    BufferPlayerName 0
+    Message Route209_Text_PlayerUsedTheOddKeystone
+    CloseMessage
+    RemoveItem ITEM_ODD_KEYSTONE, 1, VAR_RESULT
+    WaitTime 30, VAR_RESULT
+    GoTo Route209_EncounterSpiritomb
 
-Route209_MewBuneary_BunearyWalkEastThenSouth:
-    ApplyMovement LOCALID_MEW_BUNEARY, Route209_MewBuneary_BunearyEastThenSouth
-    WaitMovement
-    Return
+Route209_AskExplainHowToFish:
+    BufferItemName 0, VAR_0x8004
+    Message Route209_Text_DoINeedToExplain
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, Route209_ExplainHowToFish
+    GoToIfEq VAR_RESULT, MENU_NO, Route209_WhenYouReelYouBattle
+    End
 
-Route209_MewBuneary_BunearyWalkSouthThenEast:
-    ApplyMovement LOCALID_MEW_BUNEARY, Route209_MewBuneary_BunearySouthThenEast
-    WaitMovement
-    Return
+Route209_AcceptGoodRod:
+    BufferItemName 0, VAR_0x8004
+    Message Route209_Text_TakeThisGoodRod
+    SetVar VAR_0x8005, 1
+    CallCommonScript CommonScript_AddItemQuantity
+    SetFlag FLAG_RECEIVED_GOOD_ROD
+    GoTo Route209_AskExplainHowToFish
+
+Route209_RefuseGoodRod:
+    Message Route209_Text_YouDontLikeToFish
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 
 Route209_HoneyTreeBattle_NoHoney:
     Message Route209_Text_Imported_025
     WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
 Route209_HoneyTreeBattle_Cancel:
+Route209_MewBuneary_Cancel:
     CloseMessage
     ReleaseAll
     End
@@ -218,7 +252,6 @@ Route209_HoneyTreeBattle_SelectSpecies:
     SetVar VAR_0x8004, SPECIES_SWELLOW
     GoToIfEq VAR_RESULT, 8, Route209_HoneyTreeBattle_SpeciesSelected
     SetVar VAR_0x8004, SPECIES_FARFETCHD
-Route209_HoneyTreeBattle_SpeciesSelected:
     Return
 
 Route209_HoneyTreeBattle_Blackout:
@@ -226,27 +259,13 @@ Route209_HoneyTreeBattle_Blackout:
     ReleaseAll
     End
 
-Route209_SetJoggersBattle:
-    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD
-    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL
-    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD_NO_BATTLE
-    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL_NO_BATTLE
-    End
-
-Route209_SetJoggersNoBattle:
-    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD_NO_BATTLE
-    ClearFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL_NO_BATTLE
-    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RICHARD
-    SetFlag FLAG_HIDE_ROUTE_209_JOGGER_RAUL
-    End
-
-Route209_UseOddKeystone:
-    BufferPlayerName 0
-    Message Route209_Text_PlayerUsedTheOddKeystone
-    CloseMessage
-    RemoveItem ITEM_ODD_KEYSTONE, 1, VAR_RESULT
-    WaitTime 30, VAR_RESULT
-    GoTo Route209_EncounterSpiritomb
+Route209_MewBuneary_BunearyDirections:
+    GetPlayerDir VAR_RESULT
+    CallIfEq VAR_RESULT, DIR_NORTH, Route209_MewBuneary_BunearyWalkEastThenSouth
+    CallIfEq VAR_RESULT, DIR_SOUTH, Route209_MewBuneary_BunearyWalkSouthThenEast
+    CallIfEq VAR_RESULT, DIR_WEST, Route209_MewBuneary_BunearyWalkSouthThenEast
+    CallIfEq VAR_RESULT, DIR_EAST, Route209_MewBuneary_BunearyWalkSouthThenEast
+    Return
 
 Route209_EncounterSpiritomb:
     WaitSE SE_CONFIRM_sseq_3
@@ -257,27 +276,6 @@ Route209_EncounterSpiritomb:
     StartWildBattle SPECIES_SPIRITOMB, 30
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, Route209_BlackOut
-    End
-
-Route209_BlackOut:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-
-Route209_ThereIsABrokenTower:
-    Message Route209_Text_ThereIsABrokenTower
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-Route209_AskExplainHowToFish:
-    BufferItemName 0, VAR_0x8004
-    Message Route209_Text_DoINeedToExplain
-    ShowYesNoMenu VAR_RESULT
-    // The target yes-path grants the Good Rod again and loops back to this prompt.
-    GoToIfEq VAR_RESULT, MENU_YES, Route209_AcceptGoodRod
-    GoToIfEq VAR_RESULT, MENU_NO, Route209_RefuseGoodRod
     End
 
 Route209_ExplainHowToFish:
@@ -294,21 +292,23 @@ Route209_WhenYouReelYouBattle:
     ReleaseAll
     End
 
-Route209_RefuseGoodRod:
-    Message Route209_Text_YouDontLikeToFish
-    WaitButton
-    CloseMessage
+Route209_HoneyTreeBattle_SpeciesSelected:
+    Return
+
+Route209_MewBuneary_BunearyWalkEastThenSouth:
+    ApplyMovement LOCALID_MEW_BUNEARY, Route209_MewBuneary_BunearyEastThenSouth
+    WaitMovement
+    Return
+
+Route209_MewBuneary_BunearyWalkSouthThenEast:
+    ApplyMovement LOCALID_MEW_BUNEARY, Route209_MewBuneary_BunearySouthThenEast
+    WaitMovement
+    Return
+
+Route209_BlackOut:
+    BlackOutFromBattle
     ReleaseAll
     End
-
-Route209_AcceptGoodRod:
-    BufferItemName 0, VAR_0x8004
-    Message Route209_Text_TakeThisGoodRod
-    SetVar VAR_0x8005, 1
-    CallCommonScript CommonScript_AddItemQuantity
-    SetFlag FLAG_RECEIVED_GOOD_ROD
-    GoTo Route209_AskExplainHowToFish
-
 
     .balign 4, 0
 Route209_MansionGuard_Movement_Guard:
@@ -322,30 +322,30 @@ Route209_MansionGuard_Movement_Player:
     EndMovement
 
     .balign 4, 0
-Route209_MewBuneary_BunearyEastThenSouth:
-    WalkFastEast 5
-    WalkFastSouth
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
-Route209_MewBuneary_BunearySouthThenEast:
-    WalkFastSouth
-    WalkFastEast 5
-    WalkOnSpotNormalSouth
-    EndMovement
-
-    .balign 4, 0
 Route209_MewBuneary_PlayerStall:
     WalkOnSpotNormalEast
     EndMovement
 
     .balign 4, 0
 Route209_MewBuneary_PlayerResume:
-    ResumeAnimation
+    EmoteExclamationMark
     EndMovement
 
     .balign 4, 0
 Route209_MewBuneary_MewJump:
     JumpOnSpotFastWest 3
+    EndMovement
+
+    .balign 4, 0
+Route209_MewBuneary_BunearyEastThenSouth:
+    WalkFastEast 5
+    WalkFastSouth
+    WalkOnSpotNormalWest
+    EndMovement
+
+    .balign 4, 0
+Route209_MewBuneary_BunearySouthThenEast:
+    WalkFastSouth
+    WalkFastEast 5
+    WalkOnSpotNormalWest
     EndMovement

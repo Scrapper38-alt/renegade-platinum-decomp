@@ -34,33 +34,33 @@
     "current_build": {
       "revision": "US Rev 0",
       "path": "build/pokeplatinum.us.nds",
-      "sha1": "440871622008eeb3bb73e89581e1db5da05d4f39",
-      "build": "Latest successful full build after aligning Route 209 Good Rod explanation branches with target bytecode."
+      "sha1": "eb1e9ec6b23bc6055303c05a6dff2c77d221b4e7",
+      "build": "Latest successful full build after exact Route 209 script-member reconstruction."
     }
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
-    "status": "route209_fisherman_branches_aligned_to_target; full_rom_build_success; runtime_and_save_validation_pending",
+    "status": "route209_member_441_byte_exact; full_rom_build_success; runtime_and_save_validation_pending",
     "source": "res/field/maps/route_209/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "Full build succeeds. Route 209 script member 441 follows the target branches after the player has obtained the Good Rod: Yes grants it again and loops to the prompt, No shows the target refusal message. The member remains 1,368 bytes with 471 differing bytes.",
+    "build_result": "Full build succeeds. Route 209 script member 441 matches target byte-for-byte (1,368/1,368 bytes) with all 13 entry offsets aligned. Runtime and save compatibility remain untested.",
     "latest_measured_payload_identity": {
-      "matched_members": 6451,
+      "matched_members": 6452,
       "comparable_members": 6492,
-      "percent": 99.37,
-      "matched_script_members": 174,
+      "percent": 99.38,
+      "matched_script_members": 175,
       "comparable_script_members": 215,
-      "script_percent": 80.93,
-      "mismatched_changed_narc_members": 41,
+      "script_percent": 81.4,
+      "mismatched_changed_narc_members": 40,
       "note": "Scoped byte identity among comparable changed NARC payloads and changed script members; not overall implementation completion or whole-ROM identity."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-route209-fisherman-flow.json",
-      ".toolchain/tmp/narc-coverage-route209-fisherman-flow.json",
-      ".toolchain/tmp/current-vs-renegade-route209-fisherman-flow.json"
+      ".toolchain/tmp/script-audit-route209-exact.json",
+      ".toolchain/tmp/narc-coverage-route209-exact.json",
+      ".toolchain/tmp/current-vs-renegade-route209-exact.json"
     ],
-    "last_successful_full_rom_sha1": "440871622008eeb3bb73e89581e1db5da05d4f39",
-    "full_rom_sha1_current_source": "440871622008eeb3bb73e89581e1db5da05d4f39",
+    "last_successful_full_rom_sha1": "eb1e9ec6b23bc6055303c05a6dff2c77d221b4e7",
+    "full_rom_sha1_current_source": "eb1e9ec6b23bc6055303c05a6dff2c77d221b4e7",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -535,7 +535,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "440871622008eeb3bb73e89581e1db5da05d4f39",
+    "rom_sha1": "eb1e9ec6b23bc6055303c05a6dff2c77d221b4e7",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 20,
@@ -547,25 +547,25 @@
     "build_revision": "US Rev 0",
     "invalid_or_unavailable_target_indices_excluded": 32,
     "compared_members": 6492,
-    "matched_members": 6451,
-    "mismatched_members": 41,
-    "percent": 99.37,
-    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-route209-fisherman-flow.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-route209-fisherman-flow.json",
+    "matched_members": 6452,
+    "mismatched_members": 40,
+    "percent": 99.38,
+    "narc_report_outside_git": ".toolchain/tmp/narc-coverage-route209-exact.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/current-vs-renegade-route209-exact.json",
     "note": "Percent is byte identity among comparable target-changed NARC payloads, not overall implementation completion. Whole ROM is not byte-identical. Runtime and save compatibility are untested."
   },
   "measured_coverage_metric": {
     "definition": "Exact byte identity among comparable NARC members changed by the target patch and among comparable changed script members; not overall implementation completion or whole-ROM identity.",
-    "matched_members": 6451,
+    "matched_members": 6452,
     "comparable_members": 6492,
-    "percent": 99.37,
-    "exact_changed_script_members": 174,
+    "percent": 99.38,
+    "exact_changed_script_members": 175,
     "comparable_changed_script_members": 215,
-    "script_percent": 80.93,
+    "script_percent": 81.4,
     "excluded_invalid_target_narc_members": 32,
-    "remaining_comparable_narc_mismatches": 41,
-    "latest_narc_audit": ".toolchain/tmp/narc-coverage-route209-fisherman-flow.json",
-    "latest_script_audit": ".toolchain/tmp/script-audit-route209-fisherman-flow.json"
+    "remaining_comparable_narc_mismatches": 40,
+    "latest_narc_audit": ".toolchain/tmp/narc-coverage-route209-exact.json",
+    "latest_script_audit": ".toolchain/tmp/script-audit-route209-exact.json"
   },
   "latest_source_batch": {
     "name": "Route 209 Spiritomb battle behavior correction",
@@ -4393,7 +4393,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0",
-    "sha1": "440871622008eeb3bb73e89581e1db5da05d4f39",
+    "sha1": "eb1e9ec6b23bc6055303c05a6dff2c77d221b4e7",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -5589,28 +5589,67 @@
     "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route209-cancel-merge.json"
   },
   "latest_route209_good_rod_prompt_batch": {
-    "name": "Align Route 209 repeated Good Rod prompt branches with target behavior",
+    "name": "Correct Route 209 Good Rod explanation branches against target addresses",
+    "date": "2026-12-15",
+    "source_file": "res/field/maps/route_209/scripts.s",
+    "script_archive_member": 441,
+    "behavior": "After the player already has the Good Rod, Yes routes to the target explanation at offset 0x04D5 and No routes to the target fishing hint at 0x04E0. An earlier intermediate interpretation that Yes regranted the Good Rod was incorrect and has been corrected.",
+    "semantic_status": "Superseded by the byte-identical Route 209 member batch; target branch addresses verified in disassembly.",
+    "runtime_tested": false
+  },
+  "latest_route209_exact_batch": {
+    "name": "Reconstruct Route 209 script member 441 byte-for-byte",
     "date": "2026-12-15",
     "source_file": "res/field/maps/route_209/scripts.s",
     "script_archive_member": 441,
     "target_member_bytes": 1368,
     "rebuilt_member_bytes": 1368,
-    "differing_bytes": 471,
+    "differing_bytes": 0,
+    "member_payload_byte_identical": true,
     "target_entry_offsets_match": true,
-    "behavior": "After the Good Rod is already obtained, Yes at the explanation prompt regrants the Good Rod and loops to the prompt; No displays the target refusal dialogue. This preserves the target flow observed in script bytecode.",
-    "semantic_status": "Branch destinations match inspected target bytecode; overall member is not byte-identical and runtime behavior is not emulator-tested.",
+    "target_entry_offsets": [
+      125,
+      144,
+      265,
+      288,
+      197,
+      332,
+      351,
+      54,
+      311,
+      370,
+      389,
+      427,
+      540
+    ],
+    "rebuilt_entry_offsets": [
+      125,
+      144,
+      265,
+      288,
+      197,
+      332,
+      351,
+      54,
+      311,
+      370,
+      389,
+      427,
+      540
+    ],
+    "behavior": "Matches target block order and pointers for route transitions, Hallowed Tower/Spiritomb, Honey Tree species selection, Good Rod dialogues, Mew/Buneary interaction, movement sequences, and shared cancellation paths.",
     "full_rom_build": true,
-    "full_rom_sha1": "440871622008eeb3bb73e89581e1db5da05d4f39",
+    "full_rom_sha1": "eb1e9ec6b23bc6055303c05a6dff2c77d221b4e7",
     "changed_narc_identity": {
       "comparable_members": 6492,
-      "matched_members": 6451,
-      "mismatched_members": 41,
+      "matched_members": 6452,
+      "mismatched_members": 40,
       "excluded_unavailable_target_members": 32,
-      "percent": 99.37
+      "percent": 99.38
     },
-    "exact_changed_script_members": 174,
+    "exact_changed_script_members": 175,
     "comparable_changed_script_members": 215,
-    "exact_changed_script_percent": 80.93,
+    "exact_changed_script_percent": 81.4,
     "whole_rom_comparison": {
       "changed_named_paths": 20,
       "changed_fat_entries": 304,
@@ -5622,8 +5661,8 @@
     },
     "runtime_tested": false,
     "save_compatibility_tested": false,
-    "narc_audit": ".toolchain/tmp/narc-coverage-route209-fisherman-flow.json",
-    "script_audit": ".toolchain/tmp/script-audit-route209-fisherman-flow.json",
-    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route209-fisherman-flow.json"
+    "narc_audit": ".toolchain/tmp/narc-coverage-route209-exact.json",
+    "script_audit": ".toolchain/tmp/script-audit-route209-exact.json",
+    "whole_rom_report": ".toolchain/tmp/current-vs-renegade-route209-exact.json"
   }
 }

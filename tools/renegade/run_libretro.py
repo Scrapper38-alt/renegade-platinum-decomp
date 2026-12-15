@@ -95,6 +95,8 @@ def main():
     parser.add_argument("--write-memory", action="append", default=[], type=parse_memory_write,
                         help="diagnostic DS RAM word write before frame:address:value (zero-based frame)")
     parser.add_argument("--trace-inputs", action="store_true")
+    parser.add_argument("--battle-command-fight", action="store_true",
+                        help="touch Fight on the command panel with --battle-move-slot")
     parser.add_argument("--battle-move-slot", type=int, choices=range(4),
                         help="touch this zero-based move slot when the battle move panel appears")
     parser.add_argument("--auto-escape-wild", action="store_true",
@@ -311,7 +313,7 @@ def main():
             parser.error("--write-memory frame must be smaller than --frames")
         writes_by_frame.setdefault(frame, []).append((address, value))
     controller = WildBattleControl() if args.auto_escape_wild else None
-    move_control = BattleMoveControl(args.battle_move_slot) if args.battle_move_slot is not None else None
+    move_control = BattleMoveControl(args.battle_move_slot, args.battle_command_fight) if args.battle_move_slot is not None else None
     frame = 0
     physical_frames = 0
     while frame < args.frames:

@@ -2,6 +2,19 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "eterna_galactic_floor_transition": {
+      "floor_transitions_verified": 1,
+      "floor_transitions_tested": 1,
+      "destination_map": 73,
+      "matching_save_categories": 8,
+      "total_save_categories": 9,
+      "hp_build": 999,
+      "hp_reference": 998,
+      "valid_checksums": true,
+      "shared_build_save": true,
+      "ram_writes": 0,
+      "rom_changed": false
+    },
     "eterna_galactic_entry": {
       "grunt_verified": 1,
       "grunt_tested": 1,

@@ -1,3 +1,11 @@
+## Erste Treppe im Galaktik-Gebäude (2026-12-15)
+
+Vom vorbereiteten Zwischenstand im Erdgeschoss wurde in beiden ROMs die zweite Etage erreicht. **1/1 geprüfter Etagenwechsel (100 %)** führte auf Karte 73 an dieselbe Position. Alle gefundenen Prüfsummen sind gültig. **8/9 Spielstand-Kategorien** stimmen exakt überein. Chelast hatte 999 KP im Build und 998 KP in der Referenz. Die Ursache des Unterschieds wurde nicht gesondert geprüft.
+
+Der Referenzlauf verwendete denselben Zwischenstand aus dem Build. Der Kampf wurde mit der sichtbaren Attackenauswahl gespielt. Die neue Option `--battle-command-fight` wählt bei gesetztem `--battle-move-slot` zusätzlich den Kampfknopf per Touchscreen. Es gab keine RAM-Schreibzugriffe.
+
+`make_eterna_floor_route.py QUELLE START EINGABEN` kopiert den Zwischenstand bei x 16, z 6 und erzeugt die Eingaben. `verify_eterna_floor_saves.py START BUILD REFERENZ` prüft den Etagenwechsel. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Eingang zum Galaktik-Gebäude in Ewigenau (2026-12-15)
 
 Der Weg von Cynthias Geschenk zum Gebäude wurde in beiden ROMs mit normalen Tasten ausgeführt. Der Kampf gegen den Wachposten wurde gewonnen und der Eingang freigegeben. **1/1 geprüfter Wachposten (100 %)** wurde besiegt. Beide Spielstände stehen auf Karte 72 im Erdgeschoss. Das Freigabe-Flag ist in beiden gesetzt und alle gefundenen Prüfsummen sind gültig.

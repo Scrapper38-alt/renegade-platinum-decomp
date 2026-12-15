@@ -1,6 +1,6 @@
 """Select a move on the DS touch screen when the battle move panel is visible."""
 
-from wild_battle_control import screen_color
+from wild_battle_control import menu_selection, screen_color
 
 
 def move_panel_visible(video):
@@ -20,12 +20,20 @@ def move_touch(slot):
 
 
 class BattleMoveControl:
-    def __init__(self, slot):
+    def __init__(self, slot, select_fight=False):
         self.touch = move_touch(slot)
+        self.select_fight = select_fight
         self.frames = 0
+        self.command_frames = 0
 
     def update(self, video):
         """Return (suppress buttons, touch) while the panel is visible."""
+        if self.select_fight and menu_selection(video) is not None:
+            self.frames = 0
+            self.command_frames += 1
+            fight = (0, int(-32767 + 65534 * (192 + 60) / 384))
+            return True, fight if self.command_frames % 20 < 8 else None
+        self.command_frames = 0
         if not move_panel_visible(video):
             self.frames = 0
             return False, None

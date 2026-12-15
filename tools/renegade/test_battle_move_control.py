@@ -36,6 +36,17 @@ class BattleMoveControlTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             move_touch(4)
 
+class FightCommandTests(unittest.TestCase):
+    def test_optional_fight_touch(self):
+        from unittest.mock import patch
+        control = BattleMoveControl(2, select_fight=True)
+        with patch("battle_move_control.menu_selection", return_value="BAG"):
+            active, touch = control.update(None)
+            self.assertTrue(active)
+            self.assertIsNotNone(touch)
+        self.assertEqual(control.update(None), (False, None))
+        self.assertEqual(control.update(panel()), (True, move_touch(2)))
+
 
 if __name__ == "__main__":
     unittest.main()

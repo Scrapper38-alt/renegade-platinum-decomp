@@ -2488,3 +2488,7 @@ Ein wiederholter melonDS-Startvergleich erfasst 16 Bilder zwischen Frame 2380 un
 ## Trainer-KI und Schadensberechnung (2026-12-15)
 
 Der Engine-Audit vergleicht nun auch die vollständigen ARM-Routinen für die Attackentyp-Auswahl und Schadensberechnung der Trainer-KI. Nach Normalisierung der relativen BL-Adressen stimmen 376/376 und 1.016/1.016 Byte überein. Die Aufrufziele selbst und das Verhalten im Kampf sind dadurch noch nicht geprüft. Der Audit besteht 18/18 ausgewählte Kontrollen. Die ROM bleibt unverändert. Bericht `.toolchain/tmp/engine-ai.json`.
+
+## Zuordnung der Emulatorbilder zum Testlauf (2026-12-15)
+
+Der Bildvergleich liest bei vorhandener Laufmetadatei nur die dort aufgeführten Aufnahmen und prüft ihre SHA-256-Prüfsummen. Ältere Aufnahmen im selben Ausgabeordner fließen dadurch nicht mehr versehentlich in den Vergleich ein. Ohne Metadatei bleibt der bisherige Verzeichnisvergleich verfügbar. Drei automatisierte Tests bestehen (100 %). Der erneut geprüfte Startvergleich enthält 16 Aufnahmen, davon sind vier Vollbilder zwischen Build und Referenz identisch. Bericht `.toolchain/tmp/boot-repeat-comparison-verified.json`.

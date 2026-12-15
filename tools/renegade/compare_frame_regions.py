@@ -19,6 +19,23 @@ def region(path, box):
                     for row in range(y, y + h))
 
 
+def snapshots(directory):
+    """Use only frames from the recorded run when metadata is available."""
+    metadata = directory / "run.json"
+    if not metadata.exists():
+        return {p.name: p for p in directory.glob("frame-*.ppm")}
+    hashes = json.loads(metadata.read_text())["video_sha256"]
+    result = {}
+    for frame, digest in hashes.items():
+        if digest is None:
+            continue
+        path = directory / f"frame-{int(frame):06}.ppm"
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError(f"Snapshot hash mismatch: {path}")
+        result[path.name] = path
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("left", type=Path)
@@ -26,8 +43,8 @@ def main():
     parser.add_argument("--region", type=int, nargs=4, required=True, metavar=("X", "Y", "W", "H"))
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    left = {p.name: p for p in args.left.glob("frame-*.ppm")}
-    right = {p.name: p for p in args.right.glob("frame-*.ppm")}
+    left = snapshots(args.left)
+    right = snapshots(args.right)
     common = sorted(left.keys() & right.keys())
     if not common:
         raise SystemExit("No common snapshots")

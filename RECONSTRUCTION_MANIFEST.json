@@ -6391,5 +6391,24 @@
     "build_save_sha256": "f63bf8afdcf10743edb740c64c2409c19ab4c2d745188fcc626f66e18a07fbb6",
     "reference_resave_sha256": "53cc05e595e931364fc11429b3093604ec6b74eb2d634bf5d04e2d1a570529dc",
     "rom_changed": false
+  },
+  "latest_trainer_script_index_fix": {
+    "date": "2026-12-15",
+    "build_sha1": "53c24ed14b6aa2d4d5661d0b1bded74584ac059d",
+    "implementation": [
+      "include/constants/field/trainer_scripts.h",
+      "src/trainer_encounter.c",
+      "src/overlay008/gym_features.c",
+      "tools/dataproc/src/trainerproc.c"
+    ],
+    "field_trainer_script_count": 928,
+    "previous_total_trainer_count": 1066,
+    "selected_engine_checks_passed": 50,
+    "selected_engine_checks_total": 50,
+    "valid_narc_members_matched": 53269,
+    "valid_narc_members_compared": 53269,
+    "invalid_target_narc_indices_excluded": 32,
+    "trainer_approach_runtime_confirmed": false,
+    "report": ".toolchain/tmp/engine-trainer-fixed.json"
   }
 }

@@ -95,7 +95,7 @@ def main():
     target = read_overlays(args.target)
     rebuilt = read_overlays(args.rebuilt)
     arm9_base, arm9 = arm9_image(args.rebuilt)
-    _, target_arm9 = arm9_image(args.target)
+    target_arm9_base, target_arm9 = arm9_image(args.target)
     symbols = subprocess.check_output([args.nm, "-S", "-a", str(args.elf)], text=True)
 
     def symbol(name):
@@ -224,6 +224,68 @@ def main():
                 checked_edges += 1
                 edges_match &= reference_calls.get(position) == known_destinations[destination]
     checks["encounter_calls_between_known_routines"] = checked_edges >= 3 and edges_match
+    # ARM9 trainer detection and approach tasks in the US Complete reference.
+    # Offsets are relative to the reference ARM9 load address.
+    trainer_routines = {
+        "FieldSystem_CheckForTrainersWantingBattle": (0x67a84, 292),
+        "FindUndefeatedTrainerInSight": (0x67ba8, 126),
+        "GetTrainerDistToPlayer": (0x67c80, 216),
+        "SysTask_ApproachingTrainer": (0x6806c, 28),
+        "ApproachingTrainerTask_UnpauseMovement": (0x68088, 28),
+        "ApproachingTrainerTask_TryFaceDirection": (0x680a4, 44),
+        "ApproachingTrainerTask_CheckRevealOrFaceDirection": (0x680d0, 70),
+        "ApproachingTrainerTask_FaceDirection": (0x68118, 56),
+        "ApproachingTrainerTask_WaitFaceDirection": (0x68150, 26),
+        "ApproachingTrainerTask_Unk_05": (0x6816c, 26),
+        "ApproachingTrainerTask_Unk_06": (0x68188, 28),
+        "ApproachingTrainerTask_RevealTrainer": (0x681a4, 20),
+        "ApproachingTrainerTask_WaitRevealTrainer": (0x681b8, 22),
+        "ApproachingTrainerTask_DelayCheckNextToPlayer": (0x681d0, 22),
+        "ApproachingTrainerTask_CheckNextToPlayer": (0x681e8, 22),
+        "ApproachingTrainerTask_StepTowardsPlayer": (0x68200, 38),
+        "ApproachingTrainerTask_WaitStepTowardsPlayer": (0x68228, 32),
+        "ApproachingTrainerTask_DelayNextToPlayer": (0x68248, 26),
+        "ApproachingTrainerTask_TryPlayerFaceTrainer": (0x68264, 124),
+        "ApproachingTrainerTask_WaitPlayerFaceTrainer": (0x682e0, 38),
+        "ApproachingTrainerTask_SwitchMovementTypeNone": (0x68308, 50),
+        "ApproachingTrainerTask_Done": (0x6833c, 8),
+    }
+    trainer_destinations = {symbol(name)[0]: target_arm9_base + offset
+                            for name, (offset, _) in trainer_routines.items()}
+    trainer_edges = 0
+    trainer_edges_match = True
+    for name, (offset, size) in trainer_routines.items():
+        code = function(None, name)
+        reference = target_arm9[offset:offset + size]
+        if name == "SysTask_ApproachingTrainer":
+            # The final literal points to the relocated task function table.
+            matches = (len(code) == size
+                       and normalize_thumb_calls(code[:-4]) == normalize_thumb_calls(reference[:-4])
+                       and struct.unpack_from("<I", code, size - 4)[0] == symbol("sApproachingTrainerTask")[0]
+                       and struct.unpack_from("<I", reference, size - 4)[0] == target_arm9_base + 0xef6d0)
+        else:
+            matches = len(code) == size and normalize_thumb_calls(code) == normalize_thumb_calls(reference)
+        checks[f"trainer_{name}_except_call_offsets"] = matches
+        rebuilt_calls = dict(thumb_call_targets(code, symbol(name)[0]))
+        reference_calls = dict(thumb_call_targets(reference, target_arm9_base + offset))
+        for position, destination in rebuilt_calls.items():
+            if destination in trainer_destinations:
+                trainer_edges += 1
+                trainer_edges_match &= reference_calls.get(position) == trainer_destinations[destination]
+    checks["trainer_calls_between_known_routines"] = trainer_edges >= 2 and trainer_edges_match
+    table_name = "sApproachingTrainerTask"
+    rebuilt_table = function(None, table_name)
+    reference_table = target_arm9[0xef6d0:0xef6d0 + len(rebuilt_table)]
+    expected_tasks = [name for name in trainer_routines if name.startswith("ApproachingTrainerTask_")]
+    checks["trainer_approach_task_table_targets"] = (
+        len(rebuilt_table) == len(reference_table) == 4 * len(expected_tasks)
+        and all(
+            struct.unpack_from("<I", rebuilt_table, index * 4)[0] == (symbol(name)[0] | 1)
+            and struct.unpack_from("<I", reference_table, index * 4)[0]
+            == ((target_arm9_base + trainer_routines[name][0]) | 1)
+            for index, name in enumerate(expected_tasks)
+        )
+    )
     report = {"checks": checks, "passed": sum(checks.values()), "total": len(checks),
               "note": "Selected patch sites only. Instruction encodings and target offsets are specific to this build architecture and US reference."}
     encoded = json.dumps(report, indent=2) + "\n"

@@ -1805,3 +1805,13 @@ Ein manuell gesteuerter melonDS-Lauf des Builds erreichte nach dem Verity-See Sa
 Der in Zweiblatt erstellte Build-Spielstand wurde in der Referenz geladen. Anschließend wurde in der Referenz erneut gespeichert und dieser Spielstand im Build geladen. Die gefundenen drei Blockprüfsummen waren in beiden Dateien gültig. Beide Richtungen zeigten im National-Pokédex 5 gesehene und 1 erhaltenes Pokémon. Im Vergleich der Referenz mit dem Build nach dem Rückladen waren 3/3 ausgewählte spätere Vollbilder identisch. Die beiden früheren Ladeaufnahmen unterschieden sich teilweise. Weitere Pokédex-Seiten, PC-Inhalte und spätere Storyflags wurden hier nicht geprüft.
 
 Die Eingaben stehen in `tools/renegade/twinleaf_load_dex_inputs.json` und `tools/renegade/twinleaf_target_resave_inputs.json`. Build-Spielstand SHA-256 `f63bf8afdcf10743edb740c64c2409c19ab4c2d745188fcc626f66e18a07fbb6`, Referenz-Neuspeicherung SHA-256 `53cc05e595e931364fc11429b3093604ec6b74eb2d634bf5d04e2d1a570529dc`. Die Dateien bleiben lokal. Die ROM wurde nicht verändert.
+
+## Trainer-Annäherung und gemeinsamer Skriptindex (2026-12-15)
+
+Beim Test auf Route 202 fiel ein möglicher Stillstand beim Betreten einer Trainer-Sichtlinie auf. Der anschließende Binärvergleich zeigte einen falschen Skriptindex in der gebauten Annäherungsroutine. Durch die zusätzlichen Trainer war `MAX_TRAINERS` auf 1066 gestiegen. Die gemeinsame Skripttabelle enthält weiterhin 928 Trainer-Einträge und danach das Annäherungsskript. Die Referenz verwendet dafür die Skript-ID 3928.
+
+`FIELD_TRAINER_SCRIPT_COUNT` hält die Grenze für Skriptgenerator, Einzel- und Doppeltrainer sowie die entsprechende Gym-Routine zusammen. Die drei Aufrufstellen verwenden nun den Index 928. Die gebaute ARM9-Routine stimmt an dieser Stelle nach Normalisierung relativer Aufrufadressen mit der Referenz überein.
+
+Der neue Build hat SHA-1 `53c24ed14b6aa2d4d5661d0b1bded74584ac059d`. Der Engine-Audit besteht **50/50 ausgewählte Kontrollen (100 %)**. Er umfasst 22 zusätzliche Kontrollen für Trainer-Erkennung, Annäherungszustände und deren Sprungtabelle. Die Aufrufziele wurden nur für Aufrufe zwischen den erfassten Routinen geprüft. Der erneute NARC-Audit bestätigt **53.269/53.269 gültige Zielmember (100 %)** in 214 Archiven. 32 ungültige Zielindizes bleiben ausgeschlossen. 13/13 Python-Tests bestehen.
+
+Ein erneuter Emulatorlauf erreichte den Rivalenkampf und spielte ihn bis zur Rückkehr ins Feld. Die gezielte Wiederholung der ursprünglichen Trainer-Sichtlinie blieb bei einem weiteren Stillstand uneindeutig. Die Korrektur des falschen Index ist statisch belegt. Ein erfolgreicher Lauf durch diese konkrete Trainerbegegnung und die Ursache aller beobachteten Stillstände stehen noch aus.

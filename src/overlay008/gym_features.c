@@ -7,6 +7,7 @@
 #include "constants/field/field_effect_renderer.h"
 #include "constants/field/map.h"
 #include "constants/field/script_ranges.h"
+#include "constants/field/trainer_scripts.h"
 #include "constants/graphics.h"
 #include "constants/scrcmd.h"
 #include "constants/sunyshore_gym_buttons.h"
@@ -3978,7 +3979,7 @@ BOOL HearthomeGym_CheckIfPlayerSeesTrainer(FieldSystem *fieldSystem)
             if (trainerDistance != DISTANCE_INVALID) {
                 int scriptID = MapObject_GetScript(trainerObj);
 
-                ScriptManager_Set(fieldSystem, SCRIPT_ID(SINGLE_BATTLES, MAX_TRAINERS), trainerObj);
+                ScriptManager_Set(fieldSystem, SCRIPT_ID(SINGLE_BATTLES, FIELD_TRAINER_SCRIPT_COUNT), trainerObj);
                 ScriptManager_SetApproachingTrainer(fieldSystem, trainerObj, trainerDistance, playerDirOpposite, scriptID, Script_GetTrainerID(scriptID), APPROACH_TYPE_SINGLES, 0);
                 return TRUE;
             }

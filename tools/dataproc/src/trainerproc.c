@@ -8,6 +8,7 @@
 #include "game_types.h"
 
 #include "constants/battle.h"
+#include "constants/field/trainer_scripts.h"
 #include "constants/moves.h"
 #include "constants/pokemon.h"
 #include "generated/trainers.h"
@@ -116,7 +117,7 @@ static size_t          numTrainerNames = 0;
 enum { RENEGADE_TRAINER_NAME_COUNT = 1201 };
 // Renegade keeps the original field-trainer script and offset tables.
 // Additional trainer records are used by dedicated scripts.
-enum { FIELD_TRAINER_COUNT = TRAINER_RENEGADE_0928_DAWN };
+enum { FIELD_TRAINER_COUNT = FIELD_TRAINER_SCRIPT_COUNT };
 
 static void EmitTrainerScripts(void)
 {

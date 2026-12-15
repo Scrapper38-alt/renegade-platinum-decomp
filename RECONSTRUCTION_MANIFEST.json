@@ -6747,5 +6747,20 @@
     "tested_eevee_branches_total": 7,
     "defined_eevee_branches_total": 7,
     "rom_changed": false
+  },
+  "latest_dawn_stone_runtime": {
+    "date": "2026-12-15",
+    "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
+    "cases": {
+      "snorunt_female": 478,
+      "snorunt_male": 361,
+      "kirlia_male": 475,
+      "kirlia_female": 281
+    },
+    "cases_passed": 4,
+    "cases_total": 4,
+    "save_categories_matched_each": 9,
+    "save_categories_compared_each": 9,
+    "rom_changed": false
   }
 }

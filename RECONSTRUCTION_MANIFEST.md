@@ -1855,3 +1855,12 @@ Die lokalen Werkzeuge akzeptieren `--stone sun`, `--stone moon` und `--stone fir
 Die weiteren Tests mit Donnerstein, Wasserstein, Blattstein und Eisstein ergaben in beiden ROMs jeweils die erwartete Entwicklung. Die verwendeten Steine wurden verbraucht und die entwickelten Arten im Pokédex registriert. **7/7 Evoli-Entwicklungswege (100 %)** sind damit im Spiel geprüft. Für jeden Weg stimmen **9/9 Spielstand-Kategorien (100 %)** überein.
 
 Die Tests verwenden vorbereitete Spielstände. Der Eisstein nutzt intern die Item-ID `ITEM_CONTEST_PASS`. Die Optionen des Testwerkzeugs umfassen `fire`, `sun`, `moon`, `thunder`, `water`, `leaf` und `ice`. Andere Pokémon und Entwicklungsmethoden bleiben gesondert zu prüfen. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.
+
+
+## Geschlechtsabhängige Entwicklung mit Funkelstein (2026-12-15)
+
+Weibliches Snorunt entwickelte sich zu Froslass und männliches Kirlia zu Galagladi. Bei männlichem Snorunt und weiblichem Kirlia blieb die Entwicklung aus und der Funkelstein im Beutel. Die erwarteten Ergebnisse stimmen in **4/4 Fällen (100 %)** zwischen Build und Referenz überein. Je Fall stimmen **9/9 Spielstand-Kategorien (100 %)** überein.
+
+Die Tests verwenden vorbereitete Team-Pokémon mit gesetztem Persönlichkeitswert für das jeweilige Geschlecht. Der Stein wurde aus dem Beutel benutzt. Die ROM blieb unverändert. Eine Gesamtumsetzungsquote ist weiterhin nicht belastbar.
+
+`python3 tools/renegade/make_dawn_evolution_fixture.py quelle.sav test.sav eingaben.json snorunt female` erzeugt eine Testkopie. `python3 tools/renegade/verify_dawn_evolution_saves.py test.sav build.sav referenz.sav snorunt female` prüft das Ergebnis. Die Werkzeuge unterstützen auch `kirlia` sowie `male`.

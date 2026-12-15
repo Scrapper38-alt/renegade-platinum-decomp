@@ -1,3 +1,9 @@
+## Textdrucker-Zustand (2026-12-15)
+
+`Text_CreatePrinterTask` und `Text_ResetAllPrinters` verweisen auf dieselben 32 Byte Laufzeitspeicher. Beide Zugriffe stimmen nach Prüfung der relativen Adressen überein.
+
+Der Speichergraph ordnet **466/557 Zielpaare (83,66 %)** zu, 91 bleiben offen. Der Begegnungsgraph ordnet **553/648 (85,34 %)** zu, 95 bleiben offen. 15 Werkzeugtests bestanden. Der ROM-Build blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Grafik-Ebenen im Aufrufgraphen (2026-12-15)
 
 Die Registerzustände beider Grafik-Engines sind über unabhängige Schreib- und Umschaltfunktionen zugeordnet. Engine A verwendet dabei die Basis von Engine B mit vier Byte Versatz. Die geprüften Zugriffe stimmen in beiden ROMs überein.

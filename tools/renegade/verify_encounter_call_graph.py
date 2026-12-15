@@ -366,6 +366,10 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
     layers_a = (layers_b[0] + 4, layers_b[1] + 4)
     layers_a_evidence = {"build_state": hex(layers_a[0]), "target_state": hex(layers_a[1]),
                          "reference_kind": "adjacent base plus four, verified store"}
+    printers, printers_evidence = verify_literal_state(
+        build_arm9, target_arm9, symbols, mappings, "sTextPrinterTasks", 32,
+        (("Text_CreatePrinterTask", 0x0201d67c, 0x30),
+         ("Text_ResetAllPrinters", 0x0201d710, 0x10)))
     anchors = {comm_system[0] - 8: (comm_system[1] - 8, "CommSys BSS base"),
                build_rng["rng"]: (target_rng["rng"], "sLCRNGState"),
                build_rng["rng"] - 4: (target_rng["rng"] - 4, "LCRNG state base")}
@@ -380,6 +384,7 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
                                        (save[0], save[1], 4, "sSaveDataPtr"),
                                        (layers_a[0], layers_a[1], 4, "sEngineALayers"),
                                        (layers_b[0], layers_b[1], 4, "sEngineBLayers"),
+                                       (printers[0], printers[1], 32, "sTextPrinterTasks"),
                                        (comm_system[0], comm_system[1], 4, "sCommunicationSystem")):
         for offset in range(size):
             label = name if offset == 0 else f"{name}+{offset:#x}"
@@ -409,7 +414,8 @@ def verified_state_anchors(build_arm9, target_arm9, symbols, rng_address, other_
                      "sound_archive_current": sound_evidence, "communication": comm_evidence,
                      "sound_command_list": command_evidence, "save_data": save_evidence,
                      "communication_system": comm_system_evidence, "error_printer_lock": printer_evidence,
-                     "graphics_layers_a": layers_a_evidence, "graphics_layers_b": layers_b_evidence}
+                     "graphics_layers_a": layers_a_evidence, "graphics_layers_b": layers_b_evidence,
+                     "text_printer_tasks": printers_evidence}
 
 
 def compare_external_arm9(build_arm9, target_arm9, symbols, external):

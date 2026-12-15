@@ -36,6 +36,16 @@
       "intro_input_compared_states": 199,
       "scope": "Frame-sampled RNG state changes aligned by VBlank, including the first sample. Later wild encounter divergence remains unresolved."
     },
+    "lake_rng_diagnostic": {
+      "built_seed": "0x1c00134d",
+      "reference_seed": "0x1c00134b",
+      "built_vblank": 4937,
+      "reference_vblank": 4935,
+      "seed_minus_vblank_equal": true,
+      "aligned_seed_resolves_all_later_divergence": false,
+      "rom_changed": false,
+      "scope": "Prepared Lake Verity return, fixed emulator clock. A diagnostic RAM write aligned the seed only in test runs. Later timing differences remain."
+    },
     "container_audit": {
       "common_narc_archives": 214,
       "raw_equal_archives": 198,

@@ -70,6 +70,15 @@ def compare(left, right, first, last):
             "differences": differences}
 
 
+def seed_event(trace, value, first_vblank, last_vblank):
+    """Find the first observed seed value and subtract its sampled VBlank."""
+    for frame, row in sorted(trace["memory_observations"].items(), key=lambda pair: int(pair[0])):
+        if row["rng"] == value and row["vblank"] is not None and first_vblank <= row["vblank"] <= last_vblank:
+            return {"frame": int(frame), "vblank": row["vblank"], "seed": value,
+                    "seed_minus_vblank": (value - row["vblank"]) & 0xffffffff}
+    raise ValueError("Seed value not found in requested interval")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -80,13 +89,21 @@ def main():
     trace.add_argument("reference", type=Path)
     trace.add_argument("--first-vblank", type=int, required=True)
     trace.add_argument("--last-vblank", type=int, required=True)
+    seed = sub.add_parser("seed-event")
+    seed.add_argument("trace", type=Path)
+    seed.add_argument("--value", type=lambda value: int(value, 0), required=True)
+    seed.add_argument("--first-vblank", type=int, required=True)
+    seed.add_argument("--last-vblank", type=int, required=True)
     args = parser.parse_args()
     if args.command == "addresses":
         base, image = arm9_image(args.rom)
         result = {key: hex(value) for key, value in rng_addresses(image, base).items()}
-    else:
+    elif args.command == "compare":
         result = compare(*(json.loads(path.read_text()) for path in (args.built, args.reference)),
                          args.first_vblank, args.last_vblank)
+    else:
+        result = seed_event(json.loads(args.trace.read_text()), args.value,
+                            args.first_vblank, args.last_vblank)
     print(json.dumps(result, indent=2))
     if args.command == "compare" and not result["matching"]:
         raise SystemExit(1)

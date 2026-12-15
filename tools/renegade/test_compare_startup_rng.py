@@ -2,7 +2,7 @@ import struct
 import unittest
 from unittest.mock import patch
 
-from compare_startup_rng import compare, rng_addresses, transitions
+from compare_startup_rng import compare, rng_addresses, seed_event, transitions
 
 
 class StartupRngTest(unittest.TestCase):
@@ -34,6 +34,12 @@ class StartupRngTest(unittest.TestCase):
     def test_incomplete_trace_rejected(self):
         with self.assertRaises(ValueError):
             transitions({"1": {"rng": 5, "vblank": 10}}, 10, 11)
+
+    def test_seed_event_subtracts_sampled_counter(self):
+        trace = {"memory_observations": {"5": {"rng": 104, "vblank": 100}}}
+        self.assertEqual(seed_event(trace, 104, 90, 110)["seed_minus_vblank"], 4)
+        with self.assertRaises(ValueError):
+            seed_event(trace, 104, 101, 110)
 
 
 if __name__ == "__main__":

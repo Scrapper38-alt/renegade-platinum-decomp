@@ -1,6 +1,6 @@
 ## Aktueller Stand (2026-12-15)
 
-Der aktuelle Floaroma-Batch rekonstruiert den Doppelkampf gegen beide Grunts (Trainer 0x0128 und 0x0129), die Honigbaum-Artenwahl und die Grass-Master-Pfade. Das Script-Archiv baut; der Vollbuild ist durch SIGSYS beim gebündelten CodeWarrior-Compiler blockiert.
+Floaroma verwendet jetzt den Zieldoppelkampf gegen beide Grunts. Im Lake-Verity-Member stimmen nach dem Umordnen der Setup-Hilfen die ersten drei Entry-Offsets exakt; spätere Trainer- und Szenenblöcke sind noch offen. Script-Archiv-Build gelingt, der Vollbuild ist durch SIGSYS beim gebündelten CodeWarrior-Compiler blockiert.
 
 - Letzter erfolgreicher Vollbuild vor dem aktuellen Source-Stand: SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`. Der Script-Archiv-Build gelingt; der aktuelle Vollbuild bricht ab, weil `mwccarm` mit `Bad system call` (SIGSYS) beendet wird.
 - Geänderte Script-Member byteidentisch: **175/215 (81,40 %)**. Vergleichbare geänderte NARC-Member byteidentisch: **6.452/6.492 (99,38 %)**. Das sind Payload-Bytequoten, keine Gesamtumsetzungsquote.
@@ -2243,3 +2243,11 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Member 277 ist nun 1.456 statt 1.424 Zielbyte lang, weicht an 75 Bytes ab und hat passende Entry-Offsets. Die Script-Quote bleibt **175/215 (81,40 %)**, die NARC-Quote **6.452/6.492 (99,38 %)**. Script-Archiv-Build erfolgreich; Vollbuild derzeit durch `mwccarm` SIGSYS blockiert. Letzter erfolgreicher Vollbuild-SHA-1 `6e9669d5e0d5b13b85d46feae40a1431c70597d7`.
 - ROM-Vergleich weiterhin 20 benannte Pfade/304 FAT-Einträge; Laufzeit- und Speicherstandtests sind offen. Honigbaumprüfung 20/20.
 - Audits: `.toolchain/tmp/script-audit-floaroma-grassmaster.json`, `.toolchain/tmp/narc-coverage-floaroma-grassmaster.json` und `.toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json`.
+
+
+## Lake Verity: erste Entry-Offsets angeglichen (2026-12-15)
+
+- Setup-Routinen für Professor Rowan und die Gegenfigur lagen im nativen Script vor OnLoad und Professor Rowan. Sie wurden hinter die Entry-Scripts verschoben. Dadurch stimmen die ersten drei Ziel-Entry-Offsets `[30, 97, 99]` jetzt exakt.
+- Member 352 bleibt strukturell unvollständig: Ziel 1.392 Byte, rekonstruiert 800 Byte; abweichende Bytes sanken von 1.148 auf 1.122. Die restlichen vier Entry-Offsets und die mehrfachen Trainer-Szenen fehlen noch.
+- Gesamtquoten unverändert: **175/215 Scripts (81,40 %)** und **6.452/6.492 vergleichbare NARC-Member (99,38 %)**. Script-Archiv-Build gelang. Vollbuild weiter durch `mwccarm` SIGSYS blockiert.
+- Audit: `.toolchain/tmp/script-audit-lake-verity-order1.json`.

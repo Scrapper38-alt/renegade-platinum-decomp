@@ -40,10 +40,10 @@
   },
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
-    "status": "floaroma_meadow_control_flow_reconstructed; script_archive_build_success; full_rom_rebuild_blocked_by_sigsys; runtime_and_save_validation_pending",
+    "status": "lake_verity_entry_order_partially_aligned; script_archive_build_success; full_rom_rebuild_blocked_by_sigsys; runtime_and_save_validation_pending",
     "source": "res/field/maps/floaroma_meadow/scripts.s",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
-    "build_result": "The field script NARC builds successfully. A full ROM rebuild currently stops when the bundled CodeWarrior compiler mwccarm is terminated with Bad system call (SIGSYS) while compiling unrelated C sources; invoking mwccarm -version reproduces the failure. The current Floaroma member 277 is 1,456 bytes vs 1,424 target bytes, with 75 differing bytes and all nine entry offsets matching.",
+    "build_result": "The field script NARC builds successfully. A full ROM rebuild currently stops when the bundled CodeWarrior compiler mwccarm is terminated with Bad system call (SIGSYS) while compiling unrelated C sources; invoking mwccarm -version reproduces the failure. The current Floaroma member 277 is 1,456 bytes vs 1,424 target bytes, with 75 differing bytes and all nine entry offsets matching. Lake Verity script member 352 now matches the first three target entry offsets after moving setup helpers behind the entry scripts; differing bytes fell from 1,148 to 1,122.",
     "latest_measured_payload_identity": {
       "matched_members": 6452,
       "comparable_members": 6492,
@@ -55,7 +55,7 @@
       "note": "Scoped byte identity among comparable changed NARC payloads and changed script members; not overall implementation completion or whole-ROM identity. Floaroma Meadow member 277 remains mismatched at 75 differing bytes."
     },
     "audits": [
-      ".toolchain/tmp/script-audit-floaroma-after-goto-alt.json"
+      ".toolchain/tmp/script-audit-lake-verity-order1.json"
     ],
     "last_successful_full_rom_sha1": "6e9669d5e0d5b13b85d46feae40a1431c70597d7",
     "full_rom_sha1_current_source": null,
@@ -5701,5 +5701,47 @@
     "narc_audit": ".toolchain/tmp/narc-coverage-floaroma-grassmaster.json",
     "whole_rom_report": ".toolchain/tmp/current-vs-renegade-floaroma-grassmaster.json",
     "full_rom_build_blocker": "mwccarm exits with Bad system call (SIGSYS) while compiling C sources; the script archive build succeeds."
+  },
+  "latest_lake_verity_batch": {
+    "name": "Align Lake Verity initial script entry order",
+    "date": "2026-12-15",
+    "source_file": "res/field/maps/lake_verity/scripts.s",
+    "script_archive_member": 352,
+    "target_member_bytes": 1392,
+    "rebuilt_member_bytes": 800,
+    "differing_bytes": 1122,
+    "previous_differing_bytes": 1148,
+    "target_entry_offsets": [
+      30,
+      97,
+      99,
+      406,
+      658,
+      868,
+      1043
+    ],
+    "rebuilt_entry_offsets": [
+      30,
+      97,
+      99,
+      211,
+      360,
+      456,
+      676
+    ],
+    "first_three_entry_offsets_match": true,
+    "behavior": "Relocated setup-position and counterpart-graphics helper scripts after the entry scripts; behavior unchanged.",
+    "script_archive_build": true,
+    "full_rom_build": false,
+    "full_rom_build_blocker": "mwccarm exits with Bad system call (SIGSYS) while compiling C sources.",
+    "changed_narc_identity": {
+      "comparable_members": 6492,
+      "matched_members": 6452,
+      "percent": 99.38
+    },
+    "exact_changed_script_members": 175,
+    "comparable_changed_script_members": 215,
+    "exact_changed_script_percent": 81.4,
+    "script_audit": ".toolchain/tmp/script-audit-lake-verity-order1.json"
   }
 }

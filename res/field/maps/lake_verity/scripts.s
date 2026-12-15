@@ -21,39 +21,7 @@ LakeVerity_OnTransition:
     GoToIfEq VAR_MAP_LOCAL_0x00, GENDER_FEMALE, LakeVerity_SetCounterpartGraphicsLucas
     End
 
-LakeVerity_SetCounterpartGraphicsDawn:
-    SetVar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_PLAYER_F
-    End
-
-LakeVerity_SetCounterpartGraphicsLucas:
-    SetVar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_PLAYER_M
-    End
-
-LakeVerity_SetProfRowanStartPosition:
-    SetObjectEventPos LOCALID_PROF_ROWAN, 46, 50
-    SetObjectEventMovementType LOCALID_PROF_ROWAN, MOVEMENT_TYPE_LOOK_NORTH
-    SetObjectEventDir LOCALID_PROF_ROWAN, DIR_NORTH
-    Return
-
-LakeVerity_SetPositionsDuringTeamGalactic:
-    SetObjectEventPos LOCALID_PROF_ROWAN, 46, 51
-    SetObjectEventMovementType LOCALID_PROF_ROWAN, MOVEMENT_TYPE_LOOK_SOUTH
-    SetObjectEventDir LOCALID_PROF_ROWAN, DIR_SOUTH
-    Return
-
-LakeVerity_SetPositionsAfterTeamGalactic:
-    SetObjectEventPos LOCALID_PROF_ROWAN, 50, 37
-    SetObjectEventMovementType LOCALID_PROF_ROWAN, MOVEMENT_TYPE_LOOK_WEST
-    SetObjectEventDir LOCALID_PROF_ROWAN, DIR_WEST
-    SetObjectEventPos LOCALID_COUNTERPART, 50, 39
-    SetObjectEventMovementType LOCALID_COUNTERPART, MOVEMENT_TYPE_LOOK_WEST
-    SetObjectEventDir LOCALID_COUNTERPART, DIR_WEST
-    Return
-
 LakeVerity_OnLoad:
-    End
-
-LakeVerity_Unused:
     End
 
 LakeVerity_ProfRowan:
@@ -262,5 +230,37 @@ LakeVerity_Movement_PlayerFaceWest:
 LakeVerity_GruntM:
     EventMessage LakeVerity_Text_WhatsWithThisOldTimer
     End
+
+LakeVerity_Unused:
+    End
+
+LakeVerity_SetCounterpartGraphicsDawn:
+    SetVar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_PLAYER_F
+    End
+
+LakeVerity_SetCounterpartGraphicsLucas:
+    SetVar VAR_OBJ_GFX_ID_0, OBJ_EVENT_GFX_PLAYER_M
+    End
+
+LakeVerity_SetProfRowanStartPosition:
+    SetObjectEventPos LOCALID_PROF_ROWAN, 46, 50
+    SetObjectEventMovementType LOCALID_PROF_ROWAN, MOVEMENT_TYPE_LOOK_NORTH
+    SetObjectEventDir LOCALID_PROF_ROWAN, DIR_NORTH
+    Return
+
+LakeVerity_SetPositionsDuringTeamGalactic:
+    SetObjectEventPos LOCALID_PROF_ROWAN, 46, 51
+    SetObjectEventMovementType LOCALID_PROF_ROWAN, MOVEMENT_TYPE_LOOK_SOUTH
+    SetObjectEventDir LOCALID_PROF_ROWAN, DIR_SOUTH
+    Return
+
+LakeVerity_SetPositionsAfterTeamGalactic:
+    SetObjectEventPos LOCALID_PROF_ROWAN, 50, 37
+    SetObjectEventMovementType LOCALID_PROF_ROWAN, MOVEMENT_TYPE_LOOK_WEST
+    SetObjectEventDir LOCALID_PROF_ROWAN, DIR_WEST
+    SetObjectEventPos LOCALID_COUNTERPART, 50, 39
+    SetObjectEventMovementType LOCALID_COUNTERPART, MOVEMENT_TYPE_LOOK_WEST
+    SetObjectEventDir LOCALID_COUNTERPART, DIR_WEST
+    Return
 
     .balign 4, 0

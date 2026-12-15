@@ -1528,3 +1528,8 @@ Eine frühere Auswertung deutete die Branchziele falsch: Die Good-Rod-Vergabe be
 - Script member 277 now measures 1,456 bytes against 1,424 target bytes, with 75 differing bytes and all nine entry offsets matching. Changed-script exact identity remains **175/215 (81.40%)**; comparable changed-NARC identity remains **6,452/6,492 (99.38%)**. These are scoped byte matches, not overall implementation percentages.
 - The script NARC build succeeded. The full ROM rebuild did not complete: bundled `mwccarm` exits with `Bad system call` (SIGSYS) during C compilation; running `mwccarm -version` reproduces it. The last successful full ROM SHA-1 remains `6e9669d5e0d5b13b85d46feae40a1431c70597d7` from before this source update.
 - Runtime and save compatibility remain untested. Audit: `.toolchain/tmp/script-audit-floaroma-after-goto-alt.json`.
+
+
+## Lake Verity initial entry alignment (2026-12-15)
+
+Moving setup helper scripts after the entry scripts made target entry offsets 30, 97, and 99 match exactly. Script member 352 remains incomplete: target 1,392 bytes, rebuilt 800 bytes, and 1,122 differing bytes (down from 1,148). Four later entry offsets and repeated trainer scenes remain unresolved. Exact changed-script coverage remains **175/215 (81.40%)** and comparable changed-NARC identity remains **6,452/6,492 (99.38%)**. The script archive built; full ROM rebuild remains blocked by `mwccarm` terminating with SIGSYS. Evidence: `.toolchain/tmp/script-audit-lake-verity-order1.json`.

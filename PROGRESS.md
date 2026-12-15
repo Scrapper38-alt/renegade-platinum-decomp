@@ -1,3 +1,11 @@
+## Spielstand-Rundtest nach der Liga (2026-12-15)
+
+Ein lokal vorbereiteter Spielstand nach der Champion-Sequenz wurde mit einem Pokémon in PC-Fach 18, Platz 30 ergänzt. Der Build lud ihn und speicherte über das Spielmenü. Die Referenz lud und speicherte diesen Stand erneut. Anschließend lud und speicherte der Build den Referenzstand.
+
+**9/9 geprüfte Kategorien (100 %)** stimmten zwischen den gespeicherten Ständen in beiden Richtungen überein. Dazu gehören Team, Beutel, registrierter Gegenstand, Variablen, Flags, PC, Trainerdaten, Position und Pokédex. Der zusätzliche PC-Eintrag blieb erhalten. Alle vier Speicherblöcke hatten gültige Prüfsummen. Es gab keine diagnostischen RAM-Schreibzugriffe während der Emulatorläufe.
+
+Die Eingaben stehen in `tools/renegade/late_champion_resave_inputs.json`. Den PC-Testeintrag erzeugt `make_box_save_fixture.py`. Der Vergleich erfolgt mit `compare_save_contents.py`. Der Ausgangsstand wurde vorbereitet. Die Prüfung umfasst diesen Speicherpunkt und liefert keine Gesamtquote für die Spielrekonstruktion. Die ROM blieb unverändert.
+
 ## Benannte Initialisierungsfunktionen (2026-12-15)
 
 Die bisher als `sub_02073E18` und `sub_02074044` bezeichneten Funktionen heißen im Quellcode jetzt `BoxPokemon_InitWith` und `Pokemon_InitWithNature`. Aufrufer, Deklaration und der ARM9-Prüfer wurden angepasst. Die alten Namen in historischen Graphbefunden beziehen sich auf die damaligen Symbole.

@@ -108,11 +108,12 @@ def verify(clean_path, target_path, build_path, elf, nm):
     helper_names = ("BattleMon_Get", "BasicTypeMulApplies", "Battler_Ability", "Battler_IgnorableAbility",
                     "BattleSystem_Divide", "Battler_HeldItemEffect", "Battler_HeldItemPower",
                     "ApplyTypeMultiplier", "MoveIsOnDamagingTurn")
+    nested_helper_names = ("Battler_HeldItem", "BattleSystem_GetItemData", "Battler_MonType")
     nested_pairs = dict(call_pairs)
-    for name in helper_names:
+    for name in helper_names + nested_helper_names:
         address, code = symbol(16, name)
-        require(address in call_pairs, "type helper target " + name)
-        other_address = call_pairs[address]
+        require(address in nested_pairs, "type helper target " + name)
+        other_address = nested_pairs[address]
         offset = other_address - target[16][0]
         require(offset >= 0 and offset + len(code) <= len(target[16][3]), "type helper range " + name)
         left, right = bytearray(code), bytearray(target[16][3][offset:offset + len(code)])
@@ -235,6 +236,7 @@ def verify(clean_path, target_path, build_path, elf, nm):
             "type_chart_application_bytes": len(chart_use), "type_chart_application_calls": len(chart_calls),
             "type_chart_application_distinct_targets": len(call_pairs),
             "type_helper_count": len(helper_names), "type_helper_bytes": helper_bytes,
+            "type_nested_helper_count": len(nested_helper_names),
             "type_helper_call_sites": helper_calls,
             "type_chart_pointer_sites_per_rom": len(TYPE_POINTERS), "pokedex_types": 18,
             "intro_species_arguments": 2, "gts_requirements_bytes": len(gts),

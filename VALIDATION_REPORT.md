@@ -1,3 +1,7 @@
+## Weitere Helfer der Typenwirkung (2026-12-15)
+
+`Battler_HeldItem`, `BattleSystem_GetItemData` und `Battler_MonType` stimmen zusammen über **300/300 Byte (100 %)** nach Aufrufnormalisierung überein. Damit sind zwölf Kampfroutinen unterhalb der Typenberechnung geprüft. Ihre 21 Aufrufstellen wurden auf konsistente Zielzuordnung geprüft. Weitere Unterfunktionen bleiben teilweise ungeprüft. Der ROM-Build blieb unverändert.
+
 ## Direkte Helfer der Typenwirkung (2026-12-15)
 
 Die zehn direkten Ziele von `BattleSystem_ApplyTypeChart` sind nun zugeordnet. Neun Kampfroutinen stimmen über **1.650/1.650 Byte (100 %)** nach Aufrufnormalisierung und Prüfung der Tabellenadressen überein. Das zehnte Ziel ist die zuvor byteweise geprüfte Division. Die 15 Aufrufstellen der neun Routinen wurden auf konsistente Zielzuordnung geprüft. Die vollständige Ausführung der Unterfunktionen bleibt ungeprüft. Der ROM-Build blieb unverändert.

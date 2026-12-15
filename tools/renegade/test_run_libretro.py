@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from run_libretro import parse_memory_write, restore_inputs, write_memory_word
+from run_libretro import parse_memory_write, read_watches, restore_inputs, write_memory_word
 
 
 class FakeCore:
@@ -49,6 +49,24 @@ class RestoreInputsTests(unittest.TestCase):
 
 
 class DiagnosticMemoryTests(unittest.TestCase):
+    def test_read_watches_follows_pointers_and_rejects_invalid_addresses(self):
+        class RamCore:
+            memory = C.create_string_buffer(16)
+
+            def retro_get_memory_data(self, kind):
+                return C.addressof(self.memory) if kind == 2 else None
+
+            def retro_get_memory_size(self, kind):
+                return 16 if kind == 2 else 0
+
+        core = RamCore()
+        write_memory_word(core, 0x02000000, 0x02000008)
+        write_memory_word(core, 0x0200000c, 123)
+        self.assertEqual(read_watches(core, {
+            "pointer": [0x02000000], "value": [0x02000000, 4],
+            "invalid": [0x02000000, 8], "outside": [0x02000010],
+        }), {"pointer": 0x02000008, "value": 123, "invalid": None, "outside": None})
+
     def test_parse_word(self):
         self.assertEqual(parse_memory_write("6500:0x021bf914:0x12345678"),
                          (6500, 0x021bf914, 0x12345678))

@@ -59,6 +59,24 @@ def write_memory_word(core, address, value):
     C.memmove(ram + address - 0x02000000, struct.pack("<I", value), 4)
 
 
+def read_watches(core, watches):
+    """Read DS main-RAM words, following each chain until its final value."""
+    ram, size = core.retro_get_memory_data(2), core.retro_get_memory_size(2)
+    values = {}
+    for name, chain in watches.items():
+        address = chain[0]
+        value = None
+        for offset in [*chain[1:], None]:
+            if not ram or not 0x02000000 <= address <= 0x02000000 + size - 4:
+                value = None
+                break
+            value = struct.unpack("<I", C.string_at(ram + address - 0x02000000, 4))[0]
+            if offset is not None:
+                address = value + offset
+        values[name] = value
+    return values
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("core", type=Path)
@@ -69,6 +87,9 @@ def main():
     parser.add_argument("--snapshots", help="comma-separated frame numbers to capture")
     parser.add_argument("--option", action="append", default=[], help="core option as key=value")
     parser.add_argument("--watch", action="append", default=[], help="read name=address,offset,... pointer chain from DS main RAM at snapshots")
+    parser.add_argument("--watch-interval", type=int, help="sample watches every N frames without taking extra images")
+    parser.add_argument("--watch-if", help="record only when a named watch equals an integer, e.g. overlay=16")
+    parser.add_argument("--watch-changes", action="store_true", help="record only changed watch values")
     parser.add_argument("--write-memory", action="append", default=[], type=parse_memory_write,
                         help="diagnostic DS RAM word write before frame:address:value (zero-based frame)")
     parser.add_argument("--trace-inputs", action="store_true")
@@ -78,6 +99,8 @@ def main():
     args = parser.parse_args()
     if args.frames < 1:
         parser.error("--frames must be positive")
+    if args.watch_interval is not None and args.watch_interval < 1:
+        parser.error("--watch-interval must be positive")
     args.output.mkdir(parents=True, exist_ok=True)
     events = json.loads(args.inputs.read_text()) if args.inputs else []
     events_by_frame = {}
@@ -223,27 +246,30 @@ def main():
         name, chain = spec.split("=", 1)
         watches[name] = [int(value, 0) for value in chain.split(",")]
     observations = {}
+    gate = None
+    if args.watch_if:
+        name, value = args.watch_if.split("=", 1)
+        if name not in watches:
+            parser.error("--watch-if must name an existing watch")
+        gate = (name, int(value, 0))
+    last_values = None
 
     def inspect_memory(frame):
+        nonlocal last_values
         if not watches:
             return
-        ram, size = core.retro_get_memory_data(2), core.retro_get_memory_size(2)
-        values = {}
-        for name, chain in watches.items():
-            address = chain[0]
-            value = None
-            for offset in [*chain[1:], None]:
-                if not ram or not 0x02000000 <= address <= 0x02000000 + size - 4:
-                    value = None
-                    break
-                value = struct.unpack("<I", C.string_at(ram + address - 0x02000000, 4))[0]
-                if offset is not None:
-                    address = value + offset
-            values[name] = value
+        values = read_watches(core, watches)
+        if gate and values.get(gate[0]) != gate[1]:
+            last_values = None
+            return
+        if args.watch_changes and values == last_values:
+            return
         observations[str(frame)] = values
+        last_values = values
 
     def snapshot(frame):
-        inspect_memory(frame)
+        if args.watch_interval is None:
+            inspect_memory(frame)
         if state["video"] is None:
             return None
         raw, width, height, pitch, fmt = state["video"]
@@ -279,6 +305,8 @@ def main():
             except ValueError as exc:
                 raise SystemExit(str(exc)) from exc
         core.retro_run()
+        if args.watch_interval and (frame + 1) % args.watch_interval == 0:
+            inspect_memory(frame + 1)
         if frame + 1 in captures or frame + 1 == args.frames:
             hashes[str(frame + 1)] = snapshot(frame + 1)
         if state["shutdown"]:

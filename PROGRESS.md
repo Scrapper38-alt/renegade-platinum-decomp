@@ -2825,3 +2825,7 @@ Die GTS-Zielprüfung ordnet nun auch **27/27 Netzwerk-Overlay-Ziele** und sechs 
 Ein zweiter GTS-Durchlauf findet für die 32 offenen ARM9-Paare plausible Zuordnungen unter der Annahme einer einheitlichen BSS-Verschiebung. Die Zuordnungen bleiben unbestätigt. **57/57 Werkzeugtests** bestehen. Die ROM blieb unverändert.
 
 Die zusätzliche GTS-Prüfung untersucht 792 Aufrufmuster aus 269 ARM9-Bereichen. Von 392 unterschiedlichen Zielpaaren passen 331 ohne die zusätzliche Layoutannahme und 61 mit dieser Annahme. **392/392 haben Kandidaten (100 %)**. Die Prüfung belegt keine vollständige Verhaltensgleichheit. **58/58 Werkzeugtests** bestehen. Die ROM blieb unverändert.
+
+## Cynthia-Runden und Zufallszustände (2026-12-15)
+
+Der neue frameweise Speichervergleich erfasst die Kampfrunde und den Zustand des Kampfgenerators. Im vorbereiteten Cynthia-Versuch stimmen **89/90 geordneten Messwerte (98,89 %)** überein. Das eine abweichende Zwischenpaar liegt auf derselben Zufallsfolge und kann durch den Zeitpunkt innerhalb eines Frames entstehen. Die Ursache des früheren Unterschieds bei AP und Rundenzähler ist damit noch nicht abschließend geklärt. Der ROM-Build ist unverändert. Die Gesamtumsetzungsquote bleibt unbekannt.

@@ -39,7 +39,16 @@
       "Coverage is scoped to the listed comparisons.",
       "Whole-ROM equivalence and complete engine behavior remain unverified.",
       "A natural full playthrough and physical DS hardware have not been tested."
-    ]
+    ],
+    "cynthia_battle_trace": {
+      "sampled_states_per_rom": 90,
+      "equal_ordered_samples": 89,
+      "equal_sample_percent": 98.89,
+      "sampling_candidates": 1,
+      "unresolved_segments": 0,
+      "scope": "One diagnostic Cynthia battle, framewise sampled turn and battle RNG state. The differing intermediate states lie on the same RNG trajectory. This does not establish full battle equivalence.",
+      "tool": "tools/renegade/compare_battle_traces.py"
+    }
   },
   "language": "English",
   "base_repository": "pret/pokeplatinum",

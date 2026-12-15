@@ -41,7 +41,7 @@
   "current_worktree_checkpoint": {
     "date": "2026-12-15",
     "status": "all_valid_narc_members_and_map_headers_exact; early_emulator_and_save_smoke_tests_passed; full_runtime_validation_pending",
-    "source": "Renegade filesystem file order and removal of unused personal archive; native gameplay and economy reconstruction",
+    "source": "Native Pokétch Move Tester type chart corrected against reference overlay 43; previous reconstruction retained",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" ninja -C build -j2 pokeplatinum.us.nds",
     "build_result": "Full ROM build succeeded under QEMU. Early boot and bidirectional early-save loading tested in melonDS DS.",
     "latest_measured_payload_identity": {
@@ -64,10 +64,13 @@
       ".toolchain/tmp/all-narcs-ordered.json",
       ".toolchain/tmp/whole-ordered.json",
       ".toolchain/tmp/economy-ordered.json",
-      ".toolchain/tmp/engine-ordered.json"
+      ".toolchain/tmp/engine-ordered.json",
+      ".toolchain/tmp/engine-movetester.json",
+      ".toolchain/tmp/narcs-movetester.json",
+      ".toolchain/tmp/whole-movetester.json"
     ],
-    "last_successful_full_rom_sha1": "5f86e2e03981c564bbdf94334000524140519645",
-    "full_rom_sha1_current_source": "5f86e2e03981c564bbdf94334000524140519645",
+    "last_successful_full_rom_sha1": "bf47b7a346f7dc7ef1c3c5dbabe03bf0bd2e0115",
+    "full_rom_sha1_current_source": "bf47b7a346f7dc7ef1c3c5dbabe03bf0bd2e0115",
     "full_rom_rebuild_blocker": null
   },
   "categories": [
@@ -565,7 +568,7 @@
   },
   "latest_rom_comparison": {
     "full_rom_build": true,
-    "rom_sha1": "5f86e2e03981c564bbdf94334000524140519645",
+    "rom_sha1": "bf47b7a346f7dc7ef1c3c5dbabe03bf0bd2e0115",
     "target_rom_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "rom_byte_identical_to_target": false,
     "changed_named_paths": 16,
@@ -580,8 +583,8 @@
     "matched_members": 53269,
     "mismatched_members": 0,
     "percent": 100.0,
-    "narc_report_outside_git": ".toolchain/tmp/all-narcs-ordered.json",
-    "whole_rom_report_outside_git": ".toolchain/tmp/whole-ordered.json",
+    "narc_report_outside_git": ".toolchain/tmp/narcs-movetester.json",
+    "whole_rom_report_outside_git": ".toolchain/tmp/whole-movetester.json",
     "note": "100% refers to valid common NARC members only. Whole ROM is not byte-identical."
   },
   "measured_coverage_metric": {
@@ -4448,7 +4451,7 @@
   "current_build": {
     "rom": "build/pokeplatinum.us.nds",
     "revision": "US Rev 0 source, target header revision 1",
-    "sha1": "5f86e2e03981c564bbdf94334000524140519645",
+    "sha1": "bf47b7a346f7dc7ef1c3c5dbabe03bf0bd2e0115",
     "build_status": "successful_full_build"
   },
   "latest_eterna_pokecenter_script_batch": {
@@ -6236,18 +6239,22 @@
   },
   "latest_engine_reconstruction_checks": {
     "date": "2026-12-15",
-    "passed": 8,
-    "total": 8,
+    "passed": 9,
+    "total": 9,
     "scope": "Selected reference patch sites and rebuilt symbols/instructions",
     "tool": "tools/renegade/verify_engine_reconstruction.py",
     "tv_animation_observed_states_equal": 2,
     "tv_animation_observed_states_per_rom": 2,
     "frame_region_tool": "tools/renegade/compare_frame_regions.py",
-    "full_engine_equivalence_verified": false
+    "full_engine_equivalence_verified": false,
+    "move_tester_chart_bytes_exact": 324,
+    "move_tester_chart_bytes_compared": 324,
+    "report": ".toolchain/tmp/engine-movetester.json",
+    "move_tester_runtime_tested": false
   },
   "latest_filesystem_batch": {
     "date": "2026-12-15",
-    "rom_sha1": "5f86e2e03981c564bbdf94334000524140519645",
+    "rom_sha1": "bf47b7a346f7dc7ef1c3c5dbabe03bf0bd2e0115",
     "matching_file_slots": 461,
     "total_file_slots": 461,
     "matching_arm9_overlay_file_ids": 122,

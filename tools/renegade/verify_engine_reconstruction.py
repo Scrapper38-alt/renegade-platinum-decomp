@@ -33,6 +33,7 @@ def main():
             raise ValueError(f"Symbol outside overlay {overlay}: {name}")
         return data[offset:offset + size]
 
+    move_tester = function(43, "sMoveTesterTypeChart")
     palette = function(11, "sMovePaletteFairy")
     obedience = function(16, "BattleControllerPlayer_CheckObedience")
     sprite = function(73, "RowanIntro_LoadEeveeSprite")
@@ -41,6 +42,7 @@ def main():
     target_gts = target[94][3][0x3270:0x32e0]
     level_arguments = bytes.fromhex("08200390281c311c")
     checks = {
+        "move_tester_chart_324_bytes": move_tester == target[43][3][0x8f0:0xa34],
         "fairy_move_palette_32_bytes": palette == target[11][3][0x28c:0x2ac],
         "target_obedience_compare_zero": target[16][3][0x13090:0x13092] == bytes.fromhex("0028"),
         "rebuilt_obedience_returns_success": obedience == bytes.fromhex("00207047"),

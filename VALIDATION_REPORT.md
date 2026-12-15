@@ -1703,3 +1703,11 @@ Der zusätzliche Audit `tools/renegade/audit_narc_packing.py` vergleicht die gü
 Bei acht der 16 Rohabweichungen sind die Memberbereiche gleich angeordnet. In diesen acht Archiven unterscheiden sich jeweils zwei Containerbytes und keine Memberbytes. Bei den übrigen acht ändern sich die Memberbereiche oder die Archivstruktur. Die gültigen Zielmember stimmen auch dort überein. Die Bedeutung der ungültigen Zielindizes ist ungeklärt. Der Audit bewertet keine Laufzeitwirkung der Containerdaten. Der Bericht liegt unter `.toolchain/tmp/narc-packing-audit.json`.
 
 Die Laufzeitprobe erreichte auf Route 201 den Rivalen-Folgezustand 3 aus Zustand 2. Der weitere Verlauf bis zum See wurde in dieser Probe nicht abgeschlossen.
+
+## Pokétch-Attacken-Tester und Feen-Typ (2026-12-15)
+
+Der Attacken-Tester besaß eine eigene Feen-Zeile mit zusätzlichen Typenwechselwirkungen. Overlay 43 ist zwischen der sauberen ROM und der Referenz identisch. Seine Tabelle enthält für Typ 9 ausschließlich neutrale Werte. Die native Tabelle wurde entsprechend korrigiert. Der Vollbuild gelang mit SHA-1 `bf47b7a346f7dc7ef1c3c5dbabe03bf0bd2e0115`.
+
+Der Tabellenvergleich bestätigt **324/324 Bytes (100 %)** im Attacken-Tester. Der erweiterte Engine-Audit besteht **9/9 ausgewählte Kontrollen**. Der NARC-Audit bestätigt weiterhin **53.269/53.269 gültige Zielmember (100 %)** bei 32 ausgeschlossenen ungültigen Zielindizes. Ein Laufzeittest des Attacken-Testers steht aus. Die gesamte Engine und ROM sind weiterhin nicht als gleichwertig bestätigt.
+
+Berichte liegen unter `.toolchain/tmp/engine-movetester.json`, `.toolchain/tmp/narcs-movetester.json`, `.toolchain/tmp/fs-movetester.json` und `.toolchain/tmp/whole-movetester.json`.

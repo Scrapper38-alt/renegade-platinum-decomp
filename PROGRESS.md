@@ -1,6 +1,12 @@
+## Dateigrenzen der Archive erneut geprüft (2026-12-15)
+
+Aus den beiden aktuellen ROMs wurden die NitroFS-Dateien erneut extrahiert. Der vollständige Abgleich bestätigt **53.301/53.301 Mitglieder (100 %)**. Alle 32 Einträge hinter der deklarierten GMIF-Grenze liegen innerhalb ihrer tatsächlichen Dateien und stimmen überein. Kein Zieleintrag liegt außerhalb der Datei.
+
+`audit_all_narcs.py` führt diese 32 Indizes und die abweichenden Archivgrößen jetzt einzeln im Bericht auf und beendet sich bei fehlenden oder abweichenden Mitgliedern mit einem Fehlerstatus. Vier gezielte Tests bestanden. Bei `we.arc` beträgt die Differenz der deklarierten GMIF-Größe **1.104 Byte**. Die frühere Angabe von 80 Byte war falsch. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Kampfanimationen und Archivkopf (2026-12-15)
 
-Die 501/501 über die FAT erreichbaren Animationsmitglieder stimmen mit der Referenz überein (**100 %**). Die gesamte Datei `wazaeffect/we.arc` weicht an zwei Bytes des GMIF-Größenfeldes ab. Die Referenz deklariert dort 80 Byte weniger als die physische Datei enthält. Der Build behält den regulären Archivkopf bei. Die Spielanimationen werden über die FAT-Bereiche verglichen, einschließlich der Daten hinter der deklarierten Grenze.
+Die 501/501 über die FAT erreichbaren Animationsmitglieder stimmen mit der Referenz überein (**100 %**). Die gesamte Datei `wazaeffect/we.arc` weicht an zwei Bytes des GMIF-Größenfeldes ab. Die Referenz deklariert dort 1.104 Byte weniger als der Build. Die physische Dateilänge ist in beiden ROMs gleich. Der Build behält den regulären Archivkopf bei. Die Spielanimationen werden über die FAT-Bereiche verglichen, einschließlich der Daten hinter der deklarierten Grenze.
 
 Der Prüfer unterscheidet jetzt Mitglieds- und Container-Gleichheit und meldet ungültige Dateibereiche als Fehler. Drei Werkzeugtests prüfen diese Fälle. Der ROM-Build und das Spielverhalten wurden durch diese Änderung am Prüfer nicht verändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
 

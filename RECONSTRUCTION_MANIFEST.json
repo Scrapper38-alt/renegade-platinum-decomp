@@ -2,12 +2,20 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "physical_narc_bounds": {
+      "archives": 214,
+      "matched_members": 53301,
+      "compared_members": 53301,
+      "members_beyond_declared_gmif": 32,
+      "out_of_file_members": 0,
+      "rom_changed": false
+    },
     "animation_archive_comparison": {
       "matching_animation_members": 501,
       "animation_members": 501,
       "container_equal": false,
-      "declared_gmif_size_difference_bytes": 80,
-      "scope": "FAT-addressed payloads; target GMIF size is shorter than physical file. Build retains standard container size."
+      "declared_gmif_size_difference_bytes": 1104,
+      "scope": "FAT-addressed payloads; target GMIF size is 1104 bytes shorter than the physical file. Build retains standard container size."
     },
     "eterna_clock_runtime": {
       "clock_transitions_passed": 3,

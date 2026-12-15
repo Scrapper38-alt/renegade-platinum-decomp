@@ -1,6 +1,9 @@
 import struct
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
+from audit_all_narcs import inspect_archive
 from audit_narc_packing import compare, layout
 from narc_diff import parse_narc
 
@@ -26,6 +29,16 @@ class NarcFileBoundsTest(unittest.TestCase):
 
     def test_member_past_physical_file_remains_invalid(self):
         self.assertEqual(len(parse_narc(archive(member_end=5), use_file_bounds=True)[1]), 1)
+
+    def test_inventory_reports_recovered_member(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "sample.narc"
+            path.write_bytes(archive())
+            hashes, invalid, issues, beyond = inspect_archive(path)
+        self.assertEqual(list(hashes), [0])
+        self.assertEqual(invalid, [])
+        self.assertEqual(issues[0]["section"], "GMIF")
+        self.assertEqual(beyond, [0])
 
     def test_comparison_includes_trailing_member_bytes(self):
         result = compare(archive(), archive(b"abcX"))

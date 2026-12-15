@@ -6832,5 +6832,22 @@
     "target_padding_bytes_checked": 4,
     "full_semantic_equivalence_verified": false,
     "tool": "tools/renegade/audit_gts_overlay_relocation.py"
+  },
+  "latest_changed_overlay_inventory": {
+    "date": "2026-12-15",
+    "total_overlays": 122,
+    "unchanged_payloads": 117,
+    "changed_payloads": 5,
+    "inventoried_ids": [
+      11,
+      16,
+      21,
+      73,
+      94
+    ],
+    "selected_engine_checks_passed": 58,
+    "selected_engine_checks_total": 58,
+    "full_overlay_semantics_verified": false,
+    "tool": "tools/renegade/audit_changed_overlays.py"
   }
 }

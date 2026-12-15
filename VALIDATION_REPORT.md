@@ -2061,3 +2061,10 @@ Der Vergleich der sauberen ROM mit der Referenz zeigte im GTS-Overlay viele Rohb
 Von 47.488 Byte werden 38.046 als gleiche Halbwörter, 8.468 als passende oder verschobene Aufrufe, 964 als verschobene Wörter, 6 als verschobene Literal-Ladevorgänge und 4 als entfernte Halbwörter klassifiziert. **47.488/47.488 Byte (100 %)** sind damit im Layoutvergleich eingeordnet. Vier zusätzliche Ausrichtungsbyte am Ziel werden separat geprüft.
 
 Das Werkzeug `tools/renegade/audit_gts_overlay_relocation.py` untersucht die bekannten Layoutpositionen dieser US-Referenz. Die Klassifikation arbeitet mit Byte- und Instruktionsmustern in gemischten Code- und Datenbereichen. Sie beweist keine vollständige semantische Gleichheit. Die eigentliche GTS-Anzeigeroutine und ihre fünf Aufrufziele werden im Engine-Audit gesondert geprüft. Die ROM blieb unverändert.
+
+
+## Inventar der fünf geänderten Overlays (2026-12-15)
+
+Der saubere US-Build und die Referenz unterscheiden sich bei **5/122 Overlay-Payloads**. Die übrigen 117 sind byteidentisch. Die fünf geänderten Payloads enthalten die Feen-Attackenpalette (11), Gehorsamsprüfung und Typentabellenzeiger (16), Pokédex-Typanimation und angehängte Typentabelle (21), Evoli in der Professor-Einleitung (73) sowie die GTS-Levelanzeige mit Layoutverschiebungen (94).
+
+`tools/renegade/audit_changed_overlays.py` prüft die bekannten Änderungsregionen aller **5/5 geänderten Overlays (100 %)**. Für den Build prüft `verify_engine_reconstruction.py` weiterhin **58/58 ausgewählte Kontrollen (100 %)**. Die vollständige semantische Gleichheit aller Overlay-Routinen bleibt unbewiesen. **46/46 Werkzeugtests** bestehen. Die ROM blieb unverändert.

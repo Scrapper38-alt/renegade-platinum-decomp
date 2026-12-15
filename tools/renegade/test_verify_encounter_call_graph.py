@@ -2,10 +2,18 @@ import struct
 import unittest
 from unittest.mock import patch
 
-from verify_encounter_call_graph import compare_rng_routine, compare_unown_tables
+from verify_encounter_call_graph import compare_external_arm9, compare_rng_routine, compare_unown_tables
 
 
 class EncounterCallGraphTest(unittest.TestCase):
+    def test_external_bodies_require_complete_byte_equality(self):
+        left = (0x1000, b"abcdEFGH")
+        right = (0x2000, b"abcdEFGx")
+        symbols = [(0x1000, 4, "first"), (0x1004, 4, "second"), (0x1008, 4, "outside")]
+        calls = {0x1000: {0x2000}, 0x1004: {0x2004}, 0x1008: {0x2008}}
+        self.assertEqual(compare_external_arm9(left, right, symbols, calls),
+                         [{"symbol": "first", "bytes": 4}])
+
     def test_unown_table_checks_relocated_pointers_and_form_bytes(self):
         bases = (0x02001000, 0x02002000)
         images = []

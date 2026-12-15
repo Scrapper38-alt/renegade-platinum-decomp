@@ -2253,6 +2253,6 @@ Der Abgleich `verify_encounter_call_graph.py` verfolgt sechs bekannte Einstiegsp
 
 Zwei verschobene Zeiger in der Unown-Behandlung verweisen in beiden ROMs auf dieselbe Tabelle. **8/8 Gruppen mit 28 Formeinträgen (100 %)** stimmen einschließlich der referenzierten Formen überein. Für `LCRNG_Next` stimmen die 36 Byte nach Prüfung des verschobenen Zeigers auf den von `InitRNG` verwendeten Zustand überein.
 
-Die übrigen externen Funktionen sind durch diesen Abgleich noch nicht inhaltlich verifiziert. Die Ursache der unterschiedlichen Zeitpunkte späterer Zufallsaufrufe bleibt offen. Der ROM-Build blieb unverändert. **92/92 Werkzeugtests (100 %)** bestehen.
+Von den 75 externen Zielpaaren stimmen bei **36/75 (48 %)** die vollständigen über die Build-Symbole bestimmten ARM9-Funktionsbytes ohne Normalisierung überein. Die Aufrufe innerhalb dieser Funktionen wurden nicht rekursiv geprüft. Weitere Zielpaare bleiben inhaltlich ungeprüft, abgesehen von der oben geprüften Zufallsroutine. Die Ursache der unterschiedlichen Zeitpunkte späterer Zufallsaufrufe bleibt offen. Der ROM-Build blieb unverändert. **93/93 Werkzeugtests (100 %)** bestehen.
 
 Aufruf mit aktivierter Toolchain: `python3 tools/renegade/verify_encounter_call_graph.py build/pokeplatinum.us.nds referenz.nds build/main.nef build/main.nef.p/src_overlay006_wild_encounters.c.o`.

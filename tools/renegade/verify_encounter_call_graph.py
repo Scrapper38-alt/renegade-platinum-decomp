@@ -65,6 +65,29 @@ def compare_rng_routine(build_arm9, target_arm9, build_address, target_address):
         raise ValueError("LCRNG_Next instructions differ")
 
 
+def compare_external_arm9(build_arm9, target_arm9, symbols, external):
+    """Find byte-identical ARM9 function bodies at paired call destinations.
+
+    Relative calls are left intact. This is a byte comparison of each body,
+    and does not establish equivalence of its callees.
+    """
+    (base, image), (other_base, other_image) = build_arm9, target_arm9
+    by_address = defaultdict(list)
+    for address, size, name in symbols:
+        by_address[address].append((size, name))
+    matches = []
+    for address, destinations in sorted(external.items()):
+        destination = next(iter(destinations))
+        for size, name in by_address[address]:
+            a, b = address - base, destination - other_base
+            if (size > 0 and 0 <= a <= len(image) - size
+                    and 0 <= b <= len(other_image) - size
+                    and image[a:a + size] == other_image[b:b + size]):
+                matches.append({"symbol": name, "bytes": size})
+                break
+    return matches
+
+
 def verify(build_path, target_path, elf, obj, nm):
     build = read_overlays(build_path)[6]
     target = read_overlays(target_path)[6]
@@ -130,20 +153,25 @@ def verify(build_path, target_path, elf, obj, nm):
                 external_calls += 1
     if any(len(values) != 1 for values in external.values()):
         raise ValueError("Inconsistent external call mapping")
-    rng_symbols = [(a, s) for a, s, n in text_symbols(nm, elf) if n == "LCRNG_Next"]
+    symbols = text_symbols(nm, elf)
+    rng_symbols = [(a, s) for a, s, n in symbols if n == "LCRNG_Next"]
     if len(rng_symbols) != 1 or rng_symbols[0][1] != 36 or rng_symbols[0][0] not in external:
         raise ValueError("Missing or ambiguous LCRNG_Next call target")
     rng_address = rng_symbols[0][0]
-    compare_rng_routine(arm9_image(build_path), arm9_image(target_path),
-                        rng_address, next(iter(external[rng_address])))
+    build_arm9, target_arm9 = arm9_image(build_path), arm9_image(target_path)
+    compare_rng_routine(build_arm9, target_arm9, rng_address, next(iter(external[rng_address])))
+    exact_external = compare_external_arm9(build_arm9, target_arm9, symbols, external)
     return {"root_functions": len(ROOTS), "matched_functions": len(seen),
             "internal_call_sites": internal_calls, "external_call_sites": external_calls,
             "distinct_external_targets": len(external), "relocated_literals": relocated_literals,
             "unown_table": table_report, "rng_routine_bytes": 36,
+            "byte_identical_external_arm9_functions": len(exact_external),
+            "byte_identical_external_arm9_bodies": exact_external,
             "scope": "Thumb calls and the two Unown table literals are normalized. Internal callees "
                      "are compared recursively within wild_encounters.c. LCRNG_Next is compared "
-                     "with its verified seed relocation. Other external target pairs are checked "
-                     "for consistency, not for callee equivalence."}
+                     "with its verified seed relocation. Byte-identical external ARM9 bodies "
+                     "are listed without masking calls. Other external target pairs are checked "
+                     "for consistency only. Transitive external behavior remains unverified."}
 
 
 def main():

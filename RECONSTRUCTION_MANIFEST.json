@@ -45,7 +45,154 @@
         "form_entries": 28
       },
       "rng_routine_bytes": 36,
-      "scope": "Thumb calls and the two Unown table literals are normalized. Internal callees are compared recursively within wild_encounters.c. LCRNG_Next is compared with its verified seed relocation. Other external target pairs are checked for consistency, not for callee equivalence.",
+      "byte_identical_external_arm9_functions": 36,
+      "byte_identical_external_arm9_bodies": [
+        {
+          "symbol": "GetTimeOfDay",
+          "bytes": 20
+        },
+        {
+          "symbol": "GF_heap_c_dummy_return_true",
+          "bytes": 4
+        },
+        {
+          "symbol": "SaveData_GetTrainerInfo",
+          "bytes": 12
+        },
+        {
+          "symbol": "TrainerInfo_ID",
+          "bytes": 4
+        },
+        {
+          "symbol": "Pokedex_IsNationalDexObtained",
+          "bytes": 32
+        },
+        {
+          "symbol": "SaveData_GetPokedex",
+          "bytes": 12
+        },
+        {
+          "symbol": "SpecialEncounter_GetDailyMon",
+          "bytes": 28
+        },
+        {
+          "symbol": "SaveData_GetSpecialEncounters",
+          "bytes": 12
+        },
+        {
+          "symbol": "SpecialEncounter_IsSwarmEnabled",
+          "bytes": 12
+        },
+        {
+          "symbol": "SpecialEncounter_GetRoamerRouteIndex",
+          "bytes": 24
+        },
+        {
+          "symbol": "SpecialEncounter_IsRoamerActive",
+          "bytes": 26
+        },
+        {
+          "symbol": "SpecialEncounter_GetRoamer",
+          "bytes": 24
+        },
+        {
+          "symbol": "Roamer_GetData",
+          "bytes": 66
+        },
+        {
+          "symbol": "SpecialEncounter_RepelStepsEmpty",
+          "bytes": 20
+        },
+        {
+          "symbol": "SpecialEncounter_GetFluteFactor",
+          "bytes": 12
+        },
+        {
+          "symbol": "SpecialEncounter_GetTrophyGardenMons",
+          "bytes": 20
+        },
+        {
+          "symbol": "MapHeader_IsTrophyGarden",
+          "bytes": 20
+        },
+        {
+          "symbol": "MapHeaderData_GetWildEncounters",
+          "bytes": 10
+        },
+        {
+          "symbol": "FieldOverworldState_GetWeather",
+          "bytes": 6
+        },
+        {
+          "symbol": "FieldOverworldState_GetSafariBallCount",
+          "bytes": 4
+        },
+        {
+          "symbol": "SaveData_GetFieldOverworldState",
+          "bytes": 12
+        },
+        {
+          "symbol": "FieldSystem_GetSaveData",
+          "bytes": 4
+        },
+        {
+          "symbol": "SaveData_GetVarsFlags",
+          "bytes": 12
+        },
+        {
+          "symbol": "FieldBattleDTO_NewSafari",
+          "bytes": 18
+        },
+        {
+          "symbol": "FieldBattleDTO_Init",
+          "bytes": 50
+        },
+        {
+          "symbol": "TerrainCollisionManager_GetTileBehavior",
+          "bytes": 38
+        },
+        {
+          "symbol": "TileBehavior_IsVeryTallGrass",
+          "bytes": 12
+        },
+        {
+          "symbol": "PlayerAvatar_GetXPos",
+          "bytes": 12
+        },
+        {
+          "symbol": "PlayerAvatar_GetZPos",
+          "bytes": 12
+        },
+        {
+          "symbol": "PokeRadar_ShouldDoRadarEncounter",
+          "bytes": 150
+        },
+        {
+          "symbol": "GetRadarMon",
+          "bytes": 10
+        },
+        {
+          "symbol": "RadarChain_Increment",
+          "bytes": 26
+        },
+        {
+          "symbol": "SpeciesData_GetSpeciesValue",
+          "bytes": 30
+        },
+        {
+          "symbol": "Pokemon_GetGenderOf",
+          "bytes": 34
+        },
+        {
+          "symbol": "Party_AddPokemon",
+          "bytes": 54
+        },
+        {
+          "symbol": "SaveData_GetParty",
+          "bytes": 12
+        }
+      ],
+      "scope": "Thumb calls and the two Unown table literals are normalized. Internal callees are compared recursively within wild_encounters.c. LCRNG_Next is compared with its verified seed relocation. Byte-identical external ARM9 bodies are listed without masking calls. Other external target pairs are checked for consistency only. Transitive external behavior remains unverified.",
       "tool": "tools/renegade/verify_encounter_call_graph.py"
     },
     "overlay_patch_counterparts": {

@@ -1,3 +1,11 @@
+## Eingang zum Galaktik-Gebäude in Ewigenau (2026-12-15)
+
+Der Weg von Cynthias Geschenk zum Gebäude wurde in beiden ROMs mit normalen Tasten ausgeführt. Der Kampf gegen den Wachposten wurde gewonnen und der Eingang freigegeben. **1/1 geprüfter Wachposten (100 %)** wurde besiegt. Beide Spielstände stehen auf Karte 72 im Erdgeschoss. Das Freigabe-Flag ist in beiden gesetzt und alle gefundenen Prüfsummen sind gültig.
+
+Der Kampf nutzte das vorbereitete Chelast und die sichtbare dritte Attacke über `--battle-move-slot 2`. Es gab keine RAM-Schreibzugriffe. **8/9 Spielstand-Kategorien** stimmen exakt überein. Die Zuneigung von Chelast unterscheidet sich um einen Punkt, 86 im Build und 85 in der Referenz. Die Ursache ist weiterhin offen.
+
+`make_eterna_galactic_route.py QUELLE START EINGABEN` kopiert den Spielstand nach dem Cut-Geschenk und erzeugt die Eingaben. `verify_eterna_galactic_saves.py START BUILD REFERENZ` prüft die Freigabe und den Eintritt. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Cynthia übergibt VM01 in Ewigenau (2026-12-15)
 
 In beiden ROMs löste der Weg nach Gardenia die Cut-Szene aus. **1/1 geprüftes Geschenk (100 %)** wurde vergeben. Der Stadtzustand wechselte von 1 auf 2. Die Spielstände enthalten jeweils einmal VM01. Alle gefundenen Prüfsummen sind gültig.

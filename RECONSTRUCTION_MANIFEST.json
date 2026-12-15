@@ -2,6 +2,21 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "eterna_galactic_entry": {
+      "grunt_verified": 1,
+      "grunt_tested": 1,
+      "building_map": 72,
+      "cleared_flag": "0x0a28",
+      "matching_save_categories": 8,
+      "total_save_categories": 9,
+      "party_equal_except_friendship": true,
+      "friendship_build": 86,
+      "friendship_reference": 85,
+      "valid_checksums": true,
+      "battle_move_slot": 2,
+      "ram_writes": 0,
+      "rom_changed": false
+    },
     "eterna_cut_gift": {
       "gifts_verified": 1,
       "gifts_tested": 1,

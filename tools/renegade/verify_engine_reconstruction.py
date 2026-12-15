@@ -148,6 +148,12 @@ def main():
     ai_damage = function(18, "TrainerAI_CalcDamage")
     palette = function(11, "sMovePaletteFairy")
     obedience = function(16, "BattleControllerPlayer_CheckObedience")
+    obedience_reference = target[16][3][0x12ffc:0x12ffc + len(obedience)]
+    obedience_address = symbol("BattleControllerPlayer_CheckObedience")[0] & ~1
+    obedience_calls = dict(thumb_call_targets(obedience, obedience_address))
+    obedience_target_calls = dict(thumb_call_targets(obedience_reference, target[16][0] + 0x12ffc))
+    obedience_pairs = set(zip(obedience_calls.values(), obedience_target_calls.values()))
+    obedience_call_mapping = len({a for a, _ in obedience_pairs}) == len(obedience_pairs)
     badge_count = function(None, "TrainerInfo_BadgeCount")
     sprite = function(73, "RowanIntro_LoadEeveeSprite")
     cry = function(73, "RowanIntro_AnimateEevee")
@@ -240,7 +246,15 @@ def main():
             and badge_count == bytes.fromhex(
                 "837e0022002b06d00120191c014200d0521c5b08f9d1101c7047")
         ),
-        "rebuilt_obedience_returns_success": obedience == bytes.fromhex("00207047"),
+        "rebuilt_obedience_full_routine": (
+            len(obedience) == len(obedience_reference) == 796
+            and normalize_thumb_calls(obedience) == normalize_thumb_calls(obedience_reference)
+            and obedience[0x94:0x96] == bytes.fromhex("0028")
+            and obedience_calls.keys() == obedience_target_calls.keys()
+            and obedience_call_mapping
+            and obedience_calls.get(0x90) == (symbol("TrainerInfo_BadgeCount")[0] & ~1)
+            and obedience_target_calls.get(0x90) == target_arm9_base + 0x25f58
+        ),
         "target_intro_eevee_literals": all(target[73][3][o:o + 4] == bytes.fromhex("85000000")
                                           for o in (0xf54, 0x1588)),
         "rebuilt_intro_eevee_sprite_immediate": bytes.fromhex("8521") in sprite[:64],

@@ -2,7 +2,7 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
-    "build_sha1": "3480f858522fa8774544e4fdefefaea208c013aa",
+    "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
     "coverage": {
       "valid_narc_members": {
         "matched": 53301,
@@ -9647,6 +9647,17 @@
     "change": "Restored direct trainer flag indexing without an additional upper bound.",
     "matching_routines": 3,
     "compared_routines": 3,
+    "selected_engine_checks_passed": 58,
+    "selected_engine_checks_total": 58,
+    "full_runtime_retested": false
+  },
+  "latest_obedience_fix": {
+    "date": "2026-12-15",
+    "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
+    "source": "src/battle/battle_controller_player.c",
+    "change": "Restored obedience prechecks and failure paths with the reference zero badge threshold.",
+    "normalized_routine_bytes": 796,
+    "matching_normalized_bytes": 796,
     "selected_engine_checks_passed": 58,
     "selected_engine_checks_total": 58,
     "full_runtime_retested": false

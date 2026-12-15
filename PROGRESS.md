@@ -3044,3 +3044,10 @@ Der gezielte Nachvergleich der Pokémon-Erzeugungsroutine erfasst zusätzlich **
 Die drei Skriptfunktionen prüfen, setzen und löschen jetzt wieder das Flag durch direkte Addition von `0x550` zur Trainer-ID. Die zuvor ergänzte obere ID-Grenze entfällt, da die Referenz diese Prüfung nicht ausführt.
 
 Der ROM-Build lief erfolgreich durch. **3/3 Routinen (100 %)** stimmen nach Aufrufnormalisierung einschließlich geprüfter Aufrufziele mit der Referenz überein. **58/58 ausgewählte Engine-Prüfungen** bestanden. Der neue Build hat SHA-1 `3480f858522fa8774544e4fdefefaea208c013aa`. Die bisherigen Laufzeittests wurden für diesen Build nicht wiederholt. Eine Gesamtquote von 99 % ist weiterhin nicht belegt.
+
+
+## Vollständiger Gehorsamspfad
+
+Der native Gehorsamspfad enthält wieder die Vorprüfungen und die ursprünglichen Fehlerpfade. Die erste Orden-Schwelle beträgt wie in der Referenz 0. Der Build lief erfolgreich durch. **796/796 Code-Bytes (100 %)** stimmen nach Normalisierung der relativen Aufrufe überein. Die Aufrufstellen und die Zuordnung wiederholter Ziele werden geprüft. **58/58 ausgewählte Engine-Prüfungen** bestanden.
+
+Der neue Build hat SHA-1 `af818ac30738fb12f685803999caa43be66b97db`. Die vollständige Laufzeit wurde für diesen Build nicht erneut geprüft. Die 100 % gelten für die normalisierte Gehorsamsroutine. Eine Gesamtquote von 99 % ist weiterhin nicht belegt.

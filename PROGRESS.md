@@ -2948,3 +2948,11 @@ Ein zusätzlicher Diagnose-Lauf setzte den Zufallszustand in beiden Emulatoren b
 Im Diagnose-Lauf mit gleichem Startwert wurden bis VBlank 24.400 in beiden ROMs jeweils 640 Schritte beobachtet. An 455 VBlanks lag der kumulierte Stand auseinander, maximal um fünf Schritte. Eine um zwei Frames verzögerte Eingabefolge in der Referenz ergab 301 abweichende VBlanks und maximal vier Schritte Abstand. Mehrere Aufrufe innerhalb eines Frames bleiben nur über den resultierenden Zustandswechsel erschließbar. Dies belegt die zeitliche Abweichung im Test, die Gleichheit aller Begegnungen bleibt offen. Die Eingabeverschiebung und RAM-Schreibzugriffe wurden nur im Emulator verwendet.
 
 **85/85 Werkzeugtests (100 %)** bestehen mit aktivierter Build-Toolchain. Die ROM blieb unverändert.
+
+## Geänderte ARM9-Bereiche vollständig zugeordnet
+
+Der neue `verify_arm9_changed_data.py`-Abgleich vergleicht die vollständigen nativen Datensymbole für Kartenköpfe, Symbolpaletten, TM/HM-Attacken, Spielhallenpreise und beide Schleiede-Kaufhausbestände. Die sechs Tabellen umfassen **15.078/15.078 Byte (100 %)**. Sie decken 93 der 94 gruppierten Änderungen zwischen sauberer und Ziel-ARM9 ab.
+
+Die letzte Gruppe ist die Shiny-Prüfung. Der vorhandene Thumb-Prüfer führt für Build und Referenz alle **65.536/65.536 XOR-Werte (100 %)** aus. Damit sind **94/94 bekannte ARM9-Änderungsgruppen (100 %)** zugeordnet. Die Gleichheit aller übrigen kompilierten ARM9-Routinen und aller Overlay-Verhaltensweisen ist weiterhin unbewiesen.
+
+`verify_arm9_changed_data.py clean.nds referenz.nds build.nds build/main.nef` erzeugt den Bericht. Die lokale Toolchain stellt `arm-none-eabi-nm` bereit. Die Spiel-ROM blieb unverändert. **90/90 Werkzeugtests (100 %)** bestehen.

@@ -33,6 +33,17 @@
       "archives": 3,
       "scope": "The game seeks from the GMIF start using FAT offsets without checking the GMIF size. All referenced bytes are present within the NitroFS file."
     },
+    "arm9_changed_data_audit": {
+      "tool": "tools/renegade/verify_arm9_changed_data.py",
+      "patch_groups": 94,
+      "data_patch_groups": 93,
+      "data_symbols": 6,
+      "data_bytes_compared": 15078,
+      "shiny_patch_groups": 1,
+      "shiny_xor_cases": 65536,
+      "unaccounted_patch_groups": 0,
+      "scope": "All clean-to-target ARM9 changed groups are covered by exact native data or the tested shiny predicate. Full ARM9 semantic equivalence remains unverified."
+    },
     "missing_target_archives": 0,
     "startup_rng_trace": {
       "tool": "tools/renegade/compare_startup_rng.py",

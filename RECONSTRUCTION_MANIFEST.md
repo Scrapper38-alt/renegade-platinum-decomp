@@ -1922,3 +1922,11 @@ Im anschließenden Versuch mit fester Uhrzeit stimmen Cynthias gespeicherte Erge
 Für **364/493 Arten (73,83 %)** wurde ein direkter Kartenpfad als Kandidat ermittelt. Für 122 Arten sind Entwicklung oder Zucht erforderlich, sieben Arten haben bedingte Fossilquellen. Die erzeugte Datei `tools/renegade/species_map_connectivity.json` enthält die Zuordnungen und bei Fossilien die Abbaugewichte. Storybedingungen, Gegenstände und begehbare Tiles bleiben gesondert zu prüfen.
 
 Die Wiederbelebung wurde für **7/7 Fossilien (100 %)** in beiden ROMs mit vorbereiteten Spielständen geprüft. Die Bedingungen für den tatsächlichen Erwerb der Fossilien bleiben gesondert nachzuweisen.
+
+## Geänderte ARM9-Bereiche vollständig zugeordnet
+
+Der neue `verify_arm9_changed_data.py`-Abgleich vergleicht die vollständigen nativen Datensymbole für Kartenköpfe, Symbolpaletten, TM/HM-Attacken, Spielhallenpreise und beide Schleiede-Kaufhausbestände. Die sechs Tabellen umfassen **15.078/15.078 Byte (100 %)**. Sie decken 93 der 94 gruppierten Änderungen zwischen sauberer und Ziel-ARM9 ab.
+
+Die letzte Gruppe ist die Shiny-Prüfung. Der vorhandene Thumb-Prüfer führt für Build und Referenz alle **65.536/65.536 XOR-Werte (100 %)** aus. Damit sind **94/94 bekannte ARM9-Änderungsgruppen (100 %)** zugeordnet. Die Gleichheit aller übrigen kompilierten ARM9-Routinen und aller Overlay-Verhaltensweisen ist weiterhin unbewiesen.
+
+`verify_arm9_changed_data.py clean.nds referenz.nds build.nds build/main.nef` erzeugt den Bericht. Die lokale Toolchain stellt `arm-none-eabi-nm` bereit. Die Spiel-ROM blieb unverändert. **90/90 Werkzeugtests (100 %)** bestehen.

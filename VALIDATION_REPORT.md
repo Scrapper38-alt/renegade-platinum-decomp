@@ -1,3 +1,11 @@
+## Overlay-Adressen im Rohvergleich (2026-12-16)
+
+Der Diagnosevergleich betrachtet die **117 Overlays**, die zwischen sauberem Platinum und der Referenz unverändert sind. Bei 114 davon sind die Dateilängen im Build und in der Referenz gleich. Die Overlays 61, 66 und 97 haben unterschiedliche Längen und werden gesondert ausgewiesen.
+
+Im gleich langen Bestand erkennt das Werkzeug 51.832 Bytes möglicher interner Zeigerverschiebungen und 167.052 Bytes Thumb-Aufrufe mit identischer absoluter Zieladresse. Weitere 34.564 Bytes entfallen auf nicht zugeordnete Aufrufmuster und 10.892 Bytes auf sonstige ungeklärte Unterschiede. 2.190.252 Bytes sind direkt gleich. Die Analyse arbeitet auf gemischten Code- und Datenbereichen. Die erkannten Muster belegen keine vollständige semantische Gleichheit.
+
+`audit_overlay_relocations.py SAUBERE_ROM BUILD_ROM REFERENZ_ROM --output bericht.json` erzeugt die Zuordnung pro Overlay. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Direkter ROM-Vergleich (2026-12-16)
 
 Der Vergleich liest beide ROMs direkt. **53.301/53.301 gültige NARC-Mitglieder (100 %)** stimmen in 214 Archiven überein. 32 Mitglieder liegen außerhalb der deklarierten GMIF-Größe und innerhalb der tatsächlichen Datei. Sie sind in dieser Quote enthalten. Es gibt keine fehlenden FAT-IDs, keine abweichenden Pfadzuordnungen und keine abweichenden sonstigen Nicht-NARC-Dateien.

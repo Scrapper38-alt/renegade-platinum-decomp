@@ -770,8 +770,8 @@
       "condition": "land_encounters"
     },
     "SPECIES_GIRATINA": {
-      "method": "StartLegendaryBattle",
-      "source": "res/field/maps/turnback_cave_giratina_room/scripts.s",
+      "method": "StartGiratinaOriginBattle",
+      "source": "res/field/maps/distortion_world_giratina_room/scripts.s",
       "condition": "script branch and progression require verification"
     },
     "SPECIES_GLACEON": {

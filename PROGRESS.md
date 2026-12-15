@@ -2831,3 +2831,7 @@ Die zusätzliche GTS-Prüfung untersucht 792 Aufrufmuster aus 269 ARM9-Bereichen
 Der neue frameweise Speichervergleich erfasst die Kampfrunde und den Zustand des Kampfgenerators. Im vorbereiteten Cynthia-Versuch stimmen **89/90 geordneten Messwerte (98,89 %)** überein. Das eine abweichende Zwischenpaar liegt auf derselben Zufallsfolge und kann durch den Zeitpunkt innerhalb eines Frames entstehen. Die Ursache des früheren Unterschieds bei AP und Rundenzähler ist damit noch nicht abschließend geklärt. Der ROM-Build ist unverändert. Die Gesamtumsetzungsquote bleibt unbekannt.
 
 Der anschließende Cynthia-Test mit fester Uhrzeit ergibt **9/9 gleiche Spielstand-Kategorien (100 %)** und byteidentische ausgegebene SRAM-Dateien. Die Eingabefolge ist über `--cynthia-fixed-clock` reproduzierbar. Die ROM blieb unverändert. Die Gesamtumsetzungsquote bleibt unbekannt.
+
+## Kartenverbindungen und Erwerbswege (2026-12-15)
+
+Der neue Kartenvergleich findet für **364/493 Arten (73,83 %)** einen direkten Kandidaten auf einer auf Kartenebene verbundenen Karte. Für 122 Arten sind Entwicklungen oder Zucht als bedingte Wege erfasst. Sieben Fossilarten hängen von unterirdischem Abbau und Wiederbelebung ab. Der Bericht erfasst die Abbaugewichte vor und nach dem Nationaldex sowie nach Trainer-ID-Parität. Die vollständige Erreichbarkeit auf Tile- und Ereignisebene bleibt offen. Die Gesamtumsetzungsquote bleibt unbekannt.

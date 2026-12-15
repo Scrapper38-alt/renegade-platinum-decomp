@@ -11,6 +11,27 @@ def load_json(path):
     return json.loads(path.read_text())
 
 
+def wild_slots(data):
+    """Yield species and encounter section for enabled encounter tables."""
+    for key, slots in data.items():
+        if not isinstance(slots, list):
+            continue
+        land = key in ("land_encounters", "swarms", "day", "night", "radar")
+        water = key.endswith("_encounters") and key != "land_encounters"
+        if not ((land and data.get("land_rate", 0) > 0) or
+                (water and data.get(key.removesuffix("_encounters") + "_rate", 0) > 0)):
+            continue
+        for slot in slots:
+            name = slot.get("species") if isinstance(slot, dict) else slot
+            if isinstance(name, str):
+                yield name, key
+
+
+def script_acquisitions(text):
+    pattern = r"^\s*(GivePokemon|GiveEgg|StartLegendaryBattle|StartGiratinaOriginBattle|StartWildBattle|StartFatefulEncounter)\s+(SPECIES_\w+)"
+    return re.findall(pattern, text, re.MULTILINE)
+
+
 def acquisition_paths(root):
     species = set((root / "generated/species.txt").read_text().splitlines()[1:494])
     paths = {}
@@ -23,26 +44,15 @@ def acquisition_paths(root):
     maps = root / "res/field/maps"
     for path in sorted(maps.glob("*/encounters.json")):
         data = load_json(path)
-        for key, slots in data.items():
-            if not isinstance(slots, list):
-                continue
-            land = key in ("land_encounters", "swarms", "day", "night", "radar")
-            water = key.endswith("_encounters") and key != "land_encounters"
-            if not ((land and data.get("land_rate", 0) > 0) or
-                    (water and data.get(key.removesuffix("_encounters") + "_rate", 0) > 0)):
-                continue
-            for slot in slots:
-                name = slot.get("species") if isinstance(slot, dict) else slot
-                if isinstance(name, str):
-                    seed(name, "wild", path, key)
+        for name, key in wild_slots(data):
+            seed(name, "wild", path, key)
 
     for path in sorted(maps.glob("encounters_*.json")):
         for name in re.findall(r'"(SPECIES_\w+)"', path.read_text()):
             seed(name, "special encounter table", path, "table selection and progression require verification")
 
-    pattern = r"^\s*(GivePokemon|GiveEgg|StartLegendaryBattle|StartWildBattle|StartFatefulEncounter)\s+(SPECIES_\w+)"
     for path in sorted(maps.glob("*/scripts.s")):
-        for method, name in re.findall(pattern, path.read_text(), re.MULTILINE):
+        for method, name in script_acquisitions(path.read_text()):
             seed(name, method, path, "script branch and progression require verification")
 
     fossil = root / "src/scrcmd_fossil.c"

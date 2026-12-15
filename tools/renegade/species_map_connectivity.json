@@ -1,0 +1,3889 @@
+{
+  "scope": "One selected acquisition candidate per species. Map paths ignore tile collision, story flags, item access, script conditions and encounter selection.",
+  "species_count": 493,
+  "status_counts": {
+    "map path candidate": 364,
+    "conditional source": 7,
+    "conditional dependency": 122
+  },
+  "species": {
+    "SPECIES_ABOMASNOW": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_OUTSIDE_SOUTH",
+      "map_steps": 12,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_outside_south/encounters.json"
+    },
+    "SPECIES_ABRA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_203",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json"
+    },
+    "SPECIES_ABSOL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_OUTSIDE_SOUTH",
+      "map_steps": 12,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_outside_south/encounters.json"
+    },
+    "SPECIES_AERODACTYL": {
+      "status": "conditional source",
+      "item": "ITEM_OLD_AMBER",
+      "required_maps": [
+        "MAP_HEADER_ETERNA_CITY_UNDERGROUND_MAN_HOUSE",
+        "MAP_HEADER_MINING_MUSEUM"
+      ],
+      "mining_weights_odd_even_before_after_dex": [
+        0,
+        0,
+        3,
+        3
+      ],
+      "method": "fossil revival",
+      "source": "src/scrcmd_fossil.c"
+    },
+    "SPECIES_AGGRON": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_LAIRON",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/lairon/data.json"
+    },
+    "SPECIES_AIPOM": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "honey and tree selection",
+      "method": "Honey Tree",
+      "source": "res/field/maps/encounters_honey_tree.json"
+    },
+    "SPECIES_ALAKAZAM": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_KADABRA",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/kadabra/data.json"
+    },
+    "SPECIES_ALTARIA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_NORTH",
+      "map_steps": 16,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_210_north/encounters.json"
+    },
+    "SPECIES_AMBIPOM": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_AIPOM",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/aipom/data.json"
+    },
+    "SPECIES_AMPHAROS": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_FLAAFFY",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/flaaffy/data.json"
+    },
+    "SPECIES_ANORITH": {
+      "status": "conditional source",
+      "item": "ITEM_CLAW_FOSSIL",
+      "required_maps": [
+        "MAP_HEADER_ETERNA_CITY_UNDERGROUND_MAN_HOUSE",
+        "MAP_HEADER_MINING_MUSEUM"
+      ],
+      "mining_weights_odd_even_before_after_dex": [
+        0,
+        0,
+        3,
+        1
+      ],
+      "method": "fossil revival",
+      "source": "src/scrcmd_fossil.c"
+    },
+    "SPECIES_ARBOK": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_212_SOUTH",
+      "map_steps": 14,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_212_south/encounters.json"
+    },
+    "SPECIES_ARCANINE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_GROWLITHE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/growlithe/data.json"
+    },
+    "SPECIES_ARCEUS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_HALL_OF_ORIGIN",
+      "map_steps": 19,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/hall_of_origin/scripts.s"
+    },
+    "SPECIES_ARIADOS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_229",
+      "map_steps": 22,
+      "condition": "night",
+      "method": "wild",
+      "source": "res/field/maps/route_229/encounters.json"
+    },
+    "SPECIES_ARMALDO": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_ANORITH",
+      "parent_status": "conditional source",
+      "method": "evolution",
+      "source": "res/pokemon/anorith/data.json"
+    },
+    "SPECIES_ARON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OREBURGH_MINE_B1F",
+      "map_steps": 9,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/oreburgh_mine_b1f/encounters.json"
+    },
+    "SPECIES_ARTICUNO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_220",
+      "map_steps": 6,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/everywhere/scripts.s"
+    },
+    "SPECIES_AZELF": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_VALOR_CAVERN",
+      "map_steps": 19,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/valor_cavern/scripts.s"
+    },
+    "SPECIES_AZUMARILL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_AZURILL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_LAKE_VERITY",
+      "map_steps": 5,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/lake_verity_low_water/encounters.json"
+    },
+    "SPECIES_BAGON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_211_EAST",
+      "map_steps": 14,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_211_east/encounters.json"
+    },
+    "SPECIES_BALTOY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_WAYWARD_CAVE_1F",
+      "map_steps": 11,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/wayward_cave_1f/encounters.json"
+    },
+    "SPECIES_BANETTE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_209_LOST_TOWER_1F",
+      "map_steps": 14,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_209_lost_tower_1f/encounters.json"
+    },
+    "SPECIES_BARBOACH": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_RAVAGED_PATH",
+      "map_steps": 8,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/ravaged_path/encounters.json"
+    },
+    "SPECIES_BASTIODON": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_SHIELDON",
+      "parent_status": "conditional source",
+      "method": "evolution",
+      "source": "res/pokemon/shieldon/data.json"
+    },
+    "SPECIES_BAYLEEF": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_CHIKORITA",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/chikorita/data.json"
+    },
+    "SPECIES_BEAUTIFLY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_FOREST",
+      "map_steps": 11,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json"
+    },
+    "SPECIES_BEEDRILL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_FOREST_OUTSIDE",
+      "map_steps": 11,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/eterna_forest_outside/scripts.s"
+    },
+    "SPECIES_BELDUM": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OREBURGH_CITY_SOUTH_HOUSE",
+      "map_steps": 9,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/oreburgh_city_south_house/scripts.s"
+    },
+    "SPECIES_BELLOSSOM": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_GLOOM",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/gloom/data.json"
+    },
+    "SPECIES_BELLSPROUT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_BIBAREL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_208",
+      "map_steps": 11,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json"
+    },
+    "SPECIES_BIDOOF": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_201",
+      "map_steps": 3,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_201/encounters.json"
+    },
+    "SPECIES_BLASTOISE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_WARTORTLE",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/wartortle/data.json"
+    },
+    "SPECIES_BLAZIKEN": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_COMBUSKEN",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/combusken/data.json"
+    },
+    "SPECIES_BLISSEY": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_CHANSEY",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/chansey/data.json"
+    },
+    "SPECIES_BONSLY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_209",
+      "map_steps": 13,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json"
+    },
+    "SPECIES_BRELOOM": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_GREAT_MARSH_6",
+      "map_steps": 17,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_6/encounters.json"
+    },
+    "SPECIES_BRONZONG": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_2F",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_2f/encounters.json"
+    },
+    "SPECIES_BRONZOR": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_1F_SOUTH",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_south/encounters.json"
+    },
+    "SPECIES_BUDEW": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_BUIZEL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_SOUTH",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json"
+    },
+    "SPECIES_BULBASAUR": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_JUBILIFE_CITY_POKECENTER_1F",
+      "map_steps": 7,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/jubilife_city_pokecenter_1f/scripts.s"
+    },
+    "SPECIES_BUNEARY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_FOREST",
+      "map_steps": 11,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json"
+    },
+    "SPECIES_BURMY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_202",
+      "map_steps": 5,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json"
+    },
+    "SPECIES_BUTTERFREE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_METAPOD",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/metapod/data.json"
+    },
+    "SPECIES_CACNEA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_214",
+      "map_steps": 17,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_214/encounters.json"
+    },
+    "SPECIES_CACTURNE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_228",
+      "map_steps": 23,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_228/encounters.json"
+    },
+    "SPECIES_CAMERUPT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_227",
+      "map_steps": 24,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_227/encounters.json"
+    },
+    "SPECIES_CARNIVINE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_GREAT_MARSH_2",
+      "map_steps": 19,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_2/encounters.json"
+    },
+    "SPECIES_CARVANHA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_PASTORIA_CITY",
+      "map_steps": 15,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/pastoria_city/encounters.json"
+    },
+    "SPECIES_CASCOON": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_WURMPLE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/wurmple/data.json"
+    },
+    "SPECIES_CASTFORM": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_TROPHY_GARDEN",
+      "map_steps": 15,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/trophy_garden/encounters.json"
+    },
+    "SPECIES_CATERPIE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_CELEBI": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_FOREST",
+      "map_steps": 11,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/eterna_forest/scripts.s"
+    },
+    "SPECIES_CHANSEY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_209",
+      "map_steps": 13,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json"
+    },
+    "SPECIES_CHARIZARD": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_CHARMELEON",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/charmeleon/data.json"
+    },
+    "SPECIES_CHARMANDER": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_JUBILIFE_CITY_POKECENTER_1F",
+      "map_steps": 7,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/jubilife_city_pokecenter_1f/scripts.s"
+    },
+    "SPECIES_CHARMELEON": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_CHARMANDER",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/charmander/data.json"
+    },
+    "SPECIES_CHATOT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json"
+    },
+    "SPECIES_CHERRIM": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_CHERUBI",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/cherubi/data.json"
+    },
+    "SPECIES_CHERUBI": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "honey and tree selection",
+      "method": "Honey Tree",
+      "source": "res/field/maps/encounters_honey_tree.json"
+    },
+    "SPECIES_CHIKORITA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_FLOAROMA_TOWN_POKECENTER_1F",
+      "map_steps": 10,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/floaroma_town_pokecenter_1f/scripts.s"
+    },
+    "SPECIES_CHIMCHAR": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_SANDGEM_TOWN_POKEMON_RESEARCH_LAB",
+      "map_steps": 5,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/sandgem_town_pokemon_research_lab/scripts.s"
+    },
+    "SPECIES_CHIMECHO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_1F_SOUTH",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_south/encounters.json"
+    },
+    "SPECIES_CHINCHOU": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_SOUTH",
+      "map_steps": 10,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json"
+    },
+    "SPECIES_CHINGLING": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_211_WEST",
+      "map_steps": 12,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_211_west/encounters.json"
+    },
+    "SPECIES_CLAMPERL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_219",
+      "map_steps": 5,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json"
+    },
+    "SPECIES_CLAYDOL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_228",
+      "map_steps": 23,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_228/encounters.json"
+    },
+    "SPECIES_CLEFABLE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_OUTSIDE_SOUTH",
+      "map_steps": 12,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_outside_south/encounters.json"
+    },
+    "SPECIES_CLEFAIRY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_1F_SOUTH",
+      "map_steps": 10,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_south/encounters.json"
+    },
+    "SPECIES_CLEFFA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_1F_NORTH_ROOM_1",
+      "map_steps": 13,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_north_room_1/encounters.json"
+    },
+    "SPECIES_CLOYSTER": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_SOUTH",
+      "map_steps": 10,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json"
+    },
+    "SPECIES_COMBEE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "honey and tree selection",
+      "method": "Honey Tree",
+      "source": "res/field/maps/encounters_honey_tree.json"
+    },
+    "SPECIES_COMBUSKEN": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_TORCHIC",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/torchic/data.json"
+    },
+    "SPECIES_CORPHISH": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_203",
+      "map_steps": 7,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json"
+    },
+    "SPECIES_CORSOLA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_220",
+      "map_steps": 6,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_220/encounters.json"
+    },
+    "SPECIES_CRADILY": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_LILEEP",
+      "parent_status": "conditional source",
+      "method": "evolution",
+      "source": "res/pokemon/lileep/data.json"
+    },
+    "SPECIES_CRANIDOS": {
+      "status": "conditional source",
+      "item": "ITEM_SKULL_FOSSIL",
+      "required_maps": [
+        "MAP_HEADER_ETERNA_CITY_UNDERGROUND_MAN_HOUSE",
+        "MAP_HEADER_MINING_MUSEUM"
+      ],
+      "mining_weights_odd_even_before_after_dex": [
+        25,
+        0,
+        12,
+        0
+      ],
+      "method": "fossil revival",
+      "source": "src/scrcmd_fossil.c"
+    },
+    "SPECIES_CRAWDAUNT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_203",
+      "map_steps": 7,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json"
+    },
+    "SPECIES_CRESSELIA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_FULLMOON_ISLAND_FOREST",
+      "map_steps": 10,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/fullmoon_island_forest/scripts.s"
+    },
+    "SPECIES_CROAGUNK": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_NORTH",
+      "map_steps": 12,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_205_north/encounters.json"
+    },
+    "SPECIES_CROBAT": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_GOLBAT",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/golbat/data.json"
+    },
+    "SPECIES_CROCONAW": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_TOTODILE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/totodile/data.json"
+    },
+    "SPECIES_CUBONE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_203",
+      "map_steps": 7,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json"
+    },
+    "SPECIES_CYNDAQUIL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_FLOAROMA_TOWN_POKECENTER_1F",
+      "map_steps": 10,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/floaroma_town_pokecenter_1f/scripts.s"
+    },
+    "SPECIES_DARKRAI": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_NEWMOON_ISLAND_FOREST",
+      "map_steps": 10,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/newmoon_island_forest/scripts.s"
+    },
+    "SPECIES_DELCATTY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_222",
+      "map_steps": 18,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_222/encounters.json"
+    },
+    "SPECIES_DELIBIRD": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_216",
+      "map_steps": 16,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_216/encounters.json"
+    },
+    "SPECIES_DEOXYS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_VEILSTONE_CITY",
+      "map_steps": 17,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/veilstone_city/scripts.s"
+    },
+    "SPECIES_DEWGONG": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_LAKE_ACUITY",
+      "map_steps": 19,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/lake_acuity/encounters.json"
+    },
+    "SPECIES_DIALGA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_SPEAR_PILLAR_DIALGA",
+      "map_steps": 18,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/spear_pillar_dialga/scripts.s"
+    },
+    "SPECIES_DIGLETT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OREBURGH_GATE_1F",
+      "map_steps": 8,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/oreburgh_gate_1f/encounters.json"
+    },
+    "SPECIES_DITTO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json"
+    },
+    "SPECIES_DODRIO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_221",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_221/encounters.json"
+    },
+    "SPECIES_DODUO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_201",
+      "map_steps": 3,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_201/encounters.json"
+    },
+    "SPECIES_DONPHAN": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_OUTSIDE_SOUTH",
+      "map_steps": 12,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_outside_south/encounters.json"
+    },
+    "SPECIES_DRAGONAIR": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_CITY",
+      "map_steps": 11,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/eterna_city/encounters.json"
+    },
+    "SPECIES_DRAGONITE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_DRAGONAIR",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/dragonair/data.json"
+    },
+    "SPECIES_DRAPION": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_GREAT_MARSH_6",
+      "map_steps": 17,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_6/encounters.json"
+    },
+    "SPECIES_DRATINI": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_CITY",
+      "map_steps": 11,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/eterna_city/encounters.json"
+    },
+    "SPECIES_DRIFBLIM": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_NORTH",
+      "map_steps": 16,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_210_north/encounters.json"
+    },
+    "SPECIES_DRIFLOON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_VALLEY_WINDWORKS_OUTSIDE",
+      "map_steps": 11,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/valley_windworks_outside/encounters.json"
+    },
+    "SPECIES_DROWZEE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_215",
+      "map_steps": 16,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_215/encounters.json"
+    },
+    "SPECIES_DUGTRIO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MANIAC_TUNNEL",
+      "map_steps": 16,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/maniac_tunnel/encounters.json"
+    },
+    "SPECIES_DUNSPARCE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_208",
+      "map_steps": 11,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json"
+    },
+    "SPECIES_DUSCLOPS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_209_LOST_TOWER_1F",
+      "map_steps": 14,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_209_lost_tower_1f/encounters.json"
+    },
+    "SPECIES_DUSKNOIR": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_DUSCLOPS",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/dusclops/data.json"
+    },
+    "SPECIES_DUSKULL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OLD_CHATEAU",
+      "map_steps": 12,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/old_chateau/encounters.json"
+    },
+    "SPECIES_DUSTOX": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_FOREST",
+      "map_steps": 11,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json"
+    },
+    "SPECIES_EEVEE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_TWINLEAF_TOWN_PLAYER_HOUSE_1F",
+      "map_steps": 1,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/twinleaf_town_player_house_1f/scripts.s"
+    },
+    "SPECIES_EKANS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_212_SOUTH",
+      "map_steps": 14,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_212_south/encounters.json"
+    },
+    "SPECIES_ELECTABUZZ": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json"
+    },
+    "SPECIES_ELECTIVIRE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_ELECTABUZZ",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/electabuzz/data.json"
+    },
+    "SPECIES_ELECTRIKE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_VALLEY_WINDWORKS_OUTSIDE",
+      "map_steps": 11,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/valley_windworks_outside/encounters.json"
+    },
+    "SPECIES_ELECTRODE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json"
+    },
+    "SPECIES_ELEKID": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_VALLEY_WINDWORKS_OUTSIDE",
+      "map_steps": 11,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/valley_windworks_outside/encounters.json"
+    },
+    "SPECIES_EMPOLEON": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_PRINPLUP",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/prinplup/data.json"
+    },
+    "SPECIES_ENTEI": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_211_EAST",
+      "map_steps": 14,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/route_211_east/scripts.s"
+    },
+    "SPECIES_ESPEON": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_EEVEE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/eevee/data.json"
+    },
+    "SPECIES_EXEGGCUTE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_NORTH",
+      "map_steps": 12,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_205_north/encounters.json"
+    },
+    "SPECIES_EXEGGUTOR": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_EXEGGCUTE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/exeggcute/data.json"
+    },
+    "SPECIES_EXPLOUD": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_LOUDRED",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/loudred/data.json"
+    },
+    "SPECIES_FARFETCHD": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_221",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_221/encounters.json"
+    },
+    "SPECIES_FEAROW": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_NORTH",
+      "map_steps": 16,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_210_north/encounters.json"
+    },
+    "SPECIES_FEEBAS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_LAKE_VERITY",
+      "map_steps": 5,
+      "condition": "old_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/lake_verity_low_water/encounters.json"
+    },
+    "SPECIES_FERALIGATR": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_CROCONAW",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/croconaw/data.json"
+    },
+    "SPECIES_FINNEON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json"
+    },
+    "SPECIES_FLAAFFY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_222",
+      "map_steps": 18,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_222/encounters.json"
+    },
+    "SPECIES_FLAREON": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_EEVEE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/eevee/data.json"
+    },
+    "SPECIES_FLOATZEL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json"
+    },
+    "SPECIES_FLYGON": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_VIBRAVA",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/vibrava/data.json"
+    },
+    "SPECIES_FORRETRESS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_FUEGO_IRONWORKS_OUTSIDE",
+      "map_steps": 10,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/fuego_ironworks_outside/encounters.json"
+    },
+    "SPECIES_FROSLASS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_217",
+      "map_steps": 17,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_217/encounters.json"
+    },
+    "SPECIES_FURRET": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_SENTRET",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/sentret/data.json"
+    },
+    "SPECIES_GABITE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_WAYWARD_CAVE_1F",
+      "map_steps": 11,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/wayward_cave_1f/scripts.s"
+    },
+    "SPECIES_GALLADE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_KIRLIA",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/kirlia/data.json"
+    },
+    "SPECIES_GARCHOMP": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_GABITE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/gabite/data.json"
+    },
+    "SPECIES_GARDEVOIR": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_KIRLIA",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/kirlia/data.json"
+    },
+    "SPECIES_GASTLY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OLD_CHATEAU",
+      "map_steps": 12,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/old_chateau/encounters.json"
+    },
+    "SPECIES_GASTRODON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json"
+    },
+    "SPECIES_GENGAR": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OLD_CHATEAU_BACK_MIDDLE_EAST_ROOM",
+      "map_steps": 14,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/old_chateau_back_middle_east_room/scripts.s"
+    },
+    "SPECIES_GEODUDE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OREBURGH_GATE_1F",
+      "map_steps": 8,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/oreburgh_gate_1f/encounters.json"
+    },
+    "SPECIES_GIBLE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_WAYWARD_CAVE_1F",
+      "map_steps": 11,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/wayward_cave_1f/encounters.json"
+    },
+    "SPECIES_GIRAFARIG": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_221",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_221/encounters.json"
+    },
+    "SPECIES_GIRATINA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_DISTORTION_WORLD_GIRATINA_ROOM",
+      "map_steps": 27,
+      "condition": "script branch",
+      "method": "StartGiratinaOriginBattle",
+      "source": "res/field/maps/distortion_world_giratina_room/scripts.s"
+    },
+    "SPECIES_GLACEON": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_EEVEE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/eevee/data.json"
+    },
+    "SPECIES_GLALIE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_217",
+      "map_steps": 17,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_217/encounters.json"
+    },
+    "SPECIES_GLAMEOW": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_209",
+      "map_steps": 13,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json"
+    },
+    "SPECIES_GLIGAR": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_206",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json"
+    },
+    "SPECIES_GLISCOR": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_GLIGAR",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/gligar/data.json"
+    },
+    "SPECIES_GLOOM": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_212_NORTH",
+      "map_steps": 13,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_212_north/encounters.json"
+    },
+    "SPECIES_GOLBAT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OREBURGH_GATE_B1F",
+      "map_steps": 9,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/oreburgh_gate_b1f/encounters.json"
+    },
+    "SPECIES_GOLDEEN": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_GOLDUCK": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_TWINLEAF_TOWN",
+      "map_steps": 2,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/twinleaf_town/encounters.json"
+    },
+    "SPECIES_GOLEM": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_GRAVELER",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/graveler/data.json"
+    },
+    "SPECIES_GOREBYSS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_219",
+      "map_steps": 5,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json"
+    },
+    "SPECIES_GRANBULL": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_SNUBBULL",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/snubbull/data.json"
+    },
+    "SPECIES_GRAVELER": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_IRON_ISLAND_1F",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json"
+    },
+    "SPECIES_GRIMER": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_212_SOUTH",
+      "map_steps": 14,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_212_south/encounters.json"
+    },
+    "SPECIES_GROTLE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_TURTWIG",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/turtwig/data.json"
+    },
+    "SPECIES_GROUDON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_STARK_MOUNTAIN_ROOM_1",
+      "map_steps": 26,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/stark_mountain_room_1/scripts.s"
+    },
+    "SPECIES_GROVYLE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_TREECKO",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/treecko/data.json"
+    },
+    "SPECIES_GROWLITHE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_202",
+      "map_steps": 5,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json"
+    },
+    "SPECIES_GRUMPIG": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_225",
+      "map_steps": 21,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_225/encounters.json"
+    },
+    "SPECIES_GULPIN": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_GREAT_MARSH_6",
+      "map_steps": 17,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_6/encounters.json"
+    },
+    "SPECIES_GYARADOS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_TWINLEAF_TOWN",
+      "map_steps": 2,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/twinleaf_town/encounters.json"
+    },
+    "SPECIES_HAPPINY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_TROPHY_GARDEN",
+      "map_steps": 15,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/trophy_garden/encounters.json"
+    },
+    "SPECIES_HARIYAMA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_225",
+      "map_steps": 21,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_225/encounters.json"
+    },
+    "SPECIES_HAUNTER": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OLD_CHATEAU",
+      "map_steps": 12,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/old_chateau/encounters.json"
+    },
+    "SPECIES_HEATRAN": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_STARK_MOUNTAIN_ROOM_3",
+      "map_steps": 28,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/stark_mountain_room_3/scripts.s"
+    },
+    "SPECIES_HERACROSS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "honey and tree selection",
+      "method": "Honey Tree",
+      "source": "res/field/maps/encounters_honey_tree.json"
+    },
+    "SPECIES_HIPPOPOTAS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MANIAC_TUNNEL",
+      "map_steps": 16,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/maniac_tunnel/encounters.json"
+    },
+    "SPECIES_HIPPOWDON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_228",
+      "map_steps": 23,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_228/encounters.json"
+    },
+    "SPECIES_HITMONCHAN": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_TYROGUE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/tyrogue/data.json"
+    },
+    "SPECIES_HITMONLEE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_TYROGUE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/tyrogue/data.json"
+    },
+    "SPECIES_HITMONTOP": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_TYROGUE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/tyrogue/data.json"
+    },
+    "SPECIES_HONCHKROW": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_MURKROW",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/murkrow/data.json"
+    },
+    "SPECIES_HOOTHOOT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_201",
+      "map_steps": 3,
+      "condition": "night",
+      "method": "wild",
+      "source": "res/field/maps/route_201/encounters.json"
+    },
+    "SPECIES_HOPPIP": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_SOUTH",
+      "map_steps": 10,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json"
+    },
+    "SPECIES_HORSEA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_219",
+      "map_steps": 5,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json"
+    },
+    "SPECIES_HOUNDOOM": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_HOUNDOUR",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/houndour/data.json"
+    },
+    "SPECIES_HOUNDOUR": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_202",
+      "map_steps": 5,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json"
+    },
+    "SPECIES_HO_OH": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_209_LOST_TOWER_5F",
+      "map_steps": 18,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/route_209_lost_tower_5f/scripts.s"
+    },
+    "SPECIES_HUNTAIL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_219",
+      "map_steps": 5,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json"
+    },
+    "SPECIES_HYPNO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_215",
+      "map_steps": 16,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_215/encounters.json"
+    },
+    "SPECIES_IGGLYBUFF": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_TROPHY_GARDEN",
+      "map_steps": 15,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/trophy_garden/encounters.json"
+    },
+    "SPECIES_ILLUMISE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_NORTH",
+      "map_steps": 12,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_205_north/encounters.json"
+    },
+    "SPECIES_INFERNAPE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_MONFERNO",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/monferno/data.json"
+    },
+    "SPECIES_IVYSAUR": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_BULBASAUR",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/bulbasaur/data.json"
+    },
+    "SPECIES_JIGGLYPUFF": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_208",
+      "map_steps": 11,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json"
+    },
+    "SPECIES_JIRACHI": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_SOLACEON_RUINS_ROOM_7",
+      "map_steps": 21,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/solaceon_ruins_room_7/scripts.s"
+    },
+    "SPECIES_JOLTEON": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_EEVEE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/eevee/data.json"
+    },
+    "SPECIES_JUMPLUFF": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_SKIPLOOM",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/skiploom/data.json"
+    },
+    "SPECIES_JYNX": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_217",
+      "map_steps": 17,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_217/encounters.json"
+    },
+    "SPECIES_KABUTO": {
+      "status": "conditional source",
+      "item": "ITEM_DOME_FOSSIL",
+      "required_maps": [
+        "MAP_HEADER_ETERNA_CITY_UNDERGROUND_MAN_HOUSE",
+        "MAP_HEADER_MINING_MUSEUM"
+      ],
+      "mining_weights_odd_even_before_after_dex": [
+        0,
+        0,
+        1,
+        13
+      ],
+      "method": "fossil revival",
+      "source": "src/scrcmd_fossil.c"
+    },
+    "SPECIES_KABUTOPS": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_KABUTO",
+      "parent_status": "conditional source",
+      "method": "evolution",
+      "source": "res/pokemon/kabuto/data.json"
+    },
+    "SPECIES_KADABRA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_215",
+      "map_steps": 16,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_215/encounters.json"
+    },
+    "SPECIES_KAKUNA": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_WEEDLE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/weedle/data.json"
+    },
+    "SPECIES_KANGASKHAN": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_GREAT_MARSH_4",
+      "map_steps": 18,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_4/encounters.json"
+    },
+    "SPECIES_KECLEON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_SOUTH",
+      "map_steps": 15,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json"
+    },
+    "SPECIES_KINGDRA": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_SEADRA",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/seadra/data.json"
+    },
+    "SPECIES_KINGLER": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_219",
+      "map_steps": 5,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json"
+    },
+    "SPECIES_KIRLIA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_208",
+      "map_steps": 11,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json"
+    },
+    "SPECIES_KOFFING": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_212_SOUTH",
+      "map_steps": 14,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_212_south/encounters.json"
+    },
+    "SPECIES_KRABBY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_219",
+      "map_steps": 5,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json"
+    },
+    "SPECIES_KRICKETOT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_201",
+      "map_steps": 3,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_201/encounters.json"
+    },
+    "SPECIES_KRICKETUNE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_SOUTH",
+      "map_steps": 15,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json"
+    },
+    "SPECIES_KYOGRE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_220",
+      "map_steps": 6,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/everywhere/scripts.s"
+    },
+    "SPECIES_LAIRON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_IRON_ISLAND_1F",
+      "map_steps": 10,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json"
+    },
+    "SPECIES_LANTURN": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_SOUTH",
+      "map_steps": 10,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json"
+    },
+    "SPECIES_LAPRAS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_PASTORIA_CITY_NORTH_HOUSE",
+      "map_steps": 16,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/pastoria_city_north_house/scripts.s"
+    },
+    "SPECIES_LARVITAR": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_207",
+      "map_steps": 9,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_207/encounters.json"
+    },
+    "SPECIES_LATIAS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_FULLMOON_ISLAND_FOREST",
+      "map_steps": 10,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/fullmoon_island_forest/scripts.s"
+    },
+    "SPECIES_LATIOS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_FULLMOON_ISLAND_FOREST",
+      "map_steps": 10,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/fullmoon_island_forest/scripts.s"
+    },
+    "SPECIES_LEAFEON": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_EEVEE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/eevee/data.json"
+    },
+    "SPECIES_LEDIAN": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_229",
+      "map_steps": 22,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_229/encounters.json"
+    },
+    "SPECIES_LEDYBA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_LICKILICKY": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_LICKITUNG",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/lickitung/data.json"
+    },
+    "SPECIES_LICKITUNG": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_215",
+      "map_steps": 16,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_215/encounters.json"
+    },
+    "SPECIES_LILEEP": {
+      "status": "conditional source",
+      "item": "ITEM_ROOT_FOSSIL",
+      "required_maps": [
+        "MAP_HEADER_ETERNA_CITY_UNDERGROUND_MAN_HOUSE",
+        "MAP_HEADER_MINING_MUSEUM"
+      ],
+      "mining_weights_odd_even_before_after_dex": [
+        0,
+        0,
+        1,
+        3
+      ],
+      "method": "fossil revival",
+      "source": "src/scrcmd_fossil.c"
+    },
+    "SPECIES_LINOONE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_215",
+      "map_steps": 16,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_215/encounters.json"
+    },
+    "SPECIES_LOMBRE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_212_SOUTH",
+      "map_steps": 14,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_212_south/encounters.json"
+    },
+    "SPECIES_LOPUNNY": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_BUNEARY",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/buneary/data.json"
+    },
+    "SPECIES_LOTAD": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_203",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json"
+    },
+    "SPECIES_LOUDRED": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_OUTSIDE_SOUTH",
+      "map_steps": 12,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_outside_south/encounters.json"
+    },
+    "SPECIES_LUCARIO": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_RIOLU",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/riolu/data.json"
+    },
+    "SPECIES_LUDICOLO": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_LOMBRE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/lombre/data.json"
+    },
+    "SPECIES_LUGIA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_220",
+      "map_steps": 6,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/everywhere/scripts.s"
+    },
+    "SPECIES_LUMINEON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json"
+    },
+    "SPECIES_LUNATONE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_1F_SOUTH",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_south/encounters.json"
+    },
+    "SPECIES_LUVDISC": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_220",
+      "map_steps": 6,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_220/encounters.json"
+    },
+    "SPECIES_LUXIO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_222",
+      "map_steps": 18,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_222/encounters.json"
+    },
+    "SPECIES_LUXRAY": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_LUXIO",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/luxio/data.json"
+    },
+    "SPECIES_MACHAMP": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_MACHOKE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/machoke/data.json"
+    },
+    "SPECIES_MACHOKE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_NORTH",
+      "map_steps": 16,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_210_north/encounters.json"
+    },
+    "SPECIES_MACHOP": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_207",
+      "map_steps": 9,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_207/encounters.json"
+    },
+    "SPECIES_MAGBY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_206",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json"
+    },
+    "SPECIES_MAGCARGO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_STARK_MOUNTAIN_ROOM_1",
+      "map_steps": 26,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/stark_mountain_room_1/encounters.json"
+    },
+    "SPECIES_MAGIKARP": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_TWINLEAF_TOWN",
+      "map_steps": 2,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/twinleaf_town/encounters.json"
+    },
+    "SPECIES_MAGMAR": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_FUEGO_IRONWORKS_OUTSIDE",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/fuego_ironworks_outside/encounters.json"
+    },
+    "SPECIES_MAGMORTAR": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_MAGMAR",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/magmar/data.json"
+    },
+    "SPECIES_MAGNEMITE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_FUEGO_IRONWORKS_OUTSIDE",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/fuego_ironworks_outside/encounters.json"
+    },
+    "SPECIES_MAGNETON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_FUEGO_IRONWORKS_OUTSIDE",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/fuego_ironworks_outside/encounters.json"
+    },
+    "SPECIES_MAGNEZONE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_MAGNETON",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/magneton/data.json"
+    },
+    "SPECIES_MAKUHITA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_RAVAGED_PATH",
+      "map_steps": 8,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/ravaged_path/encounters.json"
+    },
+    "SPECIES_MAMOSWINE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_PILOSWINE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/piloswine/data.json"
+    },
+    "SPECIES_MANAPHY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_POKEMON_MANSION_OFFICE",
+      "map_steps": 15,
+      "condition": "script branch",
+      "method": "GiveEgg",
+      "source": "res/field/maps/pokemon_mansion_office/scripts.s"
+    },
+    "SPECIES_MANECTRIC": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_FUEGO_IRONWORKS_OUTSIDE",
+      "map_steps": 10,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/fuego_ironworks_outside/encounters.json"
+    },
+    "SPECIES_MANKEY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_206",
+      "map_steps": 10,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json"
+    },
+    "SPECIES_MANTINE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_220",
+      "map_steps": 6,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_220/encounters.json"
+    },
+    "SPECIES_MANTYKE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_220",
+      "map_steps": 6,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_220/encounters.json"
+    },
+    "SPECIES_MAREEP": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_SOUTH",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json"
+    },
+    "SPECIES_MARILL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_MAROWAK": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_VICTORY_ROAD_2F",
+      "map_steps": 23,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/victory_road_2f/encounters.json"
+    },
+    "SPECIES_MARSHTOMP": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_MUDKIP",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/mudkip/data.json"
+    },
+    "SPECIES_MASQUERAIN": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_LAKE_VERITY",
+      "map_steps": 5,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/lake_verity_low_water/encounters.json"
+    },
+    "SPECIES_MAWILE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_IRON_ISLAND_1F",
+      "map_steps": 10,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json"
+    },
+    "SPECIES_MEDICHAM": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_OUTSIDE_SOUTH",
+      "map_steps": 12,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_outside_south/encounters.json"
+    },
+    "SPECIES_MEDITITE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_211_WEST",
+      "map_steps": 12,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_211_west/encounters.json"
+    },
+    "SPECIES_MEGANIUM": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_BAYLEEF",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/bayleef/data.json"
+    },
+    "SPECIES_MEOWTH": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_209",
+      "map_steps": 13,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json"
+    },
+    "SPECIES_MESPRIT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_VERITY_CAVERN",
+      "map_steps": 6,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/verity_cavern/scripts.s"
+    },
+    "SPECIES_METAGROSS": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_METANG",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/metang/data.json"
+    },
+    "SPECIES_METANG": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_1F_SOUTH",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_south/encounters.json"
+    },
+    "SPECIES_METAPOD": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_CATERPIE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/caterpie/data.json"
+    },
+    "SPECIES_MEW": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_201",
+      "map_steps": 3,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/route_201/scripts.s"
+    },
+    "SPECIES_MEWTWO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OREBURGH_GATE_B1F",
+      "map_steps": 9,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/oreburgh_gate_b1f/scripts.s"
+    },
+    "SPECIES_MIGHTYENA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_215",
+      "map_steps": 16,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_215/encounters.json"
+    },
+    "SPECIES_MILOTIC": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_FEEBAS",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/feebas/data.json"
+    },
+    "SPECIES_MILTANK": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_SOUTH",
+      "map_steps": 15,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json"
+    },
+    "SPECIES_MIME_JR": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_209",
+      "map_steps": 13,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json"
+    },
+    "SPECIES_MINUN": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_SOUTH",
+      "map_steps": 10,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json"
+    },
+    "SPECIES_MISDREAVUS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_FOREST",
+      "map_steps": 11,
+      "condition": "night",
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json"
+    },
+    "SPECIES_MISMAGIUS": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_MISDREAVUS",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/misdreavus/data.json"
+    },
+    "SPECIES_MOLTRES": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_220",
+      "map_steps": 6,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/everywhere/scripts.s"
+    },
+    "SPECIES_MONFERNO": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_CHIMCHAR",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/chimchar/data.json"
+    },
+    "SPECIES_MOTHIM": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_BURMY",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/burmy/data.json"
+    },
+    "SPECIES_MR_MIME": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json"
+    },
+    "SPECIES_MUDKIP": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OREBURGH_CITY_POKECENTER_1F",
+      "map_steps": 9,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/oreburgh_city_pokecenter_1f/scripts.s"
+    },
+    "SPECIES_MUK": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_212_SOUTH",
+      "map_steps": 14,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_212_south/encounters.json"
+    },
+    "SPECIES_MUNCHLAX": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "honey and tree selection",
+      "method": "Honey Tree",
+      "source": "res/field/maps/encounters_honey_tree.json"
+    },
+    "SPECIES_MURKROW": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_FOREST",
+      "map_steps": 11,
+      "condition": "night",
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json"
+    },
+    "SPECIES_NATU": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_211_WEST",
+      "map_steps": 12,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_211_west/encounters.json"
+    },
+    "SPECIES_NIDOKING": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_NIDORINO",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/nidorino/data.json"
+    },
+    "SPECIES_NIDOQUEEN": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_NIDORINA",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/nidorina/data.json"
+    },
+    "SPECIES_NIDORAN_F": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_201",
+      "map_steps": 3,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_201/encounters.json"
+    },
+    "SPECIES_NIDORAN_M": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_201",
+      "map_steps": 3,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_201/encounters.json"
+    },
+    "SPECIES_NIDORINA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_221",
+      "map_steps": 7,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_221/encounters.json"
+    },
+    "SPECIES_NIDORINO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_221",
+      "map_steps": 7,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_221/encounters.json"
+    },
+    "SPECIES_NINCADA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_FOREST",
+      "map_steps": 11,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json"
+    },
+    "SPECIES_NINETALES": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_VULPIX",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/vulpix/data.json"
+    },
+    "SPECIES_NINJASK": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_NINCADA",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/nincada/data.json"
+    },
+    "SPECIES_NOCTOWL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_SOUTH",
+      "map_steps": 15,
+      "condition": "night",
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json"
+    },
+    "SPECIES_NOSEPASS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_IRON_ISLAND_1F",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json"
+    },
+    "SPECIES_NUMEL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_206",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json"
+    },
+    "SPECIES_NUZLEAF": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_SOUTH",
+      "map_steps": 15,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json"
+    },
+    "SPECIES_OCTILLERY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_208",
+      "map_steps": 11,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json"
+    },
+    "SPECIES_ODDISH": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "night",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_OMANYTE": {
+      "status": "conditional source",
+      "item": "ITEM_HELIX_FOSSIL",
+      "required_maps": [
+        "MAP_HEADER_ETERNA_CITY_UNDERGROUND_MAN_HOUSE",
+        "MAP_HEADER_MINING_MUSEUM"
+      ],
+      "mining_weights_odd_even_before_after_dex": [
+        0,
+        0,
+        3,
+        1
+      ],
+      "method": "fossil revival",
+      "source": "src/scrcmd_fossil.c"
+    },
+    "SPECIES_OMASTAR": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_OMANYTE",
+      "parent_status": "conditional source",
+      "method": "evolution",
+      "source": "res/pokemon/omanyte/data.json"
+    },
+    "SPECIES_ONIX": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OREBURGH_MINE_B1F",
+      "map_steps": 9,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/oreburgh_mine_b1f/encounters.json"
+    },
+    "SPECIES_PACHIRISU": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_SOUTH",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json"
+    },
+    "SPECIES_PALKIA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_SPEAR_PILLAR_PALKIA",
+      "map_steps": 18,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/spear_pillar_palkia/scripts.s"
+    },
+    "SPECIES_PARAS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_FOREST",
+      "map_steps": 11,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json"
+    },
+    "SPECIES_PARASECT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_GREAT_MARSH_4",
+      "map_steps": 18,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_4/encounters.json"
+    },
+    "SPECIES_PELIPPER": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_219",
+      "map_steps": 5,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json"
+    },
+    "SPECIES_PERSIAN": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_MEOWTH",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/meowth/data.json"
+    },
+    "SPECIES_PHANPY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_207",
+      "map_steps": 9,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_207/encounters.json"
+    },
+    "SPECIES_PHIONE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_MANAPHY",
+      "parent_status": "map path candidate",
+      "method": "breeding",
+      "source": "src/overlay005/daycare.c"
+    },
+    "SPECIES_PICHU": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_TROPHY_GARDEN",
+      "map_steps": 15,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/trophy_garden/encounters.json"
+    },
+    "SPECIES_PIDGEOT": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_PIDGEOTTO",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/pidgeotto/data.json"
+    },
+    "SPECIES_PIDGEOTTO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_SOUTH",
+      "map_steps": 15,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json"
+    },
+    "SPECIES_PIDGEY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_201",
+      "map_steps": 3,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_201/encounters.json"
+    },
+    "SPECIES_PIKACHU": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_TROPHY_GARDEN",
+      "map_steps": 15,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/trophy_garden/encounters.json"
+    },
+    "SPECIES_PILOSWINE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_217",
+      "map_steps": 17,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_217/encounters.json"
+    },
+    "SPECIES_PINECO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_203",
+      "map_steps": 7,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json"
+    },
+    "SPECIES_PINSIR": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_SOUTH",
+      "map_steps": 15,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json"
+    },
+    "SPECIES_PIPLUP": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_SANDGEM_TOWN_POKEMON_RESEARCH_LAB",
+      "map_steps": 5,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/sandgem_town_pokemon_research_lab/scripts.s"
+    },
+    "SPECIES_PLUSLE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_SOUTH",
+      "map_steps": 10,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json"
+    },
+    "SPECIES_POLITOED": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_POLIWHIRL",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/poliwhirl/data.json"
+    },
+    "SPECIES_POLIWAG": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_TWINLEAF_TOWN",
+      "map_steps": 2,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/twinleaf_town/encounters.json"
+    },
+    "SPECIES_POLIWHIRL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_TWINLEAF_TOWN",
+      "map_steps": 2,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/twinleaf_town/encounters.json"
+    },
+    "SPECIES_POLIWRATH": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_POLIWHIRL",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/poliwhirl/data.json"
+    },
+    "SPECIES_PONYTA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_207",
+      "map_steps": 9,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_207/encounters.json"
+    },
+    "SPECIES_POOCHYENA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_202",
+      "map_steps": 5,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json"
+    },
+    "SPECIES_PORYGON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_TEAM_GALACTIC_ETERNA_BUILDING_4F",
+      "map_steps": 15,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/team_galactic_eterna_building_4f/scripts.s"
+    },
+    "SPECIES_PORYGON2": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_PORYGON",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/porygon/data.json"
+    },
+    "SPECIES_PORYGON_Z": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_PORYGON2",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/porygon2/data.json"
+    },
+    "SPECIES_PRIMEAPE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_225",
+      "map_steps": 21,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_225/encounters.json"
+    },
+    "SPECIES_PRINPLUP": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_PIPLUP",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/piplup/data.json"
+    },
+    "SPECIES_PROBOPASS": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_NOSEPASS",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/nosepass/data.json"
+    },
+    "SPECIES_PSYDUCK": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_TWINLEAF_TOWN",
+      "map_steps": 2,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/twinleaf_town/encounters.json"
+    },
+    "SPECIES_PUPITAR": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_LARVITAR",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/larvitar/data.json"
+    },
+    "SPECIES_PURUGLY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json"
+    },
+    "SPECIES_QUAGSIRE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_RAVAGED_PATH",
+      "map_steps": 8,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/ravaged_path/encounters.json"
+    },
+    "SPECIES_QUILAVA": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_CYNDAQUIL",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/cyndaquil/data.json"
+    },
+    "SPECIES_QWILFISH": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_IRON_ISLAND",
+      "map_steps": 9,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/iron_island/encounters.json"
+    },
+    "SPECIES_RAICHU": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_PIKACHU",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/pikachu/data.json"
+    },
+    "SPECIES_RAIKOU": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_208",
+      "map_steps": 11,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/route_208/scripts.s"
+    },
+    "SPECIES_RALTS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_RAMPARDOS": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_CRANIDOS",
+      "parent_status": "conditional source",
+      "method": "evolution",
+      "source": "res/pokemon/cranidos/data.json"
+    },
+    "SPECIES_RAPIDASH": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_SOUTH",
+      "map_steps": 15,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json"
+    },
+    "SPECIES_RATICATE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OLD_CHATEAU",
+      "map_steps": 12,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/old_chateau/encounters.json"
+    },
+    "SPECIES_RATTATA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_202",
+      "map_steps": 5,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json"
+    },
+    "SPECIES_RAYQUAZA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_POKEMON_LEAGUE",
+      "map_steps": 21,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/pokemon_league/scripts.s"
+    },
+    "SPECIES_REGICE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ICEBERG_RUINS",
+      "map_steps": 16,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/iceberg_ruins/scripts.s"
+    },
+    "SPECIES_REGIGIGAS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_SNOWPOINT_TEMPLE_B5F",
+      "map_steps": 25,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/snowpoint_temple_b5f/scripts.s"
+    },
+    "SPECIES_REGIROCK": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROCK_PEAK_RUINS",
+      "map_steps": 24,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/rock_peak_ruins/scripts.s"
+    },
+    "SPECIES_REGISTEEL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_IRON_RUINS",
+      "map_steps": 11,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/iron_ruins/scripts.s"
+    },
+    "SPECIES_RELICANTH": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_CELESTIC_TOWN",
+      "map_steps": 15,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/celestic_town/encounters.json"
+    },
+    "SPECIES_REMORAID": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_208",
+      "map_steps": 11,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json"
+    },
+    "SPECIES_RHYDON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_IRON_ISLAND_1F",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json"
+    },
+    "SPECIES_RHYHORN": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_207",
+      "map_steps": 9,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_207/encounters.json"
+    },
+    "SPECIES_RHYPERIOR": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_RHYDON",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/rhydon/data.json"
+    },
+    "SPECIES_RIOLU": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OREBURGH_GATE_1F",
+      "map_steps": 8,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/oreburgh_gate_1f/encounters.json"
+    },
+    "SPECIES_ROSELIA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_ROSERADE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_ROSELIA",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/roselia/data.json"
+    },
+    "SPECIES_ROTOM": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OLD_CHATEAU_BACK_MIDDLE_WEST_ROOM",
+      "map_steps": 14,
+      "condition": "script branch",
+      "method": "StartWildBattle",
+      "source": "res/field/maps/old_chateau_back_middle_west_room/scripts.s"
+    },
+    "SPECIES_SABLEYE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_IRON_ISLAND_1F",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json"
+    },
+    "SPECIES_SALAMENCE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_SHELGON",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/shelgon/data.json"
+    },
+    "SPECIES_SANDSHREW": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_RAVAGED_PATH",
+      "map_steps": 8,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/ravaged_path/encounters.json"
+    },
+    "SPECIES_SANDSLASH": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_226",
+      "map_steps": 23,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_226/encounters.json"
+    },
+    "SPECIES_SCEPTILE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_GROVYLE",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/grovyle/data.json"
+    },
+    "SPECIES_SCIZOR": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_SCYTHER",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/scyther/data.json"
+    },
+    "SPECIES_SCYTHER": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_SOUTH",
+      "map_steps": 15,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json"
+    },
+    "SPECIES_SEADRA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_219",
+      "map_steps": 5,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json"
+    },
+    "SPECIES_SEAKING": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_SEALEO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_B1F",
+      "map_steps": 14,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_b1f/encounters.json"
+    },
+    "SPECIES_SEEDOT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_203",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json"
+    },
+    "SPECIES_SEEL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_B1F",
+      "map_steps": 14,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_b1f/encounters.json"
+    },
+    "SPECIES_SENTRET": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_202",
+      "map_steps": 5,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json"
+    },
+    "SPECIES_SEVIPER": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_208",
+      "map_steps": 11,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json"
+    },
+    "SPECIES_SHARPEDO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_PASTORIA_CITY",
+      "map_steps": 15,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/pastoria_city/encounters.json"
+    },
+    "SPECIES_SHAYMIN": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_FLOWER_PARADISE",
+      "map_steps": 24,
+      "condition": "script branch",
+      "method": "StartFatefulEncounter",
+      "source": "res/field/maps/flower_paradise/scripts.s"
+    },
+    "SPECIES_SHEDINJA": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_NINCADA",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/nincada/data.json"
+    },
+    "SPECIES_SHELGON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_NORTH",
+      "map_steps": 16,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_210_north/encounters.json"
+    },
+    "SPECIES_SHELLDER": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_FUEGO_IRONWORKS_OUTSIDE",
+      "map_steps": 10,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/fuego_ironworks_outside/encounters.json"
+    },
+    "SPECIES_SHELLOS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json"
+    },
+    "SPECIES_SHIELDON": {
+      "status": "conditional source",
+      "item": "ITEM_ARMOR_FOSSIL",
+      "required_maps": [
+        "MAP_HEADER_ETERNA_CITY_UNDERGROUND_MAN_HOUSE",
+        "MAP_HEADER_MINING_MUSEUM"
+      ],
+      "mining_weights_odd_even_before_after_dex": [
+        0,
+        25,
+        0,
+        12
+      ],
+      "method": "fossil revival",
+      "source": "src/scrcmd_fossil.c"
+    },
+    "SPECIES_SHIFTRY": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_NUZLEAF",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/nuzleaf/data.json"
+    },
+    "SPECIES_SHINX": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_202",
+      "map_steps": 5,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json"
+    },
+    "SPECIES_SHROOMISH": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_FOREST",
+      "map_steps": 11,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json"
+    },
+    "SPECIES_SHUCKLE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_213",
+      "map_steps": 16,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_213/encounters.json"
+    },
+    "SPECIES_SHUPPET": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OLD_CHATEAU",
+      "map_steps": 12,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/old_chateau/encounters.json"
+    },
+    "SPECIES_SILCOON": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_WURMPLE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/wurmple/data.json"
+    },
+    "SPECIES_SKARMORY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_NORTH",
+      "map_steps": 16,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_210_north/encounters.json"
+    },
+    "SPECIES_SKIPLOOM": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_HOPPIP",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/hoppip/data.json"
+    },
+    "SPECIES_SKITTY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_208",
+      "map_steps": 11,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json"
+    },
+    "SPECIES_SKORUPI": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_GREAT_MARSH_6",
+      "map_steps": 17,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_6/encounters.json"
+    },
+    "SPECIES_SKUNTANK": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_221",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_221/encounters.json"
+    },
+    "SPECIES_SLAKING": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_VIGOROTH",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/vigoroth/data.json"
+    },
+    "SPECIES_SLAKOTH": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_FOREST",
+      "map_steps": 11,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json"
+    },
+    "SPECIES_SLOWBRO": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_SLOWPOKE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/slowpoke/data.json"
+    },
+    "SPECIES_SLOWKING": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_SLOWPOKE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/slowpoke/data.json"
+    },
+    "SPECIES_SLOWPOKE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_NORTH",
+      "map_steps": 12,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_205_north/encounters.json"
+    },
+    "SPECIES_SLUGMA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_206",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json"
+    },
+    "SPECIES_SMEARGLE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_208",
+      "map_steps": 11,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json"
+    },
+    "SPECIES_SMOOCHUM": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_216",
+      "map_steps": 16,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_216/encounters.json"
+    },
+    "SPECIES_SNEASEL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_216",
+      "map_steps": 16,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_216/encounters.json"
+    },
+    "SPECIES_SNORLAX": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_MUNCHLAX",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/munchlax/data.json"
+    },
+    "SPECIES_SNORUNT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_216",
+      "map_steps": 16,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_216/encounters.json"
+    },
+    "SPECIES_SNOVER": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_216",
+      "map_steps": 16,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_216/encounters.json"
+    },
+    "SPECIES_SNUBBULL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_209",
+      "map_steps": 13,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json"
+    },
+    "SPECIES_SOLROCK": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_1F_SOUTH",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_1f_south/encounters.json"
+    },
+    "SPECIES_SPEAROW": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_203",
+      "map_steps": 7,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_203/encounters.json"
+    },
+    "SPECIES_SPHEAL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_B1F",
+      "map_steps": 14,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_b1f/encounters.json"
+    },
+    "SPECIES_SPINARAK": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "night",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_SPINDA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_214",
+      "map_steps": 17,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_214/encounters.json"
+    },
+    "SPECIES_SPIRITOMB": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_209",
+      "map_steps": 13,
+      "condition": "script branch",
+      "method": "StartWildBattle",
+      "source": "res/field/maps/route_209/scripts.s"
+    },
+    "SPECIES_SPOINK": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_206",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json"
+    },
+    "SPECIES_SQUIRTLE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_JUBILIFE_CITY_POKECENTER_1F",
+      "map_steps": 7,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/jubilife_city_pokecenter_1f/scripts.s"
+    },
+    "SPECIES_STANTLER": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_207",
+      "map_steps": 9,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_207/encounters.json"
+    },
+    "SPECIES_STARAPTOR": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_STARAVIA",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/staravia/data.json"
+    },
+    "SPECIES_STARAVIA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_209",
+      "map_steps": 13,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json"
+    },
+    "SPECIES_STARLY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_201",
+      "map_steps": 3,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_201/encounters.json"
+    },
+    "SPECIES_STARMIE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json"
+    },
+    "SPECIES_STARYU": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_218",
+      "map_steps": 7,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_218/encounters.json"
+    },
+    "SPECIES_STEELIX": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_IRON_ISLAND_1F",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/iron_island_1f/encounters.json"
+    },
+    "SPECIES_STUNKY": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_206",
+      "map_steps": 10,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json"
+    },
+    "SPECIES_SUDOWOODO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_221",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_221/encounters.json"
+    },
+    "SPECIES_SUICUNE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_213",
+      "map_steps": 16,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/route_213/scripts.s"
+    },
+    "SPECIES_SUNFLORA": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_SUNKERN",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/sunkern/data.json"
+    },
+    "SPECIES_SUNKERN": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_SURSKIT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_LAKE_VERITY",
+      "map_steps": 5,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/lake_verity_low_water/encounters.json"
+    },
+    "SPECIES_SWABLU": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_211_WEST",
+      "map_steps": 12,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_211_west/encounters.json"
+    },
+    "SPECIES_SWALOT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_GREAT_MARSH_6",
+      "map_steps": 17,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_6/encounters.json"
+    },
+    "SPECIES_SWAMPERT": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_MARSHTOMP",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/marshtomp/data.json"
+    },
+    "SPECIES_SWELLOW": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_213",
+      "map_steps": 16,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_213/encounters.json"
+    },
+    "SPECIES_SWINUB": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_216",
+      "map_steps": 16,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_216/encounters.json"
+    },
+    "SPECIES_TAILLOW": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_FOREST",
+      "map_steps": 11,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/eterna_forest/encounters.json"
+    },
+    "SPECIES_TANGELA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_GREAT_MARSH_2",
+      "map_steps": 19,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_2/encounters.json"
+    },
+    "SPECIES_TANGROWTH": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_TANGELA",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/tangela/data.json"
+    },
+    "SPECIES_TAUROS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_210_SOUTH",
+      "map_steps": 15,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_210_south/encounters.json"
+    },
+    "SPECIES_TEDDIURSA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_211_WEST",
+      "map_steps": 12,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_211_west/encounters.json"
+    },
+    "SPECIES_TENTACOOL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_219",
+      "map_steps": 5,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json"
+    },
+    "SPECIES_TENTACRUEL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_219",
+      "map_steps": 5,
+      "condition": "surf_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_219/encounters.json"
+    },
+    "SPECIES_TOGEKISS": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_TOGETIC",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/togetic/data.json"
+    },
+    "SPECIES_TOGEPI": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ETERNA_CITY",
+      "map_steps": 11,
+      "condition": "script branch",
+      "method": "GiveEgg",
+      "source": "res/field/maps/eterna_city/scripts.s"
+    },
+    "SPECIES_TOGETIC": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_230",
+      "map_steps": 21,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_230/encounters.json"
+    },
+    "SPECIES_TORCHIC": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OREBURGH_CITY_POKECENTER_1F",
+      "map_steps": 9,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/oreburgh_city_pokecenter_1f/scripts.s"
+    },
+    "SPECIES_TORKOAL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_206",
+      "map_steps": 10,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_206/encounters.json"
+    },
+    "SPECIES_TORTERRA": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_GROTLE",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/grotle/data.json"
+    },
+    "SPECIES_TOTODILE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_FLOAROMA_TOWN_POKECENTER_1F",
+      "map_steps": 10,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/floaroma_town_pokecenter_1f/scripts.s"
+    },
+    "SPECIES_TOXICROAK": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_212_SOUTH",
+      "map_steps": 14,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_212_south/encounters.json"
+    },
+    "SPECIES_TRAPINCH": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OREBURGH_MINE_B1F",
+      "map_steps": 9,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/oreburgh_mine_b1f/encounters.json"
+    },
+    "SPECIES_TREECKO": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OREBURGH_CITY_POKECENTER_1F",
+      "map_steps": 9,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/oreburgh_city_pokecenter_1f/scripts.s"
+    },
+    "SPECIES_TROPIUS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_GREAT_MARSH_2",
+      "map_steps": 19,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/great_marsh_2/encounters.json"
+    },
+    "SPECIES_TURTWIG": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_SANDGEM_TOWN_POKEMON_RESEARCH_LAB",
+      "map_steps": 5,
+      "condition": "script branch",
+      "method": "GivePokemon",
+      "source": "res/field/maps/sandgem_town_pokemon_research_lab/scripts.s"
+    },
+    "SPECIES_TYPHLOSION": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_QUILAVA",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/quilava/data.json"
+    },
+    "SPECIES_TYRANITAR": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_PUPITAR",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/pupitar/data.json"
+    },
+    "SPECIES_TYROGUE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_211_WEST",
+      "map_steps": 12,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_211_west/encounters.json"
+    },
+    "SPECIES_UMBREON": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_EEVEE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/eevee/data.json"
+    },
+    "SPECIES_UNOWN": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_SOLACEON_RUINS_MANIAC_TUNNEL_ROOM",
+      "map_steps": 15,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/solaceon_ruins_maniac_tunnel_room/encounters.json"
+    },
+    "SPECIES_URSARING": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_MT_CORONET_OUTSIDE_SOUTH",
+      "map_steps": 12,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/mt_coronet_outside_south/encounters.json"
+    },
+    "SPECIES_UXIE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ACUITY_CAVERN",
+      "map_steps": 20,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/acuity_cavern/scripts.s"
+    },
+    "SPECIES_VAPOREON": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_EEVEE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/eevee/data.json"
+    },
+    "SPECIES_VENOMOTH": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_VALOR_LAKEFRONT",
+      "map_steps": 17,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/valor_lakefront/encounters.json"
+    },
+    "SPECIES_VENONAT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_SOUTH",
+      "map_steps": 10,
+      "condition": "night",
+      "method": "wild",
+      "source": "res/field/maps/route_205_south/encounters.json"
+    },
+    "SPECIES_VENUSAUR": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_IVYSAUR",
+      "parent_status": "conditional dependency",
+      "method": "evolution",
+      "source": "res/pokemon/ivysaur/data.json"
+    },
+    "SPECIES_VESPIQUEN": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_COMBEE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/combee/data.json"
+    },
+    "SPECIES_VIBRAVA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_228",
+      "map_steps": 23,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_228/encounters.json"
+    },
+    "SPECIES_VICTREEBEL": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_WEEPINBELL",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/weepinbell/data.json"
+    },
+    "SPECIES_VIGOROTH": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_SLAKOTH",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/slakoth/data.json"
+    },
+    "SPECIES_VILEPLUME": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_GLOOM",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/gloom/data.json"
+    },
+    "SPECIES_VOLBEAT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_NORTH",
+      "map_steps": 12,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_205_north/encounters.json"
+    },
+    "SPECIES_VOLTORB": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_VALLEY_WINDWORKS_OUTSIDE",
+      "map_steps": 11,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/valley_windworks_outside/encounters.json"
+    },
+    "SPECIES_VULPIX": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_209",
+      "map_steps": 13,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_209/encounters.json"
+    },
+    "SPECIES_WAILMER": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_213",
+      "map_steps": 16,
+      "condition": "good_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_213/encounters.json"
+    },
+    "SPECIES_WAILORD": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_213",
+      "map_steps": 16,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_213/encounters.json"
+    },
+    "SPECIES_WALREIN": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_SEALEO",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/sealeo/data.json"
+    },
+    "SPECIES_WARTORTLE": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_SQUIRTLE",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/squirtle/data.json"
+    },
+    "SPECIES_WEAVILE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_SNOWPOINT_TEMPLE_1F",
+      "map_steps": 20,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/snowpoint_temple_1f/encounters.json"
+    },
+    "SPECIES_WEEDLE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_WEEPINBELL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_212_NORTH",
+      "map_steps": 13,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_212_north/encounters.json"
+    },
+    "SPECIES_WEEZING": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_FUEGO_IRONWORKS_OUTSIDE",
+      "map_steps": 10,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/fuego_ironworks_outside/encounters.json"
+    },
+    "SPECIES_WHISCASH": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_RAVAGED_PATH",
+      "map_steps": 8,
+      "condition": "super_rod_encounters",
+      "method": "wild",
+      "source": "res/field/maps/ravaged_path/encounters.json"
+    },
+    "SPECIES_WHISMUR": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OREBURGH_MINE_B1F",
+      "map_steps": 9,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/oreburgh_mine_b1f/encounters.json"
+    },
+    "SPECIES_WIGGLYTUFF": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_JIGGLYPUFF",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/jigglypuff/data.json"
+    },
+    "SPECIES_WINGULL": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_LAKE_VERITY",
+      "map_steps": 5,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/lake_verity_low_water/encounters.json"
+    },
+    "SPECIES_WOBBUFFET": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_LAKE_VALOR",
+      "map_steps": 18,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/lake_valor/encounters.json"
+    },
+    "SPECIES_WOOPER": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_RAVAGED_PATH",
+      "map_steps": 8,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/ravaged_path/encounters.json"
+    },
+    "SPECIES_WORMADAM": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_BURMY",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/burmy/data.json"
+    },
+    "SPECIES_WURMPLE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_204_SOUTH",
+      "map_steps": 7,
+      "condition": "day",
+      "method": "wild",
+      "source": "res/field/maps/route_204_south/encounters.json"
+    },
+    "SPECIES_WYNAUT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_LAKE_VERITY",
+      "map_steps": 5,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/lake_verity_low_water/encounters.json"
+    },
+    "SPECIES_XATU": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_224",
+      "map_steps": 22,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_224/encounters.json"
+    },
+    "SPECIES_YANMA": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_205_NORTH",
+      "map_steps": 12,
+      "condition": "radar",
+      "method": "wild",
+      "source": "res/field/maps/route_205_north/encounters.json"
+    },
+    "SPECIES_YANMEGA": {
+      "status": "conditional dependency",
+      "requires": "SPECIES_YANMA",
+      "parent_status": "map path candidate",
+      "method": "evolution",
+      "source": "res/pokemon/yanma/data.json"
+    },
+    "SPECIES_ZANGOOSE": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_208",
+      "map_steps": 11,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_208/encounters.json"
+    },
+    "SPECIES_ZAPDOS": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_VALLEY_WINDWORKS_OUTSIDE",
+      "map_steps": 11,
+      "condition": "script branch",
+      "method": "StartLegendaryBattle",
+      "source": "res/field/maps/valley_windworks_outside/scripts.s"
+    },
+    "SPECIES_ZIGZAGOON": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_ROUTE_202",
+      "map_steps": 5,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/route_202/encounters.json"
+    },
+    "SPECIES_ZUBAT": {
+      "status": "map path candidate",
+      "map": "MAP_HEADER_OREBURGH_GATE_1F",
+      "map_steps": 8,
+      "condition": "land_encounters",
+      "method": "wild",
+      "source": "res/field/maps/oreburgh_gate_1f/encounters.json"
+    }
+  }
+}

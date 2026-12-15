@@ -56,6 +56,15 @@
       "whole_sram_equal": true,
       "both_defeated": true,
       "scope": "One prepared Cynthia battle using the fixed-clock input sequence and Ice Beam. Both output saves differ from the input save."
+    },
+    "species_map_connectivity": {
+      "species_count": 493,
+      "map_path_candidates": 364,
+      "map_path_candidate_percent": 73.83,
+      "conditional_sources": 7,
+      "conditional_dependencies": 122,
+      "report": "tools/renegade/species_map_connectivity.json",
+      "scope": "Map-level paths and source dependencies only. Tile collision, story flags, item access and event branches remain unverified."
     }
   },
   "language": "English",

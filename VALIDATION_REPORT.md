@@ -2888,3 +2888,9 @@ Derselbe Prüfer vergleicht zusätzlich vier Routinen mit zusammen 226 Bytes anh
 ## Aufrufkette der GBA-Pokémon-Konvertierung
 
 `python3 tools/renegade/verify_gba_migration_calls.py BUILD REFERENZ BUILD_XMAP` verfolgt die Aufrufe ab `GBABoxPokemon_GetLevel`. Der Vergleich bestätigt 7 Routinen mit 2.422 Bytes nach Aufrufzuordnung und Prüfung der zwei Tabellenzeiger. Die 16 Aufrufstellen führen konsistent zu den verglichenen Zielen. Die beiden externen Routinen stimmen auf 518 Bytes exakt überein. Drei Werkzeugtests bestehen. Eine tatsächliche GBA-Übertragung wurde nicht getestet.
+
+## Legacy-Migration in Eterna, Hearthome und Veilstone
+
+Je 20.000 Frames in melonDS DS 1.4.0 mit Build `1401dfc2af59755074c2b91eea1ac0afd77cf857` und Referenz `d4ee068b7e0a19a848436369f145e3154afe13ca`. Alle drei vorbereiteten Spielstände setzten die 19 erwarteten Variablen und das Ausblend-Flag. Jeweils 9/9 Speicherkategorien stimmen überein. In Eterna unterscheiden sich vier Bytes, in Hearthome und Veilstone sind die gesamten Speicherdateien identisch.
+
+Mit dem früheren Jubilife-Test sind 4/4 Orte abgedeckt. Die Eingaben beginnen vor dem regulären Kartenwechsel ins Center. Echte Spielstände der alten Versionen wurden nicht verwendet. Zwei Werkzeugtests prüfen die Karten- und Eingangsdaten sowie ungültige Ortsnamen.

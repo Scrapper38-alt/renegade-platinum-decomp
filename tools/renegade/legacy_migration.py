@@ -7,10 +7,18 @@ from pathlib import Path
 import struct
 
 from compare_save_contents import (
-    FLAGS_OFFSET, VARIABLE_COUNT, active_block_info, inspect_contents,
+    FIELD_OFFSET, FLAGS_OFFSET, VARIABLE_COUNT, active_block_info, inspect_contents,
 )
 from make_hooh_test_fixture import add_test_item
 from make_player_position_fixture import position_fixture
+
+# Outdoor map IDs and Pokémon Center entrance coordinates from the map events.
+CENTERS = {
+    "jubilife": (3, 180, 777),
+    "eterna": (65, 305, 531),
+    "hearthome": (86, 465, 698),
+    "veilstone": (132, 717, 612),
+}
 
 TRIGGERS = (0x09f6, 0x00e0, 0x00e4, 0x09fa, 0x09fb, 0x0a08,
             0x0a0c, 0x0a0f, 0x0a10, 0x0a12, 0x0a18, 0x0964, 0x0a3d)
@@ -36,9 +44,20 @@ def inputs():
     return events
 
 
-def fixture(source):
-    # Start on the city map so entering the Center creates its actual NPCs.
+def fixture(source, center="jubilife"):
+    # Start outside the Center so the map transition creates its actual NPCs.
+    if center not in CENTERS:
+        raise ValueError("Unknown migration center")
+    map_id, x, z = CENTERS[center]
     data = bytearray(position_fixture(source, 3, 180, 777, 0))
+    if center != "jubilife":
+        block = active_block_info(data, 0)
+        start = block["start"]
+        for offset in (0, 0x3c):
+            struct.pack_into("<i", data, start + FIELD_OFFSET + offset, map_id)
+        struct.pack_into("<H", data, block["footer"] + 18,
+                         binascii.crc_hqx(data[start:block["footer"]], 0xffff))
+        data = bytearray(position_fixture(data, map_id, x, z, 0))
     block = active_block_info(data, 0)
     start = block["start"]
     flags = start + FLAGS_OFFSET + VARIABLE_COUNT * 2
@@ -84,12 +103,13 @@ def main():
     prepare = commands.add_parser("prepare")
     for name in ("source", "save_output", "inputs_output"):
         prepare.add_argument(name, type=Path)
+    prepare.add_argument("--center", choices=CENTERS, default="jubilife")
     check = commands.add_parser("verify")
     for name in ("source", "built", "reference"):
         check.add_argument(name, type=Path)
     args = parser.parse_args()
     if args.command == "prepare":
-        data = fixture(args.source.read_bytes())
+        data = fixture(args.source.read_bytes(), args.center)
         with args.save_output.open("xb") as output:
             output.write(data)
         with args.inputs_output.open("x") as output:

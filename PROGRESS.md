@@ -3595,3 +3595,9 @@ Zusätzlich stimmen **4/4 ausgewählte GBA-Routinen (100 %)** mit insgesamt 226 
 ## Aufrufkette der GBA-Pokémon-Konvertierung
 
 **7/7 ausgewählte Routinen (100 %)** mit 2.422 Bytes wurden nach Zuordnung ihrer 16 Aufrufstellen geprüft. Zwei externe Routinen stimmen auf zusammen 518 Bytes exakt überein. Bei der Artkonvertierung wurden zusätzlich beide verschobenen Tabellenzeiger geprüft. Die vollständige GBA-Migration wurde weiterhin nicht ausgeführt.
+
+## Migration in allen vier Pokémon-Centern
+
+Mit vorbereiteten Altzuständen wurden Eterna, Hearthome und Veilstone im aktuellen Build und in der Referenz ausgeführt. Zusammen mit dem früheren Jubilife-Lauf sind **4/4 dokumentierte Migrationsorte (100 %)** mit je 19 erwarteten Variablen und gesetztem Ausblend-Flag geprüft. Für die drei neuen Läufe stimmen jeweils 9/9 Speicherkategorien überein. Die Spielstände sind künstlich vorbereitet. Echte Speicherdateien der Versionen 1.0.0 bis 1.0.3 bleiben ungeprüft.
+
+`legacy_migration.py prepare QUELLE TEST EINGABEN --center eterna` unterstützt jetzt auch `hearthome`, `veilstone` und `jubilife`. Die ROM blieb unverändert.

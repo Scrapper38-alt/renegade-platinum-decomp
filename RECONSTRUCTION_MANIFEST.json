@@ -10846,5 +10846,24 @@
     "external_exact_routines": 2,
     "external_exact_bytes": 518,
     "runtime_tested": false
+  },
+  "legacy_migration_centers_runtime": {
+    "build_sha1": "1401dfc2af59755074c2b91eea1ac0afd77cf857",
+    "centers_tested_current_build": [
+      "Eterna",
+      "Hearthome",
+      "Veilstone"
+    ],
+    "previously_tested": "Jubilife",
+    "frames_per_rom": 20000,
+    "matching_categories_per_center": 9,
+    "variables_verified_per_center": 19,
+    "different_save_bytes": {
+      "Eterna": 4,
+      "Hearthome": 0,
+      "Veilstone": 0
+    },
+    "synthetic_legacy_saves": true,
+    "genuine_older_version_save_tested": false
   }
 }

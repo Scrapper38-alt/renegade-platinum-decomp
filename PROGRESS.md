@@ -1,3 +1,10 @@
+## Trainer-Grafikarchiv (2026-12-16)
+
+**525/525 Mitglieder (100 %)** von `trfgra.narc` stimmen bytegenau mit der
+Referenz überein. Ein neuer Prüfer meldet Abweichungen mit den generierten
+Quellnamen. Drei Werkzeugtests bestanden. Es wurden keine weiteren Grafiken
+geändert. Eine globale Spielquote ist nicht belegt.
+
 ## Native Build-Auswahl korrigiert (2026-12-16)
 
 `--native` wählt jetzt die Metrowerks-Cross-Datei für Linux. Die Hilfe prüft

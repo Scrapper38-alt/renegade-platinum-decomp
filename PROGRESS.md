@@ -3856,3 +3856,9 @@ Der ROM-Build blieb unverändert. Drei gezielte Werkzeugtests bestehen. Eine Ges
 Der ARM9-Prüfer führt die kurze Wiederholungsschleife aus `BoxPokemon_InitWith` in Build und Referenz mit vorgegebenen RNG-Werten aus. Er prüft die gespeicherte OT-ID und die Zahl verbrauchter Zufallswerte. Die Referenzmaske wird aus dem ROM-Literal gelesen. Die unterschiedlichen Register- und Stackbelegungen sind für die geprüfte Compilerfassung hinterlegt.
 
 **18/18 Fälle (100 %)** stimmen überein. Die Fälle umfassen drei Persönlichkeitswerte, XOR-Grenzen 0, 7, 8, 127, 128 und 65535 sowie wiederholte Ziehungen. Die Prüfung deckt diese Schleife ab. Der vollständige Pokémon-Initialisierungspfad wird damit nicht ausgeführt. Die Spiel-ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.
+
+## Deklarierte Build-Eingaben (2026-12-16)
+
+Der Ninja-Graph des aktuellen ROM-Ziels enthält **0/30.243 ROM- oder Patchdateien (0 %)** als Eingaben. Die Header-Vorlage wird aus der versionierten Rev.-0-Vorlage erzeugt. `make check-standalone BUILD=build` prüft den Graphen nach dem Build. Der Prüfer erkennt die angegebenen ROM- und Patch-Endungen sowie Referenzverzeichnisse.
+
+Die Prüfung erfasst deklarierte Eingaben. Sie überwacht keine Dateizugriffe während der Meson-Konfiguration oder innerhalb von Werkzeugen. Der zuvor ausgeführte vollständige Neubau aus dem Git-Archiv liefert ergänzende Evidenz. Die Spiel-ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.

@@ -65,3 +65,7 @@ For the US Rev 0 source build, configure Meson with `-Drevision=0`. The default 
 `tools/renegade/audit_all_narcs.py TARGET_NITROFS REBUILT_NITROFS --output report.json` compares valid NARC members. `tools/renegade/run_libretro.py CORE_SO ROM --frames 16000 --inputs tools/renegade/intro_smoke_inputs.json --output test-output` runs the introductory smoke test with a separately installed DS libretro core. Use `--save` to load a raw cartridge save. See `VALIDATION_REPORT.md` for the tested scope.
 
 Für US Rev 0 stellt `-Drenegade_archive_headers=true` (Standard) die GMIF-Längenfelder der drei betroffenen Archive entsprechend der Referenz ein. Die vollständigen Dateien und Member bleiben erhalten. Mit `false` werden die üblichen Archivlängen geschrieben.
+
+### Eigenständigen Build prüfen
+
+`make check-standalone BUILD=build` baut die ROM und prüft den Ninja-Abhängigkeitsgraphen auf ROM- und Patchdateien. Alternativ lässt sich `python3 tools/renegade/check_standalone_build.py build` für einen konfigurierten Build ausführen. Die Prüfung erfasst deklarierte Build-Eingaben. Verdeckte Dateizugriffe einzelner Werkzeuge werden dadurch nicht ausgeschlossen.

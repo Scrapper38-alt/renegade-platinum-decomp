@@ -2,6 +2,7 @@
 .PHONY:           \
 	all           \
 	check         \
+	check-standalone \
 	clean         \
 	configure     \
 	distclean     \
@@ -104,6 +105,9 @@ debug: setup_debug rom
 
 check: rom
 	$(MESON) test -C $(BUILD)
+
+check-standalone: rom
+	$(PYTHON) tools/renegade/check_standalone_build.py "$(BUILD)" --ninja "$(NINJA)"
 
 rom: $(BUILD)/build.ninja
 	$(NINJA) -C $(BUILD) pokeplatinum.us.nds

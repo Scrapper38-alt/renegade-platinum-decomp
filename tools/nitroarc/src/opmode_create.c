@@ -47,6 +47,7 @@ struct packcfg {
     strvec_t files;
     bool     named;
     bool     stripped;
+    bool     tight_members;
 };
 
 static int peek_dotfiles(options_t *opts);
@@ -56,6 +57,10 @@ static int collect_implicit_files(strvec_t *files, const strvec_t *excls, size_t
 static int pack_archive(packcfg_t *cfg, void **out_data, size_t *out_size);
 static int write_index(const char *fname, bool index, bool namespace, const strvec_t *files, const char *indir);
 static int trim_final_narc_padding(void *data, size_t *size);
+static int pad_final_narc_to_4(void **data, size_t *size);
+static uint16_t read_u16(const uint8_t *data);
+static uint32_t read_u32(const uint8_t *data);
+static void write_u32(uint8_t *data, uint32_t value);
 
 #define HIT_DOTORDER  (1 << 0)
 #define HIT_DOTIGNORE (1 << 1)
@@ -90,6 +95,7 @@ extern int tool_create(const options_t *opts) {
         .files    = (strvec_t){ 0 },
         .named    = opts->named,
         .stripped = opts->stripped,
+        .tight_members = opts->tight_members,
     };
 
     int       dots   = peek_dotfiles((options_t *)opts);
@@ -110,6 +116,7 @@ extern int tool_create(const options_t *opts) {
             || collect_implicit_files(&cfg.files, &excls, &nexpls)
             || pack_archive(&cfg, (void **)&data, &size)
             || (opts->trim_final_padding && trim_final_narc_padding(data, &size))
+            || (opts->pad_final_to_4 && pad_final_narc_to_4((void **)&data, &size))
             || set_workdir(ogcwd)
             || write_file(opts->file, data, size)
             || write_index(opts->file, opts->index, opts->index_ns, &cfg.files, opts->argv[0])
@@ -127,6 +134,40 @@ extern int tool_create(const options_t *opts) {
     if (dots & HIT_DOTIGNORE) free((char *)opts->exclude_from);
 
     return errc;
+}
+
+static int pad_final_narc_to_4(void **data, size_t *size)
+{
+    uint8_t *bytes = *data;
+    if (*size < 16 || memcmp(bytes, "NARC", 4) != 0) return PROGRAM_EGENERAL;
+    uint16_t header_size = read_u16(bytes + 12);
+    uint16_t section_count = read_u16(bytes + 14);
+    if (header_size < 16 || header_size > *size) return PROGRAM_EGENERAL;
+    size_t cursor = header_size;
+    size_t fimg_offset = 0;
+    uint32_t fimg_size = 0;
+    for (uint16_t i = 0; i < section_count; i++) {
+        if (cursor > *size || *size - cursor < 8) return PROGRAM_EGENERAL;
+        uint32_t section_size = read_u32(bytes + cursor + 4);
+        if (section_size < 8 || section_size > *size - cursor) return PROGRAM_EGENERAL;
+        if (memcmp(bytes + cursor, "GMIF", 4) == 0) {
+            if (i != section_count - 1) return PROGRAM_EGENERAL;
+            fimg_offset = cursor;
+            fimg_size = section_size;
+        }
+        cursor += section_size;
+    }
+    if (!fimg_offset || fimg_offset + fimg_size != *size) return PROGRAM_EGENERAL;
+    size_t padding = (4 - (*size & 3)) & 3;
+    if (padding == 0) return PROGRAM_ENONE;
+    uint8_t *resized = realloc(*data, *size + padding);
+    if (resized == NULL) return PROGRAM_EALLOC;
+    memset(resized + *size, 0xFF, padding);
+    write_u32(resized + fimg_offset + 4, fimg_size + (uint32_t)padding);
+    write_u32(resized + 8, (uint32_t)(*size + padding));
+    *data = resized;
+    *size += padding;
+    return PROGRAM_ENONE;
 }
 
 static uint16_t read_u16(const uint8_t *data)
@@ -505,11 +546,12 @@ static int pack_archive(packcfg_t *cfg, void **out_data, size_t *out_size) {
         return PROGRAM_EGENERAL;
     }
 
-    int errc = nitroarc_pinit(
+    int errc = nitroarc_pinit_aligned(
         &packer,
         (uint16_t)cfg->files.size,
         cfg->named,
-        cfg->stripped
+        cfg->stripped,
+        cfg->tight_members ? 1 : 4
     );
     if (errc) goto errlib;
 

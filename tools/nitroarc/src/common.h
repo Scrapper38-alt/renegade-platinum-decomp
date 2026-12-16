@@ -54,6 +54,8 @@ struct options {
     unsigned int named      : 1; // -N, --named
     unsigned int stripped   : 1; // -S, --stripped
     unsigned int trim_final_padding : 1; // --trim-final-padding
+    unsigned int tight_members : 1; // --tight-members
+    unsigned int pad_final_to_4 : 1; // --pad-final-to-4
 
     int          argc;
     const char **argv;

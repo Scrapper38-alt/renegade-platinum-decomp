@@ -182,6 +182,7 @@ struct nitroarc_packer {
     uint16_t         f_capacity; // number of files, maximum
 
     uint32_t flags; // control flags
+    uint32_t alignment; // member alignment in bytes
 
     // memory interface
     void   *ctx;
@@ -214,6 +215,7 @@ struct nitroarc_packer {
  * expected for packing.
  */
 int nitroarc_pinit(nitroarc_packer_t *p, uint16_t nfiles, unsigned named, unsigned stripped);
+int nitroarc_pinit_aligned(nitroarc_packer_t *p, uint16_t nfiles, unsigned named, unsigned stripped, unsigned alignment);
 
 /*
  * Pack a (possibly named) file-image into the encoder.

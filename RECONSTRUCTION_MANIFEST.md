@@ -2419,3 +2419,9 @@ Der Nitroarc-Packer und Datenprozessor entfernen bei den gezielt ausgewählten A
 ## `area_build.narc`-Archivalias
 
 Der NitroFS-Eintrag `area_build.narc` wird aus `prop_model_sets.narc` bereitgestellt. Beim Packen werden zwei unreferenzierte Endbytes entfernt. Die Referenzdatei ist bytegenau. Der aktuelle Voll-ROM-Audit bestätigt **209/214 rohe NARC-Container** und **53.301/53.301 Payloads**. Fünf Archive und Codebereiche bleiben offen.
+
+## Member-Ausrichtung der NARC-Ressourcen
+
+Der Packer unterstützt opt-in eine enge Member-Packung. `titledemo.narc`, `item_icon.narc`, `trfgra.narc` und `zukan.narc` stimmen bytegenau mit der Referenz überein. Auch `scr_seq.narc` hat 1.124/1.124 identische Member. Dessen einzige drei Rohabweichungsbytes sind zwei Größenfelder, die in der Referenz 154 Bytes mehr deklarieren, als die tatsächliche Datei enthält. Der Neubau schreibt konsistente Längen.
+
+Aktueller Audit: **213/214 Roharchive**, **53.301/53.301 NARC-Payloads**, ARM9 und 116/122 Overlays weiter unterschiedlich. Vollbuild-SHA-1 `c7f630043a430bb0d24ea22e8b5f935e1f783d78`. Keine Gesamtquote abgeleitet.

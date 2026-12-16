@@ -331,15 +331,27 @@ int nitroarc_pinit(
     unsigned named,
     unsigned stripped
 ) {
+    return nitroarc_pinit_aligned(p, nfiles, named, stripped, 4);
+}
+
+int nitroarc_pinit_aligned(
+    nitroarc_packer_t *p,
+    uint16_t nfiles,
+    unsigned named,
+    unsigned stripped,
+    unsigned alignment
+) {
     assert(p);
     assert(p->malloc);
     assert(p->realloc);
     assert(p->free);
     assert(nfiles > 0);
+    assert(alignment == 1 || alignment == 2 || alignment == 4);
 
     if (nfiles > NARC_MAXFILES) return NITROARC_ETOOMANYFILES;
 
     p->flags         = 0;
+    p->alignment     = alignment;
     p->fimg_capacity = nfiles * 1024;
     p->fimg_size     = 0;
     p->fimg_data     = p->malloc(p->ctx, p->fimg_capacity, 1);
@@ -384,7 +396,7 @@ int nitroarc_ppack(nitroarc_packer_t *p, void *data, uint32_t size, char *name) 
         return NITROARC_ESUCCESS;
     }
 
-    uint32_t align = align_u(size);
+    uint32_t align = (0u - size) & (p->alignment - 1);
 
     if ((size_t)(p->fimg_size + size + align) >= (size_t)p->fimg_capacity) {
         size_t cap = p->fimg_capacity;

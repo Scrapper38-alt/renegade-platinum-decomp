@@ -19,6 +19,8 @@ item_icon_narc = custom_target('item_icon.narc',
     command: [
         nitroarc_exe,
         '--create',
+        '--tight-members',
+        '--pad-final-to-4',
         '--index',
         '--files-from', files('item_icon.order'),
         '--file', '@OUTPUT0@',

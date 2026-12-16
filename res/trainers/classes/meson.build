@@ -244,6 +244,7 @@ trfgra_narc = custom_target('trfgra.narc',
     command: [
         nitroarc_exe,
         '--create',
+        '--tight-members',
         '--index',
         '--files-from', trfgra_order,
         '--file', '@OUTPUT0@',

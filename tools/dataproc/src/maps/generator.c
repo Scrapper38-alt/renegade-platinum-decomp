@@ -340,7 +340,8 @@ static void ProcGlobalScripts(FILE *build, Buffer *outputs)
 static void PackArchive(FILE *build, Buffer *outputs, const char *packdir, const char *orderPath, const char *name)
 {
     char *qOrder    = Driver_Keep(Build_QuoteValue(orderPath));
-    char *narcFlags = String_Format("--index --exclude '*.d' --files-from %s", qOrder);
+    char *memberPacking = strcmp(name, "scr_seq") == 0 ? "--tight-members " : "";
+    char *narcFlags = String_Format("%s--index --exclude '*.d' --files-from %s", memberPacking, qOrder);
 
     Buffer_Push(outputs, char*, String_Dupe(orderPath));
     Buffer_Push(outputs, char*, String_Dupe(nitroarcPath));

@@ -2922,3 +2922,11 @@ Der Vollbuild gelang mit SHA-1 `1771392879db52f58d545a7136b35d716d0dfe94`. Der G
 ## `area_build.narc`-Aliasarchiv
 
 Das in NitroFS als `area_build.narc` geführte Archiv stammt aus dem Buildziel `prop_model_sets.narc`. Der gezielte Trim entfernt zwei Bytes hinter dem letzten BTAF-Member. Das resultierende Archiv stimmt bytegenau mit der Referenz überein. Der Voll-ROM-Audit nach dieser Änderung meldet **209/214 Roharchive bytegleich**, 53.301/53.301 identische Payloads und weiterhin fünf rohe Containerdifferenzen. ARM9 und 116/122 Overlays unterscheiden sich. Build-SHA-1 `e5d71f9d3927af8ea93b9459d02e4a11336a5348`. Audit: `.toolchain/tmp/current-fullrom-audit-area-build-trim.json`.
+
+## Enge Member-Packung und letzte NARC-Rohdifferenz
+
+`titledemo.narc`, `item_icon.narc`, `trfgra.narc` und `zukan.narc` sind mit aufeinanderfolgenden Membern neu gepackt und stimmen jeweils bytegenau (**4/4**) mit der Referenz überein. Die Funktion ist opt-in; andere Archive behalten ihre bisherige Memberausrichtung.
+
+`scr_seq.narc` hat ebenfalls alle **1.124/1.124 bytegleichen Member**. Die einzigen Rohunterschiede sind die NARC-Dateigröße und GMIF-Größe: Der Ziel-FAT-Eintrag enthält 363.165 Bytes, während der NARC-Header 363.319 Bytes und der GMIF-Header 354.283 Bytes deklarieren. Der tatsächlich vorhandene GMIF endet bei 354.129 Bytes. Der Neubau deklariert die tatsächlichen Größen, daher bleibt das Archiv als drei Headerbytes unterschiedlich.
+
+Vollbuild-SHA-1 `c7f630043a430bb0d24ea22e8b5f935e1f783d78`. Gesamt-Audit: **213/214 rohe NARC-Dateien bytegleich**, 53.301/53.301 Payloads bytegleich, keine Pfad- oder Nicht-NARC-Differenzen, ARM7 identisch. ARM9 und 116/122 Overlays unterscheiden sich weiter. Audit: `.toolchain/tmp/current-fullrom-audit-tight-pack.json`. Die Archivquote ist keine Gesamtquote.

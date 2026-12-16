@@ -293,6 +293,7 @@ pokedex_graphics_narc = custom_target('zukan.narc',
     command: [
         nitroarc_exe,
         '--create',
+        '--tight-members',
         '--index',
         '--files-from', files('pokedex.order'),
         '--file', '@OUTPUT0@',

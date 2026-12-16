@@ -3622,3 +3622,11 @@ Alle drei erzeugten Dateien stimmen bytegenau mit der Referenz überein. Zusamme
 Das Alias-Archiv `area_build.narc` stammt aus `prop_model_sets.narc`. Für diesen einzelnen Archivbuild wird jetzt dieselbe Prüfung auf unreferenzierte Endbytes aktiviert. Die erzeugte Datei stimmt **1/1 bytegenau** mit der Referenz überein.
 
 Der neue Voll-ROM-Audit hat SHA-1 `e5d71f9d3927af8ea93b9459d02e4a11336a5348`. Damit sind **8/13 (61,54 %) der vorherigen Rohdifferenzen** behoben und **209/214 Archive (97,66 %)** roh bytegleich. Alle 53.301 NARC-Payloads, ARM7, Dateipfade und Nicht-NARC-Dateien stimmen weiterhin überein. Fünf NARC-Container, ARM9 und 116/122 Overlays weichen noch ab. Eine Gesamtquote für die Renegade-Rekonstruktion ist nicht belegt. Audit: `.toolchain/tmp/current-fullrom-audit-area-build-trim.json`.
+
+## Enge NARC-Mitgliedspackung für vier Ressourcen (2026-12-16)
+
+Der Nitroarc-Packer unterstützt jetzt auswählbare Member-Ausrichtung. Vier Archive verwenden bytegenau aufeinanderfolgende Member statt der bisherigen Vier-Byte-Zwischenauffüllung: `titledemo.narc`, `item_icon.narc`, `trfgra.narc` und `zukan.narc`. Die ersten beiden bekommen zusätzlich die zwei abschließenden `0xFF`-Bytes, die im Ziel die Dateilänge auf eine Vier-Byte-Grenze bringen. **4/4 erzeugte Archive stimmen roh bytegenau überein.**
+
+`scr_seq.narc` wird ebenfalls eng gepackt. Alle 1.124 Member stimmen bytegenau. Das Roharchiv weicht nur in zwei Größenfeldern ab: Die Referenzdatei ist tatsächlich 363.165 Byte lang, deklariert im NARC-Header aber 363.319 Byte. Der GMIF-Abschnitt deklariert entsprechend 154 nicht vorhandene Bytes. Der Neubau schreibt die tatsächliche, intern konsistente Dateigröße und bewahrt alle Member.
+
+Der Vollbuild hat SHA-1 `c7f630043a430bb0d24ea22e8b5f935e1f783d78`. Der Audit bestätigt **213/214 rohe NARC-Archive (99,53 %)** und **53.301/53.301 identische NARC-Payloads**. Es bleibt nur `scr_seq.narc` roh unterschiedlich, außerdem ARM9 und 116/122 Overlays. Eine Gesamtquote für die Renegade-Rekonstruktion ist nicht belegt. Audit: `.toolchain/tmp/current-fullrom-audit-tight-pack.json`.

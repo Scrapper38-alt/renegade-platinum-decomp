@@ -98,6 +98,8 @@ enum {
     named,
     stripped,
     trim_final_padding,
+    tight_members,
+    pad_final_to_4,
 
     help,
     version,
@@ -126,6 +128,8 @@ static const option_cfg_t s_options[] = {
     [named]           = { "named",           NULL, 'N', 0, false },
     [stripped]        = { "stripped",        NULL, 'S', 0, false },
     [trim_final_padding] = { "trim-final-padding", NULL, 0, 0, false },
+    [tight_members] = { "tight-members", NULL, 0, 0, false },
+    [pad_final_to_4] = { "pad-final-to-4", NULL, 0, 0, false },
 
     [help]    = { "help",    NULL, '?', 'h', false },
     [version] = { "version", NULL, 'V',  0,  false },
@@ -184,6 +188,8 @@ int parse_opts(const char **argv, options_t *opts) {
         case named:           opts->named = true; break;
         case stripped:        opts->stripped = true; break;
         case trim_final_padding: opts->trim_final_padding = true; break;
+        case tight_members: opts->tight_members = true; break;
+        case pad_final_to_4: opts->pad_final_to_4 = true; break;
 
         case OPT_ERROR:
             progerr("%s", parser.errmsg);
@@ -233,6 +239,8 @@ static void exit_help(const char *name, int exit_status) {
     puts("  -O, --single-file=FILE   specify FILE as the only member file");
     puts("  -S, --stripped           do not write the signed file-type header");
     puts("      --trim-final-padding remove unreferenced bytes after the last member");
+    puts("      --tight-members      pack member data without inter-member alignment");
+    puts("      --pad-final-to-4     pad the final archive size to a 4-byte boundary");
     puts("");
     puts("Tabulated data options:");
     puts("  -F, --format=FORMAT  output data in FORMAT (default: markdown)");

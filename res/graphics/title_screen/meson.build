@@ -111,6 +111,8 @@ titledemo_narc = custom_target('titledemo.narc',
     command: [
         nitroarc_exe,
         '--create',
+        '--tight-members',
+        '--pad-final-to-4',
         '--index',
         '--files-from', files('titledemo.order'),
         '--file', '@OUTPUT0@',

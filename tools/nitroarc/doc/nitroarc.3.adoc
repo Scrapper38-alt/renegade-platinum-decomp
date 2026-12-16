@@ -47,6 +47,10 @@ struct nitroarc_packer {
 int nitroarc_pinit(nitroarc_packer_t *p, uint16_t nfiles,
                    unsigned named, unsigned stripped);
 
+int nitroarc_pinit_aligned(nitroarc_packer_t *p, uint16_t nfiles,
+                           unsigned named, unsigned stripped,
+                           unsigned alignment);
+
 int nitroarc_ppack(nitroarc_packer_t *p, void *data, uint32_t size, char *name);
 
 int nitroarc_pseal(nitroarc_packer_t *p, void **out_data, uint32_t *out_size);
@@ -73,6 +77,7 @@ The archive-construction routines require access to a dynamic memory-allocation
 interface. This interface must be defined in the _nitroarc_packer_t_ structure
 before it is passed to _nitroarc_pinit()_. An example implementation of this
 interface using the standard *malloc(3)* routines is provided below.
+_nitroarc_pinit_aligned()_ accepts member alignment of one, two, or four bytes.
 
 Return Value
 ------------

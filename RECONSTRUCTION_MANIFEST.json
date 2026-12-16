@@ -94,6 +94,17 @@
       },
       "scope": "The four documented NPC scripts are in the exact current NARC build. An older-version battery save has not been run through the migration."
     },
+    "current_script_member_audit": {
+      "date": "2026-12-16",
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "script_archive_sha1": "6e433f3845ffc164140b0ac96eff299a564119ab",
+      "matched_changed_members": 215,
+      "comparable_changed_members": 215,
+      "mismatched_members": 0,
+      "percent": 100.0,
+      "tool": "tools/renegade/audit_script_members.py",
+      "scope": "Byte-exact equality of all valid changed scr_seq.narc members; not runtime or whole-ROM equivalence."
+    },
     "roark_traded_runtime": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "leader": "roark",

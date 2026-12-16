@@ -1,3 +1,9 @@
+## Skriptarchive des aktuellen Builds (2026-12-16)
+
+Im Skriptarchiv des aktuellen ROM-Builds stimmen **215/215 veränderte Skript-Mitglieder (100 % dieses Bestands)** bytegenau mit Renegade Platinum v1.3.0 überein. Der Vergleich umfasste alle gültigen Einträge; kein Zielindex fehlte und es gab keine ungültigen Mitglieder. SHA-1 des geprüften `scr_seq.narc`: `6e433f3845ffc164140b0ac96eff299a564119ab`.
+
+`audit_script_members.py` wiederholt den Vergleich gegen die saubere ROM und die Renegade-Referenz. Bytegleichheit des Skriptarchivs belegt für sich allein keine vollständige Laufzeit- oder ROM-Äquivalenz. Die Spiel-ROM blieb unverändert; eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Wiederprüfung der Overlay-Diagnose (2026-12-16)
 
 Die Neuprüfung vergleicht den Build, die saubere US-Rev.-0-ROM und die Renegade-Referenz. 117 Overlays sind zwischen sauberer ROM und Ziel unverändert. Drei davon, 61, 66 und 97, haben im Build andere Dateilängen. Overlay 97 enthält das Hauptmenü mit GBA-Migration. Seine Datei ist im Build um 1.280 Bytes kürzer. Die Prüfroutine kann diese Längendifferenz derzeit nicht auf einzelne Funktionen oder Datenbereiche zurückführen.

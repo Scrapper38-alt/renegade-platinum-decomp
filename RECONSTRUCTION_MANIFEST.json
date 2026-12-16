@@ -10993,5 +10993,20 @@
     "report": ".toolchain/tmp/overlay-symbol-relocations-sdk-final.json",
     "scope": "Equal-length overlays unchanged between clean and target; target symbols are inferred. This does not establish ROM equivalence.",
     "sdk_internal_relocation_bytes": 158
+  },
+  "latest_cynthia_runtime": {
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+    "core": "melonDS DS 1.4.0",
+    "frames_per_rom": 66000,
+    "prepared_save": true,
+    "fixed_clock_year": 2004,
+    "defeated_in_both": true,
+    "matching_save_categories": 9,
+    "total_save_categories": 9,
+    "full_saves_byte_identical": true,
+    "save_sha256": "9b60e614beaa33b35758c3c8ac43b921f93812034ff8e57255f2f14a32539767",
+    "input_file": ".toolchain/tmp/cynthia-final-inputs.json",
+    "scope": "One prepared Cynthia battle and resulting save; not a full playthrough."
   }
 }

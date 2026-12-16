@@ -2441,3 +2441,7 @@ Für Build `5634ae9a503dd593e70f9e4a2f0727975f522ecb` sind **214/214 NARC-Contai
 Der Symbolvergleich ordnet von 10.892 zuvor ungeklärten Bytes 3.416 über gleiche Zielsymbolbytes und 158 über interne SDK-Relokationen zu. Weitere 5.078 sind als BSS-Verweise erschlossen; 2.240 bleiben offen. Die BSS-Zuordnung belegt keine Zielidentität. Die untersuchten Overlays sind zwischen sauberem Platinum und Renegade unverändert. Siehe `docs/renegade_overlay_relocations.md`.
 
 Eine frische Arbeitskopie von `b6c71712f` ergab mit lokal bereitgestellten Abhängigkeiten denselben Build-Hash. Die Gesamtumsetzung und vollständige Laufzeitgleichheit sind weiterhin nicht prozentual belegt.
+
+## Cynthia mit aktuellem Build (2026-12-16)
+
+Mit vorbereitetem Spielstand und fester Emulatorzeit wurden Build `5634ae9a` und Referenz jeweils 66.000 Frames ausgeführt. Beide besiegten Cynthia und speicherten. **9/9 Speicherkategorien** und alle 524.288 Bytes der beiden Ausgabedateien stimmen überein. SHA-256 `9b60e614beaa33b35758c3c8ac43b921f93812034ff8e57255f2f14a32539767`. Das belegt diesen Kampf und die Speicherung, keinen vollständigen Spieldurchlauf.

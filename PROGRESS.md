@@ -3654,3 +3654,7 @@ Der neue Prüfer ordnet von 10.892 zuvor ungeklärten Bytes **3.416** über glei
 ## Frischer Vollbuild (2026-12-16)
 
 Eine neue abgetrennte Arbeitskopie von `b6c71712f` wurde mit leerem Buildverzeichnis und lokal bereitgestellten SDK- und Meson-Abhängigkeiten gebaut. Der Build gelang ohne Downloads und erzeugte SHA-1 `5634ae9a503dd593e70f9e4a2f0727975f522ecb`, identisch zum bisherigen Build. Dies belegt die Reproduzierbarkeit in dieser Toolchain. Die ROM ist weiterhin nicht bytegleich mit der Referenz.
+
+## Cynthia mit aktuellem Build (2026-12-16)
+
+Mit vorbereitetem Spielstand und fester Emulatorzeit wurden Build `5634ae9a` und Referenz jeweils 66.000 Frames ausgeführt. Beide besiegten Cynthia und speicherten. **9/9 Speicherkategorien** und alle 524.288 Bytes der beiden Ausgabedateien stimmen überein. SHA-256 `9b60e614beaa33b35758c3c8ac43b921f93812034ff8e57255f2f14a32539767`. Das belegt diesen Kampf und die Speicherung, keinen vollständigen Spieldurchlauf.

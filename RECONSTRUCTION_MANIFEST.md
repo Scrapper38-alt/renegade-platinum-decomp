@@ -2429,3 +2429,7 @@ Aktueller Audit: **213/214 Roharchive**, **53.301/53.301 NARC-Payloads**, ARM9 u
 ## Vollständige NARC-Gleichheit
 
 Alle **214/214 NARC-Container** stimmen roh bytegenau mit der Referenz überein, einschließlich `scr_seq.narc` mit seinen 154 Byte überdeklarierten Längenfeldern. Alle **53.301/53.301 Member** stimmen ebenfalls überein. ARM7 und Nicht-NARC-Dateien stimmen; ARM9 und 116/122 Overlays weichen roh ab. Audit: `.toolchain/tmp/current-fullrom-audit-narcs-all-exact.json`. Dies ist keine Gesamtquote.
+
+## Aktueller Audit der nativen Code-Patches
+
+Build `5634ae9a503dd593e70f9e4a2f0727975f522ecb`: **94/94 ARM9-Patchgruppen** zugeordnet; 15.078 Bytes in nativen Datensymbolen exakt verglichen; Shiny-Schwellenpatch separat geprüft. Der Engine-Audit besteht **59/59** ausgewählte Kontrollen. Die erwarteten Änderungen in Overlays 11, 16, 21, 73 und 94 sind in den geprüften Bereichen zugeordnet. 10.892 Bytes Differenz in Overlays, die zwischen sauberem Platinum und Renegade unverändert sind, bleiben beim Build-Vergleich ungeklärt. Das belegt keine allgemeine Codegleichheit.

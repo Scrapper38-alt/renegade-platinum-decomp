@@ -2936,3 +2936,9 @@ Vollbuild-SHA-1 `c7f630043a430bb0d24ea22e8b5f935e1f783d78`. Gesamt-Audit: **213/
 Der Nitroarc-Build von `scr_seq.narc` schreibt auf Wunsch die Zielwerte in die NARC- und GMIF-Größenfelder, ohne Dateibytes anzuhängen. Das reproduziert die 154-Byte-Überdeklaration des Zielarchivs. Damit stimmen **214/214 NARC-Container roh bytegenau** und **53.301/53.301 gültige NARC-Member** überein.
 
 Vollbuild-SHA-1 `5634ae9a503dd593e70f9e4a2f0727975f522ecb`. Der Gesamt-Audit meldet null Pfadabweichungen, null Nicht-NARC-Dateiabweichungen und identisches ARM7. ARM9 sowie 116/122 Overlays unterscheiden sich roh. Die NARC-Gleichheit belegt keine vollständige ROM-Gleichheit oder globale Umsetzungsquote. Audit: `.toolchain/tmp/current-fullrom-audit-narcs-all-exact.json`.
+
+## Aktuelle Engine- und Overlay-Patchprüfungen
+
+Für Build `5634ae9a503dd593e70f9e4a2f0727975f522ecb` ordnet der ARM9-Audit **94/94 Clean-zu-Ziel-Patchgruppen** zu. 93 Datengruppen mit insgesamt **15.078 Bytes** stimmen an den vollständigen nativen Symbolen überein; eine weitere Gruppe ist der separate Shiny-Schwellenpatch. **0/94 Gruppen** bleiben unzugeordnet. Der Engine-Prüfer besteht **59/59 ausgewählte Kontrollen**.
+
+Die fünf Overlay-Patches sind Palette (Overlay 11), Gehorsam und Typentabellenzeiger (16), Fairy-Typanimation und Typentabelle (21), Einführungsarten (73) sowie GTS-Layoutänderungen (94). Die überprüften GTS-Layoutdaten haben null ungeklärte Bytes. Diese Ergebnisse betreffen ausgewählte native Routinen und Patchbereiche, nicht jede Routine im Spiel. Die rohe Relokationsdiagnose hat 10.892 Bytes Differenz in Overlays, die zwischen sauberer ROM und Renegade unverändert sind; ihre Gleichheit ist nicht belegt.

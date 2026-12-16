@@ -10936,5 +10936,27 @@
     ],
     "full_rom_rebuilt_after_change": true,
     "overall_completion_percent": null
+  },
+  "latest_code_patch_audit": {
+    "date": "2026-12-16",
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "arm9_target_patch_groups_total": 94,
+    "arm9_target_patch_groups_accounted": 94,
+    "native_data_symbols_exact": 6,
+    "native_data_bytes_exact": 15078,
+    "unaccounted_arm9_patch_groups": 0,
+    "engine_checks_passed": 59,
+    "engine_checks_total": 59,
+    "target_modified_overlays": [
+      11,
+      16,
+      21,
+      73,
+      94
+    ],
+    "selected_overlay_patch_coverage": true,
+    "gts_layout_unexplained_bytes": 0,
+    "unchanged_target_overlay_bytes_unexplained_in_build": 10892,
+    "scope": "Selected ARM9 data/code checks and identified overlay patches only; not complete runtime equivalence."
   }
 }

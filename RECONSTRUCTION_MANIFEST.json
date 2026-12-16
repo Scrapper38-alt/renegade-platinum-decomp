@@ -1,6 +1,23 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_npc_movement_timer": {
+    "routine": "sub_02064690",
+    "routine_bytes": 272,
+    "matching_call_targets": 17,
+    "duration_table": [
+      16,
+      32,
+      48,
+      64,
+      -1
+    ],
+    "passed_checks": 4,
+    "total_checks": 4,
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "scope": "Route 203 NPC wait counter; exact divergence timing remains unmeasured.",
+    "tool": "tools/renegade/verify_npc_movement_timer.py"
+  },
   "latest_controlled_route203_rival": {
     "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
     "seed": "0x12345678",

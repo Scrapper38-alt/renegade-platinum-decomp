@@ -44,7 +44,7 @@ typedef struct {
 
 typedef struct {
     s16 unk_00;
-    s16 unk_02;
+    s16 waitTicks;
     int unk_04;
     int unk_08;
     int unk_0C;
@@ -303,12 +303,12 @@ void sub_02064690(MapObject *mapObj)
             break;
         }
 
-        v1->unk_02 = sub_0206530C(Unk_020EEA88, -1);
+        v1->waitTicks = sub_0206530C(Unk_020EEA88, -1);
         v1->unk_00++;
     case 2:
-        v1->unk_02--;
+        v1->waitTicks--;
 
-        if (v1->unk_02) {
+        if (v1->waitTicks) {
             break;
         }
 

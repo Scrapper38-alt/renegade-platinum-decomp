@@ -2613,3 +2613,11 @@ Mit demselben Kampfsamen bestanden beide ROMs **8/8 Ereignisprüfungen**. **10/1
 Die vollständigen Dateien unterscheiden sich in drei Bytes. Ein Byte liegt im gespeicherten Arbeitsbereich eines Kartenobjekts mit lokaler ID 12 und Bewegungstyp 3. Zwei Bytes gehören zur Prüfsumme des aktiven Normalblocks. Der Arbeitsbereich kann das Verhalten des Objekts beeinflussen. Die Bedeutung des einzelnen Bytes wurde noch nicht vollständig bestimmt.
 
 `compare_save_bytes.py BUILD.sav REFERENZ.sav` meldet Rohunterschiede einschließlich bekannter Kartenobjektbereiche. Der Route-203-Prüfer gibt diese Angaben ebenfalls aus und verlangt ohne `--event-only` weiterhin bytegleiche Dateien. Die ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.
+
+## Bewegungszähler auf Route 203 (2026-12-16)
+
+Das abweichende Byte im Kartenobjekt mit lokaler ID 12 ist das niedrige Byte des 16-Bit-Wartezählers der Bewegungsroutine `sub_02064690`. Die Routine wählt eine Dauer aus 16, 32, 48 oder 64 Updates und zählt sie pro Update herunter. Der Quellfeldname `waitTicks` benennt diesen Zustand jetzt ausdrücklich.
+
+Die Routine mit 272 Bytes stimmt nach Anpassung eines Tabellenzeigers mit der Referenz überein. Alle 17 Aufrufziele stimmen ebenfalls überein. Die Referenzroutine entspricht der sauberen Platinum-ROM und die fünf Tabelleneinträge einschließlich Abschlusswert stimmen überein. **4/4 Routineprüfungen (100 %)** bestanden. Die unterschiedliche Zählerstellung kann durch unterschiedliche Zufalls- oder Update-Zeitpunkte entstehen. Der konkrete Zeitpunkt ihrer Entstehung wurde nicht gemessen.
+
+`python3 tools/renegade/verify_npc_movement_timer.py SAUBERE_ROM REFERENZ_ROM BUILD_ROM BUILD_ELF` wiederholt den Vergleich. Der Build nach der Feldumbenennung ist mit SHA-1 `5634ae9a503dd593e70f9e4a2f0727975f522ecb` unverändert. Eine Gesamtquote für die Rekonstruktion ist weiterhin nicht belegt.

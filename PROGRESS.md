@@ -3601,3 +3601,5 @@ Zusätzlich stimmen **4/4 ausgewählte GBA-Routinen (100 %)** mit insgesamt 226 
 Mit vorbereiteten Altzuständen wurden Eterna, Hearthome und Veilstone im aktuellen Build und in der Referenz ausgeführt. Zusammen mit dem früheren Jubilife-Lauf sind **4/4 dokumentierte Migrationsorte (100 %)** mit je 19 erwarteten Variablen und gesetztem Ausblend-Flag geprüft. Für die drei neuen Läufe stimmen jeweils 9/9 Speicherkategorien überein. Die Spielstände sind künstlich vorbereitet. Echte Speicherdateien der Versionen 1.0.0 bis 1.0.3 bleiben ungeprüft.
 
 `legacy_migration.py prepare QUELLE TEST EINGABEN --center eterna` unterstützt jetzt auch `hearthome`, `veilstone` und `jubilife`. Die ROM blieb unverändert.
+
+Die vier abweichenden Bytes in Eterna sind nun zugeordnet. Zwei sind `unk_30[2]` in den gespeicherten Zuständen von Kartenobjekten, zwei bilden die Blockprüfsumme. Die Bilder bei Frame 20.000 sind in Build und Referenz bytegleich. Die abweichenden Zustandsbytes änderten in diesem Lauf keine sichtbare Ausgabe.

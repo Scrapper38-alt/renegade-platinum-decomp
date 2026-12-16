@@ -2397,3 +2397,5 @@ Der GBA-Prüfer bestätigt außerdem 4/4 ausgewählte Routinen mit 226 bytegleic
 Der Prüfer `tools/renegade/verify_gba_migration_calls.py` ordnet 7/7 ausgewählte Routinen der Konvertierung samt 16 Aufrufstellen zu. Zwei externe Routinen stimmen bytegenau überein. Die vollständige Migration bleibt offen.
 
 Die Migration wurde an **4/4 dokumentierten Orten** mit künstlich vorbereiteten Speicherständen geprüft. Die drei zusätzlichen Orte Eterna, Hearthome und Veilstone bestätigten jeweils 19 Variablen und 9/9 Speicherkategorien. Echte ältere Spielstände bleiben offen.
+
+Im Eterna-Test liegen die vier abweichenden Bytes in zwei internen Kartenobjektzuständen (`unk_30[2]`) und der Prüfsumme. Die Schlussbilder sind gleich. Die Bedeutung der Objektzustände ist nicht ermittelt.

@@ -2894,3 +2894,5 @@ Derselbe Prüfer vergleicht zusätzlich vier Routinen mit zusammen 226 Bytes anh
 Je 20.000 Frames in melonDS DS 1.4.0 mit Build `1401dfc2af59755074c2b91eea1ac0afd77cf857` und Referenz `d4ee068b7e0a19a848436369f145e3154afe13ca`. Alle drei vorbereiteten Spielstände setzten die 19 erwarteten Variablen und das Ausblend-Flag. Jeweils 9/9 Speicherkategorien stimmen überein. In Eterna unterscheiden sich vier Bytes, in Hearthome und Veilstone sind die gesamten Speicherdateien identisch.
 
 Mit dem früheren Jubilife-Test sind 4/4 Orte abgedeckt. Die Eingaben beginnen vor dem regulären Kartenwechsel ins Center. Echte Spielstände der alten Versionen wurden nicht verwendet. Zwei Werkzeugtests prüfen die Karten- und Eingangsdaten sowie ungültige Ortsnamen.
+
+Die vier Differenzbytes des Eterna-Speicherstands liegen bei 0x28DA und 0x292A in `MapObjectSave.unk_30[2]` zweier Kartenobjekte und bei 0xCF2A–0xCF2B in der Blockprüfsumme. Die abschließenden Emulatorbilder bei Frame 20.000 haben denselben SHA-256-Wert. Diese Prüfung erklärt die Differenz im vorbereiteten Lauf, aber nicht die Bedeutung des internen Objektzustands.

@@ -10858,6 +10858,12 @@
     "frames_per_rom": 20000,
     "matching_categories_per_center": 9,
     "variables_verified_per_center": 19,
+    "eterna_different_offsets": {
+      "0x28da": "MapObjectSave record 1, unk_30[2]",
+      "0x292a": "MapObjectSave record 2, unk_30[2]",
+      "0xcf2a-0xcf2b": "save block checksum"
+    },
+    "center_final_frame_hashes_equal": ["Eterna", "Hearthome", "Veilstone"],
     "different_save_bytes": {
       "Eterna": 4,
       "Hearthome": 0,

@@ -2,6 +2,22 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "trainer_party_generation": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "routine": "TrainerData_BuildParty",
+      "routine_bytes": 1040,
+      "normalized_instruction_match": true,
+      "reference_matches_clean": true,
+      "call_sites": 41,
+      "direct_helpers": 15,
+      "reference_helpers_match_clean": 15,
+      "normalized_helpers": 8,
+      "literal_relocation_helpers": 7,
+      "runtime_personality_tested": false,
+      "rom_changed": false,
+      "report_sha256": "16e11bb96c79af7a39a20f284d2e9e4a50cc6c7ddb0872fe426fff04859265ca",
+      "tool": "tools/renegade/verify_trainer_party_engine.py"
+    },
     "battle_literal_relocations": {
       "inventory_differences": 22,
       "literal_relocation_candidates_matched": 22,

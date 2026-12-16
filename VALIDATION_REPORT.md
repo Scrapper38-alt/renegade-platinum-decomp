@@ -2784,3 +2784,11 @@ Der Vergleich belegt die geprüften Instruktionen und die Herkunft der Referenzl
 Das letzte offene Literal in `OS_GetInitArenaLo` entspricht dem Ende von Overlay 16. Der Build meldet `0x02270B00`, Referenz und saubere ROM melden `0x02270BC0`. Der Prüfer berechnet die Grenze aus Ladeadresse, Größe und BSS-Größe der jeweiligen ROM.
 
 Damit sind **22/22 (100 %)** der zunächst nach Aufrufnormalisierung unterschiedlichen Helfer durch die geprüften Adressverschiebungen erklärbar. Die BSS-Symbolzuordnung im Referenz-Build bleibt eine Annahme. Der Vergleich prüft keine vollständige Kampflaufzeit. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
+## Erzeugung von Trainer-Pokémon (2026-12-16)
+
+`TrainerData_BuildParty` stimmt auf **1.040/1.040 Bytes nach Aufrufnormalisierung** mit der Renegade-Referenz überein. Die Referenzroutine ist bytegleich mit sauberem Platinum. Ihre 41 Aufrufstellen führen zu 15 direkten Helfern, deren Referenzkörper ebenfalls mit sauberem Platinum übereinstimmen. Im Build stimmen acht Helfer nach Aufrufnormalisierung überein, bei sieben erklären verschobene Literale die Unterschiede.
+
+Die native Routine erzeugt die Persönlichkeit deterministisch aus Trainer-ID, Art, Level, IV-Skalierung und Trainerklasse. Für eine zusätzliche frei gespeicherte Natur pro Trainer-Pokémon ergab dieser Vergleich keinen Hinweis. Die vollständige Laufzeit aller Trainerteams und die tieferen Aufrufziele der Helfer wurden hier nicht geprüft.
+
+`verify_trainer_party_engine.py BUILD REFERENZ CLEAN BUILD_XMAP` reproduziert den Vergleich. Bericht `.toolchain/tmp/trainer-party-engine.json`. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.

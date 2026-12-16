@@ -2686,3 +2686,8 @@ Der neue Build hat SHA-1 `af818ac30738fb12f685803999caa43be66b97db`. Die vollst�
 Der Verfügbarkeitsprüfer verfolgt Fang- und Geschenkbefehle ab lokalen Skripteinstiegen. Unbenutzte Abschnitte zählen dadurch nicht mehr als Quelle. Der Kartenbericht verfolgt die ausgewählten Abhängigkeiten bis zu einer Karten- oder Fossilquelle und prüft Entwicklungskanten gegen die nativen Daten. Für **493/493 Arten (100 % der Kandidatenketten)** wurde eine solche Quelle gefunden. 121 Kanten führen über Entwicklungen, eine über die Zucht von Phione. Die ausgewählten Artenzuordnungen blieben beim erneuten Lauf unverändert.
 
 Kollisionen, Storyflags, Itemzugang und tatsächliche Auswahl im Spiel bleiben zu prüfen. Die 100 % beschreiben die strukturellen Kandidatenketten. Eine Gesamtquote für die Spielrekonstruktion lässt sich daraus nicht berechnen. Die Spiel-ROM blieb unverändert. Zehn gezielte Werkzeugtests bestanden.
+
+
+## Eindeutige Einträge im JSON-Manifest
+
+Ein doppelter Schlüssel im früheren Manifest hat einen älteren Trainerflaggen-Nachweis beim Lesen verdeckt. Der ältere Eintrag ist jetzt als `historical_trainer_flag_audit` erhalten. `tools/renegade/verify_reconstruction_manifest.py` erkennt doppelte Schlüssel und prüft die erforderlichen Hauptfelder sowie eindeutige Kategorie-IDs. Das aktuelle Manifest besteht die Prüfung mit neun Kategorien. Eine absichtlich doppelte verschachtelte Angabe wurde zurückgewiesen. Die Spiel-ROM blieb unverändert.

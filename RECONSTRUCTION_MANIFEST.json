@@ -9786,7 +9786,7 @@
     "trainer_approach_runtime_confirmed": false,
     "report": ".toolchain/tmp/engine-trainer-fixed.json"
   },
-  "latest_trainer_flag_fix": {
+  "historical_trainer_flag_audit": {
     "date": "2026-12-15",
     "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
     "implementation": "src/script_manager.c",
@@ -9803,7 +9803,8 @@
     "older_reconstruction_save_migration": false,
     "report": ".toolchain/tmp/engine-trainer-flags.json",
     "older_save_loaded_in_emulator": true,
-    "valid_save_crc_blocks": 3
+    "valid_save_crc_blocks": 3,
+    "superseded_by": "latest_trainer_flag_fix"
   },
   "latest_obedience_audit": {
     "date": "2026-12-15",

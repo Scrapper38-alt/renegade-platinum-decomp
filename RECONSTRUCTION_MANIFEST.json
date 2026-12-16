@@ -2,6 +2,22 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "evolution_engine": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "routine": "Pokemon_GetEvolutionTargetSpecies",
+      "routine_bytes": 1008,
+      "normalized_instruction_match": true,
+      "reference_matches_clean": true,
+      "call_sites": 27,
+      "direct_helpers": 9,
+      "reference_helpers_match_clean": 9,
+      "normalized_helpers": 7,
+      "literal_relocation_helpers": 2,
+      "all_runtime_branches_tested": false,
+      "rom_changed": false,
+      "report_sha256": "ec986a5a1e89bf7a438d456fc903dbd342413969c70c6eb761a5529daefbfbb2",
+      "tool": "tools/renegade/verify_native_routine.py"
+    },
     "water_encounter_slot_audit": {
       "selected_species": 55,
       "positive_slot_weight": 55,

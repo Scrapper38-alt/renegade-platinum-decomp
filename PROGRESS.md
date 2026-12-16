@@ -3513,3 +3513,11 @@ Für **55/55 (100 %)** ausgewählte Wasser-Kandidaten existiert ein Slot mit pos
 Die Werte gelten nach Auswahl einer Begegnung. Bissraten, besondere Feebas-Felder, Itemzugang und Story-Freigaben bleiben gesondert zu prüfen. Die Angeln werden in den Skripten für Route 218, Route 209 und Snowpoint City vergeben. Ihre vollständige Erreichbarkeit wurde hier nicht nachgespielt.
 
 `audit_water_encounter_slots.py PROJEKTWURZEL tools/renegade/species_map_connectivity.json --details` gibt die Gewichte je Art aus. Zwei gezielte Werkzeugtests bestanden. Die Spiel-ROM blieb unverändert.
+
+## Evolutionsroutine und direkte Helfer (2026-12-16)
+
+`Pokemon_GetEvolutionTargetSpecies` stimmt auf **1.008/1.008 Bytes nach Aufrufnormalisierung** mit der Renegade-Referenz überein. Die Referenzroutine ist bytegleich mit sauberem Platinum. Die 27 Aufrufstellen führen zu neun direkten Helfern, deren Referenzkörper ebenfalls sauberem Platinum entsprechen. Im Build stimmen sieben Helfer nach Aufrufnormalisierung überein. Bei den beiden Heap-Helfern erklären verschobene Literale die Unterschiede.
+
+Die Änderung der Evolutionsbedingungen liegt damit für diese Routine in den separat geprüften Evolutionsdaten. Die vollständige Laufzeit aller Bedingungen und tieferen Helfer wurde hier nicht geprüft. Die Spiel-ROM blieb unverändert.
+
+`verify_native_routine.py BUILD REFERENZ CLEAN BUILD_XMAP --routine Pokemon_GetEvolutionTargetSpecies` reproduziert den Vergleich. Bericht `.toolchain/tmp/evolution-engine.json`.

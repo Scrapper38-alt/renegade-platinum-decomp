@@ -3688,3 +3688,9 @@ Die 4.410 direkt oder intern verglichenen Bytes entsprechen 40,49 % dieser Stich
 Build `5634ae9a` und Referenz wurden aus derselben regulär gespeicherten Labor-Spielstandkopie geladen. Nach 20.750 Frames erreichen beide Route 202 (Karte 343), mit Laborstatus 1, Stadtstatus 2 und gesetztem Pokédex-Flag. **4/4 Zustandswerte (100 %) und 3/3 Bildaufnahmen** stimmen überein.
 
 `python3 tools/renegade/make_sandgem_town_inputs.py eingaben.json` erzeugt die Tasteneingaben für melonDS DS 1.4.0 mit absoluter Startzeit im Jahr 2004 und deaktiviertem Thread-Renderer. Der Startspielstand stammt aus dem vorherigen Labortest. Der Ablauf prüft einen vorbereiteten Spielstand und keinen vollständigen Spieldurchlauf. Die ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.
+
+## Vorbedingungen der Fangvorführung auf Route 202 (2026-12-16)
+
+Die zuvor verwendete Labor-Spielstandkopie enthält das Pokédex-Flag, aber das Paket-Flag fehlt. Der Vergleich bis Route 202 bleibt gültig. Er belegt keine anschließende Fangvorführung. Das Routenskript verzweigt bei fehlendem Paket-Flag zum Gespräch über die Familie.
+
+`python3 tools/renegade/check_route202_prerequisites.py SPIELSTAND.sav` prüft die Karte, das Paket- und Pokédex-Flag sowie den noch offenen Routenzustand. Bei fehlenden Bedingungen endet es mit Fehlerstatus. Die Prüfung kontrolliert keine begehbaren Kacheln oder die tatsächliche Ausführung der Szene. Der vorhandene Spielstand `route202-save-built` erfüllt die vier Grundbedingungen. Die Labor-Spielstandkopie erfüllt drei davon. Die Fangvorführung ist mit diesem Test noch nicht belegt.

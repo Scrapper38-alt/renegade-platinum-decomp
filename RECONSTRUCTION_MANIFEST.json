@@ -3786,7 +3786,16 @@
       "screenshots_total": 3,
       "prepared_save": true,
       "tool": "tools/renegade/make_sandgem_town_inputs.py",
-      "rom_changed": false
+      "rom_changed": false,
+      "parcel_received": false,
+      "catching_tutorial_verified": false
+    },
+    "route202_tutorial_prerequisites": {
+      "tool": "tools/renegade/check_route202_prerequisites.py",
+      "checks": 4,
+      "existing_route_save_passed": true,
+      "lab_save_missing_parcel": true,
+      "tutorial_runtime_verified": false
     }
   },
   "latest_route202_wild_encounter_runtime_sample": {

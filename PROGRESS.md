@@ -1,3 +1,12 @@
+## Kraftreserve im Feld (2026-12-16)
+
+Die kompilierte Feldroutine wurde aus beiden ROMs mit allen 4.096 Kombinationen
+der unteren zwei Bits der sechs IVs ausgeführt. Mit vier Kombinationen der
+optionalen Ausgaben stimmen **16.384/16.384 Fälle (100 %)** mit der erwarteten
+Berechnung überein. IV-Leseaufrufe und Division sind im Prüfer modelliert.
+Zwei Werkzeugtests bestanden. Die Kampf- und KI-Routinen wurden dabei nicht
+ausgeführt. Die Spiel-ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.
+
 ## Lesbare Kartenskripte (2026-12-16)
 
 In Vollmondinsel-Wald, Pastoria-Beobachtungstor und Route-209-Tor wurden

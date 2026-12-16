@@ -1,3 +1,11 @@
+## Kraftreserve im Feld (2026-12-16)
+
+`verify_hidden_power_field.py BUILD REFERENZ LINKMAP` führt die Feldroutine
+beider ROMs für **16.384/16.384 Fälle** aus. Die Fälle umfassen alle unteren
+zwei IV-Bits und beide optionalen Ausgabezeiger. Die Zieladressen der sechs
+IV-Aufrufe und beider Divisionsstellen werden geprüft. Die aufgerufenen
+Hilfsfunktionen sind modelliert. Kampf und Trainer-KI bleiben außerhalb dieses Tests.
+
 ## Skriptmakros für drei Karten (2026-12-16)
 
 Die Skriptmitglieder 283, 130 und 113 entsprechen nach dem Neubau vollständig

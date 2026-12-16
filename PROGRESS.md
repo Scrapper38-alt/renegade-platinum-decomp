@@ -1,3 +1,11 @@
+## Initialisierung nach Geschlecht und Wesen (2026-12-16)
+
+**2/2 untersuchte Routinen (100 %)** haben jetzt sprechende Namen und Parameter.
+Die Initialisierung berücksichtigt weiterhin den optionalen Icognito-Buchstaben.
+Alle Aufrufer wurden angepasst. Der ROM-Neubau gelang mit unverändertem
+SHA-1 `5634ae9a503dd593e70f9e4a2f0727975f522ecb`. Die Änderung betrifft die
+Wartbarkeit des Quellcodes. Eine globale Spielquote ist nicht belegt.
+
 ## Verschobene Thumb-Aufrufe in Overlays (2026-12-16)
 
 Der Overlay-Prüfer vergleicht bei verschobenen Thumb-Aufrufen nun auch die

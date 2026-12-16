@@ -505,25 +505,25 @@ void Pokemon_InitWithNature(Pokemon *mon, u16 monSpecies, u8 monLevel, u8 monIVs
     Pokemon_InitWith(mon, monSpecies, monLevel, monIVs, TRUE, monPersonality, OTID_NOT_SET, 0);
 }
 
-void sub_02074088(Pokemon *mon, u16 monSpecies, u8 monLevel, u8 monIVs, u8 gender, u8 param5, u8 param6)
+void Pokemon_InitWithGenderAndNature(Pokemon *mon, u16 monSpecies, u8 monLevel, u8 monIVs, u8 gender, u8 nature, u8 unownLetterIndex)
 {
     u32 monPersonality;
     u16 unownLetter;
 
-    // TODO enum value
-    if (param6 && param6 < 29) {
+    // An Unown letter index of zero leaves the letter unspecified.
+    if (unownLetterIndex && unownLetterIndex < 29) {
         do {
             monPersonality = (LCRNG_Next() | (LCRNG_Next() << 16));
             unownLetter = (((monPersonality & 0x3000000) >> 18) | ((monPersonality & 0x30000) >> 12) | ((monPersonality & 0x300) >> 6) | (monPersonality & 0x3)) % 28;
-        } while (param5 != Pokemon_GetNatureOf(monPersonality) || gender != Pokemon_GetGenderOf(monSpecies, monPersonality) || unownLetter != param6 - 1);
+        } while (nature != Pokemon_GetNatureOf(monPersonality) || gender != Pokemon_GetGenderOf(monSpecies, monPersonality) || unownLetter != unownLetterIndex - 1);
     } else {
-        monPersonality = sub_02074128(monSpecies, gender, param5);
+        monPersonality = Pokemon_MakePersonalityWithGenderAndNature(monSpecies, gender, nature);
     }
 
     Pokemon_InitWith(mon, monSpecies, monLevel, monIVs, TRUE, monPersonality, OTID_NOT_SET, 0);
 }
 
-u32 sub_02074128(u16 monSpecies, u8 gender, u8 param2)
+u32 Pokemon_MakePersonalityWithGenderAndNature(u16 monSpecies, u8 gender, u8 nature)
 {
     u8 monGenderChance = SpeciesData_GetSpeciesValue(monSpecies, SPECIES_DATA_GENDER_RATIO);
 
@@ -532,14 +532,14 @@ u32 sub_02074128(u16 monSpecies, u8 gender, u8 param2)
     case GENDER_RATIO_MALE_ONLY:
     case GENDER_RATIO_FEMALE_ONLY:
     case GENDER_RATIO_NO_GENDER:
-        result = param2;
+        result = nature;
         break;
     default:
         if (gender == GENDER_MALE) {
             result = 25 * ((monGenderChance / 25) + 1);
-            result += param2;
+            result += nature;
         } else {
-            result = param2;
+            result = nature;
         }
         break;
     }

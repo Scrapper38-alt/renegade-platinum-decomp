@@ -1,3 +1,10 @@
+## Initialisierung nach Geschlecht und Wesen (2026-12-16)
+
+Die beiden zuvor numerisch benannten Routinen zur Pokémon-Initialisierung
+und Persönlichkeitswahl wurden umbenannt. Der vollständige ROM-Neubau gelang.
+Sein SHA-1 blieb `5634ae9a503dd593e70f9e4a2f0727975f522ecb`. Damit ist die
+Bytegleichheit zum vorherigen Build für diese Änderung belegt.
+
 ## Verschobene Thumb-Aufrufe in Overlays (2026-12-16)
 
 Der Prüfer folgt abweichend kodierten Thumb-Aufrufen bis zu sechs Ebenen tief.

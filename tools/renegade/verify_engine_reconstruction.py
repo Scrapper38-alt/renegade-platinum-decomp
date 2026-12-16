@@ -57,6 +57,12 @@ def overlay_symbol_owners(map_text):
             owners.setdefault(symbol[1], set()).add(owner)
     return owners
 
+
+def require_overlay_symbols(owners, names, overlay):
+    for name in names:
+        if overlay not in owners.get(name, set()):
+            raise ValueError(f"{name} does not belong to overlay {overlay}")
+
 def thumb_call_targets(code, base):
     """Return instruction offsets and destinations for Thumb BL/BLX."""
     pos = 0

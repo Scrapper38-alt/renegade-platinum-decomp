@@ -2870,3 +2870,9 @@ Der frühere Vergleich der beiden KI-Routinen verwendete Overlay 18. Die Link-Ma
 `verify_trainer_ai.py BUILD REFERENZ CLEAN BUILD_XMAP` bestätigt 136 Routinen, 42.428 bytegleiche Skriptbytes und vier Tabellen. Aufrufziele wurden auf konsistente Zuordnung geprüft. Die 62 unterschiedlichen Zielpaare wurden nicht alle rekursiv untersucht. Die zwei Tests der Zuordnungswerkzeuge und 59 Engine-Kontrollen bestanden.
 
 `verify_engine_reconstruction.py` liest standardmäßig `ELF.xMAP`. Mit `--map` kann eine andere Link-Map angegeben werden.
+
+## Nachprüfung der Overlay-Zuordnung
+
+Der Schadensprüfer verwendete für TrainerAI_CalcDamage zuvor Overlay 13. Der neue Vergleich liest Overlay 14 und bestätigt die 1.016 Bytes nach Aufruf- und Zeigerzuordnung. Die Link-Map prüft die Symbolzugehörigkeit jetzt auch in den Vergleichern für Fähigkeiten, kritische Treffer, Kampfparameter, Kampfroutinen und geänderte Overlays.
+
+Alle sieben betroffenen Vergleichswerkzeuge liefen erfolgreich. Die Auswahl der externen Kampfhelfer schließt gleichadressige Symbole anderer Overlays aus. Die Prüfungen wurden mit dem Build 1401dfc2af59755074c2b91eea1ac0afd77cf857 ausgeführt. Die Laufzeit wurde nicht erneut geprüft.

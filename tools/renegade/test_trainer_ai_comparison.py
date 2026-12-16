@@ -1,7 +1,7 @@
 import struct
 import unittest
 
-from verify_engine_reconstruction import match_relocated_thumb, overlay_symbol_owners
+from verify_engine_reconstruction import match_relocated_thumb, overlay_symbol_owners, require_overlay_symbols
 
 
 class TrainerAIComparisonTests(unittest.TestCase):
@@ -17,6 +17,12 @@ class TrainerAIComparisonTests(unittest.TestCase):
         self.assertEqual(owners["MainRoutine"], {None})
         self.assertEqual(owners["TrainerRoutine"], {14})
         self.assertEqual(owners["OtherRoutine"], {18})
+
+    def test_overlapping_overlay_rejected(self):
+        owners = {"Routine": {14}}
+        require_overlay_symbols(owners, ("Routine",), 14)
+        with self.assertRaises(ValueError):
+            require_overlay_symbols(owners, ("Routine",), 18)
 
     def test_relocated_pointer_requires_same_offset(self):
         left = (0x2200000, 0x1000, 0, b"")

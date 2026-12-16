@@ -3575,3 +3575,11 @@ Der bisherige Engine-Prüfer las zwei vermeintliche Trainer-KI-Routinen aus Over
 Der neue Vergleich bestätigt **136/136 Routinen (100 %)** nach Normalisierung relativer Aufrufe und Prüfung verschobener Overlay-Zeiger. Das KI-Skript stimmt auf **42.428/42.428 Byte** exakt überein. Vier Tabellen stimmen bytegenau oder bei verschobenen Funktionszeigern nach Zuordnung überein. Die 791 Aufrufstellen ergeben 62 widerspruchsfreie Zielpaare. Externe Zielroutinen wurden hier nicht vollständig geprüft.
 
 Der korrigierte Engine-Prüfer besteht **59/59 Kontrollen**. Der ROM-Code blieb unverändert. Kampfverläufe und die gesamte Rekonstruktion sind damit nicht vollständig bestätigt.
+
+## Overlay-Zuordnung weiterer Prüfwerkzeuge
+
+Der Schadensprüfer las den Vergleich mit TrainerAI_CalcDamage aus Overlay 13. Die Routine gehört zu Overlay 14. Der Vergleich nutzt nun Overlay 14 und prüft die verschobenen Zeiger und Aufrufziele. Die 1.016 Bytes stimmen nach dieser Zuordnung überein.
+
+Sieben Prüfer wurden gegen die Link-Map abgesichert oder korrigiert. **7/7 gezielte Vergleichsläufe (100 %)** bestanden für Engine, Schadensberechnung, Fähigkeiten, kritische Treffer, Kampfparameter, Kampf-Routinen und geänderte Overlays. Bei der Auswahl weiterer Kampfhelfer werden fremde Overlay-Symbole mit gleichen Adressen ausgeschlossen. Drei Werkzeugtests bestanden.
+
+Die Spiel-ROM blieb unverändert. Die Prüfungen belegen ausgewählte Codevergleiche und keine vollständige Laufzeitgleichheit.

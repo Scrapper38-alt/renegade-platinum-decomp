@@ -11,13 +11,14 @@ from audit_changed_overlays import TYPE_COLUMNS, TYPE_POINTERS, audit
 from audit_engine_patches import read_overlays
 from verify_engine_reconstruction import (
     arm9_image, normalize_thumb_calls, pokedex_type_animations, table_pointer_offsets, thumb_call_targets,
-    thumb_literal_load,
+    thumb_literal_load, overlay_symbol_owners, require_overlay_symbols,
 )
 
 
 def verify(clean_path, target_path, build_path, elf, nm):
     clean, target, build = (read_overlays(path) for path in (clean_path, target_path, build_path))
     inventory = audit(clean, target)
+    owners = overlay_symbol_owners(Path(str(elf) + ".xMAP").read_text())
     symbols = subprocess.check_output([nm, "-S", str(elf)], text=True)
 
     def symbol_record(name):
@@ -27,6 +28,7 @@ def verify(clean_path, target_path, build_path, elf, nm):
         return int(rows[0][0], 16) & ~1, int(rows[0][1], 16)
 
     def symbol(overlay, name):
+        require_overlay_symbols(owners, (name,), overlay)
         address, size = symbol_record(name)
         offset = address - build[overlay][0]
         data = build[overlay][3]

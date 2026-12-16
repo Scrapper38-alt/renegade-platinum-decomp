@@ -7,7 +7,8 @@ import struct
 
 from audit_engine_patches import read_overlays
 from verify_critical_hits import symbols
-from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_call_targets
+from verify_engine_reconstruction import (arm9_image, normalize_thumb_calls, thumb_call_targets,
+                                          overlay_symbol_owners, require_overlay_symbols)
 
 # The three routines contain relocated data pointers. Other entries are located
 # by their unique normalized instruction bodies in the reference battle overlay.
@@ -63,6 +64,8 @@ def verify(build_path, reference_path, elf, nm, clean_path=None):
     target = overlays[16]
     clean_overlays = read_overlays(clean_path) if clean_path else None
     syms = symbols(elf, nm)
+    owners = overlay_symbol_owners(Path(str(elf) + ".xMAP").read_text())
+    require_overlay_symbols(owners, NAMES, 16)
     normalized_target = normalize_thumb_calls(target[3])
     entries = {}
     mapping = {}
@@ -132,7 +135,9 @@ def verify(build_path, reference_path, elf, nm, clean_path=None):
     all_pairs = {**mapping, **external}
     reverse = {}
     for name, (address, size) in syms.items():
-        if size and not name.startswith(("@", "ov", "v2$", "cookie$")):
+        # Other overlays share the same virtual addresses with the battle overlay.
+        if (size and owners.get(name, set()) & {None, 16}
+                and not name.startswith(("@", "ov", "v2$", "cookie$"))):
             reverse.setdefault(address, []).append((name, size))
     build_base, build_arm9 = arm9_image(build_path)
     target_base, target_arm9 = arm9_image(reference_path)

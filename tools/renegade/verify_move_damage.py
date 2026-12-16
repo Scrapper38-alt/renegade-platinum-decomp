@@ -7,6 +7,7 @@ import struct
 
 from audit_engine_patches import read_overlays
 from verify_critical_hits import symbols
+from verify_engine_reconstruction import match_relocated_thumb, overlay_symbol_owners
 from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_call_targets
 
 
@@ -16,6 +17,11 @@ def verify(build_path, reference_path, elf, nm):
     build = builds[16]
     target = targets[16]
     syms = symbols(elf, nm)
+    owners = overlay_symbol_owners(Path(str(elf) + ".xMAP").read_text())
+    for name, overlay in (("BattleSystem_CalcMoveDamage", 16), ("BattleScript_CalcMoveDamage", 16),
+                          ("TrainerAI_CalcDamage", 14)):
+        if overlay not in owners.get(name, set()):
+            raise ValueError(f"{name} does not belong to overlay {overlay}")
     address, size = syms["BattleSystem_CalcMoveDamage"]
     reference = target[0] + 0x1f140
 
@@ -197,12 +203,13 @@ def verify(build_path, reference_path, elf, nm):
         raise ValueError("Unaccounted final damage helper")
     related = []
     for name, overlay, offset in (("BattleScript_CalcMoveDamage", 16, 0x6234),
-                                  ("TrainerAI_CalcDamage", 13, 0x3264)):
+                                  ("TrainerAI_CalcDamage", 14, 0x3264)):
         start, length = syms[name]
         ref = targets[overlay][0] + offset
         native = read(builds[overlay], start, length)
         original = read(targets[overlay], ref, length)
-        if normalize_thumb_calls(native) != normalize_thumb_calls(original):
+        if not match_relocated_thumb(native, original, start - builds[overlay][0],
+                                     builds[overlay], targets[overlay]):
             raise ValueError("Instructions differ: " + name)
         calls = dict(thumb_call_targets(native, start))
         refs = dict(thumb_call_targets(original, ref))

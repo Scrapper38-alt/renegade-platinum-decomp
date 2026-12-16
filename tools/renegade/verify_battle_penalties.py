@@ -7,13 +7,17 @@ import struct
 
 from audit_engine_patches import read_overlays
 from verify_critical_hits import symbols
-from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_call_targets
+from verify_engine_reconstruction import (arm9_image, normalize_thumb_calls, thumb_call_targets,
+                                          overlay_symbol_owners, require_overlay_symbols)
 
 
 def verify(build_path, reference_path, elf, nm):
     build = read_overlays(build_path)[16]
     target = read_overlays(reference_path)[16]
     syms = symbols(elf, nm)
+    owners = overlay_symbol_owners(Path(str(elf) + ".xMAP").read_text())
+    require_overlay_symbols(owners, ("BattleSystem_CalcMoneyPenalty",
+                                     "BattleSystem_CalcDamageVariance", "BattleSystem_RandNext"), 16)
     build_base, build_arm9 = arm9_image(build_path)
     target_base, target_arm9 = arm9_image(reference_path)
 

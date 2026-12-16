@@ -7,7 +7,8 @@ import struct
 import subprocess
 
 from audit_engine_patches import read_overlays
-from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_call_targets
+from verify_engine_reconstruction import (arm9_image, normalize_thumb_calls, thumb_call_targets,
+                                          overlay_symbol_owners, require_overlay_symbols)
 
 # Entry in the reference battle overlay, identified by instruction comparison.
 REFERENCE_OFFSET = 0x1fda4
@@ -38,6 +39,9 @@ def verify(build_path, reference_path, elf, nm):
     build = read_overlays(build_path)[16]
     target = read_overlays(reference_path)[16]
     syms = symbols(elf, nm)
+    owners = overlay_symbol_owners(Path(str(elf) + ".xMAP").read_text())
+    require_overlay_symbols(owners, (set(CALLS.values()) - {"_s32_div_f"})
+                            | {"BattleSystem_CalcCriticalMulti", "sCriticalStageRates"}, 16)
 
     def require(condition, label):
         if not condition:

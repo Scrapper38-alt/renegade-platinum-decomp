@@ -6,13 +6,16 @@ from pathlib import Path
 import re
 
 from audit_engine_patches import read_overlays
-from verify_engine_reconstruction import arm9_image, normalize_thumb_calls, thumb_call_targets
+from verify_engine_reconstruction import (arm9_image, normalize_thumb_calls, thumb_call_targets,
+                                          overlay_symbol_owners, require_overlay_symbols)
 
 ROUTINES = ("BtlCmd_CheckAbility", "BtlCmd_CheckIgnorableAbility",
             "Battler_Ability", "Battler_IgnorableAbility", "BattleSystem_TriggerAbilityOnHit")
 
 
 def verify(built, reference, map_text):
+    owners = overlay_symbol_owners(map_text)
+    require_overlay_symbols(owners, ROUTINES, 16)
     build = read_overlays(built)[16]
     target = read_overlays(reference)[16]
     symbols = {name: (int(address, 16), int(size, 16)) for address, size, name in re.findall(
@@ -68,6 +71,7 @@ def verify(built, reference, map_text):
                     "Battler_Ability", "BattleScript_Battler", "Battler_IgnorableAbility",
                     "Battler_SubstituteWasHit", "BattleSystem_RandNext", "BattleMon_Get",
                     "BattleSystem_Divide", "BattleSystem_CountAbility")
+    require_overlay_symbols(owners, helper_names, 16)
     helper_results = {}
     for name in helper_names:
         address, size = symbols[name]

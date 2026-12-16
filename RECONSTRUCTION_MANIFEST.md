@@ -2383,3 +2383,7 @@ Die ergänzenden Emulatorproben gegen Ho-Oh und Dialga decken Widerstand und neu
 ## Trainer-KI und Overlay-Zuordnung
 
 Die Trainer-KI liegt in Overlay 14. Die früheren zwei Prüfungen aus Overlay 18 wurden korrigiert. Der vollständige native KI-Skriptbereich und die 136 mit Größenangabe erfassten Routinen wurden abgeglichen. Der Prüfer dokumentiert die Normalisierung und die Grenzen der Aufrufprüfung in VALIDATION_REPORT.md.
+
+## Nachprüfung der Kampf- und Overlay-Prüfer
+
+Die Zuordnung der Trainer-KI im Schadensvergleich wurde auf Overlay 14 korrigiert. Sieben betroffene Prüfer wurden erneut ausgeführt. Die Symbolzuordnung verhindert die Verwechslung überlappender Ladeadressen.

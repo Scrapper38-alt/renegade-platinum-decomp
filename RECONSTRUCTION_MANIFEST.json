@@ -10813,5 +10813,16 @@
     "engine_checks_total": 59,
     "runtime_verified": false,
     "verifier": "tools/renegade/verify_trainer_ai.py"
+  },
+  "overlay_ownership_recheck": {
+    "date": "2026-12-16",
+    "build_sha1": "1401dfc2af59755074c2b91eea1ac0afd77cf857",
+    "corrected_damage_ai_overlay": 14,
+    "superseded_damage_ai_overlay": 13,
+    "verified_tools": 7,
+    "total_tools": 7,
+    "unit_tests_passed": 3,
+    "ai_damage_bytes": 1016,
+    "runtime_retested": false
   }
 }

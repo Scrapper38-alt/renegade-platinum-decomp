@@ -1,3 +1,11 @@
+## Build-Hilfe und frischer Build (2026-12-16)
+
+Die Build-Hilfe richtet Meson mit lokalen oder installierten Werkzeugen ein.
+**14.018/14.018 Buildschritte (100 %)** bestanden in einem neuen Verzeichnis.
+Die ROM ist bytegleich zum bisherigen Build. Die Hilfe benötigt weiterhin
+die installierten SDK- und Build-Abhängigkeiten. Eine globale Spielquote ist
+nicht belegt.
+
 ## Sandgem ab dem ersten Rivalen-Spielstand (2026-12-16)
 
 Build und Referenz liefen mit ihren zuvor erspielten Starter-Spielständen

@@ -1,3 +1,11 @@
+## Build-Hilfe (2026-12-16)
+
+`tools/renegade/build_reconstruction.sh build-portable-check` erstellte eine
+frische Meson-Konfiguration und führte alle 14.018 Buildschritte aus.
+Der SHA-1 der ROM blieb `5634ae9a503dd593e70f9e4a2f0727975f522ecb`.
+Verwendet wurden die lokal bereitgestellten SDK-, QEMU- und Fedora-Werkzeuge.
+Eine Installation der Voraussetzungen übernimmt das Skript nicht.
+
 ## Sandgem ab dem ersten Rivalen-Spielstand (2026-12-16)
 
 melonDS DS 1.4.0 führte die mit `make_sandgem_lab_inputs.py` erzeugten Eingaben

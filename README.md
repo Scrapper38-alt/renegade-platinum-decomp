@@ -19,6 +19,26 @@ ninja -C build-qemu pokeplatinum.us.nds
 
 `MW_SYSROOT` muss die Verzeichnisstruktur des i686-Userspace enthalten. Standardmäßig sucht der Runner QEMU unter `.toolchain/qemu/usr/bin/qemu-i386-static` und den Userspace unter `.toolchain/i686`. Die Metroskrew-SDK-Dateien müssen unter `tools/metroskrew` installiert sein. Der Generator vor `meson setup` erstellt die von Meson benötigten lokalen Quelldateilisten. Bei einem lokalen Host-Toolchain-Verzeichnis können außerdem die üblichen Meson- und pkg-config-Pfade erforderlich sein.
 
+## Build-Hilfe
+
+Nach Installation der Voraussetzungen kann der Build mit einem Aufruf starten.
+
+~~~bash
+tools/renegade/build_reconstruction.sh
+~~~
+
+Die Hilfe verwendet standardmäßig QEMU und erstellt `build-reconstruction`.
+Mit `--native` wird der native Metrowerks-Compiler gewählt. Ein anderer
+Buildordner kann als erstes Argument angegeben werden. `--setup-only` richtet
+nur Meson ein. `BUILD_JOBS` steuert die Anzahl der parallelen Buildschritte
+(Standardwert 8). Eine vorhandene Meson-Konfiguration wird weiterverwendet.
+
+Ist `.toolchain/root` vorhanden, nutzt die Hilfe die lokale Fedora-Toolchain.
+SDK und Subprojekte müssen wie oben beschrieben bereitstehen. Die Hilfe lädt
+keine ROM und keinen Patch. Ein frischer Build mit dieser Hilfe absolvierte
+14.018 Schritte und erzeugte SHA-1
+`5634ae9a503dd593e70f9e4a2f0727975f522ecb`.
+
 ## Build aus einer frischen Kopie
 
 Nach Einrichtung der oben beschriebenen Werkzeuge, des Metroskrew-SDK und der Meson-Subprojekte lassen sich die generierten Quelldateilisten und der Build neu erstellen. Für die QEMU-Umgebung gelten die oben genannten `MW_*`-Variablen. Falls `libpng` nur in einem lokalen Präfix installiert ist, muss dessen `pkgconfig`-Verzeichnis über `-Dbuild.pkg_config_path` angegeben werden.

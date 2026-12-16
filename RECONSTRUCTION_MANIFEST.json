@@ -16,14 +16,13 @@
       "tool": "tools/renegade/verify_cross_save.py"
     },
     "clean_current_build": {
-      "source_commit": "5729bca4dc8c94ab2fdbb56463f45e4d6c0d7e00",
+      "source_commit": "b6c71712fb8f07f9912806e6a422a7ed87b7b9fc",
       "revision": 0,
       "clean_clone_build_passed": true,
-      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
       "byte_identical_to_existing_build": true,
       "wrap_mode": "nodownload",
-      "external_dependencies_supplied_locally": true,
-      "rom_changed": false
+      "external_dependencies_supplied_locally": true
     },
     "ability_routines": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
@@ -10067,15 +10066,17 @@
     ]
   },
   "clean_build_verification": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
+    "source_commit": "b6c71712fb8f07f9912806e6a422a7ed87b7b9fc",
     "configuration": "US revision 0 source, Renegade header, Meson cross_qemu.ini",
     "empty_build_directory": true,
-    "matches_previous_build_byte_for_byte": true,
-    "sha1": "a60d19eba689d4ba2c8336b77c6766eb516d2e9b",
+    "wrap_mode": "nodownload",
+    "external_dependencies_supplied_locally": true,
+    "sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "matches_existing_build_byte_for_byte": true,
     "matches_reference_rom_byte_for_byte": false,
-    "sdk_selection_fix": "Use the requested 2.0/sp2 compiler for nested NitroSystem builds",
-    "engine_checks_passed": 18,
-    "engine_checks_total": 18
+    "setup_log": ".toolchain/tmp/clean-b6c-setup.log",
+    "build_log": ".toolchain/tmp/clean-b6c-build.log"
   },
   "latest_filesystem_batch": {
     "date": "2026-12-15",
@@ -10980,5 +10981,17 @@
     "emulator_shutdown": false,
     "difference_note": "Frame 600 differs in the animated star field; 387 pixels in a local bounding box. Cause unresolved.",
     "full_playthrough": false
+  },
+  "latest_overlay_symbol_relocation_audit": {
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "raw_unexplained_bytes": 10892,
+    "equal_destination_symbol_bytes": 3416,
+    "inferred_main_bss_bytes": 740,
+    "inferred_overlay_bss_bytes": 4338,
+    "open_bytes": 2240,
+    "tool": "tools/renegade/audit_symbol_relocations.py",
+    "report": ".toolchain/tmp/overlay-symbol-relocations-sdk-final.json",
+    "scope": "Equal-length overlays unchanged between clean and target; target symbols are inferred. This does not establish ROM equivalence.",
+    "sdk_internal_relocation_bytes": 158
   }
 }

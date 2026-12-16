@@ -2948,3 +2948,11 @@ Die fünf Overlay-Patches sind Palette (Overlay 11), Gehorsam und Typentabellenz
 Der aktuelle Build (`5634ae9a503dd593e70f9e4a2f0727975f522ecb`) und die Referenz liefen je 16.000 Frames mit melonDS DS 1.4.0, identischen Intro-Eingaben, absoluter Startzeit und deaktiviertem Threaded Renderer. Beide Läufe endeten ohne Emulatorabsturz. **7/8 gespeicherte Bildstichproben sind bytegleich**. Die Abweichung bei Frame 600 betrifft das animierte Sternenbild (387 Pixel im Bereich x=60–181, y=188–271). Die Stichproben bei Frame 1200, 2400 und 16.000 stimmen wieder exakt. Die Ursache des Zwischenbilds ist ungeklärt; ein kompletter Story-Durchlauf wurde nicht ausgeführt.
 
 Berichte: `.toolchain/tmp/final-intro-build/run.json`, `.toolchain/tmp/final-intro-target/run.json`. Framevergleich: `.toolchain/tmp/final-intro-frame-comparison.json`.
+
+## Symbolvergleich der Overlay-Relokationen (2026-12-16)
+
+Der neue Prüfer ordnet von 10.892 zuvor ungeklärten Bytes **3.416** über gleiche vollständige Zielsymbolbytes und **158** über intern verglichene SDK-Relokationen zu. Weitere **5.078** sind anhand der lokalen Symbolkarte und unveränderter Clean/Referenz-Wörter als BSS-Verweise erschlossen. **2.240** Bytes bleiben offen. Die BSS-Zuordnung ist kein Nachweis der Zielsymbolidentität. Untersucht wurden gleich lange Overlays, die zwischen Clean und Renegade unverändert sind. Der ROM-Build blieb unverändert. Anleitung: `docs/renegade_overlay_relocations.md`.
+
+## Frischer Vollbuild (2026-12-16)
+
+Eine neue abgetrennte Arbeitskopie von `b6c71712f` wurde mit leerem Buildverzeichnis und lokal bereitgestellten SDK- und Meson-Abhängigkeiten gebaut. Der Build gelang ohne Downloads und erzeugte SHA-1 `5634ae9a503dd593e70f9e4a2f0727975f522ecb`, identisch zum bisherigen Build. Dies belegt die Reproduzierbarkeit in dieser Toolchain. Die ROM ist weiterhin nicht bytegleich mit der Referenz.

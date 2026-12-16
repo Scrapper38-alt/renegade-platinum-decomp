@@ -3094,3 +3094,9 @@ Beide ROMs durchquerten Erzelingen, das Tor und Route 203 und beendeten die Gala
 `python3 tools/renegade/make_jubilife_galactic_inputs.py STUFE AUSGABE.json` erzeugt die getesteten Eingaben. Nach dem Laden beginnt `city-west` bei Frame 7400. Die Feldpfade durch Tor, Route und Stadt beginnen jeweils bei Frame 30 nach dem entsprechenden Übergang. Für die Feldpfade werden `--field-battle-assist --battle-command-fight --battle-move-slot 0` verwendet. Nach `scene` mit 18000 Frames folgen `continue` mit 10000 und `save` mit 2500 Frames.
 
 `python3 tools/renegade/verify_jubilife_galactic_saves.py START.sav BUILD.sav REFERENZ.sav` prüft die Storyzustände und meldet die Unterschiede. Die Spiel-ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.
+
+## Zufallsstart der Galactic-Doppelschlacht (2026-12-16)
+
+Ein gezielter Vergleich mit fester Emulator-Jahreseinstellung 2004 erfasste den ursprünglichen Kampfsamen in beiden ROMs. Bei Frame 6630 betrug er im Build `0x1800fdcb` und in der Referenz `0x1701231a`. Die gleichzeitig beobachteten VBlank-Zähler waren 65141 und 74693. Die Feld-Kampfdaten erzeugen den Samen aus Datum, Uhrzeit und VBlank-Zähler. Das Setzen des allgemeinen LCRNG-Zustands allein gleicht diesen Startwert deshalb nicht an.
+
+Der Versuch belegt unterschiedliche Startbedingungen für die beiden Kämpfe. Ob sie die gesamte KP- und Rundendifferenz erklären, bleibt offen. Der ROM-Code blieb unverändert. `compare_battle_seeds.py BUILD/run.json REFERENZ/run.json` vergleicht die ersten beobachteten DTO-Samen aus entsprechend instrumentierten Läufen. Die VBlank-Stichprobe kann nach der Erzeugung des DTO liegen.

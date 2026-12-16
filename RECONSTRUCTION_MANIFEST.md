@@ -2481,3 +2481,9 @@ Build `5634ae9a` und Referenz wurden aus derselben regulär gespeicherten Labor-
 Die zuvor verwendete Labor-Spielstandkopie enthält das Pokédex-Flag, aber das Paket-Flag fehlt. Der Vergleich bis Route 202 bleibt gültig. Er belegt keine anschließende Fangvorführung. Das Routenskript verzweigt bei fehlendem Paket-Flag zum Gespräch über die Familie.
 
 `python3 tools/renegade/check_route202_prerequisites.py SPIELSTAND.sav` prüft die Karte, das Paket- und Pokédex-Flag sowie den noch offenen Routenzustand. Bei fehlenden Bedingungen endet es mit Fehlerstatus. Die Prüfung kontrolliert keine begehbaren Kacheln oder die tatsächliche Ausführung der Szene. Der vorhandene Spielstand `route202-save-built` erfüllt die vier Grundbedingungen. Die Labor-Spielstandkopie erfüllt drei davon. Die Fangvorführung ist mit diesem Test noch nicht belegt.
+
+## Expliziter Vergleich der Spieloptionen (2026-12-16)
+
+Der Spielstandprüfer liest Texttempo, Ton, Kampfstil, Kampfszene, Tastenbelegung und Rahmen einzeln aus dem nativen Optionswort. Das reservierte Bit wird separat verglichen. Ein Werkzeugtest prüft die Bitgrenzen mit abweichenden Werten.
+
+Die vorhandenen Cynthia-Spielstände von Build `5634ae9a` und Referenz stimmen in **10/10 geprüften Kategorien (100 %)** überein, einschließlich der sechs Optionen. Beide verwenden dieselbe Standardkombination. Andere Einstellungen wurden hier nur am Decoder geprüft. Die ROM blieb unverändert. Eine globale Umsetzungsquote lässt sich daraus nicht ableiten.

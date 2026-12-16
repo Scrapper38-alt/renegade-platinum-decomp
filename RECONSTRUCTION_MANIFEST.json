@@ -3796,6 +3796,15 @@
       "existing_route_save_passed": true,
       "lab_save_missing_parcel": true,
       "tutorial_runtime_verified": false
+    },
+    "save_settings_comparison": {
+      "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+      "scenario": "Cynthia saved outputs, built versus reference",
+      "matching_categories": 10,
+      "total_categories": 10,
+      "settings_fields": 6,
+      "settings_match": true,
+      "scope": "One default settings combination; non-default bitfields checked by unit test only. ROM unchanged."
     }
   },
   "latest_route202_wild_encounter_runtime_sample": {

@@ -84,6 +84,20 @@ def decode_party_mon(data):
     return result
 
 
+def decode_options(block):
+    """Decode the US Platinum Options bitfield from PlayerSave."""
+    value = struct.unpack_from("<H", block, PLAYER_OFFSET)[0]
+    return {
+        "text_speed": value & 0xf,
+        "sound_mode": (value >> 4) & 3,
+        "battle_style": (value >> 6) & 1,
+        "battle_scene": (value >> 7) & 1,
+        "button_mode": (value >> 8) & 3,
+        "frame": (value >> 10) & 31,
+        "reserved": (value >> 15) & 1,
+    }
+
+
 def newer_counter(a, b):
     # SaveCheckInfo_CompareCounters handles the immediate wrap explicitly.
     if a == 0xffffffff and b == 0:
@@ -153,7 +167,7 @@ def inspect_contents(data):
             boxed[f"{slot // 30 + 1}:{slot % 30 + 1}"] = mon
     return {"party": party, "bag": pockets, "registered_item": registered,
             "variables": variables, "flags": flags.hex(), "pc_boxes": boxed,
-            "player": player.hex(), "location": location,
+            "player": player.hex(), "settings": decode_options(block), "location": location,
             "pokedex": {"caught": dex_species(4), "seen": dex_species(68),
                        "data_sha256": hashlib.sha256(dex).hexdigest()}}
 

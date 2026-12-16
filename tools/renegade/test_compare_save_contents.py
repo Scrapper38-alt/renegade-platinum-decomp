@@ -3,7 +3,7 @@ import struct
 import unittest
 
 from compare_save_contents import (
-    BLOCK_POSITIONS, POKEDEX_OFFSET, crypt_words, decode_box_mon, decode_party_mon,
+    BLOCK_POSITIONS, PLAYER_OFFSET, POKEDEX_OFFSET, crypt_words, decode_box_mon, decode_options, decode_party_mon,
     inspect_contents, newer_counter,
 )
 from check_save_blocks import SIGNATURE
@@ -43,6 +43,15 @@ def make_block(body, block_id, counter):
 
 
 class SaveContentsTests(unittest.TestCase):
+    def test_options_bitfields(self):
+        block = bytearray(PLAYER_OFFSET + 2)
+        struct.pack_into("<H", block, PLAYER_OFFSET, 2 | (1 << 4) | (1 << 6)
+                         | (1 << 7) | (2 << 8) | (19 << 10) | (1 << 15))
+        self.assertEqual(decode_options(block), {
+            "text_speed": 2, "sound_mode": 1, "battle_style": 1,
+            "battle_scene": 1, "button_mode": 2, "frame": 19, "reserved": 1,
+        })
+
     def test_traded_fixture_changes_only_original_trainer_id(self):
         mon = make_box(7 << 13) + crypt_words(bytes(0x64), 7 << 13)
         original = decode_party_mon(mon)

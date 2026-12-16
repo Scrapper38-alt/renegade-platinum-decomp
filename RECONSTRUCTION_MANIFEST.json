@@ -1,6 +1,19 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_clean_rebuild_resources": {
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+    "raw_equal_narcs": 214,
+    "matching_valid_members": 53301,
+    "non_narc_differences": 0,
+    "audio_files": {
+      "data/sound/pl_sound_data.sdat": "2800b19d4936b52b5eb8a096c55a80142cab1c4a86988a9911fbc8b183dd5d19",
+      "data/sound/sound_data.sdat": "c3f5535dfae0bde260b39accef3a72149d735d62aa4b68ec34ed4ba3516672c8"
+    },
+    "overlay_differences": 116,
+    "audio_playback_verified": false
+  },
   "latest_clean_rebuild": {
     "source_commit": "cb510fee3",
     "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
@@ -4532,7 +4545,7 @@
     },
     {
       "id": "presentation_and_resources",
-      "status": "Fairy/title assets, all Pokémon icons, battle sprites, palettes, and sprite offsets exact; other resources, audio, and full ROM audit open",
+      "status": "All NARC and non-overlay filesystem resources, including both SDAT files, byte-exact in clean rebuild; audio playback and engine behavior remain unverified",
       "evidence": [
         "rom-diff/clean-vs-renegade.json: graphics, title, Pokédex and message archives",
         "rom-diff/target-vs-final.json and rom-diff/narc-final.json: pl_pokegra and height archives exact"

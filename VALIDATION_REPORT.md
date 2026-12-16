@@ -3106,3 +3106,9 @@ Der Versuch belegt unterschiedliche Startbedingungen für die beiden Kämpfe. Ob
 Der versionierte Stand `cb510fee3` wurde mit `git archive HEAD` in ein separates Verzeichnis entpackt. Die lokale Toolchain und Metroskrew wurden verknüpft. Die bereits vorhandenen Meson-Unterprojekte wurden in das neue Verzeichnis kopiert. Meson lief mit `--wrap-mode=nodownload`, Revision 0 und QEMU für die Metrowerks-Werkzeuge. Nach der Neuerzeugung der Quelldateilisten bestanden alle **14.018/14.018 Build-Schritte (100 %)**.
 
 Die neue ROM unter `../renegade-rebuild-check/build-clean/pokeplatinum.us.nds` und der bisherige Build sind bytegleich. SHA-1 beider Dateien ist `5634ae9a503dd593e70f9e4a2f0727975f522ecb`. Damit ist der Neubau mit den vorhandenen Abhängigkeiten belegt. Eine neue Beschaffung sämtlicher Abhängigkeiten oder ein Hardwaretest wurde nicht durchgeführt. Die Gleichheit zur Renegade-Referenz ist dadurch nicht bewiesen.
+
+## Ressourcen des sauberen Neubaus (2026-12-16)
+
+Der Neubau wurde direkt mit der Renegade-Referenz verglichen. **214/214 NARC-Dateien und 53.301/53.301 gültige Mitglieder (100 %)** stimmen bytegenau überein. Alle übrigen NitroFS-Dateien außerhalb der Overlays stimmen ebenfalls überein. Dazu gehören `data/sound/pl_sound_data.sdat` und `data/sound/sound_data.sdat`. Die SHA-256-Werte stehen im JSON-Manifest.
+
+ARM7 stimmt überein. ARM9 und 116/122 Overlay-Dateien unterscheiden sich weiterhin roh. Die Audioausgabe und die vollständige Engine-Semantik wurden durch diesen Ressourcenvergleich nicht geprüft.

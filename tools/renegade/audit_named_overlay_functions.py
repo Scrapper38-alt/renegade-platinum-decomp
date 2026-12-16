@@ -65,7 +65,7 @@ def mapped_word(source, target, objects):
 
 
 def literal_relocations(source_address, target_address, source, target, overlay_base,
-                        overlay_data, target_base, target_data, objects, modes):
+                        overlay_data, target_base, target_data, objects, modes, external_match=None):
     """Identify corresponding literal words referenced by PC-relative loads."""
     words = {}
     for offset in range(0, len(source) - 1, 2):
@@ -93,7 +93,12 @@ def literal_relocations(source_address, target_address, source, target, overlay_
             continue
         left = struct.unpack_from("<I", overlay_data, i)[0]
         right = struct.unpack_from("<I", target_data, j)[0]
-        if mapped_word(left, right, objects):
+        # A literal may also point to an ARM9 function, including a Thumb
+        # function pointer. Preserve the instruction-set bit and require the
+        # complete callee bytes to match before accepting a relocation.
+        external = (external_match and (left & 1) == (right & 1)
+                    and external_match(left & ~1, right & ~1))
+        if mapped_word(left, right, objects) or external:
             relative = a - source_address
             if relative == b - target_address and 0 <= relative <= len(source) - 4:
                 words[relative] = (left, right)
@@ -230,7 +235,8 @@ def audit(build, target, groups, modes=None, external_match=None):
             literals = None
             if modes and group in modes:
                 literals = literal_relocations(address, original, left, right, base, data,
-                                               target_base, target_data, objects, modes[group])
+                                               target_base, target_data, objects, modes[group],
+                                               external_match)
             ok, calls = compare_function(left, right, address, original, destinations, literals,
                                          modes.get(group) if modes else None, external_match)
             if ok:

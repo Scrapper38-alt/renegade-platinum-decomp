@@ -32,3 +32,13 @@ Für Build `5634ae9a`:
 Von 10.892 Bytes sind 3.504 über gleiche Zielsymbolbytes und 906 über interne Relokationsvergleiche zugeordnet. Weitere 5.970 beruhen auf BSS-Annahmen. Für 312 gibt es bytegleiche Zielsymbol-Kandidaten in anderen Overlays. Welche davon zur Laufzeit geladen sind, bleibt offen. Die Zuordnung ist keine globale Umsetzungsquote.
 
 Die Prüfung misst keine ROM-Gleichheit. Sie schließt die fünf durch Renegade geänderten Overlays und Overlays mit abweichender Länge aus.
+
+
+## Funktionszeiger in Literalen
+
+PC-relative Literalwerte dürfen auf verschobene ARM9-Funktionen zeigen, wenn
+das ARM/Thumb-Bit gleich bleibt und der gesamte benannte Funktionsinhalt
+übereinstimmt. Die Literalstelle muss im Datenbereich liegen und von einem
+passenden Ladebefehl referenziert werden. Der Vergleich ergibt für Overlays
+61, 66 und 97 insgesamt 761/924 zugeordnete Symbole, 160 ungeklärte und drei
+ausgeschlossene. Die Prüfung umfasst keine transitive Verhaltensgarantie.

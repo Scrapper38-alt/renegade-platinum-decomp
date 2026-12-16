@@ -3963,3 +3963,14 @@ RGB555-Palettenänderung. Der Import des vollständigen Zielmitglieds entfällt.
 Alle 6.204/6.204 Bytes stimmen mit dem bisherigen Zielmitglied überein.
 ROM-Build und `make check` bestanden. Der ROM-Hash blieb unverändert.
 Eine Gesamtquote der Spielrekonstruktion ist weiterhin nicht belegt.
+
+
+## ARM9-Funktionszeiger in Overlay-Literalen
+
+Der Vergleich berücksichtigt jetzt PC-relative Literale, die auf verschobene
+ARM9-Funktionen zeigen. Die vollständigen Bytes des benannten Build-Ziels
+müssen am Referenzziel übereinstimmen. Das ARM/Thumb-Bit muss gleich bleiben.
+Damit sind **761/924 benannte Symbole (82,36 %)** zugeordnet, acht mehr als
+zuvor. 160 bleiben ungeklärt, drei sind ausgeschlossen. 56 externe Zielpaare
+wurden bytegenau verglichen. Sechs Werkzeugtests bestanden.
+Die ROM blieb unverändert. Eine globale Spielquote ist weiterhin nicht belegt.

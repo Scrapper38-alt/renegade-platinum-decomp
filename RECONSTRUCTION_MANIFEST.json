@@ -75,12 +75,12 @@
     "tool": "tools/renegade/audit_outdoor_grass_access.py"
   },
   "latest_named_overlay_audit": {
-    "matched_named_symbols": 753,
+    "matched_named_symbols": 761,
     "total_named_symbols": 924,
-    "unresolved": 168,
+    "unresolved": 160,
     "excluded": 3,
-    "arm9_callee_pairs": 53,
-    "scope": "Named symbols in overlays 61, 66 and 97, with full-byte ARM9 callee comparisons.",
+    "arm9_callee_pairs": 56,
+    "scope": "Named symbols in overlays 61, 66 and 97; relocated calls and PC-relative literals require mapped destinations or complete matching ARM9 callee bytes.",
     "tool": "tools/renegade/audit_named_overlay_functions.py"
   },
   "latest_npc_movement_timer": {
@@ -212,7 +212,7 @@
       84
     ],
     "roark_returned": true,
-    "scope": "Prepared level 30 party, first stone quiz answer. Party HP/PP and Pok\u00e9dex seen data differ.",
+    "scope": "Prepared level 30 party, first stone quiz answer. Party HP/PP and Pokédex seen data differ.",
     "tool": "tools/renegade/verify_oreburgh_mine_saves.py"
   },
   "latest_route203_gate_runtime": {
@@ -277,7 +277,7 @@
     "save_categories": 10,
     "full_saves_identical": true,
     "save_sha256": "ad8309a211fb15f192e27379e663ac241e0a9f6060f0b6143724a14e1cb459f5",
-    "scope": "Prepared school exit and Pok\u00e9tch introduction; coupon questions untested.",
+    "scope": "Prepared school exit and Pokétch introduction; coupon questions untested.",
     "tool": "tools/renegade/verify_jubilife_poketch_saves.py"
   },
   "latest_jubilife_school_runtime": {

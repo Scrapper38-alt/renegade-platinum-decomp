@@ -1,3 +1,11 @@
+## Schleiede-Lagerhauswache (2026-12-16)
+
+Build und Referenz liefen mit einem vorbereiteten Spielstand vor der Lagerhauswache jeweils 12.500 Frames in melonDS DS 1.4.0. Beide zeigten den Galactic-Dialog und schoben den Spieler auf dieselbe Position zurück. Vier von fünf Bildstichproben waren gleich. Die letzte Stichprobe nach dem Speichern unterschied sich.
+
+**9/10 Speicherkategorien (90 %)** stimmen direkt überein. Nach gesonderter Ausweisung zweier zulässiger Zufallsvariablen stimmen **10/10 Kategorien (100 %)** im geprüften Umfang überein. Die Speicherblock-Prüfsummen sind gültig. Flags blieben unverändert.
+
+`make_veilstone_warehouse_fixture.py QUELLSAVE TESTSAVE EINGABEN` bereitet den Test vor. `verify_veilstone_warehouse_saves.py TESTSAVE BUILD_SAVE REFERENZ_SAVE` prüft die gespeicherten Ergebnisse. Die spätere Freigabe des Lagerhauses und der vollständige Weg dorthin wurden dabei nicht getestet.
+
 ## Mondstein in Ewigenau (2026-12-16)
 
 Build und Referenz liefen mit demselben vorbereiteten Spielstand und denselben Eingaben jeweils 12.500 Frames in melonDS DS 1.4.0. Beide sammelten genau einen Mondstein an der versteckten Fundstelle und setzten ausschließlich Flag 958. Alle geprüften Speicherblock-Prüfsummen sind gültig.

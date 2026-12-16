@@ -1,6 +1,18 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_eterna_jupiter": {
+    "departure_flags_matched": 8,
+    "departure_flags_checked": 8,
+    "eterna_city_state": 3,
+    "matching_save_categories": 9,
+    "total_save_categories": 10,
+    "variable_differences": [
+      16449,
+      16474
+    ],
+    "scope": "Paired Jupiter battle and Eterna departure from prepared saves."
+  },
   "latest_eterna_story": {
     "trainer_flags_matched": 3,
     "trainer_flags_checked": 3,

@@ -3901,3 +3901,18 @@ verwendet. Die Steuerung pausiert den Feldpfad nun anhand des Kindprozesses
 des Feldsystems. Nach jeder Treppe wurde ein eigener Spielstand gespeichert.
 Der Vergleich erfolgt mit
 `python3 tools/renegade/verify_eterna_story_saves.py START.sav BUILD.sav REFERENZ.sav`.
+
+## Jupiter und das Ende des Galaktik-Abschnitts in Eterna
+
+Beide ROMs erreichten den vierten Stock und beendeten den Kampf gegen Jupiter.
+Der anschließende Spielstand enthält in beiden Fassungen Stadtzustand 3
+und alle acht geprüften Abreise-Flags. Neun von zehn ausgelesenen Kategorien
+stimmen vollständig überein. Bei den Variablen unterscheiden sich weiterhin
+nur die beiden zuvor genannten Zufallswerte. Die Prüfsummen sind gültig.
+
+Die Feldpfade für den dritten und vierten Stock erzeugt
+`make_eterna_story_route.py` mit `3f` und `4f`. Nach dem Weg zum vierten
+Stock und der Treppeneingabe `stair-west` führt `jupiter` die Interaktion
+aus. Im Test wurde die erste Attacke im Kampf gewählt.
+`python3 tools/renegade/verify_eterna_jupiter_saves.py START.sav BUILD.sav REFERENZ.sav`
+prüft den Spielstand vor und nach dem Kampf.

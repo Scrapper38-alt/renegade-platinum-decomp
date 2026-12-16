@@ -3244,3 +3244,8 @@ not tested.
 The no-invitation Mewtwo branch also ran in both ROMs. Six save checks per
 ROM passed and all six sampled frames matched. The visible dialogue and
 retained portal were checked using the prepared fixture.
+
+The standalone input audit now checks declared input contents for DS ROM and
+patch signatures and resolves symbolic links. Two unchanged upstream
+download data files are allowed by SHA-256. All 32,218 declared inputs passed.
+This audit does not monitor undeclared file accesses inside build tools.

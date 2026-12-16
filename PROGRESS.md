@@ -4093,3 +4093,15 @@ erzeugt diese Eingabefolge.
 `verify_mewtwo_saves.py BUILD REFERENZ --without-invitation TESTSTAND`
 prüft die gespeicherten Zustände. Die ROM blieb unverändert. Eine globale
 Spielquote ist weiterhin nicht belegt.
+
+## Build-Eingaben mit Inhaltsprüfung
+
+Der Standalone-Prüfer erkennt jetzt auch umbenannte DS-ROMs und Patchdateien
+an ihren Dateiköpfen sowie Verweise über symbolische Links. Die beiden
+unveränderten Upstream-Download-Datendateien sind anhand ihrer SHA-256-Werte
+ausgenommen. Leere ROM-Kopfvorlagen bleiben zulässig.
+
+**32.218/32.218 deklarierte Eingaben (100 %)** wurden geprüft. Es gab keine
+verbotene Eingabe. Vier Werkzeugtests bestanden. Nicht deklarierte
+Dateizugriffe innerhalb von Build-Werkzeugen werden nicht überwacht.
+Die Spiel-ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.

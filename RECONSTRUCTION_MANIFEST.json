@@ -11511,5 +11511,12 @@
     "video_samples": 6,
     "scope": "Prepared interaction without invitation. Dialogue sampled at frames 10000–12000, portal remains visible and Master Ball retained. Natural access not tested.",
     "tool": "tools/renegade/verify_mewtwo_saves.py"
+  },
+  "latest_standalone_content_check": {
+    "graph_inputs": 32218,
+    "prohibited_inputs": 0,
+    "upstream_download_fingerprints_allowed": 2,
+    "tool": "tools/renegade/check_standalone_build.py",
+    "scope": "Declared Ninja inputs checked by path and ROM/patch headers. Two unchanged upstream download data files are identified by SHA-256. Undeclared tool reads are not monitored."
   }
 }

@@ -3362,6 +3362,14 @@ from RGB555 0x77bd to 0x00bd. The full ROM build and `make check` passed.
 The ROM SHA-1 remains `5634ae9a503dd593e70f9e4a2f0727975f522ecb`.
 
 
+## Field path with wild escape
+
+The runner now pauses field-path input while the wild escape controller is
+active. A Route 202 test completed its path and escaped one wild encounter
+without RAM writes. The attempted journey to Jubilife still ended in a
+blackout after trainer battles, including after a visit to the Pokécenter.
+No game ROM changes were made.
+
 ## Route 202 reference replay
 
 Both ROMs completed the tutorial from the same build-generated parcel save.

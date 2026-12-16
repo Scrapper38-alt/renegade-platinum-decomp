@@ -149,8 +149,8 @@ def main():
         parser.error("--frames must be positive")
     if args.watch_interval is not None and args.watch_interval < 1:
         parser.error("--watch-interval must be positive")
-    if args.field_path and (args.field_pointer is None or args.auto_escape_wild):
-        parser.error("--field-path needs --field-pointer and cannot be combined with --auto-escape-wild")
+    if args.field_path and args.field_pointer is None:
+        parser.error("--field-path needs --field-pointer")
     args.output.mkdir(parents=True, exist_ok=True)
     events = json.loads(args.inputs.read_text()) if args.inputs else []
     events_by_frame = {}
@@ -372,6 +372,13 @@ def main():
             if battle_seed_control is not None:
                 battle_seed_control["frame"] = frame
         override = controller.update(state["video"]) if controller else None
+        if controller and override is not None:
+            state["override_buttons"] = override
+            core.retro_run()
+            physical_frames += 1
+            if state["shutdown"]:
+                break
+            continue
         if field_control:
             battle_override = None
             if battle_assist and frame >= args.field_path_start:
@@ -389,12 +396,6 @@ def main():
             state["override_touch"] = touch
             if active:
                 state["override_buttons"] = []
-        if controller and override is not None:
-            core.retro_run()
-            physical_frames += 1
-            if state["shutdown"]:
-                break
-            continue
         for address, value in writes_by_frame.get(frame, []):
             try:
                 write_memory_word(core, address, value)

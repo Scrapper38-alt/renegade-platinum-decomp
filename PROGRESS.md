@@ -1,3 +1,13 @@
+## Feldweg mit Flucht vor wilden Kämpfen (2026-12-16)
+
+Der Emulator-Runner unterstützt nun `--field-path` zusammen mit
+`--auto-escape-wild`. Während der Flucht bleibt der Feldpfad angehalten.
+Der gezielte Lauf bestand den Feldweg und eine wilde Begegnung erfolgreich
+**1/1 (100 %)**. Es gab keine RAM-Schreibzugriffe. Der Versuch bis Jubelstadt
+scheiterte nach Trainerkämpfen trotz zwischenzeitlicher Heilung. Der vollständige
+Weg bleibt offen. Die Spiel-ROM blieb unverändert. Eine globale Quote ist
+nicht belegt.
+
 ## Route 202 im Referenzvergleich (2026-12-16)
 
 Beide ROMs absolvierten vom selben Paket-Spielstand aus die Vorführung.

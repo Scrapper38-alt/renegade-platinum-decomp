@@ -3845,6 +3845,15 @@
         15000
       ],
       "scope": "Prepared save, visual comparison through gift. Subsequent saved flags not checked."
+    },
+    "route202_tutorial_resave": {
+      "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+      "output_sha256": "7c3fd73392bde7d66e8f944267bd8fe8a0aad92e5d239f099e989e0122df990a",
+      "checks_passed": 20,
+      "checks_total": 20,
+      "balls": 30,
+      "route_state": 1,
+      "outputs_byte_equal": true
     }
   },
   "latest_route202_wild_encounter_runtime_sample": {

@@ -17,11 +17,23 @@ def inputs():
     return events
 
 
+def save_inputs():
+    """Öffnet nach der Vorführung das Menü und bestätigt das Speichern."""
+    events = inputs()
+    events.append({"start": 15500, "end": 15506, "buttons": ["X"]})
+    events.extend({"start": f, "end": f + 6, "buttons": ["DOWN"]}
+                  for f in (15700, 15800, 15900, 16000))
+    events.extend({"start": f, "end": f + 6, "buttons": ["A"]}
+                  for f in range(16200, 19500, 200))
+    return events
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--save-after", action="store_true")
     args = parser.parse_args()
-    args.output.write_text(json.dumps(inputs(), indent=2) + "\n")
+    args.output.write_text(json.dumps(save_inputs() if args.save_after else inputs(), indent=2) + "\n")
 
 
 if __name__ == "__main__":

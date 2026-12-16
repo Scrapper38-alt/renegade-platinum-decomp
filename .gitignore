@@ -1,5 +1,20 @@
 # Build directory
 /build/
+/build-*/
+/build-cmake-*/
+
+# Local toolchains, reference material and helper checkouts
+/.toolchain/
+/renegade-platinum-decomp-tools/
+
+# ROMs, patches and save files must not be committed
+*.nds
+*.sav
+*.dsv
+*.state
+*.xdelta
+*.bps
+*.ips
 
 # Metroskrew artifacts
 /metroskrew-*.tar.xz

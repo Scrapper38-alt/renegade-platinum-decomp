@@ -2377,3 +2377,5 @@ Die drei betroffenen Archive werden beim Packen mit den GMIF-Längen der Referen
 ## Feen-Typwirkung im Kampf
 
 Dazzling Gleam gegen Giratina zeigte im Emulator in beiden ROMs dieselbe Überlegenheitsmeldung. Der Test umfasst eine Typkombination. Siehe `make_fairy_matchup_fixture.py` und VALIDATION_REPORT.md.
+
+Die ergänzenden Emulatorproben gegen Ho-Oh und Dialga decken Widerstand und neutrale Typwirkung ab. Der Vergleich nutzt vorbereitete Testteams. Details stehen in VALIDATION_REPORT.md.

@@ -29,8 +29,8 @@ def add_test_item(data, start, pocket, item, quantity):
     raise ValueError("Test pocket is full")
 
 
-def hooh_fixture(source, with_wing=True):
-    data = bytearray(gym_fixture(source, "gardenia"))
+def hooh_fixture(source, with_wing=True, test_move=242):
+    data = bytearray(gym_fixture(source, "gardenia", test_pp=99 if test_move != 242 else 15, test_move=test_move))
     block = active_block_info(data, 0)
     start = block["start"]
     struct.pack_into("<5i", data, start + FIELD_OFFSET + 0x3c, LOST_TOWER_5F, -1, 7, 13, 0)

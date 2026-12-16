@@ -2856,3 +2856,9 @@ Der direkte NitroFS-Vergleich bestätigt **3/3 bytegleiche Archive (100 %)** fü
 Mit `make_fairy_matchup_fixture.py QUELLSAVE TESTSAVE EINGABEN` wird ein Teststand mit Dazzling Gleam vorbereitet. `run_libretro.py` wurde für Build und Referenz mit `--battle-command-fight --battle-move-slot 0`, absoluter Uhr und deaktiviertem Thread-Renderer ausgeführt. Bild 15.800 zeigt in beiden ROMs „It's super effective!“. Die PPM-Dateien stimmen vollständig überein, SHA-256 `6cf3f0c2531215c0e0a9007e62dc1701b4c4c30de0e1b787a9a9443b3cfd2556`.
 
 Geprüft wurde eine Typkombination mit einem künstlichen Testteam. Die Meldung bestätigt Überlegenheit, der genaue Faktor 2× stammt aus dem separaten Tabellenvergleich. Weitere Kampfausgänge wurden hier nicht verglichen.
+
+## Feen-Typwirkung gegen Ho-Oh und Dialga
+
+`make_fairy_matchup_fixture.py QUELLSAVE TESTSAVE EINGABEN --matchup hooh` beziehungsweise `dialga` erzeugt die Teststände. Die Läufe nutzen `--battle-command-fight --battle-move-slot 0` und die zuvor dokumentierten Uhr- und Rendereroptionen.
+
+Bei Ho-Oh stimmen die vollständigen Bilder 16.580 mit der Meldung „It's not very effective…“ überein. Bei Dialga stimmen die Bilder 16.000 nach dem Treffer überein. Die späteren Bilder können zeitlich abweichen. Die statische Typentabelle belegt die Faktoren ½ und 1. Die neutrale Wirkung hat keine eigene Meldung. Es wurden künstliche Testwerte verwendet.

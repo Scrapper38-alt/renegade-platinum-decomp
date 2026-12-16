@@ -3561,3 +3561,9 @@ Der Build gelang mit SHA-1 `1401dfc2af59755074c2b91eea1ac0afd77cf857`. Die Ände
 Ein vorbereiteter Turtwig mit Dazzling Gleam traf Giratina in Turnback Cave in beiden ROMs. Die Meldung „It's super effective!“ ist in Bild 15.800 sichtbar und das vollständige Bild stimmt überein. **1/1 geprüfte Typbegegnungen (100 %)** bestanden. Die Meldung allein beweist den Faktor nicht. Der statische Tabellenvergleich belegt den Wert 2× für Fee gegen Drache/Geist.
 
 Der Test nutzt künstliche Attacke und erhöhte Testwerte. Andere Typkombinationen und der vollständige Cynthia-Kampf wurden damit nicht geprüft. Die Spiel-ROM blieb unverändert. Eine Gesamtquote ist weiterhin nicht belegt.
+
+## Feen-Typwirkung gegen Ho-Oh und Dialga
+
+Dazzling Gleam zeigte gegen Ho-Oh in beiden ROMs „It's not very effective…“. Gegen Dialga war Bild 16.000 ebenfalls identisch. Zusammen mit Giratina sind **3/3 ausgewählte Typbegegnungen (100 %)** geprüft. Die statischen Tabellen ergeben ½× gegen Ho-Oh, 1× gegen Dialga und 2× gegen Giratina.
+
+Der Dialga-Test zeigt den gleichen Bildstand nach dem Treffer. Für den neutralen Faktor erscheint keine eigene Meldung. Die vollständige Typmatrix und exakte Schadenswerte wurden im Emulator nicht geprüft. Die Spiel-ROM blieb unverändert. Eine Gesamtquote ist weiterhin nicht belegt.

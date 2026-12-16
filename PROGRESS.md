@@ -4391,3 +4391,14 @@ verlangt das Museum das Entdecker-Kit. Die Angaben stammen aus den nativen
 Skripten und der Fossilzuordnung. Kartenwege und die tatsächliche Vergabe
 wurden in diesem Schritt nicht im Spiel durchlaufen. Sieben Werkzeugtests
 bestanden. Die Spiel-ROM blieb unverändert. Eine globale Spielquote ist offen.
+
+## Freundschaft beim Gehen
+
+Die drei Routinen für Schrittzähler, Team und Freundschaft wurden mit der
+US-Referenz verglichen. **3/3 Routinen (100 %)** stimmen nach Prüfung der
+Aufrufziele und des Tabellenverweises überein. Auch die 30 Tabellenbytes und
+60 Bytes der Zufallsroutinen stimmen nach Berücksichtigung der
+Speicheradressen überein. Beim Gehzyklus kann ein Zufallsbit den Zuwachs
+auslassen. Das ist eine mögliche Erklärung für 82 gegenüber 81
+Freundschaftspunkten. Der damalige Zufallszustand wurde nicht aufgezeichnet,
+die Ursache bleibt deshalb offen. Die Spiel-ROM blieb unverändert.

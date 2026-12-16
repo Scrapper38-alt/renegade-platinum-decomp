@@ -3497,3 +3497,13 @@ Fossilzuordnung abgeglichen. Der Bericht erfasst jetzt die Mengen und die
 Entdecker-Kit-Bedingung des Museums. Sieben Werkzeugtests bestanden.
 Die Prüfung belegt den Skriptinhalt, keinen natürlichen Spielverlauf.
 Die Spiel-ROM blieb unverändert.
+
+## Freundschaft beim Gehen
+
+`verify_friendship_code.py BUILD REFERENZ LINKMAP` vergleicht die drei
+Laufroutinen, ihre 17 Aufrufstellen, die Änderungstabelle und die drei
+Zufallsroutinen. Die geprüften Instruktionen stimmen unter Berücksichtigung
+der Adressverschiebungen überein. Zwei Werkzeugtests bestanden. Der
+Zufallszustand des früheren Jubilife-Laufs ist unbekannt. Die Prüfung
+beweist daher die konkrete Ursache der damaligen Differenz nicht.
+Weitere aufgerufene Hilfsfunktionen werden dabei nicht ausgeführt.

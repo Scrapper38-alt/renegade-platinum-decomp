@@ -1,4 +1,5 @@
 {
+  "latest_friendship_code_comparison": {"matching_routines": 3, "routines": 3, "checked_call_sites": 17, "matching_table_bytes": 30, "matching_rng_bytes_after_relocation": 60, "scope": "Walking friendship code comparison. Historical RNG state and other callees not executed."},
   "latest_fossil_gift_audit": {"gift_species": 7, "fossil_species": 7, "scope": "Eterna first-time gift and museum revival candidates; Explorer Kit required. No runtime or ROM changes."},
   "latest_route202_path_replay": {"paths_completed": 2, "paths_tested": 2, "matching_final_frames": 1, "final_frames_compared": 1, "escaped_encounters": 0, "scope": "Prepared Route 202 saves, 19-position path. No wild encounter occurred. No game code changes."},
   "latest_field_path_escape": {"escaped_encounters": 1, "field_path_complete": true, "ram_writes": 0, "scope": "Route 202 field controller test. Journey to Jubilife remains incomplete after trainer battles."},

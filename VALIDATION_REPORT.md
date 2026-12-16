@@ -3362,6 +3362,17 @@ from RGB555 0x77bd to 0x00bd. The full ROM build and `make check` passed.
 The ROM SHA-1 remains `5634ae9a503dd593e70f9e4a2f0727975f522ecb`.
 
 
+## Route 202 after the parcel detour
+
+The build returned from the saved parcel scene to Route 202, trained the
+starter in grass to level 8, and won the tutorial battle using Razor Leaf.
+The in-game save passed six checks, including route state 1, 30 Poké Balls
+and valid checksums. No RAM writes were used. The field controller now
+handles wild battles and repeated path coordinates. The individual stages
+were run in melonDS DS 1.4.0. `replay_parcel_route202.py CORE ROM BUILD_DIR
+PARCEL_SAVE OUTPUT_SAVE` collects those stages into a replay. The full route
+has not been replayed against the reference. The ROM was unchanged.
+
 ## Sandgem parcel replay
 
 The build replay returned from the saved laboratory scene to the player's

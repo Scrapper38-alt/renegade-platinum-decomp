@@ -50,10 +50,11 @@ class FieldPathControl:
         else:
             self.stalled += 1
         # Positionen können während einer Bewegung bereits auf dem Zielfeld liegen.
-        for i in range(self.index + 1, min(self.index + 5, len(self.path))):
-            if pos == self.path[i]:
-                self.index = i
-                break
+        if pos != self.path[self.index]:
+            for i in range(self.index + 1, min(self.index + 5, len(self.path))):
+                if pos == self.path[i]:
+                    self.index = i
+                    break
         if pos != self.path[self.index]:
             raise ValueError(f"Spieler außerhalb des Pfads bei {pos}, Schritt {self.index}, Frame {frame}")
         if self.index == len(self.path) - 1:

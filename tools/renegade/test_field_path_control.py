@@ -5,6 +5,19 @@ from field_path_control import FieldPathControl
 
 
 class FieldPathControlTests(unittest.TestCase):
+    def test_repeated_positions_do_not_advance_without_movement(self):
+        control = FieldPathControl([(1, 1), (2, 1), (1, 1), (2, 1)], None, 0, 0, 0)
+        with patch.object(control, "position", return_value=(1, 1)) as position:
+            control.update(0)
+            control.update(1)
+            self.assertEqual(control.index, 0)
+            position.return_value = (2, 1)
+            control.update(2)
+            self.assertEqual(control.index, 1)
+            position.return_value = (1, 1)
+            control.update(3)
+            self.assertEqual(control.index, 2)
+
     def test_requires_adjacent_positions(self):
         with self.assertRaises(ValueError):
             FieldPathControl([(0, 0), (2, 0)], None, 0, 0, 0)

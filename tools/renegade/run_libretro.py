@@ -376,8 +376,11 @@ def main():
             battle_override = None
             if battle_assist and frame >= args.field_path_start:
                 child = read_watches(core, {"child": [args.field_pointer, 0, 4]})["child"]
-                battle_override = battle_assist.update_child(
-                    child is not None and 0x02000000 <= child < 0x02400000)
+                if child is not None and 0x02000000 <= child < 0x02400000:
+                    battle_override = battle_assist.update_child(True)
+                else:
+                    # Wild battles can appear without the field's child pointer.
+                    battle_override = battle_assist.update(state["video"])
             override = battle_override if battle_override is not None else field_control.update(frame)
         state["override_buttons"] = override
         if move_control:

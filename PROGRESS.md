@@ -1,3 +1,14 @@
+## Fangvorführung nach Paket und Training (2026-12-16)
+
+Der Build erreichte nach dem Paketgespräch Route 202. Training im Gras hob
+Chelast auf Level 8 und lehrte es Laubklinge. Danach wurde die
+Vorführung gewonnen und im Spiel gespeichert. **6/6 Prüfungen (100 %)**
+bestätigen Karte, Paket, Pokédex, Routenzustand, 30 Pokébälle und Prüfsummen.
+Es gab keine RAM-Schreibzugriffe. Der Ablauf wurde in einzelnen Etappen mit
+`replay_parcel_route202.py` zusammengefasst. Die Referenz wurde für diesen
+gesamten Weg noch nicht geprüft. Die Spiel-ROM blieb unverändert.
+Eine globale Spielquote ist nicht belegt.
+
 ## Paket vom Labor aus erspielt (2026-12-16)
 
 Der Build lief vom gespeicherten Laborabschnitt zurück nach Zweiblattdorf.

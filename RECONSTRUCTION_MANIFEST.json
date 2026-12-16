@@ -10766,5 +10766,17 @@
     ],
     "verifier": "tools/renegade/verify_archive_headers.py",
     "runtime_retested": false
+  },
+  "fairy_giratina_runtime": {
+    "date": "2026-12-16",
+    "build_sha1": "1401dfc2af59755074c2b91eea1ac0afd77cf857",
+    "tested_matchups": 1,
+    "matching_matchups": 1,
+    "frame": 15800,
+    "frame_sha256": "6cf3f0c2531215c0e0a9007e62dc1701b4c4c30de0e1b787a9a9443b3cfd2556",
+    "observed_message": "super effective",
+    "multiplier_from_static_table": 2,
+    "fixture": "tools/renegade/make_fairy_matchup_fixture.py",
+    "full_cynthia_battle_verified": false
   }
 }

@@ -2850,3 +2850,9 @@ Der Zugang zur Höhle und andere Kampfausgänge wurden nicht nachgespielt. Die R
 Der direkte NitroFS-Vergleich bestätigt **3/3 bytegleiche Archive (100 %)** für Kampfsprites, Feldmodelle und Kampfanimationsskripte. Die Referenz enthält nach der angegebenen GMIF-Länge noch 16, 512 beziehungsweise 1.104 Byte innerhalb der Datei. Die bisher 32 ausgeschlossenen Member sind dadurch vollständig lesbar. Insgesamt stimmen 53.301/53.301 Member innerhalb der Dateigrenzen überein. Die frühere Auswertung mit ausschließlich deklarierter Abschnittslänge schloss diese 32 aus.
 
 `verify_archive_headers.py BUILD REFERENZ` reproduziert den Containervergleich. Zwei gezielte Tests des Packers bestanden. Der ROM-Build lief erfolgreich. Laufzeitprüfungen wurden für diesen Metadatenwechsel nicht wiederholt.
+
+## Feen-Typwirkung gegen Giratina
+
+Mit `make_fairy_matchup_fixture.py QUELLSAVE TESTSAVE EINGABEN` wird ein Teststand mit Dazzling Gleam vorbereitet. `run_libretro.py` wurde für Build und Referenz mit `--battle-command-fight --battle-move-slot 0`, absoluter Uhr und deaktiviertem Thread-Renderer ausgeführt. Bild 15.800 zeigt in beiden ROMs „It's super effective!“. Die PPM-Dateien stimmen vollständig überein, SHA-256 `6cf3f0c2531215c0e0a9007e62dc1701b4c4c30de0e1b787a9a9443b3cfd2556`.
+
+Geprüft wurde eine Typkombination mit einem künstlichen Testteam. Die Meldung bestätigt Überlegenheit, der genaue Faktor 2× stammt aus dem separaten Tabellenvergleich. Weitere Kampfausgänge wurden hier nicht verglichen.

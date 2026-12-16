@@ -2373,3 +2373,7 @@ Der Zugang zur Höhle und andere Kampfausgänge wurden nicht nachgespielt. Die R
 ## NARC-Containerlängen
 
 Die drei betroffenen Archive werden beim Packen mit den GMIF-Längen der Referenz geschrieben. Die vollständigen Dateien stimmen bytegenau überein. Die Option `renegade_archive_headers` steuert dies für US Rev 0. Siehe `verify_archive_headers.py` und VALIDATION_REPORT.md.
+
+## Feen-Typwirkung im Kampf
+
+Dazzling Gleam gegen Giratina zeigte im Emulator in beiden ROMs dieselbe Überlegenheitsmeldung. Der Test umfasst eine Typkombination. Siehe `make_fairy_matchup_fixture.py` und VALIDATION_REPORT.md.

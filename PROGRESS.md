@@ -3555,3 +3555,9 @@ Der Zugang zur Höhle und andere Kampfausgänge wurden nicht nachgespielt. Die R
 Die 32 zuvor als ungültig ausgeschlossenen Member liegen innerhalb der tatsächlichen NitroFS-Dateien. Die Referenz kürzt bei drei Archiven nur das GMIF-Längenfeld. Der Build bildet diese Felder jetzt beim Packen nach. **3/3 vollständige Archive (100 %)** stimmen bytegenau mit der Referenz überein. Alle **53.301/53.301** Member innerhalb der tatsächlichen Dateigrenzen stimmen weiterhin überein.
 
 Der Build gelang mit SHA-1 `1401dfc2af59755074c2b91eea1ac0afd77cf857`. Die Änderung betrifft die Archivmetadaten, die Nutzdaten bleiben gleich. Ein neuer Emulatorlauf wurde dafür nicht ausgeführt. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
+## Feen-Attacke gegen Giratina im Emulator
+
+Ein vorbereiteter Turtwig mit Dazzling Gleam traf Giratina in Turnback Cave in beiden ROMs. Die Meldung „It's super effective!“ ist in Bild 15.800 sichtbar und das vollständige Bild stimmt überein. **1/1 geprüfte Typbegegnungen (100 %)** bestanden. Die Meldung allein beweist den Faktor nicht. Der statische Tabellenvergleich belegt den Wert 2× für Fee gegen Drache/Geist.
+
+Der Test nutzt künstliche Attacke und erhöhte Testwerte. Andere Typkombinationen und der vollständige Cynthia-Kampf wurden damit nicht geprüft. Die Spiel-ROM blieb unverändert. Eine Gesamtquote ist weiterhin nicht belegt.

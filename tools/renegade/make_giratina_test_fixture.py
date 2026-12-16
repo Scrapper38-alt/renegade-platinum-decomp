@@ -17,8 +17,8 @@ GIRATINA_CAUGHT = 289
 MAP_LOCAL_REMOVE = 142
 
 
-def giratina_fixture(source):
-    data = bytearray(gym_fixture(source, "gardenia"))
+def giratina_fixture(source, test_move=242):
+    data = bytearray(gym_fixture(source, "gardenia", test_pp=99 if test_move != 242 else 15, test_move=test_move))
     block = active_block_info(data, 0)
     start = block["start"]
     struct.pack_into("<5i", data, start + FIELD_OFFSET + 0x3c, TURNBACK_CAVE, -1, 11, 15, 0)

@@ -2753,7 +2753,7 @@ Ein doppelter Schlüssel im früheren Manifest hat einen älteren Trainerflaggen
 
 Build und Renegade-Referenz liefen jeweils 20.000 Frames in melonDS DS 1.4.0. Der vorbereitete Spielstand startet vor dem Pokémon-Center in Jubilife. Der Kartenwechsel erzeugt den Game Director regulär. Die Eingaben lösen seine Migration aus und speichern danach im Spiel.
 
-**19/19 erwartete Variablen (100 %)** und das Ausblend-Flag wurden in beiden Ergebnissen bestätigt. **9/9 ausgelesene Speicherkategorien** stimmen überein. Beide aktiven Speicherblöcke haben gültige Prüfsummen. Die vollständigen Dateien unterscheiden sich in vier Bytes. Diese vier Bytes wurden hier nicht einzeln klassifiziert.
+**19/19 erwartete Variablen (100 %)** und das Ausblend-Flag wurden in beiden Ergebnissen bestätigt. **9/9 ausgelesene Speicherkategorien** stimmen überein. Beide aktiven Speicherblöcke haben gültige Prüfsummen. Die vollständigen Dateien unterscheiden sich in vier Bytes. Zwei Unterschiede liegen im gespeicherten internen Zustand von Kartenobjekten bei 0x28DA und 0x297A. Die beiden übrigen Bytes gehören zur Prüfsumme bei 0xCF2A–0xCF2B. Die genaue Bedeutung der internen Zustandsbytes wurde nicht ermittelt.
 
 Der Spielstand ist künstlich vorbereitet. Echte Spielstände älterer Renegade-Versionen und weitere Migrations-NPCs bleiben ungeprüft. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
 

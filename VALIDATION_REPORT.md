@@ -3531,3 +3531,5 @@ Der Header wurde neu geprüft. **31/31 Startprüfungen (100 %)**,
 **23/23 Strukturprüfungen (100 %)** und **7/7 Werkzeugtests (100 %)** bestanden.
 Zwischen gepackter und fertiger ROM änderten sich nur vier Headerbytes.
 Die Prüfung belegt keine vollständige Spielgleichheit oder Hardwarekompatibilität.
+
+Der fertige Build, die gepackte Zwischendatei und die Referenz liefen mit denselben Eingaben jeweils 16.000 Frames in melonDS DS 1.4.0. **5/5 Bildmesspunkte (100 %)** stimmten zwischen allen drei ROMs überein. Es gab keine RAM-Schreibzugriffe. Dies gilt für die ausgewählten Bilder der Einleitung.

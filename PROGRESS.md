@@ -4424,3 +4424,5 @@ Der bekannte Verschlüsselungsanfang wird vor der Berechnung geprüft.
 **31/31 Startprüfungen (100 %)** und **23/23 Strukturprüfungen (100 %)** bestanden.
 Die gesamte Spielgleichheit bleibt ungeprüft. Ein Test auf echter Hardware fehlt.
 Die neue ROM hat SHA-1 `7e5e334475a1bacd8811ae4b6e21c664147639a0`.
+
+Der neue Build und die Referenz lieferten im Emulator bei identischen Eingaben **5/5 gleiche Bildmesspunkte (100 %)** innerhalb der ersten 16.000 Frames. Auch die gepackte Zwischendatei stimmte überein. Es gab keine RAM-Schreibzugriffe.

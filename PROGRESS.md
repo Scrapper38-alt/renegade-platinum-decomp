@@ -3954,3 +3954,12 @@ für die ursprüngliche Anordnung wiederholt gespeicherter Texturen.
 Alle 10/10 Mitglieder stimmen bytegenau mit den vorherigen Dateien überein.
 Der vollständige ROM-Build behielt denselben SHA-1.
 Die Gesamtquote der Spielrekonstruktion ist weiterhin nicht belegt.
+
+
+## Schattenstoß-Partikel aus Palettenquelle
+
+Die Partikeldatei entsteht aus dem Platinum-Original und einer bearbeitbaren
+RGB555-Palettenänderung. Der Import des vollständigen Zielmitglieds entfällt.
+Alle 6.204/6.204 Bytes stimmen mit dem bisherigen Zielmitglied überein.
+ROM-Build und `make check` bestanden. Der ROM-Hash blieb unverändert.
+Eine Gesamtquote der Spielrekonstruktion ist weiterhin nicht belegt.

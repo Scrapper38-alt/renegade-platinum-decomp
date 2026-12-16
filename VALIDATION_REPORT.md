@@ -3182,3 +3182,11 @@ Die bisherigen Platinum-Prüfsummen meldeten beim Renegade-Build vier Fehler. Im
 Die reguläre ROM-Prüfung vergleicht jetzt **339/339 Nicht-Overlay-Dateien (100 %)** mit SHA-256-Fingerabdrücken der v1.3.0-Complete-Referenz. Dateipfade, IDs und Größen werden ebenfalls verglichen. Dazu gehören die 214 NARC-Archive und die Audiodateien. Die versionierte Liste enthält ausschließlich Metadaten und Prüfsummen.
 
 `make check` bestand mit **23/23 Prüfungen**. Die Fingerabdrücke lassen sich mit `nitrofs_fingerprints.py REFERENZ_ROM NEUE_JSON` aus der lokal bereitgestellten, anhand ihres SHA-1 geprüften Referenz erzeugen. Das Werkzeug überschreibt keine vorhandene Datei. ARM9, ARM7 und Overlay-Inhalte bleiben gesondert zu prüfen. Die Spiel-ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.
+
+
+## Shadow Force palette source
+
+The generated SPL resource matches the previous target member in all 6,204
+bytes. The only change from the upstream particle is texture 3, palette entry 9,
+from RGB555 0x77bd to 0x00bd. The full ROM build and `make check` passed.
+The ROM SHA-1 remains `5634ae9a503dd593e70f9e4a2f0727975f522ecb`.

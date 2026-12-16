@@ -903,7 +903,7 @@ The lake guardians (members 130–132) and ten unused NPC, Jasmine and Rotom app
 
 ## Native Pokédex- und Partikelressourcen
 
-Die Pokédex-Typensymbole aus zukan.narc, Mitglieder 88–90, werden aus den versionierten JSON- und PNG-Dateien erzeugt. Die ursprüngliche deklarierte Abschnittszahl wird über `declaredSectionCount` erhalten. `tools/renegade/import_battle_particle.py` extrahiert `shadow_force.spa` aus Zielmitglied 484 und prüft die erwarteten 6.204 Bytes. Meson bindet beide nativen Quelldatensätze ein.
+Die Pokédex-Typensymbole aus zukan.narc, Mitglieder 88–90, werden aus den versionierten JSON- und PNG-Dateien erzeugt. Die ursprüngliche deklarierte Abschnittszahl wird über `declaredSectionCount` erhalten. `shadow_force.spa` entsteht aus der Platinum-Quelle mit einer in `shadow_force_palette.json` beschriebenen RGB555-Änderung. `tools/renegade/edit_particle_palettes.py` prüft die Quellfarbe und ändert den Eintrag 9 der Textur 3. Alle 6.204 Bytes stimmen mit Zielmitglied 484 überein.
 
 ## Fairy-Typicon im Kampf
 

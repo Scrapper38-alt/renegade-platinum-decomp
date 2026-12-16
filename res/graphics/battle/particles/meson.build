@@ -485,7 +485,18 @@ battle_particle_files = files(
     'dark_void.spa',
     'seed_flare.spa',
     'ominous_wind.spa',
-    'target_native/shadow_force.spa',
+)
+
+shadow_force_particle = custom_target(
+    input: files('shadow_force.spa', 'shadow_force_palette.json'),
+    build_subdir: 'battle_particles.narc.p',
+    output: 'shadow_force.spa',
+    command: [
+        find_program('python3'),
+        meson.project_source_root() / 'tools/renegade/edit_particle_palettes.py',
+        '@INPUT0@', '@INPUT1@', '@OUTPUT@',
+    ],
+    depend_files: files('../../../../tools/renegade/edit_particle_palettes.py'),
 )
 
 battle_particles_narc = custom_target('battle_particles.narc',
@@ -494,6 +505,7 @@ battle_particles_narc = custom_target('battle_particles.narc',
         'battle_particles.naix',
     ],
     input: copy_gen.process(battle_particle_files),
+    depends: shadow_force_particle,
     command: [
         nitroarc_exe,
         '--create',

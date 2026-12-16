@@ -1,3 +1,9 @@
+## Prüfung geänderter Binärdateien (2026-12-16)
+
+Gegenüber dem festgehaltenen Platinum-Basiscommit wurden **1.568/1.568 geänderte versionierte Binärdateien (100 %)** als PNG mit gültiger Signatur oder als zugehöriger vier Byte großer Sprite-Schlüssel erkannt. Es gab 1.067 PNG-Dateien und 501 Schlüssel. Die Prüfung kontrolliert das Dateiformat und die Zuordnung der Schlüssel, keine Bildinhalte oder unveränderten Basisdateien.
+
+`python3 tools/renegade/audit_changed_binary_assets.py` wiederholt die Prüfung. Unbekannte geänderte Binärdateien führen zum Fehlerstatus.
+
 ## Build aus frischer Git-Kopie (2026-12-16)
 
 Der Stand `7f9f728997bb45f2667db9eea5f26bbd7e5c4860` wurde frisch ausgecheckt. Nach Bereitstellung des Metroskrew-SDK und der lokalen Meson-Subprojekte wurden die Quelldateilisten neu erzeugt und die US-ROM mit QEMU gebaut. Alle 14.018 Buildschritte liefen erfolgreich durch.

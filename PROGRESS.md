@@ -1,3 +1,12 @@
+## Kraftreserve in der KI-Schadensberechnung (2026-12-16)
+
+Der Kraftreserve-Zweig von `TrainerAI_CalcDamage` liefert in beiden ROMs
+für **4.096/4.096 Fälle (100 %)** die erwartete Stärke und den erwarteten Typ.
+Geprüft sind alle Kombinationen der unteren zwei Bits der sechs IVs.
+Der Prüfer führt den kompilierten Zweig aus und modelliert IV-Zugriffe und
+Division. Die anschließende Schadensbewertung bleibt ungeprüft.
+Die Spiel-ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.
+
 ## Kraftreserve in der Trainer-KI (2026-12-16)
 
 Der Kraftreserve-Pfad von `TrainerAI_MoveType` stimmt in beiden ROMs für

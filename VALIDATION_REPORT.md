@@ -1,3 +1,11 @@
+## Kraftreserve in der KI-Schadensberechnung (2026-12-16)
+
+`verify_hidden_power_ai_damage.py BUILD REFERENZ LINKMAP` prüft den
+Verzweigungseinstieg und führt den kompilierten Kraftreserve-Zweig beider
+ROMs für **4.096/4.096 Fälle** aus. Die Fälle umfassen alle Kombinationen der
+unteren zwei Bits der sechs IVs. IV-Zugriffe und Division sind modelliert.
+Die weitere Schadensbewertung ist nicht Teil dieses Tests.
+
 ## Kraftreserve in der Trainer-KI (2026-12-16)
 
 `verify_hidden_power_ai.py BUILD REFERENZ LINKMAP` führt den Einstieg und

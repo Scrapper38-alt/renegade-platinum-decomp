@@ -20,12 +20,14 @@ POWER = 0x2154
 TYPE = 0x2160
 
 
-def execute(code, base, iterator, divide, ivs, attacker, *, ai_move=None):
-    """Execute the battle routine or the Hidden Power path of TrainerAI_MoveType."""
+def execute(code, base, iterator, divide, ivs, attacker, *, ai_move=None, damage_path=False):
+    """Execute battle or Trainer AI Hidden Power code with modeled inputs."""
     if not 0 <= attacker < 4 or len(ivs) != 6 or any(not 0 <= v < 32 for v in ivs):
         raise ValueError("Invalid battle inputs")
     if ai_move not in (None, 237):
         raise ValueError("Only the Hidden Power AI path is supported")
+    if damage_path and ai_move is not None:
+        raise ValueError("Choose one AI path")
     memory = {CONTEXT + ATTACKER: attacker}
     for index in range(4):
         # Distinct values catch reading the wrong battler.
@@ -38,6 +40,11 @@ def execute(code, base, iterator, divide, ivs, attacker, *, ai_move=None):
         r[2], r[3] = attacker, ai_move
     calls = dict(thumb_call_targets(code, base))
     pc = 0
+    stack, iv_pointer = 0x03010000, 0x03020000
+    if damage_path:
+        r[13] = stack
+        memory[stack + 0x60] = iv_pointer
+        pc = 0x164
     zero = negative = overflow = False
     iterated = False
     divisions = 0
@@ -57,11 +64,15 @@ def execute(code, base, iterator, divide, ivs, attacker, *, ai_move=None):
         return memory[address]
 
     def store(address, value):
-        if address not in writable:
+        if address not in writable and not (damage_path and stack <= address < stack + 0x4c):
             raise ValueError(f"Unexpected write at {address:#x}")
         memory[address] = value & 0xffffffff
 
     for _ in range(180):
+        if damage_path and pc == 0x330:
+            if iterated or divisions != 2:
+                raise ValueError("Unexpected AI damage execution path")
+            return r[4], r[7]
         if not 0 <= pc <= len(code) - 2:
             raise ValueError("Instruction outside routine")
         op = struct.unpack_from("<H", code, pc)[0]
@@ -145,11 +156,22 @@ def execute(code, base, iterator, divide, ivs, attacker, *, ai_move=None):
                 r[reg] = load(address)
             else:
                 store(address, r[reg])
+        elif op & 0xf000 == 0x9000 and damage_path:  # sp-relative word access
+            address, reg = r[13] + (op & 255) * 4, (op >> 8) & 7
+            if op & 0x800:
+                r[reg] = load(address)
+            else:
+                store(address, r[reg])
+        elif op & 0xf800 == 0x7800 and damage_path:  # ldrb immediate
+            address = r[(op >> 3) & 7] + ((op >> 6) & 31)
+            if not iv_pointer <= address < iv_pointer + 6:
+                raise ValueError(f"Unexpected IV byte read at {address:#x}")
+            r[op & 7] = ivs[address - iv_pointer]
         elif op & 0xf000 == 0xd000:
             cond, displacement = (op >> 8) & 15, op & 255
-            if cond not in (0, 1, 11, 12):
+            if cond not in (0, 1, 10, 11, 12):
                 raise ValueError(f"Unexpected condition {cond}")
-            taken = {0: zero, 1: not zero, 11: negative != overflow,
+            taken = {0: zero, 1: not zero, 10: negative == overflow, 11: negative != overflow,
                      12: not zero and negative == overflow}[cond]
             if taken:
                 pc += 2 + 2 * (displacement if displacement < 128 else displacement - 256)

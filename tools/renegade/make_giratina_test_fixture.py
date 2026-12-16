@@ -31,8 +31,15 @@ def giratina_fixture(source):
 
 
 def giratina_inputs():
-    # The first battle screen is compared before any capture is attempted.
-    return hooh_capture_inputs()
+    """Open the bag after the command panel and select the Master Ball."""
+    base = hooh_capture_inputs()
+    events = [event for event in base if event["start"] < 14500]
+    events += [{"start": f, "end": f + 6, "buttons": ["B"]}
+               for f in range(14500, 17000, 100)]
+    events += [{**event, "start": event["start"] + 4800,
+                "end": event["end"] + 4800}
+               for event in base if event["start"] >= 12300]
+    return events
 
 
 def main():

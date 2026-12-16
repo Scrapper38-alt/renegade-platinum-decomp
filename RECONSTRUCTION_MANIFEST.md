@@ -2362,6 +2362,10 @@ Der native Gehorsamspfad enthält wieder die Vorprüfungen und die ursprünglich
 
 Der neue Build hat SHA-1 `af818ac30738fb12f685803999caa43be66b97db`. Die vollständige Laufzeit wurde für diesen Build nicht erneut geprüft. Die 100 % gelten für die normalisierte Gehorsamsroutine. Eine Gesamtquote von 99 % ist weiterhin nicht belegt.
 
-## Giratina-Begegnung
+## Giratina in Turnback Cave
 
-Der Start in der Schleiede stimmt im geprüften Emulatorbild mit der Referenz überein. Level 70 und Druck sind sichtbar. Fang und Zugang bleiben ungeprüft. Siehe VALIDATION_REPORT.md.
+Ein vorbereiteter Spielstand löste in beiden ROMs die Begegnung und den Fang mit dem Meisterball aus. **1/1 geprüfte Fangabläufe (100 %)** bestanden. Giratina befindet sich im Team und im Pokédex. Fang- und Ausblendflag sind gesetzt, das temporäre Flag ist gelöscht und der Meisterball verbraucht. **9/9 ausgelesene Speicherkategorien (100 %)** stimmen überein.
+
+Der Zugang zur Höhle und andere Kampfausgänge wurden nicht nachgespielt. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist weiterhin nicht belegt.
+
+`make_giratina_test_fixture.py QUELLSAVE TESTSAVE EINGABEN` erzeugt die Testdaten. `verify_giratina_saves.py BUILD_SAVE REFERENZ_SAVE` prüft die Ergebnisse und gültige Speicherblöcke.

@@ -10744,8 +10744,11 @@
     "frame": 14500,
     "frame_sha256": "8770f2a2308eaece5334fb260216cd46e30b05bdd8aa38f51e87cc907083264c",
     "fixture": "tools/renegade/make_giratina_test_fixture.py",
-    "capture_verified": false,
+    "capture_verified": true,
     "access_verified": false,
-    "rom_changed": false
+    "rom_changed": false,
+    "matching_save_categories": 9,
+    "total_save_categories": 9,
+    "verifier": "tools/renegade/verify_giratina_saves.py"
   }
 }

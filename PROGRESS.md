@@ -3542,8 +3542,10 @@ Ein vom Referenz-ROM gespeicherter Stand wurde im Build geladen und erneut gespe
 
 Die Eingaben stehen in `tools/renegade/cross_save_inputs.json`. `verify_cross_save.py ZIEL_QUELLE BUILD_ERGEBNIS BUILD_QUELLE ZIEL_ERGEBNIS --require-box` vergleicht die Kategorien. Die Ausgangsstände stammen aus dem Jubilife-Test und enthalten eine künstlich ergänzte PC-Kopie. Weitere Speicherformate, echte ältere Renegade-Spielstände und alle Einstellungen wurden hier nicht einzeln geprüft. Die Spiel-ROM blieb unverändert.
 
-## Giratina in der Schleiede
+## Giratina in Turnback Cave
 
-Der Start der Giratina-Begegnung in der Schleiede wurde mit einem vorbereiteten Spielstand im Build und in der Referenz ausgeführt. Beide zeigen bei Bild 14.500 Giratina auf Level 70 und die Druck-Meldung. Das vollständige Bild ist bytegleich. Damit sind **1/1 geprüfte Begegnungsstarts (100 %)** bestätigt.
+Ein vorbereiteter Spielstand löste in beiden ROMs die Begegnung und den Fang mit dem Meisterball aus. **1/1 geprüfte Fangabläufe (100 %)** bestanden. Giratina befindet sich im Team und im Pokédex. Fang- und Ausblendflag sind gesetzt, das temporäre Flag ist gelöscht und der Meisterball verbraucht. **9/9 ausgelesene Speicherkategorien (100 %)** stimmen überein.
 
-Der Fang wurde mit dieser Eingabefolge nicht bestätigt. Der Spielstand wurde für den Test direkt vor der Begegnung vorbereitet. Der Zugang zur Schleiede wurde hier nicht nachgespielt. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist weiterhin nicht belegt.
+Der Zugang zur Höhle und andere Kampfausgänge wurden nicht nachgespielt. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist weiterhin nicht belegt.
+
+`make_giratina_test_fixture.py QUELLSAVE TESTSAVE EINGABEN` erzeugt die Testdaten. `verify_giratina_saves.py BUILD_SAVE REFERENZ_SAVE` prüft die Ergebnisse und gültige Speicherblöcke.

@@ -2942,3 +2942,9 @@ Vollbuild-SHA-1 `5634ae9a503dd593e70f9e4a2f0727975f522ecb`. Der Gesamt-Audit mel
 Für Build `5634ae9a503dd593e70f9e4a2f0727975f522ecb` ordnet der ARM9-Audit **94/94 Clean-zu-Ziel-Patchgruppen** zu. 93 Datengruppen mit insgesamt **15.078 Bytes** stimmen an den vollständigen nativen Symbolen überein; eine weitere Gruppe ist der separate Shiny-Schwellenpatch. **0/94 Gruppen** bleiben unzugeordnet. Der Engine-Prüfer besteht **59/59 ausgewählte Kontrollen**.
 
 Die fünf Overlay-Patches sind Palette (Overlay 11), Gehorsam und Typentabellenzeiger (16), Fairy-Typanimation und Typentabelle (21), Einführungsarten (73) sowie GTS-Layoutänderungen (94). Die überprüften GTS-Layoutdaten haben null ungeklärte Bytes. Diese Ergebnisse betreffen ausgewählte native Routinen und Patchbereiche, nicht jede Routine im Spiel. Die rohe Relokationsdiagnose hat 10.892 Bytes Differenz in Overlays, die zwischen sauberer ROM und Renegade unverändert sind; ihre Gleichheit ist nicht belegt.
+
+## Intro-Smoke nach Archivangleichung
+
+Der aktuelle Build (`5634ae9a503dd593e70f9e4a2f0727975f522ecb`) und die Referenz liefen je 16.000 Frames mit melonDS DS 1.4.0, identischen Intro-Eingaben, absoluter Startzeit und deaktiviertem Threaded Renderer. Beide Läufe endeten ohne Emulatorabsturz. **7/8 gespeicherte Bildstichproben sind bytegleich**. Die Abweichung bei Frame 600 betrifft das animierte Sternenbild (387 Pixel im Bereich x=60–181, y=188–271). Die Stichproben bei Frame 1200, 2400 und 16.000 stimmen wieder exakt. Die Ursache des Zwischenbilds ist ungeklärt; ein kompletter Story-Durchlauf wurde nicht ausgeführt.
+
+Berichte: `.toolchain/tmp/final-intro-build/run.json`, `.toolchain/tmp/final-intro-target/run.json`. Framevergleich: `.toolchain/tmp/final-intro-frame-comparison.json`.

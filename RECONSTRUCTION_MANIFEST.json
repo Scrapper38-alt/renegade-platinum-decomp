@@ -10958,5 +10958,26 @@
     "gts_layout_unexplained_bytes": 0,
     "unchanged_target_overlay_bytes_unexplained_in_build": 10892,
     "scope": "Selected ARM9 data/code checks and identified overlay patches only; not complete runtime equivalence."
+  },
+  "latest_runtime_smoke": {
+    "date": "2026-12-16",
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "core": "melonDS DS 1.4.0",
+    "frames_per_rom": 16000,
+    "identical_sample_frames": [
+      1,
+      60,
+      180,
+      300,
+      1200,
+      2400,
+      16000
+    ],
+    "different_sample_frames": [
+      600
+    ],
+    "emulator_shutdown": false,
+    "difference_note": "Frame 600 differs in the animated star field; 387 pixels in a local bounding box. Cause unresolved.",
+    "full_playthrough": false
   }
 }

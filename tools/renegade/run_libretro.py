@@ -9,6 +9,7 @@ import json
 import struct
 from wild_battle_control import WildBattleControl
 from battle_move_control import BattleMoveControl
+from field_path_control import FieldPathControl
 from pathlib import Path
 
 
@@ -97,6 +98,9 @@ def main():
     parser.add_argument("--trace-inputs", action="store_true")
     parser.add_argument("--battle-command-fight", action="store_true",
                         help="touch Fight on the command panel with --battle-move-slot")
+    parser.add_argument("--field-path", type=Path, help="JSON path of adjacent field coordinates")
+    parser.add_argument("--field-pointer", type=lambda value: int(value, 0), help="FieldSystem pointer address for this build")
+    parser.add_argument("--field-path-start", type=int, default=0, help="Frame to start following the field path")
     parser.add_argument("--battle-move-slot", type=int, choices=range(4),
                         help="touch this zero-based move slot when the battle move panel appears")
     parser.add_argument("--auto-escape-wild", action="store_true",
@@ -109,6 +113,8 @@ def main():
         parser.error("--frames must be positive")
     if args.watch_interval is not None and args.watch_interval < 1:
         parser.error("--watch-interval must be positive")
+    if args.field_path and (args.field_pointer is None or args.auto_escape_wild):
+        parser.error("--field-path needs --field-pointer and cannot be combined with --auto-escape-wild")
     args.output.mkdir(parents=True, exist_ok=True)
     events = json.loads(args.inputs.read_text()) if args.inputs else []
     events_by_frame = {}
@@ -313,12 +319,19 @@ def main():
             parser.error("--write-memory frame must be smaller than --frames")
         writes_by_frame.setdefault(frame, []).append((address, value))
     controller = WildBattleControl() if args.auto_escape_wild else None
+    field_control = None
+    if args.field_path:
+        field_control = FieldPathControl(json.loads(args.field_path.read_text()),
+                                         core.retro_get_memory_data(2), core.retro_get_memory_size(2),
+                                         args.field_pointer, args.field_path_start)
     move_control = BattleMoveControl(args.battle_move_slot, args.battle_command_fight) if args.battle_move_slot is not None else None
     frame = 0
     physical_frames = 0
     while frame < args.frames:
         state["frame"] = frame
         override = controller.update(state["video"]) if controller else None
+        if field_control:
+            override = field_control.update(frame)
         state["override_buttons"] = override
         if move_control:
             active, touch = move_control.update(state["video"])
@@ -326,7 +339,7 @@ def main():
             state["override_touch"] = touch
             if active:
                 state["override_buttons"] = []
-        if override is not None:
+        if controller and override is not None:
             core.retro_run()
             physical_frames += 1
             if state["shutdown"]:
@@ -358,6 +371,7 @@ def main():
     result = {"core": (info.name or b"").decode(), "version": (info.version or b"").decode(),
               "frames": frame, "physical_frames": physical_frames,
               "escaped_encounters": controller.encounters if controller else 0,
+              "field_path_complete": field_control.done if field_control else None,
               "shutdown": state["shutdown"], "video_sha256": hashes,
               "save_size": size, "memory_observations": observations, "memory_writes": args.write_memory,
               "input_counts": {str(k): v for k, v in counts.items()}, "core_options": {k.decode(): v.decode() for k, v in state["options"].items()}}

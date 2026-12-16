@@ -3854,6 +3854,22 @@
       "balls": 30,
       "route_state": 1,
       "outputs_byte_equal": true
+    },
+    "route202_to_jubilife": {
+      "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+      "start_save_sha256": "7c3fd73392bde7d66e8f944267bd8fe8a0aad92e5d239f099e989e0122df990a",
+      "matching_frames": 4,
+      "compared_frames": 4,
+      "frames": [
+        7000,
+        14000,
+        22000,
+        30000
+      ],
+      "target_map_id": 3,
+      "both_paths_completed": true,
+      "memory_writes": 0,
+      "scope": "Prepared save, adaptive field inputs and first move slot in battles; visual comparison."
     }
   },
   "latest_route202_wild_encounter_runtime_sample": {

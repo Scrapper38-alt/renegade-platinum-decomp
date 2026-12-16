@@ -5,9 +5,13 @@ import json
 from pathlib import Path
 
 
+def load_inputs():
+    return [{"start": x, "end": x + 6, "buttons": ["A"]}
+            for x in range(4800, 6481, 120)]
+
+
 def inputs():
-    events = [{"start": x, "end": x + 6, "buttons": ["A"]}
-              for x in range(4800, 6481, 120)]
+    events = load_inputs()
     events.extend([
         {"start": 7000, "end": 7280, "buttons": ["DOWN", "B"]},
         {"start": 7360, "end": 7470, "buttons": ["LEFT", "B"]},
@@ -31,9 +35,12 @@ def save_inputs():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--save-after", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--save-after", action="store_true")
+    mode.add_argument("--load-only", action="store_true")
     args = parser.parse_args()
-    args.output.write_text(json.dumps(save_inputs() if args.save_after else inputs(), indent=2) + "\n")
+    events = load_inputs() if args.load_only else save_inputs() if args.save_after else inputs()
+    args.output.write_text(json.dumps(events, indent=2) + "\n")
 
 
 if __name__ == "__main__":

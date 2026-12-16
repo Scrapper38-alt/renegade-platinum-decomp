@@ -25,6 +25,38 @@ def normalize_thumb_calls(code):
     return bytes(result)
 
 
+def match_relocated_thumb(left, right, offset, left_overlay, right_overlay):
+    """Compare calls and aligned literal pointers within corresponding overlays."""
+    if len(left) != len(right):
+        return False
+    a = bytearray(normalize_thumb_calls(left))
+    b = bytearray(normalize_thumb_calls(right))
+    left_base, left_size, _, _ = left_overlay
+    right_base, right_size, _, _ = right_overlay
+    for i in range((-offset) % 4, len(a) - 3, 4):
+        x = struct.unpack_from("<I", a, i)[0]
+        y = struct.unpack_from("<I", b, i)[0]
+        if (left_base <= x < left_base + left_size
+                and right_base <= y < right_base + right_size
+                and x - left_base == y - right_base):
+            b[i:i + 4] = a[i:i + 4]
+    return a == b
+
+
+
+def overlay_symbol_owners(map_text):
+    """Read symbol ownership from the link map, where overlay addresses overlap."""
+    owner = None
+    owners = {}
+    for line in map_text.splitlines():
+        overlay = re.search(r"#>([0-9a-fA-F]{8})\s+SDK_OVERLAY\.\w+\.ID\s", line)
+        if overlay:
+            owner = int(overlay[1], 16)
+        symbol = re.match(r"\s*[0-9a-fA-F]{8}\s+[0-9a-fA-F]{8}\s+\.\w+\s+(\w+)\s", line)
+        if symbol:
+            owners.setdefault(symbol[1], set()).add(owner)
+    return owners
+
 def thumb_call_targets(code, base):
     """Return instruction offsets and destinations for Thumb BL/BLX."""
     pos = 0
@@ -108,11 +140,14 @@ def main():
     parser.add_argument("elf", type=Path)
     parser.add_argument("--nm", default="arm-none-eabi-nm")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--map", type=Path, help="Link map, defaults to ELF.xMAP")
     args = parser.parse_args()
     target = read_overlays(args.target)
     rebuilt = read_overlays(args.rebuilt)
     arm9_base, arm9 = arm9_image(args.rebuilt)
     target_arm9_base, target_arm9 = arm9_image(args.target)
+    map_path = args.map or Path(str(args.elf) + ".xMAP")
+    owners = overlay_symbol_owners(map_path.read_text())
     symbols = subprocess.check_output([args.nm, "-S", "-a", str(args.elf)], text=True)
 
     def symbol(name):
@@ -122,6 +157,8 @@ def main():
         return int(match[1], 16) & ~1, int(match[2], 16)
 
     def function(overlay, name):
+        if overlay not in owners.get(name, set()):
+            raise ValueError(f"{name} does not belong to overlay {overlay}")
         address, size = symbol(name)
         if overlay is None:
             base, data = arm9_base, arm9
@@ -144,8 +181,8 @@ def main():
     target_conversion = target[16][3][0x844c:0x85c8]
     hidden_power_battle = function(16, "BtlCmd_CalcHiddenPowerParams")
     hidden_power_field = function(5, "CalcHiddenPowerTypeAndPower")
-    ai_move_type = function(18, "TrainerAI_MoveType")
-    ai_damage = function(18, "TrainerAI_CalcDamage")
+    ai_move_type = function(14, "TrainerAI_MoveType")
+    ai_damage = function(14, "TrainerAI_CalcDamage")
     palette = function(11, "sMovePaletteFairy")
     obedience = function(16, "BattleControllerPlayer_CheckObedience")
     obedience_reference = target[16][3][0x12ffc:0x12ffc + len(obedience)]
@@ -198,15 +235,15 @@ def main():
             and struct.unpack_from("<I", rng_init, 64)[0] == symbol("gSystem")[0]
             and struct.unpack_from("<I", target_rng_init, 64)[0] == 0x021bf67c
         ),
-        "trainer_ai_move_type_except_arm_call_offsets": (
+        "trainer_ai_move_type_except_call_offsets": (
             len(ai_move_type) == 376
-            and normalize_arm_calls(ai_move_type)
-            == normalize_arm_calls(target[18][3][0x3a7c:0x3a7c + 376])
+            and match_relocated_thumb(ai_move_type, target[14][3][0x365c:0x365c + 376],
+                                      0x365c, rebuilt[14], target[14])
         ),
-        "trainer_ai_damage_except_arm_call_offsets": (
+        "trainer_ai_damage_except_relocations": (
             len(ai_damage) == 1016
-            and normalize_arm_calls(ai_damage)
-            == normalize_arm_calls(target[18][3][0x3684:0x3684 + 1016])
+            and match_relocated_thumb(ai_damage, target[14][3][0x3264:0x3264 + 1016],
+                                      0x3264, rebuilt[14], target[14])
         ),
         "hidden_power_battle_except_call_offsets": (
             len(hidden_power_battle) == 236

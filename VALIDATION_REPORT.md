@@ -2862,3 +2862,11 @@ Geprüft wurde eine Typkombination mit einem künstlichen Testteam. Die Meldung 
 `make_fairy_matchup_fixture.py QUELLSAVE TESTSAVE EINGABEN --matchup hooh` beziehungsweise `dialga` erzeugt die Teststände. Die Läufe nutzen `--battle-command-fight --battle-move-slot 0` und die zuvor dokumentierten Uhr- und Rendereroptionen.
 
 Bei Ho-Oh stimmen die vollständigen Bilder 16.580 mit der Meldung „It's not very effective…“ überein. Bei Dialga stimmen die Bilder 16.000 nach dem Treffer überein. Die späteren Bilder können zeitlich abweichen. Die statische Typentabelle belegt die Faktoren ½ und 1. Die neutrale Wirkung hat keine eigene Meldung. Es wurden künstliche Testwerte verwendet.
+
+## Trainer-KI mit geprüfter Overlay-Zuordnung
+
+Der frühere Vergleich der beiden KI-Routinen verwendete Overlay 18. Die Link-Map weist sie Overlay 14 zu. Der Engine-Prüfer kontrolliert nun die Symbolzugehörigkeit über die Link-Map und vergleicht die richtigen Thumb-Routinen.
+
+`verify_trainer_ai.py BUILD REFERENZ CLEAN BUILD_XMAP` bestätigt 136 Routinen, 42.428 bytegleiche Skriptbytes und vier Tabellen. Aufrufziele wurden auf konsistente Zuordnung geprüft. Die 62 unterschiedlichen Zielpaare wurden nicht alle rekursiv untersucht. Die zwei Tests der Zuordnungswerkzeuge und 59 Engine-Kontrollen bestanden.
+
+`verify_engine_reconstruction.py` liest standardmäßig `ELF.xMAP`. Mit `--map` kann eine andere Link-Map angegeben werden.

@@ -10795,5 +10795,23 @@
     },
     "fixture": "tools/renegade/make_fairy_matchup_fixture.py",
     "full_matrix_runtime_verified": false
+  },
+  "trainer_ai_corrected_overlay": {
+    "date": "2026-12-16",
+    "build_sha1": "1401dfc2af59755074c2b91eea1ac0afd77cf857",
+    "overlay": 14,
+    "superseded_incorrect_overlay": 18,
+    "matching_functions_after_relocation": 136,
+    "functions": 136,
+    "exact_script_bytes": 42428,
+    "script_bytes": 42428,
+    "matching_tables": 4,
+    "tables": 4,
+    "call_sites": 791,
+    "consistent_unique_call_targets": 62,
+    "engine_checks_passed": 59,
+    "engine_checks_total": 59,
+    "runtime_verified": false,
+    "verifier": "tools/renegade/verify_trainer_ai.py"
   }
 }

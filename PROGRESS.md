@@ -3567,3 +3567,11 @@ Der Test nutzt künstliche Attacke und erhöhte Testwerte. Andere Typkombination
 Dazzling Gleam zeigte gegen Ho-Oh in beiden ROMs „It's not very effective…“. Gegen Dialga war Bild 16.000 ebenfalls identisch. Zusammen mit Giratina sind **3/3 ausgewählte Typbegegnungen (100 %)** geprüft. Die statischen Tabellen ergeben ½× gegen Ho-Oh, 1× gegen Dialga und 2× gegen Giratina.
 
 Der Dialga-Test zeigt den gleichen Bildstand nach dem Treffer. Für den neutralen Faktor erscheint keine eigene Meldung. Die vollständige Typmatrix und exakte Schadenswerte wurden im Emulator nicht geprüft. Die Spiel-ROM blieb unverändert. Eine Gesamtquote ist weiterhin nicht belegt.
+
+## Korrektur des Trainer-KI-Vergleichs
+
+Der bisherige Engine-Prüfer las zwei vermeintliche Trainer-KI-Routinen aus Overlay 18. Die Symbole gehören laut Link-Map zu Overlay 14. Der Prüfer nutzt jetzt das richtige Overlay und kontrolliert die Symbolzugehörigkeit. Die alten beiden Nachweise sind dadurch ersetzt.
+
+Der neue Vergleich bestätigt **136/136 Routinen (100 %)** nach Normalisierung relativer Aufrufe und Prüfung verschobener Overlay-Zeiger. Das KI-Skript stimmt auf **42.428/42.428 Byte** exakt überein. Vier Tabellen stimmen bytegenau oder bei verschobenen Funktionszeigern nach Zuordnung überein. Die 791 Aufrufstellen ergeben 62 widerspruchsfreie Zielpaare. Externe Zielroutinen wurden hier nicht vollständig geprüft.
+
+Der korrigierte Engine-Prüfer besteht **59/59 Kontrollen**. Der ROM-Code blieb unverändert. Kampfverläufe und die gesamte Rekonstruktion sind damit nicht vollständig bestätigt.

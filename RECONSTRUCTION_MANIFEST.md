@@ -2379,3 +2379,7 @@ Die drei betroffenen Archive werden beim Packen mit den GMIF-Längen der Referen
 Dazzling Gleam gegen Giratina zeigte im Emulator in beiden ROMs dieselbe Überlegenheitsmeldung. Der Test umfasst eine Typkombination. Siehe `make_fairy_matchup_fixture.py` und VALIDATION_REPORT.md.
 
 Die ergänzenden Emulatorproben gegen Ho-Oh und Dialga decken Widerstand und neutrale Typwirkung ab. Der Vergleich nutzt vorbereitete Testteams. Details stehen in VALIDATION_REPORT.md.
+
+## Trainer-KI und Overlay-Zuordnung
+
+Die Trainer-KI liegt in Overlay 14. Die früheren zwei Prüfungen aus Overlay 18 wurden korrigiert. Der vollständige native KI-Skriptbereich und die 136 mit Größenangabe erfassten Routinen wurden abgeglichen. Der Prüfer dokumentiert die Normalisierung und die Grenzen der Aufrufprüfung in VALIDATION_REPORT.md.

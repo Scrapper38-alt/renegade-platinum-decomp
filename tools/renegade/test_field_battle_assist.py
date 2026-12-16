@@ -36,11 +36,17 @@ class FieldBattleAssistTests(unittest.TestCase):
         self.assertIsNotNone(assist.update(None))
         self.assertTrue(assist.active)
 
+    @patch("field_battle_assist.screen_color", return_value=(195, 195, 195))
+    def test_gym_battle_detected(self, _color):
+        assist = FieldBattleAssist()
+        self.assertIsNotNone(assist.update(None))
+        self.assertTrue(assist.active)
+
     @patch("field_battle_assist.screen_color", return_value=(130, 219, 130))
     def test_stalled_battle_fails(self, _color):
         assist = FieldBattleAssist()
         assist.active = True
-        assist.frames = 12000
+        assist.frames = 30000
         with self.assertRaises(RuntimeError):
             assist.update(None)
 

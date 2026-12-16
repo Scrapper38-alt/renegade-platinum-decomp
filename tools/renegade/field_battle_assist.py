@@ -13,7 +13,7 @@ class FieldBattleAssist:
         """Return button overrides during battle, or None for field control."""
         color = screen_color(video, 0, 192)
         if not self.active:
-            if color not in ((130, 219, 130), (81, 81, 121)):
+            if color not in ((130, 219, 130), (81, 81, 121), (195, 195, 195)):
                 return None
             self.active = True
             self.frames = self.field_frames = 0
@@ -25,6 +25,6 @@ class FieldBattleAssist:
         else:
             self.field_frames = 0
         self.frames += 1
-        if self.frames > 12000:
+        if self.frames > 30000:
             raise RuntimeError("Trainer battle did not return to the field")
         return ["A"] if self.frames % 20 < 5 else []

@@ -1,6 +1,17 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_roark_story_runtime": {
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "matching_save_categories": 10,
+    "save_categories": 10,
+    "full_saves_identical": true,
+    "save_sha256": "053486917e82f902ddaee2f61f47bc43ae7e3b5578b335a3844054f461a4c703",
+    "badge": true,
+    "tm76_quantity": 99,
+    "scope": "Mine return and gym entry tested separately. Gym approach and Roark battle used a prepared healed Turtwig with legal Razor Leaf at the entrance.",
+    "tool": "tools/renegade/verify_roark_story_saves.py"
+  },
   "latest_oreburgh_mine_runtime": {
     "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
     "event_checks_per_rom": 12,

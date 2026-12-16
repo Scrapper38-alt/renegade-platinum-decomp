@@ -337,7 +337,7 @@ def main():
         state["frame"] = frame
         override = controller.update(state["video"]) if controller else None
         if field_control:
-            battle_override = battle_assist.update(state["video"]) if battle_assist else None
+            battle_override = battle_assist.update(state["video"]) if battle_assist and frame >= args.field_path_start else None
             override = battle_override if battle_override is not None else field_control.update(frame)
         state["override_buttons"] = override
         if move_control:

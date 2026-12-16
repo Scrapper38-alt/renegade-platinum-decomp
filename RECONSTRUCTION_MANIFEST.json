@@ -11528,6 +11528,13 @@
     "tool": "tools/renegade/check_standalone_build.py",
     "scope": "Declared Ninja inputs checked by path and ROM/patch headers. Two unchanged upstream download data files are identified by SHA-256. Undeclared tool reads are not monitored."
   },
+  "latest_veilstone_reference_control": {
+    "matching_video_samples": 2,
+    "video_samples": 4,
+    "different_frames": [10000, 16000],
+    "different_pixels": [931, 691],
+    "scope": "Two runs of the same reference ROM with identical fixture and inputs. Cause of visual variation remains unknown; build equivalence is not established by this control."
+  },
   "latest_editable_player_graphics": {
     "exact_generated_resources": 3,
     "total_resources": 3,

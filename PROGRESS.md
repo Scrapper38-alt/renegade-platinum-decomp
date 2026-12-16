@@ -1,3 +1,11 @@
+## Kontrolllauf der Schleiede-Szene (2026-12-16)
+
+Bei identischer Referenz-ROM, Eingabe und Speicherdatei waren **2/4**
+Bildstichproben exakt gleich. Die beiden übrigen Stichproben wichen im oberen
+rechten Bildbereich um 931 beziehungsweise 691 Pixel ab. Dies zeigt eine
+Bildvariation innerhalb der Referenzläufe. Die Ursache bleibt offen.
+Die Spiel-ROM ist unverändert. Eine globale Spielquote ist nicht belegt.
+
 ## Bildunterschiede der Schleiede-Szene (2026-12-16)
 
 Die beiden abweichenden Bildstichproben wurden pixelweise verglichen. Bei Frame 23.000 unterscheiden sich 784/98.304 Pixel (0,80 %), bei Frame 28.000 sind es 860/98.304 (0,87 %). Die Unterschiede liegen jeweils im oberen rechten Bildbereich beim Antennenmodell und seiner Umgebung. 268 beziehungsweise 322 Pixel haben eine Kanalabweichung über 4.

@@ -1,3 +1,13 @@
+## Kontrolllauf der Schleiede-Szene (2026-12-16)
+
+Ein zweiter Lauf derselben Referenz-ROM mit identischem Spielstand und
+Eingaben wich bei Frame 10.000 und 16.000 vom ersten Referenzlauf ab.
+Bei Frame 23.000 und 28.000 waren beide Referenzläufe identisch. Die
+Abweichungen betreffen auch im Kontrolllauf den oberen rechten Bildbereich.
+Damit sind einzelne Bildabweichungen bei diesem Ablauf innerhalb derselben
+ROM reproduziert. Die Ursache ist ungeklärt. Der Kontrolllauf belegt keine
+vollständige Bildgleichheit des Builds. Die ROM wurde nicht verändert.
+
 ## Bildunterschiede der Schleiede-Szene (2026-12-16)
 
 Die beiden abweichenden Bildstichproben wurden pixelweise verglichen. Bei Frame 23.000 unterscheiden sich 784/98.304 Pixel (0,80 %), bei Frame 28.000 sind es 860/98.304 (0,87 %). Die Unterschiede liegen jeweils im oberen rechten Bildbereich beim Antennenmodell und seiner Umgebung. 268 beziehungsweise 322 Pixel haben eine Kanalabweichung über 4.

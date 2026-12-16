@@ -2605,3 +2605,11 @@ Der Libretro-Runner kann bei einem ausdrücklich angeforderten Diagnoseversuch d
 Im erneuten Jubilife-Lauf wurde der Samen in beiden ROMs bei Frame 6627 gesetzt. **10/10 Spielstandkategorien (100 %)** stimmen überein. Beide vollständigen Spielstände sind bytegleich und haben SHA-256 `5686e7360fee10eb8d456c78922b93c4f10309bc6f5cc65d894f2b01a723d7cf`. Beide haben 24 KP und den Rundenwert 3. **8/8 Story- und Prüfsummenprüfungen** bestanden.
 
 Der Versuch belegt Gleichheit für diesen kontrollierten Kampf. Die natürliche Zufallsverteilung und alle weiteren Kämpfe bleiben gesondert zu prüfen. Die Spiel-ROM blieb unverändert. **8/8 Runner-Werkzeugtests** bestanden.
+
+## Kontrollierter Rivalenkampf auf Route 203 (2026-12-16)
+
+Mit demselben Kampfsamen bestanden beide ROMs **8/8 Ereignisprüfungen**. **10/10 Spielstandkategorien (100 %)** stimmen überein. Beide Kämpfe verwendeten `0x12345678`. Die Seed-Kontrolle griff in Frame 607 beziehungsweise 608.
+
+Die vollständigen Dateien unterscheiden sich in drei Bytes. Ein Byte liegt im gespeicherten Arbeitsbereich eines Kartenobjekts mit lokaler ID 12 und Bewegungstyp 3. Zwei Bytes gehören zur Prüfsumme des aktiven Normalblocks. Der Arbeitsbereich kann das Verhalten des Objekts beeinflussen. Die Bedeutung des einzelnen Bytes wurde noch nicht vollständig bestimmt.
+
+`compare_save_bytes.py BUILD.sav REFERENZ.sav` meldet Rohunterschiede einschließlich bekannter Kartenobjektbereiche. Der Route-203-Prüfer gibt diese Angaben ebenfalls aus und verlangt ohne `--event-only` weiterhin bytegleiche Dateien. Die ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.

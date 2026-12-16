@@ -1,6 +1,20 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_controlled_route203_rival": {
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "seed": "0x12345678",
+    "matching_save_categories": 10,
+    "save_categories": 10,
+    "full_saves_identical": false,
+    "different_bytes": 3,
+    "difference_regions": {
+      "map_object_work": 1,
+      "normal_block_checksum": 2
+    },
+    "scope": "Controlled Route 203 rival battle; object work byte remains different.",
+    "tool": "tools/renegade/compare_save_bytes.py"
+  },
   "latest_controlled_galactic_battle": {
     "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
     "seed": "0x12345678",

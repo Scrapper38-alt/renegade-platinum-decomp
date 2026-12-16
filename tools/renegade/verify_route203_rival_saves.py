@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from check_save_blocks import inspect_blocks
+from compare_save_bytes import describe as describe_raw_differences
 from compare_save_contents import inspect_contents
 
 # US Platinum generated constants for this reconstruction.
@@ -63,7 +64,8 @@ def main():
         ]
     print(json.dumps({"checks": checks, "valid_checksums": crc,
                       "matching_categories": matching, "total_categories": len(built),
-                      "differences": differences, "byte_identical": raw[1] == raw[2]}, indent=2))
+                      "differences": differences, "byte_identical": raw[1] == raw[2],
+                      "raw_differences": describe_raw_differences(raw[1], raw[2])}, indent=2))
     if not all(crc) or not all(all(c.values()) for c in checks.values()):
         raise SystemExit(1)
     if not args.event_only and (len(matching) != len(built) or raw[1] != raw[2]):

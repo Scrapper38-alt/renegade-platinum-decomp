@@ -1,3 +1,13 @@
+## Paket vom Labor aus erspielt (2026-12-16)
+
+Der Build lief vom gespeicherten Laborabschnitt zurück nach Zweiblattdorf.
+Das Gespräch mit der Mutter vergab das Paket. **5/5 Prüfungen (100 %)**
+bestätigen Paketflag, Paket im Beutel, Pokédex, unveränderten Routenzustand und
+gültige Prüfsummen. Es gab keine RAM-Schreibzugriffe. Der Ablauf wurde mit
+`replay_sandgem_parcel.py` erneut erfolgreich ausgeführt. Er beginnt mit einem
+Labor-Spielstand. Der Rückweg zu Route 202 und derselbe Ablauf in der Referenz
+bleiben offen. Die Spiel-ROM blieb unverändert. Eine globale Quote ist unbelegt.
+
 ## Typenmultiplikator im kompilierten Kampfcode (2026-12-16)
 
 **5.832/5.832 Kombinationen (100 %)** stimmen in beiden ROMs mit der

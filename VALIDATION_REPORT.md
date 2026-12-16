@@ -3362,6 +3362,16 @@ from RGB555 0x77bd to 0x00bd. The full ROM build and `make check` passed.
 The ROM SHA-1 remains `5634ae9a503dd593e70f9e4a2f0727975f522ecb`.
 
 
+## Sandgem parcel replay
+
+The build replay returned from the saved laboratory scene to the player's
+house and received the parcel through dialogue. All five save checks passed,
+including the parcel item and block checksums. No RAM writes were used.
+`replay_sandgem_parcel.py CORE ROM LAB_SAVE OUTPUT_SAVE` reproduces this route
+with the documented melonDS settings and build-specific field pointer. The
+starting save is required. The return to Route 202 and the reference replay
+remain unverified. The ROM was unchanged.
+
 ## Type multiplier execution
 
 `verify_type_multiplier_execution.py` executes the compiled multiplier in both

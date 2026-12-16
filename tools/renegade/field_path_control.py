@@ -55,7 +55,7 @@ class FieldPathControl:
                 self.index = i
                 break
         if pos != self.path[self.index]:
-            raise ValueError(f"Spieler außerhalb des Pfads bei {pos}, Schritt {self.index}")
+            raise ValueError(f"Spieler außerhalb des Pfads bei {pos}, Schritt {self.index}, Frame {frame}")
         if self.index == len(self.path) - 1:
             return []
         if self.stalled > 5000:

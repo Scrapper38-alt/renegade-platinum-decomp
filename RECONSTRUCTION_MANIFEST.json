@@ -1,4 +1,5 @@
 {
+  "latest_sandgem_parcel_replay": {"checks_passed": 5, "checks_total": 5, "ram_writes": 0, "tool": "tools/renegade/replay_sandgem_parcel.py", "scope": "Build replay from saved laboratory scene to parcel receipt and in-game save. Reference replay and return to Route 202 remain unverified."},
   "latest_type_multiplier_execution": {"matching_cases": 5832, "total_cases": 5832, "tool": "tools/renegade/verify_type_multiplier_execution.py", "scope": "Compiled multiplier for all 18 attacking and dual defending types in both ROMs. Signed division modeled."},
   "latest_trainer_graphics_audit": {"matching_members": 525, "total_members": 525, "tool": "tools/renegade/verify_trainer_graphics.py", "scope": "Byte comparison of all trainer graphics archive members. ROM unchanged."},
   "latest_build_helper": {"build_steps": 14018, "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb", "tool": "tools/renegade/build_reconstruction.sh", "scope": "Fresh local QEMU build with provisioned dependencies. ROM unchanged."},

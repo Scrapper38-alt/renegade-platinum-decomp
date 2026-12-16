@@ -3810,23 +3810,23 @@
       "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
       "counts": {
         "61": {
-          "matched_functions": 65,
-          "matched_bytes": 3724,
-          "relocated_calls": 106,
-          "unresolved_functions": 78,
+          "matched_functions": 69,
+          "matched_bytes": 4560,
+          "relocated_calls": 115,
+          "unresolved_functions": 74,
           "excluded_functions": 3
         },
         "66": {
-          "unresolved_functions": 235,
-          "matched_functions": 306,
-          "matched_bytes": 12700,
-          "relocated_calls": 171
+          "unresolved_functions": 132,
+          "matched_functions": 409,
+          "matched_bytes": 16948,
+          "relocated_calls": 228
         },
         "97": {
-          "unresolved_functions": 123,
-          "matched_functions": 114,
-          "matched_bytes": 5252,
-          "relocated_calls": 42
+          "unresolved_functions": 90,
+          "matched_functions": 147,
+          "matched_bytes": 6392,
+          "relocated_calls": 57
         }
       },
       "scope": "Named text symbols only, original addresses inferred from names. Unnamed data and runtime semantics unverified.",

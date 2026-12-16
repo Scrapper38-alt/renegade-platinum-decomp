@@ -1,10 +1,21 @@
 import struct
 import unittest
 
-from audit_named_overlay_functions import compare_function, named_functions
+from audit_named_overlay_functions import compare_function, literal_relocations, named_functions
 
 
 class NamedOverlayTests(unittest.TestCase):
+    def test_literal_requires_mapped_object_and_data_marker(self):
+        source = struct.pack("<HHI", 0x4800, 0x46c0, 0x1100)
+        target = struct.pack("<HHI", 0x4800, 0x46c0, 0x2100)
+        modes = ([0x1000, 0x1004], {0x1000: "t", 0x1004: "d"})
+        args = (0x1000, 0x2000, source, target, 0x1000, source, 0x2000, target)
+        words = literal_relocations(*args, [(0x1100, 0x2100, 4)], modes)
+        self.assertEqual(words, {4: (0x1100, 0x2100)})
+        self.assertTrue(compare_function(source, target, 0x1000, 0x2000, {}, words)[0])
+        self.assertEqual(literal_relocations(*args, [], modes), {})
+        self.assertFalse(compare_function(source, target, 0x1000, 0x2000, {})[0])
+
     def test_relocated_call_requires_mapped_destination(self):
         source = struct.pack("<HH", 0xf000, 0xf806)
         target = struct.pack("<HH", 0xf000, 0xf80e)

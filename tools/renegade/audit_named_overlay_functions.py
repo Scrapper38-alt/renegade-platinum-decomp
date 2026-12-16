@@ -8,16 +8,85 @@ destinations. This is a byte comparison with relocation checks, not a proof
 of runtime equivalence.
 """
 import argparse
+from bisect import bisect_right
 from collections import Counter
 import json
 from pathlib import Path
 import re
+import struct
 
 from audit_engine_patches import read_overlays
 from audit_overlay_relocations import thumb_call
 from audit_symbol_relocations import symbols
 
 GROUPS = {61: "overlay61", 66: "overlay66", 97: "main_menu"}
+
+
+def mapping_modes(path):
+    """Read the linker's ARM, Thumb and data markers, including zero-size symbols."""
+    groups = {}
+    group = None
+    for line in path.read_text().splitlines():
+        heading = re.fullmatch(r"# \.([\w.]+)", line)
+        if heading:
+            group = heading[1]
+        marker = re.match(r"  ([0-9A-Fa-f]{8}) 00000000 \.text\s+\$([atd])(?:\s|$)", line)
+        if marker and group in GROUPS.values():
+            groups.setdefault(group, {})[int(marker[1], 16)] = marker[2]
+    return {group: (sorted(points), points) for group, points in groups.items()}
+
+
+def mode_at(modes, address):
+    addresses, points = modes
+    index = bisect_right(addresses, address) - 1
+    return points[addresses[index]] if index >= 0 else None
+
+
+def named_objects(entries, ident, target_base, target_size):
+    pattern = re.compile(rf"(?:Unk_)?ov{ident}_([0-9A-Fa-f]{{8}})$")
+    result = []
+    for address, size, _, name, _ in entries:
+        match = pattern.fullmatch(name)
+        if match:
+            original = int(match[1], 16)
+            if target_base <= original < target_base + target_size:
+                result.append((address, original, size))
+    return result
+
+
+def mapped_word(source, target, objects):
+    if source == target:
+        return True
+    for address, original, size in objects:
+        if address <= source < address + size and target - original == source - address:
+            return True
+    return False
+
+
+def literal_relocations(source_address, target_address, source, target, overlay_base,
+                        overlay_data, target_base, target_data, objects, modes):
+    """Identify corresponding literal words referenced by Thumb PC-relative loads."""
+    words = {}
+    for offset in range(0, len(source) - 1, 2):
+        if mode_at(modes, source_address + offset) != "t":
+            continue
+        x = struct.unpack_from("<H", source, offset)[0]
+        y = struct.unpack_from("<H", target, offset)[0]
+        if x != y or x & 0xf800 != 0x4800:
+            continue
+        a = ((source_address + offset + 4) & ~3) + (x & 255) * 4
+        b = ((target_address + offset + 4) & ~3) + (y & 255) * 4
+        i, j = a - overlay_base, b - target_base
+        if (i < 0 or j < 0 or i + 4 > len(overlay_data) or j + 4 > len(target_data)
+                or mode_at(modes, a) != "d"):
+            continue
+        left = struct.unpack_from("<I", overlay_data, i)[0]
+        right = struct.unpack_from("<I", target_data, j)[0]
+        if mapped_word(left, right, objects):
+            relative = a - source_address
+            if relative == b - target_address and 0 <= relative <= len(source) - 4:
+                words[relative] = (left, right)
+    return words
 
 
 def named_functions(entries, ident, target_base, target_size):
@@ -32,12 +101,15 @@ def named_functions(entries, ident, target_base, target_size):
     return sorted(result, key=lambda row: row[1])
 
 
-def compare_function(source, target, source_address, target_address, destinations):
+def compare_function(source, target, source_address, target_address, destinations, literals=None):
     if len(source) != len(target):
         return False, 0
     calls = 0
     offset = 0
     while offset < len(source):
+        if literals and offset in literals:
+            offset += 4
+            continue
         a = thumb_call(source, offset, source_address)
         b = thumb_call(target, offset, target_address)
         if a is not None or b is not None:
@@ -58,13 +130,15 @@ def compare_function(source, target, source_address, target_address, destination
     return True, calls
 
 
-def audit(build, target, groups):
+def audit(build, target, groups, modes=None):
     report = {}
     for ident, group in GROUPS.items():
         base, _, _, data = build[ident]
         target_base, _, _, target_data = target[ident]
         functions = named_functions(groups[group], ident, target_base, len(target_data))
         destinations = {address: original for address, original, _, _ in functions}
+        objects = named_objects(groups[group] + groups.get(group + ".bss", []),
+                                ident, target_base, len(target_data) + 0x10000)
         counts = Counter()
         unresolved = []
         for i, (address, original, size, name) in enumerate(functions):
@@ -75,7 +149,11 @@ def audit(build, target, groups):
                 counts["excluded_functions"] += 1
                 continue
             left, right = data[a:a + size], target_data[b:b + size]
-            ok, calls = compare_function(left, right, address, original, destinations)
+            literals = None
+            if modes and group in modes:
+                literals = literal_relocations(address, original, left, right, base, data,
+                                               target_base, target_data, objects, modes[group])
+            ok, calls = compare_function(left, right, address, original, destinations, literals)
             if ok:
                 counts["matched_functions"] += 1
                 counts["matched_bytes"] += size
@@ -93,7 +171,8 @@ def main():
     parser.add_argument("target", type=Path)
     parser.add_argument("map", type=Path)
     args = parser.parse_args()
-    print(json.dumps(audit(read_overlays(args.build), read_overlays(args.target), symbols(args.map)), indent=2))
+    print(json.dumps(audit(read_overlays(args.build), read_overlays(args.target),
+                           symbols(args.map), mapping_modes(args.map)), indent=2))
 
 
 if __name__ == "__main__":

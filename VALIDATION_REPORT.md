@@ -2830,3 +2830,9 @@ Der Vergleich umfasst die 54 Aufrufstellen der fünf Routinen und prüft wiederh
 Ein frischer lokaler Clone von `5729bca4d` wurde mit bereitgestelltem Metroskrew-SDK, lokalen Meson-Subprojekten, QEMU und Fedora-Host-Toolchain gebaut. Nach Korrektur des Host-Sysroots und des Bison-Datenpfads liefen alle 8.094 verbleibenden Ninja-Schritte erfolgreich. Der direkte Bytevergleich mit dem bisherigen Build ergibt Gleichheit. SHA-1 `6d42e4f7c67bbefc4b364e22d0142fe16113211c`.
 
 Die Eingabeabhängigkeiten wurden lokal bereitgestellt. Ein frischer Clone allein enthält sie nicht. Die zusätzlichen Host-Umgebungsvariablen stehen jetzt in der README. Die Referenz-ROM wurde beim Build nicht angewendet. Vollständige Spielgleichheit bleibt ungeprüft.
+
+## Spielstände in beide Richtungen geladen (2026-12-16)
+
+Ein vom Referenz-ROM gespeicherter Stand wurde im Build geladen und erneut gespeichert. Der umgekehrte Weg bestand ebenfalls. Mit einem vorbereiteten Pokémon in PC-Fach 18, Platz 30 stimmen **9/9 ausgelesene Kategorien je Richtung (100 %)** mit dem jeweiligen Eingang überein. Beide aktiven Normal- und PC-Blöcke haben gültige Prüfsummen. Die Speicherzähler bestätigen das erneute Speichern.
+
+Die Eingaben stehen in `tools/renegade/cross_save_inputs.json`. `verify_cross_save.py ZIEL_QUELLE BUILD_ERGEBNIS BUILD_QUELLE ZIEL_ERGEBNIS --require-box` vergleicht die Kategorien. Die Ausgangsstände stammen aus dem Jubilife-Test und enthalten eine künstlich ergänzte PC-Kopie. Weitere Speicherformate, echte ältere Renegade-Spielstände und alle Einstellungen wurden hier nicht einzeln geprüft. Die Spiel-ROM blieb unverändert.

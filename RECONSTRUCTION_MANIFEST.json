@@ -2,6 +2,19 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "bidirectional_save_loading": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+      "emulator": "melonDS DS 1.4.0",
+      "directions_passed": 2,
+      "directions_total": 2,
+      "matching_categories_per_direction": 9,
+      "categories_total": 9,
+      "nonempty_pc_slot": "18:30",
+      "synthetic_box_fixture": true,
+      "normal_and_box_crc_valid": true,
+      "tool": "tools/renegade/verify_cross_save.py"
+    },
     "clean_current_build": {
       "source_commit": "5729bca4dc8c94ab2fdbb56463f45e4d6c0d7e00",
       "revision": 0,

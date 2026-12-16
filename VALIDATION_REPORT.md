@@ -3136,3 +3136,11 @@ Das abweichende Byte im Kartenobjekt mit lokaler ID 12 ist das niedrige Byte des
 Die Routine mit 272 Bytes stimmt nach Anpassung eines Tabellenzeigers mit der Referenz überein. Alle 17 Aufrufziele stimmen ebenfalls überein. Die Referenzroutine entspricht der sauberen Platinum-ROM und die fünf Tabelleneinträge einschließlich Abschlusswert stimmen überein. **4/4 Routineprüfungen (100 %)** bestanden. Die unterschiedliche Zählerstellung kann durch unterschiedliche Zufalls- oder Update-Zeitpunkte entstehen. Der konkrete Zeitpunkt ihrer Entstehung wurde nicht gemessen.
 
 `python3 tools/renegade/verify_npc_movement_timer.py SAUBERE_ROM REFERENZ_ROM BUILD_ROM BUILD_ELF` wiederholt den Vergleich. Der Build nach der Feldumbenennung ist mit SHA-1 `5634ae9a503dd593e70f9e4a2f0727975f522ecb` unverändert. Eine Gesamtquote für die Rekonstruktion ist weiterhin nicht belegt.
+
+## Externe Aufrufziele der Overlays 61, 66 und 97 (2026-12-16)
+
+Der Symbolvergleich prüft nun auch verschobene ARM9-Aufrufziele anhand der vollständigen Bytes des benannten Build-Symbols am beobachteten Ziel. Mehrdeutige Symbole und abweichende Bytes werden abgelehnt. Der Bericht listet die verwendeten Zuordnungen einzeln auf.
+
+Damit stimmen **753/924 benannte Symbole (81,49 %)** nach den geprüften Relokationen überein. 168 bleiben ungeklärt, drei sind ausgeschlossen. Zuvor waren es 649. Der Lauf weist 53 externe ARM9-Zielpaare mit bytegleichen Symbolinhalten aus. Beispielsweise stimmen die 188 Bytes von `MI_CpuFill8` überein. Die Zuordnung setzt die im Build ermittelte Symbolgröße voraus. Sie beweist keine vollständige Laufzeitgleichheit der aufgerufenen Funktionen.
+
+Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist weiterhin nicht belegt.

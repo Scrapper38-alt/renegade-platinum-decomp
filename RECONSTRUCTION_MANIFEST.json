@@ -1,6 +1,15 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_named_overlay_audit": {
+    "matched_named_symbols": 753,
+    "total_named_symbols": 924,
+    "unresolved": 168,
+    "excluded": 3,
+    "arm9_callee_pairs": 53,
+    "scope": "Named symbols in overlays 61, 66 and 97, with full-byte ARM9 callee comparisons.",
+    "tool": "tools/renegade/audit_named_overlay_functions.py"
+  },
   "latest_npc_movement_timer": {
     "routine": "sub_02064690",
     "routine_bytes": 272,

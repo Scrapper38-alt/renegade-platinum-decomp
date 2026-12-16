@@ -18,6 +18,7 @@ import struct
 from audit_engine_patches import read_overlays
 from audit_overlay_relocations import thumb_call
 from audit_symbol_relocations import symbols
+from verify_engine_reconstruction import arm9_image
 
 GROUPS = {61: "overlay61", 66: "overlay66", 97: "main_menu"}
 
@@ -120,7 +121,8 @@ def arm_branch(word, address):
     return address + 8 + displacement
 
 
-def compare_function(source, target, source_address, target_address, destinations, literals=None, modes=None):
+def compare_function(source, target, source_address, target_address, destinations, literals=None, modes=None,
+                     external_match=None):
     if len(source) != len(target):
         return False, 0
     calls = 0
@@ -141,7 +143,8 @@ def compare_function(source, target, source_address, target_address, destination
                     return False, calls
                 internal = (source_address <= a < source_address + len(source)
                             and b - target_address == a - source_address)
-                if a != b and destinations.get(a) != b and not internal:
+                if (a != b and destinations.get(a) != b and not internal
+                        and not (external_match and external_match(a, b))):
                     return False, calls
                 calls += x != y
             elif x != y:
@@ -161,7 +164,8 @@ def compare_function(source, target, source_address, target_address, destination
                 return False, calls
             internal = (source_address <= a < source_address + len(source)
                         and b - target_address == a - source_address)
-            if a != b and destinations.get(a) != b and not internal:
+            if (a != b and destinations.get(a) != b and not internal
+                    and not (external_match and external_match(a, b))):
                 return False, calls
             calls += source[offset:offset + 4] != target[offset:offset + 4]
             offset += 4
@@ -173,7 +177,38 @@ def compare_function(source, target, source_address, target_address, destination
     return True, calls
 
 
-def audit(build, target, groups, modes=None):
+def external_arm9_match(build_image, target_image, main_symbols):
+    """Check a relocated call against the complete named build callee."""
+    build_base, build_data = build_image
+    target_base, target_data = target_image
+    functions = {}
+    for address, size, section, name, _ in main_symbols:
+        if section == ".text" and 4 <= size <= 4096:
+            functions.setdefault(address, []).append((size, name))
+    cache = {}
+    evidence = {}
+
+    def matches(source, target):
+        key = source, target
+        if key not in cache:
+            candidates = functions.get(source, [])
+            result = False
+            if len(candidates) == 1:
+                size, name = candidates[0]
+                a, b = source - build_base, target - target_base
+                result = (0 <= a <= len(build_data) - size
+                          and 0 <= b <= len(target_data) - size
+                          and build_data[a:a + size] == target_data[b:b + size])
+                if result:
+                    evidence[key] = {"name": name, "bytes": size,
+                                     "build": hex(source), "target": hex(target)}
+            cache[key] = result
+        return cache[key]
+
+    return matches, evidence
+
+
+def audit(build, target, groups, modes=None, external_match=None):
     report = {}
     for ident, group in GROUPS.items():
         base, _, _, data = build[ident]
@@ -197,7 +232,7 @@ def audit(build, target, groups, modes=None):
                 literals = literal_relocations(address, original, left, right, base, data,
                                                target_base, target_data, objects, modes[group])
             ok, calls = compare_function(left, right, address, original, destinations, literals,
-                                         modes.get(group) if modes else None)
+                                         modes.get(group) if modes else None, external_match)
             if ok:
                 counts["matched_functions"] += 1
                 counts["matched_bytes"] += size
@@ -215,8 +250,12 @@ def main():
     parser.add_argument("target", type=Path)
     parser.add_argument("map", type=Path)
     args = parser.parse_args()
-    print(json.dumps(audit(read_overlays(args.build), read_overlays(args.target),
-                           symbols(args.map), mapping_modes(args.map)), indent=2))
+    groups = symbols(args.map)
+    match, evidence = external_arm9_match(arm9_image(args.build), arm9_image(args.target), groups["main"])
+    report = audit(read_overlays(args.build), read_overlays(args.target),
+                   groups, mapping_modes(args.map), match)
+    report["arm9_callee_evidence"] = list(evidence.values())
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":

@@ -3232,3 +3232,11 @@ communication and rendering were not executed.
 Both ROMs wrote the same two level bounds for all 23 selectable entries.
 The inverse lookup returned the original index in every case. Adjacent bytes
 were unchanged. Cancel and invalid-index assertion paths were not executed.
+
+## Oreburgh Gate Mewtwo capture
+
+Both ROMs captured level 70 Mewtwo using a prepared save and identical
+scripted inputs. All six event checks passed per ROM and both saves have
+valid checksums. Eight of ten decoded categories matched. Mewtwo's
+personality and HP differ. Natural access and the no-invitation branch were
+not tested.

@@ -4067,3 +4067,16 @@ unverändert. Abbruch und ungültige Indizes sind nicht ausgeführt.
 
 `verify_gts_level_selection.py BUILD REFERENZ LINKMAP` wiederholt den Test.
 Die ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.
+
+## Mewtwo im Erzweg-Tor
+
+Beide ROMs fingen Mewtwo auf Level 70 aus einem vorbereiteten Stand.
+**6/6 Ereignisprüfungen (100 %)** bestanden je ROM. Mewtwo ist im Team und
+Pokédex, das Portal ist verborgen, das temporäre Flag gelöscht, die Einladung
+erhalten und der Meisterball verbraucht. Acht von zehn Spielstandkategorien
+sind direkt gleich. Mewtwos Persönlichkeit und KP unterscheiden sich.
+
+`make_mewtwo_test_fixture.py QUELLE SPIELSTAND EINGABEN` erzeugt die
+Testdaten. `verify_mewtwo_saves.py BUILD_SAV REFERENZ_SAV` prüft die Ergebnisse.
+Der natürliche Zugang zur Einladung und der Dialog ohne Einladung bleiben
+ungeprüft. Die ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.

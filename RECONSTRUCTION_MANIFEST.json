@@ -11494,5 +11494,14 @@
     "round_trip_cases": 23,
     "tool": "tools/renegade/verify_gts_level_selection.py",
     "scope": "Valid selectable entries in both GTS menus, output bytes and inverse lookup. Cancel and invalid-index assertion paths excluded."
+  },
+  "latest_mewtwo_capture": {
+    "checks_passed_each": 6,
+    "checks_total_each": 6,
+    "matching_save_categories": 8,
+    "total_save_categories": 10,
+    "level": 70,
+    "tool": "tools/renegade/verify_mewtwo_saves.py",
+    "scope": "Prepared Oreburgh Gate encounter and capture in both ROMs. Personality and HP differ; natural access and no-invitation branch not tested."
   }
 }

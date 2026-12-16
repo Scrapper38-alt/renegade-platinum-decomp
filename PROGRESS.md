@@ -3616,3 +3616,9 @@ Der Quellstand wurde vollständig neu gebaut. ROM-SHA-1 `463578f3ae2b18ec9ef6674
 Der Nitroarc-Packer kann für ausgewählte Archive nicht referenzierte Endbytes hinter dem letzten BTAF-Member entfernen und die GMIF- sowie NARC-Längen aktualisieren. Die Option wird nur für `land_data.narc` und `pl_msg.narc` aktiviert. Der Datenprozessor macht dasselbe nur für `map_matrix.narc`. Die Nutzdaten der betroffenen Archive endeten bereits vor dem abgeschnittenen Auffüllbereich.
 
 Alle drei erzeugten Dateien stimmen bytegenau mit der Referenz überein. Zusammen mit den vier FNTB-Korrekturen sind nun **7/13 (53,85 %) der vorherigen Rohdifferenzen** behoben. Der neue Vollbuild hat SHA-1 `1771392879db52f58d545a7136b35d716d0dfe94`. Der ROM-Audit bestätigt **208/214 Roharchive (97,20 %)**, **53.301/53.301 identische NARC-Payloads**, identisches ARM7 und identische Nicht-NARC-Dateien. Sechs NARC-Container, ARM9 und 116/122 Overlays weichen weiter ab. Eine Gesamtquote für die Renegade-Rekonstruktion ist nicht belegt. Audit: `.toolchain/tmp/current-fullrom-audit-padding-trim.json`.
+
+## `area_build.narc`-Endauffüllung entfernt (2026-12-16)
+
+Das Alias-Archiv `area_build.narc` stammt aus `prop_model_sets.narc`. Für diesen einzelnen Archivbuild wird jetzt dieselbe Prüfung auf unreferenzierte Endbytes aktiviert. Die erzeugte Datei stimmt **1/1 bytegenau** mit der Referenz überein.
+
+Der neue Voll-ROM-Audit hat SHA-1 `e5d71f9d3927af8ea93b9459d02e4a11336a5348`. Damit sind **8/13 (61,54 %) der vorherigen Rohdifferenzen** behoben und **209/214 Archive (97,66 %)** roh bytegleich. Alle 53.301 NARC-Payloads, ARM7, Dateipfade und Nicht-NARC-Dateien stimmen weiterhin überein. Fünf NARC-Container, ARM9 und 116/122 Overlays weichen noch ab. Eine Gesamtquote für die Renegade-Rekonstruktion ist nicht belegt. Audit: `.toolchain/tmp/current-fullrom-audit-area-build-trim.json`.

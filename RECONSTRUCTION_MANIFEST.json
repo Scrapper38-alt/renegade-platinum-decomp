@@ -10890,12 +10890,12 @@
   },
   "latest_full_rom_audit_current_build": {
     "date": "2026-12-16",
-    "build_sha1": "1771392879db52f58d545a7136b35d716d0dfe94",
+    "build_sha1": "e5d71f9d3927af8ea93b9459d02e4a11336a5348",
     "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "common_archives": 214,
-    "raw_equal_archives": 208,
-    "raw_different_archives": 6,
-    "previous_raw_different_archives_repaired": 7,
+    "raw_equal_archives": 209,
+    "raw_different_archives": 5,
+    "previous_raw_different_archives_repaired": 8,
     "previous_raw_different_archives_total": 13,
     "valid_narc_members_matched": 53301,
     "valid_narc_members_total": 53301,
@@ -10910,14 +10910,14 @@
     "overlays_total": 122,
     "rom_byte_identical_to_target": false,
     "overall_completion_percent": null,
-    "audit": ".toolchain/tmp/current-fullrom-audit-padding-trim.json",
-    "scope": "NARC payloads and filesystem paths. 208/214 raw archives are exact; ARM9 and 116/122 overlays still differ."
+    "audit": ".toolchain/tmp/current-fullrom-audit-area-build-trim.json",
+    "scope": "NARC payloads and filesystem paths. 209/214 raw archives are exact; ARM9 and 116/122 overlays still differ."
   },
   "latest_staged_archive_header_repair": {
     "date": "2026-12-16",
     "archives_checked": 4,
-    "archives_raw_equal": 7,
-    "previous_raw_different_archives_repaired": 7,
+    "archives_raw_equal": 8,
+    "previous_raw_different_archives_repaired": 8,
     "previous_raw_different_archives_total": 13,
     "archives": [
       "poketool/trainer/trdata.narc",
@@ -10926,7 +10926,8 @@
       "application/zukanlist/zkn_data/zukan_enc_platinum.narc",
       "fielddata/mapmatrix/map_matrix.narc",
       "fielddata/land_data/land_data.narc",
-      "msgdata/pl_msg.narc"
+      "msgdata/pl_msg.narc",
+      "fielddata/areadata/area_build_model/area_build.narc"
     ],
     "full_rom_rebuilt_after_change": true,
     "overall_completion_percent": null

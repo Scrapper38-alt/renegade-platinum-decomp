@@ -93,6 +93,7 @@ prop_model_set_narc = custom_target('prop_model_sets.narc',
     command: [
         nitroarc_exe,
         '--create',
+        '--trim-final-padding',
         '--index',
         '--files-from', files('prop_model_sets.order'),
         '--file', '@OUTPUT0@',

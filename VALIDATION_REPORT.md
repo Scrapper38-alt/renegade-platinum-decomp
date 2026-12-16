@@ -2918,3 +2918,7 @@ Der Vollbuild wurde abgeschlossen: ROM-SHA-1 `463578f3ae2b18ec9ef6674201c61e871f
 `map_matrix.narc`, `land_data.narc` und `pl_msg.narc` stimmen nach dem gezielten Entfernen unreferenzierter Bytes am Ende des GMIF-Abschnitts jeweils bytegenau mit der Referenz überein (**3/3**). Die Nitroarc-Option prüft BTAF/FIMG-Strukturen und kürzt ausschließlich hinter dem größten Member-Endoffset. Der Datenprozessor schaltet die gleiche Regel nur für `map_matrix.narc` ein.
 
 Der Vollbuild gelang mit SHA-1 `1771392879db52f58d545a7136b35d716d0dfe94`. Der Gesamt-Audit meldet **208/214 bytegleiche Roharchive**, 53.301/53.301 bytegleiche Nutzdaten, keine Pfad- oder Nicht-NARC-Abweichungen und identisches ARM7. Sechs Archive sowie ARM9 und 116/122 Overlays unterscheiden sich weiter. Audit: `.toolchain/tmp/current-fullrom-audit-padding-trim.json`. Es wurde kein Emulatorlauf ausgeführt; eine globale Umsetzungsquote ist nicht belegt.
+
+## `area_build.narc`-Aliasarchiv
+
+Das in NitroFS als `area_build.narc` geführte Archiv stammt aus dem Buildziel `prop_model_sets.narc`. Der gezielte Trim entfernt zwei Bytes hinter dem letzten BTAF-Member. Das resultierende Archiv stimmt bytegenau mit der Referenz überein. Der Voll-ROM-Audit nach dieser Änderung meldet **209/214 Roharchive bytegleich**, 53.301/53.301 identische Payloads und weiterhin fünf rohe Containerdifferenzen. ARM9 und 116/122 Overlays unterscheiden sich. Build-SHA-1 `e5d71f9d3927af8ea93b9459d02e4a11336a5348`. Audit: `.toolchain/tmp/current-fullrom-audit-area-build-trim.json`.

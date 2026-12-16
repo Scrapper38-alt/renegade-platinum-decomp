@@ -2415,3 +2415,7 @@ Der neue Vollbuild hat SHA-1 `463578f3ae2b18ec9ef6674201c61e871f4da5e1`. Der Aud
 ## NARC-Endauffüllung
 
 Der Nitroarc-Packer und Datenprozessor entfernen bei den gezielt ausgewählten Archiven nur unreferenzierte Bytes hinter dem letzten FATB/BTAF-Member. `map_matrix.narc`, `land_data.narc` und `pl_msg.narc` sind nach der Änderung bytegenau zur Referenz. Im Gesamt-ROM-Audit stimmen **208/214 Roharchive** und **53.301/53.301 Nutzdaten** überein. Sechs NARC-Container und mehrere Codebereiche bleiben offen.
+
+## `area_build.narc`-Archivalias
+
+Der NitroFS-Eintrag `area_build.narc` wird aus `prop_model_sets.narc` bereitgestellt. Beim Packen werden zwei unreferenzierte Endbytes entfernt. Die Referenzdatei ist bytegenau. Der aktuelle Voll-ROM-Audit bestätigt **209/214 rohe NARC-Container** und **53.301/53.301 Payloads**. Fünf Archive und Codebereiche bleiben offen.

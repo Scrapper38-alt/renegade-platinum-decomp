@@ -3219,3 +3219,10 @@ byte-identical cartridge saves and 5/5 matching sampled frames. All 10
 decoded categories matched and both parties used eight PP. No seed injection
 occurred. This result covers one battle and does not establish natural
 unlock progression or equivalence for all battle outcomes.
+
+## GTS level lookup
+
+The Thumb interpreter compared both overlay 94 lookup routines against the
+matching table entries for all 20,402 combinations of levels 0–100 and the
+two menu modes. All matched. The 200 table bytes also match. Network
+communication and rendering were not executed.

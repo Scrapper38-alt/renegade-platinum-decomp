@@ -4045,3 +4045,15 @@ Kampfverläufe bleibt offen.
 verlangt zusätzlich vollständige Bytegleichheit. Der Test belegt diesen
 vorbereiteten Kampf, die natürliche Freischaltung bleibt ungeprüft.
 Die ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.
+
+## GTS-Levelabfrage ausgeführt
+
+Die Thumb-Routine in Overlay 94 wurde in beiden ROMs für alle Kombinationen
+von 0 bis 100 und beide Menüarten ausgeführt. **20.402/20.402 Fälle (100 %)** stimmen
+mit dem ersten passenden Tabelleneintrag überein. Beide Tabellen stimmen in
+200 Bytes direkt überein. Der letzte Menüeintrag zum Abbrechen wird wie im
+Spiel nicht durchsucht.
+
+`verify_gts_level_lookup.py BUILD REFERENZ LINKMAP` wiederholt den Vergleich.
+Drei Werkzeugtests bestanden. Netzwerk und Anzeige wurden dabei nicht
+ausgeführt. Die ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.

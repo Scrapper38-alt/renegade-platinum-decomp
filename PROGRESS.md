@@ -1,3 +1,12 @@
+## Erfahrung und Level (2026-12-16)
+
+Die kompilierte Levelberechnung wurde für **2.400/2.400 Grenzfälle (100 %)** mit
+beiden ROMs ausgeführt. Alle acht Wachstumstabellen stimmen überein. Geprüft
+wurden die Schwellen und ihre Nachbarwerte sowie die Grenzen des Zahlenbereichs.
+Die beiden aufgerufenen Routinen stimmen nach Aufrufadressprüfung überein.
+Ihre Ausführung wird im Test modelliert. Zwei Werkzeugtests bestanden.
+Die Spiel-ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.
+
 ## Initialisierung nach Geschlecht und Wesen (2026-12-16)
 
 **2/2 untersuchte Routinen (100 %)** haben jetzt sprechende Namen und Parameter.

@@ -1,3 +1,12 @@
+## Erfahrung und Level (2026-12-16)
+
+`verify_level_growth.py BUILD REFERENZ LINKMAP` führt den kompilierten
+Levelalgorithmus beider ROMs aus. **2.400/2.400 Fälle** stimmen mit der
+Tabellenauswertung überein. Die acht Wachstumstabellen sind bytegleich.
+Die beiden Aufrufziele werden auf vollständige Codegleichheit nach Prüfung
+der Aufrufadressen geprüft. Artendatenabfrage und Tabellenladen werden
+modelliert. Der Test umfasst Schwellen, Nachbarwerte und Zahlenbereichsgrenzen.
+
 ## Initialisierung nach Geschlecht und Wesen (2026-12-16)
 
 Die beiden zuvor numerisch benannten Routinen zur Pokémon-Initialisierung

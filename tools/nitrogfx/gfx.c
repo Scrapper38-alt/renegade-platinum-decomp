@@ -1660,7 +1660,11 @@ void ReadNtrCell_CEBK(unsigned char * restrict data, unsigned int blockOffset, u
     int vramTransferOffset = (data[blockOffset + 0x14] | data[blockOffset + 0x15] << 8);
     unsigned int ucatOffset = (data[blockOffset + 0x1c] | data[blockOffset + 0x1d] << 8 | data[blockOffset + 0x1e] << 16 | data[blockOffset + 0x1f] << 24);
     options->vramTransferEnabled = vramTransferOffset > 0;
-    options->ucatEnabled = ucatOffset > 0;
+    // Some original files point beyond CEBK without containing a UCAT block.
+    bool ucatInBlock = ucatOffset > 0 && ucatOffset <= blockSize
+        && 0x18 + (uint64_t)ucatOffset + 8 * (uint64_t)options->cellCount <= blockSize;
+    options->ucatEnabled = ucatInBlock;
+    options->ucatOffsetOverride = ucatOffset && !ucatInBlock ? (int)ucatOffset : 0;
 
     options->mappingType = data[blockOffset + 0x10];
 
@@ -1928,6 +1932,14 @@ void WriteNtrCell(char *path, struct JsonToCellOptions *options)
         KBECHeader[29] = (ucatOffset >> 8) & 0xFF;
         KBECHeader[30] = (ucatOffset >> 16) & 0xFF;
         KBECHeader[31] = (ucatOffset >> 24) & 0xFF;
+    }
+    else if (options->ucatOffsetOverride)
+    {
+        unsigned int offset = options->ucatOffsetOverride;
+        KBECHeader[28] = offset & 0xFF;
+        KBECHeader[29] = (offset >> 8) & 0xFF;
+        KBECHeader[30] = (offset >> 16) & 0xFF;
+        KBECHeader[31] = (offset >> 24) & 0xFF;
     }
 
     fwrite(KBECHeader, 1, 0x20, fp);

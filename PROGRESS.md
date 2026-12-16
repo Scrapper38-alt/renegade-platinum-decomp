@@ -4105,3 +4105,15 @@ ausgenommen. Leere ROM-Kopfvorlagen bleiben zulässig.
 verbotene Eingabe. Vier Werkzeugtests bestanden. Nicht deklarierte
 Dateizugriffe innerhalb von Build-Werkzeugen werden nicht überwacht.
 Die Spiel-ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.
+
+## Bearbeitbare Trainer-Grafik
+
+Die drei zuvor direkt kopierten Dateien des männlichen Spieler-Frontsprites
+werden jetzt aus PNG, Palette und Zell-JSON erzeugt. **3/3 Ressourcen (100 %)**
+sind bytegleich. Die Zellbeschreibung erhält den außerhalb des CEBK-Blocks
+liegenden UCAT-Verweis als explizite Metadaten. Der Importer prüft den
+Rückbau vor dem Schreiben der Quelldateien.
+
+Der vollständige ROM-Build, `make check` und die Standalone-Prüfung bestanden.
+Der ROM-Hash blieb `5634ae9a503dd593e70f9e4a2f0727975f522ecb`.
+Eine globale Spielquote ist weiterhin nicht belegt.

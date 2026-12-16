@@ -68,10 +68,16 @@ struct JsonToCellOptions *ParseNCERJson(char *path)
     cJSON *mappingType = cJSON_GetObjectItemCaseSensitive(json, "mappingType");
 
     options->declaredSectionCount = DeclaredSectionCount(json);
+    cJSON *ucatOffset = cJSON_GetObjectItemCaseSensitive(json, "ucatOffsetOverride");
+    options->ucatOffsetOverride = GetInt(ucatOffset);
+    if (ucatOffset && options->ucatOffsetOverride <= 0)
+        FATAL_ERROR("Invalid UCAT offset override.\n");
     options->labelEnabled = GetBool(labelBool);
     options->dontPadKbec = GetBool(dontPadKbecBool);
     options->vramTransferEnabled = GetBool(vramTransferBool);
     options->ucatEnabled = GetBool(ucatBool);
+    if (options->ucatEnabled && options->ucatOffsetOverride)
+        FATAL_ERROR("UCAT offset override requires a disabled UCAT block.\n");
     options->extended = GetBool(extended);
     options->cellCount = GetInt(cellCount);
     options->mappingType = GetInt(mappingType);
@@ -264,6 +270,8 @@ char *GetNCERJson(struct JsonToCellOptions *options)
     cJSON_AddBoolToObject(ncer, "extended", options->extended);
     cJSON_AddBoolToObject(ncer, "vramTransferEnabled", options->vramTransferEnabled);
     cJSON_AddBoolToObject(ncer, "ucatEnabled", options->ucatEnabled);
+    if (options->ucatOffsetOverride)
+        cJSON_AddNumberToObject(ncer, "ucatOffsetOverride", options->ucatOffsetOverride);
     cJSON_AddNumberToObject(ncer, "cellCount", options->cellCount);
     cJSON_AddNumberToObject(ncer, "mappingType", options->mappingType);
 

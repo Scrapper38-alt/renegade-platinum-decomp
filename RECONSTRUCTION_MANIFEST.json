@@ -11518,5 +11518,16 @@
     "upstream_download_fingerprints_allowed": 2,
     "tool": "tools/renegade/check_standalone_build.py",
     "scope": "Declared Ninja inputs checked by path and ROM/patch headers. Two unchanged upstream download data files are identified by SHA-256. Undeclared tool reads are not monitored."
+  },
+  "latest_editable_player_graphics": {
+    "exact_generated_resources": 3,
+    "total_resources": 3,
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "source": [
+      "res/trainers/classes/dp_player_male/front.png",
+      "res/trainers/classes/dp_player_male/front.pal",
+      "res/trainers/classes/dp_player_male/front_cell.json"
+    ],
+    "scope": "NCGR, NCLR and NCER round-trip from editable sources. NCER retains an out-of-block UCAT offset via explicit metadata."
   }
 }

@@ -103,10 +103,9 @@ castle_valet = ['castle_valet']
 castle_valet_png = []
 
 foreach trainer_class : trainer_class_dirnames
-    # Renegade's male player front sprite uses target Nitro resources whose
-    # NCGR and NCER metadata cannot be reproduced by the generic PNG encoder.
+    # This sprite uses its own NCGR layout and palette.
     if trainer_class == 'dp_player_male'
-        # Source the native front.NCGR, front.NCLR, and front_cell.NCER below.
+        # Generate the three resources separately below.
     else
         # castle valet has a special front sprite with overlapping OAMs
         if castle_valet.contains(trainer_class)
@@ -176,12 +175,21 @@ trfgra_order = trgra_orders[0]
 trbgra_order = trgra_orders[1]
 
 trainer_classes_root = meson.current_source_dir()
-dp_player_male_native_assets = copy_gen.process(
-    files(
-        'dp_player_male/front.NCGR',
-        'dp_player_male/front.NCLR',
-        'dp_player_male/front_cell.NCER',
-    ),
+dp_player_male_front_ncgr = ncgr_gen.process(
+    files('dp_player_male/front.png'),
+    extra_args: [
+        '-version101', '-vram', '-mapping1d', '-mappingtype', '64',
+        '-sizeadjust', '4',
+    ],
+    preserve_path_from: trainer_classes_root,
+)
+dp_player_male_front_nclr = nclr_gen.process(
+    files('dp_player_male/front.pal'),
+    extra_args: ['-bitdepth', '4'],
+    preserve_path_from: trainer_classes_root,
+)
+dp_player_male_front_ncer = ncer_gen.process(
+    files('dp_player_male/front_cell.json'),
     preserve_path_from: trainer_classes_root,
 )
 
@@ -239,7 +247,9 @@ trfgra_narc = custom_target('trfgra.narc',
         trainer_front_NCLR,
         trainer_front_scan_NCGR,
         castle_valet_NCGR,
-        dp_player_male_native_assets,
+        dp_player_male_front_ncgr,
+        dp_player_male_front_nclr,
+        dp_player_male_front_ncer,
     ],
     command: [
         nitroarc_exe,

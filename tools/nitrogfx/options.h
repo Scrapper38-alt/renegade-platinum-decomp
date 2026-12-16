@@ -120,6 +120,7 @@ struct Cell {
 
 struct JsonToCellOptions {
     int declaredSectionCount;
+    int ucatOffsetOverride;
     bool labelEnabled;
     bool dontPadKbec;
     bool extended;

@@ -3249,3 +3249,11 @@ The standalone input audit now checks declared input contents for DS ROM and
 patch signatures and resolves symbolic links. Two unchanged upstream
 download data files are allowed by SHA-256. All 32,218 declared inputs passed.
 This audit does not monitor undeclared file accesses inside build tools.
+
+## Editable male player trainer graphics
+
+The front sprite's NCGR, NCLR and NCER are generated from PNG, palette and
+cell JSON. All three match their previous target bytes. The cell encoder
+preserves the original out-of-block UCAT offset explicitly. The full ROM
+build and make check passed, with unchanged ROM SHA-1
+5634ae9a503dd593e70f9e4a2f0727975f522ecb.

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Import target-native male player trainer graphics from trfgra.narc."""
-
-from __future__ import annotations
+"""Convert the target male player trainer graphics to editable source assets."""
 
 import argparse
-import sys
 from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
 
 from import_encounters import narc_members
 
@@ -17,29 +17,41 @@ TARGET_MEMBERS = (
 )
 
 
-def main() -> None:
+def convert(archive, nitrogfx, destination):
+    members = narc_members(archive.read_bytes())
+    with TemporaryDirectory() as directory:
+        root = Path(directory)
+        for index, name, size in TARGET_MEMBERS:
+            if index >= len(members) or len(members[index]) != size:
+                raise ValueError(f"Unexpected trainer graphics member {index}")
+            (root / name).write_bytes(members[index])
+
+        def run(*args):
+            subprocess.run([str(nitrogfx), *map(str, args)], check=True)
+
+        run(root / "front.NCGR", root / "front.png", "-palette", root / "front.NCLR", "-width", "10", "-object")
+        run(root / "front.NCLR", root / "front.pal")
+        run(root / "front_cell.NCER", root / "front_cell.json")
+        run(root / "front.png", root / "check.NCGR", "-version101", "-vram",
+            "-mapping1d", "-mappingtype", "64", "-sizeadjust", "4")
+        run(root / "front.pal", root / "check.NCLR", "-bitdepth", "4")
+        run(root / "front_cell.json", root / "check.NCER")
+        for index, extension in ((475, "NCGR"), (476, "NCLR"), (477, "NCER")):
+            if (root / f"check.{extension}").read_bytes() != members[index]:
+                raise ValueError(f"Round-trip mismatch for {extension}")
+        destination.mkdir(parents=True, exist_ok=True)
+        for name in ("front.png", "front.pal", "front_cell.json"):
+            shutil.copyfile(root / name, destination / name)
+
+
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("target", type=Path, help="target poketool/trgra/trfgra.narc")
-    parser.add_argument(
-        "--root", type=Path, default=Path.cwd(), help="repository source root"
-    )
+    parser.add_argument("target", type=Path, help="target trfgra.narc")
+    parser.add_argument("--nitrogfx", type=Path, required=True, help="built nitrogfx executable")
+    parser.add_argument("--root", type=Path, default=Path.cwd(), help="repository source root")
     args = parser.parse_args()
-
-    members = narc_members(args.target.read_bytes())
-    if len(members) <= max(index for index, _, _ in TARGET_MEMBERS):
-        raise SystemExit("target trainer graphics archive has too few members")
-
-    destination = args.root / "res/trainers/classes/dp_player_male"
-    for index, filename, expected_size in TARGET_MEMBERS:
-        payload = members[index]
-        if len(payload) != expected_size:
-            raise SystemExit(
-                f"target member {index} ({filename}) is {len(payload)} bytes; "
-                f"expected {expected_size}"
-            )
-        (destination / filename).write_bytes(payload)
-        print(f"Imported member {index} to {destination / filename} ({len(payload)} bytes)")
+    convert(args.target, args.nitrogfx.resolve(), args.root / "res/trainers/classes/dp_player_male")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

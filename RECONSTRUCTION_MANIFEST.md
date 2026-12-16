@@ -2445,3 +2445,9 @@ Eine frische Arbeitskopie von `b6c71712f` ergab mit lokal bereitgestellten Abhä
 ## Cynthia mit aktuellem Build (2026-12-16)
 
 Mit vorbereitetem Spielstand und fester Emulatorzeit wurden Build `5634ae9a` und Referenz jeweils 66.000 Frames ausgeführt. Beide besiegten Cynthia und speicherten. **9/9 Speicherkategorien** und alle 524.288 Bytes der beiden Ausgabedateien stimmen überein. SHA-256 `9b60e614beaa33b35758c3c8ac43b921f93812034ff8e57255f2f14a32539767`. Das belegt diesen Kampf und die Speicherung, keinen vollständigen Spieldurchlauf.
+
+## Sandgem-Labor und Pokédex im A/B-Test (2026-12-16)
+
+Build `5634ae9a` und Referenz erreichten aus demselben vorbereiteten Starter-Spielstand mit identischen Tasteneingaben das Labor. Nach 42.810 logischen Frames stimmen Laborstatus 1, Pokédex-Flag und Karten-ID 422 überein. Beide Läufe flohen vor fünf wilden Begegnungen. Auch das Schlussbild ist identisch. **3/3 geprüfte Zustandswerte (100 %) und 1/1 Schlussbild** stimmen überein. Die Quote gilt nur für diese Stichprobe.
+
+`python3 tools/renegade/make_sandgem_lab_inputs.py eingaben.json` erzeugt die Eingaben für melonDS DS 1.4.0 mit absoluter Startzeit im Jahr 2004, deaktiviertem Thread-Renderer und `--auto-escape-wild`. Die Tests lesen den Spielspeicher, schreiben keine Werte hinein. Die Speicheradressen unterscheiden sich zwischen Build und Referenz und müssen bei anderem Linklayout neu bestimmt werden. Der Ablauf verwendet eine vorbereitete Spielstandkopie und ist kein vollständiger Spieldurchlauf. Die ROM blieb unverändert. Eine Gesamtquote ist weiterhin nicht belegt.

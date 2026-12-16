@@ -3738,6 +3738,22 @@
       "runtime_outcomes_verified": false,
       "rom_changed": false,
       "scope": "All identified native Fairy palette and type-chart data, multiplier routine, chart application and listed helper bodies pass the comparator. This is not a full battle-system or whole-game equivalence percentage."
+    },
+    "sandgem_lab": {
+      "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+      "emulator": "melonDS DS 1.4.0",
+      "logical_frames": 42810,
+      "matching_state_values": 3,
+      "state_values_total": 3,
+      "state_values": {
+        "lab": 1,
+        "has_pokedex": true,
+        "map": 422
+      },
+      "final_screenshot_equal": true,
+      "wild_encounters_escaped_per_run": 5,
+      "input_generator": "tools/renegade/make_sandgem_lab_inputs.py",
+      "scope": "One prepared starter save and one route to the lab, using automated wild escapes. No full playthrough."
     }
   },
   "latest_route202_wild_encounter_runtime_sample": {

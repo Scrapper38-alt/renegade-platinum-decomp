@@ -3505,3 +3505,11 @@ Für **248/248 (100 %)** ausgewählte Landbegegnungs-Kandidaten existiert ein Sl
 Der Poké-Radar wird im Sandgem-Skript `SandgemTown_OnFrame_ExitLab` vergeben. Kartenkollisionen, die tatsächliche Auslösung dieses Skripts, weitere Sondertabellen und Story-Freigaben wurden hier nicht vollständig geprüft. Der Befund belegt die Slot-Auswahl für die ausgewählten Quellen. Die Spiel-ROM blieb unverändert.
 
 `audit_land_encounter_slots.py PROJEKTWURZEL tools/renegade/species_map_connectivity.json --details` gibt die Gewichte je Art aus. Drei gezielte Werkzeugtests bestanden.
+
+## Wasser- und Angelbegegnungen (2026-12-16)
+
+Für **55/55 (100 %)** ausgewählte Wasser-Kandidaten existiert ein Slot mit positivem Auswahlgewicht. Die Prüfung umfasst 17 Surf-, eine Angel-, 19 Profiangel- und 18 Superangel-Quellen. Die Gewichte stammen aus `GetWaterEncounterSlot` und `GetRodEncounterSlot`.
+
+Die Werte gelten nach Auswahl einer Begegnung. Bissraten, besondere Feebas-Felder, Itemzugang und Story-Freigaben bleiben gesondert zu prüfen. Die Angeln werden in den Skripten für Route 218, Route 209 und Snowpoint City vergeben. Ihre vollständige Erreichbarkeit wurde hier nicht nachgespielt.
+
+`audit_water_encounter_slots.py PROJEKTWURZEL tools/renegade/species_map_connectivity.json --details` gibt die Gewichte je Art aus. Zwei gezielte Werkzeugtests bestanden. Die Spiel-ROM blieb unverändert.

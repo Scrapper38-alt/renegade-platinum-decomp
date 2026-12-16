@@ -2,6 +2,17 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "water_encounter_slot_audit": {
+      "selected_species": 55,
+      "positive_slot_weight": 55,
+      "surf": 17,
+      "old_rod": 1,
+      "good_rod": 19,
+      "super_rod": 18,
+      "special_tiles_and_access_verified": false,
+      "report_sha256": "8b1b0b12921a86bd4d1be169e38723a4273576904932f71b9340cb6c66116ced",
+      "tool": "tools/renegade/audit_water_encounter_slots.py"
+    },
     "land_encounter_slot_audit": {
       "selected_land_species": 248,
       "positive_slot_weight": 248,

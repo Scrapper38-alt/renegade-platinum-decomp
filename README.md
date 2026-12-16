@@ -7,53 +7,14 @@ Platinum v1.3.0 Complete**, based on
 
 > **Note:** This work was created with **OpenAI Codex**. The repository contains
 > **no ROMs, no patch files, no save files, no build directories, no toolchain,
-> and no reference material**. Building the ROM or applying the patch requires a
-> legally obtained clean Pokémon Platinum ROM.
+> and no reference material**. Building the ROM requires a legally obtained clean
+> Pokémon Platinum ROM. No patch file is offered for download.
 
 The current state is a **partial reconstruction**. Game data and archives are
 largely byte-identical to the reference ROM, but the whole ROM is **not**
 byte-identical. A complete natural playthrough, physical DS hardware testing, and
 full semantic equivalence remain open. No global completion or equality
 percentage is claimed.
-
-## Download / Patch
-
-Under **Releases** (GitHub's download section) there is a patch:
-
-- `renegade-platinum-v1.3.0-reconstruction.xdelta`
-- Size: 1,789,579 bytes
-- SHA-256: `a970ed11354ce003804f764739aab32a2e5d31b038c13e6738c56fd5460bf211`
-- Format: xdelta3 (created with xdelta3 3.1.0)
-
-The patch expects the clean **Pokémon Platinum US Rev 0** ROM (No-Intro 3541)
-and produces the reconstruction ROM described here.
-
-| Input | Value |
-| --- | --- |
-| Clean Platinum ROM | `Pokemon - Platinum Version (USA).nds` |
-| Size | 134,217,728 bytes (128 MiB) |
-| SHA-1 | `ce81046eda7d232513069519cb2085349896dec7` |
-| SHA-256 | `ede62292aa7f7014ff27d42097e769753380531739889c29b968b67b80f80678` |
-
-Apply it (Linux example):
-
-```bash
-xdelta3 -d -s "Pokemon - Platinum Version (USA).nds" \
-  renegade-platinum-v1.3.0-reconstruction.xdelta pokeplatinum.us.nds
-```
-
-The resulting ROM must have exactly these values:
-
-| Output | Value |
-| --- | --- |
-| File | `pokeplatinum.us.nds` |
-| Size | 134,217,728 bytes (128 MiB) |
-| SHA-1 | `7e5e334475a1bacd8811ae4b6e21c664147639a0` |
-| SHA-256 | `e890e2a285dd96f56ab51e5bab3cf3c715f26e4995618200a66418b344a84e19` |
-| Header | Title `POKEMON PL`, code `CPUE`, revision 1 |
-
-After creating the patch, it was applied to the clean ROM and checked with
-`cmp` against the build; the result is byte-identical to the build.
 
 ## Byte Equality and Remaining Differences
 
@@ -265,8 +226,7 @@ and assets** derived from Pokémon Platinum and Renegade Platinum, including NAR
 archives, the SDAT sound data, graphics/PNGs, sprite data, models, music/MIDI and
 WAV files, text, and modified Renegade assets. The repository is therefore **not
 copyright-free**. It does not contain the full ROM and cannot be played on its
-own; users must supply their own legally obtained ROM for building or patching.
-The patch itself is distributed separately under Releases.
+own; users must supply their own legally obtained ROM for building.
 
 ## Sources and Credits
 

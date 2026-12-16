@@ -3213,3 +3213,9 @@ The first move consumed nine PP in the build and eight in the reference.
 Three variables differed, covering the daily level, last battle turn count
 and resort visitor. All inspected block checksums were valid. Natural
 unlock progression and complete battle equivalence remain unverified.
+
+A second prepared Steven run with the default emulator clock produced
+byte-identical cartridge saves and 5/5 matching sampled frames. All 10
+decoded categories matched and both parties used eight PP. No seed injection
+occurred. This result covers one battle and does not establish natural
+unlock progression or equivalence for all battle outcomes.

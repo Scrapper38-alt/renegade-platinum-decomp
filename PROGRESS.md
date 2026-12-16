@@ -4031,3 +4031,17 @@ Testkopie aus einem Stand mit Turtwig und Absorber.
 gespeicherten Ergebnisse. Die natürliche Freischaltung der Liga und vollständige
 Kampfgleichheit bleiben ungeprüft. Die ROM blieb unverändert. Eine globale
 Spielquote ist weiterhin nicht belegt.
+
+## Steven mit vollständig gleichen Spielständen
+
+Ein weiterer Lauf mit demselben vorbereiteten Stand und Standard-Uhr erreichte
+**10/10 Kategorien (100 %)**. Die vollständigen Spielstände stimmen bytegenau
+überein, ebenso die fünf Bildstichproben bei Frame 32.000, 39.000, 40.500,
+42.000 und 44.000. Beide verbrauchten acht AP. Der angeforderte Seed-Eingriff
+wurde nicht ausgelöst. Die Ursache der unterschiedlichen früheren
+Kampfverläufe bleibt offen.
+
+`verify_steven_postgame.py compare TESTSTAND BUILD REFERENZ --require-identical`
+verlangt zusätzlich vollständige Bytegleichheit. Der Test belegt diesen
+vorbereiteten Kampf, die natürliche Freischaltung bleibt ungeprüft.
+Die ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.

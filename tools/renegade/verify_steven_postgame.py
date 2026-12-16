@@ -50,13 +50,15 @@ def inputs():
     return events
 
 
-def compare(initial, build, reference):
+def compare(initial, build, reference, require_identical=False):
     saves = (initial, build, reference)
     contents = [inspect_contents(data) for data in saves]
     checksums = [bool(blocks := inspect_blocks(data)) and all(b["crc_valid"] for b in blocks)
                  for data in saves]
     if not all(checksums):
         raise ValueError("Invalid save checksums")
+    if require_identical and build != reference:
+        raise ValueError("The complete saved files differ")
     flags = bytes.fromhex(contents[0]["flags"])
     if not all(flags[f // 8] & (1 << (f % 8)) for f in (GAME_COMPLETED, STEVEN_INTRO, STEVEN_GIFT)):
         raise ValueError("Missing postgame prerequisites")
@@ -91,6 +93,7 @@ def compare(initial, build, reference):
     return {
         "matching_categories": [key for key in a if a[key] == b[key]],
         "total_categories": len(a),
+        "complete_saves_identical": build == reference,
         "different_categories": [key for key in a if a[key] != b[key]],
         "move_pp_used": used,
         "block_counters": counters,
@@ -112,6 +115,8 @@ def main():
     check = sub.add_parser("compare")
     for name in ("initial", "build", "reference"):
         check.add_argument(name, type=Path)
+    check.add_argument("--require-identical", action="store_true",
+                       help="also require byte-identical complete cartridge saves")
     args = parser.parse_args()
     if args.command == "prepare":
         data = prepare(args.source.read_bytes())
@@ -121,8 +126,8 @@ def main():
             json.dump(inputs(), out)
             out.write("\n")
     else:
-        print(json.dumps(compare(*(getattr(args, name).read_bytes()
-                                   for name in ("initial", "build", "reference"))), indent=2))
+        saves = [getattr(args, name).read_bytes() for name in ("initial", "build", "reference")]
+        print(json.dumps(compare(*saves, require_identical=args.require_identical), indent=2))
 
 
 if __name__ == "__main__":

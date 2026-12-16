@@ -11528,6 +11528,12 @@
     "tool": "tools/renegade/check_standalone_build.py",
     "scope": "Declared Ninja inputs checked by path and ROM/patch headers. Two unchanged upstream download data files are identified by SHA-256. Undeclared tool reads are not monitored."
   },
+  "latest_hidden_power_battle_execution": {
+    "matching_cases": 16384,
+    "total_cases": 16384,
+    "tool": "tools/renegade/verify_hidden_power_battle.py",
+    "scope": "Both ROMs, battle routine with modeled context, script iterator and division. All low-two-bit IV combinations for each of four attacker positions."
+  },
   "latest_hidden_power_field_execution": {
     "matching_cases": 16384,
     "total_cases": 16384,

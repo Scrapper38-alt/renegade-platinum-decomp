@@ -1,3 +1,12 @@
+## Kraftreserve im Kampf (2026-12-16)
+
+Die kompilierte Kampfroutine beider ROMs stimmt für **16.384/16.384 Fälle
+(100 %)** mit der erwarteten Berechnung überein. Geprüft wurden alle unteren
+zwei IV-Bits und alle vier Angreiferpositionen. Die übrigen Kampfmon-Daten
+wurden im Modell so gesetzt, dass ein falscher Angreifer auffällt.
+Skriptiterator und Division sind modelliert. Zwei Werkzeugtests bestanden.
+Die ROM blieb unverändert. Trainer-KI und vollständiger Kampf bleiben offen.
+
 ## Kraftreserve im Feld (2026-12-16)
 
 Die kompilierte Feldroutine wurde aus beiden ROMs mit allen 4.096 Kombinationen

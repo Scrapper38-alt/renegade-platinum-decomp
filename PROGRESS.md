@@ -1,3 +1,17 @@
+## Sandgem ab dem ersten Rivalen-Spielstand (2026-12-16)
+
+Build und Referenz liefen mit ihren zuvor erspielten Starter-Spielständen
+je 42.810 Eingabeframes. Die Fluchthilfe bewältigte je fünf wilde Begegnungen.
+**3/3 Bildmesspunkte (100 %)** stimmen exakt überein. Die Aufnahmen zeigen
+See-Handlung, Spitznamen-Eingabe und anschließend den Bereich vor dem
+Professor. Es gab keine RAM-Schreibzugriffe. Der Lauf speicherte keinen neuen
+Spielstand. Vollständiger Fortschritt und der weitere Weg bleiben ungeprüft.
+
+Eingaben erzeugt `make_sandgem_lab_inputs.py AUSGABE.json`. Der Runner nutzt
+`--auto-escape-wild`, absolute Uhrzeit mit Jahr 2004 und deaktivierten
+Thread-Renderer. Messpunkte liegen bei 18.000, 30.000 und 42.810 Frames.
+Die Spiel-ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.
+
 ## PC-Einstellungen beim Spielstandwechsel (2026-12-16)
 
 Der Spielstandvergleich erfasst jetzt auch das ausgewählte PC-Fach, alle 18

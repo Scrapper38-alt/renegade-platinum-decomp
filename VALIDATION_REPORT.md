@@ -1,3 +1,12 @@
+## Sandgem ab dem ersten Rivalen-Spielstand (2026-12-16)
+
+melonDS DS 1.4.0 führte die mit `make_sandgem_lab_inputs.py` erzeugten Eingaben
+in beiden ROMs aus. Je 42.810 Eingabeframes, fünf abgewehrte wilde Begegnungen
+und **3/3 identische Bildmesspunkte**. Die physischen Framezahlen waren 48.362
+und 48.361. Der Runner meldete keine RAM-Schreibzugriffe. Die Ausgangsstände
+stammen aus den vorherigen Starter-Läufen. Der letzte Stand wurde nicht im
+Spiel gespeichert. Die Bilder allein belegen keine vollständige Storyprüfung.
+
 ## PC-Einstellungen beim Spielstandwechsel (2026-12-16)
 
 Der Vergleich liest zusätzlich die PC-Einstellungen aus `PCBoxes`.

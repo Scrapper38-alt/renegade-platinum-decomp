@@ -1,6 +1,19 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_jubilife_poketch_runtime": {
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "start_save_sha256": "dc88c67defb8ba3cea4a204275fb5e951fc28356091c8fe916a42bfdab8dd1cf",
+    "matching_frames": 5,
+    "frames": 5,
+    "event_checks_per_rom": 11,
+    "matching_save_categories": 10,
+    "save_categories": 10,
+    "full_saves_identical": true,
+    "save_sha256": "ad8309a211fb15f192e27379e663ac241e0a9f6060f0b6143724a14e1cb459f5",
+    "scope": "Prepared school exit and Pok\u00e9tch introduction; coupon questions untested.",
+    "tool": "tools/renegade/verify_jubilife_poketch_saves.py"
+  },
   "latest_jubilife_school_runtime": {
     "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
     "start_save_sha256": "6e5600cefb147dd2421cbf14dc88f8054788fa98104c4c716ca8114a2f99bfb2",

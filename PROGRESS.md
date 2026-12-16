@@ -4002,3 +4002,16 @@ Die anschließende Aufräumroutine wurde ebenfalls verglichen. **3/3
 Aufrufziele** stimmen überein, ebenso die übrigen Instruktionen nach Anpassung
 des erschlossenen BSS-Zeigers. Die eigentlichen Treiber wurden dabei nicht
 ausgeführt. Die ROM blieb unverändert.
+
+
+## Abhängigkeiten der Pokémon-Sprites
+
+Die beiden Sprite-Archive deklarieren jetzt alle 1.969 verwendeten
+PNG-Schlüssel als Build-Eingaben. Ein geänderter Schlüssel löst damit den
+Neubau aus. Die Packskripte brechen bei Compilerfehlern ab. Fehlende
+Geschlechtsvarianten leeren vorhandene temporäre Ausgabedateien.
+
+**1.969/1.969 Schlüssel (100 %)** sind im Build-Graphen erfasst. Ein
+Zeitstempeltest bestätigt die erneute Planung des Archivs. Zwei Werkzeugtests
+und `make check` bestanden. Der ROM-Hash blieb unverändert. Eine globale
+Spielquote ist weiterhin nicht belegt.

@@ -53,9 +53,11 @@ for i, subdir in enumerate(SPECIES_DIRS):
                     target_file,
                     '-encodefronttoback',
                     '-scan',
-                ])
+                ], check=True)
             else:
-                subprocess.run(['touch', target_file])
+                # The private directory may contain a sprite from an earlier
+                # build. An absent gender sprite must produce an empty member.
+                target_file.write_bytes(b'')
 
             j += 1
 
@@ -74,7 +76,7 @@ for i, subdir in enumerate(SPECIES_DIRS):
         '-bitdepth', '8',
         '-nopad',
         '-comp', '10'
-    ])
+    ], check=True)
     subprocess.run([
         args.nitrogfx,
         shiny_pal_src,
@@ -82,11 +84,11 @@ for i, subdir in enumerate(SPECIES_DIRS):
         '-bitdepth', '8',
         '-nopad',
         '-comp', '10'
-    ])
+    ], check=True)
 
 subprocess.run([
     args.narc,
     '--create',
     '--file', output_dir / 'pl_pokegra.narc',
     private_dir
-])
+], check=True)

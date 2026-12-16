@@ -46,7 +46,7 @@ for i in range(args.sprite_entries):
         target,
         '-encodefronttoback',
         '-scan',
-    ])
+    ], check=True)
 
 # The next batch of files should all be palettes
 for i in range(args.sprite_entries, args.sprite_entries + args.palette_entries):
@@ -59,7 +59,7 @@ for i in range(args.sprite_entries, args.sprite_entries + args.palette_entries):
         '-bitdepth', '8',
         '-nopad',
         '-comp', '10'
-    ])
+    ], check=True)
 
 # The last five entries are the Substitute sprite and in-battle shadows
 sub_back = args.files[-5]
@@ -75,14 +75,14 @@ subprocess.run([
     private_dir / f'pl_otherpoke_{i:04}.NCGR',
     '-encodefronttoback',
     '-scan',
-])
+], check=True)
 subprocess.run([
     args.nitrogfx,
     sub_front,
     private_dir / f'pl_otherpoke_{(i+1):04}.NCGR',
     '-encodefronttoback',
     '-scan',
-])
+], check=True)
 subprocess.run([
     args.nitrogfx,
     sub_pal,
@@ -90,14 +90,14 @@ subprocess.run([
     '-bitdepth', '8',
     '-nopad',
     '-comp', '10'
-])
+], check=True)
 subprocess.run([
     args.nitrogfx,
     shadows,
     private_dir / f'pokemon_shadows.NCGR',
     '-encodefronttoback',
     '-scan',
-])
+], check=True)
 subprocess.run([
     args.nitrogfx,
     shadows_pal,
@@ -105,7 +105,7 @@ subprocess.run([
     '-bitdepth', '8',
     '-nopad',
     '-comp', '10'
-])
+], check=True)
 
 subprocess.run([
     args.narc,
@@ -113,4 +113,4 @@ subprocess.run([
     '--index',
     '--file', output_dir / 'pl_otherpoke.narc',
     private_dir
-])
+], check=True)

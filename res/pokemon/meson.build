@@ -293,9 +293,23 @@ pl_poke_icon_narc = custom_target('pl_poke_icon.narc',
 )
 naix_headers += pl_poke_icon_narc[1]
 
+# nitrogfx reads the adjacent .png.key files when encoding battle sprites.
+# Declare them as inputs so changing a key also rebuilds the archive.
+pokegra_keys = []
+foreach species : species_dirnames
+    foreach face : ['back', 'front']
+        foreach gender : ['female', 'male']
+            key = species / (gender + '_' + face + '.png.key')
+            if fs.exists(key)
+                pokegra_keys += files(key)
+            endif
+        endforeach
+    endforeach
+endforeach
+
 pl_pokegra_narc = custom_target('pl_pokegra.narc',
     output: 'pl_pokegra.narc',
-    input: pokegra_files,
+    input: [pokegra_files, pokegra_keys],
     env: species_env,
     depends: [ py_consts_generators ],
     command: [
@@ -308,6 +322,13 @@ pl_pokegra_narc = custom_target('pl_pokegra.narc',
     ],
 )
 
+otherpoke_keys = []
+foreach sprite : otherpoke_files + form_sprites_shared
+    if fs.exists(sprite.full_path() + '.key')
+        otherpoke_keys += files(sprite.full_path() + '.key')
+    endif
+endforeach
+
 pl_otherpoke_narc = custom_target('pl_otherpoke.narc',
     output: [
         'pl_otherpoke.narc',
@@ -316,6 +337,7 @@ pl_otherpoke_narc = custom_target('pl_otherpoke.narc',
     input: [
         otherpoke_files,
         form_sprites_shared,
+        otherpoke_keys,
     ],
     depends: [ py_consts_generators ],
     command: [

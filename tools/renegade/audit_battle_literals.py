@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Identify relocated Thumb literals in the battle helper inventory.
+
+A match establishes instruction and literal provenance. BSS contents and
+runtime behavior are outside the scope of this check.
+"""
+import argparse
+import json
+from pathlib import Path
+import re
+import struct
+
+from verify_engine_reconstruction import arm9_image, normalize_thumb_calls
+
+
+def audit(built, reference, clean, map_text, inventory):
+    images = [arm9_image(path) for path in (built, reference, clean)]
+    names = {}
+    for address, size, name in re.findall(
+            r'^\s*([0-9a-fA-F]{8})\s+([0-9a-fA-F]{8})\s+\.\w+\s+(\w+)\s',
+            map_text, re.MULTILINE):
+        if int(size, 16):
+            names.setdefault(int(address, 16), []).append(name)
+
+    def read(image, address, size):
+        base, data = image
+        offset = address - base
+        return data[offset:offset + size] if 0 <= offset <= len(data) - size else b""
+
+    result = {}
+    for row in inventory["build_reference_comparison"]["targets"]:
+        if row["comparison"] != "different_after_call_normalization":
+            continue
+        a, b = int(row["build"], 16), int(row["target"], 16)
+        size = row["bytes"]
+        if not size:
+            continue
+        left, right = read(images[0], a, size), read(images[1], b, size)
+        if len(left) != size or len(right) != size:
+            continue
+        x, y = bytearray(normalize_thumb_calls(left)), bytearray(normalize_thumb_calls(right))
+        literals = {}
+        for i in range(0, size - 1, 2):
+            op = struct.unpack_from("<H", left, i)[0]
+            if op & 0xf800 != 0x4800 or left[i:i+2] != right[i:i+2]:
+                continue
+            j = ((a + i + 4) & ~3) + (op & 255) * 4 - a
+            k = ((b + i + 4) & ~3) + (op & 255) * 4 - b
+            if j != k or j < 0 or j + 4 > size or left[j:j+4] == right[j:j+4]:
+                continue
+            p, q = struct.unpack_from("<I", left, j)[0], struct.unpack_from("<I", right, k)[0]
+            if p not in names or read(images[2], b + k, 4) != right[k:k+4]:
+                continue
+            x[j:j+4] = y[j:j+4]
+            literals[hex(j)] = {"build_symbol": names[p], "build": hex(p), "reference": hex(q)}
+        result[row["symbol"]] = {"explained": bool(literals) and x == y, "literals": literals}
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("built", "reference", "clean", "map", "inventory"):
+        parser.add_argument(name, type=Path)
+    args = parser.parse_args()
+    result = audit(args.built, args.reference, args.clean, args.map.read_text(),
+                   json.loads(args.inventory.read_text()))
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

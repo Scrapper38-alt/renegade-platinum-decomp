@@ -2,6 +2,15 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "battle_literal_relocations": {
+      "inventory_differences": 22,
+      "literal_relocation_candidates_matched": 14,
+      "remaining": 8,
+      "bss_runtime_contents_verified": false,
+      "report_sha256": "72e6ada642075c12aa7a41b050d75b3586034ad45f48c1032a0204e800c33c70",
+      "tool": "tools/renegade/audit_battle_literals.py",
+      "rom_changed": false
+    },
     "copy_trampoline_relocation": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "wrappers_verified": [

@@ -3469,3 +3469,11 @@ Mit `python3 tools/renegade/legacy_migration.py prepare QUELL_SAV TEST_SAV EINGA
 Die beiden Wrapper `Mail_Copy` und `BallCapsule_Copy` besitzen jeweils **8/8 gleiche Instruktionsbytes**. Ihre verschobenen Zeiger führen in Build und Referenz zu einem jeweils **384/384 bytegleichen** `MI_CpuCopy8`-Körper. Auch die saubere ROM stimmt für diese Körper überein. Damit sind zwei der 22 nach Aufrufnormalisierung unterschiedlichen Routinen durch die Zeigerverschiebung erklärt. 20 bleiben in diesem Vergleich offen.
 
 `verify_copy_trampolines.py BUILD REFERENZ CLEAN BUILD_XMAP` prüft die Instruktionen, Zeiger und Helfer. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
+## Thumb-Literale der Kampf-Helfer (2026-12-16)
+
+Der Literalvergleich erklärt bei **14/22** zunächst unterschiedlichen Helfern die Abweichungen durch verschobene PC-relative Literale und normalisierte Aufrufe. Die Build-Zeiger treffen Symbole der Linker-Map. Die Referenzliterale stimmen mit denen der sauberen ROM an den jeweiligen Referenzadressen überein. Für die übrigen **8/22** Helfer bleibt die Erklärung offen.
+
+Bei BSS-Zeigern ist die Zuordnung eine begründete Annahme aus Build-Symbol und unverändertem Referenzliteral. Die tatsächlichen BSS-Inhalte und das Laufzeitverhalten sind damit ungeprüft. Der Vergleich liest auch eingebettete Daten als mögliche Thumb-Instruktionen und verlangt anschließend Gleichheit aller normalisierten Körperbytes.
+
+`audit_battle_literals.py BUILD REFERENZ CLEAN BUILD_XMAP INVENTAR_JSON` erstellt den Bericht aus dem Kampf-Inventar. Bericht `.toolchain/tmp/battle-literals.json`. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.

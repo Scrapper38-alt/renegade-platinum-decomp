@@ -1,6 +1,16 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_oreburgh_return_runtime": {
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "matching_save_categories": 10,
+    "save_categories": 10,
+    "full_saves_identical": true,
+    "save_sha256": "ae57374386c0696d56ef6110a5359a23920e45e9583d1e6811b1cebe496ca78e",
+    "city_state": 3,
+    "scope": "Prepared Roark save, gym exit and Oreburgh rival scene.",
+    "tool": "tools/renegade/verify_oreburgh_return_saves.py"
+  },
   "latest_roark_story_runtime": {
     "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
     "matching_save_categories": 10,

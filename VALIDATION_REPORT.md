@@ -3076,3 +3076,11 @@ Beide ROMs erreichten nach Roarks Minengespräch über B2F und B1F die Stadt und
 `python3 tools/renegade/make_roark_story_approach.py QUELLE.sav TEST.sav` erstellt die Testkopie aus dem dokumentierten Minenspielstand. `make_roark_story_inputs.py STUFE AUSGABE.json` erzeugt Rückweg-, Pfad-, Kampf- und Speichereingaben. Für die Feldpfade werden `--field-battle-assist --battle-command-fight --battle-move-slot 0` verwendet. Nach dem Laden beginnt der Arenapfad bei Frame 7400. Nach 20000 Frames folgen 16000 Frames Kampf, 12000 Frames Fortsetzung und 4300 Frames Speichermenü.
 
 `python3 tools/renegade/verify_roark_story_saves.py TEST.sav BUILD.sav REFERENZ.sav` prüft die gespeicherten Ergebnisse. Die Feldsteuerung erkennt jetzt auch den grauen unteren Bildschirm der Arenakämpfe. Die Erkennung wird erst ab dem Beginn des Feldpfads aktiviert. Die Spiel-ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.
+
+## Rückweg aus der Arena und Rivalenbegegnung in Erzelingen (2026-12-16)
+
+Beide ROMs verließen die Arena nach Roarks Sieg und durchliefen die Rivalenszene in Erzelingen. Der Stadtzustand wechselte von 2 auf 3. **10/10 Spielstandkategorien (100 %) stimmen überein.** Die vollständigen Spielstände sind bytegleich und ihre Prüfsummen gültig. Der Test beginnt mit dem vorbereiteten Roark-Spielstand.
+
+`python3 tools/renegade/make_oreburgh_return_inputs.py STUFE AUSGABE.json` erzeugt die Eingaben für Laden, Arenarückweg, Ausgang, Rivalenpfad, Szene und Speichern. Der Arenapfad beginnt bei Frame 7400 nach dem Laden, der Stadtpfad bei Frame 30 nach dem Ausgang. Die Szene erhält 5000 Frames und das Speichermenü 2500 Frames.
+
+`python3 tools/renegade/verify_oreburgh_return_saves.py START.sav BUILD.sav REFERENZ.sav` prüft die Zustände und die vollständige Gleichheit. Die Spiel-ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.

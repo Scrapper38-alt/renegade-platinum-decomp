@@ -2,6 +2,22 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "land_encounter_slot_audit": {
+      "selected_land_species": 248,
+      "positive_slot_weight": 248,
+      "normal_morning": 152,
+      "day": 62,
+      "night": 8,
+      "radar": 26,
+      "radar_slot_weight_range_percent": [
+        11,
+        22
+      ],
+      "other_overrides_checked": false,
+      "tile_and_story_access_verified": false,
+      "report_sha256": "fe3d528c83c435e2544691a63f7c967c6fc06a352d13d591a093e8f96aa83620",
+      "tool": "tools/renegade/audit_land_encounter_slots.py"
+    },
     "trainer_party_generation": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "routine": "TrainerData_BuildParty",

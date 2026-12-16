@@ -3497,3 +3497,11 @@ Damit sind **22/22 (100 %)** der zunächst nach Aufrufnormalisierung unterschied
 Die native Routine erzeugt die Persönlichkeit deterministisch aus Trainer-ID, Art, Level, IV-Skalierung und Trainerklasse. Für eine zusätzliche frei gespeicherte Natur pro Trainer-Pokémon ergab dieser Vergleich keinen Hinweis. Die vollständige Laufzeit aller Trainerteams und die tieferen Aufrufziele der Helfer wurden hier nicht geprüft.
 
 `verify_trainer_party_engine.py BUILD REFERENZ CLEAN BUILD_XMAP` reproduziert den Vergleich. Bericht `.toolchain/tmp/trainer-party-engine.json`. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
+## Auswahl der Landbegegnungen (2026-12-16)
+
+Für **248/248 (100 %)** ausgewählte Landbegegnungs-Kandidaten existiert ein Slot mit positivem Auswahlgewicht. Der Prüfer berücksichtigt die Ersetzung der Slots 2 und 3 bei Tag und Nacht sowie der Slots 4, 5, 10 und 11 beim kräftigen Radar-Gras. Die Auswahlgewichte der 26 Radar-Kandidaten betragen dort 11 bis 22 %. Die Werte gelten nach Auslösen einer Begegnung und ohne weitere Ersetzungen oder Fähigkeits-Effekte.
+
+Der Poké-Radar wird im Sandgem-Skript `SandgemTown_OnFrame_ExitLab` vergeben. Kartenkollisionen, die tatsächliche Auslösung dieses Skripts, weitere Sondertabellen und Story-Freigaben wurden hier nicht vollständig geprüft. Der Befund belegt die Slot-Auswahl für die ausgewählten Quellen. Die Spiel-ROM blieb unverändert.
+
+`audit_land_encounter_slots.py PROJEKTWURZEL tools/renegade/species_map_connectivity.json --details` gibt die Gewichte je Art aus. Drei gezielte Werkzeugtests bestanden.

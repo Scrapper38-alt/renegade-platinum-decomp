@@ -1,6 +1,15 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_clean_rebuild": {
+    "source_commit": "cb510fee3",
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "matches_previous_build": true,
+    "build_steps": 14018,
+    "revision": 0,
+    "wrap_mode": "nodownload",
+    "scope": "Fresh git archive with existing local SDK, toolchain and copied Meson subprojects. No fresh dependency acquisition or hardware test."
+  },
   "latest_galactic_seed_diagnostic": {
     "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
     "first_observed_frame": 6630,

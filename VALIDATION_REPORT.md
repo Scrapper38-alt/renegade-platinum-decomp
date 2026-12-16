@@ -3100,3 +3100,9 @@ Beide ROMs durchquerten Erzelingen, das Tor und Route 203 und beendeten die Gala
 Ein gezielter Vergleich mit fester Emulator-Jahreseinstellung 2004 erfasste den ursprünglichen Kampfsamen in beiden ROMs. Bei Frame 6630 betrug er im Build `0x1800fdcb` und in der Referenz `0x1701231a`. Die gleichzeitig beobachteten VBlank-Zähler waren 65141 und 74693. Die Feld-Kampfdaten erzeugen den Samen aus Datum, Uhrzeit und VBlank-Zähler. Das Setzen des allgemeinen LCRNG-Zustands allein gleicht diesen Startwert deshalb nicht an.
 
 Der Versuch belegt unterschiedliche Startbedingungen für die beiden Kämpfe. Ob sie die gesamte KP- und Rundendifferenz erklären, bleibt offen. Der ROM-Code blieb unverändert. `compare_battle_seeds.py BUILD/run.json REFERENZ/run.json` vergleicht die ersten beobachteten DTO-Samen aus entsprechend instrumentierten Läufen. Die VBlank-Stichprobe kann nach der Erzeugung des DTO liegen.
+
+## Vollständiger Neubau aus Git-Quellstand (2026-12-16)
+
+Der versionierte Stand `cb510fee3` wurde mit `git archive HEAD` in ein separates Verzeichnis entpackt. Die lokale Toolchain und Metroskrew wurden verknüpft. Die bereits vorhandenen Meson-Unterprojekte wurden in das neue Verzeichnis kopiert. Meson lief mit `--wrap-mode=nodownload`, Revision 0 und QEMU für die Metrowerks-Werkzeuge. Nach der Neuerzeugung der Quelldateilisten bestanden alle **14.018/14.018 Build-Schritte (100 %)**.
+
+Die neue ROM unter `../renegade-rebuild-check/build-clean/pokeplatinum.us.nds` und der bisherige Build sind bytegleich. SHA-1 beider Dateien ist `5634ae9a503dd593e70f9e4a2f0727975f522ecb`. Damit ist der Neubau mit den vorhandenen Abhängigkeiten belegt. Eine neue Beschaffung sämtlicher Abhängigkeiten oder ein Hardwaretest wurde nicht durchgeführt. Die Gleichheit zur Renegade-Referenz ist dadurch nicht bewiesen.

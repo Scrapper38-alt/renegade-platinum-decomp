@@ -32,6 +32,40 @@ def archive(path, name):
     return rom[start:end]
 
 
+def overlay_bytes(overlay, address, size):
+    offset = address - overlay[0]
+    if offset < 0 or offset + size > len(overlay[3]):
+        raise ValueError("Address outside overlay")
+    return overlay[3][offset:offset + size]
+
+
+def verify_species_lookup(left, right, species_address):
+    """Resolve the relocated tree-ID and encounter-table pointers."""
+    code = overlay_bytes(left, species_address, 0x4c)
+    target_address, other = find_unique(code[:0x48], right[3], right[0])
+    calls = dict(thumb_call_targets(code[:0x48], species_address))
+    target_calls = dict(thumb_call_targets(other, target_address))
+    if calls.keys() != target_calls.keys() or 8 not in calls:
+        raise ValueError("Unexpected species lookup calls")
+    for pos in calls:
+        if pos != 8 and calls[pos] != target_calls[pos]:
+            raise ValueError("Species lookup external call differs")
+    tree = overlay_bytes(left, calls[8], 0x24)
+    target_tree = overlay_bytes(right, target_calls[8], 0x24)
+    if normalize_thumb_calls(tree[:0x20]) != normalize_thumb_calls(target_tree[:0x20]):
+        raise ValueError("Tree ID lookup differs")
+    # Both functions end in a PC-relative literal referring to a local table.
+    tree_ptr = struct.unpack_from("<I", tree, 0x20)[0]
+    target_tree_ptr = struct.unpack_from("<I", target_tree, 0x20)[0]
+    if overlay_bytes(left, tree_ptr, 21 * 4) != overlay_bytes(right, target_tree_ptr, 21 * 4):
+        raise ValueError("Honey-tree map ID table differs")
+    table_ptr = struct.unpack_from("<I", code, 0x48)[0]
+    target_ptr = struct.unpack_from("<I", overlay_bytes(right, target_address, 0x4c), 0x48)[0]
+    expected = struct.pack("<3I", 2, 3, 4)
+    if overlay_bytes(left, table_ptr, 12) != expected or overlay_bytes(right, target_ptr, 12) != expected:
+        raise ValueError("Honey-tree encounter table indexes differ")
+
+
 def verify(build, target, link_map):
     left, right = read_overlays(build)[5], read_overlays(target)[5]
     arm_left, arm_right = arm9_image(build), arm9_image(target)
@@ -88,6 +122,7 @@ def verify(build, target, link_map):
     b = arm_bytes(arm_right, destinations[assertion], 24)
     if normalize_thumb_calls(a) != normalize_thumb_calls(b):
         raise ValueError("Assertion dispatch differs")
+    verify_species_lookup(left, right, symbol("HoneyTree_GetSpecies"))
     a = narc_members(archive(build, "arc/encdata_ex.narc"))
     b = narc_members(archive(target, "arc/encdata_ex.narc"))
     if a != b:
@@ -112,7 +147,7 @@ def main():
     parser.add_argument("link_map", type=Path)
     args = parser.parse_args()
     routines, slots = verify(args.build, args.target, args.link_map)
-    print(f"{routines}/7 selection and timing routines and {slots}/18 honey-tree slots match; "
+    print(f"{routines}/7 selection and timing routines, species lookup and {slots}/18 honey-tree slots match; "
           "assertion debug callees not checked")
 
 

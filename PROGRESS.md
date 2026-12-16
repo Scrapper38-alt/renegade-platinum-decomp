@@ -3477,3 +3477,9 @@ Der Literalvergleich erklärt bei **14/22** zunächst unterschiedlichen Helfern 
 Bei BSS-Zeigern ist die Zuordnung eine begründete Annahme aus Build-Symbol und unverändertem Referenzliteral. Die tatsächlichen BSS-Inhalte und das Laufzeitverhalten sind damit ungeprüft. Der Vergleich liest auch eingebettete Daten als mögliche Thumb-Instruktionen und verlangt anschließend Gleichheit aller normalisierten Körperbytes.
 
 `audit_battle_literals.py BUILD REFERENZ CLEAN BUILD_XMAP INVENTAR_JSON` erstellt den Bericht aus dem Kampf-Inventar. Bericht `.toolchain/tmp/battle-literals.json`. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
+## Erweiterter Literalvergleich der Kampf-Helfer (2026-12-16)
+
+Der Prüfer berücksichtigt jetzt Zeiger innerhalb von Linker-Symbolen sowie fünf ARM-Routinen mit eigenen Regeln für PC-relative Ladevorgänge und Verzweigungen. Damit sind **21/22** zunächst unterschiedlichen Helfer auf diese Weise erklärt. Bei `OS_GetInitArenaLo` bleibt ein Literal außerhalb der Linker-Symbole offen. Es enthält im Build `0x02270B00` und in der Referenz `0x02270BC0`. Die übrigen erklärten Literale dieser Routine betreffen `OSi_Initialized`.
+
+Der Vergleich belegt die geprüften Instruktionen und die Herkunft der Referenzliterale aus der sauberen ROM. Die BSS-Zuordnung bleibt eine Annahme aus der Build-Map. Die Bedeutung des offenen Literals und das Laufzeitverhalten sind ungeprüft. Die Spiel-ROM blieb unverändert.

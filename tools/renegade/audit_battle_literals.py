@@ -20,7 +20,7 @@ def audit(built, reference, clean, map_text, inventory):
             r'^\s*([0-9a-fA-F]{8})\s+([0-9a-fA-F]{8})\s+\.\w+\s+(\w+)\s',
             map_text, re.MULTILINE):
         if int(size, 16):
-            names.setdefault(int(address, 16), []).append(name)
+            names.setdefault(int(address, 16), []).append((name, int(size, 16)))
 
     def read(image, address, size):
         base, data = image
@@ -38,6 +38,43 @@ def audit(built, reference, clean, map_text, inventory):
         left, right = read(images[0], a, size), read(images[1], b, size)
         if len(left) != size or len(right) != size:
             continue
+        if row["symbol"] in {"OS_SetIrqFunction", "OS_GetInitArenaHi", "OS_GetInitArenaLo",
+                             "OS_ResetSystem", "FS_ReadFile"}:
+            x, y = bytearray(left), bytearray(right)
+            changes = {}
+            for i in range(0, size - 3, 4):
+                op, other = struct.unpack_from("<I", left, i)[0], struct.unpack_from("<I", right, i)[0]
+                if op != other:
+                    continue
+                # ARM LDR from PC, immediate offset, pre-indexed.
+                if op & 0x0f7f0000 != 0x051f0000:
+                    continue
+                delta = (op & 0xfff) * (1 if op & (1 << 23) else -1)
+                j = i + 8 + delta
+                if j < 0 or j + 4 > size or left[j:j+4] == right[j:j+4]:
+                    continue
+                p, q = struct.unpack_from("<I", left, j)[0], struct.unpack_from("<I", right, j)[0]
+                symbols = [name for start, entries in names.items() for name, length in entries
+                           if start <= p < start + length]
+                if symbols and read(images[2], b + j, 4) == right[j:j+4]:
+                    x[j:j+4] = y[j:j+4]
+                    changes[hex(j)] = {"build_symbol": symbols, "reference": hex(q)}
+            for i in range(0, size - 3, 4):
+                op, other = struct.unpack_from("<I", left, i)[0], struct.unpack_from("<I", right, i)[0]
+                if op == other or op & 0xff000000 != 0xeb000000 or other & 0xff000000 != 0xeb000000:
+                    continue
+                def destination(address, word):
+                    value = word & 0xffffff
+                    if value & 0x800000:
+                        value -= 0x1000000
+                    return address + 8 + value * 4
+                target = destination(a + i, op)
+                if (target == destination(b + i, other)
+                        and read(images[2], b + i, 4) == right[i:i+4]):
+                    x[i:i+4] = y[i:i+4]
+                    changes[hex(i)] = {"branch_target": hex(target)}
+            result[row["symbol"]] = {"explained": bool(changes) and x == y, "literals": changes}
+            continue
         x, y = bytearray(normalize_thumb_calls(left)), bytearray(normalize_thumb_calls(right))
         literals = {}
         for i in range(0, size - 1, 2):
@@ -49,10 +86,13 @@ def audit(built, reference, clean, map_text, inventory):
             if j != k or j < 0 or j + 4 > size or left[j:j+4] == right[j:j+4]:
                 continue
             p, q = struct.unpack_from("<I", left, j)[0], struct.unpack_from("<I", right, k)[0]
-            if p not in names or read(images[2], b + k, 4) != right[k:k+4]:
+            symbols = [name + (f"+{p - start:#x}" if p != start else "")
+                       for start, entries in names.items() for name, length in entries
+                       if start <= p < start + length]
+            if not symbols or read(images[2], b + k, 4) != right[k:k+4]:
                 continue
             x[j:j+4] = y[j:j+4]
-            literals[hex(j)] = {"build_symbol": names[p], "build": hex(p), "reference": hex(q)}
+            literals[hex(j)] = {"build_symbol": symbols, "build": hex(p), "reference": hex(q)}
         result[row["symbol"]] = {"explained": bool(literals) and x == y, "literals": literals}
     return result
 

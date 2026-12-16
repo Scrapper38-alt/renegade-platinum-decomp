@@ -1,6 +1,32 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_route203_gate_runtime": {
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "start": "Prepared Route 203 rival save",
+    "matching_final_frames": 2,
+    "final_frames": 2,
+    "event_checks_per_rom": 5,
+    "matching_save_categories": 9,
+    "save_categories": 10,
+    "trainers_defeated": [
+      322,
+      323,
+      356
+    ],
+    "destination_map": 258,
+    "full_saves_identical": false,
+    "party_hp": [
+      60,
+      66
+    ],
+    "first_move_pp": [
+      21,
+      23
+    ],
+    "scope": "Prepared Level 30 Turtwig, field path with trainer battles. Different battle outcomes in HP and PP remain unexplained.",
+    "tool": "tools/renegade/verify_route203_gate_saves.py"
+  },
   "latest_route203_rival_runtime": {
     "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
     "start_save_sha256": "ad8309a211fb15f192e27379e663ac241e0a9f6060f0b6143724a14e1cb459f5",

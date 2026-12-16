@@ -10,6 +10,7 @@ import struct
 from wild_battle_control import WildBattleControl
 from battle_move_control import BattleMoveControl
 from field_path_control import FieldPathControl
+from field_battle_assist import FieldBattleAssist
 from pathlib import Path
 
 
@@ -98,6 +99,8 @@ def main():
     parser.add_argument("--trace-inputs", action="store_true")
     parser.add_argument("--battle-command-fight", action="store_true",
                         help="touch Fight on the command panel with --battle-move-slot")
+    parser.add_argument("--field-battle-assist", action="store_true",
+                        help="pause field movement and advance trainer battle text")
     parser.add_argument("--field-path", type=Path, help="JSON path of adjacent field coordinates")
     parser.add_argument("--field-pointer", type=lambda value: int(value, 0), help="FieldSystem pointer address for this build")
     parser.add_argument("--field-path-start", type=int, default=0, help="Frame to start following the field path")
@@ -109,6 +112,8 @@ def main():
     parser.add_argument("--state-in", type=Path, help="load a core save state for the same ROM and core")
     parser.add_argument("--state-out", type=Path, help="write a core save state after the last frame")
     args = parser.parse_args()
+    if args.field_battle_assist and (not args.field_path or args.battle_move_slot is None or args.auto_escape_wild):
+        parser.error("--field-battle-assist needs a field path and battle move slot without auto escape")
     if args.frames < 1:
         parser.error("--frames must be positive")
     if args.watch_interval is not None and args.watch_interval < 1:
@@ -324,6 +329,7 @@ def main():
         field_control = FieldPathControl(json.loads(args.field_path.read_text()),
                                          core.retro_get_memory_data(2), core.retro_get_memory_size(2),
                                          args.field_pointer, args.field_path_start)
+    battle_assist = FieldBattleAssist() if args.field_battle_assist else None
     move_control = BattleMoveControl(args.battle_move_slot, args.battle_command_fight) if args.battle_move_slot is not None else None
     frame = 0
     physical_frames = 0
@@ -331,7 +337,8 @@ def main():
         state["frame"] = frame
         override = controller.update(state["video"]) if controller else None
         if field_control:
-            override = field_control.update(frame)
+            battle_override = battle_assist.update(state["video"]) if battle_assist else None
+            override = battle_override if battle_override is not None else field_control.update(frame)
         state["override_buttons"] = override
         if move_control:
             active, touch = move_control.update(state["video"])

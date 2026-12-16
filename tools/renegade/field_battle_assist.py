@@ -1,0 +1,30 @@
+"""Advance battle text while a field path is paused for a trainer battle."""
+
+from wild_battle_control import screen_color
+
+
+class FieldBattleAssist:
+    def __init__(self):
+        self.active = False
+        self.frames = 0
+        self.field_frames = 0
+
+    def update(self, video):
+        """Return button overrides during battle, or None for field control."""
+        color = screen_color(video, 0, 192)
+        if not self.active:
+            if color != (130, 219, 130):
+                return None
+            self.active = True
+            self.frames = self.field_frames = 0
+        if color in ((178, 162, 105), (73, 138, 186)):
+            self.field_frames += 1
+            if self.field_frames >= 30:
+                self.active = False
+                return None
+        else:
+            self.field_frames = 0
+        self.frames += 1
+        if self.frames > 12000:
+            raise RuntimeError("Trainer battle did not return to the field")
+        return ["A"] if self.frames % 20 < 5 else []

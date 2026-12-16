@@ -1,3 +1,9 @@
+## Versteckte Entwicklungsitems (2026-12-16)
+
+Die Quellenprüfung verknüpft jetzt versteckte Items über ihre Flag-IDs mit den Kartenereignissen. Sie erfasst Koordinaten, Menge und Suchbereich. Für **30/48 ausgewählte Entwicklungsregeln mit Item (62,5 %)** gibt es mindestens einen versteckten Fundstellenkandidaten.
+
+Zusammen mit sichtbaren Fundstellen, Skripten und Märkten haben 48/48 Regeln mindestens einen Kandidaten. Storybedingungen und begehbare Einzelkacheln bleiben ungeprüft. Sechs gezielte Tests bestanden. Die Spiel-ROM blieb unverändert.
+
 ## Entwicklungsitems im Spezialmarkt (2026-12-16)
 
 Der Eisstein wird im Marktquellcode jetzt über seinen Renegade-Namen angesprochen. Er belegt weiterhin den ursprünglichen Contest-Pass-Slot. Der neu gebaute ROM-Hash bleibt `5634ae9a503dd593e70f9e4a2f0727975f522ecb`.

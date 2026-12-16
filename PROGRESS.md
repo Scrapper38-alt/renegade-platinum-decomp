@@ -1,3 +1,11 @@
+## Honigbäume und Munchlax-Auswahl (2026-12-16)
+
+**7/7 geprüfte Auswahl- und Zeitroutinen (100 %)** stimmen nach Normalisierung der Aufrufadressen mit der Referenz überein. Das umfasst die Auswahl der Baumgruppe, des Slots, der Tabelle und der Munchlax-Bäume sowie das Schütteln und die Sechs-Stunden-Prüfung. Zufallszahlengenerator und Division wurden zusätzlich verglichen. Die Fehlerausgabe hinter einer fehlgeschlagenen Assertion wurde nicht vollständig geprüft.
+
+**18/18 Tabelleneinträge (100 %)** stimmen in beiden ROMs und den editierbaren Quelldaten überein. Auch das gesamte Begegnungsarchiv ist bytegleich. Die Prüfung umfasst keine vollständige Spielrunde und belegt keine Gesamtquote für die Erreichbarkeit aller 493 Arten.
+
+Das Prüfwerkzeug ist `tools/renegade/verify_honey_selection.py`. Die Spiel-ROM blieb unverändert.
+
 ## Wiederprüfung der Overlay-Diagnose (2026-12-16)
 
 Die Neuprüfung vergleicht den Build, die saubere US-Rev.-0-ROM und die Renegade-Referenz. 117 Overlays sind zwischen sauberer ROM und Ziel unverändert. Drei davon, 61, 66 und 97, sind im Build 96, 32 beziehungsweise 1.280 Bytes kürzer. Der direkte Vergleich bestätigt, dass auch Overlay 97 der Renegade-Referenz bytegleich mit sauberem Platinum ist. Diese Größenabweichung liegt daher bereits im Platinum-Decomp-Build und belegt keinen fehlenden Renegade-Patch.

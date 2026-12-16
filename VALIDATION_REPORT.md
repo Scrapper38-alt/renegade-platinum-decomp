@@ -1,3 +1,11 @@
+## Honigbäume und Munchlax-Auswahl (2026-12-16)
+
+**7/7 geprüfte Auswahl- und Zeitroutinen (100 %)** stimmen nach Normalisierung der Aufrufadressen mit der Referenz überein. Das umfasst die Auswahl der Baumgruppe, des Slots, der Tabelle und der Munchlax-Bäume sowie das Schütteln und die Sechs-Stunden-Prüfung. Zufallszahlengenerator und Division wurden zusätzlich verglichen. Die Fehlerausgabe hinter einer fehlgeschlagenen Assertion wurde nicht vollständig geprüft.
+
+**18/18 Tabelleneinträge (100 %)** stimmen in beiden ROMs und den editierbaren Quelldaten überein. Auch das gesamte Begegnungsarchiv ist bytegleich. Die Prüfung umfasst keine vollständige Spielrunde und belegt keine Gesamtquote für die Erreichbarkeit aller 493 Arten.
+
+Das Prüfwerkzeug ist `tools/renegade/verify_honey_selection.py`. Die Spiel-ROM blieb unverändert.
+
 ## Wildbegegnungen: getrennte Overlay- und ARM9-Aufrufziele (2026-12-16)
 
 Der aktuelle Encounter-Aufrufgraph vergleicht **37/37 native Routinen** nach Normalisierung der Aufrufadressen; zusätzlich sind 47 externe ARM9-Routinen bytegleich. Die separate Overlay-6-Prüfung bestätigt **7/7 erreichbare Helfer**. Fünf dieser Overlay-Ziele waren zuvor fälschlich im ARM9-Zähler als offen enthalten.

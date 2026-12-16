@@ -1,4 +1,5 @@
 {
+  "latest_honey_selection": {"routines_compared": 7, "routines_total": 7, "slots_matched": 18, "slots_total": 18, "tool": "tools/renegade/verify_honey_selection.py", "scope": "Honey-tree selection and timing, normalized Thumb calls. Assertion debug callees and full gameplay remain unverified."},
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "latest_eterna_jupiter": {

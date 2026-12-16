@@ -132,6 +132,7 @@ text_banks = custom_target('pl_msg.narc',
     command: [
         nitroarc_exe,
         '--create',
+        '--trim-final-padding',
         '--index',
         '--files-from', text_banks_order,
         '--file', '@OUTPUT0@',

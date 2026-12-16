@@ -105,7 +105,7 @@ static Driver driver = {
     .outputs = {
         .archives = (Archive[]) {
             [A_EVENTS] = { .filename = "zone_event.narc" },
-            [A_GROUPS] = { .filename = "map_matrix.narc" },
+            [A_GROUPS] = { .filename = "map_matrix.narc", .trimFinalPadding = true },
             { 0 },
         },
 

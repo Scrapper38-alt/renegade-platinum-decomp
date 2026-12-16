@@ -97,6 +97,7 @@ enum {
     no_recurse,
     named,
     stripped,
+    trim_final_padding,
 
     help,
     version,
@@ -124,6 +125,7 @@ static const option_cfg_t s_options[] = {
     [no_recurse]      = { "no-recursion",    NULL, 'R', 0, false },
     [named]           = { "named",           NULL, 'N', 0, false },
     [stripped]        = { "stripped",        NULL, 'S', 0, false },
+    [trim_final_padding] = { "trim-final-padding", NULL, 0, 0, false },
 
     [help]    = { "help",    NULL, '?', 'h', false },
     [version] = { "version", NULL, 'V',  0,  false },
@@ -181,6 +183,7 @@ int parse_opts(const char **argv, options_t *opts) {
         case no_recurse:      opts->no_recurse = true; break;
         case named:           opts->named = true; break;
         case stripped:        opts->stripped = true; break;
+        case trim_final_padding: opts->trim_final_padding = true; break;
 
         case OPT_ERROR:
             progerr("%s", parser.errmsg);
@@ -229,6 +232,7 @@ static void exit_help(const char *name, int exit_status) {
     puts("  -R, --no-recursion       do not discover files in subdirectories");
     puts("  -O, --single-file=FILE   specify FILE as the only member file");
     puts("  -S, --stripped           do not write the signed file-type header");
+    puts("      --trim-final-padding remove unreferenced bytes after the last member");
     puts("");
     puts("Tabulated data options:");
     puts("  -F, --format=FORMAT  output data in FORMAT (default: markdown)");

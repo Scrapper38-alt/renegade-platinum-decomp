@@ -2912,3 +2912,9 @@ Der Datenprozessor wurde kompiliert und der Generator hat das Pokédex-Archiv er
 ## Gesamt-ROM nach NARC-Header-Fix
 
 Der Vollbuild wurde abgeschlossen: ROM-SHA-1 `463578f3ae2b18ec9ef6674201c61e871f4da5e1`. Der erneute Audit bestätigt 53.301/53.301 NARC-Payloads, null Pfadabweichungen, null Nicht-NARC-Dateiabweichungen und identisches ARM7. **205/214 NARC-Container (95,79 %) sind roh bytegleich**; neun Container bleiben roh abweichend, jeweils ohne abweichende oder fehlende Member-Payloads. ARM9 und 116/122 Overlays weichen weiter ab. Die Zahl 95,79 % beschreibt nur rohe Archivdateien, nicht die Gesamtumsetzung. Audit: `.toolchain/tmp/current-fullrom-audit-463578f3.json`.
+
+## Drei Archive ohne unreferenzierte Endauffüllung
+
+`map_matrix.narc`, `land_data.narc` und `pl_msg.narc` stimmen nach dem gezielten Entfernen unreferenzierter Bytes am Ende des GMIF-Abschnitts jeweils bytegenau mit der Referenz überein (**3/3**). Die Nitroarc-Option prüft BTAF/FIMG-Strukturen und kürzt ausschließlich hinter dem größten Member-Endoffset. Der Datenprozessor schaltet die gleiche Regel nur für `map_matrix.narc` ein.
+
+Der Vollbuild gelang mit SHA-1 `1771392879db52f58d545a7136b35d716d0dfe94`. Der Gesamt-Audit meldet **208/214 bytegleiche Roharchive**, 53.301/53.301 bytegleiche Nutzdaten, keine Pfad- oder Nicht-NARC-Abweichungen und identisches ARM7. Sechs Archive sowie ARM9 und 116/122 Overlays unterscheiden sich weiter. Audit: `.toolchain/tmp/current-fullrom-audit-padding-trim.json`. Es wurde kein Emulatorlauf ausgeführt; eine globale Umsetzungsquote ist nicht belegt.

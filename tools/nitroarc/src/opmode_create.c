@@ -55,6 +55,7 @@ static int collect_explicit_files(const char *fdata, packcfg_t *out_cfg);
 static int collect_implicit_files(strvec_t *files, const strvec_t *excls, size_t *out_nexpls);
 static int pack_archive(packcfg_t *cfg, void **out_data, size_t *out_size);
 static int write_index(const char *fname, bool index, bool namespace, const strvec_t *files, const char *indir);
+static int trim_final_narc_padding(void *data, size_t *size);
 
 #define HIT_DOTORDER  (1 << 0)
 #define HIT_DOTIGNORE (1 << 1)
@@ -108,6 +109,7 @@ extern int tool_create(const options_t *opts) {
             || collect_explicit_files(f_incl, &cfg)
             || collect_implicit_files(&cfg.files, &excls, &nexpls)
             || pack_archive(&cfg, (void **)&data, &size)
+            || (opts->trim_final_padding && trim_final_narc_padding(data, &size))
             || set_workdir(ogcwd)
             || write_file(opts->file, data, size)
             || write_index(opts->file, opts->index, opts->index_ns, &cfg.files, opts->argv[0])
@@ -125,6 +127,68 @@ extern int tool_create(const options_t *opts) {
     if (dots & HIT_DOTIGNORE) free((char *)opts->exclude_from);
 
     return errc;
+}
+
+static uint16_t read_u16(const uint8_t *data)
+{
+    return (uint16_t)(data[0] | ((uint16_t)data[1] << 8));
+}
+
+static uint32_t read_u32(const uint8_t *data)
+{
+    return (uint32_t)data[0] | ((uint32_t)data[1] << 8)
+        | ((uint32_t)data[2] << 16) | ((uint32_t)data[3] << 24);
+}
+
+static void write_u32(uint8_t *data, uint32_t value)
+{
+    data[0] = (uint8_t)value;
+    data[1] = (uint8_t)(value >> 8);
+    data[2] = (uint8_t)(value >> 16);
+    data[3] = (uint8_t)(value >> 24);
+}
+
+static int trim_final_narc_padding(void *data, size_t *size)
+{
+    uint8_t *bytes = data;
+    size_t cursor;
+    size_t fimg_offset = 0;
+    uint32_t fimg_size = 0;
+    uint32_t max_member_end = 0;
+
+    if (*size < 16 || memcmp(bytes, "NARC", 4) != 0) return PROGRAM_EGENERAL;
+    uint16_t header_size = read_u16(bytes + 12);
+    uint16_t section_count = read_u16(bytes + 14);
+    if (header_size < 16 || header_size > *size) return PROGRAM_EGENERAL;
+    cursor = header_size;
+
+    for (uint16_t i = 0; i < section_count; i++) {
+        if (cursor > *size || *size - cursor < 8) return PROGRAM_EGENERAL;
+        uint32_t section_size = read_u32(bytes + cursor + 4);
+        if (section_size < 8 || section_size > *size - cursor) return PROGRAM_EGENERAL;
+        if (memcmp(bytes + cursor, "BTAF", 4) == 0) {
+            if (section_size < 12) return PROGRAM_EGENERAL;
+            uint16_t count = read_u16(bytes + cursor + 8);
+            if ((size_t)count > (section_size - 12) / 8) return PROGRAM_EGENERAL;
+            for (uint16_t j = 0; j < count; j++) {
+                uint32_t end = read_u32(bytes + cursor + 12 + (size_t)j * 8 + 4);
+                if (end > max_member_end) max_member_end = end;
+            }
+        } else if (memcmp(bytes + cursor, "GMIF", 4) == 0) {
+            fimg_offset = cursor;
+            fimg_size = section_size;
+            if (i != section_count - 1) return PROGRAM_EGENERAL;
+        }
+        cursor += section_size;
+    }
+
+    if (!fimg_offset || fimg_size < 8 || max_member_end > fimg_size - 8) return PROGRAM_EGENERAL;
+    size_t new_size = fimg_offset + 8 + max_member_end;
+    if (new_size > *size || new_size > UINT32_MAX) return PROGRAM_EGENERAL;
+    write_u32(bytes + fimg_offset + 4, 8 + max_member_end);
+    write_u32(bytes + 8, (uint32_t)new_size);
+    *size = new_size;
+    return PROGRAM_ENONE;
 }
 
 static char* join_paths(const char *parent, const char *entry) {

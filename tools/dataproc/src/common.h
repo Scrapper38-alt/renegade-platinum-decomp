@@ -86,7 +86,7 @@ enum TextFileWrap {
     TEXT_FILE_WRAP_TEMPLATE,
 };
 
-typedef struct Archive    { const char *filename; bool zeroUnnamedRoot;    } Archive;
+typedef struct Archive    { const char *filename; bool zeroUnnamedRoot; bool trimFinalPadding; } Archive;
 typedef struct TextFile   { const char *filename; enum TextFileWrap wrap; } TextFile;
 typedef struct BinaryFile { const char *filename;                         } BinaryFile;
 typedef struct TextBank   { const char *filename; int key;                } TextBank;

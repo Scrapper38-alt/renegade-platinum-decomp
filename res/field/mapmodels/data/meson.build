@@ -675,6 +675,7 @@ map_data_narc = custom_target('land_data.narc',
     command: [
         nitroarc_exe,
         '--create',
+        '--trim-final-padding',
         '--files-from', files('map_data.order'),
         '--file', '@OUTPUT0@',
         '@PRIVATE_DIR@',

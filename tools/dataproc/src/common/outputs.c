@@ -288,8 +288,66 @@ static bool ZeroUnnamedRoot(void *data, size_t size)
     return false;
 }
 
+static bool TrimFinalNarcPadding(void *data, size_t *size)
+{
+    uint8_t *bytes = data;
+    uint16_t headerSize, sectionCount;
+    size_t cursor;
+    uint32_t maxMemberEnd = 0;
+    size_t fimgOffset = 0;
+    uint32_t fimgSize = 0;
+
+    if (*size < 16 || memcmp(bytes, "NARC", 4) != 0) return false;
+    headerSize = (uint16_t)(bytes[12] | ((uint16_t)bytes[13] << 8));
+    sectionCount = (uint16_t)(bytes[14] | ((uint16_t)bytes[15] << 8));
+    if (headerSize < 16 || headerSize > *size) return false;
+    cursor = headerSize;
+
+    for (uint16_t i = 0; i < sectionCount; i++) {
+        if (cursor > *size || *size - cursor < 8) return false;
+        uint32_t sectionSize = (uint32_t)bytes[cursor + 4]
+            | ((uint32_t)bytes[cursor + 5] << 8)
+            | ((uint32_t)bytes[cursor + 6] << 16)
+            | ((uint32_t)bytes[cursor + 7] << 24);
+        if (sectionSize < 8 || sectionSize > *size - cursor) return false;
+        if (memcmp(bytes + cursor, "BTAF", 4) == 0) {
+            if (sectionSize < 12) return false;
+            uint16_t count = (uint16_t)(bytes[cursor + 8] | ((uint16_t)bytes[cursor + 9] << 8));
+            if ((size_t)count > (sectionSize - 12) / 8) return false;
+            for (uint16_t j = 0; j < count; j++) {
+                size_t entry = cursor + 12 + (size_t)j * 8;
+                uint32_t end = (uint32_t)bytes[entry + 4]
+                    | ((uint32_t)bytes[entry + 5] << 8)
+                    | ((uint32_t)bytes[entry + 6] << 16)
+                    | ((uint32_t)bytes[entry + 7] << 24);
+                if (end > maxMemberEnd) maxMemberEnd = end;
+            }
+        } else if (memcmp(bytes + cursor, "GMIF", 4) == 0) {
+            fimgOffset = cursor;
+            fimgSize = sectionSize;
+            if (i != sectionCount - 1) return false;
+        }
+        cursor += sectionSize;
+    }
+
+    if (!fimgOffset || fimgSize < 8 || maxMemberEnd > fimgSize - 8) return false;
+    size_t newSize = fimgOffset + 8 + maxMemberEnd;
+    if (newSize > *size) return false;
+    uint32_t newFimgSize = 8 + maxMemberEnd;
+    bytes[fimgOffset + 4] = (uint8_t)newFimgSize;
+    bytes[fimgOffset + 5] = (uint8_t)(newFimgSize >> 8);
+    bytes[fimgOffset + 6] = (uint8_t)(newFimgSize >> 16);
+    bytes[fimgOffset + 7] = (uint8_t)(newFimgSize >> 24);
+    bytes[8] = (uint8_t)newSize;
+    bytes[9] = (uint8_t)(newSize >> 8);
+    bytes[10] = (uint8_t)(newSize >> 16);
+    bytes[11] = (uint8_t)(newSize >> 24);
+    *size = newSize;
+    return true;
+}
+
 // Pack every member of an archive into a NARC and write it.
-static bool WriteArchive(const char *filename, ArchiveState *state, bool zeroUnnamedRoot)
+static bool WriteArchive(const char *filename, ArchiveState *state, bool zeroUnnamedRoot, bool trimFinalPadding)
 {
     size_t count = Buffer_Count(&state->members, Member);
     if (count == 0) {
@@ -316,11 +374,13 @@ static bool WriteArchive(const char *filename, ArchiveState *state, bool zeroUnn
 
     void    *data = NULL;
     uint32_t size = 0;
+    size_t archiveSize;
     if (errc == 0) errc = nitroarc_pseal(&p, &data, &size);
     if (errc != 0) {
         fprintf(stderr, "error packing '%s': %s\n", filename, nitroarc_errs(errc));
         return false;
     }
+    archiveSize = size;
 
     if (zeroUnnamedRoot && !ZeroUnnamedRoot(data, size)) {
         fprintf(stderr, "error packing '%s': unexpected unnamed FNTB root entry\n", filename);
@@ -328,7 +388,13 @@ static bool WriteArchive(const char *filename, ArchiveState *state, bool zeroUnn
         return false;
     }
 
-    bool ok = Write(filename, data, size);
+    if (trimFinalPadding && !TrimFinalNarcPadding(data, &archiveSize)) {
+        fprintf(stderr, "error packing '%s': invalid final NARC padding\n", filename);
+        free(data);
+        return false;
+    }
+
+    bool ok = Write(filename, data, archiveSize);
     free(data);
     return ok;
 }
@@ -557,7 +623,7 @@ bool Output_WriteAll(Outputs *o)
     bool ok = true;
 
     for (size_t i = 0; i < numArchives; i++) {
-        ok = WriteArchive(o->archives[i].filename, &archiveState[i], o->archives[i].zeroUnnamedRoot) && ok;
+        ok = WriteArchive(o->archives[i].filename, &archiveState[i], o->archives[i].zeroUnnamedRoot, o->archives[i].trimFinalPadding) && ok;
     }
 
     for (size_t i = 0; i < numTextFiles; i++) {

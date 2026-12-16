@@ -53,6 +53,7 @@ struct options {
     unsigned int no_recurse : 1; // -R, --no-recursion
     unsigned int named      : 1; // -N, --named
     unsigned int stripped   : 1; // -S, --stripped
+    unsigned int trim_final_padding : 1; // --trim-final-padding
 
     int          argc;
     const char **argv;

@@ -2411,3 +2411,7 @@ Für `trdata.narc`, `trpoke.narc`, `wotbl.narc` und `zukan_enc_platinum.narc` is
 ## Gesamt-ROM nach Archivkorrektur
 
 Der neue Vollbuild hat SHA-1 `463578f3ae2b18ec9ef6674201c61e871f4da5e1`. Der Audit bestätigt **53.301/53.301 NARC-Payloads**. **205/214 Archive (95,79 %)** sind im Rohformat bytegleich; neun NARC-Container unterscheiden sich trotz identischer Member-Payloads. ARM7 und Nicht-NARC-Dateien stimmen überein. ARM9 und 116/122 Overlays weichen ab. Das ist keine Gesamtquote der Rekonstruktion. Details: `.toolchain/tmp/current-fullrom-audit-463578f3.json`.
+
+## NARC-Endauffüllung
+
+Der Nitroarc-Packer und Datenprozessor entfernen bei den gezielt ausgewählten Archiven nur unreferenzierte Bytes hinter dem letzten FATB/BTAF-Member. `map_matrix.narc`, `land_data.narc` und `pl_msg.narc` sind nach der Änderung bytegenau zur Referenz. Im Gesamt-ROM-Audit stimmen **208/214 Roharchive** und **53.301/53.301 Nutzdaten** überein. Sechs NARC-Container und mehrere Codebereiche bleiben offen.

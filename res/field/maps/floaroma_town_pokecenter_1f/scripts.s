@@ -2,6 +2,10 @@
 #include "res/text/bank/floaroma_town_pokecenter_1f.h"
 #include "res/field/maps/locals/floaroma_town_pokecenter_1f.h"
 
+#define FLAG_FLOAROMA_INTERVIEW_WON 0x08C5
+#define FLAG_FLOAROMA_CHIKORITA_RECEIVED 0x0901
+#define FLAG_FLOAROMA_CYNDAQUIL_RECEIVED 0x0902
+
 
     ScriptEntry FloaromaTownPokecenter1F_Nurse
     ScriptEntry FloaromaTownPokecenter1F_PokefanM
@@ -44,9 +48,9 @@ FloaromaTownPokecenter1F_Interviewer:
     LockAll
     FacePlayer
     BufferPlayerName 0
-    GoToIfSet 0x0902, FloaromaTownPokecenter1F_GiveTotodile
-    GoToIfSet 0x0901, FloaromaTownPokecenter1F_GiveCyndaquil
-    GoToIfSet 0x08C5, FloaromaTownPokecenter1F_GiveChikorita
+    GoToIfSet FLAG_FLOAROMA_CYNDAQUIL_RECEIVED, FloaromaTownPokecenter1F_GiveTotodile
+    GoToIfSet FLAG_FLOAROMA_CHIKORITA_RECEIVED, FloaromaTownPokecenter1F_GiveCyndaquil
+    GoToIfSet FLAG_FLOAROMA_INTERVIEW_WON, FloaromaTownPokecenter1F_GiveChikorita
     Message FloaromaTownPokecenter1F_Text_InterviewerOffer
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, FloaromaTownPokecenter1F_InterviewAccepted
@@ -77,7 +81,7 @@ FloaromaTownPokecenter1F_GiveChikorita:
     ShowYesNoMenu VAR_RESULT
     CloseMessage
     CallIfEq VAR_RESULT, MENU_YES, FloaromaTownPokecenter1F_NicknamePokemon
-    SetFlag 0x0901
+    SetFlag FLAG_FLOAROMA_CHIKORITA_RECEIVED
     GoTo FloaromaTownPokecenter1F_GiveCyndaquil
 
 FloaromaTownPokecenter1F_InterviewAccepted:
@@ -108,7 +112,7 @@ FloaromaTownPokecenter1F_InterviewAccepted:
     Message FloaromaTownPokecenter1F_Text_InterviewWon
     WaitButton
     CloseMessage
-    SetFlag 0x08C5
+    SetFlag FLAG_FLOAROMA_INTERVIEW_WON
     ReleaseAll
     End
 
@@ -161,7 +165,7 @@ FloaromaTownPokecenter1F_GiveCyndaquil:
     ShowYesNoMenu VAR_RESULT
     CloseMessage
     CallIfEq VAR_RESULT, MENU_YES, FloaromaTownPokecenter1F_NicknamePokemon
-    SetFlag 0x0902
+    SetFlag FLAG_FLOAROMA_CYNDAQUIL_RECEIVED
     GoTo FloaromaTownPokecenter1F_GiveTotodile
 
 FloaromaTownPokecenter1F_GiveTotodile:

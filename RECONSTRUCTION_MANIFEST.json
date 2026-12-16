@@ -322,6 +322,7 @@
     "tool": "tools/renegade/verify_jubilife_school_saves.py"
   },
   "current_validation": {
+    "floaroma_starter_flags": {"named_flags": 3, "total_flags": 3, "rom_unchanged": true, "build_sha1": "7e5e334475a1bacd8811ae4b6e21c664147639a0", "scope": "Source names for interview win and Chikorita/Cyndaquil gifts; identical rebuilt ROM."},
     "secure_area_crc": {"build_sha1": "7e5e334475a1bacd8811ae4b6e21c664147639a0", "build_crc": "60eb", "reference_crc": "f8b8", "header_checks_passed": 31, "header_checks_total": 31, "structure_checks_passed": 23, "structure_checks_total": 23, "tool_tests_passed": 7, "tool_tests_total": 7, "intro_matching_snapshots": 5, "intro_snapshots_total": 5, "intro_frames": 16000, "scope": "Stock CPUE encryption prefix verified; physical hardware and full gameplay remain unverified."},
     "bidirectional_save_loading": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",

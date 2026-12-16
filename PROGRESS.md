@@ -4426,3 +4426,15 @@ Die gesamte Spielgleichheit bleibt ungeprüft. Ein Test auf echter Hardware fehl
 Die neue ROM hat SHA-1 `7e5e334475a1bacd8811ae4b6e21c664147639a0`.
 
 Der neue Build und die Referenz lieferten im Emulator bei identischen Eingaben **5/5 gleiche Bildmesspunkte (100 %)** innerhalb der ersten 16.000 Frames. Auch die gepackte Zwischendatei stimmte überein. Es gab keine RAM-Schreibzugriffe.
+
+## Starter-Flags in Floaroma (2026-12-16)
+
+**3/3 Flags (100 %)** sind im Skript jetzt benannt. `0x08C5` wird nach dem
+gewonnenen Interviewkampf gesetzt. Beim nächsten Gespräch beginnt die Vergabe
+mit Endivie. `0x0901` wird nach Endivie gesetzt und führt beim nächsten
+Gespräch zu Feurigel. `0x0902` wird nach Feurigel gesetzt und führt zu
+Karnimani. Bei genügend freien Teamplätzen läuft die Vergabe direkt weiter.
+Bei vollem Team bleibt der bereits gesetzte Fortschritt erhalten.
+
+Der neu gebaute ROM-Hash ist mit dem vorherigen Build identisch. Die Namen
+ändern keine Spielbytes. Ein neuer Interviewdurchlauf war dafür nicht nötig.

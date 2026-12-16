@@ -3805,6 +3805,32 @@
       "settings_fields": 6,
       "settings_match": true,
       "scope": "One default settings combination; non-default bitfields checked by unit test only. ROM unchanged."
+    },
+    "named_different_length_overlays": {
+      "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+      "counts": {
+        "61": {
+          "matched_functions": 65,
+          "matched_bytes": 3724,
+          "relocated_calls": 106,
+          "unresolved_functions": 78,
+          "excluded_functions": 3
+        },
+        "66": {
+          "unresolved_functions": 235,
+          "matched_functions": 306,
+          "matched_bytes": 12700,
+          "relocated_calls": 171
+        },
+        "97": {
+          "unresolved_functions": 123,
+          "matched_functions": 114,
+          "matched_bytes": 5252,
+          "relocated_calls": 42
+        }
+      },
+      "scope": "Named text symbols only, original addresses inferred from names. Unnamed data and runtime semantics unverified.",
+      "rom_changed": false
     }
   },
   "latest_route202_wild_encounter_runtime_sample": {

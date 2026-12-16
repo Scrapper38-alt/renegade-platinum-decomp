@@ -3700,3 +3700,9 @@ Die zuvor verwendete Labor-Spielstandkopie enthält das Pokédex-Flag, aber das 
 Der Spielstandprüfer liest Texttempo, Ton, Kampfstil, Kampfszene, Tastenbelegung und Rahmen einzeln aus dem nativen Optionswort. Das reservierte Bit wird separat verglichen. Ein Werkzeugtest prüft die Bitgrenzen mit abweichenden Werten.
 
 Die vorhandenen Cynthia-Spielstände von Build `5634ae9a` und Referenz stimmen in **10/10 geprüften Kategorien (100 %)** überein, einschließlich der sechs Optionen. Beide verwenden dieselbe Standardkombination. Andere Einstellungen wurden hier nur am Decoder geprüft. Die ROM blieb unverändert. Eine globale Umsetzungsquote lässt sich daraus nicht ableiten.
+
+## Unterschiedlich lange Overlays nach Symbolnamen (2026-12-16)
+
+Der Prüfer `tools/renegade/audit_named_overlay_functions.py` vergleicht benannte Textsymbole der Overlays 61, 66 und 97 anhand der in den Symbolnamen enthaltenen ursprünglichen Adressen. Er prüft Grenzen und akzeptiert abweichende Thumb-Aufrufe nur bei zugeordnetem Ziel.
+
+Für Build `5634ae9a` stimmen **485/924 benannte Symbole (52,49 %)** in dieser begrenzten Prüfung überein. Das sind 21.676 Bytes. 436 Symbole bleiben ungeklärt, drei wurden wegen überlappender oder ungültiger Grenzen ausgeschlossen. Nicht benannte Daten und die Laufzeitsemantik sind damit nicht geprüft. Die ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.

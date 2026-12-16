@@ -1,0 +1,26 @@
+import struct
+import unittest
+
+from audit_named_overlay_functions import compare_function, named_functions
+
+
+class NamedOverlayTests(unittest.TestCase):
+    def test_relocated_call_requires_mapped_destination(self):
+        source = struct.pack("<HH", 0xf000, 0xf806)
+        target = struct.pack("<HH", 0xf000, 0xf80e)
+        self.assertEqual(compare_function(source, target, 0x1000, 0x2000, {}), (False, 0))
+        self.assertEqual(compare_function(source, target, 0x1000, 0x2000,
+                                          {0x1010: 0x2020}), (True, 1))
+
+    def test_equal_call_encoding_does_not_prove_same_destination(self):
+        call = struct.pack("<HH", 0xf000, 0xf806)
+        self.assertEqual(compare_function(call, call, 0x1000, 0x2000, {}), (False, 0))
+
+    def test_original_address_must_be_inside_overlay(self):
+        entries = [(0x1000, 4, ".text", "ov61_00002000", "object"),
+                   (0x1004, 4, ".text", "ov61_00003000", "object")]
+        self.assertEqual(len(named_functions(entries, 61, 0x2000, 8)), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

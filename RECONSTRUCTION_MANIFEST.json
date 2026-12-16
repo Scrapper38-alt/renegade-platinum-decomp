@@ -3810,10 +3810,10 @@
       "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
       "counts": {
         "61": {
-          "matched_functions": 69,
-          "matched_bytes": 4560,
-          "relocated_calls": 115,
-          "unresolved_functions": 74,
+          "matched_functions": 93,
+          "matched_bytes": 6208,
+          "relocated_calls": 140,
+          "unresolved_functions": 50,
           "excluded_functions": 3
         },
         "66": {

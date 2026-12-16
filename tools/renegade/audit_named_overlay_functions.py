@@ -65,17 +65,27 @@ def mapped_word(source, target, objects):
 
 def literal_relocations(source_address, target_address, source, target, overlay_base,
                         overlay_data, target_base, target_data, objects, modes):
-    """Identify corresponding literal words referenced by Thumb PC-relative loads."""
+    """Identify corresponding literal words referenced by PC-relative loads."""
     words = {}
     for offset in range(0, len(source) - 1, 2):
-        if mode_at(modes, source_address + offset) != "t":
+        mode = mode_at(modes, source_address + offset)
+        if mode == "t":
+            x = struct.unpack_from("<H", source, offset)[0]
+            y = struct.unpack_from("<H", target, offset)[0]
+            if x != y or x & 0xf800 != 0x4800:
+                continue
+            a = ((source_address + offset + 4) & ~3) + (x & 255) * 4
+            b = ((target_address + offset + 4) & ~3) + (y & 255) * 4
+        elif mode == "a" and (source_address + offset) % 4 == 0 and offset + 4 <= len(source):
+            x = struct.unpack_from("<I", source, offset)[0]
+            y = struct.unpack_from("<I", target, offset)[0]
+            if x != y or x & 0x0f7f0000 != 0x051f0000:
+                continue
+            displacement = (x & 0xfff) * (1 if x & 0x800000 else -1)
+            a = source_address + offset + 8 + displacement
+            b = target_address + offset + 8 + displacement
+        else:
             continue
-        x = struct.unpack_from("<H", source, offset)[0]
-        y = struct.unpack_from("<H", target, offset)[0]
-        if x != y or x & 0xf800 != 0x4800:
-            continue
-        a = ((source_address + offset + 4) & ~3) + (x & 255) * 4
-        b = ((target_address + offset + 4) & ~3) + (y & 255) * 4
         i, j = a - overlay_base, b - target_base
         if (i < 0 or j < 0 or i + 4 > len(overlay_data) or j + 4 > len(target_data)
                 or mode_at(modes, a) != "d"):
@@ -101,7 +111,16 @@ def named_functions(entries, ident, target_base, target_size):
     return sorted(result, key=lambda row: row[1])
 
 
-def compare_function(source, target, source_address, target_address, destinations, literals=None):
+def arm_branch(word, address):
+    if word & 0x0e000000 != 0x0a000000 or word >> 28 == 15:
+        return None
+    displacement = (word & 0xffffff) << 2
+    if displacement & 0x2000000:
+        displacement -= 0x4000000
+    return address + 8 + displacement
+
+
+def compare_function(source, target, source_address, target_address, destinations, literals=None, modes=None):
     if len(source) != len(target):
         return False, 0
     calls = 0
@@ -109,6 +128,30 @@ def compare_function(source, target, source_address, target_address, destination
     while offset < len(source):
         if literals and offset in literals:
             offset += 4
+            continue
+        mode = mode_at(modes, source_address + offset) if modes else "t"
+        if mode == "a":
+            if (source_address + offset) % 4 or offset + 4 > len(source):
+                return False, calls
+            x = struct.unpack_from("<I", source, offset)[0]
+            y = struct.unpack_from("<I", target, offset)[0]
+            a, b = arm_branch(x, source_address + offset), arm_branch(y, target_address + offset)
+            if a is not None or b is not None:
+                if a is None or b is None or x >> 24 != y >> 24:
+                    return False, calls
+                internal = (source_address <= a < source_address + len(source)
+                            and b - target_address == a - source_address)
+                if a != b and destinations.get(a) != b and not internal:
+                    return False, calls
+                calls += x != y
+            elif x != y:
+                return False, calls
+            offset += 4
+            continue
+        if mode != "t":
+            if source[offset:offset + 2] != target[offset:offset + 2]:
+                return False, calls
+            offset += 2
             continue
         a = thumb_call(source, offset, source_address)
         b = thumb_call(target, offset, target_address)
@@ -153,7 +196,8 @@ def audit(build, target, groups, modes=None):
             if modes and group in modes:
                 literals = literal_relocations(address, original, left, right, base, data,
                                                target_base, target_data, objects, modes[group])
-            ok, calls = compare_function(left, right, address, original, destinations, literals)
+            ok, calls = compare_function(left, right, address, original, destinations, literals,
+                                         modes.get(group) if modes else None)
             if ok:
                 counts["matched_functions"] += 1
                 counts["matched_bytes"] += size

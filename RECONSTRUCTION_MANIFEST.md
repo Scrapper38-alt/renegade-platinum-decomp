@@ -2040,7 +2040,7 @@ Die ROM blieb unverändert. Ein GTS-Lauf mit einer Online-Suche wurde nicht ausg
 
 ## Evoli-Argumente in der Professor-Einleitung (2026-12-15)
 
-Der Audit prüft jetzt die Übergabe der Art-ID 133 an den jeweiligen Sprite- und Ruf-Aufruf. In der Referenz wird die ID über PC-relative Thumb-Ladevorgänge gelesen. Der Build lädt sie als unmittelbaren Wert in dasselbe Argumentregister. Beide Stellen enthalten danach einen direkten Aufruf.
+Der Audit prüft jetzt die Übergabe der Art-ID 133 an den jeweiligen Sprite- und Ruf-Aufruf. In der Referenz wird die ID über PC-relative ARM- und Thumb-Ladevorgänge gelesen. Der Build lädt sie als unmittelbaren Wert in dasselbe Argumentregister. Beide Stellen enthalten danach einen direkten Aufruf.
 
 **55/55 ausgewählte Engine-Kontrollen (100 %)** und **19/19 Werkzeugtests** bestehen. Die ROM blieb unverändert. Die vollständige Einleitung mit allen Animationen wurde in diesem Schritt nicht erneut ausgeführt. Eine Gesamtumsetzungsquote bleibt offen.
 
@@ -2490,6 +2490,6 @@ Die vorhandenen Cynthia-Spielstände von Build `5634ae9a` und Referenz stimmen i
 
 ## Unterschiedlich lange Overlays nach Symbolnamen (2026-12-16)
 
-Der Prüfer `tools/renegade/audit_named_overlay_functions.py` vergleicht benannte Textsymbole der Overlays 61, 66 und 97 anhand der in den Symbolnamen enthaltenen ursprünglichen Adressen. Er prüft Grenzen und akzeptiert abweichende Thumb-Aufrufe nur bei zugeordnetem Ziel. PC-relative Thumb-Ladevorgänge können zusätzlich zugeordnete Daten- und BSS-Verweise erklären. Die Zuordnung beruht auf Symbolnamen und Linker-Markierungen.
+Der Prüfer `tools/renegade/audit_named_overlay_functions.py` vergleicht benannte Textsymbole der Overlays 61, 66 und 97 anhand der in den Symbolnamen enthaltenen ursprünglichen Adressen. Er prüft Grenzen und akzeptiert abweichende ARM- und Thumb-Sprünge nur bei zugeordnetem Ziel. PC-relative ARM- und Thumb-Ladevorgänge können zusätzlich zugeordnete Daten- und BSS-Verweise erklären. Die Zuordnung beruht auf Symbolnamen und Linker-Markierungen.
 
-Für Build `5634ae9a` stimmen **625/924 benannte Symbole (67,64 %)** in dieser begrenzten Prüfung überein. Das sind 27.900 Bytes. 296 Symbole bleiben ungeklärt, drei wurden wegen überlappender oder ungültiger Grenzen ausgeschlossen. Nicht benannte Daten und die Laufzeitsemantik sind damit nicht geprüft. Die ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.
+Für Build `5634ae9a` stimmen **649/924 benannte Symbole (70,24 %)** in dieser begrenzten Prüfung überein. Das sind 29.548 Bytes. 272 Symbole bleiben ungeklärt, drei wurden wegen überlappender oder ungültiger Grenzen ausgeschlossen. Nicht benannte Daten und die Laufzeitsemantik sind damit nicht geprüft. Die ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.

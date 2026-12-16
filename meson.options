@@ -1,5 +1,5 @@
 option('gdb_debugging', type : 'boolean', value : false)
-option('revision', type : 'combo', choices: ['0', '1'], value : '1')
+option('revision', type : 'combo', choices: ['0', '1'], value : '0')
 option('logging_enabled', type: 'boolean', value: false)
 option('renegade_header', type : 'boolean', value : true, description : 'Use the Renegade Platinum header revision for the US Rev 0 source')
 option('renegade_archive_headers', type : 'boolean', value : true, description : 'Reproduce Renegade Platinum GMIF size fields for three archives')

@@ -3862,3 +3862,9 @@ Der ARM9-Prüfer führt die kurze Wiederholungsschleife aus `BoxPokemon_InitWith
 Der Ninja-Graph des aktuellen ROM-Ziels enthält **0/30.243 ROM- oder Patchdateien (0 %)** als Eingaben. Die Header-Vorlage wird aus der versionierten Rev.-0-Vorlage erzeugt. `make check-standalone BUILD=build` prüft den Graphen nach dem Build. Der Prüfer erkennt die angegebenen ROM- und Patch-Endungen sowie Referenzverzeichnisse.
 
 Die Prüfung erfasst deklarierte Eingaben. Sie überwacht keine Dateizugriffe während der Meson-Konfiguration oder innerhalb von Werkzeugen. Der zuvor ausgeführte vollständige Neubau aus dem Git-Archiv liefert ergänzende Evidenz. Die Spiel-ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.
+
+## Standardrevision des Builds (2026-12-16)
+
+Make und Meson wählen für einen neuen Build jetzt standardmäßig US-Revision 0. Der Standalone-Prüfer verlangt diese Revision sowie aktivierte Renegade-Header und Archivlängen. Vorhandene Meson-Buildverzeichnisse behalten ihre gespeicherten Optionen.
+
+Die Meson-Standardwerte stimmen in **3/3 geprüften Optionen (100 %)**. `make check-standalone BUILD=build-verify-final` bestand mit **30.243/30.243 geprüften Eingaben** und ohne ROM- oder Patchdateien. Drei Werkzeugtests bestanden. Der neue Build hat weiterhin SHA-1 `5634ae9a503dd593e70f9e4a2f0727975f522ecb`. Eine Gesamtquote für die Spielrekonstruktion ist nicht belegt.

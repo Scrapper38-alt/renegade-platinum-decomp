@@ -20,7 +20,7 @@
 	target        \
 	update
 
-ROM_REVISION ?= 1
+ROM_REVISION ?= 0
 
 SUBPROJ_DIR := subprojects
 

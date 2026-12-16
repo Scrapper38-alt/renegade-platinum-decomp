@@ -1,6 +1,14 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_build_defaults": {
+    "default_revision": "0",
+    "renegade_header": true,
+    "renegade_archive_headers": true,
+    "checked_options": 3,
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "scope": "Fresh build defaults; existing build directories retain their configuration."
+  },
   "latest_standalone_build_check": {
     "graph_inputs": 30243,
     "rom_or_patch_inputs": 0,

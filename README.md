@@ -4,7 +4,7 @@ Dieses Projekt rekonstruiert Pokémon Renegade Platinum v1.3.0 Complete auf Basi
 
 ## Bauen
 
-Die üblichen Voraussetzungen stehen in [INSTALL.md](INSTALL.md). Nach deren Einrichtung lässt sich die US-Fassung mit `ROM_REVISION=0 make` bauen. Die ROM liegt anschließend unter `build/pokeplatinum.us.nds`.
+Die üblichen Voraussetzungen stehen in [INSTALL.md](INSTALL.md). Nach deren Einrichtung baut `make` standardmäßig die US-Revision 0 für die Rekonstruktion. Die ROM liegt anschließend unter `build/pokeplatinum.us.nds`.
 
 Falls der native 32-Bit-Metrowerks-Compiler in der Umgebung mit `SIGSYS` endet, steht ein optionaler QEMU-Build zur Verfügung. Dafür werden zusätzlich `qemu-i386` oder `qemu-i386-static` und ein i686-Userspace mit dem 32-Bit-Glibc-Lader benötigt. Die Pfade lassen sich beim Aufruf setzen.
 
@@ -68,4 +68,4 @@ Für US Rev 0 stellt `-Drenegade_archive_headers=true` (Standard) die GMIF-Läng
 
 ### Eigenständigen Build prüfen
 
-`make check-standalone BUILD=build` baut die ROM und prüft den Ninja-Abhängigkeitsgraphen auf ROM- und Patchdateien. Alternativ lässt sich `python3 tools/renegade/check_standalone_build.py build` für einen konfigurierten Build ausführen. Die Prüfung erfasst deklarierte Build-Eingaben. Verdeckte Dateizugriffe einzelner Werkzeuge werden dadurch nicht ausgeschlossen.
+`make check-standalone BUILD=build` baut die ROM und prüft die Renegade-Buildoptionen sowie den Ninja-Abhängigkeitsgraphen auf ROM- und Patchdateien. Alternativ lässt sich `python3 tools/renegade/check_standalone_build.py build` für einen konfigurierten Build ausführen. Die Prüfung erfasst deklarierte Build-Eingaben. Verdeckte Dateizugriffe einzelner Werkzeuge werden dadurch nicht ausgeschlossen.

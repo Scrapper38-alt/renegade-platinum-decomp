@@ -1,6 +1,12 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_otid_retry": {
+    "cases": 18,
+    "matching_cases": 18,
+    "scope": "Controlled execution of the OT-ID retry loop, including RNG consumption.",
+    "tool": "tools/renegade/verify_otid_retry.py"
+  },
   "latest_outdoor_grass_access": {
     "reachable_tiles": 4805,
     "maps_with_reachable_grass": 4,

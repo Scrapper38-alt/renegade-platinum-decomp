@@ -2637,3 +2637,9 @@ Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist w
 Der Lauf erreicht 4.805 Felder. Für **4/37 Karten (10,81 %)** mit aktivierter Landbegegnung in dieser Matrix erreicht er mindestens ein Grasfeld. Es handelt sich um Route 201, 202, 203 und 204 Süd. Das ist eine begrenzte Wegprüfung ab Route 202. Höhen, NPCs, Storyflags, Warps und die tatsächliche Begegnungsauswahl bleiben ungeprüft. Insbesondere belegt das Ergebnis keine Erreichbarkeit aller 493 Arten.
 
 Der ROM-Build blieb unverändert. Drei gezielte Werkzeugtests bestehen. Eine Gesamtquote für die Rekonstruktion ist weiterhin nicht belegt.
+
+## OT-ID-Wiederholung im Thumb-Vergleich (2026-12-16)
+
+Der ARM9-Prüfer führt die kurze Wiederholungsschleife aus `BoxPokemon_InitWith` in Build und Referenz mit vorgegebenen RNG-Werten aus. Er prüft die gespeicherte OT-ID und die Zahl verbrauchter Zufallswerte. Die Referenzmaske wird aus dem ROM-Literal gelesen. Die unterschiedlichen Register- und Stackbelegungen sind für die geprüfte Compilerfassung hinterlegt.
+
+**18/18 Fälle (100 %)** stimmen überein. Die Fälle umfassen drei Persönlichkeitswerte, XOR-Grenzen 0, 7, 8, 127, 128 und 65535 sowie wiederholte Ziehungen. Die Prüfung deckt diese Schleife ab. Der vollständige Pokémon-Initialisierungspfad wird damit nicht ausgeführt. Die Spiel-ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.

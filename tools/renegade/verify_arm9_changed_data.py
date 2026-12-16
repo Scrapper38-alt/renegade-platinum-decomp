@@ -8,8 +8,9 @@ import struct
 import subprocess
 
 from audit_arm9_patch_inventory import patch_groups
-from verify_engine_reconstruction import arm9_image, thumb_call_targets
+from verify_engine_reconstruction import arm9_image, thumb_call_targets, thumb_literal_load
 from verify_shiny_thumb import verify as verify_shiny
+from verify_otid_retry import verify_cases
 
 
 DATA_SYMBOLS = (
@@ -65,8 +66,20 @@ def verify_otid_generation(build_base, build, target_base, target, elf, nm):
     target_start = 0x02073e18 - target_base
     if min(start, target_start) < 0:
         raise ValueError("OT-ID routine outside ARM9")
-    verify_otid_loop(build[start:start + 0x80], address, symbol("LCRNG_Next"))
-    verify_otid_loop(target[target_start:target_start + 0x80], 0x02073e18, 0x0201d2e8)
+    build_loop = build[start:start + 0x80]
+    target_loop = target[target_start:target_start + 0x80]
+    # Check the compiler-specific setup used by the bounded retry interpreter.
+    if (struct.unpack_from("<H", build_loop, 0x28)[0] != 0x900b
+            or struct.unpack_from("<H", target_loop, 0x28)[0] != 0x900d
+            or struct.unpack_from("<H", target_loop, 0x3c)[0] != 0x1c3e):
+        raise ValueError("Unexpected OT-ID retry setup")
+    mask_register, mask = thumb_literal_load(target, target_start + 0x3a)
+    if mask_register != 7 or mask != 0xffff0000:
+        raise ValueError("Unexpected OT-ID retry mask")
+    build_compare = verify_otid_loop(build_loop, address, symbol("LCRNG_Next"))
+    target_compare = verify_otid_loop(target_loop, 0x02073e18, 0x0201d2e8)
+    cases = verify_cases(build_loop, address, symbol("LCRNG_Next"), build_compare,
+                         target_loop, 0x02073e18, 0x0201d2e8, target_compare, mask)
     # The compiler uses different register allocation in this routine. Check
     # corresponding call sites and require repeated callees to map consistently.
     build_calls = list(thumb_call_targets(build[start:start + size], address))
@@ -81,7 +94,7 @@ def verify_otid_generation(build_base, build, target_base, target, elf, nm):
     for name, reference in (("LCRNG_Next", 0x0201d2e8), ("BoxPokemon_SetValue", 0x02074c60)):
         if destinations.get(symbol(name)) != reference:
             raise ValueError(f"Unexpected Pokémon initialization call: {name}")
-    return len(build_calls)
+    return len(build_calls), cases
 
 
 def verify(clean, target, built, elf, nm):
@@ -119,11 +132,11 @@ def verify(clean, target, built, elf, nm):
             or target_image[0x75e50:0x75e52] != bytes.fromhex("8028")):
         raise ValueError("Unaccounted ARM9 patch groups: " + str([hex(g[0]) for g in remaining]))
     shiny_cases = verify_shiny(target, built, elf, nm)
-    otid_calls = verify_otid_generation(built_base, built_image, target_base, target_image, elf, nm)
+    otid_calls, otid_cases = verify_otid_generation(built_base, built_image, target_base, target_image, elf, nm)
     return {"data_symbols": rows, "data_bytes_compared": sum(row["bytes"] for row in rows),
             "patch_groups": len(groups), "data_patch_groups": len(data_groups),
             "shiny_patch_groups": len(remaining), "shiny_xor_cases": shiny_cases,
-            "otid_retry_threshold": 8, "pokemon_init_call_pairs": otid_calls,
+            "otid_retry_threshold": 8, "otid_retry_cases": otid_cases, "pokemon_init_call_pairs": otid_calls,
             "unaccounted_patch_groups": 0,
             "scope": "Clean-to-target ARM9 changed groups. Data is matched in full by unique payload. "
                      "This does not establish equivalence of all compiled ARM9 code."}

@@ -1,6 +1,32 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_route203_rival_runtime": {
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "start_save_sha256": "ad8309a211fb15f192e27379e663ac241e0a9f6060f0b6143724a14e1cb459f5",
+    "arrival_matching_frames": 3,
+    "arrival_frames": 3,
+    "intro_matching_frames": 4,
+    "intro_frames": 4,
+    "battle_matching_frames": 2,
+    "battle_frames": 4,
+    "event_checks_per_rom": 8,
+    "matching_save_categories": 8,
+    "save_categories": 10,
+    "full_saves_identical": false,
+    "differences": {
+      "first_move_pp": [
+        29,
+        31
+      ],
+      "last_battle_turns": [
+        6,
+        4
+      ]
+    },
+    "scope": "Prepared level 30 Turtwig battle. Cause of differing battle turns unresolved.",
+    "tool": "tools/renegade/verify_route203_rival_saves.py"
+  },
   "latest_jubilife_poketch_runtime": {
     "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
     "start_save_sha256": "dc88c67defb8ba3cea4a204275fb5e951fc28356091c8fe916a42bfdab8dd1cf",

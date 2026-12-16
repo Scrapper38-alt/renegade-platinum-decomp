@@ -1,3 +1,9 @@
+## Skriptmakros für drei Karten (2026-12-16)
+
+Die Skriptmitglieder 283, 130 und 113 entsprechen nach dem Neubau vollständig
+der Referenz. Geprüft wurden 584, 467 und 94 Bytes. Der ROM-Hash blieb
+unverändert. Die Änderung ersetzt rohe Befehlswerte durch vorhandene Makros.
+
 ## Kontrolllauf der Schleiede-Szene (2026-12-16)
 
 Ein zweiter Lauf derselben Referenz-ROM mit identischem Spielstand und

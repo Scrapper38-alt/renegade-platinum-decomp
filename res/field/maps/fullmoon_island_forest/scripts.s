@@ -75,10 +75,8 @@ FullmoonIslandForest_MysteriousRockFront:
     Message FullmoonIslandForest_Text_Imported_004
     Message FullmoonIslandForest_Text_Imported_007
     InitLocalTextMenu 31, 11, 0, VAR_RESULT
-    .short 0x033A
-    .byte 1
-    .short 0x0042
-    .short 0x0008
+    SetMenuXOriginToRight
+    AddMenuEntryImm 8, 0
     AddMenuEntryImm FullmoonIslandForest_Text_Imported_009, 1
     AddMenuEntryImm FullmoonIslandForest_Text_Imported_010, 2
     ShowMenu
@@ -179,15 +177,15 @@ FullmoonIslandForest_HideLatios:
 
     .balign 4, 0
 FullmoonIslandForest_Movement_PlayerFaceRock:
-    .short 0x004B, 1
+    EmoteExclamationMark
     .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 FullmoonIslandForest_Movement_LatiasAppear:
-    .short 0x0011, 6
+    WalkFastSouth 6
     .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 FullmoonIslandForest_Movement_LatiasIdle:
-    .short 0x000D, 3
+    WalkNormalSouth 3
     .short MOVEMENT_ACTION_END

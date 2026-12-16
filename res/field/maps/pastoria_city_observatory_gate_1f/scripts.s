@@ -44,8 +44,7 @@ PastoriaCityObservatoryGate1F_OnFrame_GameEnded:
     ApplyMovement LOCALID_PLAYER, PastoriaCityObservatoryGate1F_Movement_PlayerExitGreatMarsh
     WaitMovement
     SetVar VAR_SAFARI_GAME_STATE, 0
-    .short 0x031B
-    .short VAR_MAP_LOCAL_0x02
+    GetCurrentSafariGameCaughtNum VAR_MAP_LOCAL_0x02
     GoToIfGe VAR_MAP_LOCAL_0x02, 5, PastoriaCityObservatoryGate1F_TryGiveMatchupchecker
     ReleaseAll
     End
@@ -110,8 +109,7 @@ PastoriaCityObservatoryGate1F_ExitGreatMarsh:
     WaitMovement
     SetVar VAR_SAFARI_GAME_STATE, 0
     EndSafariGame
-    .short 0x031B
-    .short VAR_MAP_LOCAL_0x02
+    GetCurrentSafariGameCaughtNum VAR_MAP_LOCAL_0x02
     GoToIfGe VAR_MAP_LOCAL_0x02, 5, PastoriaCityObservatoryGate1F_TryGiveMatchupchecker
     ReleaseAll
     End
@@ -228,35 +226,35 @@ PastoriaCityObservatoryGate1F_StartSafariGame:
 
 PastoriaCityObservatoryGate1F_Movement_PlayerWalkOnSpotWest:
     WalkOnSpotNormalWest
-    .short 0x00FE
+    .short MOVEMENT_ACTION_END
 
 
 PastoriaCityObservatoryGate1F_Movement_PlayerExitGreatMarsh:
     WalkNormalSouth 5
-    .short 0x00FE
+    .short MOVEMENT_ACTION_END
 
 
 PastoriaCityObservatoryGate1F_Movement_PlayerWalkWest:
     WalkNormalWest
-    .short 0x00FE
+    .short MOVEMENT_ACTION_END
 
 
 PastoriaCityObservatoryGate1F_Movement_PlayerWalkSouth:
     WalkNormalSouth
-    .short 0x00FE
+    .short MOVEMENT_ACTION_END
 
 
 PastoriaCityObservatoryGate1F_Movement_PlayerReturnToGreatMarsh:
     FaceNorth
     WalkNormalNorth
     SetInvisible
-    .short 0x00FE
+    .short MOVEMENT_ACTION_END
 
 
 PastoriaCityObservatoryGate1F_Movement_CowgirlWalkToPlayer:
     WalkNormalEast 4
     WalkOnSpotNormalNorth
-    .short 0x00FE
+    .short MOVEMENT_ACTION_END
 
 
 PastoriaCityObservatoryGate1F_Movement_PlayerEnterGreatMarshX4:
@@ -265,11 +263,11 @@ PastoriaCityObservatoryGate1F_Movement_PlayerEnterGreatMarshX4:
     WalkNormalEast
     WalkNormalNorth
     SetInvisible
-    .short 0x00FE
+    .short MOVEMENT_ACTION_END
 
 
 PastoriaCityObservatoryGate1F_Movement_PlayerEnterGreatMarshX5:
     WalkOnSpotNormalNorth
     WalkNormalNorth 4
     SetInvisible
-    .short 0x00FE
+    .short MOVEMENT_ACTION_END

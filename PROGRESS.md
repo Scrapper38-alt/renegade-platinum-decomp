@@ -1,3 +1,13 @@
+## Lesbare Kartenskripte (2026-12-16)
+
+In Vollmondinsel-Wald, Pastoria-Beobachtungstor und Route-209-Tor wurden
+numerische Befehle und Bewegungen durch vorhandene Skriptmakros ersetzt.
+Kurze Bewegungsabschlüsse behalten ihre ursprüngliche Länge.
+**3/3 geprüfte Skriptmitglieder (100 %)** stimmen bytegenau mit der Referenz
+überein. Der Vollbuild gelang und hat weiterhin SHA-1
+`5634ae9a503dd593e70f9e4a2f0727975f522ecb`. Die Änderung verbessert die
+Bearbeitbarkeit. Eine globale Spielquote ist nicht belegt.
+
 ## Kontrolllauf der Schleiede-Szene (2026-12-16)
 
 Bei identischer Referenz-ROM, Eingabe und Speicherdatei waren **2/4**

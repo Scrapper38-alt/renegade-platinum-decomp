@@ -170,56 +170,87 @@ Route209GateToHearthomeCity_RivalLeaveZ9:
 
     .balign 4, 0
 Route209GateToHearthomeCity_Movement_RivalNoticePlayer:
-    .short 0x003F, 1, 0x004B, 1, 0x003F, 1, MOVEMENT_ACTION_END
+    Delay8
+    EmoteExclamationMark
+    Delay8
+    .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 Route209GateToHearthomeCity_Movement_RivalWalkToPlayerZ5:
-    .short 0x0012, 2, 0x0010, 2, 0x0026, 1, MOVEMENT_ACTION_END
+    WalkFastWest 2
+    WalkFastNorth 2
+    WalkOnSpotFastWest
+    .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 Route209GateToHearthomeCity_Movement_RivalWalkToPlayerZ6:
-    .short 0x0012, 2, 0x0010, 1, 0x0026, 1, MOVEMENT_ACTION_END
+    WalkFastWest 2
+    WalkFastNorth
+    WalkOnSpotFastWest
+    .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 Route209GateToHearthomeCity_Movement_RivalWalkToPlayerZ7:
-    .short 0x0012, 2, MOVEMENT_ACTION_END
+    WalkFastWest 2
+    .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 Route209GateToHearthomeCity_Movement_RivalWalkToPlayerZ8:
-    .short 0x0012, 2, 0x0011, 1, 0x0026, 1, MOVEMENT_ACTION_END
+    WalkFastWest 2
+    WalkFastSouth
+    WalkOnSpotFastWest
+    .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 Route209GateToHearthomeCity_Movement_RivalWalkToPlayerZ9:
-    .short 0x0012, 2, 0x0011, 2, 0x0026, 1, MOVEMENT_ACTION_END
+    WalkFastWest 2
+    WalkFastSouth 2
+    WalkOnSpotFastWest
+    .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 Route209GateToHearthomeCity_Movement_LockDir:
-    .short 0x004B, 1, MOVEMENT_ACTION_END
+    EmoteExclamationMark
+    .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 Route209GateToHearthomeCity_Movement_PlayerReact:
-    .short 0x0022, 1, MOVEMENT_ACTION_END
+    WalkOnSpotNormalWest
+    .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 Route209GateToHearthomeCity_Movement_PlayerLookAtRival:
-    .short 0x0023, 1, MOVEMENT_ACTION_END
+    WalkOnSpotNormalEast
+    .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 Route209GateToHearthomeCity_Movement_RivalLeaveZ5:
-    .short 0x0011, 2, 0x0012, 5, MOVEMENT_ACTION_END
+    WalkFastSouth 2
+    WalkFastWest 5
+    .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 Route209GateToHearthomeCity_Movement_RivalLeaveZ6:
-    .short 0x0011, 1, 0x0012, 5, MOVEMENT_ACTION_END
+    WalkFastSouth
+    WalkFastWest 5
+    .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 Route209GateToHearthomeCity_Movement_RivalLeaveZ7:
-    .short 0x0010, 1, 0x0012, 2, 0x0011, 1, 0x0012, 3, MOVEMENT_ACTION_END
+    WalkFastNorth
+    WalkFastWest 2
+    WalkFastSouth
+    WalkFastWest 3
+    .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 Route209GateToHearthomeCity_Movement_RivalLeaveZ8:
-    .short 0x0010, 1, 0x0012, 5, MOVEMENT_ACTION_END
+    WalkFastNorth
+    WalkFastWest 5
+    .short MOVEMENT_ACTION_END
 
     .balign 4, 0
 Route209GateToHearthomeCity_Movement_RivalLeaveZ9:
-    .short 0x0010, 2, 0x0012, 5, MOVEMENT_ACTION_END
+    WalkFastNorth 2
+    WalkFastWest 5
+    .short MOVEMENT_ACTION_END

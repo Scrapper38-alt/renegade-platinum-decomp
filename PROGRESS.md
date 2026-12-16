@@ -4402,3 +4402,17 @@ Speicheradressen überein. Beim Gehzyklus kann ein Zufallsbit den Zuwachs
 auslassen. Das ist eine mögliche Erklärung für 82 gegenüber 81
 Freundschaftspunkten. Der damalige Zufallszustand wurde nicht aufgezeichnet,
 die Ursache bleibt deshalb offen. Die Spiel-ROM blieb unverändert.
+
+## Fossilgeschenk im Emulator
+
+Beide ROMs betraten das Haus über den Kartenübergang und erhielten das
+Geschenk der Wissenschaftlerin. **7/7 Fossilarten (100 %)** wurden mit den
+erwarteten Mengen gespeichert. Das Abschlussflag und die Prüfsummen stimmen.
+**9/10 Speicherkategorien (90 %)** sind gleich. Drei Variablen für Tageszufall
+und Resort-Besucher unterscheiden sich. Der Startstand wurde vor das Haus
+in Eterna versetzt. Der natürliche Weg bis Eterna wurde hier nicht geprüft.
+
+`replay_eterna_fossil_gift.py prepare QUELLE SPIELSTAND EINGABEN` erzeugt die
+Testkopie aus einem Eterna-Stadt-Spielstand. Mit `verify TESTSTAND BUILD REFERENZ`
+werden die gespeicherten Ergebnisse geprüft. Die Spiel-ROM blieb unverändert.
+Eine Gesamtquote für die Spielgleichheit ist weiterhin nicht belegt.

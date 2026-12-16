@@ -3362,6 +3362,13 @@ from RGB555 0x77bd to 0x00bd. The full ROM build and `make check` passed.
 The ROM SHA-1 remains `5634ae9a503dd593e70f9e4a2f0727975f522ecb`.
 
 
+## Type multiplier execution
+
+`verify_type_multiplier_execution.py` executes the compiled multiplier in both
+ROMs for all 5,832 attacking/defending type combinations. Results match the
+reference chart calculation in every case. The signed division helper is
+modeled. This does not cover other battle rules or full battles.
+
 ## Trainer graphics archive
 
 All 525 members of the rebuilt `trfgra.narc` match the reference byte for

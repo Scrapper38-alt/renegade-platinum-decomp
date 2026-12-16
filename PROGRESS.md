@@ -1,3 +1,12 @@
+## Typenmultiplikator im kompilierten Kampfcode (2026-12-16)
+
+**5.832/5.832 Kombinationen (100 %)** stimmen in beiden ROMs mit der
+Berechnung aus der Referenztabelle überein. Geprüft wurden alle 18 Angriffs- und
+beide Verteidigungstypen, einschließlich gleicher Verteidigungstypen.
+Der Prüfer führt die Thumb-Routine aus und modelliert die Division durch zehn.
+Andere Kampfregeln sind davon nicht erfasst. Die ROM blieb unverändert.
+Eine globale Spielquote ist nicht belegt.
+
 ## Trainer-Grafikarchiv (2026-12-16)
 
 **525/525 Mitglieder (100 %)** von `trfgra.narc` stimmen bytegenau mit der

@@ -10832,6 +10832,8 @@
     "verified_pointer_free_tables": 8,
     "table_bytes": 2208,
     "total_selected_tables": 8,
+    "verified_exact_routines": 4,
+    "routine_bytes": 226,
     "method": "Unique exact payload search in reference overlay, with build symbol ownership checked",
     "full_migration_runtime_tested": false
   }

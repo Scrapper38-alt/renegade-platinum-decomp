@@ -2391,3 +2391,5 @@ Die Zuordnung der Trainer-KI im Schadensvergleich wurde auf Overlay 14 korrigier
 ## GBA-Migration
 
 Für Overlay 97 sind **8/8 ausgewählte zeigerfreie Tabellen** mit insgesamt 2.208 Bytes exakt nachgewiesen. Die Daten liegen in `src/main_menu`. Der Prüfer `tools/renegade/verify_gba_migration_tables.py` nutzt die Link-Map und sucht eindeutige Nutzdaten in der Referenz. Die vollständige Migration und ihre zeigerhaltigen Daten bleiben offen.
+
+Der GBA-Prüfer bestätigt außerdem 4/4 ausgewählte Routinen mit 226 bytegleichen Bytes. Die vollständige Übertragung bleibt ungeprüft.

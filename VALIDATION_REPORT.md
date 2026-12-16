@@ -2882,3 +2882,5 @@ Alle sieben betroffenen Vergleichswerkzeuge liefen erfolgreich. Die Auswahl der 
 `python3 tools/renegade/verify_gba_migration_tables.py BUILD REFERENZ CLEAN BUILD_XMAP` bestätigt **8/8 Tabellen mit 2.208 bytegleichen Datenbytes**. Die Link-Map begrenzt die Suche im Build auf Overlay 97. Jeder Tabelleninhalt kommt genau einmal in der Referenz vor. Das Referenz-Overlay stimmt mit dem sauberen Platinum-Overlay überein. Drei Werkzeugtests bestanden.
 
 Zeigerhaltige Tabellen, Migrationsroutinen und die tatsächliche Übertragung von GBA-Pokémon bleiben durch diese Prüfung unbewertet. Die ROM wurde nicht verändert.
+
+Derselbe Prüfer vergleicht zusätzlich vier Routinen mit zusammen 226 Bytes anhand eindeutiger exakter Treffer. Aufrufziele und Laufzeitverhalten sind damit noch nicht separat nachgewiesen.

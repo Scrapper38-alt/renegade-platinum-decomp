@@ -1,15 +1,16 @@
 import hashlib
 import unittest
 
-from verify_gba_migration_tables import TABLES, table_symbols, verify
+from verify_gba_migration_tables import ROUTINES, TABLES, table_symbols, verify
 
 
 class GBAMigrationTablesTest(unittest.TestCase):
     def fixture(self):
         data = bytearray()
         lines = ["#>02000000 SDK_OVERLAY.main_menu.START (linker command file)"]
-        for name, size in TABLES.items():
-            lines.append(f"  {0x02000000 + len(data):08X} {size:08X} .data {name} (source.o)")
+        for name, size in (TABLES | ROUTINES).items():
+            section = "text" if name in ROUTINES else "data"
+            lines.append(f"  {0x02000000 + len(data):08X} {size:08X} .{section} {name} (source.o)")
             digest = hashlib.sha256(name.encode()).digest()
             data.extend((digest * ((size + 31) // 32))[:size])
         lines.append("#>02001000 SDK_OVERLAY.main_menu.END (linker command file)")
@@ -19,7 +20,8 @@ class GBAMigrationTablesTest(unittest.TestCase):
     def test_exact_tables(self):
         overlay, mapping = self.fixture()
         self.assertEqual(len(table_symbols(mapping)), 8)
-        self.assertEqual(sum(row["bytes"] for row in verify(overlay, overlay, overlay, mapping).values()), 2208)
+        self.assertEqual(sum(row["bytes"] for row in verify(overlay, overlay, overlay, mapping)["routines"].values()), 226)
+        self.assertEqual(sum(row["bytes"] for row in verify(overlay, overlay, overlay, mapping)["tables"].values()), 2208)
 
     def test_rejects_modified_table(self):
         overlay, mapping = self.fixture()

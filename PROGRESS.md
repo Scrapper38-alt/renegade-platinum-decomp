@@ -3942,6 +3942,15 @@ Der ROM-Hash blieb unverändert. Dies gilt für die drei Typenressourcen.
 
 Selfe, Vesprit und Tobutz werden jetzt über den bestehenden PNG- und
 nitrobtx-Buildpfad erzeugt. Die drei NSBTX-Dateien stimmen mit den bisherigen
-Zielmitgliedern bytegenau überein. Zehn weitere Feldtexturen bleiben als
-native Dateien eingebunden. Der vollständige Build und `make check` bestanden.
+Zielmitgliedern bytegenau überein. Der vollständige Build und `make check` bestanden.
 Der ROM-Hash blieb unverändert.
+
+
+## Weitere Feldtexturen aus PNG
+
+Zehn weitere Feldtexturen für ungenutzte NPCs, Jasmine und Rotom-Geräte
+werden aus PNG-Spritesheets erzeugt. Drei NPCs nutzen zusätzlich JSON-Dateien
+für die ursprüngliche Anordnung wiederholt gespeicherter Texturen.
+Alle 10/10 Mitglieder stimmen bytegenau mit den vorherigen Dateien überein.
+Der vollständige ROM-Build behielt denselben SHA-1.
+Die Gesamtquote der Spielrekonstruktion ist weiterhin nicht belegt.

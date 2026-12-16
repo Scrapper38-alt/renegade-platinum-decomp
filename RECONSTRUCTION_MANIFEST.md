@@ -898,7 +898,7 @@ Native target resources for the male player front sprite are maintained at `res/
 
 ## Field sprite textures
 
-The lake guardians (members 130–132) are generated from editable PNG spritesheets in `res/graphics/field_sprites/pokemon/`. The ten remaining target-native NSBTX members for unused NPCs, Jasmine, and Rotom appliances are stored under `res/graphics/field_sprites/target_native/`. `tools/renegade/import_field_sprite_textures.py` extracts members 86–88, 118, 146, and 406–410 with size checks; Meson copies those ten files into the field-sprite archive. Fourteen invalid target FAT entries in `mmodel.narc` are not included in byte-identity coverage.
+The lake guardians (members 130–132) and ten unused NPC, Jasmine and Rotom appliance textures (members 86–88, 118, 146, 406–410) are generated from editable PNG spritesheets. Three NPC textures additionally use JSON storage layouts with `tools/renegade/restore_texture_layout.py` to preserve repeated texture slots. All ten generated NSBTX files match their previous target members byte for byte. Fourteen invalid target FAT entries in `mmodel.narc` are not included in byte-identity coverage.
 
 
 ## Native Pokédex- und Partikelressourcen

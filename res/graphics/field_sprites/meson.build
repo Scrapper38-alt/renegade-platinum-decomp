@@ -645,21 +645,45 @@ foreach texture : field_sprites_textures_two_frame_pokemon
     )
 endforeach
 
-field_sprites_nsbtxs += copy_gen.process(
-    files(
-        'target_native/unused_woman_0.nsbtx',
-        'target_native/unused_woman_1.nsbtx',
-        'target_native/unused_woman_2.nsbtx',
-        'target_native/unused_man.nsbtx',
-        'target_native/jasmine.nsbtx',
-        'target_native/oven_unused.nsbtx',
-        'target_native/fan_unused.nsbtx',
-        'target_native/fridge_unused.nsbtx',
-        'target_native/washing_machine_unused.nsbtx',
-        'target_native/lawnmower_unused.nsbtx',
-    ),
-    preserve_path_from: meson.current_source_dir() / 'target_native',
-)
+field_sprites_unused_textures = [
+    { 'file': 'npc/unused/unused_woman_0.png', 'basename': 'girl1', 'layout': 'npc/unused/unused_woman_0.json' },
+    { 'file': 'npc/unused/unused_woman_1.png', 'basename': 'girl1', 'layout': 'npc/unused/unused_woman_1.json' },
+    { 'file': 'npc/unused/unused_woman_2.png', 'basename': 'girl1', 'layout': 'npc/unused/unused_woman_2.json' },
+    { 'file': 'npc/unused/unused_man.png', 'basename': 'daigo' },
+    { 'file': 'npc/unused/jasmine.png', 'basename': 'gsleader6' },
+    { 'file': 'objects/unused/oven_unused.png', 'basename': 'waterbox' },
+    { 'file': 'objects/unused/fan_unused.png', 'basename': 'waterbox' },
+    { 'file': 'objects/unused/fridge_unused.png', 'basename': 'waterbox' },
+    { 'file': 'objects/unused/washing_machine_unused.png', 'basename': 'waterbox' },
+    { 'file': 'objects/unused/lawnmower_unused.png', 'basename': 'waterbox' },
+]
+
+foreach texture : field_sprites_unused_textures
+    if 'layout' in texture
+        field_sprites_nsbtxs += custom_target(
+            input: files(texture['file'], texture['layout']),
+            build_subdir: field_sprites_private_dir,
+            output: '@BASENAME0@.nsbtx',
+            command: [
+                find_program('python3'),
+                meson.project_source_root() / 'tools/renegade/restore_texture_layout.py',
+                nitrobtx_exe, '@INPUT0@', '@INPUT1@', '@OUTPUT@',
+            ],
+            depend_files: files('../../../tools/renegade/restore_texture_layout.py'),
+        )
+    else
+        field_sprites_nsbtxs += custom_target(
+            input: files(texture['file']),
+            build_subdir: field_sprites_private_dir,
+            output: '@BASENAME@.nsbtx',
+            command: [
+                nitrobtx_exe, 'pack', '--texture', '@INPUT@',
+                '--name', texture['basename'], '--spritesheet', '--num-frames', '16',
+                '--format', '4bpp', '--extract-palette', '@OUTPUT@',
+            ],
+        )
+    endif
+endforeach
 
 field_sprites_nsbmds = copy_gen.process(files(
     'models/generic_32x32.nsbmd',

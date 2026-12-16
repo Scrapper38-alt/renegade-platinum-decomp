@@ -1,3 +1,11 @@
+## Native Build-Auswahl korrigiert (2026-12-16)
+
+`--native` wählt jetzt die Metrowerks-Cross-Datei für Linux. Die Hilfe prüft
+zuvor, ob der native Compiler ausführbar ist. In dieser Umgebung wurde die
+Ausführung durch SIGSYS verhindert. Der QEMU-Build war zuvor mit
+**14.018/14.018 Schritten (100 %)** erfolgreich. Die Spiel-ROM blieb unverändert.
+Eine globale Spielquote ist nicht belegt.
+
 ## Build-Hilfe und frischer Build (2026-12-16)
 
 Die Build-Hilfe richtet Meson mit lokalen oder installierten Werkzeugen ein.

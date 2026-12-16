@@ -28,7 +28,8 @@ tools/renegade/build_reconstruction.sh
 ~~~
 
 Die Hilfe verwendet standardmäßig QEMU und erstellt `build-reconstruction`.
-Mit `--native` wird der native Metrowerks-Compiler gewählt. Ein anderer
+Mit `--native` wird der native Metrowerks-Compiler gewählt. Dafür muss die
+Umgebung seine 32-Bit-Ausführung erlauben. Die Hilfe prüft dies vor der Einrichtung. Ein anderer
 Buildordner kann als erstes Argument angegeben werden. `--setup-only` richtet
 nur Meson ein. `BUILD_JOBS` steuert die Anzahl der parallelen Buildschritte
 (Standardwert 8). Eine vorhandene Meson-Konfiguration wird weiterverwendet.

@@ -49,6 +49,12 @@ if [[ ! -f "$build/build.ninja" ]]; then
     options=(--native-file meson/native.ini -Drevision=0)
     if [[ "$mode" == qemu ]]; then
         options+=(--cross-file meson/cross_qemu.ini)
+    else
+        if ! ( ulimit -c 0; exec "$root/tools/metroskrew/bin/mwccarm" -wrap:sdk 2.0/sp2p2 --version ) >/dev/null 2>&1; then
+            echo "Native Metrowerks compiler cannot run. Use --qemu or check the SDK installation." >&2
+            exit 1
+        fi
+        options+=(--cross-file meson/cross_unix.ini)
     fi
     if [[ -d "$local_root/usr/lib64/pkgconfig" ]]; then
         options+=("-Dbuild.pkg_config_path=$local_root/usr/lib64/pkgconfig")

@@ -3769,6 +3769,24 @@
       "rom_changed": false,
       "other_overlay_symbol_candidate_bytes": 312,
       "cross_overlay_residency_verified": false
+    },
+    "sandgem_town_route202": {
+      "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+      "emulator": "melonDS DS 1.4.0",
+      "frames": 20750,
+      "matching_state_values": 4,
+      "state_values_total": 4,
+      "state_values": {
+        "map": 343,
+        "lab": 1,
+        "town": 2,
+        "has_pokedex": true
+      },
+      "matching_screenshots": 3,
+      "screenshots_total": 3,
+      "prepared_save": true,
+      "tool": "tools/renegade/make_sandgem_town_inputs.py",
+      "rom_changed": false
     }
   },
   "latest_route202_wild_encounter_runtime_sample": {

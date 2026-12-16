@@ -2469,3 +2469,9 @@ Fünf gezielte Werkzeugtests bestehen. Die ROM blieb unverändert. Eine Gesamtqu
 Der Prüfer vergleicht jetzt auch vollständige Vier-Byte-Datensymbole und verfolgt Zeiger in SDK-Datentabellen. Für die ursprünglich 10.892 offenen Bytes sind **3.504 über gleiche Symbolbytes und 906 über interne Relokationen** zugeordnet. 5.970 Bytes beruhen auf BSS-Annahmen. Für 312 Bytes gibt es Kandidaten in anderen Overlays. 200 Bytes bleiben ohne Zuordnung.
 
 Die 4.410 direkt oder intern verglichenen Bytes entsprechen 40,49 % dieser Stichprobe. BSS-Annahmen und Overlay-Kandidaten sind gesondert ausgewiesen. Die ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.
+
+## Sandgem bis Route 202 (2026-12-16)
+
+Build `5634ae9a` und Referenz wurden aus derselben regulär gespeicherten Labor-Spielstandkopie geladen. Nach 20.750 Frames erreichen beide Route 202 (Karte 343), mit Laborstatus 1, Stadtstatus 2 und gesetztem Pokédex-Flag. **4/4 Zustandswerte (100 %) und 3/3 Bildaufnahmen** stimmen überein.
+
+`python3 tools/renegade/make_sandgem_town_inputs.py eingaben.json` erzeugt die Tasteneingaben für melonDS DS 1.4.0 mit absoluter Startzeit im Jahr 2004 und deaktiviertem Thread-Renderer. Der Startspielstand stammt aus dem vorherigen Labortest. Der Ablauf prüft einen vorbereiteten Spielstand und keinen vollständigen Spieldurchlauf. Die ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.

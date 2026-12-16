@@ -81,6 +81,25 @@ def read_watches(core, watches):
     return values
 
 
+def set_initial_battle_seed(core, application_pointer, seed):
+    """Set the first initialized US battle's seed for an explicit diagnostic run."""
+    app = application_pointer
+    values = read_watches(core, {
+        "overlay": [app, 0x1c, 0, 4, 0xc],
+        "battle": [app, 0x1c, 0, 4, 0x1c],
+    })
+    battle = values["battle"]
+    if (values["overlay"] != 16 or battle is None or battle % 4
+            or not 0x02000000 <= battle <= 0x02400000 - 0x2450):
+        return None
+    seeds = read_watches(core, {"current": [battle + 0x2448], "initial": [battle + 0x244c]})
+    if not seeds["initial"] or seeds["current"] is None:
+        return None
+    write_memory_word(core, battle + 0x2448, seed)
+    write_memory_word(core, battle + 0x244c, seed)
+    return {"battle_address": battle, "previous_seed": seeds["initial"], "seed": seed}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("core", type=Path)
@@ -96,6 +115,10 @@ def main():
     parser.add_argument("--watch-changes", action="store_true", help="record only changed watch values")
     parser.add_argument("--write-memory", action="append", default=[], type=parse_memory_write,
                         help="diagnostic DS RAM word write before frame:address:value (zero-based frame)")
+    parser.add_argument("--battle-seed", type=lambda value: int(value, 0),
+                        help="diagnostic seed for the first initialized US battle")
+    parser.add_argument("--battle-application-pointer", type=lambda value: int(value, 0),
+                        help="address of the current application pointer for this build")
     parser.add_argument("--trace-inputs", action="store_true")
     parser.add_argument("--battle-command-fight", action="store_true",
                         help="touch Fight on the command panel with --battle-move-slot")
@@ -112,6 +135,14 @@ def main():
     parser.add_argument("--state-in", type=Path, help="load a core save state for the same ROM and core")
     parser.add_argument("--state-out", type=Path, help="write a core save state after the last frame")
     args = parser.parse_args()
+    if (args.battle_seed is None) != (args.battle_application_pointer is None):
+        parser.error("--battle-seed and --battle-application-pointer must be supplied together")
+    if args.battle_seed is not None and not 0 <= args.battle_seed <= 0xffffffff:
+        parser.error("--battle-seed must be a 32-bit unsigned integer")
+    if args.battle_application_pointer is not None and (
+            args.battle_application_pointer % 4 or
+            not 0x02000000 <= args.battle_application_pointer < 0x02400000):
+        parser.error("--battle-application-pointer must be an aligned DS RAM address")
     if args.field_battle_assist and (not args.field_path or args.battle_move_slot is None or args.auto_escape_wild):
         parser.error("--field-battle-assist needs a field path and battle move slot without auto escape")
     if args.frames < 1:
@@ -333,8 +364,13 @@ def main():
     move_control = BattleMoveControl(args.battle_move_slot, args.battle_command_fight) if args.battle_move_slot is not None else None
     frame = 0
     physical_frames = 0
+    battle_seed_control = None
     while frame < args.frames:
         state["frame"] = frame
+        if args.battle_seed is not None and battle_seed_control is None:
+            battle_seed_control = set_initial_battle_seed(core, args.battle_application_pointer, args.battle_seed)
+            if battle_seed_control is not None:
+                battle_seed_control["frame"] = frame
         override = controller.update(state["video"]) if controller else None
         if field_control:
             battle_override = battle_assist.update(state["video"]) if battle_assist and frame >= args.field_path_start else None
@@ -381,6 +417,7 @@ def main():
               "field_path_complete": field_control.done if field_control else None,
               "shutdown": state["shutdown"], "video_sha256": hashes,
               "save_size": size, "memory_observations": observations, "memory_writes": args.write_memory,
+              "battle_seed_control": battle_seed_control,
               "input_counts": {str(k): v for k, v in counts.items()}, "core_options": {k.decode(): v.decode() for k, v in state["options"].items()}}
     (args.output / "run.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({key: value for key, value in result.items() if key != "core_options"}))

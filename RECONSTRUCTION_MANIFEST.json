@@ -1,6 +1,17 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_controlled_galactic_battle": {
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "seed": "0x12345678",
+    "injection_frame": 6627,
+    "matching_save_categories": 10,
+    "save_categories": 10,
+    "full_saves_identical": true,
+    "save_sha256": "5686e7360fee10eb8d456c78922b93c4f10309bc6f5cc65d894f2b01a723d7cf",
+    "scope": "First initialized battle seed explicitly set in both emulators; not an uncontrolled battle equivalence test.",
+    "tool": "tools/renegade/run_libretro.py"
+  },
   "latest_clean_rebuild_resources": {
     "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
     "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",

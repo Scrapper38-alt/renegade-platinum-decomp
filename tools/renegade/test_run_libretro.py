@@ -4,7 +4,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from run_libretro import parse_memory_write, read_watches, restore_inputs, write_memory_word
+from run_libretro import (parse_memory_write, read_watches, restore_inputs,
+                          set_initial_battle_seed, write_memory_word)
 
 
 class FakeCore:
@@ -49,6 +50,32 @@ class RestoreInputsTests(unittest.TestCase):
 
 
 class DiagnosticMemoryTests(unittest.TestCase):
+    def test_initial_battle_seed_only_changes_initialized_battle(self):
+        class RamCore:
+            memory = C.create_string_buffer(0x10000)
+
+            def retro_get_memory_data(self, kind):
+                return C.addressof(self.memory) if kind == 2 else None
+
+            def retro_get_memory_size(self, kind):
+                return len(self.memory) if kind == 2 else 0
+
+        core = RamCore()
+        base = 0x02000000
+        words = {0: base + 0x100, 0x11c: base + 0x200, 0x200: base + 0x300,
+                 0x304: base + 0x400, 0x40c: 16, 0x41c: base + 0x1000,
+                 0x3448: 123, 0x344c: 456}
+        for offset, value in words.items():
+            write_memory_word(core, base + offset, value)
+        result = set_initial_battle_seed(core, base, 789)
+        self.assertEqual(result["previous_seed"], 456)
+        self.assertEqual(read_watches(core, {"current": [base + 0x3448],
+                                            "initial": [base + 0x344c]}),
+                         {"current": 789, "initial": 789})
+        write_memory_word(core, base + 0x40c, 0)
+        self.assertIsNone(set_initial_battle_seed(core, base, 999))
+        self.assertEqual(read_watches(core, {"initial": [base + 0x344c]})["initial"], 789)
+
     def test_read_watches_follows_pointers_and_rejects_invalid_addresses(self):
         class RamCore:
             memory = C.create_string_buffer(16)

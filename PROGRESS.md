@@ -3810,3 +3810,11 @@ Die neue ROM unter `../renegade-rebuild-check/build-clean/pokeplatinum.us.nds` u
 Der Neubau wurde direkt mit der Renegade-Referenz verglichen. **214/214 NARC-Dateien und 53.301/53.301 gültige Mitglieder (100 %)** stimmen bytegenau überein. Alle übrigen NitroFS-Dateien außerhalb der Overlays stimmen ebenfalls überein. Dazu gehören `data/sound/pl_sound_data.sdat` und `data/sound/sound_data.sdat`. Die SHA-256-Werte stehen im JSON-Manifest.
 
 ARM7 stimmt überein. ARM9 und 116/122 Overlay-Dateien unterscheiden sich weiterhin roh. Die Audioausgabe und die vollständige Engine-Semantik wurden durch diesen Ressourcenvergleich nicht geprüft.
+
+## Galactic-Kampf mit gleichem Kampfsamen (2026-12-16)
+
+Der Libretro-Runner kann bei einem ausdrücklich angeforderten Diagnoseversuch den Samen des ersten initialisierten US-Kampfs setzen. Dazu dienen `--battle-seed 0x12345678` und `--battle-application-pointer` mit der Adresse des Anwendungspointers der jeweiligen ROM. Der Runner protokolliert den Eingriff in `battle_seed_control`. Die Adressen hängen vom Linklayout ab.
+
+Im erneuten Jubilife-Lauf wurde der Samen in beiden ROMs bei Frame 6627 gesetzt. **10/10 Spielstandkategorien (100 %)** stimmen überein. Beide vollständigen Spielstände sind bytegleich und haben SHA-256 `5686e7360fee10eb8d456c78922b93c4f10309bc6f5cc65d894f2b01a723d7cf`. Beide haben 24 KP und den Rundenwert 3. **8/8 Story- und Prüfsummenprüfungen** bestanden.
+
+Der Versuch belegt Gleichheit für diesen kontrollierten Kampf. Die natürliche Zufallsverteilung und alle weiteren Kämpfe bleiben gesondert zu prüfen. Die Spiel-ROM blieb unverändert. **8/8 Runner-Werkzeugtests** bestanden.

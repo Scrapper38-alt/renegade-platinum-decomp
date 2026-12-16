@@ -1,3 +1,20 @@
+## Route 202 im Referenzvergleich (2026-12-16)
+
+Beide ROMs absolvierten vom selben Paket-Spielstand aus die Vorführung.
+Je **6/6 Prüfungen (100 %)** bestanden. Position, Trainer, Optionen,
+registrierter Gegenstand, PC und Pokémon-Identität samt Level und Attacken
+stimmen überein. Das Training verwendete in der Referenz acht Pendelpaare
+mit Tackle, im Build 25 mit Absorber. Der Build hatte zusätzlich zehn Tränke.
+Drei Variablen und Flag 108 wichen ab. KP, Erfahrung und Freundschaft
+unterschieden sich ebenfalls. Die Ursachen aller Abweichungen sind offen.
+Es gab keine RAM-Schreibzugriffe. Der Weg vom Labor bis zum Paket wurde
+für diesen Vergleich nicht in der Referenz wiederholt.
+
+`compare_parcel_route202_saves.py BUILD_SAVE REFERENZ_SAVE` zeigt die
+Unterschiede. Der Referenzlauf nutzt beim Replay `--training-steps 8
+--training-frames 12000 --training-move-slot 0` und den passenden Feldzeiger.
+Die ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.
+
 ## Fangvorführung nach Paket und Training (2026-12-16)
 
 Der Build erreichte nach dem Paketgespräch Route 202. Training im Gras hob

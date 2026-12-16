@@ -3362,6 +3362,18 @@ from RGB555 0x77bd to 0x00bd. The full ROM build and `make check` passed.
 The ROM SHA-1 remains `5634ae9a503dd593e70f9e4a2f0727975f522ecb`.
 
 
+## Route 202 reference replay
+
+Both ROMs completed the tutorial from the same build-generated parcel save.
+Each passed six progression and checksum checks. Six selected fields match,
+including location and the starter's species, identity, level and moves.
+Training differed between runs. The build contained ten additional Potions.
+Three variables (0x403a, 0x404a, 0x404d), flag 108, HP, experience and
+friendship differed. Their full causes remain unverified. No RAM writes were
+used. The laboratory-to-parcel segment was not compared in the reference.
+`compare_parcel_route202_saves.py BUILD_SAVE REFERENCE_SAVE` reports these
+differences. The reference training used eight steps and move slot zero.
+
 ## Route 202 after the parcel detour
 
 The build returned from the saved parcel scene to Route 202, trained the
@@ -3370,8 +3382,7 @@ The in-game save passed six checks, including route state 1, 30 Poké Balls
 and valid checksums. No RAM writes were used. The field controller now
 handles wild battles and repeated path coordinates. The individual stages
 were run in melonDS DS 1.4.0. `replay_parcel_route202.py CORE ROM BUILD_DIR
-PARCEL_SAVE OUTPUT_SAVE` collects those stages into a replay. The full route
-has not been replayed against the reference. The ROM was unchanged.
+PARCEL_SAVE OUTPUT_SAVE` collects those stages into a replay. The ROM was unchanged.
 
 ## Sandgem parcel replay
 

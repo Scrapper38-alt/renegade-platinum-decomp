@@ -47,15 +47,20 @@ def main():
     for name in ("core", "rom", "build", "parcel_save", "output_save"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--field-pointer", type=lambda s: int(s, 0), default=0x021c047c)
+    parser.add_argument("--training-steps", type=int, default=25)
+    parser.add_argument("--training-frames", type=int, default=20000)
+    parser.add_argument("--training-move-slot", type=int, choices=range(4), default=2)
     args = parser.parse_args()
+    if args.training_steps < 0 or args.training_frames < 1:
+        parser.error("Ungültige Trainingsdauer")
     root = Path(__file__).resolve().parents[2]
     runner = Path(__file__).with_name("run_libretro.py").resolve()
     route = plan(root, args.build)
-    training = training_path(root, args.build, 25)
+    training = training_path(root, args.build, args.training_steps)
     phases = [
         ("exit", 8200, exit_inputs(), None, None),
         ("walk", 16000, [], route, 2),
-        ("training", 20000, [], training, 2),
+        ("training", args.training_frames, [], training, args.training_move_slot),
         ("tutorial", 16200, tutorial_inputs(), None, 3),
     ]
     with tempfile.TemporaryDirectory(dir=args.output_save.resolve().parent) as temp:

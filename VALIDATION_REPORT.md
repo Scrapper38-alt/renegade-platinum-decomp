@@ -1,3 +1,9 @@
+## Wildbegegnungen: getrennte Overlay- und ARM9-Aufrufziele (2026-12-16)
+
+Der aktuelle Encounter-Aufrufgraph vergleicht **37/37 native Routinen** nach Normalisierung der Aufrufadressen; zusätzlich sind 47 externe ARM9-Routinen bytegleich. Die separate Overlay-6-Prüfung bestätigt **7/7 erreichbare Helfer**. Fünf dieser Overlay-Ziele waren zuvor fälschlich im ARM9-Zähler als offen enthalten.
+
+Nach dieser Trennung sind **554/643 ARM9-Ziele (86,16 %)** abgeglichen; 89 bleiben ungeklärt, bei null widersprüchlichen Zuordnungen. Das belegt keine Laufzeitgleichheit: Die zuvor beobachtete Wildbegegnungs-Abweichung ist weiterhin offen. `test_verify_encounter_call_graph.py` prüft die Trennung im Berichtswerkzeug. Die Spiel-ROM blieb unverändert; eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
 ## Skriptarchive des aktuellen Builds (2026-12-16)
 
 Im Skriptarchiv des aktuellen ROM-Builds stimmen **215/215 veränderte Skript-Mitglieder (100 % dieses Bestands)** bytegenau mit Renegade Platinum v1.3.0 überein. Der Vergleich umfasste alle gültigen Einträge; kein Zielindex fehlte und es gab keine ungültigen Mitglieder. SHA-1 des geprüften `scr_seq.narc`: `6e433f3845ffc164140b0ac96eff299a564119ab`.

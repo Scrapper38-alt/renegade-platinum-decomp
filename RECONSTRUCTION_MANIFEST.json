@@ -105,6 +105,25 @@
       "tool": "tools/renegade/audit_script_members.py",
       "scope": "Byte-exact equality of all valid changed scr_seq.narc members; not runtime or whole-ROM equivalence."
     },
+    "encounter_transitive_scope_breakdown": {
+      "date": "2026-12-16",
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "wild_encounter_root_functions": 6,
+      "matched_native_functions": 37,
+      "byte_identical_external_arm9_functions": 47,
+      "overlay6_helpers_matched": 7,
+      "overlay6_helpers_compared": 7,
+      "initial_transitive_targets": 648,
+      "targets_reclassified_as_overlay6": 5,
+      "arm9_targets": 643,
+      "matched_arm9_targets": 554,
+      "unmatched_arm9_targets": 89,
+      "mapping_conflicts": 0,
+      "arm9_target_match_percent": 86.16,
+      "random_encounter_runtime_divergence_resolved": false,
+      "tool": "tools/renegade/verify_encounter_call_graph.py --transitive",
+      "scope": "The 5 separately verified Overlay 6 targets are excluded from the ARM9 denominator. This call-graph coverage does not establish runtime equivalence."
+    },
     "roark_traded_runtime": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "leader": "roark",

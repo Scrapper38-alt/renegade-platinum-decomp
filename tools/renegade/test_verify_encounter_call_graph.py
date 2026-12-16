@@ -5,11 +5,35 @@ from unittest.mock import patch
 from verify_encounter_call_graph import (
     compare_data_literals, compare_division_library, compare_external_arm9, compare_rng_routine,
     compare_string_pointer_table, compare_transitive_arm9, compare_unown_tables, find_state_initializer,
-    verify_level_scratch_table, verify_literal_state,
+    summarize_transitive_scope, verify_level_scratch_table, verify_literal_state,
 )
 
 
 class EncounterCallGraphTest(unittest.TestCase):
+    def test_transitive_scope_excludes_overlay6_targets_verified_separately(self):
+        graph = {
+            "visited_targets": 5,
+            "layers": [
+                {
+                    "matched_bodies": [{"symbol": "arm_fn_1"}, {"symbol": "arm_fn_2"}],
+                    "unmatched_targets": [
+                        {"build": "0x100", "target": "0x200", "symbols": ["overlay_fn_1"]},
+                        {"build": "0x104", "target": "0x204", "symbols": ["overlay_fn_2"]},
+                        {"build": "0x108", "target": "0x208", "symbols": ["arm_fn_3"]},
+                    ],
+                }
+            ],
+            "mapping_conflicts": [],
+        }
+        overlay6 = {"matched_bodies": [{"build": "0x100"}, {"build": "0x104"}]}
+        result = summarize_transitive_scope(graph, overlay6)
+        self.assertEqual(result["transitive_targets_before_overlay_classification"], 5)
+        self.assertEqual(result["overlay6_targets_verified_separately"], 2)
+        self.assertEqual(result["arm9_targets"], 3)
+        self.assertEqual(result["matched_arm9_targets"], 2)
+        self.assertEqual(result["unmatched_arm9_targets"], 1)
+        self.assertEqual(result["arm9_match_percent"], 66.67)
+
     def test_level_buffer_requires_matching_loads_and_adjacent_pointers(self):
         images = []
         for pointer in (0x02101000, 0x02102000):

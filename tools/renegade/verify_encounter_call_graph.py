@@ -638,6 +638,38 @@ def compare_transitive_arm9(build_arm9, target_arm9, symbols, roots, mappings, d
                      "targets are not followed. Call-target consistency does not prove runtime behavior."}
 
 
+def summarize_transitive_scope(graph, overlay6_report):
+    """Exclude Overlay 6 callees that the separate overlay verifier matched."""
+    unmatched = {
+        int(item["build"], 16)
+        for layer in graph["layers"]
+        for item in layer["unmatched_targets"]
+    }
+    overlay6_matched = {
+        int(item["build"], 16)
+        for item in overlay6_report["matched_bodies"]
+    }
+    resolved_in_overlay6 = unmatched & overlay6_matched
+    unresolved_arm9 = unmatched - resolved_in_overlay6
+    arm9_target_count = graph["visited_targets"] - len(resolved_in_overlay6)
+    arm9_matched = sum(len(layer["matched_bodies"]) for layer in graph["layers"])
+    conflicts = len(graph["mapping_conflicts"])
+    complete_partition = arm9_matched + len(unresolved_arm9) == arm9_target_count
+    percent = (round(100 * arm9_matched / arm9_target_count, 2)
+               if arm9_target_count and not conflicts and complete_partition else None)
+    return {
+        "transitive_targets_before_overlay_classification": graph["visited_targets"],
+        "overlay6_targets_verified_separately": len(resolved_in_overlay6),
+        "arm9_targets": arm9_target_count,
+        "matched_arm9_targets": arm9_matched,
+        "unmatched_arm9_targets": len(unresolved_arm9),
+        "mapping_conflicts": conflicts,
+        "arm9_match_percent": percent,
+        "scope": "Overlay 6 targets matched by compare_overlay6 are counted separately from ARM9. "
+                 "This call-graph coverage does not establish runtime equivalence."
+    }
+
+
 def verify(build_path, target_path, elf, obj, nm, transitive=False):
     build = read_overlays(build_path)[6]
     target = read_overlays(target_path)[6]
@@ -774,6 +806,7 @@ def verify(build_path, target_path, elf, obj, nm, transitive=False):
         overlay_report = compare_overlay6(
             elf, build, target, candidates, state_anchors, system_size)
         result["overlay6_callees"] = overlay_report
+        result["transitive_scope_breakdown"] = summarize_transitive_scope(graph, overlay_report)
         if overlay_report["mapping_conflicts"] or overlay_report["external_mapping_conflicts"]:
             raise ValueError("Conflicting encounter overlay call targets")
         overlay_external = {int(item["build"], 16): {int(v, 16) for v in item["targets"]}

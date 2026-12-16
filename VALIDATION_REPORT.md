@@ -3489,3 +3489,11 @@ Beide ROMs erreichten aus vorbereiteten Spielständen das Ende desselben
 19 Positionen langen Pfads. Das eine verglichene Schlussbild war bytegleich.
 Es trat kein wilder Kampf auf. Der Wegplaner akzeptiert jetzt `--start X Z`.
 Zwei Werkzeugtests bestanden. Die Spiel-ROM blieb unverändert.
+
+## Fossilgeschenke in Eterna
+
+Für 7/7 Fossilarten wurde die erste Geschenkroutine mit der
+Fossilzuordnung abgeglichen. Der Bericht erfasst jetzt die Mengen und die
+Entdecker-Kit-Bedingung des Museums. Sieben Werkzeugtests bestanden.
+Die Prüfung belegt den Skriptinhalt, keinen natürlichen Spielverlauf.
+Die Spiel-ROM blieb unverändert.

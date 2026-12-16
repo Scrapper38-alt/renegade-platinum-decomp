@@ -4380,3 +4380,14 @@ Pfadende, und das einzelne verglichene Schlussbild stimmt bytegenau überein.
 In diesen Läufen trat kein wilder Kampf auf. Zwei Werkzeugtests bestanden.
 Die Spiel-ROM und ihre Daten blieben unverändert. Eine globale Spielquote
 ist weiterhin nicht belegt.
+
+## Fossilgeschenke in Eterna
+
+Der Verfügbarkeitsbericht berücksichtigt jetzt das Geschenk der
+Fossilwissenschaftlerin in Eterna. **7/7 Fossilarten (100 %)** haben einen
+Geschenkkandidaten vor dem Nationalen Pokédex. Der Alte Bernstein wird einmal,
+die übrigen sechs Fossilien jeweils dreimal vergeben. Für die Wiederbelebung
+verlangt das Museum das Entdecker-Kit. Die Angaben stammen aus den nativen
+Skripten und der Fossilzuordnung. Kartenwege und die tatsächliche Vergabe
+wurden in diesem Schritt nicht im Spiel durchlaufen. Sieben Werkzeugtests
+bestanden. Die Spiel-ROM blieb unverändert. Eine globale Spielquote ist offen.

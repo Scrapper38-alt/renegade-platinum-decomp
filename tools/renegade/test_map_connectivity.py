@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 from audit_map_connectivity import matrix_neighbors, reachable_paths, script_destination
-from audit_species_map_connectivity import classify, fossil_sources, route_to
+from audit_species_map_connectivity import classify, fossil_gift_sources, fossil_sources, route_to
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -37,6 +37,14 @@ class MapConnectivityTests(unittest.TestCase):
         self.assertTrue(all(fossils["SPECIES_AERODACTYL"]["weights"][2:]))
         self.assertEqual(fossils["SPECIES_CRANIDOS"]["weights"][0], 25)
         self.assertEqual(fossils["SPECIES_SHIELDON"]["weights"][1], 25)
+
+    def test_eterna_fossil_gifts(self):
+        gifts = fossil_gift_sources(ROOT)
+        self.assertEqual(set(gifts), set(fossil_sources(ROOT)))
+        self.assertEqual(gifts["SPECIES_AERODACTYL"]["item"], "ITEM_OLD_AMBER")
+        self.assertEqual(gifts["SPECIES_AERODACTYL"]["quantity"], 1)
+        self.assertTrue(all(gift["quantity"] == 3 for species, gift in gifts.items()
+                            if species != "SPECIES_AERODACTYL"))
 
     def test_committed_species_report(self):
         report = json.loads((ROOT / "tools/renegade/species_map_connectivity.json").read_text())

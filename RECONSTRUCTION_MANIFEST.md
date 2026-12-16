@@ -2629,3 +2629,11 @@ Der Symbolvergleich prüft nun auch verschobene ARM9-Aufrufziele anhand der voll
 Damit stimmen **753/924 benannte Symbole (81,49 %)** nach den geprüften Relokationen überein. 168 bleiben ungeklärt, drei sind ausgeschlossen. Zuvor waren es 649. Der Lauf weist 53 externe ARM9-Zielpaare mit bytegleichen Symbolinhalten aus. Beispielsweise stimmen die 188 Bytes von `MI_CpuFill8` überein. Die Zuordnung setzt die im Build ermittelte Symbolgröße voraus. Sie beweist keine vollständige Laufzeitgleichheit der aufgerufenen Funktionen.
 
 Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist weiterhin nicht belegt.
+
+## Statische Graswege ab Route 202 (2026-12-16)
+
+`audit_outdoor_grass_access.py BUILD --output BERICHT` verfolgt vom Punkt (180,826) aus begehbare Terrainfelder in der TownsAndRoutes-Matrix. Der Prüfer liest die Kollisionsbits und die Grasarten direkt aus den Landdaten. Andere Bewegungsarten und Übergänge bleiben ausgeschlossen.
+
+Der Lauf erreicht 4.805 Felder. Für **4/37 Karten (10,81 %)** mit aktivierter Landbegegnung in dieser Matrix erreicht er mindestens ein Grasfeld. Es handelt sich um Route 201, 202, 203 und 204 Süd. Das ist eine begrenzte Wegprüfung ab Route 202. Höhen, NPCs, Storyflags, Warps und die tatsächliche Begegnungsauswahl bleiben ungeprüft. Insbesondere belegt das Ergebnis keine Erreichbarkeit aller 493 Arten.
+
+Der ROM-Build blieb unverändert. Drei gezielte Werkzeugtests bestehen. Eine Gesamtquote für die Rekonstruktion ist weiterhin nicht belegt.

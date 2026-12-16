@@ -1,6 +1,17 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_outdoor_grass_access": {
+    "reachable_tiles": 4805,
+    "maps_with_reachable_grass": 4,
+    "land_encounter_headers_in_matrix": 37,
+    "scope": "Static terrain only, TownsAndRoutes matrix. Height, NPCs, story gates, warps and encounter selection are not evaluated.",
+    "start": [
+      180,
+      826
+    ],
+    "tool": "tools/renegade/audit_outdoor_grass_access.py"
+  },
   "latest_named_overlay_audit": {
     "matched_named_symbols": 753,
     "total_named_symbols": 924,

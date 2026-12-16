@@ -2896,3 +2896,9 @@ Je 20.000 Frames in melonDS DS 1.4.0 mit Build `1401dfc2af59755074c2b91eea1ac0af
 Mit dem früheren Jubilife-Test sind 4/4 Orte abgedeckt. Die Eingaben beginnen vor dem regulären Kartenwechsel ins Center. Echte Spielstände der alten Versionen wurden nicht verwendet. Zwei Werkzeugtests prüfen die Karten- und Eingangsdaten sowie ungültige Ortsnamen.
 
 Die vier Differenzbytes des Eterna-Speicherstands liegen bei 0x28DA und 0x292A in `MapObjectSave.unk_30[2]` zweier Kartenobjekte und bei 0xCF2A–0xCF2B in der Blockprüfsumme. Die abschließenden Emulatorbilder bei Frame 20.000 haben denselben SHA-256-Wert. Diese Prüfung erklärt die Differenz im vorbereiteten Lauf, aber nicht die Bedeutung des internen Objektzustands.
+
+## Frischer Gesamt-ROM-Audit des Builds 1401dfc2
+
+Vergleich des US-Rev.-0-Quellbuilds 1401dfc2af59755074c2b91eea1ac0afd77cf857 mit der Referenz d4ee068b7e0a19a848436369f145e3154afe13ca. Alle **53.301/53.301 gültigen NARC-Member (100 %)** stimmen bytegenau überein, einschließlich 32 Member außerhalb der deklarierten GMIF-Länge, die noch innerhalb ihrer NitroFS-Dateien liegen. Es gibt keine fehlenden FAT-IDs, zusätzlichen FAT-IDs, Pfadabweichungen oder abweichenden Nicht-NARC-Dateien. ARM7 stimmt bytegenau überein.
+
+ARM9 und **116/122 Overlays** unterscheiden sich byteweise. Deshalb belegt die vollständige NARC-Übereinstimmung keine vollständige Spiel- oder Codegleichheit. Der Gesamt-ROM-Audit steht in .toolchain/tmp/current-fullrom-audit-1401dfc2.json. Eine Gesamtquote für die Umsetzung ist nicht bestimmt.

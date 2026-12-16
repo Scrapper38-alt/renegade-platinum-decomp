@@ -1106,15 +1106,14 @@ Ergänzt die vier in der Referenz fehlenden Figuren (befreite Maid, gestresste M
 - Added the reference's Worker and three Bug Catchers, gated by `FLAG_TRAVELED_WITH_CHERYL`, and restored the two dialogue handlers. The two new handlers match their target script bodies byte-for-byte; zone-event member 200 matches all 536 target bytes.
 - The full ROM rebuild succeeded; SHA-1 is `638eeac604d9f979f7d250c1e44926d1b72c75c9`. Fresh extraction and audit report 6,283/6,492 changed NARC payloads byte-identical (**96.78%**), with 209 valid mismatches and 32 unavailable target entries excluded. This is not overall game completion. Script member 218 still differs overall because the existing Breeder and Honey Tree bodies differ from target; the two added 19-byte bodies themselves match. Runtime behavior remains untested. Audit: `.toolchain/tmp/narc-coverage-after-eterna-beedrill.json`.
 
-## Current state
+## Arbeitsstand (aktualisiert 2026-12-16)
 
-- Reconstruction target: Pokémon Renegade Platinum v1.3.0 Complete, English.
-- Upstream: `pret/pokeplatinum`, cloned at `79f40c44924565dc1e88a498db9728f633dabe01`.
-- Working branch: `codex/renegade-platinum-reconstruction`.
-- Current full US Rev 0 ROM build SHA-1: `ba04c7d56955730df0eaff1b5dc43b8a3c18b0f3`; latest scoped changed-NARC identity is 6,386/6,492 (98.37%). There are 106 valid member mismatches; 32 unavailable target entries are excluded. This is NARC payload identity, not overall implementation completion or whole-ROM identity. Audit: `.toolchain/tmp/narc-coverage-after-route208-final.json`.
-- Native source changes are present in logical, incomplete batches: species records, Fairy typing, moves/learnsets/evolutions, trainer rosters, wild encounters, item data, selected item scripts, and presentation assets including all Pokémon icons, battle sprites, palettes, and sprite offsets, plus all four NPC trade records.
-- Upstream README and INSTALL instructions were reviewed. On this commit, `make` is the documented build command and the expected upstream ROM hashes are `0862ec35b24de5c7e2dcb88c9eea0873110d755c` (US Rev 1) and `ce81046eda7d232513069519cb2085349896dec7` (US Rev 0).
-
+- Ziel ist Pokémon Renegade Platinum v1.3.0 Complete auf Basis von `pret/pokeplatinum`, Upstream-Commit `79f40c44924565dc1e88a498db9728f633dabe01`, Branch `codex/renegade-platinum-reconstruction`.
+- Der aktuelle vollständige US-Rev.-0-Quellbuild ist `build-verify-final/pokeplatinum.us.nds`, SHA-1 `1401dfc2af59755074c2b91eea1ac0afd77cf857`. Die Referenz-ROM hat SHA-1 `d4ee068b7e0a19a848436369f145e3154afe13ca`.
+- Der frische ROM-Audit bestätigt **53.301/53.301 gültige NARC-Nutzdaten (100 %)**. Die 32 Member außerhalb der deklarierten GMIF-Länge, aber innerhalb der NitroFS-Datei, sind enthalten. Pfade und FAT-Zuordnungen stimmen überein. ARM7 und alle weiteren Nicht-NARC-Dateien stimmen überein. ARM9 und 116 von 122 Overlays weichen binär ab; diese Codeunterschiede sind nicht vollständig semantisch erklärt. Keine Gesamtquote für die Rekonstruktion ist belegt.
+- Alle acht Arenaleiter, die fünf Liga-Kämpfe, der erste Starterpfad, acht Vorentwicklungswege, mehrere legendäre Begegnungen und weitere Spielstandabläufe haben begrenzte Emulatorprüfungen. Legacy-Migration ist an 4/4 dokumentierten Centern mit vorbereiteten Spielständen geprüft. Ein vollständiger Spieldurchlauf und echte Spielstände der Versionen 1.0.0 bis 1.0.3 fehlen.
+- Die aktuellen Prüfer zur GBA-Migration vergleichen acht Tabellen, sieben Routinen und deren Aufrufkette. Das belegt ausgewählte Binärbereiche und ersetzt keinen Test der tatsächlichen GBA-Übertragung.
+- Neue Änderungen müssen den nativen Build aktuell halten und offene Code-, Ressourcen- und Laufzeitunterschiede im Bericht festhalten. Die detaillierten älteren Einträge darunter sind Verlauf, keine Beschreibung des heutigen Stands.
 
 - Route 224 now includes the reference nurse at `(879,557)` and the dynamic Dawn/Lucas counterpart at `(908,492)`. The nurse heals the party; the counterpart selects one of the existing level-69 Renegade teams 975–980 from player gender and starter, then hides after a win using target flag `0x0A12`. Zone-event member 385 matches all 972 target bytes. Route 224 script member 485 remains incomplete (1,976 built bytes vs. 2,900 target bytes); the handlers compile but have not been tested in an emulator. Full ROM SHA-1 `981e7a2f7e5ffe7e709ab1c27c1505b3f0f3f61f`; scoped changed-NARC identity 6,308/6,492 (97.17%), not overall completion. Audit: `.toolchain/tmp/narc-coverage-after-route224-complete-final.json`.
 - Follow-up bytecode audit: target script member 485 has nine relative entry pointers. Target zone-event member 385 references local script IDs 3–8 (other references are global trainer/visible-item script ranges); entry 9 at byte offset `0x270` has no direct event reference. A raw scan found no relative pointer in the same member targeting that entry. Its role remains unresolved, so this alone does not establish a missing active event. The member’s remaining byte difference is still open.
@@ -1162,19 +1161,17 @@ Ergänzt die vier in der Referenz fehlenden Figuren (befreite Maid, gestresste M
 - Added the target Canalave East House Ace Trainer relocation dialogue. Canalave message bank 62 and event member 41 now match the target byte-for-byte after correcting the resident to OBJ_EVENT_GFX_POKEFAN_M (target graphics ID 15). The Move Deleter is implemented in Oreburgh City Middle House (map event member 57), which is the target location; the similarly named West House (member 59) is unchanged. Target event member 57, text bank 78, and script member 64 (323/323 bytes) match byte-for-byte; runtime equivalence remains unverified.
 - Wrote `RECONSTRUCTION_MANIFEST.md`, `VALIDATION_REPORT.md`, and `ARCHITECTURE.md`; update them as implementation and semantic/runtime validation continue.
 
-## Next steps
+## Nächste Arbeitsschritte
 
-1. Emulator-test Route 212, Oreburgh Move Deleter, Canalave East House, and the other reconstructed NPC flows.
+1. Die 116 abweichenden Overlays und das ARM9-Programm nach Funktionen und veränderten Tabellen weiter zuordnen. Bekannte veränderte Overlays und ihre geprüften Routinen sind bereits separat erfasst.
+2. Laufzeitprüfungen über vorbereitete Einzelfälle hinausführen, insbesondere Zufallsbegegnungen, statische und Geschenk-Pokémon, Handel, Läden und weitere Story-Sperren.
+3. Originale Spielstände aus Renegade-Version 1.0.0 bis 1.0.3 beschaffen oder mit offiziellen historischen Patches reproduzierbar herstellen und die vier Center-Migrationen damit prüfen.
+4. Weitere Präsentationsressourcen und Tonspuren differenziell prüfen. Die Datenquote allein weist keine Gleichheit im Spielablauf nach.
+5. Den nativen Build, maschinenlesbares Manifest und Prüfbericht bei jedem relevanten Quellenbatch aktuell halten.
 
-2. Finish the Battleground's remaining NPCs, trainer handlers, marathon and healing interactions, then reconstruct remaining item locations/rewards, static/gift/trade availability, and map event changes from the target.
-3. Continue the map/event, static availability, graphics/audio, ARM9/overlay, battle, and trainer-message/nature audits; all Pokédex encounter member payloads now match the target byte-for-byte.
-4. Keep the ROM target and full differential current as each source batch lands.
-5. Test runtime milestones and save migration; report all remaining differences without claiming unsupported equivalence.
+## Umsetzungsstatus
 
-## Current implementation status
-
-Gameplay implementation is partial. Trainer data does not represent every trainer feature (nature is not in the native schema; some message data is empty), item events and NPC scripts are incomplete, and static/gift availability, maps/events, battle engine behavior, graphics/audio, and ARM9/overlay changes remain under audit. The Floaroma middle-house reference script implements the one-time TM40 dialogue/gift and repeat line; its separate Flying Club messages at text IDs 9–18 are not referenced by that target script. No emulator boot, progression playthrough, save migration, or hardware test has been done. No completion or full playability claim is made.
-
+Die Quellrekonstruktion baut eine eigenständige ROM und die 53.301 vergleichbaren NARC-Member stimmen bytegenau mit der Referenz überein. Das ist eine Datenquote und kein Prozentwert für das ganze Spiel. Die ROM selbst ist nicht bytegenau identisch. ARM9 und 116 Overlays brauchen weitere semantische Prüfung; Laufzeitabdeckung und vollständige Spielbarkeit sind nicht belegt.
 
 ## Battleground roster and challenge batch
 

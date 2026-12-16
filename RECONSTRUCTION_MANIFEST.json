@@ -3813,7 +3813,7 @@
   "language": "English",
   "base_repository": "pret/pokeplatinum",
   "base_commit": "79f40c44924565dc1e88a498db9728f633dabe01",
-  "status": "partial_native_reconstruction_with_exact_data_batches; runtime_validation_and_full_audit_pending",
+  "status": "partial_native_reconstruction; 53301_of_53301_valid_NARC_payloads_exact; ARM9_and_116_of_122_overlays_differ; full_playthrough_and_semantic_ROM_equivalence_open",
   "reference_package": {
     "status": "acquired_official_v1.3.0",
     "source": "Drayano's Project Pokémon release post and linked Google Drive folder",
@@ -3848,20 +3848,20 @@
     }
   },
   "current_worktree_checkpoint": {
-    "date": "2026-12-15",
-    "status": "all_valid_narc_members_and_map_headers_exact; early_emulator_and_save_smoke_tests_passed; full_runtime_validation_pending",
+    "date": "2026-12-16",
+    "status": "native_build_current; fresh full-ROM audit complete; full runtime validation pending",
     "source": "Trainer flag and obedience corrections retained; Hearthome trainer approach verified against reference",
     "build_command": "PATH=\"$PWD/.toolchain/bin:$PATH\" PKG_CONFIG_PATH=/tmp/renegade-toolchain-root/usr/lib64/pkgconfig BISON_PKGDATADIR=\"$PWD/.toolchain/root/usr/share/bison\" M4=\"$PWD/.toolchain/bin/m4\" ninja -C build-verify-final -j 8 pokeplatinum.us.nds",
     "build_result": "Full ROM build succeeded under QEMU. Early boot and bidirectional early-save loading tested in melonDS DS.",
     "latest_measured_payload_identity": {
-      "matched_members": 53269,
-      "comparable_members": 53269,
+      "matched_members": 53301,
+      "comparable_members": 53301,
       "percent": 100.0,
       "common_archives": 214,
-      "invalid_target_entries_excluded": 32,
+      "members_beyond_declared_image": 32,
       "matching_map_headers": 596,
       "type_chart_entries": 330,
-      "note": "Scoped NARC payload identity and map header checks only. Overall completion and whole-ROM equivalence remain unmeasured.",
+      "note": "Scoped exact NARC payload identity and map-header checks only. ARM9 and 116 of 122 overlay files still differ. Overall completion and whole-ROM code equivalence are unmeasured.",
       "icon_palette_entries": 540,
       "specialty_shops": 20,
       "game_corner_prizes": 19,
@@ -3887,9 +3887,21 @@
       ".toolchain/tmp/narcs-tv-type.json",
       ".toolchain/tmp/whole-tv-type.json"
     ],
-    "last_successful_full_rom_sha1": "af818ac30738fb12f685803999caa43be66b97db",
-    "full_rom_sha1_current_source": "af818ac30738fb12f685803999caa43be66b97db",
-    "full_rom_rebuild_blocker": null
+    "last_successful_full_rom_sha1": "1401dfc2af59755074c2b91eea1ac0afd77cf857",
+    "full_rom_sha1_current_source": "1401dfc2af59755074c2b91eea1ac0afd77cf857",
+    "full_rom_rebuild_blocker": null,
+    "current_build_sha1": "1401dfc2af59755074c2b91eea1ac0afd77cf857",
+    "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+    "valid_narc_payloads_matched": "53301/53301",
+    "common_archives": 214,
+    "target_members_beyond_declared_GMIF_but_inside_files": 32,
+    "path_mismatches": 0,
+    "non_narc_differences": 0,
+    "arm7_equal": true,
+    "arm9_equal": false,
+    "overlays_different": "116/122",
+    "overall_completion_percent": null,
+    "latest_full_rom_audit": ".toolchain/tmp/current-fullrom-audit-1401dfc2.json"
   },
   "categories": [
     {
@@ -10863,7 +10875,11 @@
       "0x292a": "MapObjectSave record 2, unk_30[2]",
       "0xcf2a-0xcf2b": "save block checksum"
     },
-    "center_final_frame_hashes_equal": ["Eterna", "Hearthome", "Veilstone"],
+    "center_final_frame_hashes_equal": [
+      "Eterna",
+      "Hearthome",
+      "Veilstone"
+    ],
     "different_save_bytes": {
       "Eterna": 4,
       "Hearthome": 0,
@@ -10871,5 +10887,26 @@
     },
     "synthetic_legacy_saves": true,
     "genuine_older_version_save_tested": false
+  },
+  "latest_full_rom_audit_current_build": {
+    "date": "2026-12-16",
+    "build_sha1": "1401dfc2af59755074c2b91eea1ac0afd77cf857",
+    "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+    "common_archives": 214,
+    "valid_narc_members_matched": 53301,
+    "valid_narc_members_total": 53301,
+    "members_beyond_declared_image": 32,
+    "path_mismatches": 0,
+    "missing_file_ids": 0,
+    "extra_file_ids": 0,
+    "non_narc_differences": 0,
+    "arm7_equal": true,
+    "arm9_equal": false,
+    "overlays_different": 116,
+    "overlays_total": 122,
+    "rom_byte_identical_to_target": false,
+    "overall_completion_percent": null,
+    "audit": ".toolchain/tmp/current-fullrom-audit-1401dfc2.json",
+    "scope": "All comparable NARC payloads and filesystem paths. Whole-ROM code equivalence and full gameplay remain open."
   }
 }

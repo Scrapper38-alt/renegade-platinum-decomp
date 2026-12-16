@@ -1,3 +1,11 @@
+## Mondstein in Ewigenau (2026-12-16)
+
+Build und Referenz liefen mit demselben vorbereiteten Spielstand und denselben Eingaben jeweils 12.500 Frames in melonDS DS 1.4.0. Beide sammelten genau einen Mondstein an der versteckten Fundstelle und setzten ausschließlich Flag 958. Alle geprüften Speicherblock-Prüfsummen sind gültig.
+
+**9/10 Speicherkategorien (90 %)** stimmen direkt überein. Nach gesonderter Ausweisung dreier zulässiger Zufallsvariablen stimmen **10/10 Kategorien (100 %)** im geprüften Umfang überein. Die vier Bildstichproben waren ebenfalls gleich.
+
+`make_eterna_moon_fixture.py QUELLSAVE TESTSAVE EINGABEN` bereitet einen passenden Ewigenau-Spielstand vor. `verify_eterna_moon_saves.py TESTSAVE BUILD_SAVE REFERENZ_SAVE` prüft die Ergebnisse. Der Test belegt diese Fundstelle aus einer vorbereiteten Position. Der Weg dorthin bleibt ungeprüft.
+
 ## Versteckte Entwicklungsitems (2026-12-16)
 
 Die Quellenprüfung verknüpft jetzt versteckte Items über ihre Flag-IDs mit den Kartenereignissen. Sie erfasst Koordinaten, Menge und Suchbereich. Für **30/48 ausgewählte Entwicklungsregeln mit Item (62,5 %)** gibt es mindestens einen versteckten Fundstellenkandidaten.

@@ -31,6 +31,19 @@ static inline char *GetString(cJSON * in)
     return in->valuestring;
 }
 
+// Some original assets declare more sections than are present in the file.
+// Preserve that header value when explicitly requested by the source JSON.
+static int DeclaredSectionCount(cJSON *json)
+{
+    cJSON *count = cJSON_GetObjectItemCaseSensitive(json, "declaredSectionCount");
+    if (count == NULL)
+        return 0;
+    int value = GetInt(count);
+    if (value < 1 || value > 65535)
+        FATAL_ERROR("Invalid declared section count.\n");
+    return value;
+}
+
 struct JsonToCellOptions *ParseNCERJson(char *path)
 {
     int fileLength;
@@ -54,6 +67,7 @@ struct JsonToCellOptions *ParseNCERJson(char *path)
     cJSON *cellCount = cJSON_GetObjectItemCaseSensitive(json, "cellCount");
     cJSON *mappingType = cJSON_GetObjectItemCaseSensitive(json, "mappingType");
 
+    options->declaredSectionCount = DeclaredSectionCount(json);
     options->labelEnabled = GetBool(labelBool);
     options->dontPadKbec = GetBool(dontPadKbecBool);
     options->vramTransferEnabled = GetBool(vramTransferBool);
@@ -443,6 +457,7 @@ struct JsonToAnimationOptions *ParseNANRJson(char *path)
     cJSON *sequenceCount = cJSON_GetObjectItemCaseSensitive(json, "sequenceCount");
     cJSON *frameCount = cJSON_GetObjectItemCaseSensitive(json, "frameCount");
 
+    options->declaredSectionCount = DeclaredSectionCount(json);
     options->sequenceCount = GetInt(sequenceCount);
     options->frameCount = GetInt(frameCount);
 

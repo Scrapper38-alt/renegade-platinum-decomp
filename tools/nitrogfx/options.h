@@ -119,6 +119,7 @@ struct Cell {
 };
 
 struct JsonToCellOptions {
+    int declaredSectionCount;
     bool labelEnabled;
     bool dontPadKbec;
     bool extended;
@@ -188,6 +189,7 @@ struct UaatData {
 };
 
 struct JsonToAnimationOptions {
+    int declaredSectionCount;
     bool multiCell;
     short sequenceCount;
     short frameCount;

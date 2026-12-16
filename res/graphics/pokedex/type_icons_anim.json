@@ -1,5 +1,6 @@
 {
-	"labelEnabled":	true,
+	"declaredSectionCount": 3,
+	"labelEnabled":	false,
 	"uaatEnabled":	false,
 	"sequenceCount":	19,
 	"frameCount":	19,
@@ -252,7 +253,5 @@
 			"resultType":	0,
 			"index":	18
 		}],
-	"resultCount":	19,
-	"labels":	["°", "", "", "", "", "", "", "p\bl1", "", "", "", "ê\bl1", "", "", "", "∞\bl1", "", "", ""],
-	"labelCount":	19
+	"resultCount":	19
 }

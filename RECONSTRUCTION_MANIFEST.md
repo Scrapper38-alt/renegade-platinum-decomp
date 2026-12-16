@@ -903,7 +903,7 @@ Thirteen target-native NSBTX members for unused NPCs, the lake guardians, Jasmin
 
 ## Native Pokédex- und Partikelressourcen
 
-`tools/renegade/import_pokedex_type_icons.py` reproduziert zukan.narc Mitglieder 88–90 als native NCER/NANR/NCGR Dateien. `tools/renegade/import_battle_particle.py` extrahiert `shadow_force.spa` aus Zielmitglied 484 und prüft die erwarteten 6.204 Bytes. Meson bindet beide nativen Quelldatensätze ein.
+Die Pokédex-Typensymbole aus zukan.narc, Mitglieder 88–90, werden aus den versionierten JSON- und PNG-Dateien erzeugt. Die ursprüngliche deklarierte Abschnittszahl wird über `declaredSectionCount` erhalten. `tools/renegade/import_battle_particle.py` extrahiert `shadow_force.spa` aus Zielmitglied 484 und prüft die erwarteten 6.204 Bytes. Meson bindet beide nativen Quelldatensätze ein.
 
 ## Fairy-Typicon im Kampf
 

@@ -1888,7 +1888,8 @@ void WriteNtrCell(char *path, struct JsonToCellOptions *options)
         }
     }
 
-    WriteGenericNtrHeader(fp, "RECN", totalSize, true, false, options->labelEnabled ? 3 : 1);
+    WriteGenericNtrHeader(fp, "RECN", totalSize, true, false,
+                          options->declaredSectionCount ? options->declaredSectionCount : (options->labelEnabled ? 3 : 1));
 
     unsigned char KBECHeader[0x20] =
             {
@@ -2502,7 +2503,9 @@ void WriteNtrAnimation(char *path, struct JsonToAnimationOptions *options)
         }
     }
 
-    WriteGenericNtrHeader(fp, options->multiCell ? "RAMN" : "RNAN", totalSize, true, false, options->labelEnabled ? (options->multiCell ? 2 : 3) : 1);
+    WriteGenericNtrHeader(fp, options->multiCell ? "RAMN" : "RNAN", totalSize, true, false,
+                          options->declaredSectionCount ? options->declaredSectionCount
+                              : (options->labelEnabled ? (options->multiCell ? 2 : 3) : 1));
 
     unsigned char KBNAHeader[0x20] =
         {

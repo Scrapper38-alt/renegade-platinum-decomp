@@ -3925,3 +3925,15 @@ entfallen. Mit 1D-Mapping, Größenkorrektur und ungepolsterter Kompression
 stimmen 187/187 erzeugte Bytes mit dem bisherigen Zielmitglied überein.
 Der vollständige ROM-Build und `make check` bestanden. Der ROM-Hash blieb
 unverändert. Diese Prüfung betrifft ein einzelnes Grafiksymbol.
+
+## Bearbeitbare Pokédex-Typensymbole
+
+Alle drei Typenressourcen des Pokédex entstehen jetzt aus JSON und PNG.
+Für die Zell- und Animationsdateien unterstützt nitrogfx die optionale
+Headerangabe `declaredSectionCount`. Die Zielressourcen deklarieren drei
+Abschnitte, enthalten hier aber jeweils nur den Datenabschnitt. Die PNG-Datei
+enthält die 308 gespeicherten Kacheln in einem Raster von 32 × 10.
+
+Alle 3/3 erzeugten komprimierten Ressourcen entsprechen den bisherigen
+Zielmitgliedern bytegenau. Der vollständige Build und `make check` bestanden.
+Der ROM-Hash blieb unverändert. Dies gilt für die drei Typenressourcen.

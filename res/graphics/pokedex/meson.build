@@ -171,6 +171,7 @@ sprites_ncgr_mappingtype128_cell = ncgr_cell_lz_gen.process(
 
 # Sprite cells
 sprites_cell_json = files(
+    'type_icons_cell.json',
     'name_tag_cell.json',
     'search_body_shapes_cell.json',
     'scroll_buttons_cell.json',
@@ -199,6 +200,7 @@ sprites_ncer = ncer_lz_gen.process(
 
 # Sprite anims
 sprites_anim_json = files(
+    'type_icons_anim.json',
     'name_tag_anim.json',
     'search_body_shapes_anim.json',
     'scroll_buttons_anim.json',
@@ -225,13 +227,14 @@ sprites_nanr = nanr_lz_gen.process(
     ],
 )
 
-target_native_type_icon_files = copy_gen.process(
-    files(
-        'target_native/type_icons_cell.NCER.lz',
-        'target_native/type_icons_anim.NANR.lz',
-        'target_native/type_icons.NCGR.lz',
-    ),
-    preserve_path_from: meson.current_source_dir() / 'target_native',
+# The target stores 308 tiles in a 32 by 10 tile image and declares four
+# additional bytes in the NCGR sizes.
+type_icon_tiles = ncgr_lz_gen.process(
+    files('type_icons.png'),
+    extra_args: [
+        '-version101', '-bitdepth', '4', '-num_tiles', '308',
+        '-mapping1d', '-mappingtype', '128', '-sizeadjust', '4', '-nopad',
+    ],
 )
 
 # Palettes
@@ -288,7 +291,7 @@ pokedex_graphics_narc = custom_target('zukan.narc',
         sprites_ncer,
         sprites_nanr,
         palettes_nclr,
-        target_native_type_icon_files,
+        type_icon_tiles,
     ],
     command: [
         nitroarc_exe,

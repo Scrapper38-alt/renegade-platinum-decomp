@@ -67,7 +67,8 @@ def relocated_sdk_symbol(root, target_start, main, sb, sd, tb, td, mode, known_b
         key = address, start
         if key in visited:
             return True
-        if depth > 6 or len(visited) >= 128 or not 8 <= size <= 4096:
+        minimum = 4 if section in (".data", ".rodata") else 8
+        if depth > 6 or len(visited) >= 128 or not minimum <= size <= 4096:
             return False
         a, b = address - sb, start - tb
         if a < 0 or b < 0 or a + size > len(sd) or b + size > len(td):
@@ -76,13 +77,13 @@ def relocated_sdk_symbol(root, target_start, main, sb, sd, tb, td, mode, known_b
         source, target = sd[a:a + size], td[b:b + size]
         if source == target:
             return True
-        if section != ".text" or address % 4 or start % 4 or size % 4:
+        if section not in (".text", ".data", ".rodata") or address % 4 or start % 4 or size % 4:
             return False
         for offset in range(0, size, 4):
             x, y = struct.unpack_from("<I", source, offset)[0], struct.unpack_from("<I", target, offset)[0]
             if x == y:
                 continue
-            kind = mode(address + offset)
+            kind = mode(address + offset) if section == ".text" else "d"
             if kind == "a" and x >> 24 == 0xeb and y >> 24 == 0xeb:
                 def destination(word, pc):
                     delta = (word & 0xffffff) << 2
@@ -107,7 +108,7 @@ def relocated_sdk_symbol(root, target_start, main, sb, sd, tb, td, mode, known_b
                 return False
         return True
 
-    if not root or root[2] != ".text" or not root[4].startswith(("lib", "MSL_C_NITRO_")):
+    if not root or root[2] not in (".text", ".data", ".rodata") or not root[4].startswith(("lib", "MSL_C_NITRO_")):
         return False
     return visit(root, target_start, 0)
 
@@ -163,7 +164,8 @@ def symbol_bytes_equal(symbol, source_base, source, target_base, target, target_
     b = target_address - target_base
     # target_address denotes the start of the corresponding symbol.
     limit = 65536 if symbol[2] in (".rodata", ".data") else 4096
-    return (8 <= size <= limit and 0 <= a <= len(source) - size
+    minimum = 4 if symbol[2] in (".data", ".rodata") else 8
+    return (minimum <= size <= limit and 0 <= a <= len(source) - size
             and 0 <= b <= len(target) - size
             and source[a:a + size] == target[b:b + size])
 
@@ -289,7 +291,7 @@ def audit(clean_path, build_path, target_path, map_path, lsf_path):
             row = {"overlay": ident, "offset": hex(p), "bytes": size, "kind": kind,
                    "source": hex(x), "target": hex(y), "symbol": sym[3] if sym else None}
             rows.append(row)
-            if kind == "open" and sym and sym[2] == ".text":
+            if kind == "open" and sym and sym[2] in (".text", ".data", ".rodata"):
                 start = (y & ~1) - ((x & ~1) - sym[0])
                 is_bl = (struct.unpack_from("<I", a, p)[0] >> 24 == 0xeb
                          and struct.unpack_from("<I", b, p)[0] >> 24 == 0xeb)

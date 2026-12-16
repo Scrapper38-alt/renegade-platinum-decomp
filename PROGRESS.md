@@ -3676,3 +3676,9 @@ Der ROM-Build blieb unverändert. Die BSS-Zuordnung belegt keine Identität der 
 Der Prüfer sucht für die noch offenen Verweise nun auch vollständige, bytegleiche Symbole in anderen Overlays. Für **308/874 Bytes** wurden Kandidaten gefunden. Bei überlappenden Speicherbereichen gibt es teilweise mehrere Kandidaten. Die tatsächlich geladenen Overlays sind damit ungeklärt. **566 Bytes** bleiben ohne Zuordnung.
 
 Fünf gezielte Werkzeugtests bestehen. Die ROM blieb unverändert. Eine Gesamtquote für die Umsetzung ist weiterhin nicht belegt.
+
+## Kleine Datensymbole und Zeigertabellen (2026-12-16)
+
+Der Prüfer vergleicht jetzt auch vollständige Vier-Byte-Datensymbole und verfolgt Zeiger in SDK-Datentabellen. Für die ursprünglich 10.892 offenen Bytes sind **3.504 über gleiche Symbolbytes und 906 über interne Relokationen** zugeordnet. 5.970 Bytes beruhen auf BSS-Annahmen. Für 312 Bytes gibt es Kandidaten in anderen Overlays. 200 Bytes bleiben ohne Zuordnung.
+
+Die 4.410 direkt oder intern verglichenen Bytes entsprechen 40,49 % dieser Stichprobe. BSS-Annahmen und Overlay-Kandidaten sind gesondert ausgewiesen. Die ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.

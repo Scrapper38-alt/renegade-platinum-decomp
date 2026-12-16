@@ -13,7 +13,7 @@ python3 tools/renegade/audit_symbol_relocations.py \
 
 Das Werkzeug untersucht die vom bisherigen Vergleich ungeklärten Halbwortstellen in Overlays, die zwischen Clean und Renegade gleich sind und im Build dieselbe Länge haben. ROMs bleiben unverändert.
 
-Bei ARM-Aufrufen und initialisierten Zeigern wird das gesamte lokale Zielsymbol (8 bis 4.096 Byte) mit den Bytes am ermittelten Referenzziel verglichen. Die Referenz hat keine Symbolkarte; gleiche Bytes belegen den Inhalt, nicht den Symbolnamen. BSS enthält keine initialisierten Daten. Diese Verweise werden anhand der lokalen Symbolkarte und des unveränderten Clean/Referenz-Worts gesondert als erschlossene Zuordnung geführt. Bei Overlay-BSS müssen beide Adressen zusätzlich im jeweiligen BSS-Bereich liegen.
+Bei ARM-Aufrufen und initialisierten Zeigern wird das gesamte lokale Zielsymbol (4 bis 4.096 Byte bei Datensymbolen, sonst 8 bis 4.096 Byte) mit den Bytes am ermittelten Referenzziel verglichen. Die Referenz hat keine Symbolkarte; gleiche Bytes belegen den Inhalt, nicht den Symbolnamen. BSS enthält keine initialisierten Daten. Diese Verweise werden anhand der lokalen Symbolkarte und des unveränderten Clean/Referenz-Worts gesondert als erschlossene Zuordnung geführt. Bei Overlay-BSS müssen beide Adressen zusätzlich im jeweiligen BSS-Bereich liegen.
 
 Für SDK-Routinen kann der Vergleich außerdem unterschiedliche ARM-BL-Befehle und Literale in Datenbereichen verfolgen. Jede abweichende Stelle muss auf ein bekanntes, vollständig vergleichbares Symbol führen. Für SDK- und MSL-Routinen können zusätzlich BSS-Verweise als erschlossen gelten. Der Prüfer nutzt dazu direkte, übereinstimmende Overlay-Literalpaare oder zwei umgebende, widerspruchsfreie Anker mit gleicher Verschiebung und höchstens 32 KiB Abstand. Diese Zuordnung beweist keine Identität der Ziel-BSS-Symbole. Initialisierte Datensymbole werden bis 64 KiB vollständig verglichen. Die ARM- und Datenbereiche stammen aus den `$a`- und `$d`-Markierungen der lokalen Symbolkarte. Der Vergleich endet bei unbekannten Zielen, BSS, anderen Befehlsänderungen oder nach sechs Ebenen beziehungsweise 128 Symbolpaaren. Gleiche Befehlswörter bleiben im Vergleich unverändert. Die Prüfung belegt die erkannten Relokationsmuster und keine vollständige Ausführungsäquivalenz.
 
@@ -21,14 +21,14 @@ Für Build `5634ae9a`:
 
 | Zuordnung | Byte |
 | --- | ---: |
-| Gleiche Zielsymbolbytes, einschließlich Datentabellen | 3.500 |
-| Intern verglichene SDK- und MSL-Relokationen | 556 |
-| SDK- und MSL-Relokationen mit erschlossenem BSS | 884 |
+| Gleiche Zielsymbolbytes, einschließlich Datentabellen | 3.504 |
+| Intern verglichene SDK- und MSL-Relokationen | 906 |
+| SDK- und MSL-Relokationen mit erschlossenem BSS | 892 |
 | Haupt-BSS, erschlossen | 740 |
 | Overlay-BSS, erschlossen | 4.338 |
-| Zielsymbol in anderem Overlay als Kandidat | 308 |
-| Ohne Zuordnung | 566 |
+| Zielsymbol in anderem Overlay als Kandidat | 312 |
+| Ohne Zuordnung | 200 |
 
-Damit sind 10.018/10.892 Bytes (91,98 %) zugeordnet. Davon beruhen 5.962 Bytes auf BSS-Annahmen. Für weitere 308 Bytes gibt es bytegleiche Zielsymbol-Kandidaten in anderen Overlays. Welche davon zur Laufzeit geladen sind, bleibt offen. Die Zuordnung ist keine globale Umsetzungsquote.
+Von 10.892 Bytes sind 3.504 über gleiche Zielsymbolbytes und 906 über interne Relokationsvergleiche zugeordnet. Weitere 5.970 beruhen auf BSS-Annahmen. Für 312 gibt es bytegleiche Zielsymbol-Kandidaten in anderen Overlays. Welche davon zur Laufzeit geladen sind, bleibt offen. Die Zuordnung ist keine globale Umsetzungsquote.
 
 Die Prüfung misst keine ROM-Gleichheit. Sie schließt die fünf durch Renegade geänderten Overlays und Overlays mit abweichender Länge aus.

@@ -3758,16 +3758,16 @@
     "overlay_sdk_bss_inference": {
       "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
       "previously_unexplained_bytes": 10892,
-      "equal_symbol_bytes": 3500,
-      "sdk_msl_relocated_bytes": 556,
-      "sdk_msl_bss_inferred_bytes": 884,
+      "equal_symbol_bytes": 3504,
+      "sdk_msl_relocated_bytes": 906,
+      "sdk_msl_bss_inferred_bytes": 892,
       "main_bss_inferred_bytes": 740,
       "overlay_bss_inferred_bytes": 4338,
-      "open_bytes": 566,
+      "open_bytes": 200,
       "semantic_equivalence_verified": false,
       "tool": "tools/renegade/audit_symbol_relocations.py",
       "rom_changed": false,
-      "other_overlay_symbol_candidate_bytes": 308,
+      "other_overlay_symbol_candidate_bytes": 312,
       "cross_overlay_residency_verified": false
     }
   },

@@ -51,6 +51,16 @@ class BssReferenceTests(unittest.TestCase):
         target[1] = (0x1100, 8, 0, b"abcdefgX")
         self.assertEqual(other_overlay_candidates(row, names, groups, build, target), [])
 
+    def test_small_pointer_table_follows_complete_target_symbol(self):
+        table = (0x1000, 4, ".data", "callback", "libos.a object")
+        code = (0x1004, 8, ".text", "routine", "libos.a object")
+        source = struct.pack("<I", 0x1004) + b"abcdefgh"
+        target = struct.pack("<I", 0x1104) + b"abcdefgh"
+        args = (table, 0x1100, [table, code], 0x1000, source, 0x1100)
+        self.assertTrue(relocated_sdk_symbol(*args, target, lambda address: "a"))
+        self.assertFalse(relocated_sdk_symbol(
+            *args, target[:-1] + b"X", lambda address: "a"))
+
 
 if __name__ == "__main__":
     unittest.main()

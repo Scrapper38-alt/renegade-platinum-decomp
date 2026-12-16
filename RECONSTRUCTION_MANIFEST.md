@@ -2433,3 +2433,11 @@ Alle **214/214 NARC-Container** stimmen roh bytegenau mit der Referenz überein,
 ## Aktueller Audit der nativen Code-Patches
 
 Build `5634ae9a503dd593e70f9e4a2f0727975f522ecb`: **94/94 ARM9-Patchgruppen** zugeordnet; 15.078 Bytes in nativen Datensymbolen exakt verglichen; Shiny-Schwellenpatch separat geprüft. Der Engine-Audit besteht **59/59** ausgewählte Kontrollen. Die erwarteten Änderungen in Overlays 11, 16, 21, 73 und 94 sind in den geprüften Bereichen zugeordnet. 10.892 Bytes Differenz in Overlays, die zwischen sauberem Platinum und Renegade unverändert sind, bleiben beim Build-Vergleich ungeklärt. Das belegt keine allgemeine Codegleichheit.
+
+## Aktueller Vergleich und reproduzierbarer Build
+
+Für Build `5634ae9a503dd593e70f9e4a2f0727975f522ecb` sind **214/214 NARC-Container** und **53.301/53.301 gültige Nutzdaten** bytegleich zur Referenz. Die 32 Einträge außerhalb der deklarierten GMIF-Länge liegen innerhalb der tatsächlichen Dateien und sind mitverglichen. ARM7 und übrige NitroFS-Dateien stimmen überein. ARM9 und 116/122 Overlays unterscheiden sich roh.
+
+Der Symbolvergleich ordnet von 10.892 zuvor ungeklärten Bytes 3.416 über gleiche Zielsymbolbytes und 158 über interne SDK-Relokationen zu. Weitere 5.078 sind als BSS-Verweise erschlossen; 2.240 bleiben offen. Die BSS-Zuordnung belegt keine Zielidentität. Die untersuchten Overlays sind zwischen sauberem Platinum und Renegade unverändert. Siehe `docs/renegade_overlay_relocations.md`.
+
+Eine frische Arbeitskopie von `b6c71712f` ergab mit lokal bereitgestellten Abhängigkeiten denselben Build-Hash. Die Gesamtumsetzung und vollständige Laufzeitgleichheit sind weiterhin nicht prozentual belegt.

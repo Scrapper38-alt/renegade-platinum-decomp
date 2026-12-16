@@ -13,7 +13,7 @@ class FieldBattleAssist:
         """Return button overrides during battle, or None for field control."""
         color = screen_color(video, 0, 192)
         if not self.active:
-            if color != (130, 219, 130):
+            if color not in ((130, 219, 130), (81, 81, 121)):
                 return None
             self.active = True
             self.frames = self.field_frames = 0

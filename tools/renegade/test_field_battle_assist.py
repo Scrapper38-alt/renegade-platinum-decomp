@@ -30,6 +30,12 @@ class FieldBattleAssistTests(unittest.TestCase):
             self.assertIsNotNone(assist.update(None))
         self.assertIsNone(assist.update(None))
 
+    @patch("field_battle_assist.screen_color", return_value=(81, 81, 121))
+    def test_wild_battle_detected(self, _color):
+        assist = FieldBattleAssist()
+        self.assertIsNotNone(assist.update(None))
+        self.assertTrue(assist.active)
+
     @patch("field_battle_assist.screen_color", return_value=(130, 219, 130))
     def test_stalled_battle_fails(self, _color):
         assist = FieldBattleAssist()

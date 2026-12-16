@@ -2758,3 +2758,9 @@ Build und Renegade-Referenz liefen jeweils 20.000 Frames in melonDS DS 1.4.0. De
 Der Spielstand ist künstlich vorbereitet. Echte Spielstände älterer Renegade-Versionen und weitere Migrations-NPCs bleiben ungeprüft. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
 
 Mit `python3 tools/renegade/legacy_migration.py prepare QUELL_SAV TEST_SAV EINGABEN_JSON` lassen sich Testdateien aus einem Spielstand auf der Jubilife-Stadtkarte erzeugen. Die Quelle muss vor der Migration liegen und darf die Items 356, 408 und 456 nicht enthalten. `verify TEST_SAV BUILD_SAV REFERENZ_SAV` prüft die Ergebnisse.
+
+## Kopierhelfer im Kampf-Aufrufgraphen (2026-12-16)
+
+Die beiden Wrapper `Mail_Copy` und `BallCapsule_Copy` besitzen jeweils **8/8 gleiche Instruktionsbytes**. Ihre verschobenen Zeiger führen in Build und Referenz zu einem jeweils **384/384 bytegleichen** `MI_CpuCopy8`-Körper. Auch die saubere ROM stimmt für diese Körper überein. Damit sind zwei der 22 nach Aufrufnormalisierung unterschiedlichen Routinen durch die Zeigerverschiebung erklärt. 20 bleiben in diesem Vergleich offen.
+
+`verify_copy_trampolines.py BUILD REFERENZ CLEAN BUILD_XMAP` prüft die Instruktionen, Zeiger und Helfer. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.

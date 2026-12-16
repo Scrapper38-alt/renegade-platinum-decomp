@@ -2,6 +2,19 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "copy_trampoline_relocation": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "wrappers_verified": [
+        "Mail_Copy",
+        "BallCapsule_Copy"
+      ],
+      "shared_helper": "MI_CpuCopy8",
+      "helper_bytes_matching": 384,
+      "raw_inventory_differences_resolved_by_literal_relocation": 2,
+      "other_differing_routines": 20,
+      "rom_changed": false,
+      "tool": "tools/renegade/verify_copy_trampolines.py"
+    },
     "jubilife_legacy_migration_runtime": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",

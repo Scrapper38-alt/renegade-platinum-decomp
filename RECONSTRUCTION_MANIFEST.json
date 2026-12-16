@@ -3831,6 +3831,20 @@
       },
       "scope": "Named text symbols only, original addresses inferred from names. Unnamed data and runtime semantics unverified.",
       "rom_changed": false
+    },
+    "route202_catching_tutorial": {
+      "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+      "save_sha256": "f0e20055c03d43439a45fbe8987aabc92cd5afe948303caa1b91d5623f7d2539",
+      "matching_frames": 5,
+      "compared_frames": 5,
+      "frames": [
+        7470,
+        8500,
+        11000,
+        13000,
+        15000
+      ],
+      "scope": "Prepared save, visual comparison through gift. Subsequent saved flags not checked."
     }
   },
   "latest_route202_wild_encounter_runtime_sample": {

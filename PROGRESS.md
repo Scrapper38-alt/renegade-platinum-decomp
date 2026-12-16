@@ -3706,3 +3706,9 @@ Die vorhandenen Cynthia-Spielstände von Build `5634ae9a` und Referenz stimmen i
 Der Prüfer `tools/renegade/audit_named_overlay_functions.py` vergleicht benannte Textsymbole der Overlays 61, 66 und 97 anhand der in den Symbolnamen enthaltenen ursprünglichen Adressen. Er prüft Grenzen und akzeptiert abweichende ARM- und Thumb-Sprünge nur bei zugeordnetem Ziel. PC-relative ARM- und Thumb-Ladevorgänge können zusätzlich zugeordnete Daten- und BSS-Verweise erklären. Die Zuordnung beruht auf Symbolnamen und Linker-Markierungen.
 
 Für Build `5634ae9a` stimmen **649/924 benannte Symbole (70,24 %)** in dieser begrenzten Prüfung überein. Das sind 29.548 Bytes. 272 Symbole bleiben ungeklärt, drei wurden wegen überlappender oder ungültiger Grenzen ausgeschlossen. Nicht benannte Daten und die Laufzeitsemantik sind damit nicht geprüft. Die ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.
+
+## Fangvorführung auf Route 202 (2026-12-16)
+
+Build `5634ae9a` und Referenz liefen mit identischen Tasteneingaben aus derselben vorbereiteten Spielstandkopie. Der Ablauf zeigte die Vorführung durch Dawn, den Kampf gegen Piplup und die Übergabe der Pokébälle. **5/5 Vollbilder (100 %) stimmen** bei Frames 7470, 8500, 11000, 13000 und 15000 überein. Dies belegt diese Szene für den verwendeten Spielstand. Die gespeicherten Folgeflags wurden in diesem Lauf nicht geprüft.
+
+Die lokale Startdatei `.toolchain/tmp/route202-save-built/cartridge.sav` hat SHA-256 `f0e20055c03d43439a45fbe8987aabc92cd5afe948303caa1b91d5623f7d2539`. Sie ist nicht Teil des Git-Repositories. `python3 tools/renegade/make_route202_tutorial_inputs.py eingaben.json` erzeugt die Eingaben. Verwendet wurden melonDS DS 1.4.0, absolute Startzeit und deaktivierter Thread-Renderer. Die automatische Flucht vor wilden Kämpfen muss für diese Szene ausgeschaltet bleiben, da sie die Vorführung unterbrechen kann. Die ROM blieb unverändert.

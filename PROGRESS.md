@@ -3974,3 +3974,14 @@ Damit sind **761/924 benannte Symbole (82,36 %)** zugeordnet, acht mehr als
 zuvor. 160 bleiben ungeklärt, drei sind ausgeschlossen. 56 externe Zielpaare
 wurden bytegenau verglichen. Sechs Werkzeugtests bestanden.
 Die ROM blieb unverändert. Eine globale Spielquote ist weiterhin nicht belegt.
+
+
+## Begrenzte BSS-Zuordnung für das Hauptmenü
+
+Zwischen zwei benannten BSS-Ankern mit identischer Verschiebung kann der
+Prüfer jetzt lückenlos dazwischenliegende Build-Symbole zuordnen. Diese
+Zuordnung bleibt eine Annahme über die Referenzanordnung. Zwei weitere
+Funktionen in Overlay 97 passen unter dieser Annahme. **761/924 (82,36 %)**
+bleiben ohne diese Annahme zugeordnet, zwei sind erschlossen, 158 ungeklärt
+und drei ausgeschlossen. Sieben Werkzeugtests bestanden. Die ROM blieb
+unverändert. Eine globale Spielquote ist nicht belegt.

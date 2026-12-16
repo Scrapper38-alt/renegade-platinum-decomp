@@ -55,6 +55,31 @@ def named_objects(entries, ident, target_base, target_size):
     return result
 
 
+def bounded_bss_objects(entries, ident):
+    """Infer intervening BSS symbols only between contiguous, equal-shift anchors."""
+    pattern = re.compile(rf"(?:Unk_)?ov{ident}_([0-9A-Fa-f]{{8}})$")
+    entries = sorted(entries)
+    anchors = []
+    for index, (address, size, _, name, _) in enumerate(entries):
+        match = pattern.fullmatch(name)
+        if match:
+            anchors.append((index, address, int(match[1], 16)))
+    result = []
+    for (i, start, original), (j, end, next_original) in zip(anchors, anchors[1:]):
+        if j == i + 1 or end - start != next_original - original or end - start > 256:
+            continue
+        cursor = start
+        for address, size, _, _, _ in entries[i:j]:
+            if address != cursor or size <= 0:
+                break
+            cursor += size
+        else:
+            if cursor == end:
+                for address, size, _, _, _ in entries[i + 1:j]:
+                    result.append((address, original + address - start, size))
+    return result
+
+
 def mapped_word(source, target, objects):
     if source == target:
         return True
@@ -224,6 +249,8 @@ def audit(build, target, groups, modes=None, external_match=None):
                                 ident, target_base, len(target_data) + 0x10000)
         counts = Counter()
         unresolved = []
+        inferred = []
+        bss_objects = bounded_bss_objects(groups.get(group + ".bss", []), ident)
         for i, (address, original, size, name) in enumerate(functions):
             next_original = functions[i + 1][1] if i + 1 < len(functions) else target_base + len(target_data)
             a, b = address - base, original - target_base
@@ -244,9 +271,22 @@ def audit(build, target, groups, modes=None, external_match=None):
                 counts["matched_bytes"] += size
                 counts["relocated_calls"] += calls
             else:
-                counts["unresolved_functions"] += 1
-                unresolved.append(name)
-        report[str(ident)] = {"counts": dict(counts), "unresolved": unresolved}
+                if bss_objects and modes and group in modes:
+                    literals = literal_relocations(address, original, left, right, base, data,
+                                                   target_base, target_data, objects + bss_objects,
+                                                   modes[group], external_match)
+                    inferred_ok, _ = compare_function(left, right, address, original, destinations,
+                                                       literals, modes[group], external_match)
+                else:
+                    inferred_ok = False
+                if inferred_ok:
+                    counts["inferred_functions"] += 1
+                    inferred.append(name)
+                else:
+                    counts["unresolved_functions"] += 1
+                    unresolved.append(name)
+        report[str(ident)] = {"counts": dict(counts), "unresolved": unresolved,
+                              "inferred_bss": inferred}
     return report
 
 

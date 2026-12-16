@@ -1,7 +1,9 @@
 import struct
 import unittest
 
-from audit_named_overlay_functions import arm_branch, compare_function, literal_relocations, named_functions
+from audit_named_overlay_functions import (
+    arm_branch, bounded_bss_objects, compare_function, literal_relocations, named_functions,
+)
 
 
 class NamedOverlayTests(unittest.TestCase):
@@ -56,6 +58,18 @@ class NamedOverlayTests(unittest.TestCase):
         entries = [(0x1000, 4, ".text", "ov61_00002000", "object"),
                    (0x1004, 4, ".text", "ov61_00003000", "object")]
         self.assertEqual(len(named_functions(entries, 61, 0x2000, 8)), 1)
+
+    def test_bss_inference_requires_contiguous_equal_shift_anchors(self):
+        entries = [(0x1000, 4, ".bss", "Unk_ov61_00002000", "object"),
+                   (0x1004, 4, ".bss", "state", "object"),
+                   (0x1008, 4, ".bss", "Unk_ov61_00002008", "object")]
+        self.assertEqual(bounded_bss_objects(entries, 61), [(0x1004, 0x2004, 4)])
+        self.assertEqual(bounded_bss_objects(entries[:2], 61), [])
+        self.assertEqual(bounded_bss_objects(entries, 66), [])
+        shifted = entries[:2] + [(0x1008, 4, ".bss", "Unk_ov61_0000200C", "object")]
+        self.assertEqual(bounded_bss_objects(shifted, 61), [])
+        gap = entries[:2] + [(0x100c, 4, ".bss", "Unk_ov61_0000200C", "object")]
+        self.assertEqual(bounded_bss_objects(gap, 61), [])
 
 
 if __name__ == "__main__":

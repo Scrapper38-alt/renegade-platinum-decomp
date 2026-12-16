@@ -77,11 +77,12 @@
   "latest_named_overlay_audit": {
     "matched_named_symbols": 761,
     "total_named_symbols": 924,
-    "unresolved": 160,
+    "unresolved": 158,
     "excluded": 3,
     "arm9_callee_pairs": 56,
-    "scope": "Named symbols in overlays 61, 66 and 97; relocated calls and PC-relative literals require mapped destinations or complete matching ARM9 callee bytes.",
-    "tool": "tools/renegade/audit_named_overlay_functions.py"
+    "scope": "761 symbols have matching code after checked relocations; two additional symbols rely on bounded BSS-layout inference, 158 unresolved and three excluded.",
+    "tool": "tools/renegade/audit_named_overlay_functions.py",
+    "inferred_bss_symbols": 2
   },
   "latest_npc_movement_timer": {
     "routine": "sub_02064690",

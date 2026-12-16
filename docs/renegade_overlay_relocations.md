@@ -42,3 +42,12 @@ das ARM/Thumb-Bit gleich bleibt und der gesamte benannte Funktionsinhalt
 passenden Ladebefehl referenziert werden. Der Vergleich ergibt für Overlays
 61, 66 und 97 insgesamt 761/924 zugeordnete Symbole, 160 ungeklärte und drei
 ausgeschlossene. Die Prüfung umfasst keine transitive Verhaltensgarantie.
+
+
+## BSS-Annahmen im Hauptmenü
+
+Zwischen zwei explizit benannten BSS-Ankern mit gleicher Verschiebung dürfen
+lückenlos angeordnete Symbole bis höchstens 256 Byte Abstand erschlossen
+werden. Die Ausgabe führt davon abhängige Funktionen getrennt unter
+`inferred_bss`. Für zwei Funktionen in Overlay 97 reicht diese Annahme aus.
+Die Referenz enthält keine BSS-Symbolnamen, daher bleibt die Zuordnung offen.

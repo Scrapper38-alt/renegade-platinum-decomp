@@ -15,18 +15,19 @@ Das Werkzeug untersucht die vom bisherigen Vergleich ungeklärten Halbwortstelle
 
 Bei ARM-Aufrufen und initialisierten Zeigern wird das gesamte lokale Zielsymbol (8 bis 4.096 Byte) mit den Bytes am ermittelten Referenzziel verglichen. Die Referenz hat keine Symbolkarte; gleiche Bytes belegen den Inhalt, nicht den Symbolnamen. BSS enthält keine initialisierten Daten. Diese Verweise werden anhand der lokalen Symbolkarte und des unveränderten Clean/Referenz-Worts gesondert als erschlossene Zuordnung geführt. Bei Overlay-BSS müssen beide Adressen zusätzlich im jeweiligen BSS-Bereich liegen.
 
-Für SDK-Routinen kann der Vergleich außerdem unterschiedliche ARM-BL-Befehle und Literale in Datenbereichen verfolgen. Jede abweichende Stelle muss auf ein bekanntes, vollständig vergleichbares Symbol führen. Die ARM- und Datenbereiche stammen aus den `$a`- und `$d`-Markierungen der lokalen Symbolkarte. Der Vergleich endet bei unbekannten Zielen, BSS, anderen Befehlsänderungen oder nach sechs Ebenen beziehungsweise 128 Symbolpaaren. Gleiche Befehlswörter bleiben im Vergleich unverändert. Die Prüfung belegt die erkannten Relokationsmuster und keine vollständige Ausführungsäquivalenz.
+Für SDK-Routinen kann der Vergleich außerdem unterschiedliche ARM-BL-Befehle und Literale in Datenbereichen verfolgen. Jede abweichende Stelle muss auf ein bekanntes, vollständig vergleichbares Symbol führen. Für SDK- und MSL-Routinen können zusätzlich BSS-Verweise als erschlossen gelten. Der Prüfer nutzt dazu direkte, übereinstimmende Overlay-Literalpaare oder zwei umgebende, widerspruchsfreie Anker mit gleicher Verschiebung und höchstens 32 KiB Abstand. Diese Zuordnung beweist keine Identität der Ziel-BSS-Symbole. Initialisierte Datensymbole werden bis 64 KiB vollständig verglichen. Die ARM- und Datenbereiche stammen aus den `$a`- und `$d`-Markierungen der lokalen Symbolkarte. Der Vergleich endet bei unbekannten Zielen, BSS, anderen Befehlsänderungen oder nach sechs Ebenen beziehungsweise 128 Symbolpaaren. Gleiche Befehlswörter bleiben im Vergleich unverändert. Die Prüfung belegt die erkannten Relokationsmuster und keine vollständige Ausführungsäquivalenz.
 
 Für Build `5634ae9a`:
 
 | Zuordnung | Byte |
 | --- | ---: |
-| ARM-BL mit gleichen Zielsymbolbytes | 3.266 |
-| ARM9-Zeiger mit gleichen Zielsymbolbytes | 150 |
-| ARM-BL mit intern verglichenen SDK-Relokationen | 152 |
-| ARM9-Zeiger mit intern verglichenen SDK-Relokationen | 6 |
+| Gleiche Zielsymbolbytes, einschließlich Datentabellen | 3.500 |
+| Intern verglichene SDK- und MSL-Relokationen | 556 |
+| SDK- und MSL-Relokationen mit erschlossenem BSS | 884 |
 | Haupt-BSS, erschlossen | 740 |
 | Overlay-BSS, erschlossen | 4.338 |
-| Offen | 2.240 |
+| Offen | 874 |
+
+Damit sind 10.018/10.892 Bytes (91,98 %) zugeordnet. Davon beruhen 5.962 Bytes auf BSS-Annahmen. Die Zuordnung ist keine globale Umsetzungsquote.
 
 Die Prüfung misst keine ROM-Gleichheit. Sie schließt die fünf durch Renegade geänderten Overlays und Overlays mit abweichender Länge aus.

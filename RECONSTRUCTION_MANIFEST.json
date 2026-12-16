@@ -3754,6 +3754,19 @@
       "wild_encounters_escaped_per_run": 5,
       "input_generator": "tools/renegade/make_sandgem_lab_inputs.py",
       "scope": "One prepared starter save and one route to the lab, using automated wild escapes. No full playthrough."
+    },
+    "overlay_sdk_bss_inference": {
+      "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+      "previously_unexplained_bytes": 10892,
+      "equal_symbol_bytes": 3500,
+      "sdk_msl_relocated_bytes": 556,
+      "sdk_msl_bss_inferred_bytes": 884,
+      "main_bss_inferred_bytes": 740,
+      "overlay_bss_inferred_bytes": 4338,
+      "open_bytes": 874,
+      "semantic_equivalence_verified": false,
+      "tool": "tools/renegade/audit_symbol_relocations.py",
+      "rom_changed": false
     }
   },
   "latest_route202_wild_encounter_runtime_sample": {

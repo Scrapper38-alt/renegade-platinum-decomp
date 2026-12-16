@@ -54,7 +54,7 @@ def arm_mapping(path):
     return mode
 
 
-def relocated_sdk_symbol(root, target_start, main, sb, sd, tb, td, mode):
+def relocated_sdk_symbol(root, target_start, main, sb, sd, tb, td, mode, known_bss=None):
     """Compare complete symbols with bounded ARM BL and literal relocations.
 
     A referenced symbol must itself compare in full. BSS, unknown pointers,
@@ -91,6 +91,10 @@ def relocated_sdk_symbol(root, target_start, main, sb, sd, tb, td, mode):
                     return pc + 8 + delta
                 sx = destination(x, address + offset)
                 ty = destination(y, start + offset)
+            elif kind == "d" and known_bss and known_bss(x, y):
+                # This pair also occurs in an independently compared overlay.
+                # The identity of the target BSS symbol remains inferred.
+                continue
             elif kind == "d" and x & 1 == y & 1:
                 sx, ty = x & ~1, y & ~1
             else:
@@ -103,13 +107,41 @@ def relocated_sdk_symbol(root, target_start, main, sb, sd, tb, td, mode):
                 return False
         return True
 
-    if not root or root[2] != ".text" or not root[4].startswith("lib"):
+    if not root or root[2] != ".text" or not root[4].startswith(("lib", "MSL_C_NITRO_")):
         return False
     return visit(root, target_start, 0)
 
 
 def containing(entries, address):
     return next((s for s in entries if s[0] <= address < s[0] + s[1]), None)
+
+
+def bss_reference_match(pairs, symbols_bss):
+    """Return a conservative, explicitly inferred BSS relocation predicate."""
+    targets = defaultdict(set)
+    for source, target in pairs:
+        targets[source].add(target)
+    anchors = sorted((source, next(iter(values))) for source, values in targets.items()
+                     if len(values) == 1)
+    addresses = [x for x, _ in anchors]
+    conflicts = sorted(source for source, values in targets.items() if len(values) > 1)
+
+    def matches(source, target):
+        symbol = containing(symbols_bss, source)
+        if not symbol:
+            return False
+        if source in targets:
+            return targets[source] == {target}
+        i = bisect_right(addresses, source)
+        if not 0 < i < len(anchors):
+            return False
+        left, right = anchors[i - 1], anchors[i]
+        if bisect_right(conflicts, left[0]) != bisect_right(conflicts, right[0]):
+            return False
+        return (right[0] - left[0] <= 0x8000
+                and left[1] - left[0] == target - source == right[1] - right[0])
+
+    return matches
 
 
 def arm9(path):
@@ -130,7 +162,8 @@ def symbol_bytes_equal(symbol, source_base, source, target_base, target, target_
     a = address - source_base
     b = target_address - target_base
     # target_address denotes the start of the corresponding symbol.
-    return (8 <= size <= 4096 and 0 <= a <= len(source) - size
+    limit = 65536 if symbol[2] in (".rodata", ".data") else 4096
+    return (8 <= size <= limit and 0 <= a <= len(source) - size
             and 0 <= b <= len(target) - size
             and source[a:a + size] == target[b:b + size])
 
@@ -174,6 +207,7 @@ def audit(clean_path, build_path, target_path, map_path, lsf_path):
     sb, sd = arm9(build_path)
     tb, td = arm9(target_path)
     rows = []
+    pending_sdk = []
     bss_pairs = defaultdict(set)
     for ident in sorted(clean):
         if clean[ident][3] != target[ident][3]:
@@ -229,14 +263,28 @@ def audit(clean_path, build_path, target_path, map_path, lsf_path):
                         if (sbeg + ssize <= (x & ~1) < sbeg + ssize + sbss
                                 and tbeg + tsize <= (y & ~1) < tbeg + tsize + tbss):
                             kind, sym = "overlay_bss_reference", local
-            rows.append({"overlay": ident, "offset": hex(p), "bytes": size, "kind": kind,
-                         "source": hex(x), "target": hex(y),
-                         "symbol": sym[3] if sym else None})
+            row = {"overlay": ident, "offset": hex(p), "bytes": size, "kind": kind,
+                   "source": hex(x), "target": hex(y), "symbol": sym[3] if sym else None}
+            rows.append(row)
+            if kind == "open" and sym and sym[2] == ".text":
+                start = (y & ~1) - ((x & ~1) - sym[0])
+                is_bl = (struct.unpack_from("<I", a, p)[0] >> 24 == 0xeb
+                         and struct.unpack_from("<I", b, p)[0] >> 24 == 0xeb)
+                pending_sdk.append((row, sym, start, "arm_bl" if is_bl else "arm9_pointer"))
+    known_bss = bss_reference_match({(x, y) for _, x, y in bss_pairs}, groups["main.bss"])
+    bss_sdk_cache = {}
+    for row, sym, start, category in pending_sdk:
+        key = sym, start
+        if key not in bss_sdk_cache:
+            bss_sdk_cache[key] = relocated_sdk_symbol(
+                sym, start, main, sb, sd, tb, td, mode, known_bss)
+        if bss_sdk_cache[key]:
+            row["kind"] = category + "_sdk_bss_inferred"
     for row in rows:
         if row["kind"] == "bss_reference":
             key = row["symbol"], int(row["source"], 16), int(row["target"], 16)
             row["distinct_overlays"] = len(bss_pairs[key])
-    return {"scope": "Only unexplained halfwords from the existing relocation audit; BSS references are not proven target symbol identities.",
+    return {"scope": "Only unexplained halfwords from the existing relocation audit; BSS references, including SDK BSS matches, are not proven target symbol identities.",
             "counts": dict(Counter({k: sum(r["bytes"] for r in rows if r["kind"] == k)
                                     for k in sorted({r["kind"] for r in rows})})),
             "sites": rows}

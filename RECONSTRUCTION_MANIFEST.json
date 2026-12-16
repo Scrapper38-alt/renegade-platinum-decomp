@@ -10735,5 +10735,17 @@
     "selected_engine_checks_passed": 58,
     "selected_engine_checks_total": 58,
     "full_runtime_retested": false
+  },
+  "giratina_encounter_start": {
+    "date": "2026-12-16",
+    "map": "Turnback Cave Giratina Room",
+    "tested_starts": 1,
+    "matching_starts": 1,
+    "frame": 14500,
+    "frame_sha256": "8770f2a2308eaece5334fb260216cd46e30b05bdd8aa38f51e87cc907083264c",
+    "fixture": "tools/renegade/make_giratina_test_fixture.py",
+    "capture_verified": false,
+    "access_verified": false,
+    "rom_changed": false
   }
 }

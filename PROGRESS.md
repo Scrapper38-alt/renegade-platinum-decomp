@@ -3541,3 +3541,9 @@ Die Eingabeabhängigkeiten wurden lokal bereitgestellt. Ein frischer Clone allei
 Ein vom Referenz-ROM gespeicherter Stand wurde im Build geladen und erneut gespeichert. Der umgekehrte Weg bestand ebenfalls. Mit einem vorbereiteten Pokémon in PC-Fach 18, Platz 30 stimmen **9/9 ausgelesene Kategorien je Richtung (100 %)** mit dem jeweiligen Eingang überein. Beide aktiven Normal- und PC-Blöcke haben gültige Prüfsummen. Die Speicherzähler bestätigen das erneute Speichern.
 
 Die Eingaben stehen in `tools/renegade/cross_save_inputs.json`. `verify_cross_save.py ZIEL_QUELLE BUILD_ERGEBNIS BUILD_QUELLE ZIEL_ERGEBNIS --require-box` vergleicht die Kategorien. Die Ausgangsstände stammen aus dem Jubilife-Test und enthalten eine künstlich ergänzte PC-Kopie. Weitere Speicherformate, echte ältere Renegade-Spielstände und alle Einstellungen wurden hier nicht einzeln geprüft. Die Spiel-ROM blieb unverändert.
+
+## Giratina in der Schleiede
+
+Der Start der Giratina-Begegnung in der Schleiede wurde mit einem vorbereiteten Spielstand im Build und in der Referenz ausgeführt. Beide zeigen bei Bild 14.500 Giratina auf Level 70 und die Druck-Meldung. Das vollständige Bild ist bytegleich. Damit sind **1/1 geprüfte Begegnungsstarts (100 %)** bestätigt.
+
+Der Fang wurde mit dieser Eingabefolge nicht bestätigt. Der Spielstand wurde für den Test direkt vor der Begegnung vorbereitet. Der Zugang zur Schleiede wurde hier nicht nachgespielt. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist weiterhin nicht belegt.

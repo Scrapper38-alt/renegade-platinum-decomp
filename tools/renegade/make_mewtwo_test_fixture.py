@@ -43,6 +43,18 @@ def mewtwo_inputs():
     return events
 
 
+def no_invitation_inputs():
+    events = [event for event in mewtwo_inputs() if event["start"] < 12000]
+    events += [{"start": f, "end": f + 6, "buttons": ["B"]}
+               for f in range(12000, 16000, 100)]
+    events.append({"start": 16100, "end": 16106, "buttons": ["X"]})
+    events += [{"start": f, "end": f + 6, "buttons": ["DOWN"]}
+               for f in (16200, 16300, 16400, 16500)]
+    events += [{"start": f, "end": f + 6, "buttons": ["A"]}
+               for f in (16700, 16900, 17100, 17300, 17500)]
+    return events
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source", "save", "inputs"):
@@ -53,7 +65,7 @@ def main():
     with args.save.open("xb") as out:
         out.write(data)
     with args.inputs.open("x") as out:
-        json.dump(mewtwo_inputs(), out)
+        json.dump(no_invitation_inputs() if args.without_invitation else mewtwo_inputs(), out)
         out.write("\n")
 
 

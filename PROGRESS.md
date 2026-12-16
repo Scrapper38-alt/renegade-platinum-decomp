@@ -4080,3 +4080,16 @@ sind direkt gleich. Mewtwos Persönlichkeit und KP unterscheiden sich.
 Testdaten. `verify_mewtwo_saves.py BUILD_SAV REFERENZ_SAV` prüft die Ergebnisse.
 Der natürliche Zugang zur Einladung und der Dialog ohne Einladung bleiben
 ungeprüft. Die ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.
+
+## Mewtwo ohne Einladung
+
+Beide ROMs zeigten den Dialog ohne Einladung. **6/6 Spielstandprüfungen
+(100 %)** bestanden je ROM. Das Portal bleibt sichtbar, Mewtwo wurde nicht
+gefangen und der Meisterball bleibt erhalten. Alle sechs Bildstichproben
+stimmen überein.
+
+`make_mewtwo_test_fixture.py QUELLE SPIELSTAND EINGABEN --without-invitation`
+erzeugt diese Eingabefolge.
+`verify_mewtwo_saves.py BUILD REFERENZ --without-invitation TESTSTAND`
+prüft die gespeicherten Zustände. Die ROM blieb unverändert. Eine globale
+Spielquote ist weiterhin nicht belegt.

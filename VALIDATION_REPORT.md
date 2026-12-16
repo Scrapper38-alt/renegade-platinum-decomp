@@ -3240,3 +3240,7 @@ scripted inputs. All six event checks passed per ROM and both saves have
 valid checksums. Eight of ten decoded categories matched. Mewtwo's
 personality and HP differ. Natural access and the no-invitation branch were
 not tested.
+
+The no-invitation Mewtwo branch also ran in both ROMs. Six save checks per
+ROM passed and all six sampled frames matched. The visible dialogue and
+retained portal were checked using the prepared fixture.

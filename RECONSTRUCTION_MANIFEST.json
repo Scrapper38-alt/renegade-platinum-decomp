@@ -10890,9 +10890,11 @@
   },
   "latest_full_rom_audit_current_build": {
     "date": "2026-12-16",
-    "build_sha1": "1401dfc2af59755074c2b91eea1ac0afd77cf857",
+    "build_sha1": "463578f3ae2b18ec9ef6674201c61e871f4da5e1",
     "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "common_archives": 214,
+    "raw_equal_archives": 205,
+    "raw_different_archives": 9,
     "valid_narc_members_matched": 53301,
     "valid_narc_members_total": 53301,
     "members_beyond_declared_image": 32,
@@ -10906,7 +10908,22 @@
     "overlays_total": 122,
     "rom_byte_identical_to_target": false,
     "overall_completion_percent": null,
-    "audit": ".toolchain/tmp/current-fullrom-audit-1401dfc2.json",
-    "scope": "All comparable NARC payloads and filesystem paths. Whole-ROM code equivalence and full gameplay remain open."
+    "audit": ".toolchain/tmp/current-fullrom-audit-463578f3.json",
+    "scope": "All comparable NARC payloads and filesystem paths. 205/214 raw archive files are exact, while ARM9 and 116/122 overlays still differ."
+  },
+  "latest_staged_archive_header_repair": {
+    "date": "2026-12-16",
+    "archives_checked": 4,
+    "archives_raw_equal": 4,
+    "previous_raw_different_archives_repaired": 4,
+    "previous_raw_different_archives_total": 13,
+    "archives": [
+      "poketool/trainer/trdata.narc",
+      "poketool/trainer/trpoke.narc",
+      "poketool/personal/wotbl.narc",
+      "application/zukanlist/zkn_data/zukan_enc_platinum.narc"
+    ],
+    "full_rom_rebuilt_after_change": false,
+    "overall_completion_percent": null
   }
 }

@@ -259,8 +259,37 @@ void Archive_Pack(int id, const void *data, size_t size)
     Buffer_Push(&archiveState[id].members, Member, .data = copy, .size = size);
 }
 
+// Match the unnamed FNTB root entry used by these four Platinum archives.
+static bool ZeroUnnamedRoot(void *data, size_t size)
+{
+    static const uint8_t expected[] = { 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00 };
+    uint8_t *bytes = data;
+
+    if (size < 16 || memcmp(bytes, "NARC", 4) != 0) return false;
+    uint16_t headerSize = (uint16_t)(bytes[12] | ((uint16_t)bytes[13] << 8));
+    uint16_t sectionCount = (uint16_t)(bytes[14] | ((uint16_t)bytes[15] << 8));
+    if (headerSize < 16 || headerSize > size) return false;
+    size_t cursor = headerSize;
+
+    for (uint16_t i = 0; i < sectionCount; i++) {
+        if (cursor > size || size - cursor < 8) return false;
+        uint32_t sectionSize = (uint32_t)bytes[cursor + 4]
+            | ((uint32_t)bytes[cursor + 5] << 8)
+            | ((uint32_t)bytes[cursor + 6] << 16)
+            | ((uint32_t)bytes[cursor + 7] << 24);
+        if (sectionSize < 8 || sectionSize > size - cursor) return false;
+        if (memcmp(bytes + cursor, "BTNF", 4) == 0) {
+            if (sectionSize < 16 || memcmp(bytes + cursor + 8, expected, sizeof(expected)) != 0) return false;
+            memset(bytes + cursor + 8, 0, sizeof(expected));
+            return true;
+        }
+        cursor += sectionSize;
+    }
+    return false;
+}
+
 // Pack every member of an archive into a NARC and write it.
-static bool WriteArchive(const char *filename, ArchiveState *state)
+static bool WriteArchive(const char *filename, ArchiveState *state, bool zeroUnnamedRoot)
 {
     size_t count = Buffer_Count(&state->members, Member);
     if (count == 0) {
@@ -290,6 +319,12 @@ static bool WriteArchive(const char *filename, ArchiveState *state)
     if (errc == 0) errc = nitroarc_pseal(&p, &data, &size);
     if (errc != 0) {
         fprintf(stderr, "error packing '%s': %s\n", filename, nitroarc_errs(errc));
+        return false;
+    }
+
+    if (zeroUnnamedRoot && !ZeroUnnamedRoot(data, size)) {
+        fprintf(stderr, "error packing '%s': unexpected unnamed FNTB root entry\n", filename);
+        free(data);
         return false;
     }
 
@@ -522,7 +557,7 @@ bool Output_WriteAll(Outputs *o)
     bool ok = true;
 
     for (size_t i = 0; i < numArchives; i++) {
-        ok = WriteArchive(o->archives[i].filename, &archiveState[i]) && ok;
+        ok = WriteArchive(o->archives[i].filename, &archiveState[i], o->archives[i].zeroUnnamedRoot) && ok;
     }
 
     for (size_t i = 0; i < numTextFiles; i++) {

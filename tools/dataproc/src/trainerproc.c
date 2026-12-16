@@ -62,8 +62,8 @@ static Driver driver = {
 
     .outputs = {
         .archives = (Archive[]) {
-            [A_TRAINER_HEADERS] = { .filename = "trdata.narc" },
-            [A_TRAINER_PARTIES] = { .filename = "trpoke.narc" },
+            [A_TRAINER_HEADERS] = { .filename = "trdata.narc", .zeroUnnamedRoot = true },
+            [A_TRAINER_PARTIES] = { .filename = "trpoke.narc", .zeroUnnamedRoot = true },
             [A_MESSAGE_TABLE]   = { .filename = "trtbl.narc" },
             [A_MESSAGE_OFFSETS] = { .filename = "trtblofs.narc" },
             { 0 },

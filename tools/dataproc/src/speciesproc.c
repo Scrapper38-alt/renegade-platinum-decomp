@@ -132,7 +132,7 @@ static Driver driver = {
         .archives = (Archive[]) {
             [A_PERSONAL]             = { .filename = "pl_personal.narc" },
             [A_EVOLUTIONS]           = { .filename = "evo.narc" },
-            [A_LEVEL_LEARNSETS]      = { .filename = "wotbl.narc" },
+            [A_LEVEL_LEARNSETS]      = { .filename = "wotbl.narc", .zeroUnnamedRoot = true },
             [A_SPRITE_OFFSETS]       = { .filename = "height.narc" },
             [A_POKEDEX_GIRA_ALTERED] = { .filename = "zukan_data_gira.narc" },
             [A_POKEDEX_GIRA_ORIGIN]  = { .filename = "zukan_data.narc" },

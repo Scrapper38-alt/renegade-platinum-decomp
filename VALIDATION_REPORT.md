@@ -2902,3 +2902,13 @@ Die vier Differenzbytes des Eterna-Speicherstands liegen bei 0x28DA und 0x292A i
 Vergleich des US-Rev.-0-Quellbuilds 1401dfc2af59755074c2b91eea1ac0afd77cf857 mit der Referenz d4ee068b7e0a19a848436369f145e3154afe13ca. Alle **53.301/53.301 gültigen NARC-Member (100 %)** stimmen bytegenau überein, einschließlich 32 Member außerhalb der deklarierten GMIF-Länge, die noch innerhalb ihrer NitroFS-Dateien liegen. Es gibt keine fehlenden FAT-IDs, zusätzlichen FAT-IDs, Pfadabweichungen oder abweichenden Nicht-NARC-Dateien. ARM7 stimmt bytegenau überein.
 
 ARM9 und **116/122 Overlays** unterscheiden sich byteweise. Deshalb belegt die vollständige NARC-Übereinstimmung keine vollständige Spiel- oder Codegleichheit. Der Gesamt-ROM-Audit steht in .toolchain/tmp/current-fullrom-audit-1401dfc2.json. Eine Gesamtquote für die Umsetzung ist nicht bestimmt.
+
+## Vier NARC-Wurzeleinträge angleichen
+
+Verglichen wurden die neu erzeugten Archive `trdata.narc`, `trpoke.narc`, `wotbl.narc` und `zukan_enc_platinum.narc` mit den gleichnamigen Dateien aus `reference-material/rom-diff/target-filesystem`. **4/4 vollständige NARC-Dateien stimmen bytegenau überein.** Dies schließt vier der 13 zuvor roh abweichenden Container. Der Fix ändert ausschließlich den unbenannten BTNF/FNTB-Wurzeleintrag; der Datenprozessor und der Pokédex-Generator kontrollieren vor dem Schreiben den erwarteten Ausgangswert. Die vorhandenen Payload-Ergebnisse bleiben davon unberührt.
+
+Der Datenprozessor wurde kompiliert und der Generator hat das Pokédex-Archiv erzeugt. Der anschließende ROM-Link-/Packschritt wurde nicht abgeschlossen. Die ROM-SHA-1 `1401dfc2af59755074c2b91eea1ac0afd77cf857` und der zugehörige Voll-ROM-Audit beschreiben daher weiterhin den vor diesem Header-Fix gebauten ROM-Stand. Es wurden weder Laufzeit- noch Emulatorprüfungen ausgeführt. Die ausgewählten Archivresultate belegen keine globale Umsetzungsquote.
+
+## Gesamt-ROM nach NARC-Header-Fix
+
+Der Vollbuild wurde abgeschlossen: ROM-SHA-1 `463578f3ae2b18ec9ef6674201c61e871f4da5e1`. Der erneute Audit bestätigt 53.301/53.301 NARC-Payloads, null Pfadabweichungen, null Nicht-NARC-Dateiabweichungen und identisches ARM7. **205/214 NARC-Container (95,79 %) sind roh bytegleich**; neun Container bleiben roh abweichend, jeweils ohne abweichende oder fehlende Member-Payloads. ARM9 und 116/122 Overlays weichen weiter ab. Die Zahl 95,79 % beschreibt nur rohe Archivdateien, nicht die Gesamtumsetzung. Audit: `.toolchain/tmp/current-fullrom-audit-463578f3.json`.

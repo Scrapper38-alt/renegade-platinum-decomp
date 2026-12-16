@@ -476,3 +476,31 @@ subprocess.run([
     '--file', f'{output_dir / output_name}.narc',
     private_dir,
 ], check=True)
+
+# Platinum stores an empty unnamed-root entry in this archive's FNTB section.
+# Keep the target's zeroed entry while leaving all packed member data untouched.
+narc_path = output_dir / f'{output_name}.narc'
+narc_data = bytearray(narc_path.read_bytes())
+if narc_data[:4] != b'NARC':
+    raise ValueError(f'{narc_path} is not a NARC archive')
+header_size = int.from_bytes(narc_data[12:14], 'little')
+section_count = int.from_bytes(narc_data[14:16], 'little')
+if header_size < 16 or header_size > len(narc_data):
+    raise ValueError(f'{narc_path} has an invalid NARC header size')
+cursor = header_size
+for _ in range(section_count):
+    if cursor + 8 > len(narc_data):
+        raise ValueError(f'{narc_path} has a truncated NARC section')
+    section_size = int.from_bytes(narc_data[cursor + 4:cursor + 8], 'little')
+    if section_size < 8 or cursor + section_size > len(narc_data):
+        raise ValueError(f'{narc_path} has an invalid NARC section size')
+    if narc_data[cursor:cursor + 4] == b'BTNF':
+        root = narc_data[cursor + 8:cursor + 16]
+        if root != bytes((4, 0, 0, 0, 0, 0, 1, 0)):
+            raise ValueError(f'{narc_path} has an unexpected unnamed FNTB root entry')
+        narc_data[cursor + 8:cursor + 16] = bytes(8)
+        break
+    cursor += section_size
+else:
+    raise ValueError(f'{narc_path} has no FNTB section')
+narc_path.write_bytes(narc_data)

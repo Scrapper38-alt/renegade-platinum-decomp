@@ -2403,3 +2403,11 @@ Im Eterna-Test liegen die vier abweichenden Bytes in zwei internen Kartenobjektz
 ## Aktueller Gesamt-ROM-Audit
 
 Build 1401dfc2af59755074c2b91eea1ac0afd77cf857, Referenz d4ee068b7e0a19a848436369f145e3154afe13ca. **53.301/53.301 gültige NARC-Member** und alle Dateipfade stimmen überein. ARM7 und übrige Nicht-NARC-Dateien sind identisch. ARM9 und 116 von 122 Overlays unterscheiden sich byteweise. Der Bericht liegt unter .toolchain/tmp/current-fullrom-audit-1401dfc2.json. Die Gesamtumsetzung ist nicht prozentual belegt.
+
+## NARC-Container-Metadaten
+
+Für `trdata.narc`, `trpoke.narc`, `wotbl.narc` und `zukan_enc_platinum.narc` ist der unbenannte BTNF/FNTB-Wurzeleintrag auf den Referenzwert abgebildet. Der Datenprozessor schaltet dies je Archiv ein; der Pokédex-Generator behandelt sein separates Archiv. Die neu erzeugten Dateien stimmen **4/4 bytegenau** mit der Referenz überein. Das behebt vier von 13 zuvor rohdifferenten NARC-Containern. Der Voll-ROM-Audit wurde nach dieser Änderung nicht erneut ausgeführt.
+
+## Gesamt-ROM nach Archivkorrektur
+
+Der neue Vollbuild hat SHA-1 `463578f3ae2b18ec9ef6674201c61e871f4da5e1`. Der Audit bestätigt **53.301/53.301 NARC-Payloads**. **205/214 Archive (95,79 %)** sind im Rohformat bytegleich; neun NARC-Container unterscheiden sich trotz identischer Member-Payloads. ARM7 und Nicht-NARC-Dateien stimmen überein. ARM9 und 116/122 Overlays weichen ab. Das ist keine Gesamtquote der Rekonstruktion. Details: `.toolchain/tmp/current-fullrom-audit-463578f3.json`.

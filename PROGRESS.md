@@ -3600,3 +3600,13 @@ Mit vorbereiteten Altzuständen wurden Eterna, Hearthome und Veilstone im aktuel
 `legacy_migration.py prepare QUELLE TEST EINGABEN --center eterna` unterstützt jetzt auch `hearthome`, `veilstone` und `jubilife`. Die ROM blieb unverändert.
 
 Die vier abweichenden Bytes in Eterna sind nun zugeordnet. Zwei sind `unk_30[2]` in den gespeicherten Zuständen von Kartenobjekten, zwei bilden die Blockprüfsumme. Die Bilder bei Frame 20.000 sind in Build und Referenz bytegleich. Die abweichenden Zustandsbytes änderten in diesem Lauf keine sichtbare Ausgabe.
+
+## Vier weitere NARC-Container bytegenau angeglichen (2026-12-16)
+
+Bei vier der 13 bislang roh abweichenden Archiven war ausschließlich der leere, unbenannte FNTB-Wurzeleintrag anders. Der Datenprozessor setzt diese acht Metadatenbytes jetzt nur für `trdata.narc`, `trpoke.narc` und `wotbl.narc` auf den Zielwert. Der vorhandene Pokédex-Generator macht dasselbe für `zukan_enc_platinum.narc`. Beide Pfade prüfen NARC- und Abschnittsgrenzen sowie den erwarteten Ausgangswert.
+
+Die vier erzeugten Archivdateien stimmen vollständig bytegenau mit den vier Referenzarchiven überein. Das behebt **4/13 (30,77 %) der vorherigen Rohcontainer-Differenzen**. Auf Archivdateiebene wären damit 205/214 (95,79 %) Roharchive gleich, sofern die übrigen Ausgaben unverändert bleiben. Die 53.301/53.301 NARC-Nutzdaten des letzten vollständigen ROM-Audits waren schon vorher gleich. Der finale ROM-Schritt dieses Builds wurde nicht abgeschlossen; daher gibt es noch keinen neuen Gesamt-ROM-Audit oder neue ROM-SHA-1. Eine Prozentzahl für die gesamte Renegade-Rekonstruktion ist nicht belegt.
+
+## Gesamt-ROM-Audit nach FNTB-Angleichung (2026-12-16)
+
+Der Quellstand wurde vollständig neu gebaut. ROM-SHA-1 `463578f3ae2b18ec9ef6674201c61e871f4da5e1`. Der Audit bestätigt **53.301/53.301 NARC-Payloads** und alle Dateipfade. Von 214 gemeinsamen NARC-Archiven sind jetzt **205/214 roh bytegleich (95,79 %)**; die vorherige Rohdifferenzliste sank von 13 auf 9 Archive. Die vier gezielt geänderten Dateien sind bytegenau. ARM7 und Nicht-NARC-Dateien stimmen ebenfalls überein. ARM9 sowie 116/122 Overlays unterscheiden sich weiterhin. Der vollständige Audit steht unter `.toolchain/tmp/current-fullrom-audit-463578f3.json`. Keine Gesamtquote der Renegade-Rekonstruktion ist damit bestimmt.

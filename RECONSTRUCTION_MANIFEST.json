@@ -11435,5 +11435,11 @@
     "save_sha256": "9b60e614beaa33b35758c3c8ac43b921f93812034ff8e57255f2f14a32539767",
     "input_file": ".toolchain/tmp/cynthia-final-inputs.json",
     "scope": "One prepared Cynthia battle and resulting save; not a full playthrough."
+  },
+  "latest_wireless_distribution_test": {
+    "cases": 66564,
+    "matching_cases": 66564,
+    "scope": "Thumb leaf routine for wireless distribution state transitions; target BSS address inferred from adjacent anchors, no wireless transfer tested.",
+    "tool": "tools/renegade/verify_wireless_distribution.py"
   }
 }

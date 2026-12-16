@@ -3190,3 +3190,11 @@ The generated SPL resource matches the previous target member in all 6,204
 bytes. The only change from the upstream particle is texture 3, palette entry 9,
 from RGB555 0x77bd to 0x00bd. The full ROM build and `make check` passed.
 The ROM SHA-1 remains `5634ae9a503dd593e70f9e4a2f0727975f522ecb`.
+
+
+## Wireless distribution state transitions
+
+The Thumb interpreter compared 66,564 argument/state pairs in the compiled
+and reference routines, including the conditional transition from state 42.
+The reference BSS address is inferred from adjacent anchors. This does not
+exercise wireless communication or the complete distribution application.

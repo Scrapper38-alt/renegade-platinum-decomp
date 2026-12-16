@@ -3985,3 +3985,14 @@ Funktionen in Overlay 97 passen unter dieser Annahme. **761/924 (82,36 %)**
 bleiben ohne diese Annahme zugeordnet, zwei sind erschlossen, 158 ungeklärt
 und drei ausgeschlossen. Sieben Werkzeugtests bestanden. Die ROM blieb
 unverändert. Eine globale Spielquote ist nicht belegt.
+
+
+## Mystery-Gift-Zustandswechsel im Thumb-Vergleich
+
+Die Routine für die drahtlose Verteilung wurde aus beiden ROMs mit
+kontrollierten Argumenten und Ausgangszuständen ausgeführt. **66.564/66.564
+Fälle (100 %)** stimmen miteinander und mit den erwarteten Übergängen überein.
+Geprüft wurden Werte 0–255 sowie zwei weitere 32-Bit-Werte. Die Adresse des
+Referenzzustands ist aus benachbarten BSS-Ankern erschlossen. Eine echte
+drahtlose Verteilung wurde damit nicht ausgeführt. Zwei Werkzeugtests bestanden.
+Die ROM blieb unverändert. Eine globale Spielquote ist weiterhin nicht belegt.

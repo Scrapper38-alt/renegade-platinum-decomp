@@ -2816,3 +2816,11 @@ Die Werte gelten nach Auswahl einer Begegnung. Bissraten, besondere Feebas-Felde
 Die Änderung der Evolutionsbedingungen liegt damit für diese Routine in den separat geprüften Evolutionsdaten. Die vollständige Laufzeit aller Bedingungen und tieferen Helfer wurde hier nicht geprüft. Die Spiel-ROM blieb unverändert.
 
 `verify_native_routine.py BUILD REFERENZ CLEAN BUILD_XMAP --routine Pokemon_GetEvolutionTargetSpecies` reproduziert den Vergleich. Bericht `.toolchain/tmp/evolution-engine.json`.
+
+## Fähigkeitsprüfungen im Kampf (2026-12-16)
+
+Fünf Routinen für Fähigkeitsabfragen und Treffer-Auslöser stimmen mit der Referenz auf **2.118/2.118 Bytes nach Aufrufnormalisierung** überein. Die zwölf direkten Helfer wurden zusätzlich über **3034 Bytes** verglichen. Elf Körper stimmen nach Aufrufnormalisierung überein, die SDK-Division bytegleich. Die 15 Aufrufe innerhalb der fünf ausgewählten Routinen sind anhand ihrer Zieladressen zugeordnet.
+
+Der Vergleich umfasst die 54 Aufrufstellen der fünf Routinen und prüft wiederholte Zielzuordnungen. Tiefer verschachtelte Helferkörper und konkrete Kampfverläufe wurden hier nicht vollständig geprüft. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
+`verify_ability_routines.py BUILD REFERENZ BUILD_XMAP` reproduziert den Bericht.

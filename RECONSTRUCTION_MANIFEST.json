@@ -2,6 +2,19 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "ability_routines": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "routines": 5,
+      "instruction_bytes": 2118,
+      "direct_helpers": 12,
+      "helper_bytes": 3034,
+      "call_sites": 54,
+      "verified_calls_within_selection": 15,
+      "runtime_tested": false,
+      "rom_changed": false,
+      "report_sha256": "5964e3a65e31ca8f1437b9a9b1b611184a6793ff84ab63ffeddfeff847938a4e",
+      "tool": "tools/renegade/verify_ability_routines.py"
+    },
     "evolution_engine": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "routine": "Pokemon_GetEvolutionTargetSpecies",

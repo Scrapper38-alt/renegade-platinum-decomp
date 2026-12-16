@@ -1,3 +1,9 @@
+## Build aus frischer Git-Kopie (2026-12-16)
+
+Der Stand `7f9f728997bb45f2667db9eea5f26bbd7e5c4860` wurde frisch ausgecheckt. Nach Bereitstellung des Metroskrew-SDK und der lokalen Meson-Subprojekte wurden die Quelldateilisten neu erzeugt und die US-ROM mit QEMU gebaut. Alle 14.018 Buildschritte liefen erfolgreich durch.
+
+Die neue ROM hat dieselbe SHA-1-Prüfsumme wie der bisherige Build `5634ae9a503dd593e70f9e4a2f0727975f522ecb`. Damit ist der frische Build mit diesen Abhängigkeiten reproduziert. Die Prüfsumme ist kein Nachweis vollständiger Gleichheit mit Renegade Platinum.
+
 ## Gespeicherter Honigbaum-Zustand (2026-12-16)
 
 Die Routine zum Bestreichen stimmt nach Normalisierung der Aufrufadressen überein. **19/19 Aufrufstellen (100 %)** wurden ihren Zielen zugeordnet. Sieben externe Helfer stimmen bytegenau überein. Die lokalen Auswahlroutinen, Zufallszahlengenerator und Division wurden gesondert verglichen. Die tiefere Fehlerausgabe der Assertion bleibt ungeprüft.

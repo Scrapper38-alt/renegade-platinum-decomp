@@ -1,4 +1,5 @@
 {
+  "latest_clean_checkout_build": {"source_commit": "7f9f728997bb45f2667db9eea5f26bbd7e5c4860", "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb", "build_steps": 14018, "same_as_existing_build": true, "scope": "Fresh Git checkout, locally provisioned Metroskrew SDK, host toolchain and Meson subprojects, QEMU build without downloads."},
   "latest_honey_selection": {"routines_compared": 7, "routines_total": 7, "slots_matched": 18, "slots_total": 18, "tool": "tools/renegade/verify_honey_selection.py", "scope": "Honey-tree selection and timing, normalized Thumb calls. Assertion debug callees and full gameplay remain unverified.", "species_lookup_compared": true, "tree_map_ids_matched": 21, "table_indexes_matched": 3, "slather_calls_checked": 19, "external_helper_bodies_equal": 7},
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",

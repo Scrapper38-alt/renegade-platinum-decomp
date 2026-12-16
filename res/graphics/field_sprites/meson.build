@@ -722,6 +722,16 @@ field_sprites_frame_seqs = frameseqproc_gen.process(files(
     'frame_sequences/unused_2.json',
 ))
 
+# The reference retains the full file and FAT while shortening only the GMIF size.
+archive_pack_command = [nitroarc_exe]
+if get_option('revision') == '0' and get_option('renegade_archive_headers')
+    archive_pack_command = [
+        find_program('python3'),
+        files('../../../tools/renegade/pack_archive.py'),
+        '512', '@OUTPUT0@', nitroarc_exe,
+    ]
+endif
+
 field_sprites_narc = custom_target(field_sprites_target_name,
     output: [
         'field_sprites.narc',
@@ -732,8 +742,7 @@ field_sprites_narc = custom_target(field_sprites_target_name,
         field_sprites_nsbmds,
         field_sprites_frame_seqs,
     ],
-    command: [
-        nitroarc_exe,
+    command: archive_pack_command + [
         '--create',
         '--index',
         '--files-from', files('field_sprites.order'),

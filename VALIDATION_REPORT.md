@@ -2844,3 +2844,9 @@ Ein vorbereiteter Spielstand löste in beiden ROMs die Begegnung und den Fang mi
 Der Zugang zur Höhle und andere Kampfausgänge wurden nicht nachgespielt. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist weiterhin nicht belegt.
 
 `make_giratina_test_fixture.py QUELLSAVE TESTSAVE EINGABEN` erzeugt die Testdaten. `verify_giratina_saves.py BUILD_SAVE REFERENZ_SAVE` prüft die Ergebnisse und gültige Speicherblöcke.
+
+## Referenzlängen der drei NARC-Container
+
+Der direkte NitroFS-Vergleich bestätigt **3/3 bytegleiche Archive (100 %)** für Kampfsprites, Feldmodelle und Kampfanimationsskripte. Die Referenz enthält nach der angegebenen GMIF-Länge noch 16, 512 beziehungsweise 1.104 Byte innerhalb der Datei. Die bisher 32 ausgeschlossenen Member sind dadurch vollständig lesbar. Insgesamt stimmen 53.301/53.301 Member innerhalb der Dateigrenzen überein. Die frühere Auswertung mit ausschließlich deklarierter Abschnittslänge schloss diese 32 aus.
+
+`verify_archive_headers.py BUILD REFERENZ` reproduziert den Containervergleich. Zwei gezielte Tests des Packers bestanden. Der ROM-Build lief erfolgreich. Laufzeitprüfungen wurden für diesen Metadatenwechsel nicht wiederholt.

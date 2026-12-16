@@ -2369,3 +2369,7 @@ Ein vorbereiteter Spielstand löste in beiden ROMs die Begegnung und den Fang mi
 Der Zugang zur Höhle und andere Kampfausgänge wurden nicht nachgespielt. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist weiterhin nicht belegt.
 
 `make_giratina_test_fixture.py QUELLSAVE TESTSAVE EINGABEN` erzeugt die Testdaten. `verify_giratina_saves.py BUILD_SAVE REFERENZ_SAVE` prüft die Ergebnisse und gültige Speicherblöcke.
+
+## NARC-Containerlängen
+
+Die drei betroffenen Archive werden beim Packen mit den GMIF-Längen der Referenz geschrieben. Die vollständigen Dateien stimmen bytegenau überein. Die Option `renegade_archive_headers` steuert dies für US Rev 0. Siehe `verify_archive_headers.py` und VALIDATION_REPORT.md.

@@ -48,6 +48,16 @@ endforeach
 
 relative_build_dir = fs.relative_to(meson.current_build_dir(), meson.project_build_root())
 
+# The reference retains the full file and FAT while shortening only the GMIF size.
+archive_pack_command = [nitroarc_exe]
+if get_option('revision') == '0' and get_option('renegade_archive_headers')
+    archive_pack_command = [
+        find_program('python3'),
+        files('../../tools/renegade/pack_archive.py'),
+        '1104', '@OUTPUT0@', nitroarc_exe,
+    ]
+endif
+
 anim_scripts_narc = custom_target('anim_scripts.narc',
     output: 'anim_scripts.narc',
     input: script_bin_gen.process(
@@ -66,8 +76,7 @@ anim_scripts_narc = custom_target('anim_scripts.narc',
             pl_sound_data_sdat,
         ],
     ),
-    command: [
-        nitroarc_exe,
+    command: archive_pack_command + [
         '--create',
         '--files-from', move_anim_scripts_order,
         '--file', '@OUTPUT0@',

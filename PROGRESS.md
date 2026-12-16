@@ -3549,3 +3549,9 @@ Ein vorbereiteter Spielstand löste in beiden ROMs die Begegnung und den Fang mi
 Der Zugang zur Höhle und andere Kampfausgänge wurden nicht nachgespielt. Die ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist weiterhin nicht belegt.
 
 `make_giratina_test_fixture.py QUELLSAVE TESTSAVE EINGABEN` erzeugt die Testdaten. `verify_giratina_saves.py BUILD_SAVE REFERENZ_SAVE` prüft die Ergebnisse und gültige Speicherblöcke.
+
+## Archivlängen aus der Referenz rekonstruiert
+
+Die 32 zuvor als ungültig ausgeschlossenen Member liegen innerhalb der tatsächlichen NitroFS-Dateien. Die Referenz kürzt bei drei Archiven nur das GMIF-Längenfeld. Der Build bildet diese Felder jetzt beim Packen nach. **3/3 vollständige Archive (100 %)** stimmen bytegenau mit der Referenz überein. Alle **53.301/53.301** Member innerhalb der tatsächlichen Dateigrenzen stimmen weiterhin überein.
+
+Der Build gelang mit SHA-1 `1401dfc2af59755074c2b91eea1ac0afd77cf857`. Die Änderung betrifft die Archivmetadaten, die Nutzdaten bleiben gleich. Ein neuer Emulatorlauf wurde dafür nicht ausgeführt. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.

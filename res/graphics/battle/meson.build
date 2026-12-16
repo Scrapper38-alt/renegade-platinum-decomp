@@ -13,13 +13,22 @@ subdir('terrain')
 subdir('trainer_backs')
 subdir('type_icons')
 
+# The reference retains the full file and FAT while shortening only the GMIF size.
+archive_pack_command = [nitroarc_exe]
+if get_option('revision') == '0' and get_option('renegade_archive_headers')
+    archive_pack_command = [
+        find_program('python3'),
+        files('../../../tools/renegade/pack_archive.py'),
+        '16', '@OUTPUT0@', nitroarc_exe,
+    ]
+endif
+
 battle_sprites_narc = custom_target(
   'sprites.narc',
   output: [ 'sprites.narc', 'sprites.naix', 'sprites.recs' ],
   input: battle_sprites,
 
-  command: [
-    nitroarc_exe,
+  command: archive_pack_command + [
     '--create',
     '--index',
     '--files-from', files('sprites.order'),

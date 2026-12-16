@@ -1,6 +1,23 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_jubilife_galactic_runtime": {
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
+    "checks_passed": 8,
+    "matching_save_categories": 8,
+    "save_categories": 10,
+    "full_saves_identical": false,
+    "party_hp": [
+      28,
+      24
+    ],
+    "last_battle_turns_variable": [
+      2,
+      3
+    ],
+    "scope": "Prepared Roark save, return through Route 203 and Jubilife Galactic tag battle.",
+    "tool": "tools/renegade/verify_jubilife_galactic_saves.py"
+  },
   "latest_oreburgh_return_runtime": {
     "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
     "matching_save_categories": 10,

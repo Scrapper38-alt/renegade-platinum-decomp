@@ -3084,3 +3084,13 @@ Beide ROMs verließen die Arena nach Roarks Sieg und durchliefen die Rivalenszen
 `python3 tools/renegade/make_oreburgh_return_inputs.py STUFE AUSGABE.json` erzeugt die Eingaben für Laden, Arenarückweg, Ausgang, Rivalenpfad, Szene und Speichern. Der Arenapfad beginnt bei Frame 7400 nach dem Laden, der Stadtpfad bei Frame 30 nach dem Ausgang. Die Szene erhält 5000 Frames und das Speichermenü 2500 Frames.
 
 `python3 tools/renegade/verify_oreburgh_return_saves.py START.sav BUILD.sav REFERENZ.sav` prüft die Zustände und die vollständige Gleichheit. Die Spiel-ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.
+
+## Galactic-Begegnung in Jubelstadt (2026-12-16)
+
+Beide ROMs durchquerten Erzelingen, das Tor und Route 203 und beendeten die Galactic-Doppelkampfszene in Jubelstadt. **8/8 Ereignis- und Prüfsummenprüfungen (100 %)** bestehen. Der Stadtzustand wechselte von 3 auf 4, der Pal-Pad-Zustand auf 2. Die Grunts werden ausgeblendet und Professor Rowan ist im Labor wieder verfügbar.
+
+**8/10 Spielstandkategorien (80 %) stimmen überein.** Chelast hat 28 KP im Build und 24 in der Referenz. `VAR_TOTAL_TURNS_LAST_BATTLE` enthält 2 beziehungsweise 3. Die Ursache der unterschiedlichen Kampfverläufe ist offen. Die vollständigen Spielstände sind verschieden. Der Lauf verwendet den vorbereiteten Roark-Spielstand.
+
+`python3 tools/renegade/make_jubilife_galactic_inputs.py STUFE AUSGABE.json` erzeugt die getesteten Eingaben. Nach dem Laden beginnt `city-west` bei Frame 7400. Die Feldpfade durch Tor, Route und Stadt beginnen jeweils bei Frame 30 nach dem entsprechenden Übergang. Für die Feldpfade werden `--field-battle-assist --battle-command-fight --battle-move-slot 0` verwendet. Nach `scene` mit 18000 Frames folgen `continue` mit 10000 und `save` mit 2500 Frames.
+
+`python3 tools/renegade/verify_jubilife_galactic_saves.py START.sav BUILD.sav REFERENZ.sav` prüft die Storyzustände und meldet die Unterschiede. Die Spiel-ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.

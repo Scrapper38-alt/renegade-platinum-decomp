@@ -3583,3 +3583,9 @@ Der Schadensprüfer las den Vergleich mit TrainerAI_CalcDamage aus Overlay 13. D
 Sieben Prüfer wurden gegen die Link-Map abgesichert oder korrigiert. **7/7 gezielte Vergleichsläufe (100 %)** bestanden für Engine, Schadensberechnung, Fähigkeiten, kritische Treffer, Kampfparameter, Kampf-Routinen und geänderte Overlays. Bei der Auswahl weiterer Kampfhelfer werden fremde Overlay-Symbole mit gleichen Adressen ausgeschlossen. Drei Werkzeugtests bestanden.
 
 Die Spiel-ROM blieb unverändert. Die Prüfungen belegen ausgewählte Codevergleiche und keine vollständige Laufzeitgleichheit.
+
+## Tabellen der GBA-Migration
+
+Ein zusätzlicher Build aus dem lokalen Stand `main` bestätigt die Größenabweichungen der Overlays 61, 66 und 97 bereits ohne die Rekonstruktionsänderungen. Die Referenz enthält bei allen drei Overlays dieselben Nutzdaten wie die saubere ROM. Der Vergleich erklärt die Größenabweichungen noch nicht vollständig.
+
+Für die GBA-Migration stimmen **8/8 ausgewählte zeigerfreie Tabellen (100 %)** mit jeweils einem eindeutigen Bereich der Referenz überein. Das sind 2.208 Bytes, darunter die Artzuordnung, ungültige Gegenstände und VM-Attacken. Der Prüfer liest die Tabellen anhand der Link-Map aus Overlay 97. Die Migration wurde dafür nicht im Emulator ausgeführt. Eine Gesamtquote für das Spiel ist weiterhin nicht belegt.

@@ -2876,3 +2876,9 @@ Der frühere Vergleich der beiden KI-Routinen verwendete Overlay 18. Die Link-Ma
 Der Schadensprüfer verwendete für TrainerAI_CalcDamage zuvor Overlay 13. Der neue Vergleich liest Overlay 14 und bestätigt die 1.016 Bytes nach Aufruf- und Zeigerzuordnung. Die Link-Map prüft die Symbolzugehörigkeit jetzt auch in den Vergleichern für Fähigkeiten, kritische Treffer, Kampfparameter, Kampfroutinen und geänderte Overlays.
 
 Alle sieben betroffenen Vergleichswerkzeuge liefen erfolgreich. Die Auswahl der externen Kampfhelfer schließt gleichadressige Symbole anderer Overlays aus. Die Prüfungen wurden mit dem Build 1401dfc2af59755074c2b91eea1ac0afd77cf857 ausgeführt. Die Laufzeit wurde nicht erneut geprüft.
+
+## GBA-Migration, ausgewählte Tabellen
+
+`python3 tools/renegade/verify_gba_migration_tables.py BUILD REFERENZ CLEAN BUILD_XMAP` bestätigt **8/8 Tabellen mit 2.208 bytegleichen Datenbytes**. Die Link-Map begrenzt die Suche im Build auf Overlay 97. Jeder Tabelleninhalt kommt genau einmal in der Referenz vor. Das Referenz-Overlay stimmt mit dem sauberen Platinum-Overlay überein. Drei Werkzeugtests bestanden.
+
+Zeigerhaltige Tabellen, Migrationsroutinen und die tatsächliche Übertragung von GBA-Pokémon bleiben durch diese Prüfung unbewertet. Die ROM wurde nicht verändert.

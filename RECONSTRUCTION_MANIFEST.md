@@ -2387,3 +2387,7 @@ Die Trainer-KI liegt in Overlay 14. Die früheren zwei Prüfungen aus Overlay 18
 ## Nachprüfung der Kampf- und Overlay-Prüfer
 
 Die Zuordnung der Trainer-KI im Schadensvergleich wurde auf Overlay 14 korrigiert. Sieben betroffene Prüfer wurden erneut ausgeführt. Die Symbolzuordnung verhindert die Verwechslung überlappender Ladeadressen.
+
+## GBA-Migration
+
+Für Overlay 97 sind **8/8 ausgewählte zeigerfreie Tabellen** mit insgesamt 2.208 Bytes exakt nachgewiesen. Die Daten liegen in `src/main_menu`. Der Prüfer `tools/renegade/verify_gba_migration_tables.py` nutzt die Link-Map und sucht eindeutige Nutzdaten in der Referenz. Die vollständige Migration und ihre zeigerhaltigen Daten bleiben offen.

@@ -10824,5 +10824,15 @@
     "unit_tests_passed": 3,
     "ai_damage_bytes": 1016,
     "runtime_retested": false
+  },
+  "gba_migration_table_recheck": {
+    "build_sha1": "1401dfc2af59755074c2b91eea1ac0afd77cf857",
+    "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+    "overlay": 97,
+    "verified_pointer_free_tables": 8,
+    "table_bytes": 2208,
+    "total_selected_tables": 8,
+    "method": "Unique exact payload search in reference overlay, with build symbol ownership checked",
+    "full_migration_runtime_tested": false
   }
 }

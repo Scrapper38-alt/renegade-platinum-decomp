@@ -11442,5 +11442,16 @@
     "scope": "State transitions and cleanup call order in Thumb; reference state BSS address inferred from adjacent anchors, wireless transfer not tested.",
     "tool": "tools/renegade/verify_wireless_distribution.py",
     "cleanup_call_targets": 3
+  },
+  "latest_steven_postgame": {
+    "matching_categories": 8,
+    "total_categories": 10,
+    "move_pp_used": [
+      9,
+      8
+    ],
+    "valid_checksums": true,
+    "scope": "Prepared Steven battle and subsequent save; party PP and three variables differ. No natural progression or full battle equivalence claimed.",
+    "tool": "tools/renegade/verify_steven_postgame.py"
   }
 }

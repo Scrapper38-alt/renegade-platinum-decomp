@@ -3203,3 +3203,13 @@ exercise wireless communication or the complete distribution application.
 The wireless cleanup routine also matches after normalizing its inferred BSS
 pointer. Both versions call WirelessDriver_Shutdown, Heap_Free and
 NetworkIcon_Destroy in that order. The called routines were not executed.
+
+
+## Steven postgame battle
+
+Both ROMs reached Steven's battle in Oreburgh and saved afterward from the
+same prepared postgame fixture. Eight of ten decoded save categories matched.
+The first move consumed nine PP in the build and eight in the reference.
+Three variables differed, covering the daily level, last battle turn count
+and resort visitor. All inspected block checksums were valid. Natural
+unlock progression and complete battle equivalence remain unverified.

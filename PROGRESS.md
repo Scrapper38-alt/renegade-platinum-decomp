@@ -4015,3 +4015,19 @@ Geschlechtsvarianten leeren vorhandene temporäre Ausgabedateien.
 Zeitstempeltest bestätigt die erneute Planung des Archivs. Zwei Werkzeugtests
 und `make check` bestanden. Der ROM-Hash blieb unverändert. Eine globale
 Spielquote ist weiterhin nicht belegt.
+
+
+## Steven in Erzwegstadt nach der Liga
+
+Ein vorbereiteter Spielstand startete beide ROMs vor Steven mit gesetztem
+Liga- und Geschenk-Flag. Beide Kämpfe wurden im Emulator gespielt und danach
+gespeichert. **8/10 Kategorien (80 %)** stimmen direkt überein. Das Team
+unterscheidet sich um einen AP bei Eisstrahl, drei Variablen unterscheiden
+sich ebenfalls. Alle geprüften Blockprüfsummen sind gültig.
+
+`verify_steven_postgame.py prepare QUELLE SPIELSTAND EINGABEN` erzeugt die
+Testkopie aus einem Stand mit Turtwig und Absorber.
+`verify_steven_postgame.py compare TESTSTAND BUILD REFERENZ` prüft die
+gespeicherten Ergebnisse. Die natürliche Freischaltung der Liga und vollständige
+Kampfgleichheit bleiben ungeprüft. Die ROM blieb unverändert. Eine globale
+Spielquote ist weiterhin nicht belegt.

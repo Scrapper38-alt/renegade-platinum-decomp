@@ -9,6 +9,18 @@ class FieldBattleAssist:
         self.frames = 0
         self.field_frames = 0
 
+    def update_child(self, child_active):
+        """Pause field input while the field process owns a child application."""
+        if not child_active:
+            self.active = False
+            self.frames = self.field_frames = 0
+            return None
+        self.active = True
+        self.frames += 1
+        if self.frames > 30000:
+            raise RuntimeError("Field child application did not finish")
+        return ["A"] if self.frames % 20 < 5 else []
+
     def update(self, video):
         """Return button overrides during battle, or None for field control."""
         color = screen_color(video, 0, 192)

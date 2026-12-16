@@ -373,7 +373,11 @@ def main():
                 battle_seed_control["frame"] = frame
         override = controller.update(state["video"]) if controller else None
         if field_control:
-            battle_override = battle_assist.update(state["video"]) if battle_assist and frame >= args.field_path_start else None
+            battle_override = None
+            if battle_assist and frame >= args.field_path_start:
+                child = read_watches(core, {"child": [args.field_pointer, 0, 4]})["child"]
+                battle_override = battle_assist.update_child(
+                    child is not None and 0x02000000 <= child < 0x02400000)
             override = battle_override if battle_override is not None else field_control.update(frame)
         state["override_buttons"] = override
         if move_control:

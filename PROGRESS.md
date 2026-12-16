@@ -3880,3 +3880,24 @@ Die bisherigen Platinum-Prüfsummen meldeten beim Renegade-Build vier Fehler. Im
 Die reguläre ROM-Prüfung vergleicht jetzt **339/339 Nicht-Overlay-Dateien (100 %)** mit SHA-256-Fingerabdrücken der v1.3.0-Complete-Referenz. Dateipfade, IDs und Größen werden ebenfalls verglichen. Dazu gehören die 214 NARC-Archive und die Audiodateien. Die versionierte Liste enthält ausschließlich Metadaten und Prüfsummen.
 
 `make check` bestand mit **23/23 Prüfungen**. Die Fingerabdrücke lassen sich mit `nitrofs_fingerprints.py REFERENZ_ROM NEUE_JSON` aus der lokal bereitgestellten, anhand ihres SHA-1 geprüften Referenz erzeugen. Das Werkzeug überschreibt keine vorhandene Datei. ARM9, ARM7 und Overlay-Inhalte bleiben gesondert zu prüfen. Die Spiel-ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.
+
+## Eterna-Gebäude bis zum dritten Stock
+
+Die gebaute ROM und die Referenz erreichten im Emulator den dritten Stock.
+Alle drei geprüften Trainer-Flags wurden gesetzt. Beide Spielstände hatten
+gültige Prüfsummen. Neun der zehn ausgelesenen Kategorien waren vollständig
+gleich. In der Kategorie der Variablen unterschieden sich nur der tägliche
+Zufallslevel und die Nachricht des Ferienhaus-Besuchers. Ein vollständiger
+Spieldurchlauf ist damit nicht belegt.
+
+Die getesteten Feldpfade und Treppeneingaben erzeugt
+`python3 tools/renegade/make_eterna_story_route.py STUFE AUSGABE.json`.
+Die Stufen heißen `2f-exit`, `stair-east`, `1f`, `2f` und `stair-west`.
+Nach dem jeweiligen Feldpfad wird die Richtung der Treppe nochmals mit
+`stair-east` oder `stair-west` ausgelöst. Die Feldpfade verwenden die
+Feldzeiger aus dem Abschnitt zur Trainerschule. Für die Kampfsteuerung
+wurden `--field-battle-assist --battle-command-fight --battle-move-slot 2`
+verwendet. Die Steuerung pausiert den Feldpfad nun anhand des Kindprozesses
+des Feldsystems. Nach jeder Treppe wurde ein eigener Spielstand gespeichert.
+Der Vergleich erfolgt mit
+`python3 tools/renegade/verify_eterna_story_saves.py START.sav BUILD.sav REFERENZ.sav`.

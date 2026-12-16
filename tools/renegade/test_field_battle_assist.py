@@ -5,6 +5,21 @@ from field_battle_assist import FieldBattleAssist
 
 
 class FieldBattleAssistTests(unittest.TestCase):
+    def test_child_process_pauses_field_until_it_finishes(self):
+        assist = FieldBattleAssist()
+        self.assertIsNone(assist.update_child(False))
+        self.assertIsNotNone(assist.update_child(True))
+        self.assertTrue(assist.active)
+        self.assertIsNone(assist.update_child(False))
+        self.assertEqual(assist.frames, 0)
+        self.assertFalse(assist.active)
+
+    def test_stalled_child_fails(self):
+        assist = FieldBattleAssist()
+        assist.frames = 30000
+        with self.assertRaises(RuntimeError):
+            assist.update_child(True)
+
     @patch("field_battle_assist.screen_color")
     def test_pauses_until_field_returns(self, color):
         assist = FieldBattleAssist()

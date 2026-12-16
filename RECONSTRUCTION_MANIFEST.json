@@ -2,6 +2,21 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "jubilife_legacy_migration_runtime": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+      "emulator": "melonDS DS 1.4.0",
+      "frames_per_rom": 20000,
+      "matching_save_categories": 9,
+      "save_categories_total": 9,
+      "expected_variables_verified": 19,
+      "migration_hide_flag_verified": true,
+      "save_different_bytes": 4,
+      "fixture": "tools/renegade/legacy_migration.py",
+      "synthetic_legacy_state": true,
+      "real_legacy_save_tested": false,
+      "rom_changed": false
+    },
     "main_menu_overlay_gap": {
       "main_menu_overlay_id": 97,
       "build_bytes": 81440,

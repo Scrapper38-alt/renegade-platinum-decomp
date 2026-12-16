@@ -2748,3 +2748,13 @@ Kollisionen, Storyflags, Itemzugang und tatsächliche Auswahl im Spiel bleiben z
 ## Eindeutige Einträge im JSON-Manifest
 
 Ein doppelter Schlüssel im früheren Manifest hat einen älteren Trainerflaggen-Nachweis beim Lesen verdeckt. Der ältere Eintrag ist jetzt als `historical_trainer_flag_audit` erhalten. `tools/renegade/verify_reconstruction_manifest.py` erkennt doppelte Schlüssel und prüft die erforderlichen Hauptfelder sowie eindeutige Kategorie-IDs. Das aktuelle Manifest besteht die Prüfung mit neun Kategorien. Eine absichtlich doppelte verschachtelte Angabe wurde zurückgewiesen. Die Spiel-ROM blieb unverändert.
+
+## Jubilife-Migration mit vorbereitetem Spielstand (2026-12-16)
+
+Build und Renegade-Referenz liefen jeweils 20.000 Frames in melonDS DS 1.4.0. Der vorbereitete Spielstand startet vor dem Pokémon-Center in Jubilife. Der Kartenwechsel erzeugt den Game Director regulär. Die Eingaben lösen seine Migration aus und speichern danach im Spiel.
+
+**19/19 erwartete Variablen (100 %)** und das Ausblend-Flag wurden in beiden Ergebnissen bestätigt. **9/9 ausgelesene Speicherkategorien** stimmen überein. Beide aktiven Speicherblöcke haben gültige Prüfsummen. Die vollständigen Dateien unterscheiden sich in vier Bytes. Diese vier Bytes wurden hier nicht einzeln klassifiziert.
+
+Der Spielstand ist künstlich vorbereitet. Echte Spielstände älterer Renegade-Versionen und weitere Migrations-NPCs bleiben ungeprüft. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
+
+Mit `python3 tools/renegade/legacy_migration.py prepare QUELL_SAV TEST_SAV EINGABEN_JSON` lassen sich Testdateien aus einem Spielstand auf der Jubilife-Stadtkarte erzeugen. Die Quelle muss vor der Migration liegen und darf die Items 356, 408 und 456 nicht enthalten. `verify TEST_SAV BUILD_SAV REFERENZ_SAV` prüft die Ergebnisse.

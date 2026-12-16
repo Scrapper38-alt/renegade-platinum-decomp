@@ -34,9 +34,11 @@ battle_sprites += [
     preserve_path_from: base_directory,
   ),
 
-  copy_gen.process(
-    files('mystery.NCGR.lz'),
+  # The target uses 1D mapping and declares four extra bytes in both sizes.
+  ncgr_lz_gen.process(
+    files('mystery.png'),
     preserve_path_from: base_directory,
+    extra_args: [ '-bitdepth', '4', '-version101', '-mapping1d', '-sizeadjust', '4', '-nopad' ],
   ),
 
   ncgr_lz_gen.process(

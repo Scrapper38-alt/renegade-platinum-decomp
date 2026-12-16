@@ -3916,3 +3916,12 @@ Stock und der Treppeneingabe `stair-west` führt `jupiter` die Interaktion
 aus. Im Test wurde die erste Attacke im Kampf gewählt.
 `python3 tools/renegade/verify_eterna_jupiter_saves.py START.sav BUILD.sav REFERENZ.sav`
 prüft den Spielstand vor und nach dem Kampf.
+
+## Bearbeitbares Fairy-Kampfsymbol
+
+Das Fairy-Symbol im Kampf wird jetzt aus dem versionierten PNG mit nitrogfx
+erzeugt. Die bisher separat kopierte komprimierte Datei und ihr Importskript
+entfallen. Mit 1D-Mapping, Größenkorrektur und ungepolsterter Kompression
+stimmen 187/187 erzeugte Bytes mit dem bisherigen Zielmitglied überein.
+Der vollständige ROM-Build und `make check` bestanden. Der ROM-Hash blieb
+unverändert. Diese Prüfung betrifft ein einzelnes Grafiksymbol.

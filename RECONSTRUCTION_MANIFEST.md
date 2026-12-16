@@ -907,7 +907,7 @@ Thirteen target-native NSBTX members for unused NPCs, the lake guardians, Jasmin
 
 ## Fairy-Typicon im Kampf
 
-`tools/renegade/import_battle_type_icon.py` extrahiert das 187-Byte-NCGR-LZ-Mitglied 236 aus dem Zielarchiv. Meson kopiert die native Datei in die bestehende NARC-Position.
+Das 187-Byte-NCGR-LZ-Mitglied 236 wird aus `res/graphics/battle/type_icons/mystery.png` mit nitrogfx erzeugt. Die Optionen für 1D-Mapping, Größenkorrektur und ungepolsterte Kompression reproduzieren das Zielmitglied bytegenau.
 
 
 ## Jubilife TV Idol and Route 208 Aaron

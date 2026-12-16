@@ -5377,7 +5377,7 @@
   "latest_battle_type_icon_batch": {
     "archive": "battle/graphic/pl_batt_obj.narc",
     "member": 236,
-    "native_resource": "res/graphics/battle/type_icons/mystery.NCGR.lz",
+    "native_resource": "res/graphics/battle/type_icons/mystery.png",
     "member_bytes": 187,
     "member_exact": true,
     "rom_sha1": "78c1caddcb8533c1a246adb1e0fc3d116f449872",

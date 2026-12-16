@@ -1,3 +1,11 @@
+## Kraftreserve in der Trainer-KI (2026-12-16)
+
+`verify_hidden_power_ai.py BUILD REFERENZ LINKMAP` führt den Einstieg und
+Kraftreserve-Pfad von `TrainerAI_MoveType` für **16.384/16.384 Fälle** in beiden
+ROMs aus. Die Fälle kombinieren alle unteren zwei IV-Bits mit vier Angreiferplätzen.
+Der Divisionsaufruf wird geprüft und modelliert. Andere Attacken und die
+Schadensbewertung der KI sind nicht Teil dieses Tests.
+
 ## Kraftreserve im Kampf (2026-12-16)
 
 `verify_hidden_power_battle.py BUILD REFERENZ LINKMAP` führt die kompilierte

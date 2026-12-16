@@ -20,9 +20,12 @@ POWER = 0x2154
 TYPE = 0x2160
 
 
-def execute(code, base, iterator, divide, ivs, attacker):
+def execute(code, base, iterator, divide, ivs, attacker, *, ai_move=None):
+    """Execute the battle routine or the Hidden Power path of TrainerAI_MoveType."""
     if not 0 <= attacker < 4 or len(ivs) != 6 or any(not 0 <= v < 32 for v in ivs):
         raise ValueError("Invalid battle inputs")
+    if ai_move not in (None, 237):
+        raise ValueError("Only the Hidden Power AI path is supported")
     memory = {CONTEXT + ATTACKER: attacker}
     for index in range(4):
         # Distinct values catch reading the wrong battler.
@@ -31,10 +34,13 @@ def execute(code, base, iterator, divide, ivs, attacker):
     writable = {CONTEXT + POWER, CONTEXT + TYPE}
     r = [0] * 16
     r[0], r[1] = 0x03010000, CONTEXT
+    if ai_move is not None:
+        r[2], r[3] = attacker, ai_move
     calls = dict(thumb_call_targets(code, base))
     pc = 0
     zero = negative = overflow = False
     iterated = False
+    divisions = 0
 
     def signed(v):
         return v if v < 0x80000000 else v - 0x100000000
@@ -66,6 +72,7 @@ def execute(code, base, iterator, divide, ivs, attacker):
                     raise ValueError("Unexpected script iterator call")
                 iterated = True
             elif dest == divide:
+                divisions += 1
                 if r[1] != 63:
                     raise ValueError("Unexpected divisor")
                 dividend = signed(r[0])
@@ -79,7 +86,11 @@ def execute(code, base, iterator, divide, ivs, attacker):
         if op & 0xfe00 == 0xb400:  # push, no stack accesses in this routine
             continue
         elif op & 0xff00 == 0xbd00:  # pop to pc
-            if not iterated or r[0] != 0:
+            if ai_move is not None:
+                if iterated or divisions != 1:
+                    raise ValueError("Unexpected AI execution path")
+                return r[0]
+            if not iterated or divisions != 2 or r[0] != 0:
                 raise ValueError("Unexpected return")
             return load(CONTEXT + POWER), load(CONTEXT + TYPE)
         elif op & 0xfe00 in (0x1800, 0x1a00, 0x1c00, 0x1e00):
@@ -111,6 +122,10 @@ def execute(code, base, iterator, divide, ivs, attacker):
             dest, src = op & 7, (op >> 3) & 7
             a, b, kind = r[dest], r[src], op & 0xffc0
             r[dest] = flags(a & b if kind == 0x4000 else a | b if kind == 0x4300 else a * b)
+        elif op & 0xffc0 == 0x4280:  # cmp registers
+            a, b = signed(r[op & 7]), signed(r[(op >> 3) & 7])
+            flags(a - b)
+            overflow = not -0x80000000 <= a - b <= 0x7fffffff
         elif op & 0xff00 == 0x4600:
             r[(op & 7) | ((op >> 4) & 8)] = r[(op >> 3) & 15]
         elif op & 0xf800 == 0x4800:
@@ -132,11 +147,15 @@ def execute(code, base, iterator, divide, ivs, attacker):
                 store(address, r[reg])
         elif op & 0xf000 == 0xd000:
             cond, displacement = (op >> 8) & 15, op & 255
-            if cond not in (0, 1, 11):
+            if cond not in (0, 1, 11, 12):
                 raise ValueError(f"Unexpected condition {cond}")
-            taken = zero if cond == 0 else not zero if cond == 1 else negative != overflow
+            taken = {0: zero, 1: not zero, 11: negative != overflow,
+                     12: not zero and negative == overflow}[cond]
             if taken:
                 pc += 2 + 2 * (displacement if displacement < 128 else displacement - 256)
+        elif op & 0xf800 == 0xe000:  # unconditional branch
+            displacement = op & 0x7ff
+            pc += 2 + 2 * (displacement if displacement < 1024 else displacement - 2048)
         else:
             raise ValueError(f"Unexpected instruction {op:04x} at {base + pc - 2:#x}")
     raise ValueError("Routine did not return")

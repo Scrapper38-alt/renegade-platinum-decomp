@@ -1,3 +1,12 @@
+## Kraftreserve in der Trainer-KI (2026-12-16)
+
+Der Kraftreserve-Pfad von `TrainerAI_MoveType` stimmt in beiden ROMs für
+**16.384/16.384 Fälle (100 %)** mit dem erwarteten Typ überein. Alle unteren
+zwei IV-Bits und vier Angreiferplätze wurden kombiniert. Der Prüfer führt den
+kompilierten Einstieg samt Verzweigung aus und modelliert die Division.
+Die übrige KI und ihre Schadensbewertung bleiben außerhalb dieses Tests.
+Vier Werkzeugtests bestanden. Die Spiel-ROM blieb unverändert.
+
 ## Kraftreserve im Kampf (2026-12-16)
 
 Die kompilierte Kampfroutine beider ROMs stimmt für **16.384/16.384 Fälle

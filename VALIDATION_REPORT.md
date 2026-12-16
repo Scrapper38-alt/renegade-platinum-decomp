@@ -2778,3 +2778,9 @@ Bei BSS-Zeigern ist die Zuordnung eine begründete Annahme aus Build-Symbol und 
 Der Prüfer berücksichtigt jetzt Zeiger innerhalb von Linker-Symbolen sowie fünf ARM-Routinen mit eigenen Regeln für PC-relative Ladevorgänge und Verzweigungen. Damit sind **21/22** zunächst unterschiedlichen Helfer auf diese Weise erklärt. Bei `OS_GetInitArenaLo` bleibt ein Literal außerhalb der Linker-Symbole offen. Es enthält im Build `0x02270B00` und in der Referenz `0x02270BC0`. Die übrigen erklärten Literale dieser Routine betreffen `OSi_Initialized`.
 
 Der Vergleich belegt die geprüften Instruktionen und die Herkunft der Referenzliterale aus der sauberen ROM. Die BSS-Zuordnung bleibt eine Annahme aus der Build-Map. Die Bedeutung des offenen Literals und das Laufzeitverhalten sind ungeprüft. Die Spiel-ROM blieb unverändert.
+
+## Ende des Kampf-Overlays als Arena-Grenze (2026-12-16)
+
+Das letzte offene Literal in `OS_GetInitArenaLo` entspricht dem Ende von Overlay 16. Der Build meldet `0x02270B00`, Referenz und saubere ROM melden `0x02270BC0`. Der Prüfer berechnet die Grenze aus Ladeadresse, Größe und BSS-Größe der jeweiligen ROM.
+
+Damit sind **22/22 (100 %)** der zunächst nach Aufrufnormalisierung unterschiedlichen Helfer durch die geprüften Adressverschiebungen erklärbar. Die BSS-Symbolzuordnung im Referenz-Build bleibt eine Annahme. Der Vergleich prüft keine vollständige Kampflaufzeit. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.

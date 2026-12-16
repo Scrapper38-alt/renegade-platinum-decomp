@@ -4,10 +4,10 @@
   "current_validation": {
     "battle_literal_relocations": {
       "inventory_differences": 22,
-      "literal_relocation_candidates_matched": 21,
-      "remaining": 1,
+      "literal_relocation_candidates_matched": 22,
+      "remaining": 0,
       "bss_runtime_contents_verified": false,
-      "report_sha256": "45b1d0ad0cfa6566db8b79a755b6690952f0526fcb18c104f1d94ed280da37a6",
+      "report_sha256": "e612c9319f23c3326f838f6cb67b6e1ec153a84404ae32b208bb3a3935a0e70d",
       "tool": "tools/renegade/audit_battle_literals.py",
       "rom_changed": false
     },

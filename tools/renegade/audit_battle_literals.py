@@ -27,6 +27,16 @@ def audit(built, reference, clean, map_text, inventory):
         offset = address - base
         return data[offset:offset + size] if 0 <= offset <= len(data) - size else b""
 
+    def overlay_end(path, ident):
+        data = path.read_bytes()
+        table, length = struct.unpack_from("<II", data, 0x50)
+        for pos in range(table, table + length, 32):
+            index, address, size, bss = struct.unpack_from("<4I", data, pos)
+            if index == ident:
+                return address + size + bss
+        raise ValueError(f"Missing overlay {ident}")
+
+    battle_ends = [overlay_end(path, 16) for path in (built, reference, clean)]
     result = {}
     for row in inventory["build_reference_comparison"]["targets"]:
         if row["comparison"] != "different_after_call_normalization":
@@ -56,9 +66,13 @@ def audit(built, reference, clean, map_text, inventory):
                 p, q = struct.unpack_from("<I", left, j)[0], struct.unpack_from("<I", right, j)[0]
                 symbols = [name for start, entries in names.items() for name, length in entries
                            if start <= p < start + length]
-                if symbols and read(images[2], b + j, 4) == right[j:j+4]:
+                clean_literal = read(images[2], b + j, 4) == right[j:j+4]
+                if symbols and clean_literal:
                     x[j:j+4] = y[j:j+4]
                     changes[hex(j)] = {"build_symbol": symbols, "reference": hex(q)}
+                elif clean_literal and [p, q, q] == battle_ends:
+                    x[j:j+4] = y[j:j+4]
+                    changes[hex(j)] = {"overlay_16_end": [hex(v) for v in battle_ends]}
             for i in range(0, size - 3, 4):
                 op, other = struct.unpack_from("<I", left, i)[0], struct.unpack_from("<I", right, i)[0]
                 if op == other or op & 0xff000000 != 0xeb000000 or other & 0xff000000 != 0xeb000000:

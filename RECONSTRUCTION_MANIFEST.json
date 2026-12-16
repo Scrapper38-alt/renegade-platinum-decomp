@@ -28,9 +28,18 @@
         97
       ],
       "base_build_only_differences": [
-        {"id": 61, "build_minus_clean_bytes": -96},
-        {"id": 66, "build_minus_clean_bytes": -32},
-        {"id": 97, "build_minus_clean_bytes": -1280}
+        {
+          "id": 61,
+          "build_minus_clean_bytes": -96
+        },
+        {
+          "id": 66,
+          "build_minus_clean_bytes": -32
+        },
+        {
+          "id": 97,
+          "build_minus_clean_bytes": -1280
+        }
       ],
       "equal_bytes": 2190252,
       "candidate_internal_pointer_bytes": 51832,
@@ -74,7 +83,11 @@
       "total_xor_values": 65536,
       "general_shiny_rate": "1/512",
       "radar_chain_rate_formula": "max(8200 - chainCount * 200, 200)",
-      "radar_rates": {"chain_1": 8000, "chain_39": 400, "chain_40_and_above": 200},
+      "radar_rates": {
+        "chain_1": 8000,
+        "chain_39": 400,
+        "chain_40_and_above": 200
+      },
       "pokeradar_source_unchanged_from_base": true,
       "compiled_general_threshold_verified": true,
       "radar_runtime_verified": false,
@@ -82,8 +95,18 @@
     },
     "older_renegade_save_migration": {
       "official_source": "Documentation/FrequentlyAskedQuestions.txt",
-      "source_versions": ["1.0.0", "1.0.1", "1.0.2", "1.0.3"],
-      "required_pokecenters": ["Jubilife", "Eterna", "Hearthome", "Veilstone"],
+      "source_versions": [
+        "1.0.0",
+        "1.0.1",
+        "1.0.2",
+        "1.0.3"
+      ],
+      "required_pokecenters": [
+        "Jubilife",
+        "Eterna",
+        "Hearthome",
+        "Veilstone"
+      ],
       "native_migration_script_handlers_present": true,
       "current_rom_valid_narc_members_exact": "53301/53301",
       "older_version_battery_save_runtime_verified": false,
@@ -123,6 +146,23 @@
       "random_encounter_runtime_divergence_resolved": false,
       "tool": "tools/renegade/verify_encounter_call_graph.py --transitive",
       "scope": "The 5 separately verified Overlay 6 targets are excluded from the ARM9 denominator. This call-graph coverage does not establish runtime equivalence."
+    },
+    "encounter_transitive_arm9_current": {
+      "date": "2026-12-16",
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+      "tool": "tools/renegade/verify_encounter_call_graph.py --transitive --nm /usr/bin/nm",
+      "visited_targets": 648,
+      "layers": 12,
+      "overlay6_targets_verified_separately": 5,
+      "arm9_targets": 643,
+      "matched_arm9_targets": 554,
+      "unmatched_arm9_targets": 89,
+      "mapping_conflicts": 0,
+      "arm9_match_percent": 86.16,
+      "report": ".toolchain/tmp/encounter-callgraph-current-build-6d42e4f7.json",
+      "report_sha256": "b851fb7b277c90d9529c02a29f9e986d855510cfabc566d1d91789613e7f65f7",
+      "scope": "Current artifact scoped to six wild-encounter roots. Five Overlay 6 targets were verified separately and excluded from the ARM9 denominator. This graph does not prove runtime equivalence."
     },
     "roark_traded_runtime": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
@@ -206,6 +246,60 @@
       "ram_state_pointers": "range checked only",
       "rom_changed": false,
       "tool": "tools/renegade/verify_battle_routine_inventory.py"
+    },
+    "battle_inventory_current_clean_baseline": {
+      "date": "2026-12-16",
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "clean_sha1": "ce81046eda7d232513069519cb2085349896dec7",
+      "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+      "routines_compared": 37,
+      "routine_bytes": 5124,
+      "external_helpers_compared": 32,
+      "external_helper_bytes": 4560,
+      "nested_helpers_compared": 22,
+      "nested_helper_bytes": 1970,
+      "remaining_target_pairs": 62,
+      "build_reference_comparison": {
+        "byte_identical": 27,
+        "call_normalized": 13,
+        "different_after_call_normalization": 22
+      },
+      "raw_different_parent_breakdown": {
+        "ErrorMessageReset_PrintErrorAndReset": 17,
+        "NARC_and_filesystem_helpers": 3,
+        "Pokemon_GetDataInternal": 2
+      },
+      "remaining_target_pairs_matching_clean": 62,
+      "remaining_target_pairs_differing_from_clean": 0,
+      "unresolved_remaining_target_pairs": 0,
+      "one_zero_sized_ARM9_symbol_bounded_by_next_symbol": "_u32_div_f (8 bytes)",
+      "runtime_verified": false,
+      "rom_changed": false,
+      "report": ".toolchain/tmp/battle-routine-inventory-corrected.json",
+      "report_sha256": "0cc495d6c0bf970b6d402faa81d36438d04f2c155f1a60da0373e22806efa036",
+      "tool": "tools/renegade/verify_battle_routine_inventory.py --clean",
+      "scope": "For the selected battle call graph, all 62 targets remaining after the compared nested-helper layer match the clean ROM bytes at their target offsets. This classifies those functions as unchanged by Renegade; it does not prove that the built source versions or runtime outcomes are equivalent.",
+      "overlay_region_selection": "Battle overlay 16 selected explicitly for both overlay helpers because DS overlay addresses overlap."
+    },
+    "critical_hit_current": {
+      "date": "2026-12-16",
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+      "routine_bytes": 272,
+      "normalized_instruction_bytes": 268,
+      "critical_rate_table_bytes": 5,
+      "direct_overlay_helpers": 5,
+      "overlay_helper_bytes": 324,
+      "overlay_helper_call_sites": 7,
+      "division_helper_bytes": 1008,
+      "item_lookup_helpers": 4,
+      "item_archive_table_bytes": 3744,
+      "runtime_verified": false,
+      "rom_changed": false,
+      "report": ".toolchain/tmp/critical-hit-current-build-6d42e4f7.json",
+      "report_sha256": "312ed982641d6702309663a3dedf87bd896dba1c849944bcd603e3d84f95df15",
+      "tool": "tools/renegade/verify_critical_hits.py",
+      "scope": "Current-build check of critical-hit multiplier code, rate table and selected direct/item helpers. Runtime critical-hit outcomes were not tested."
     },
     "battle_inventory_nested_helpers": {
       "nested_target_pairs": 22,
@@ -613,14 +707,17 @@
     "late_save_roundtrip": {
       "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
       "core": "melonDS DS 1.4.0",
-      "scope": "Prepared post-Champion save with a party Pok\u00e9mon copied to PC box 18 slot 30. Build save loaded and saved in reference, then reference save loaded and saved in build. No diagnostic RAM writes.",
+      "scope": "Prepared post-Champion save with a party Pokémon copied to PC box 18 slot 30. Build save loaded and saved in reference, then reference save loaded and saved in build. No diagnostic RAM writes.",
       "matching_categories": 9,
       "total_categories": 9,
       "pc_slot": "18:30",
       "input": "tools/renegade/late_champion_resave_inputs.json",
       "fixture_tool": "tools/renegade/make_box_save_fixture.py"
     },
-    "initializer_symbols": {"BoxPokemon_InitWith": "formerly sub_02073E18", "Pokemon_InitWithNature": "formerly sub_02074044"},
+    "initializer_symbols": {
+      "BoxPokemon_InitWith": "formerly sub_02073E18",
+      "Pokemon_InitWithNature": "formerly sub_02074044"
+    },
     "roark_runtime_frames": {
       "build_sha1": "af818ac30738fb12f685803999caa43be66b97db",
       "core": "melonDS DS 1.4.0",
@@ -974,8 +1071,9 @@
       "external_arm9_unmatched": [],
       "scope": "Overlay 6 bodies, call displacements, referenced objects and anchored state references are compared. External callees and runtime behavior remain separate."
     },
-    "encounter_transitive_arm9": {
+    "encounter_transitive_arm9_legacy_unpinned": {
       "tool": "tools/renegade/verify_encounter_call_graph.py --transitive",
+      "provenance_status": "Unpinned historical result; build SHA is absent and sample addresses differ from the current SHA-pinned report.",
       "visited_targets": 1260,
       "matched_bodies": 1157,
       "unmatched_targets": 103,
@@ -3242,13 +3340,19 @@
     },
     "arm9_changed_data_audit": {
       "tool": "tools/renegade/verify_arm9_changed_data.py",
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
       "patch_groups": 94,
       "data_patch_groups": 93,
       "data_symbols": 6,
       "data_bytes_compared": 15078,
       "shiny_patch_groups": 1,
       "shiny_xor_cases": 65536,
+      "otid_retry_threshold": 8,
+      "pokemon_init_call_pairs": 41,
       "unaccounted_patch_groups": 0,
+      "report": ".toolchain/tmp/arm9-changed-current-build-6d42e4f7.json",
+      "report_sha256": "880ae5768fd670c4c7177c480f7e843765c21da1ba9fc429c3aca744c2704d64",
       "scope": "All clean-to-target ARM9 changed groups are covered by exact native data or the tested shiny predicate. Full ARM9 semantic equivalence remains unverified."
     },
     "missing_target_archives": 0,
@@ -3272,7 +3376,10 @@
       "aligned_reference_draws": 640,
       "aligned_different_vblanks": 455,
       "delayed_reference_different_vblanks": 301,
-      "draw_comparison_interval": [4957, 24400],
+      "draw_comparison_interval": [
+        4957,
+        24400
+      ],
       "rom_changed": false,
       "scope": "Prepared Lake Verity return, fixed emulator clock. A diagnostic RAM write aligned the seed only in test runs. Later timing differences remain."
     },
@@ -3323,12 +3430,12 @@
       "conditional_sources": 7,
       "conditional_dependencies": 122,
       "report": "tools/renegade/species_map_connectivity.json",
+      "scope": "Selected acquisition chains reach a map or fossil candidate. Local script entries and native evolution edges are checked. Story flags, collision, item access, encounter selection and runtime remain unverified.",
       "rooted_candidate_chains": 493,
       "rooted_candidate_percent": 100.0,
       "dependency_edges_checked": 122,
       "native_evolution_edges_checked": 121,
-      "script_entry_control_flow_checked": true,
-      "scope": "Selected acquisition chains reach a map or fossil candidate. Local script entries and native evolution edges are checked. Story flags, collision, item access, encounter selection and runtime remain unverified."
+      "script_entry_control_flow_checked": true
     },
     "fossil_revival_runtime": {
       "revived_in_both": 7,
@@ -3411,12 +3518,164 @@
       "successful_cases": 9,
       "matching_categories_per_case": 9,
       "total_categories_per_case": 9,
-      "starting_party_counts": [1, 5, 6],
-      "starter_choices": ["Turtwig", "Chimchar", "Piplup"],
+      "starting_party_counts": [
+        1,
+        5,
+        6
+      ],
+      "starter_choices": [
+        "Turtwig",
+        "Chimchar",
+        "Piplup"
+      ],
       "whole_save_equal_cases": 4,
       "scope": "Prepared postgame gifts. Random gift personalities and dependent hashes are excluded from category comparison. No natural progression was tested.",
       "fixture": "tools/renegade/make_starter_gift_fixture.py",
       "validator": "tools/renegade/verify_starter_gift_saves.py"
+    },
+    "move_damage_current_full_graph": {
+      "date": "2026-12-16",
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+      "damage_routine_bytes": 3128,
+      "direct_helpers_compared": 12,
+      "direct_helper_bytes": 3266,
+      "second_level_helpers_compared": 9,
+      "second_level_helper_bytes": 730,
+      "third_level_helpers_compared": 3,
+      "third_level_helper_bytes": 474,
+      "fourth_level_helpers_compared": 2,
+      "fourth_level_helper_bytes": 106,
+      "total_helper_bodies_compared": 26,
+      "shared_target_pairs": 28,
+      "call_sites_in_damage_routine": 112,
+      "leaf_helpers_have_no_unmapped_calls": true,
+      "tables_compared_bytes": 122,
+      "runtime_verified": false,
+      "rom_changed": false,
+      "report": ".toolchain/tmp/move-damage-current-build-6d42e4f7.json",
+      "report_sha256": "4096ea6b2e29d881b36f76274131c879901fbc73003f1d971085558d2c81aaef",
+      "tool": "tools/renegade/verify_move_damage.py",
+      "scope": "Damage calculation and identified ARM9/overlay helpers, with code pointers and selected tables checked. Call graph is closed at the inspected helper leaves; no battle outcome emulator test was run."
+    },
+    "fairy_cynthia_attack_attempt_current_build": {
+      "date": "2026-12-16",
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+      "clean_rom_sha1": "ce81046eda7d232513069519cb2085349896dec7",
+      "emulator": "melonDS DS 1.4.0",
+      "frames_each": 60000,
+      "input_file": ".toolchain/tmp/fairy-cynthia-extended.json",
+      "input_sha256": "92f4e0a4510c8e66dd361aaf550cf27ccb583b25c8eb5bad1530913da55be562",
+      "starting_save": ".toolchain/tmp/fairy-cynthia.sav",
+      "starting_save_sha256": "7a813a5dc3921ae5786f33ef8ce9f8aa150d786a4959bd0bd72845a499b92d39",
+      "run_reports": {
+        "build": ".toolchain/tmp/fairy-cynthia-current-build-attack2/run.json",
+        "build_sha256": "76e7aa079ffdd11fccecc1e0bcd7a2e56eabbe516308fae121a995a3868fa0f1",
+        "reference": ".toolchain/tmp/fairy-cynthia-current-reference-attack2/run.json",
+        "reference_sha256": "c35bacf0dcd24a070204f291149a7a7fcdbe27f9d78c268c5eeac24b3a9aca54"
+      },
+      "screenshot_matches": "0/14",
+      "observed": {
+        "both_runs_selected_dazzling_gleam": true,
+        "build_frame_44000_message": "not very effective against Roserade",
+        "build_at_frame_60000": "post-battle dialogue/on map",
+        "reference_at_frame_60000": "battle continues; Garchomp sent out",
+        "output_saves_unchanged_from_start": true
+      },
+      "conclusion": "Inconclusive for the Fairy damage multiplier against Garchomp because build and reference battle timelines diverged; do not treat as a pass or fail.",
+      "rom_changed": false
+    },
+    "fairy_type_multiplier_current_build": {
+      "date": "2026-12-16",
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "clean_rom_sha1": "ce81046eda7d232513069519cb2085349896dec7",
+      "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+      "tool": "tools/renegade/verify_overlay_patch_coverage.py",
+      "report": ".toolchain/tmp/overlay-patch-current-build-6d42e4f7.json",
+      "report_sha256": "cfac7c509306bf134e7a5c697f287d07e7d14b581bc92a6863629138907d0533",
+      "fairy_palette_bytes_exact": 32,
+      "type_chart_bytes_exact": "990/990",
+      "type_chart_pointer_sites_verified": "10/10",
+      "type_multiplier_instructions_verified": "76/76 after call normalization",
+      "division_routine_bytes_exact": 1008,
+      "type_chart_application_bytes_verified": "812/812",
+      "type_helpers_verified": "9/9",
+      "type_helper_bytes": 1950,
+      "helper_call_sites_verified": 21,
+      "identified_fairy_type_matchup_scope_percent": 100.0,
+      "runtime_outcomes_verified": false,
+      "rom_changed": false,
+      "scope": "All identified native Fairy palette and type-chart data, multiplier routine, chart application and listed helper bodies pass the comparator. This is not a full battle-system or whole-game equivalence percentage."
+    }
+  },
+  "latest_route202_wild_encounter_runtime_sample": {
+    "date": "2026-12-15",
+    "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+    "core": "melonDS DS 1.4.0",
+    "candidate_input_file": ".toolchain/tmp/route202-complete-inputs.json",
+    "candidate_input_sha256": "110d1c0beef7a7329a7419d5d9f9f2d2395e20d1a36d39c960b39c7c6369d461",
+    "candidate_save": ".toolchain/tmp/route202-level30-fixture.sav",
+    "candidate_save_sha256": "3a5439174d947f21e0315e15e70a082a0ab69a9c69d0626693e75fe2f384c7b5",
+    "candidate_save_verified_as_start_state": false,
+    "observed_encounter": {
+      "species": "Burmy",
+      "level": 7,
+      "frame": 15000
+    },
+    "matching_full_frame_snapshots": 8,
+    "snapshot_frames": [
+      15000,
+      17000,
+      19000,
+      21000,
+      23000,
+      25000,
+      27000,
+      30000
+    ],
+    "matching_snapshot_sha256": true,
+    "build_output_save_sha256": "3a5439174d947f21e0315e15e70a082a0ab69a9c69d0626693e75fe2f384c7b5",
+    "reference_output_save_sha256": "3a5439174d947f21e0315e15e70a082a0ab69a9c69d0626693e75fe2f384c7b5",
+    "start_time_mode": "real",
+    "threaded_renderer": "enabled",
+    "run_build_sha1_recorded_in_original_logs": false,
+    "run_input_recorded_in_original_logs": false,
+    "run_state_in_recorded_in_original_logs": false,
+    "random_encounter_runtime_divergence_resolved": false,
+    "scope": "Archived Route 202 run directory dated 2026-12-15; original logs record neither build ROM SHA-1 nor state-in path. One wild encounter had identical sampled screen output in build and reference, but this archived result is not reproducible from the preserved candidate save and input file.",
+    "artifacts": {
+      "build": ".toolchain/tmp/route202-complete-built/",
+      "reference": ".toolchain/tmp/route202-complete-target/"
+    }
+  },
+  "latest_route202_current_rom_replay": {
+    "date": "2026-12-16",
+    "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+    "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+    "core": "melonDS DS 1.4.0",
+    "input_file": ".toolchain/tmp/route202-complete-inputs.json",
+    "input_sha256": "110d1c0beef7a7329a7419d5d9f9f2d2395e20d1a36d39c960b39c7c6369d461",
+    "state_file": ".toolchain/tmp/route202-start.state",
+    "state_sha256": "5c5c8aabd0c49a44552d204431e055a6d8881973e4267078ee1d1ef9ae4f26f9",
+    "state_origin_recorded": false,
+    "cross_rom_state_compatibility_verified": false,
+    "start_time_mode": "absolute",
+    "threaded_renderer": "disabled",
+    "frames": 18000,
+    "matching_full_frame_snapshots": 2,
+    "compared_snapshots": 10,
+    "matching_frames": [
+      6000,
+      7000
+    ],
+    "first_divergent_snapshot": 8000,
+    "wild_encounter_observed_by_frame_18000": false,
+    "random_encounter_runtime_divergence_resolved": false,
+    "scope": "Same serialized state, inputs, core version, fixed emulator time and renderer options were used for current build and reference. Field screenshots diverge after frame 7000; no wild battle was seen by frame 18000. State origin and cross-ROM portability are unverified, so this is not reliable evidence of a gameplay difference and does not reproduce the archived Burmy encounter.",
+    "artifacts": {
+      "build": ".toolchain/tmp/route202-state-build/",
+      "reference": ".toolchain/tmp/route202-state-target/"
     }
   },
   "language": "English",
@@ -6792,7 +7051,17 @@
     "runtime_tested": false,
     "save_compatibility_tested": false,
     "latest_build_sha1": "3bc331c70adbbb0a1c9f1168ed90ef116b4f72d6",
-    "audit": ".toolchain/tmp/narc-coverage-after-route206-final.json"
+    "audit": ".toolchain/tmp/narc-coverage-after-route206-final.json",
+    "status": "historical_superseded_by_current_exact_member_check",
+    "current_build_check": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "script_archive_member": 280,
+      "target_bytes": 282,
+      "build_bytes": 282,
+      "sha256": "1c00c9f34af9c97901c1517f8b72341e6a8c06d5678f7fd025ba1fb24bf77a54",
+      "member_payload_byte_identical": true,
+      "evidence": "Target and current build scr_seq.narc member 280 parsed from their extracted filesystem archives."
+    }
   },
   "latest_route206_honey_tree_exact": {
     "name": "Route 206 Honey Tree exact reconstruction",
@@ -9806,6 +10075,17 @@
     "valid_save_crc_blocks": 3,
     "superseded_by": "latest_trainer_flag_fix"
   },
+  "latest_trainer_flag_fix": {
+    "date": "2026-12-15",
+    "build_sha1": "3480f858522fa8774544e4fdefefaea208c013aa",
+    "source": "src/script_manager.c",
+    "change": "Restored direct trainer flag indexing without an additional upper bound.",
+    "matching_routines": 3,
+    "compared_routines": 3,
+    "selected_engine_checks_passed": 58,
+    "selected_engine_checks_total": 58,
+    "full_runtime_retested": false
+  },
   "latest_obedience_audit": {
     "date": "2026-12-15",
     "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
@@ -10009,7 +10289,7 @@
     "crc_valid": true,
     "rom_changed": false
   },
-  "latest_arm9_patch_inventory": {
+  "arm9_patch_inventory_historical_unpinned": {
     "date": "2026-12-15",
     "build_sha1": "e05812fceb2aa57a10454cbd7670fc2158b7f67e",
     "changed_bytes": 266,
@@ -10025,7 +10305,31 @@
     ],
     "routine": "Pokemon_IsPersonalityShiny",
     "report": ".toolchain/tmp/arm9-patch-inventory.json",
+    "provenance_status": "Historical run for a different build SHA; not current artifact evidence.",
     "scope": "Clean-to-target patch attribution, not full engine equivalence"
+  },
+  "latest_arm9_patch_inventory": {
+    "date": "2026-12-16",
+    "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+    "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+    "changed_patch_groups": 94,
+    "mapped_patch_groups": 94,
+    "unaccounted_patch_groups": 0,
+    "exact_data_bytes_compared": 15078,
+    "exact_data_symbols": [
+      "sMapHeaders",
+      "sPokemonIconPaletteIndex",
+      "sTMHMMoves",
+      "sGameCornerPrizeData$19880",
+      "VeilstoneDeptStoreStock_3F_UP",
+      "VeilstoneDeptStoreStock_3F_DOWN"
+    ],
+    "shiny_xor_cases": 65536,
+    "otid_retry_threshold": 8,
+    "pokemon_init_call_pairs": 41,
+    "report": ".toolchain/tmp/arm9-changed-current-build-6d42e4f7.json",
+    "report_sha256": "880ae5768fd670c4c7177c480f7e843765c21da1ba9fc429c3aca744c2704d64",
+    "scope": "All 94 clean-to-target ARM9 patch groups are attributed in this artifact. This does not establish semantic equivalence of all ARM9 code or overlays."
   },
   "latest_cancel_evolution_runtime": {
     "date": "2026-12-15",
@@ -10281,18 +10585,13 @@
     "validation": "Compiled Thumb retry comparison and both RNG call targets checked against reference; incremental ROM build succeeded.",
     "tool": "tools/renegade/verify_arm9_changed_data.py",
     "full_runtime_retested": false,
-    "initialization_call_pairs_consistent": 41
-  },
-  "latest_trainer_flag_fix": {
-    "date": "2026-12-15",
-    "build_sha1": "3480f858522fa8774544e4fdefefaea208c013aa",
-    "source": "src/script_manager.c",
-    "change": "Restored direct trainer flag indexing without an additional upper bound.",
-    "matching_routines": 3,
-    "compared_routines": 3,
-    "selected_engine_checks_passed": 58,
-    "selected_engine_checks_total": 58,
-    "full_runtime_retested": false
+    "initialization_call_pairs_consistent": 41,
+    "current_artifact_verification": {
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "otid_retry_threshold": 8,
+      "pokemon_init_call_pairs": 41,
+      "report": ".toolchain/tmp/arm9-changed-current-build-6d42e4f7.json"
+    }
   },
   "latest_obedience_fix": {
     "date": "2026-12-15",

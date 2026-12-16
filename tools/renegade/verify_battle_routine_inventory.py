@@ -57,10 +57,11 @@ Battler_UnlockMoveChoice
 """.split()
 
 
-def verify(build_path, reference_path, elf, nm):
+def verify(build_path, reference_path, elf, nm, clean_path=None):
     build = read_overlays(build_path)[16]
     overlays = read_overlays(reference_path)
     target = overlays[16]
+    clean_overlays = read_overlays(clean_path) if clean_path else None
     syms = symbols(elf, nm)
     normalized_target = normalize_thumb_calls(target[3])
     entries = {}
@@ -192,6 +193,8 @@ def verify(build_path, reference_path, elf, nm):
     nested_bytes = nested_calls = 0
     unverified = []
     next_pairs = {**all_pairs, **further}
+    remaining = {}
+    remaining_callers = {}
     for address, ref in further.items():
         candidates = reverse.get(address, [])
         require(bool(candidates), "nested symbol " + hex(address))
@@ -276,27 +279,134 @@ def verify(build_path, reference_path, elf, nm):
             if destination in next_pairs:
                 require(next_pairs[destination] == bc[pos], name + " nested target")
             else:
+                require(destination not in remaining or remaining[destination] == bc[pos],
+                        name + " remaining target correspondence")
+                remaining[destination] = bc[pos]
+                remaining_callers.setdefault(destination, set()).add(name)
                 next_pairs[destination] = bc[pos]
         nested_bytes += size
 
-    return {"routines": len(entries), "routine_bytes": sum(e[2] for e in entries.values()),
+    remaining_targets = []
+    for address, ref in sorted(remaining.items()):
+        candidates = reverse.get(address, [])
+        name, size = max(candidates, key=lambda pair: pair[1]) if candidates else (None, None)
+        if size is None:
+            aliases = [symbol for symbol, (start, symbol_size) in syms.items()
+                       if start == address and symbol_size == 0
+                       and not symbol.startswith(("$", "@", "ov", "v2$", "cookie$"))]
+            if aliases:
+                name = aliases[0]
+                later = [start for symbol, (start, _) in syms.items()
+                         if start > address and start < build_base + len(build_arm9)
+                         and not symbol.startswith(("$", "@", "ov", "v2$", "cookie$"))]
+                if later:
+                    size = min(later) - address
+        remaining_targets.append({"build": hex(address), "target": hex(ref),
+                                  "symbol": name, "bytes": size,
+                                  "called_from": sorted(remaining_callers.get(address, ()))})
+
+    build_reference_rows = []
+    for row in remaining_targets:
+        address, ref, size = int(row["build"], 16), int(row["target"], 16), row["bytes"]
+        if size is None:
+            state = "symbol_size_unavailable"
+        else:
+            if build_base <= address < build_base + len(build_arm9):
+                left = build_arm9[address - build_base:address - build_base + size]
+                right = target_arm9[ref - target_base:ref - target_base + size]
+            elif (build[0] <= address <= build[0] + len(build[3]) - size
+                  and target[0] <= ref <= target[0] + len(target[3]) - size):
+                # Overlay load addresses overlap. These helpers belong to the
+                # battle overlay, as established by the preceding call graph.
+                left = build[3][address - build[0]:address - build[0] + size]
+                right = target[3][ref - target[0]:ref - target[0] + size]
+            else:
+                left = right = b""
+            if len(left) != size or len(right) != size:
+                state = "range_unavailable"
+            elif left == right:
+                state = "byte_identical"
+            elif normalize_thumb_calls(left) == normalize_thumb_calls(right):
+                state = "same_after_call_normalization"
+            else:
+                state = "different_after_call_normalization"
+        build_reference_rows.append({**row, "comparison": state})
+    build_reference_counts = {}
+    for row in build_reference_rows:
+        state = row["comparison"]
+        build_reference_counts[state] = build_reference_counts.get(state, 0) + 1
+
+    baseline_summary = None
+    if clean_overlays is not None:
+        clean_base, clean_arm9 = arm9_image(clean_path)
+        target_base, target_arm9 = arm9_image(reference_path)
+        baseline_rows = []
+        for row in remaining_targets:
+            address, ref, size = int(row["build"], 16), int(row["target"], 16), row["bytes"]
+            name = row["symbol"]
+            if size is None:
+                baseline_rows.append({**row, "baseline": "symbol_size_unavailable"})
+                continue
+            if target_base <= ref < target_base + len(target_arm9):
+                offset = ref - target_base
+                left = target_arm9[offset:offset + size]
+                right = clean_arm9[offset:offset + size]
+                region = "arm9"
+            else:
+                if not target[0] <= ref <= target[0] + len(target[3]) - size or not clean_overlays.get(16):
+                    baseline_rows.append({**row, "baseline": "region_unavailable"})
+                    continue
+                offset = ref - target[0]
+                left = target[3][offset:offset + size]
+                right = clean_overlays[16][3][offset:offset + size]
+                region = "overlay16"
+            if len(left) != size or len(right) != size:
+                state = "range_unavailable"
+            elif left == right:
+                state = "same_as_clean"
+            elif normalize_thumb_calls(left) == normalize_thumb_calls(right):
+                state = "same_as_clean_after_call_normalization"
+            else:
+                state = "differs_from_clean"
+            baseline_rows.append({"symbol": name, "build": hex(address), "target": hex(ref),
+                                  "bytes": size, "region": region, "baseline": state})
+        counts = {}
+        for row in baseline_rows:
+            counts[row["baseline"]] = counts.get(row["baseline"], 0) + 1
+        baseline_summary = {"counts": counts, "targets": baseline_rows,
+                            "scope": "Target helper bytes compared with clean Platinum at the corresponding target image offsets. "
+                                     "This classifies patch coverage, not runtime semantics."}
+
+    result = {"routines": len(entries), "routine_bytes": sum(e[2] for e in entries.values()),
             "relocated_pointer_bytes": 4 * sum(e[5] for e in entries.values()),
             "call_sites": total_calls, "calls_to_inventory": mapped_calls,
             "external_target_pairs": len(external), "external_body_bytes": external_bytes,
             "external_call_sites": external_sites, "further_target_pairs": len(further),
             "nested_helpers_compared": len(further) - len(unverified), "nested_helper_bytes": nested_bytes,
-            "nested_call_sites": nested_calls, "unverified_nested_helpers": unverified, "names": list(entries),
+            "nested_call_sites": nested_calls, "unverified_nested_helpers": unverified,
+            "remaining_target_pairs": len(remaining_targets), "remaining_targets": remaining_targets,
+            "build_reference_comparison": {"counts": build_reference_counts,
+                                            "targets": build_reference_rows},
+            "names": list(entries),
             "scope": "Selected battle routines and their direct external helper bodies. "
                      "Selected nested helpers are compared; remaining targets and runtime behavior are unverified."}
+    if baseline_summary is not None:
+        result["clean_baseline"] = baseline_summary
+        result["scope"] = ("Selected battle routines and helper bodies are compared with the reference. "
+                           "The clean baseline classifies remaining target pairs at their target offsets. "
+                           "Runtime outcomes remain unverified.")
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("build", "reference", "elf"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--clean", type=Path,
+                        help="clean Platinum ROM for a target-offset baseline classification")
     parser.add_argument("--nm", default="arm-none-eabi-nm")
     args = parser.parse_args()
-    print(json.dumps(verify(args.build, args.reference, args.elf, args.nm), indent=2))
+    print(json.dumps(verify(args.build, args.reference, args.elf, args.nm, args.clean), indent=2))
 
 
 if __name__ == "__main__":

@@ -31,7 +31,8 @@ class BattleMoveControl:
         if self.select_fight and menu_selection(video) is not None:
             self.frames = 0
             self.command_frames += 1
-            fight = (0, int(-32767 + 65534 * (192 + 60) / 384))
+            fight = (int(-32767 + 65534 * 64 / 256),
+                     int(-32767 + 65534 * (192 + 60) / 384))
             return True, fight if self.command_frames % 20 < 8 else None
         self.command_frames = 0
         if not move_panel_visible(video):

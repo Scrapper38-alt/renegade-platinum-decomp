@@ -2160,6 +2160,12 @@ Im Verity-Vergleich wurde vor Frame 6500 in beiden Versionen der LCRNG-Zustand a
 
 Für die Wiederholung erzeugt `python3 tools/renegade/make_lake_return_inputs.py` die Eingabedatei. Verwendet wurden der lokal dokumentierte See-Spielstand, melonDS mit `melonds_start_time_mode=absolute` und `melonds_threaded_renderer=disabled` sowie die Snapshots 6500,6501,7000,12000,18000,18800,19400,20200,20800,21128,21200,22000,23000,24500. Der Spielstand ist nicht im Repository enthalten. Der ROM-Build blieb unverändert.
 
+## Route 202: einzelner wilder Kampf (2026-12-15)
+
+Die archivierten Build- und Referenzaufnahmen zeigen bei Frame 15.000 denselben wilden Burmy auf Level 7. Die Vollbild-SHA-256-Werte stimmen an allen acht gespeicherten Prüfpunkten von Frame 15.000 bis 30.000 überein. Die Protokolle enthalten jedoch weder den gestarteten ROM-Hash noch den Pfad eines geladenen Emulatorzustands. Die ausgegebenen Batteriespielstände stimmen mit dem lokalen Kandidaten `route202-level30-fixture.sav` überein; das beweist nicht, dass er der Startzustand war.
+
+Zur Prüfung mit dem aktuellen ROM-Build (`6d42e4f7c67bbefc4b364e22d0142fe16113211c`) wurden derselbe Eingabepfad und der vorhandene Zustand `route202-start.state` (SHA-256 `5c5c8aabd0c49a44552d204431e055a6d8881973e4267078ee1d1ef9ae4f26f9`) mit fester Emulatorzeit in Build und Referenz geladen. Nur 2/10 Vollbilder stimmten überein (Frame 6000 und 7000); ab Frame 8000 unterschieden sich die Feldaufnahmen. Bis Frame 18.000 erschien in diesem Replay kein wilder Kampf. Die Herkunft des Zustands ist nicht protokolliert; ein Emulatorzustand ist nicht als ROM-übergreifend portabel verifiziert. Die Bildabweichung lässt sich daher nicht sicher dem Spielcode zuordnen und reproduziert den archivierten Burmy-Lauf nicht. Die frühere Zufallsbegegnungsabweichung auf Route 201 bleibt ungelöst. ROM-Code wurde nicht geändert. Laufdaten liegen unter `.toolchain/tmp/route202-complete-{built,target}/` und `.toolchain/tmp/route202-state-{build,target}/`.
+
 ## Sandgem-Labor und Rückkehr nach Zweiblatt (2026-12-15)
 
 Ein manuell gesteuerter melonDS-Lauf des Builds erreichte nach dem Verity-See Sandgem, das Labor und Zweiblatt. Die Szenen zeigten die Übergabe von Poké-Radar und Schutz sowie den Eintrag des Journals durch die Mutter. Nach dem Gespräch wurde in Zweiblatt gespeichert. Dies ist ein Lauf des Builds mit zwischenzeitlichen Emulatorzuständen, kein vollständiger Durchlauf der Referenz.
@@ -2679,6 +2685,57 @@ Der ROM-Build lief erfolgreich durch. **3/3 Routinen (100 %)** stimmen nach Aufr
 Der native Gehorsamspfad enthält wieder die Vorprüfungen und die ursprünglichen Fehlerpfade. Die erste Orden-Schwelle beträgt wie in der Referenz 0. Der Build lief erfolgreich durch. **796/796 Code-Bytes (100 %)** stimmen nach Normalisierung der relativen Aufrufe überein. Die Aufrufstellen und die Zuordnung wiederholter Ziele werden geprüft. **58/58 ausgewählte Engine-Prüfungen** bestanden.
 
 Der neue Build hat SHA-1 `af818ac30738fb12f685803999caa43be66b97db`. Die vollständige Laufzeit wurde für diesen Build nicht erneut geprüft. Die 100 % gelten für die normalisierte Gehorsamsroutine. Eine Gesamtquote von 99 % ist weiterhin nicht belegt.
+
+
+## Encounter-Aufrufgraph am aktuellen ROM festgeschrieben (2026-12-16)
+
+Der transitive Prüfer wurde direkt mit Build `6d42e4f7c67bbefc4b364e22d0142fe16113211c` und Renegade-Referenz `d4ee068b7e0a19a848436369f145e3154afe13ca` ausgeführt. Sechs Encounter-Wurzeln ergeben 648 Zielpaare; davon wurden fünf Overlay-6-Ziele separat geprüft. Im ARM9-Anteil stimmen 554/643 Ziele (**86,16 %**) zu, 89 bleiben offen; es gibt keine Zuordnungskonflikte. Das ist Aufrufgraph-Abdeckung, kein Laufzeit- oder Gesamt-Rekonstruktionsprozentsatz.
+
+Ein älterer Manifest-Eintrag mit 1.260 Zielen hatte keinen Build-Hash und enthält eine abweichende Build-Adresse für `ReplaceGreatMarshDailyEncounters` (`0x2242c54` statt aktuell `0x2242c14`). Er ist als ungepinnter Altstand markiert. Der aktuelle Prüfauszug samt SHA-256 liegt unter `.toolchain/tmp/encounter-callgraph-current-build-6d42e4f7.json`. ROM-Code blieb unverändert.
+
+
+## ARM9-Patchinventar am aktuellen Build verifiziert (2026-12-16)
+
+`verify_arm9_changed_data.py` lief erneut mit der aktuellen Build-ROM `6d42e4f7c67bbefc4b364e22d0142fe16113211c` und der Renegade-Referenz. Alle **94/94 bekannten ARM9-Patchgruppen** sind zugeordnet, ohne offene Gruppe. Sechs Datenbereiche mit zusammen **15.078 Byte** stimmen exakt. Der Audit bestätigt 65.536 Shiny-XOR-Fälle, den OTID-Wiederholgrenzwert 8 und 41/41 Aufrufpaare der Pokémon-Erzeugung.
+
+Das pinnt die bekannten Patchgruppen an den aktuellen ROM-Hash; es beweist keine Gleichheit aller ARM9-Routinen oder Overlays. Bericht `.toolchain/tmp/arm9-changed-current-build-6d42e4f7.json` (SHA-256 `880ae5768fd670c4c7177c480f7e843765c21da1ba9fc429c3aca744c2704d64`). ROM-Code blieb unverändert.
+
+
+## Move-Damage-Aufrufgraph bis zu den Blättern geprüft (2026-12-16)
+
+Die aktuelle Prüfung vergleicht die 3.128-Byte-Schadensroutine, ihre Tabellen und **26/26 erfasste Helferkörper (100 % dieses Aufrufgraphen)**. Nach den bisherigen 12 direkten, 9 verschachtelten und 3 tieferen Helfern wurden auch `LoadMoveEntry` und `MoveTable_Get` zugeordnet. Beide besitzen in Build und Referenz keine weiteren Aufrufe. Insgesamt sind 4.576 Helferbytes, 122 Tabellenbytes und 28 Zielzuordnungen erfasst.
+
+Der Prüfer lief gegen Build `6d42e4f7c67bbefc4b364e22d0142fe16113211c` und Referenz `d4ee068b7e0a19a848436369f145e3154afe13ca`. Bericht: `.toolchain/tmp/move-damage-current-build-6d42e4f7.json` (SHA-256 `4096ea6b2e29d881b36f76274131c879901fbc73003f1d971085558d2c81aaef). Das belegt den untersuchten Codepfad und seine Tabellen, nicht alle Kampfregeln oder Emulator-Kampfergebnisse. Die ROM blieb unverändert.
+
+
+## Abgrenzung unveränderter Kampf-Helfer (2026-12-16)
+
+Im ausgewählten Kampf-Aufrufgraphen bleiben nach 37 Hauptroutinen, 32 direkten externen Helfern und 22 verschachtelten Helfern 62 Zielpaare. **62/62 Restziele (100 %)** stimmen byteweise mit der sauberen Platinum-ROM an den Referenz-Offsets überein. Somit ist für diese Ziele keine Renegade-spezifische Änderung vorhanden. `_u32_div_f` ist im ELF ohne Größe; verglichen wurden die 8 Byte bis zum nächsten Symbol.
+
+Das beweist keine Gleichheit des aus der Decompilation gebauten Codes an allen 62 Stellen. 22 Build-Referenz-Körper unterscheiden sich nach Aufrufnormalisierung; ihre Verhaltensgleichheit ist nicht festgestellt. Laufzeit-Kampfergebnisse wurden nicht geprüft. Bericht `.toolchain/tmp/battle-routine-inventory-corrected.json` (SHA-256 `0cc495d6c0bf970b6d402faa81d36438d04f2c155f1a60da0373e22806efa036`), Build `6d42e4f7c67bbefc4b364e22d0142fe16113211c`, Clean-ROM `ce81046eda7d232513069519cb2085349896dec7`, Renegade `d4ee068b7e0a19a848436369f145e3154afe13ca`.
+
+Die beiden Helfer im Kampf-Overlay werden nun ausdrücklich aus Overlay 16 gelesen. DS-Overlays teilen sich Ladeadressen. Die frühere Auswahl konnte deshalb `BattleIO_EnqueueVal` aus Overlay 9 lesen. Der korrigierte Vergleich ergibt 27 bytegleiche, 13 nach Aufrufnormalisierung gleiche und 22 weiterhin unterschiedliche Körper. Die Zielbytes aller 62 Helfer stimmen mit der sauberen ROM überein.
+
+
+## Kritischer-Treffer-Pfad am aktuellen Build (2026-12-16)
+
+Der aktuelle Build wurde gegen die Renegade-Referenz geprüft. **268/268 Instruktionsbytes** der 272-Byte-Routine stimmen nach Normalisierung der Aufrufadressen überein; die 5-Werte-Tabelle für kritische Treffer stimmt exakt. Der Prüfer umfasst fünf direkte Overlay-Helfer mit sieben Aufrufstellen, 1.008 Byte Division und vier Item-Helfer samt 3.744 Byte Item-Archiv-ID-Tabelle. Laufzeit-Ausgänge kritischer Treffer wurden nicht geprüft.
+
+Bericht `.toolchain/tmp/critical-hit-current-build-6d42e4f7.json` (SHA-256 `312ed982641d6702309663a3dedf87bd896dba1c849944bcd603e3d84f95df15`), Build `6d42e4f7c67bbefc4b364e22d0142fe16113211c`, Referenz `d4ee068b7e0a19a848436369f145e3154afe13ca`. ROM-Code blieb unverändert.
+
+
+## Cynthia-Kampfprobe am aktuellen Build (2026-12-16)
+
+Build `6d42e4f7c67bbefc4b364369f145e3154afe13ca` und Renegade-Referenz `d4ee068b7e0a19a848436369f145e3154afe13ca` liefen in melonDS DS 1.4.0 jeweils 60.000 Frames mit demselben vorbereiteten Spielstand und denselben Eingaben. Beide Kämpfe wählten Dazzling Gleam. Im Build wurde Roserade als „not very effective“ angezeigt; bis Frame 60.000 war der Build-Kampf beendet, während die Referenz gerade Garchomp eingewechselt hatte. **0/14** Screenshot-Messpunkte waren bytegleich, und die Kampfverläufe liefen auseinander. Damit ist der Fairy-Multiplikator gegen Garchomp in diesem Versuch weder bestätigt noch widerlegt. Beide Ausgabespielstände blieben unverändert.
+
+Der reproduzierbare Eingabeablauf liegt unter `.toolchain/tmp/fairy-cynthia-extended.json` (SHA-256 `92f4e0a4510c8e66dd361aaf550cf27ccb583b25c8eb5bad1530913da55be562`). `BattleMoveControl` tippt den Fight-Befehl jetzt mittig auf die Schaltfläche; **4/4 gezielte Werkzeugtests** bestanden. Das ist eine Korrektur der Teststeuerung, keine Änderung an der Spiel-ROM. Laufprotokolle und Hashes stehen unter `current_validation.fairy_cynthia_attack_attempt_current_build` im JSON-Manifest.
+
+
+## Fairy-Typberechnung am aktuellen Build exakt abgeglichen (2026-12-16)
+
+Der gezielte Overlay-Audit wurde gegen den aktuellen Build `6d42e4f7c67bbefc4b364e22d0142fe16113211c`, die saubere ROM und Renegade Platinum v1.3.0 ausgeführt. Er bestätigt die Fairy-Palette (32 Byte), die Typentabelle **990/990 Byte**, **10/10 Zeigerstellen**, die Multiplikatorroutine **76/76 Byte nach Aufrufnormalisierung**, die Division (**1.008 Byte**), die Chart-Anwendung (**812 Byte**) und **9/9 Helferroutinen** (1.950 Byte; 21 Aufrufstellen). Damit sind **100 % des identifizierten Fairy-Typberechnungspfads** im statischen Build-gegen-Referenz-Abgleich abgedeckt.
+
+Das belegt den geprüften Code- und Tabellenpfad, aber keine separaten Laufzeit-Schadenswerte gegen jede Pokémon-Kombination. Die vorangegangene Cynthia-Kampfprobe bleibt wegen divergierender Timelines unentschieden. Prüfergebnis: `.toolchain/tmp/overlay-patch-current-build-6d42e4f7.json` (SHA-256 `cfac7c509306bf134e7a5c697f287d07e7d14b581bc92a6863629138907d0533`). Keine Spiel-ROM-Datei geändert.
 
 
 ## Verfügbarkeit über Entwicklungswege geprüft

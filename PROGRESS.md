@@ -3389,6 +3389,60 @@ Der native Gehorsamspfad enthält wieder die Vorprüfungen und die ursprünglich
 Der neue Build hat SHA-1 `af818ac30738fb12f685803999caa43be66b97db`. Die vollständige Laufzeit wurde für diesen Build nicht erneut geprüft. Die 100 % gelten für die normalisierte Gehorsamsroutine. Eine Gesamtquote von 99 % ist weiterhin nicht belegt.
 
 
+## Route-202-Replay mit aktuellem Build (2026-12-16)
+
+Build `6d42e4f7c67bbefc4b364e22d0142fe16113211c` und Referenz `d4ee068b7e0a19a848436369f145e3154afe13ca` wurden in melonDS DS 1.4.0 mit derselben gespeicherten Emulatorlage, denselben Eingaben, fester Emulatorzeit und deaktiviertem Thread-Renderer jeweils 18.000 Frames ausgeführt. **2/10 Vollbilder** stimmen exakt überein (Frames 6000 und 7000); ab Frame 8000 unterscheiden sich die Feldaufnahmen. Ein wilder Kampf erschien in diesem Replay nicht. Die Herkunft des Zustands ist unbekannt, und seine ROM-übergreifende Portabilität ist nicht verifiziert; daher ist die Abweichung kein sicherer Beleg für abweichendes Spielverhalten.
+
+Ein archivierter Lauf vom 2026-12-15 zeigt zwar denselben Burmy-Level-7-Kampf in Build und Referenz an Frame 15.000 und 8/8 gleiche spätere Vollbilder. Da dessen Protokoll weder ROM-Hash noch geladenen Emulatorzustand erfasst, ließ sich dieser Encounter mit den erhaltenen Kandidaten-Eingaben und -Zuständen nicht reproduzieren. Die frühere Zufallsbegegnungsabweichung bleibt offen. Der ROM-Code wurde nicht geändert. Ergebnisse und offene Einschränkungen stehen unter `latest_route202_wild_encounter_runtime_sample` und `latest_route202_current_rom_replay` im JSON-Manifest.
+
+
+## Encounter-Aufrufgraph an den aktuellen Build gebunden (2026-12-16)
+
+Den transitiven Prüfer erneut direkt auf Build `6d42e4f7c67bbefc4b364e22d0142fe16113211c` und die Renegade-Referenz angewandt. Aktuell: **554/643 ARM9-Ziele (86,16 %)** zugeordnet, 89 offen, keine Konflikte. Fünf Overlay-6-Ziele sind separat geprüft. Der maschinenlesbare Prüfauszug samt SHA-256 liegt unter `.toolchain/tmp/encounter-callgraph-current-build-6d42e4f7.json`.
+
+Der frühere Manifest-Eintrag mit 1.260 Zielen war nicht an einen Build-Hash gebunden und enthält alte Build-Adressen; er wurde als ungepinnter Altstand gekennzeichnet. Die 86,16 % gelten nur für diesen Aufrufgraphen. Der ROM-Code blieb unverändert.
+
+
+## ARM9-Patchinventar am aktuellen Build (2026-12-16)
+
+`verify_arm9_changed_data.py` lief mit Build `6d42e4f7c67bbefc4b364e22d0142fe16113211c` und Renegade-Referenz `d4ee068b7e0a19a848436369f145e3154afe13ca`. Alle **94/94 bekannten ARM9-Patchgruppen** sind zugeordnet; 0 bleiben offen. Sechs Datenbereiche mit **15.078 Byte** stimmen exakt. Zusätzlich bestätigt der Audit 65.536 Shiny-XOR-Fälle, OTID-Grenzwert 8 und 41/41 Pokémon-Erzeugungs-Aufrufpaare.
+
+Das pinnt diese bekannten ARM9-Änderungen an den aktuellen Build, nicht die gesamte ARM9- oder Overlay-Semantik. Vollständiger Bericht und Hash: `.toolchain/tmp/arm9-changed-current-build-6d42e4f7.json`, SHA-256 `880ae5768fd670c4c7177c480f7e843765c21da1ba9fc429c3aca744c2704d64`. ROM-Code blieb unverändert.
+
+
+## Schadensberechnung: Aufrufgraph bis zu den Blättern geprüft (2026-12-16)
+
+Der Prüfer folgt jetzt auch den beiden Unteraufrufen von `MoveTable_LoadParam` (`LoadMoveEntry` und `MoveTable_Get`) und verlangt, dass beide ROMs dieselben Aufrufstellen besitzen. Beide Routinen sind danach Blätter ohne weitere Aufrufe. Damit stimmen **26/26 erfasste Helferkörper (100 % dieses Aufrufgraphen)** nach Instruktionsvergleich überein: 12 direkte, 9 zweite Ebene, 3 dritte Ebene und 2 vierte Ebene; zusammen 4.576 Helferbytes. Die 3.128 Byte der Schadensroutine, 122 Byte Tabellen und 28 Zielzuordnungen sind ebenfalls geprüft.
+
+Der aktuelle Prüflauf ist an Build `6d42e4f7c67bbefc4b364e22d0142fe16113211c` und Ziel `d4ee068b7e0a19a848436369f145e3154afe13ca` gebunden. Bericht `.toolchain/tmp/move-damage-current-build-6d42e4f7.json`, SHA-256 `4096ea6b2e29d881b36f76274131c879901fbc73003f1d971085558d2c81aaef. Runtime-Kampfergebnisse wurden damit nicht geprüft; eine Gesamtquote der Rekonstruktion ist nicht ableitbar. ROM-Code blieb unverändert.
+
+
+## Kampf-Aufrufgraph gegen sauberes Platinum abgegrenzt (2026-12-16)
+
+Der ausgewählte Kampf-Audit umfasst 37 Routinen, 32 direkte externe Helfer und 22 verschachtelte Helfer. Die nächste Ebene enthält 62 weitere Zielpaare. **62/62 (100 % dieses Restbestands)** sind an den jeweiligen Ziel-Offsets bytegleich zur sauberen Platinum-ROM; darunter ist `_u32_div_f`, dessen Größe im ELF fehlt und für diesen Nachweis bis zum nächsten Symbol auf 8 Byte begrenzt wurde. Damit ist in diesem Restbestand kein weiterer Renegade-spezifischer Patch nachgewiesen.
+
+Das bedeutet nicht, dass die gebauten Helfer an diesen Stellen semantisch gleich sind: 22 der 62 Build-Referenz-Funktionskörper weichen nach Aufrufnormalisierung ab und brauchen gegebenenfalls noch einen funktionsbezogenen Vergleich. 27 sind bytegleich und 13 stimmen nach Aufrufnormalisierung überein. 17 der 22 Rohabweichungen hängen am Fehlerbildschirm; die übrigen stammen aus NARC-/Dateisystem- und Pokémon-Datenhelfern. Der SHA-gepinnte Bericht liegt unter `.toolchain/tmp/battle-routine-inventory-corrected.json` (SHA-256 `0cc495d6c0bf970b6d402faa81d36438d04f2c155f1a60da0373e22806efa036`). Build `6d42e4f7c67bbefc4b364e22d0142fe16113211c`, Clean-ROM `ce81046eda7d232513069519cb2085349896dec7`, Referenz `d4ee068b7e0a19a848436369f145e3154afe13ca`. Kein ROM-Code geändert; keine Emulator-Kampfergebnisse geprüft.
+
+Die beiden Helfer im Kampf-Overlay werden nun ausdrücklich aus Overlay 16 gelesen. DS-Overlays teilen sich Ladeadressen. Die frühere Auswahl konnte deshalb `BattleIO_EnqueueVal` aus Overlay 9 lesen. Der korrigierte Vergleich ergibt 27 bytegleiche, 13 nach Aufrufnormalisierung gleiche und 22 weiterhin unterschiedliche Körper. Die Zielbytes aller 62 Helfer stimmen mit der sauberen ROM überein.
+
+
+## Kritischer-Treffer-Pfad am aktuellen Build geprüft (2026-12-16)
+
+Der aktuelle Build stimmt in der 272-Byte-Routine nach Aufrufnormalisierung mit der Referenz überein; **268/268 Instruktionsbytes (100 % dieses Routinenvergleichs)** und die **5/5 kritischen Ratenwerte** wurden geprüft. Der Audit umfasst zusätzlich fünf direkte Overlay-Helfer, sieben Aufrufstellen, die 1.008-Byte-Divisionsroutine sowie vier Item-Helfer und die 3.744-Byte-Item-Archiv-ID-Tabelle.
+
+Build `6d42e4f7c67bbefc4b364e22d0142fe16113211c`, Referenz `d4ee068b7e0a19a848436369f145e3154afe13ca`. Bericht `.toolchain/tmp/critical-hit-current-build-6d42e4f7.json` (SHA-256 `312ed982641d6702309663a3dedf87bd896dba1c849944bcd603e3d84f95df15`). Keine Emulatorprüfung kritischer Treffer; ROM-Code blieb unverändert.
+
+
+## Aktuelle Cynthia-Kampfprobe (2026-12-16)
+
+Die Fight-Touch-Steuerung wurde auf die Mitte der Schaltfläche korrigiert; **4/4 gezielte Steuerungstests (100 % dieses Werkzeugs)** bestehen. Das 60.000-Frame-Replay zeigt Dazzling Gleam in Build und Referenz, aber die Kampf-Timelines divergieren; **0/14** Screenshots stimmen überein. Daher kein neuer Nachweis für den Fairy-Multiplikator gegen Garchomp. Keine Spiel-ROM-Datei geändert. Eine globale Prozentangabe ist aus dieser Probe nicht ableitbar. Siehe `current_validation.fairy_cynthia_attack_attempt_current_build` im Manifest.
+
+
+## Fairy-Typberechnung am aktuellen Build (2026-12-16)
+
+Der direkte Overlay-Abgleich bestätigt **990/990 Typentabellenbytes**, **10/10 Zeigerstellen**, die Multiplikatorroutine (**76 Byte nach Aufrufnormalisierung**), 1.008 Byte Division, die 812-Byte-Tabellenanwendung und **9/9 Helferroutinen**. Das sind **100 % des identifizierten Fairy-Typberechnungspfads** im statischen Build-Referenz-Vergleich; das ist keine globale Fertigstellungsquote und ersetzt keine Laufzeitmessungen. Bericht und SHA-256 sind im Manifest unter `fairy_type_multiplier_current_build` gepinnt. Keine ROM-Datei geändert.
+
+
 ## Verfügbarkeit über Entwicklungswege geprüft
 
 Der Verfügbarkeitsprüfer verfolgt Fang- und Geschenkbefehle ab lokalen Skripteinstiegen. Unbenutzte Abschnitte zählen dadurch nicht mehr als Quelle. Der Kartenbericht verfolgt die ausgewählten Abhängigkeiten bis zu einer Karten- oder Fossilquelle und prüft Entwicklungskanten gegen die nativen Daten. Für **493/493 Arten (100 % der Kandidatenketten)** wurde eine solche Quelle gefunden. 121 Kanten führen über Entwicklungen, eine über die Zucht von Phione. Die ausgewählten Artenzuordnungen blieben beim erneuten Lauf unverändert.

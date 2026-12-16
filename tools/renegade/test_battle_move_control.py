@@ -43,7 +43,8 @@ class FightCommandTests(unittest.TestCase):
         with patch("battle_move_control.menu_selection", return_value="BAG"):
             active, touch = control.update(None)
             self.assertTrue(active)
-            self.assertIsNotNone(touch)
+            self.assertEqual(touch, (int(-32767 + 65534 * 64 / 256),
+                                     int(-32767 + 65534 * (192 + 60) / 384)))
         self.assertEqual(control.update(None), (False, None))
         self.assertEqual(control.update(panel()), (True, move_touch(2)))
 

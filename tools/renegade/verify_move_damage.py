@@ -151,6 +151,7 @@ def verify(build_path, reference_path, elf, nm):
     if len(nested_helpers) != len(helper_calls):
         raise ValueError("Unaccounted nested damage helper")
     deeper_helpers = []
+    final_calls = {}
     for name in ("MoveTable_LoadParam", "ItemPartyParam_Get", "BattlerData_GetBattlerType"):
         start, length = syms[name]
         ref = deeper_calls[start]
@@ -161,11 +162,39 @@ def verify(build_path, reference_path, elf, nm):
             native, original = build_arm9[x:x + length], target_arm9[y:y + length]
         else:
             native, original = read(build, start, length), read(target, ref, length)
+        native_calls = list(thumb_call_targets(native, start))
+        target_calls = list(thumb_call_targets(original, ref))
+        if [pos for pos, _ in native_calls] != [pos for pos, _ in target_calls]:
+            raise ValueError("Deeper helper call sites differ: " + name)
+        for (pos, destination), (_, target_destination) in zip(native_calls, target_calls):
+            if destination in final_calls and final_calls[destination] != target_destination:
+                raise ValueError("Inconsistent final helper target: " + name)
+            final_calls[destination] = target_destination
         if normalize_thumb_calls(native) != normalize_thumb_calls(original):
             raise ValueError("Deeper helper instructions differ: " + name)
-        deeper_helpers.append({"name": name, "bytes": length})
+        deeper_helpers.append({"name": name, "bytes": length, "call_sites": len(native_calls)})
     if len(deeper_helpers) != len(deeper_calls):
         raise ValueError("Unaccounted deeper damage helper")
+    final_helpers = []
+    for name in ("LoadMoveEntry", "MoveTable_Get"):
+        start, length = syms[name]
+        ref = final_calls[start]
+        if build_base <= start < build_base + len(build_arm9):
+            x, y = start - build_base, ref - target_base
+            if y < 0 or y + length > len(target_arm9):
+                raise ValueError("Final ARM9 helper outside image: " + name)
+            native, original = build_arm9[x:x + length], target_arm9[y:y + length]
+        else:
+            native, original = read(build, start, length), read(target, ref, length)
+        native_calls = list(thumb_call_targets(native, start))
+        target_calls = list(thumb_call_targets(original, ref))
+        if native_calls or target_calls:
+            raise ValueError("Unmapped call below final damage helper graph: " + name)
+        if normalize_thumb_calls(native) != normalize_thumb_calls(original):
+            raise ValueError("Final helper instructions differ: " + name)
+        final_helpers.append({"name": name, "bytes": length, "call_sites": 0})
+    if len(final_helpers) != len(final_calls):
+        raise ValueError("Unaccounted final damage helper")
     related = []
     for name, overlay, offset in (("BattleScript_CalcMoveDamage", 16, 0x6234),
                                   ("TrainerAI_CalcDamage", 13, 0x3264)):
@@ -189,9 +218,10 @@ def verify(build_path, reference_path, elf, nm):
             "direct_helpers": direct_helpers,
             "nested_helpers": nested_helpers,
             "deeper_helpers": deeper_helpers,
+            "final_helpers": final_helpers,
             "shared_target_pairs": len(pairs),
             "scope": "Damage routine, three levels of helper bodies, table payloads and shared call-site mapping. "
-                     "Further helper targets and runtime are not verified."}
+                     "The inspected helper graph is closed; runtime battle outcomes are not verified."}
 
 
 def main():

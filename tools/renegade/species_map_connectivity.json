@@ -1,6 +1,7 @@
 {
   "scope": "One selected acquisition candidate per species. Map paths ignore tile collision, story flags, item access, script conditions and encounter selection.",
   "species_count": 493,
+  "rooted_candidate_chains": 493,
   "status_counts": {
     "map path candidate": 364,
     "conditional source": 7,
@@ -52,7 +53,17 @@
       "requires": "SPECIES_LAIRON",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/lairon/data.json"
+      "source": "res/pokemon/lairon/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          40
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_LAIRON",
+        "SPECIES_AGGRON"
+      ]
     },
     "SPECIES_AIPOM": {
       "status": "map path candidate",
@@ -67,7 +78,20 @@
       "requires": "SPECIES_KADABRA",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/kadabra/data.json"
+      "source": "res/pokemon/kadabra/data.json",
+      "evolution_methods": [
+        [
+          "EVO_TRADE"
+        ],
+        [
+          "EVO_LEVEL",
+          36
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_KADABRA",
+        "SPECIES_ALAKAZAM"
+      ]
     },
     "SPECIES_ALTARIA": {
       "status": "map path candidate",
@@ -82,14 +106,34 @@
       "requires": "SPECIES_AIPOM",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/aipom/data.json"
+      "source": "res/pokemon/aipom/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_KNOW_MOVE",
+          "MOVE_DOUBLE_HIT"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_AIPOM",
+        "SPECIES_AMBIPOM"
+      ]
     },
     "SPECIES_AMPHAROS": {
       "status": "conditional dependency",
       "requires": "SPECIES_FLAAFFY",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/flaaffy/data.json"
+      "source": "res/pokemon/flaaffy/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          30
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_FLAAFFY",
+        "SPECIES_AMPHAROS"
+      ]
     },
     "SPECIES_ANORITH": {
       "status": "conditional source",
@@ -120,7 +164,17 @@
       "requires": "SPECIES_GROWLITHE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/growlithe/data.json"
+      "source": "res/pokemon/growlithe/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_FIRE_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_GROWLITHE",
+        "SPECIES_ARCANINE"
+      ]
     },
     "SPECIES_ARCEUS": {
       "status": "map path candidate",
@@ -143,7 +197,17 @@
       "requires": "SPECIES_ANORITH",
       "parent_status": "conditional source",
       "method": "evolution",
-      "source": "res/pokemon/anorith/data.json"
+      "source": "res/pokemon/anorith/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          30
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_ANORITH",
+        "SPECIES_ARMALDO"
+      ]
     },
     "SPECIES_ARON": {
       "status": "map path candidate",
@@ -222,14 +286,34 @@
       "requires": "SPECIES_SHIELDON",
       "parent_status": "conditional source",
       "method": "evolution",
-      "source": "res/pokemon/shieldon/data.json"
+      "source": "res/pokemon/shieldon/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          30
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_SHIELDON",
+        "SPECIES_BASTIODON"
+      ]
     },
     "SPECIES_BAYLEEF": {
       "status": "conditional dependency",
       "requires": "SPECIES_CHIKORITA",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/chikorita/data.json"
+      "source": "res/pokemon/chikorita/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          16
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_CHIKORITA",
+        "SPECIES_BAYLEEF"
+      ]
     },
     "SPECIES_BEAUTIFLY": {
       "status": "map path candidate",
@@ -260,7 +344,17 @@
       "requires": "SPECIES_GLOOM",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/gloom/data.json"
+      "source": "res/pokemon/gloom/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_SUN_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_GLOOM",
+        "SPECIES_BELLOSSOM"
+      ]
     },
     "SPECIES_BELLSPROUT": {
       "status": "map path candidate",
@@ -291,21 +385,52 @@
       "requires": "SPECIES_WARTORTLE",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/wartortle/data.json"
+      "source": "res/pokemon/wartortle/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          36
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_SQUIRTLE",
+        "SPECIES_WARTORTLE",
+        "SPECIES_BLASTOISE"
+      ]
     },
     "SPECIES_BLAZIKEN": {
       "status": "conditional dependency",
       "requires": "SPECIES_COMBUSKEN",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/combusken/data.json"
+      "source": "res/pokemon/combusken/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          36
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_TORCHIC",
+        "SPECIES_COMBUSKEN",
+        "SPECIES_BLAZIKEN"
+      ]
     },
     "SPECIES_BLISSEY": {
       "status": "conditional dependency",
       "requires": "SPECIES_CHANSEY",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/chansey/data.json"
+      "source": "res/pokemon/chansey/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_HAPPINESS"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_CHANSEY",
+        "SPECIES_BLISSEY"
+      ]
     },
     "SPECIES_BONSLY": {
       "status": "map path candidate",
@@ -384,7 +509,18 @@
       "requires": "SPECIES_METAPOD",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/metapod/data.json"
+      "source": "res/pokemon/metapod/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          10
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_CATERPIE",
+        "SPECIES_METAPOD",
+        "SPECIES_BUTTERFREE"
+      ]
     },
     "SPECIES_CACNEA": {
       "status": "map path candidate",
@@ -431,7 +567,17 @@
       "requires": "SPECIES_WURMPLE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/wurmple/data.json"
+      "source": "res/pokemon/wurmple/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_PID_HIGH",
+          7
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_WURMPLE",
+        "SPECIES_CASCOON"
+      ]
     },
     "SPECIES_CASTFORM": {
       "status": "map path candidate",
@@ -470,7 +616,18 @@
       "requires": "SPECIES_CHARMELEON",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/charmeleon/data.json"
+      "source": "res/pokemon/charmeleon/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          36
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_CHARMANDER",
+        "SPECIES_CHARMELEON",
+        "SPECIES_CHARIZARD"
+      ]
     },
     "SPECIES_CHARMANDER": {
       "status": "map path candidate",
@@ -485,7 +642,17 @@
       "requires": "SPECIES_CHARMANDER",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/charmander/data.json"
+      "source": "res/pokemon/charmander/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          16
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_CHARMANDER",
+        "SPECIES_CHARMELEON"
+      ]
     },
     "SPECIES_CHATOT": {
       "status": "map path candidate",
@@ -500,7 +667,17 @@
       "requires": "SPECIES_CHERUBI",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/cherubi/data.json"
+      "source": "res/pokemon/cherubi/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          25
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_CHERUBI",
+        "SPECIES_CHERRIM"
+      ]
     },
     "SPECIES_CHERUBI": {
       "status": "map path candidate",
@@ -611,7 +788,17 @@
       "requires": "SPECIES_TORCHIC",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/torchic/data.json"
+      "source": "res/pokemon/torchic/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          16
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_TORCHIC",
+        "SPECIES_COMBUSKEN"
+      ]
     },
     "SPECIES_CORPHISH": {
       "status": "map path candidate",
@@ -634,7 +821,17 @@
       "requires": "SPECIES_LILEEP",
       "parent_status": "conditional source",
       "method": "evolution",
-      "source": "res/pokemon/lileep/data.json"
+      "source": "res/pokemon/lileep/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          30
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_LILEEP",
+        "SPECIES_CRADILY"
+      ]
     },
     "SPECIES_CRANIDOS": {
       "status": "conditional source",
@@ -681,14 +878,33 @@
       "requires": "SPECIES_GOLBAT",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/golbat/data.json"
+      "source": "res/pokemon/golbat/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_HAPPINESS"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_GOLBAT",
+        "SPECIES_CROBAT"
+      ]
     },
     "SPECIES_CROCONAW": {
       "status": "conditional dependency",
       "requires": "SPECIES_TOTODILE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/totodile/data.json"
+      "source": "res/pokemon/totodile/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          18
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_TOTODILE",
+        "SPECIES_CROCONAW"
+      ]
     },
     "SPECIES_CUBONE": {
       "status": "map path candidate",
@@ -807,7 +1023,17 @@
       "requires": "SPECIES_DRAGONAIR",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/dragonair/data.json"
+      "source": "res/pokemon/dragonair/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          55
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_DRAGONAIR",
+        "SPECIES_DRAGONITE"
+      ]
     },
     "SPECIES_DRAPION": {
       "status": "map path candidate",
@@ -878,7 +1104,21 @@
       "requires": "SPECIES_DUSCLOPS",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/dusclops/data.json"
+      "source": "res/pokemon/dusclops/data.json",
+      "evolution_methods": [
+        [
+          "EVO_TRADE_WITH_HELD_ITEM",
+          "ITEM_REAPER_CLOTH"
+        ],
+        [
+          "EVO_USE_ITEM",
+          "ITEM_REAPER_CLOTH"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_DUSCLOPS",
+        "SPECIES_DUSKNOIR"
+      ]
     },
     "SPECIES_DUSKULL": {
       "status": "map path candidate",
@@ -925,7 +1165,21 @@
       "requires": "SPECIES_ELECTABUZZ",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/electabuzz/data.json"
+      "source": "res/pokemon/electabuzz/data.json",
+      "evolution_methods": [
+        [
+          "EVO_TRADE_WITH_HELD_ITEM",
+          "ITEM_ELECTIRIZER"
+        ],
+        [
+          "EVO_USE_ITEM",
+          "ITEM_ELECTIRIZER"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_ELECTABUZZ",
+        "SPECIES_ELECTIVIRE"
+      ]
     },
     "SPECIES_ELECTRIKE": {
       "status": "map path candidate",
@@ -956,7 +1210,18 @@
       "requires": "SPECIES_PRINPLUP",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/prinplup/data.json"
+      "source": "res/pokemon/prinplup/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          36
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_PIPLUP",
+        "SPECIES_PRINPLUP",
+        "SPECIES_EMPOLEON"
+      ]
     },
     "SPECIES_ENTEI": {
       "status": "map path candidate",
@@ -971,7 +1236,17 @@
       "requires": "SPECIES_EEVEE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/eevee/data.json"
+      "source": "res/pokemon/eevee/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_SUN_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_EEVEE",
+        "SPECIES_ESPEON"
+      ]
     },
     "SPECIES_EXEGGCUTE": {
       "status": "map path candidate",
@@ -986,14 +1261,34 @@
       "requires": "SPECIES_EXEGGCUTE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/exeggcute/data.json"
+      "source": "res/pokemon/exeggcute/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_LEAF_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_EXEGGCUTE",
+        "SPECIES_EXEGGUTOR"
+      ]
     },
     "SPECIES_EXPLOUD": {
       "status": "conditional dependency",
       "requires": "SPECIES_LOUDRED",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/loudred/data.json"
+      "source": "res/pokemon/loudred/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          40
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_LOUDRED",
+        "SPECIES_EXPLOUD"
+      ]
     },
     "SPECIES_FARFETCHD": {
       "status": "map path candidate",
@@ -1024,7 +1319,18 @@
       "requires": "SPECIES_CROCONAW",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/croconaw/data.json"
+      "source": "res/pokemon/croconaw/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          30
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_TOTODILE",
+        "SPECIES_CROCONAW",
+        "SPECIES_FERALIGATR"
+      ]
     },
     "SPECIES_FINNEON": {
       "status": "map path candidate",
@@ -1047,7 +1353,17 @@
       "requires": "SPECIES_EEVEE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/eevee/data.json"
+      "source": "res/pokemon/eevee/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_FIRE_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_EEVEE",
+        "SPECIES_FLAREON"
+      ]
     },
     "SPECIES_FLOATZEL": {
       "status": "map path candidate",
@@ -1062,7 +1378,17 @@
       "requires": "SPECIES_VIBRAVA",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/vibrava/data.json"
+      "source": "res/pokemon/vibrava/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          45
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_VIBRAVA",
+        "SPECIES_FLYGON"
+      ]
     },
     "SPECIES_FORRETRESS": {
       "status": "map path candidate",
@@ -1085,7 +1411,17 @@
       "requires": "SPECIES_SENTRET",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/sentret/data.json"
+      "source": "res/pokemon/sentret/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          15
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_SENTRET",
+        "SPECIES_FURRET"
+      ]
     },
     "SPECIES_GABITE": {
       "status": "map path candidate",
@@ -1100,21 +1436,51 @@
       "requires": "SPECIES_KIRLIA",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/kirlia/data.json"
+      "source": "res/pokemon/kirlia/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM_MALE",
+          "ITEM_DAWN_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_KIRLIA",
+        "SPECIES_GALLADE"
+      ]
     },
     "SPECIES_GARCHOMP": {
       "status": "conditional dependency",
       "requires": "SPECIES_GABITE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/gabite/data.json"
+      "source": "res/pokemon/gabite/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          48
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_GABITE",
+        "SPECIES_GARCHOMP"
+      ]
     },
     "SPECIES_GARDEVOIR": {
       "status": "conditional dependency",
       "requires": "SPECIES_KIRLIA",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/kirlia/data.json"
+      "source": "res/pokemon/kirlia/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          30
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_KIRLIA",
+        "SPECIES_GARDEVOIR"
+      ]
     },
     "SPECIES_GASTLY": {
       "status": "map path candidate",
@@ -1177,7 +1543,17 @@
       "requires": "SPECIES_EEVEE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/eevee/data.json"
+      "source": "res/pokemon/eevee/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_CONTEST_PASS"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_EEVEE",
+        "SPECIES_GLACEON"
+      ]
     },
     "SPECIES_GLALIE": {
       "status": "map path candidate",
@@ -1208,7 +1584,17 @@
       "requires": "SPECIES_GLIGAR",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/gligar/data.json"
+      "source": "res/pokemon/gligar/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_WITH_HELD_ITEM_NIGHT",
+          "ITEM_RAZOR_FANG"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_GLIGAR",
+        "SPECIES_GLISCOR"
+      ]
     },
     "SPECIES_GLOOM": {
       "status": "map path candidate",
@@ -1247,7 +1633,20 @@
       "requires": "SPECIES_GRAVELER",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/graveler/data.json"
+      "source": "res/pokemon/graveler/data.json",
+      "evolution_methods": [
+        [
+          "EVO_TRADE"
+        ],
+        [
+          "EVO_LEVEL",
+          36
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_GRAVELER",
+        "SPECIES_GOLEM"
+      ]
     },
     "SPECIES_GOREBYSS": {
       "status": "map path candidate",
@@ -1262,7 +1661,17 @@
       "requires": "SPECIES_SNUBBULL",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/snubbull/data.json"
+      "source": "res/pokemon/snubbull/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          23
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_SNUBBULL",
+        "SPECIES_GRANBULL"
+      ]
     },
     "SPECIES_GRAVELER": {
       "status": "map path candidate",
@@ -1285,7 +1694,17 @@
       "requires": "SPECIES_TURTWIG",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/turtwig/data.json"
+      "source": "res/pokemon/turtwig/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          18
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_TURTWIG",
+        "SPECIES_GROTLE"
+      ]
     },
     "SPECIES_GROUDON": {
       "status": "map path candidate",
@@ -1300,7 +1719,17 @@
       "requires": "SPECIES_TREECKO",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/treecko/data.json"
+      "source": "res/pokemon/treecko/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          16
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_TREECKO",
+        "SPECIES_GROVYLE"
+      ]
     },
     "SPECIES_GROWLITHE": {
       "status": "map path candidate",
@@ -1395,28 +1824,68 @@
       "requires": "SPECIES_TYROGUE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/tyrogue/data.json"
+      "source": "res/pokemon/tyrogue/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_ATK_LT_DEF",
+          20
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_TYROGUE",
+        "SPECIES_HITMONCHAN"
+      ]
     },
     "SPECIES_HITMONLEE": {
       "status": "conditional dependency",
       "requires": "SPECIES_TYROGUE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/tyrogue/data.json"
+      "source": "res/pokemon/tyrogue/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_ATK_GT_DEF",
+          20
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_TYROGUE",
+        "SPECIES_HITMONLEE"
+      ]
     },
     "SPECIES_HITMONTOP": {
       "status": "conditional dependency",
       "requires": "SPECIES_TYROGUE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/tyrogue/data.json"
+      "source": "res/pokemon/tyrogue/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_ATK_EQ_DEF",
+          20
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_TYROGUE",
+        "SPECIES_HITMONTOP"
+      ]
     },
     "SPECIES_HONCHKROW": {
       "status": "conditional dependency",
       "requires": "SPECIES_MURKROW",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/murkrow/data.json"
+      "source": "res/pokemon/murkrow/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_DUSK_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_MURKROW",
+        "SPECIES_HONCHKROW"
+      ]
     },
     "SPECIES_HOOTHOOT": {
       "status": "map path candidate",
@@ -1447,7 +1916,17 @@
       "requires": "SPECIES_HOUNDOUR",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/houndour/data.json"
+      "source": "res/pokemon/houndour/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          24
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_HOUNDOUR",
+        "SPECIES_HOUNDOOM"
+      ]
     },
     "SPECIES_HOUNDOUR": {
       "status": "map path candidate",
@@ -1502,14 +1981,35 @@
       "requires": "SPECIES_MONFERNO",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/monferno/data.json"
+      "source": "res/pokemon/monferno/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          36
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_CHIMCHAR",
+        "SPECIES_MONFERNO",
+        "SPECIES_INFERNAPE"
+      ]
     },
     "SPECIES_IVYSAUR": {
       "status": "conditional dependency",
       "requires": "SPECIES_BULBASAUR",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/bulbasaur/data.json"
+      "source": "res/pokemon/bulbasaur/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          16
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_BULBASAUR",
+        "SPECIES_IVYSAUR"
+      ]
     },
     "SPECIES_JIGGLYPUFF": {
       "status": "map path candidate",
@@ -1532,14 +2032,35 @@
       "requires": "SPECIES_EEVEE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/eevee/data.json"
+      "source": "res/pokemon/eevee/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_THUNDERSTONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_EEVEE",
+        "SPECIES_JOLTEON"
+      ]
     },
     "SPECIES_JUMPLUFF": {
       "status": "conditional dependency",
       "requires": "SPECIES_SKIPLOOM",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/skiploom/data.json"
+      "source": "res/pokemon/skiploom/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          27
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_HOPPIP",
+        "SPECIES_SKIPLOOM",
+        "SPECIES_JUMPLUFF"
+      ]
     },
     "SPECIES_JYNX": {
       "status": "map path candidate",
@@ -1570,7 +2091,17 @@
       "requires": "SPECIES_KABUTO",
       "parent_status": "conditional source",
       "method": "evolution",
-      "source": "res/pokemon/kabuto/data.json"
+      "source": "res/pokemon/kabuto/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          30
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_KABUTO",
+        "SPECIES_KABUTOPS"
+      ]
     },
     "SPECIES_KADABRA": {
       "status": "map path candidate",
@@ -1585,7 +2116,17 @@
       "requires": "SPECIES_WEEDLE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/weedle/data.json"
+      "source": "res/pokemon/weedle/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          7
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_WEEDLE",
+        "SPECIES_KAKUNA"
+      ]
     },
     "SPECIES_KANGASKHAN": {
       "status": "map path candidate",
@@ -1608,7 +2149,21 @@
       "requires": "SPECIES_SEADRA",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/seadra/data.json"
+      "source": "res/pokemon/seadra/data.json",
+      "evolution_methods": [
+        [
+          "EVO_TRADE_WITH_HELD_ITEM",
+          "ITEM_DRAGON_SCALE"
+        ],
+        [
+          "EVO_USE_ITEM",
+          "ITEM_DRAGON_SCALE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_SEADRA",
+        "SPECIES_KINGDRA"
+      ]
     },
     "SPECIES_KINGLER": {
       "status": "map path candidate",
@@ -1719,7 +2274,17 @@
       "requires": "SPECIES_EEVEE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/eevee/data.json"
+      "source": "res/pokemon/eevee/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_LEAF_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_EEVEE",
+        "SPECIES_LEAFEON"
+      ]
     },
     "SPECIES_LEDIAN": {
       "status": "map path candidate",
@@ -1742,7 +2307,17 @@
       "requires": "SPECIES_LICKITUNG",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/lickitung/data.json"
+      "source": "res/pokemon/lickitung/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_KNOW_MOVE",
+          "MOVE_ROLLOUT"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_LICKITUNG",
+        "SPECIES_LICKILICKY"
+      ]
     },
     "SPECIES_LICKITUNG": {
       "status": "map path candidate",
@@ -1789,7 +2364,16 @@
       "requires": "SPECIES_BUNEARY",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/buneary/data.json"
+      "source": "res/pokemon/buneary/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_HAPPINESS"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_BUNEARY",
+        "SPECIES_LOPUNNY"
+      ]
     },
     "SPECIES_LOTAD": {
       "status": "map path candidate",
@@ -1812,14 +2396,33 @@
       "requires": "SPECIES_RIOLU",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/riolu/data.json"
+      "source": "res/pokemon/riolu/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_HAPPINESS"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_RIOLU",
+        "SPECIES_LUCARIO"
+      ]
     },
     "SPECIES_LUDICOLO": {
       "status": "conditional dependency",
       "requires": "SPECIES_LOMBRE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/lombre/data.json"
+      "source": "res/pokemon/lombre/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_WATER_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_LOMBRE",
+        "SPECIES_LUDICOLO"
+      ]
     },
     "SPECIES_LUGIA": {
       "status": "map path candidate",
@@ -1866,14 +2469,37 @@
       "requires": "SPECIES_LUXIO",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/luxio/data.json"
+      "source": "res/pokemon/luxio/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          30
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_LUXIO",
+        "SPECIES_LUXRAY"
+      ]
     },
     "SPECIES_MACHAMP": {
       "status": "conditional dependency",
       "requires": "SPECIES_MACHOKE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/machoke/data.json"
+      "source": "res/pokemon/machoke/data.json",
+      "evolution_methods": [
+        [
+          "EVO_TRADE"
+        ],
+        [
+          "EVO_LEVEL",
+          36
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_MACHOKE",
+        "SPECIES_MACHAMP"
+      ]
     },
     "SPECIES_MACHOKE": {
       "status": "map path candidate",
@@ -1928,7 +2554,21 @@
       "requires": "SPECIES_MAGMAR",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/magmar/data.json"
+      "source": "res/pokemon/magmar/data.json",
+      "evolution_methods": [
+        [
+          "EVO_TRADE_WITH_HELD_ITEM",
+          "ITEM_MAGMARIZER"
+        ],
+        [
+          "EVO_USE_ITEM",
+          "ITEM_MAGMARIZER"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_MAGMAR",
+        "SPECIES_MAGMORTAR"
+      ]
     },
     "SPECIES_MAGNEMITE": {
       "status": "map path candidate",
@@ -1951,7 +2591,16 @@
       "requires": "SPECIES_MAGNETON",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/magneton/data.json"
+      "source": "res/pokemon/magneton/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_MAGNETIC_FIELD"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_MAGNETON",
+        "SPECIES_MAGNEZONE"
+      ]
     },
     "SPECIES_MAKUHITA": {
       "status": "map path candidate",
@@ -1966,7 +2615,17 @@
       "requires": "SPECIES_PILOSWINE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/piloswine/data.json"
+      "source": "res/pokemon/piloswine/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_KNOW_MOVE",
+          "MOVE_ANCIENT_POWER"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_PILOSWINE",
+        "SPECIES_MAMOSWINE"
+      ]
     },
     "SPECIES_MANAPHY": {
       "status": "map path candidate",
@@ -2037,7 +2696,17 @@
       "requires": "SPECIES_MUDKIP",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/mudkip/data.json"
+      "source": "res/pokemon/mudkip/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          16
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_MUDKIP",
+        "SPECIES_MARSHTOMP"
+      ]
     },
     "SPECIES_MASQUERAIN": {
       "status": "map path candidate",
@@ -2076,7 +2745,18 @@
       "requires": "SPECIES_BAYLEEF",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/bayleef/data.json"
+      "source": "res/pokemon/bayleef/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          32
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_CHIKORITA",
+        "SPECIES_BAYLEEF",
+        "SPECIES_MEGANIUM"
+      ]
     },
     "SPECIES_MEOWTH": {
       "status": "map path candidate",
@@ -2099,7 +2779,17 @@
       "requires": "SPECIES_METANG",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/metang/data.json"
+      "source": "res/pokemon/metang/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          45
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_METANG",
+        "SPECIES_METAGROSS"
+      ]
     },
     "SPECIES_METANG": {
       "status": "map path candidate",
@@ -2114,7 +2804,17 @@
       "requires": "SPECIES_CATERPIE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/caterpie/data.json"
+      "source": "res/pokemon/caterpie/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          7
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_CATERPIE",
+        "SPECIES_METAPOD"
+      ]
     },
     "SPECIES_MEW": {
       "status": "map path candidate",
@@ -2145,7 +2845,21 @@
       "requires": "SPECIES_FEEBAS",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/feebas/data.json"
+      "source": "res/pokemon/feebas/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_BEAUTY",
+          170
+        ],
+        [
+          "EVO_USE_ITEM",
+          "ITEM_LOOT_SACK"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_FEEBAS",
+        "SPECIES_MILOTIC"
+      ]
     },
     "SPECIES_MILTANK": {
       "status": "map path candidate",
@@ -2184,7 +2898,17 @@
       "requires": "SPECIES_MISDREAVUS",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/misdreavus/data.json"
+      "source": "res/pokemon/misdreavus/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_DUSK_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_MISDREAVUS",
+        "SPECIES_MISMAGIUS"
+      ]
     },
     "SPECIES_MOLTRES": {
       "status": "map path candidate",
@@ -2199,14 +2923,34 @@
       "requires": "SPECIES_CHIMCHAR",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/chimchar/data.json"
+      "source": "res/pokemon/chimchar/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          14
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_CHIMCHAR",
+        "SPECIES_MONFERNO"
+      ]
     },
     "SPECIES_MOTHIM": {
       "status": "conditional dependency",
       "requires": "SPECIES_BURMY",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/burmy/data.json"
+      "source": "res/pokemon/burmy/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_MALE",
+          20
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_BURMY",
+        "SPECIES_MOTHIM"
+      ]
     },
     "SPECIES_MR_MIME": {
       "status": "map path candidate",
@@ -2261,14 +3005,34 @@
       "requires": "SPECIES_NIDORINO",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/nidorino/data.json"
+      "source": "res/pokemon/nidorino/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_MOON_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_NIDORINO",
+        "SPECIES_NIDOKING"
+      ]
     },
     "SPECIES_NIDOQUEEN": {
       "status": "conditional dependency",
       "requires": "SPECIES_NIDORINA",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/nidorina/data.json"
+      "source": "res/pokemon/nidorina/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_MOON_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_NIDORINA",
+        "SPECIES_NIDOQUEEN"
+      ]
     },
     "SPECIES_NIDORAN_F": {
       "status": "map path candidate",
@@ -2315,14 +3079,34 @@
       "requires": "SPECIES_VULPIX",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/vulpix/data.json"
+      "source": "res/pokemon/vulpix/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_FIRE_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_VULPIX",
+        "SPECIES_NINETALES"
+      ]
     },
     "SPECIES_NINJASK": {
       "status": "conditional dependency",
       "requires": "SPECIES_NINCADA",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/nincada/data.json"
+      "source": "res/pokemon/nincada/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_NINJASK",
+          20
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_NINCADA",
+        "SPECIES_NINJASK"
+      ]
     },
     "SPECIES_NOCTOWL": {
       "status": "map path candidate",
@@ -2393,7 +3177,17 @@
       "requires": "SPECIES_OMANYTE",
       "parent_status": "conditional source",
       "method": "evolution",
-      "source": "res/pokemon/omanyte/data.json"
+      "source": "res/pokemon/omanyte/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          30
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_OMANYTE",
+        "SPECIES_OMASTAR"
+      ]
     },
     "SPECIES_ONIX": {
       "status": "map path candidate",
@@ -2448,7 +3242,17 @@
       "requires": "SPECIES_MEOWTH",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/meowth/data.json"
+      "source": "res/pokemon/meowth/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          28
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_MEOWTH",
+        "SPECIES_PERSIAN"
+      ]
     },
     "SPECIES_PHANPY": {
       "status": "map path candidate",
@@ -2463,7 +3267,11 @@
       "requires": "SPECIES_MANAPHY",
       "parent_status": "map path candidate",
       "method": "breeding",
-      "source": "src/overlay005/daycare.c"
+      "source": "src/overlay005/daycare.c",
+      "dependency_chain": [
+        "SPECIES_MANAPHY",
+        "SPECIES_PHIONE"
+      ]
     },
     "SPECIES_PICHU": {
       "status": "map path candidate",
@@ -2478,7 +3286,17 @@
       "requires": "SPECIES_PIDGEOTTO",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/pidgeotto/data.json"
+      "source": "res/pokemon/pidgeotto/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          36
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_PIDGEOTTO",
+        "SPECIES_PIDGEOT"
+      ]
     },
     "SPECIES_PIDGEOTTO": {
       "status": "map path candidate",
@@ -2549,7 +3367,21 @@
       "requires": "SPECIES_POLIWHIRL",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/poliwhirl/data.json"
+      "source": "res/pokemon/poliwhirl/data.json",
+      "evolution_methods": [
+        [
+          "EVO_TRADE_WITH_HELD_ITEM",
+          "ITEM_KINGS_ROCK"
+        ],
+        [
+          "EVO_USE_ITEM",
+          "ITEM_KINGS_ROCK"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_POLIWHIRL",
+        "SPECIES_POLITOED"
+      ]
     },
     "SPECIES_POLIWAG": {
       "status": "map path candidate",
@@ -2572,7 +3404,17 @@
       "requires": "SPECIES_POLIWHIRL",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/poliwhirl/data.json"
+      "source": "res/pokemon/poliwhirl/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_WATER_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_POLIWHIRL",
+        "SPECIES_POLIWRATH"
+      ]
     },
     "SPECIES_PONYTA": {
       "status": "map path candidate",
@@ -2603,14 +3445,43 @@
       "requires": "SPECIES_PORYGON",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/porygon/data.json"
+      "source": "res/pokemon/porygon/data.json",
+      "evolution_methods": [
+        [
+          "EVO_TRADE_WITH_HELD_ITEM",
+          "ITEM_UPGRADE"
+        ],
+        [
+          "EVO_USE_ITEM",
+          "ITEM_UPGRADE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_PORYGON",
+        "SPECIES_PORYGON2"
+      ]
     },
     "SPECIES_PORYGON_Z": {
       "status": "conditional dependency",
       "requires": "SPECIES_PORYGON2",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/porygon2/data.json"
+      "source": "res/pokemon/porygon2/data.json",
+      "evolution_methods": [
+        [
+          "EVO_TRADE_WITH_HELD_ITEM",
+          "ITEM_DUBIOUS_DISC"
+        ],
+        [
+          "EVO_USE_ITEM",
+          "ITEM_DUBIOUS_DISC"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_PORYGON",
+        "SPECIES_PORYGON2",
+        "SPECIES_PORYGON_Z"
+      ]
     },
     "SPECIES_PRIMEAPE": {
       "status": "map path candidate",
@@ -2625,14 +3496,33 @@
       "requires": "SPECIES_PIPLUP",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/piplup/data.json"
+      "source": "res/pokemon/piplup/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          16
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_PIPLUP",
+        "SPECIES_PRINPLUP"
+      ]
     },
     "SPECIES_PROBOPASS": {
       "status": "conditional dependency",
       "requires": "SPECIES_NOSEPASS",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/nosepass/data.json"
+      "source": "res/pokemon/nosepass/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_MAGNETIC_FIELD"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_NOSEPASS",
+        "SPECIES_PROBOPASS"
+      ]
     },
     "SPECIES_PSYDUCK": {
       "status": "map path candidate",
@@ -2647,7 +3537,17 @@
       "requires": "SPECIES_LARVITAR",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/larvitar/data.json"
+      "source": "res/pokemon/larvitar/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          30
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_LARVITAR",
+        "SPECIES_PUPITAR"
+      ]
     },
     "SPECIES_PURUGLY": {
       "status": "map path candidate",
@@ -2670,7 +3570,17 @@
       "requires": "SPECIES_CYNDAQUIL",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/cyndaquil/data.json"
+      "source": "res/pokemon/cyndaquil/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          14
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_CYNDAQUIL",
+        "SPECIES_QUILAVA"
+      ]
     },
     "SPECIES_QWILFISH": {
       "status": "map path candidate",
@@ -2685,7 +3595,17 @@
       "requires": "SPECIES_PIKACHU",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/pikachu/data.json"
+      "source": "res/pokemon/pikachu/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_THUNDERSTONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_PIKACHU",
+        "SPECIES_RAICHU"
+      ]
     },
     "SPECIES_RAIKOU": {
       "status": "map path candidate",
@@ -2708,7 +3628,17 @@
       "requires": "SPECIES_CRANIDOS",
       "parent_status": "conditional source",
       "method": "evolution",
-      "source": "res/pokemon/cranidos/data.json"
+      "source": "res/pokemon/cranidos/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          30
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_CRANIDOS",
+        "SPECIES_RAMPARDOS"
+      ]
     },
     "SPECIES_RAPIDASH": {
       "status": "map path candidate",
@@ -2811,7 +3741,21 @@
       "requires": "SPECIES_RHYDON",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/rhydon/data.json"
+      "source": "res/pokemon/rhydon/data.json",
+      "evolution_methods": [
+        [
+          "EVO_TRADE_WITH_HELD_ITEM",
+          "ITEM_PROTECTOR"
+        ],
+        [
+          "EVO_USE_ITEM",
+          "ITEM_PROTECTOR"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_RHYDON",
+        "SPECIES_RHYPERIOR"
+      ]
     },
     "SPECIES_RIOLU": {
       "status": "map path candidate",
@@ -2834,7 +3778,17 @@
       "requires": "SPECIES_ROSELIA",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/roselia/data.json"
+      "source": "res/pokemon/roselia/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_SHINY_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_ROSELIA",
+        "SPECIES_ROSERADE"
+      ]
     },
     "SPECIES_ROTOM": {
       "status": "map path candidate",
@@ -2857,7 +3811,17 @@
       "requires": "SPECIES_SHELGON",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/shelgon/data.json"
+      "source": "res/pokemon/shelgon/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          50
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_SHELGON",
+        "SPECIES_SALAMENCE"
+      ]
     },
     "SPECIES_SANDSHREW": {
       "status": "map path candidate",
@@ -2880,14 +3844,39 @@
       "requires": "SPECIES_GROVYLE",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/grovyle/data.json"
+      "source": "res/pokemon/grovyle/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          36
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_TREECKO",
+        "SPECIES_GROVYLE",
+        "SPECIES_SCEPTILE"
+      ]
     },
     "SPECIES_SCIZOR": {
       "status": "conditional dependency",
       "requires": "SPECIES_SCYTHER",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/scyther/data.json"
+      "source": "res/pokemon/scyther/data.json",
+      "evolution_methods": [
+        [
+          "EVO_TRADE_WITH_HELD_ITEM",
+          "ITEM_METAL_COAT"
+        ],
+        [
+          "EVO_USE_ITEM",
+          "ITEM_METAL_COAT"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_SCYTHER",
+        "SPECIES_SCIZOR"
+      ]
     },
     "SPECIES_SCYTHER": {
       "status": "map path candidate",
@@ -2974,7 +3963,17 @@
       "requires": "SPECIES_NINCADA",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/nincada/data.json"
+      "source": "res/pokemon/nincada/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_SHEDINJA",
+          20
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_NINCADA",
+        "SPECIES_SHEDINJA"
+      ]
     },
     "SPECIES_SHELGON": {
       "status": "map path candidate",
@@ -3021,7 +4020,17 @@
       "requires": "SPECIES_NUZLEAF",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/nuzleaf/data.json"
+      "source": "res/pokemon/nuzleaf/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_LEAF_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_NUZLEAF",
+        "SPECIES_SHIFTRY"
+      ]
     },
     "SPECIES_SHINX": {
       "status": "map path candidate",
@@ -3060,7 +4069,17 @@
       "requires": "SPECIES_WURMPLE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/wurmple/data.json"
+      "source": "res/pokemon/wurmple/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_PID_LOW",
+          7
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_WURMPLE",
+        "SPECIES_SILCOON"
+      ]
     },
     "SPECIES_SKARMORY": {
       "status": "map path candidate",
@@ -3075,7 +4094,17 @@
       "requires": "SPECIES_HOPPIP",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/hoppip/data.json"
+      "source": "res/pokemon/hoppip/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          18
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_HOPPIP",
+        "SPECIES_SKIPLOOM"
+      ]
     },
     "SPECIES_SKITTY": {
       "status": "map path candidate",
@@ -3106,7 +4135,18 @@
       "requires": "SPECIES_VIGOROTH",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/vigoroth/data.json"
+      "source": "res/pokemon/vigoroth/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          36
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_SLAKOTH",
+        "SPECIES_VIGOROTH",
+        "SPECIES_SLAKING"
+      ]
     },
     "SPECIES_SLAKOTH": {
       "status": "map path candidate",
@@ -3121,14 +4161,38 @@
       "requires": "SPECIES_SLOWPOKE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/slowpoke/data.json"
+      "source": "res/pokemon/slowpoke/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          33
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_SLOWPOKE",
+        "SPECIES_SLOWBRO"
+      ]
     },
     "SPECIES_SLOWKING": {
       "status": "conditional dependency",
       "requires": "SPECIES_SLOWPOKE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/slowpoke/data.json"
+      "source": "res/pokemon/slowpoke/data.json",
+      "evolution_methods": [
+        [
+          "EVO_TRADE_WITH_HELD_ITEM",
+          "ITEM_KINGS_ROCK"
+        ],
+        [
+          "EVO_USE_ITEM",
+          "ITEM_KINGS_ROCK"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_SLOWPOKE",
+        "SPECIES_SLOWKING"
+      ]
     },
     "SPECIES_SLOWPOKE": {
       "status": "map path candidate",
@@ -3175,7 +4239,16 @@
       "requires": "SPECIES_MUNCHLAX",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/munchlax/data.json"
+      "source": "res/pokemon/munchlax/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_HAPPINESS"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_MUNCHLAX",
+        "SPECIES_SNORLAX"
+      ]
     },
     "SPECIES_SNORUNT": {
       "status": "map path candidate",
@@ -3278,7 +4351,17 @@
       "requires": "SPECIES_STARAVIA",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/staravia/data.json"
+      "source": "res/pokemon/staravia/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          34
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_STARAVIA",
+        "SPECIES_STARAPTOR"
+      ]
     },
     "SPECIES_STARAVIA": {
       "status": "map path candidate",
@@ -3349,7 +4432,17 @@
       "requires": "SPECIES_SUNKERN",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/sunkern/data.json"
+      "source": "res/pokemon/sunkern/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_SUN_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_SUNKERN",
+        "SPECIES_SUNFLORA"
+      ]
     },
     "SPECIES_SUNKERN": {
       "status": "map path candidate",
@@ -3388,7 +4481,18 @@
       "requires": "SPECIES_MARSHTOMP",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/marshtomp/data.json"
+      "source": "res/pokemon/marshtomp/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          36
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_MUDKIP",
+        "SPECIES_MARSHTOMP",
+        "SPECIES_SWAMPERT"
+      ]
     },
     "SPECIES_SWELLOW": {
       "status": "map path candidate",
@@ -3427,7 +4531,17 @@
       "requires": "SPECIES_TANGELA",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/tangela/data.json"
+      "source": "res/pokemon/tangela/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_KNOW_MOVE",
+          "MOVE_ANCIENT_POWER"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_TANGELA",
+        "SPECIES_TANGROWTH"
+      ]
     },
     "SPECIES_TAUROS": {
       "status": "map path candidate",
@@ -3466,7 +4580,17 @@
       "requires": "SPECIES_TOGETIC",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/togetic/data.json"
+      "source": "res/pokemon/togetic/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_SHINY_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_TOGETIC",
+        "SPECIES_TOGEKISS"
+      ]
     },
     "SPECIES_TOGEPI": {
       "status": "map path candidate",
@@ -3505,7 +4629,18 @@
       "requires": "SPECIES_GROTLE",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/grotle/data.json"
+      "source": "res/pokemon/grotle/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          32
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_TURTWIG",
+        "SPECIES_GROTLE",
+        "SPECIES_TORTERRA"
+      ]
     },
     "SPECIES_TOTODILE": {
       "status": "map path candidate",
@@ -3560,14 +4695,36 @@
       "requires": "SPECIES_QUILAVA",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/quilava/data.json"
+      "source": "res/pokemon/quilava/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          36
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_CYNDAQUIL",
+        "SPECIES_QUILAVA",
+        "SPECIES_TYPHLOSION"
+      ]
     },
     "SPECIES_TYRANITAR": {
       "status": "conditional dependency",
       "requires": "SPECIES_PUPITAR",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/pupitar/data.json"
+      "source": "res/pokemon/pupitar/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          55
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_LARVITAR",
+        "SPECIES_PUPITAR",
+        "SPECIES_TYRANITAR"
+      ]
     },
     "SPECIES_TYROGUE": {
       "status": "map path candidate",
@@ -3582,7 +4739,17 @@
       "requires": "SPECIES_EEVEE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/eevee/data.json"
+      "source": "res/pokemon/eevee/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_MOON_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_EEVEE",
+        "SPECIES_UMBREON"
+      ]
     },
     "SPECIES_UNOWN": {
       "status": "map path candidate",
@@ -3613,7 +4780,17 @@
       "requires": "SPECIES_EEVEE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/eevee/data.json"
+      "source": "res/pokemon/eevee/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_WATER_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_EEVEE",
+        "SPECIES_VAPOREON"
+      ]
     },
     "SPECIES_VENOMOTH": {
       "status": "map path candidate",
@@ -3636,14 +4813,35 @@
       "requires": "SPECIES_IVYSAUR",
       "parent_status": "conditional dependency",
       "method": "evolution",
-      "source": "res/pokemon/ivysaur/data.json"
+      "source": "res/pokemon/ivysaur/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          32
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_BULBASAUR",
+        "SPECIES_IVYSAUR",
+        "SPECIES_VENUSAUR"
+      ]
     },
     "SPECIES_VESPIQUEN": {
       "status": "conditional dependency",
       "requires": "SPECIES_COMBEE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/combee/data.json"
+      "source": "res/pokemon/combee/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_FEMALE",
+          21
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_COMBEE",
+        "SPECIES_VESPIQUEN"
+      ]
     },
     "SPECIES_VIBRAVA": {
       "status": "map path candidate",
@@ -3658,21 +4856,51 @@
       "requires": "SPECIES_WEEPINBELL",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/weepinbell/data.json"
+      "source": "res/pokemon/weepinbell/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_LEAF_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_WEEPINBELL",
+        "SPECIES_VICTREEBEL"
+      ]
     },
     "SPECIES_VIGOROTH": {
       "status": "conditional dependency",
       "requires": "SPECIES_SLAKOTH",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/slakoth/data.json"
+      "source": "res/pokemon/slakoth/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          18
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_SLAKOTH",
+        "SPECIES_VIGOROTH"
+      ]
     },
     "SPECIES_VILEPLUME": {
       "status": "conditional dependency",
       "requires": "SPECIES_GLOOM",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/gloom/data.json"
+      "source": "res/pokemon/gloom/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_LEAF_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_GLOOM",
+        "SPECIES_VILEPLUME"
+      ]
     },
     "SPECIES_VOLBEAT": {
       "status": "map path candidate",
@@ -3719,14 +4947,34 @@
       "requires": "SPECIES_SEALEO",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/sealeo/data.json"
+      "source": "res/pokemon/sealeo/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          40
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_SEALEO",
+        "SPECIES_WALREIN"
+      ]
     },
     "SPECIES_WARTORTLE": {
       "status": "conditional dependency",
       "requires": "SPECIES_SQUIRTLE",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/squirtle/data.json"
+      "source": "res/pokemon/squirtle/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL",
+          16
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_SQUIRTLE",
+        "SPECIES_WARTORTLE"
+      ]
     },
     "SPECIES_WEAVILE": {
       "status": "map path candidate",
@@ -3781,7 +5029,17 @@
       "requires": "SPECIES_JIGGLYPUFF",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/jigglypuff/data.json"
+      "source": "res/pokemon/jigglypuff/data.json",
+      "evolution_methods": [
+        [
+          "EVO_USE_ITEM",
+          "ITEM_MOON_STONE"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_JIGGLYPUFF",
+        "SPECIES_WIGGLYTUFF"
+      ]
     },
     "SPECIES_WINGULL": {
       "status": "map path candidate",
@@ -3812,7 +5070,17 @@
       "requires": "SPECIES_BURMY",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/burmy/data.json"
+      "source": "res/pokemon/burmy/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_FEMALE",
+          20
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_BURMY",
+        "SPECIES_WORMADAM"
+      ]
     },
     "SPECIES_WURMPLE": {
       "status": "map path candidate",
@@ -3851,7 +5119,17 @@
       "requires": "SPECIES_YANMA",
       "parent_status": "map path candidate",
       "method": "evolution",
-      "source": "res/pokemon/yanma/data.json"
+      "source": "res/pokemon/yanma/data.json",
+      "evolution_methods": [
+        [
+          "EVO_LEVEL_KNOW_MOVE",
+          "MOVE_ANCIENT_POWER"
+        ]
+      ],
+      "dependency_chain": [
+        "SPECIES_YANMA",
+        "SPECIES_YANMEGA"
+      ]
     },
     "SPECIES_ZANGOOSE": {
       "status": "map path candidate",

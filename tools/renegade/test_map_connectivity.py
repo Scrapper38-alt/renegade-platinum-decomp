@@ -41,10 +41,13 @@ class MapConnectivityTests(unittest.TestCase):
     def test_committed_species_report(self):
         report = json.loads((ROOT / "tools/renegade/species_map_connectivity.json").read_text())
         self.assertEqual(report["species_count"], 493)
+        self.assertEqual(report["rooted_candidate_chains"], 493)
         self.assertEqual(sum(report["status_counts"].values()), 493)
         self.assertEqual(report["species"]["SPECIES_GIRATINA"]["method"], "StartGiratinaOriginBattle")
         for result in report["species"].values():
             self.assertTrue((ROOT / result["source"]).is_file())
+            if result["status"] == "conditional dependency":
+                self.assertEqual(result["dependency_chain"][-2], result["requires"])
 
     @unittest.skipUnless((ROOT / "build-verify-final/res/field/maps/map_matrix.narc").exists(),
                          "requires generated map build")

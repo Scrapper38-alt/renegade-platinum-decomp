@@ -124,9 +124,39 @@ def classify(root, build):
 
     for name in sorted(species):
         resolve(name, set())
+    # Follow the selected dependencies to an actual map or fossil candidate.
+    # Check each edge against the native evolution table before reporting it.
+    def chain(name, visiting):
+        if name in visiting:
+            raise ValueError(f"Acquisition dependency cycle at {name}")
+        result = results[name]
+        if result["status"] != "conditional dependency":
+            return [name] if result["status"] in ("map path candidate", "conditional source") else []
+        parent = result["requires"]
+        if parent not in results:
+            raise ValueError(f"Missing acquisition dependency {parent} for {name}")
+        if result["method"] == "evolution":
+            evolutions = json.loads((root / result["source"]).read_text())["evolutions"]
+            methods = [edge[:-1] for edge in evolutions if edge[-1] == name]
+            if not methods:
+                raise ValueError(f"No native evolution from {parent} to {name}")
+            result["evolution_methods"] = methods
+        elif not (result["method"] == "breeding" and parent == "SPECIES_MANAPHY"
+                  and name == "SPECIES_PHIONE"):
+            raise ValueError(f"Unknown acquisition dependency for {name}")
+        prefix = chain(parent, visiting | {name})
+        return prefix + [name] if prefix else []
+
+    rooted = 0
+    for name in sorted(species):
+        path = chain(name, set())
+        rooted += bool(path)
+        if results[name]["status"] == "conditional dependency":
+            results[name]["dependency_chain"] = path
     return {"scope": "One selected acquisition candidate per species. Map paths ignore tile collision, "
                      "story flags, item access, script conditions and encounter selection.",
-            "species_count": len(species), "status_counts": dict(Counter(
+            "species_count": len(species), "rooted_candidate_chains": rooted,
+            "status_counts": dict(Counter(
                 result["status"] for result in results.values())),
             "species": dict(sorted(results.items()))}
 

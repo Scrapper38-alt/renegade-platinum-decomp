@@ -3323,7 +3323,12 @@
       "conditional_sources": 7,
       "conditional_dependencies": 122,
       "report": "tools/renegade/species_map_connectivity.json",
-      "scope": "Map-level paths and source dependencies only. Tile collision, story flags, item access and event branches remain unverified."
+      "rooted_candidate_chains": 493,
+      "rooted_candidate_percent": 100.0,
+      "dependency_edges_checked": 122,
+      "native_evolution_edges_checked": 121,
+      "script_entry_control_flow_checked": true,
+      "scope": "Selected acquisition chains reach a map or fossil candidate. Local script entries and native evolution edges are checked. Story flags, collision, item access, encounter selection and runtime remain unverified."
     },
     "fossil_revival_runtime": {
       "revived_in_both": 7,

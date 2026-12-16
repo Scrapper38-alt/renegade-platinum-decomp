@@ -28,8 +28,50 @@ def wild_slots(data):
 
 
 def script_acquisitions(text):
-    pattern = r"^\s*(GivePokemon|GiveEgg|StartLegendaryBattle|StartGiratinaOriginBattle|StartWildBattle|StartFatefulEncounter)\s+(SPECIES_\w+)"
-    return re.findall(pattern, text, re.MULTILINE)
+    """Find grants and encounters reachable from local script entries.
+
+    Both sides of conditions are explored. Common scripts and conditions are
+    not evaluated, so the results remain candidates.
+    """
+    entries, labels, instructions = [], {}, []
+    for line in text.splitlines():
+        entry = re.match(r"^\s*ScriptEntry\s+(\w+)", line)
+        if entry:
+            entries.append(entry[1])
+            continue
+        label = re.match(r"^(\w+):", line)
+        if label:
+            labels[label[1]] = len(instructions)
+            continue
+        command = re.match(r"^\s+([A-Za-z]\w*)(?:\s+(.*?))?\s*$", line)
+        if command and command[1] != "ScriptEntryEnd":
+            instructions.append((command[1], command[2] or ""))
+
+    pending = [labels[entry] for entry in entries if entry in labels]
+    visited = set()
+    acquisitions = {"GivePokemon", "GiveEgg", "StartLegendaryBattle",
+                    "StartGiratinaOriginBattle", "StartWildBattle", "StartFatefulEncounter"}
+    while pending:
+        pc = pending.pop()
+        if pc in visited or pc >= len(instructions):
+            continue
+        visited.add(pc)
+        op, args = instructions[pc]
+        if op in ("End", "Return", "EndMovement"):
+            continue
+        target = args.rsplit(",", 1)[-1].strip()
+        if op.startswith(("GoTo", "Call")) and target in labels:
+            pending.append(labels[target])
+        if op != "GoTo":
+            pending.append(pc + 1)
+
+    result = []
+    for pc in sorted(visited):
+        op, args = instructions[pc]
+        species = re.match(r"(SPECIES_\w+)(?:\s*,|\s*$)", args)
+        if op in acquisitions and species:
+            result.append((op, species[1]))
+    return result
 
 
 def acquisition_paths(root):

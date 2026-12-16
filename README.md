@@ -69,3 +69,7 @@ Für US Rev 0 stellt `-Drenegade_archive_headers=true` (Standard) die GMIF-Läng
 ### Eigenständigen Build prüfen
 
 `make check-standalone BUILD=build` baut die ROM und prüft die Renegade-Buildoptionen sowie den Ninja-Abhängigkeitsgraphen auf ROM- und Patchdateien. Alternativ lässt sich `python3 tools/renegade/check_standalone_build.py build` für einen konfigurierten Build ausführen. Die Prüfung erfasst deklarierte Build-Eingaben. Verdeckte Dateizugriffe einzelner Werkzeuge werden dadurch nicht ausgeschlossen.
+
+### ROM-Prüfung mit Make
+
+`make check` prüft im Renegade-Standardmodus den DS-Header, die Dateigrenzen, die Overlay-Tabelle und die Struktur der NARC-Archive. Die Prüfung benötigt keine Referenz-ROM. Sie bestätigt keine vollständige Spielgleichheit. Für den direkten Referenzvergleich stehen die Werkzeuge unter `tools/renegade/` bereit. Bei deaktivierten Renegade-Optionen bleiben die ursprünglichen Prüfsummentests aktiv.

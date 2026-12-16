@@ -1,6 +1,14 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_make_check": {
+    "meson_tests_passed": 1,
+    "structure_checks_passed": 21,
+    "archives": 214,
+    "members": 53301,
+    "scope": "Offline ROM structure checks, not full game equivalence.",
+    "tool": "tools/renegade/check_renegade_rom.py"
+  },
   "latest_build_defaults": {
     "default_revision": "0",
     "renegade_header": true,

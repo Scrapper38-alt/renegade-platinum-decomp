@@ -307,32 +307,39 @@ ovly_mapper = custom_target('overlay.map',
 ############################################################
 ###                        TESTS                         ###
 ############################################################
-sha1sum = find_program(['sha1sum', 'shasum'], native: true)
+if get_option('revision') == '0' and get_option('renegade_header') and get_option('renegade_archive_headers')
+    test('Renegade ROM structure',
+        find_program('python3', native: true),
+        args: [files('tools/renegade/check_renegade_rom.py'), pokeplatinum_nds]
+    )
+else
+    sha1sum = find_program(['sha1sum', 'shasum'], native: true)
 
-test('SBIN Checksums - Shared',
-    sha1sum,
-    args: ['-c', '--quiet', sbins_sha1]
-)
+    test('SBIN Checksums - Shared',
+        sha1sum,
+        args: ['-c', '--quiet', sbins_sha1]
+    )
 
-test('SBIN Checksums - For Revision',
-    sha1sum,
-    args: ['-c', '--quiet', sbins_for_rev_sha1]
-)
+    test('SBIN Checksums - For Revision',
+        sha1sum,
+        args: ['-c', '--quiet', sbins_for_rev_sha1]
+    )
 
-test('SBIN Checksums - ARM7',
-    sha1sum,
-    args: ['-c', '--quiet', sbins_arm7_sha1]
-)
+    test('SBIN Checksums - ARM7',
+        sha1sum,
+        args: ['-c', '--quiet', sbins_arm7_sha1]
+    )
 
-test('Filesystem Checksums',
-    sha1sum,
-    args: ['-c', '--quiet', filesys_sha1]
-)
+    test('Filesystem Checksums',
+        sha1sum,
+        args: ['-c', '--quiet', filesys_sha1]
+    )
 
-test('ROM Checksum',
-    sha1sum,
-    args: ['-c', '--quiet', rom_sha1]
-)
+    test('ROM Checksum',
+        sha1sum,
+        args: ['-c', '--quiet', rom_sha1]
+    )
+endif
 
 
 ############################################################

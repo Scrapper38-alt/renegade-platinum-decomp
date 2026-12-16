@@ -3868,3 +3868,9 @@ Die Prüfung erfasst deklarierte Eingaben. Sie überwacht keine Dateizugriffe w�
 Make und Meson wählen für einen neuen Build jetzt standardmäßig US-Revision 0. Der Standalone-Prüfer verlangt diese Revision sowie aktivierte Renegade-Header und Archivlängen. Vorhandene Meson-Buildverzeichnisse behalten ihre gespeicherten Optionen.
 
 Die Meson-Standardwerte stimmen in **3/3 geprüften Optionen (100 %)**. `make check-standalone BUILD=build-verify-final` bestand mit **30.243/30.243 geprüften Eingaben** und ohne ROM- oder Patchdateien. Drei Werkzeugtests bestanden. Der neue Build hat weiterhin SHA-1 `5634ae9a503dd593e70f9e4a2f0727975f522ecb`. Eine Gesamtquote für die Spielrekonstruktion ist nicht belegt.
+
+## Reguläre Make-Prüfung (2026-12-16)
+
+Die bisherigen Platinum-Prüfsummen meldeten beim Renegade-Build vier Fehler. Im Renegade-Modus prüft Meson nun den DS-Header, die Dateigrenzen und die NARC-Struktur ohne Referenz-ROM. Die ursprünglichen Prüfsummentests bleiben für den ursprünglichen Buildmodus erhalten.
+
+`make check BUILD=build-verify-final MESON=.toolchain/bin/meson` bestand mit **1/1 Meson-Tests** und **21/21 Strukturprüfungen (100 %)**. Geprüft wurden 214 Archive und 53.301 Mitglieder. Der SHA-1 des Builds blieb `5634ae9a503dd593e70f9e4a2f0727975f522ecb`. Die Strukturprüfung belegt keine vollständige Spielgleichheit.

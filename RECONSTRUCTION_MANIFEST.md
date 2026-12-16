@@ -1,3 +1,9 @@
+## Entwicklungsitems im Spezialmarkt (2026-12-16)
+
+Der Eisstein wird im Marktquellcode jetzt über seinen Renegade-Namen angesprochen. Er belegt weiterhin den ursprünglichen Contest-Pass-Slot. Der neu gebaute ROM-Hash bleibt `5634ae9a503dd593e70f9e4a2f0727975f522ecb`.
+
+Die Quellenprüfung berücksichtigt nun auch Spezialmärkte. Für **26/48 ausgewählte Entwicklungsregeln mit Item (54,17 %)** gibt es einen Marktkandidaten. Für 48/48 gibt es mindestens einen sichtbaren, geskripteten oder Markt-Kandidaten. Die Prüfung wertet Storybedingungen, versteckte Items und tatsächlichen Zugang nicht aus. Drei gezielte Tests bestanden.
+
 ## Prüfung geänderter Binärdateien (2026-12-16)
 
 Gegenüber dem festgehaltenen Platinum-Basiscommit wurden **1.568/1.568 geänderte versionierte Binärdateien (100 %)** als PNG mit gültiger Signatur oder als zugehöriger vier Byte großer Sprite-Schlüssel erkannt. Es gab 1.067 PNG-Dateien und 501 Schlüssel. Die Prüfung kontrolliert das Dateiformat und die Zuordnung der Schlüssel, keine Bildinhalte oder unveränderten Basisdateien.

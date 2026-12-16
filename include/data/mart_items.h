@@ -148,7 +148,7 @@ const u16 VeilstoneDeptStoreStock_2F_MID[] = {
 
 const u16 VeilstoneDeptStoreStock_3F_UP[] = {
     ITEM_FIRE_STONE,
-    ITEM_CONTEST_PASS,
+    ITEM_ICE_STONE,
     ITEM_LEAF_STONE,
     ITEM_MOON_STONE,
     ITEM_SUN_STONE,

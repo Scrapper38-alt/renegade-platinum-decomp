@@ -101,11 +101,85 @@ def scripted_map_sources(root, headers, reachable):
     return sources
 
 
+
+def specialty_stocks(text, aliases=None):
+    """Resolve specialty shop IDs to their native item lists."""
+    text = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)
+    aliases = aliases or {}
+    stocks = {}
+    for name, body in re.findall(r"const u16 (\w+)\[\] = \{(.*?)\};", text, re.S):
+        stocks[name] = [aliases.get(item, item) for item in re.findall(r"\bITEM_\w+", body)]
+    table = re.search(r"const u16 \*PokeMartSpecialties\[\] = \{(.*?)\};", text, re.S)
+    if not table:
+        raise ValueError("Missing specialty shop table")
+    return {ident: stocks[name] for ident, name in re.findall(
+        r"\[(MART_SPECIALTIES_ID_\w+)\]\s*=\s*(\w+)", table[1])}
+
+
+def script_shop_ids(text):
+    """Find explicit specialty shop calls on possible paths from script entries."""
+    entries, labels, instructions = [], {}, []
+    for line in text.splitlines():
+        entry = re.match(r"^\s*ScriptEntry\s+(\w+)", line)
+        if entry:
+            entries.append(entry[1])
+            continue
+        label = re.match(r"^(\w+):", line)
+        if label:
+            labels[label[1]] = len(instructions)
+            continue
+        command = re.match(r"^\s+([A-Za-z]\w*)(?:\s+(.*?))?\s*$", line)
+        if command and command[1] != "ScriptEntryEnd":
+            instructions.append((command[1], command[2] or ""))
+    pending = [labels[e] for e in entries if e in labels]
+    visited, shops = set(), set()
+    while pending:
+        pc = pending.pop()
+        if pc in visited or pc >= len(instructions):
+            continue
+        visited.add(pc)
+        op, args = instructions[pc]
+        if op in ("PokeMartSpecialties", "PokeMartSpecialtiesWithGreeting"):
+            if re.fullmatch(r"MART_SPECIALTIES_ID_\w+", args):
+                shops.add(args)
+        if op in ("End", "Return", "EndMovement"):
+            continue
+        target = args.rsplit(",", 1)[-1].strip()
+        if op.startswith(("GoTo", "Call")) and target in labels:
+            pending.append(labels[target])
+        if op != "GoTo":
+            pending.append(pc + 1)
+    return shops
+
+
+def shop_map_sources(root, headers, reachable):
+    aliases = dict(re.findall(r"^#define\s+(ITEM_\w+)\s+(ITEM_\w+)\s*$",
+                              (root / "include/constants/items.h").read_text(), re.M))
+    stocks = specialty_stocks((root / "include/data/mart_items.h").read_text(), aliases)
+    sources = defaultdict(list)
+    for header, (_, block) in headers.items():
+        if header not in reachable:
+            continue
+        match = re.search(r"\.scriptsArchiveID = scripts_(\w+)", block)
+        if not match:
+            continue
+        path = root / "res/field/maps" / match[1] / "scripts.s"
+        if not path.exists():
+            continue
+        for shop in sorted(script_shop_ids(path.read_text())):
+            if shop not in stocks:
+                raise ValueError(f"Unknown specialty shop {shop}")
+            for item in stocks[shop]:
+                sources[item].append({"map": header, "shop": shop})
+    return sources
+
+
 def audit(root, build):
     headers, edges = load_graph(root, build)
     reachable = reachable_paths(edges, "MAP_HEADER_TWINLEAF_TOWN_PLAYER_HOUSE_2F")
     sources = item_map_sources(root, headers, reachable)
     scripted = scripted_map_sources(root, headers, reachable)
+    shops = shop_map_sources(root, headers, reachable)
     selected = json.loads((root / "tools/renegade/species_map_connectivity.json").read_text())["species"]
     results = {}
     for species, candidate in selected.items():
@@ -122,12 +196,14 @@ def audit(root, build):
             items = [p for p in parameters if isinstance(p, str) and p.startswith("ITEM_")]
             methods.append({"method": method, "parameters": parameters,
                             "visible_item_map_candidates": {item: sources.get(item, []) for item in items},
+                            "shop_map_candidates": {item: shops.get(item, []) for item in items},
                             "scripted_item_map_candidates": {item: scripted.get(item, []) for item in items}})
         results[species] = {"parent": parent, "source": candidate["source"], "methods": methods}
     all_methods = [method for r in results.values() for method in r["methods"]]
     item_rows = [r for r in all_methods if r["visible_item_map_candidates"]]
-    return {"scope": "Selected evolution edges only. Item map candidates omit shops, "
-                     "hidden items, story gates, tile collision and trade availability. Script branches "
+    return {"scope": "Selected evolution edges only. Item map candidates omit "
+                     "hidden items, story gates, tile collision and trade availability. Specialty shops "
+                     "are included without evaluating access conditions. Script branches "
                      "are overapproximated. An empty list "
                      "does not establish that an item is unavailable.",
             "species_with_selected_evolution": len(results), "evolution_methods": len(all_methods),
@@ -137,6 +213,13 @@ def audit(root, build):
             "item_edges_with_visible_or_scripted_candidate": sum(
                 all(r["visible_item_map_candidates"][item] or r["scripted_item_map_candidates"][item]
                     for item in r["visible_item_map_candidates"]) for r in item_rows),
+            "item_edges_with_shop_candidate": sum(
+                all(r["shop_map_candidates"][item] for item in r["visible_item_map_candidates"])
+                for r in item_rows),
+            "item_edges_with_visible_scripted_or_shop_candidate": sum(
+                all(r["visible_item_map_candidates"][item] or r["scripted_item_map_candidates"][item]
+                    or r["shop_map_candidates"][item] for item in r["visible_item_map_candidates"])
+                for r in item_rows),
             "species": results}
 
 

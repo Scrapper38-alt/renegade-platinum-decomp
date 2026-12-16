@@ -30,6 +30,28 @@ meson setup build-clean --cross-file meson/cross_qemu.ini --native-file meson/na
 ninja -C build-clean pokeplatinum.us.nds
 ~~~
 
+### Lokale Fedora-Toolchain mit Sysroot
+
+Falls der Host-Compiler wegen `libc_nonshared.a` oder Bison wegen `m4sugar.m4` abbricht, benötigt die lokal entpackte Fedora-Toolchain ihren Sysroot und die Bison-Daten. Für eine solche Installation kann ein kurzer Wrapper den Host-Compiler mit `--sysroot` starten. Ein kurzer Pfad ohne Leerzeichen zum Toolchain-Präfix erleichtert die Nutzung.
+
+~~~bash
+export TOOLROOT=/pfad/zur/fedora-toolchain
+mkdir -p /tmp/renegade-host-tools
+for compiler in gcc g++; do
+  printf '#!/bin/sh\nexec "%s/usr/bin/%s" --sysroot="%s" "$@"\n' \
+    "$TOOLROOT" "$compiler" "$TOOLROOT" > "/tmp/renegade-host-tools/$compiler"
+  chmod +x "/tmp/renegade-host-tools/$compiler"
+done
+export PATH="/tmp/renegade-host-tools:$TOOLROOT/usr/bin:$PATH"
+export PYTHONPATH="$TOOLROOT/usr/lib/python3.15/site-packages"
+export LD_LIBRARY_PATH="$TOOLROOT/usr/lib64${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export BISON_PKGDATADIR="$TOOLROOT/usr/share/bison" M4="$TOOLROOT/usr/bin/m4"
+export PKG_CONFIG="$TOOLROOT/usr/bin/pkgconf" PKG_CONFIG_FOR_BUILD="$TOOLROOT/usr/bin/pkgconf"
+export PKG_CONFIG_SYSROOT_DIR="$TOOLROOT" PKG_CONFIG_PATH="$TOOLROOT/usr/lib64/pkgconfig"
+~~~
+
+Der Pfad zu Python-Paketen hängt von der installierten Python-Version ab. Die Meson-Subprojekte müssen lokal vorliegen, wenn `-Dwrap_mode=nodownload` verwendet wird. Die `MW_*`-Variablen aus dem QEMU-Abschnitt gelten weiterhin.
+
 ## Stand und Vergleich
 
 [PROGRESS.md](PROGRESS.md) hält die Arbeitsschritte fest. [RECONSTRUCTION_MANIFEST.md](RECONSTRUCTION_MANIFEST.md) und das zugehörige JSON erfassen Änderungen und Nachweise. [VALIDATION_REPORT.md](VALIDATION_REPORT.md) enthält die Ergebnisse und offenen Prüfungen. Die aktuellen Quoten beziehen sich auf bytegleiche Archivmitglieder. Für die gesamte ROM ist bisher keine Gleichheit nachgewiesen.

@@ -2824,3 +2824,9 @@ Fünf Routinen für Fähigkeitsabfragen und Treffer-Auslöser stimmen mit der Re
 Der Vergleich umfasst die 54 Aufrufstellen der fünf Routinen und prüft wiederholte Zielzuordnungen. Tiefer verschachtelte Helferkörper und konkrete Kampfverläufe wurden hier nicht vollständig geprüft. Die Spiel-ROM blieb unverändert. Eine Gesamtquote für die Rekonstruktion ist nicht belegt.
 
 `verify_ability_routines.py BUILD REFERENZ BUILD_XMAP` reproduziert den Bericht.
+
+## Neuaufbau des aktuellen Quellstands (2026-12-16)
+
+Ein frischer lokaler Clone von `5729bca4d` wurde mit bereitgestelltem Metroskrew-SDK, lokalen Meson-Subprojekten, QEMU und Fedora-Host-Toolchain gebaut. Nach Korrektur des Host-Sysroots und des Bison-Datenpfads liefen alle 8.094 verbleibenden Ninja-Schritte erfolgreich. Der direkte Bytevergleich mit dem bisherigen Build ergibt Gleichheit. SHA-1 `6d42e4f7c67bbefc4b364e22d0142fe16113211c`.
+
+Die Eingabeabhängigkeiten wurden lokal bereitgestellt. Ein frischer Clone allein enthält sie nicht. Die zusätzlichen Host-Umgebungsvariablen stehen jetzt in der README. Die Referenz-ROM wurde beim Build nicht angewendet. Vollständige Spielgleichheit bleibt ungeprüft.

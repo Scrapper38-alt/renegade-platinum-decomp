@@ -2,6 +2,16 @@
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
   "current_validation": {
+    "clean_current_build": {
+      "source_commit": "5729bca4dc8c94ab2fdbb56463f45e4d6c0d7e00",
+      "revision": 0,
+      "clean_clone_build_passed": true,
+      "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
+      "byte_identical_to_existing_build": true,
+      "wrap_mode": "nodownload",
+      "external_dependencies_supplied_locally": true,
+      "rom_changed": false
+    },
     "ability_routines": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "routines": 5,

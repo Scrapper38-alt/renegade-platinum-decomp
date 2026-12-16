@@ -98,6 +98,24 @@ def decode_options(block):
     }
 
 
+def decode_pc_settings(boxes):
+    """Read PC box names, wallpapers and the selected box from PCBoxes."""
+    names_start = 4 + 540 * 0x88
+    wallpapers_start = names_start + 18 * 20 * 2
+    if len(boxes) < wallpapers_start + 19:
+        raise ValueError("PC save block lacks box settings")
+    current = struct.unpack_from("<I", boxes)[0]
+    if current >= 18:
+        raise ValueError("Invalid current PC box")
+    names = []
+    for i in range(18):
+        chars = struct.unpack_from("<20H", boxes, names_start + i * 40)
+        names.append(list(chars[:chars.index(0xffff)] if 0xffff in chars else chars))
+    return {"current_box": current, "names": names,
+            "wallpapers": list(boxes[wallpapers_start:wallpapers_start + 18]),
+            "unlocked_wallpapers": boxes[wallpapers_start + 18]}
+
+
 def newer_counter(a, b):
     # SaveCheckInfo_CompareCounters handles the immediate wrap explicitly.
     if a == 0xffffffff and b == 0:
@@ -165,9 +183,11 @@ def inspect_contents(data):
         mon = decode_box_mon(boxes[start:start + 0x88])
         if mon["species"]:
             boxed[f"{slot // 30 + 1}:{slot % 30 + 1}"] = mon
+    settings = decode_options(block)
+    settings["pc_storage"] = decode_pc_settings(boxes)
     return {"party": party, "bag": pockets, "registered_item": registered,
             "variables": variables, "flags": flags.hex(), "pc_boxes": boxed,
-            "player": player.hex(), "settings": decode_options(block), "location": location,
+            "player": player.hex(), "settings": settings, "location": location,
             "pokedex": {"caught": dex_species(4), "seen": dex_species(68),
                        "data_sha256": hashlib.sha256(dex).hexdigest()}}
 

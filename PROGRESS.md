@@ -1,3 +1,12 @@
+## PC-Einstellungen beim Spielstandwechsel (2026-12-16)
+
+Der Spielstandvergleich erfasst jetzt auch das ausgewählte PC-Fach, alle 18
+Fachnamen, Hintergrundbilder und die freigeschalteten Hintergründe.
+Beim erneuten Vergleich der vorhandenen Wechselstände stimmen **10/10
+Kategorien je Richtung (100 %)** überein. Beide Speicherblöcke sind gültig.
+Die Stände sind vorbereitete Teststände. 13 Werkzeugtests bestanden.
+Die Spiel-ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.
+
 ## Erfahrung und Level (2026-12-16)
 
 Die kompilierte Levelberechnung wurde für **2.400/2.400 Grenzfälle (100 %)** mit

@@ -43,6 +43,27 @@ def make_block(body, block_id, counter):
 
 
 class SaveContentsTests(unittest.TestCase):
+    def test_pc_storage_settings_are_compared(self):
+        normal = bytearray(0x2000)
+        struct.pack_into("<ii", normal, PARTY_OFFSET, 6, 0)
+        struct.pack_into("<I", normal, POKEDEX_OFFSET, 0xbeefcafe)
+        empty_box = bytes(8) + crypt_words(bytes(128), 0)
+        boxes = bytearray(bytes(4) + empty_box * 540 + bytes(739))
+        names = 4 + 540 * 0x88
+        struct.pack_into("<I", boxes, 0, 17)
+        struct.pack_into("<3H", boxes, names, 0x12, 0x13, 0xffff)
+        boxes[names + 720] = 7
+        boxes[names + 738] = 3
+        data = make_block(normal, 0, 1) + make_block(boxes, 1, 1)
+        settings = inspect_contents(data)["settings"]["pc_storage"]
+        self.assertEqual(settings["current_box"], 17)
+        self.assertEqual(settings["names"][0], [0x12, 0x13])
+        self.assertEqual(settings["wallpapers"][0], 7)
+        self.assertEqual(settings["unlocked_wallpapers"], 3)
+        boxes[names + 720] = 8
+        changed = make_block(normal, 0, 1) + make_block(boxes, 1, 1)
+        self.assertNotEqual(settings, inspect_contents(changed)["settings"]["pc_storage"])
+
     def test_options_bitfields(self):
         block = bytearray(PLAYER_OFFSET + 2)
         struct.pack_into("<H", block, PLAYER_OFFSET, 2 | (1 << 4) | (1 << 6)
@@ -93,7 +114,7 @@ class SaveContentsTests(unittest.TestCase):
         struct.pack_into("<ii", normal, 0x98, 6, 0)
         struct.pack_into("<I", normal, POKEDEX_OFFSET, 0xbeefcafe)
         empty_box = bytes(8) + crypt_words(bytes(128), 0)
-        boxes = bytearray(bytes(4) + empty_box * 540)
+        boxes = bytearray(bytes(4) + empty_box * 540 + bytes(739))
         boxes[4 + 31 * 0x88:4 + 32 * 0x88] = make_box(0)
         data = make_block(normal, 0, 1) + make_block(boxes, 1, 1)
         contents = inspect_contents(data)
@@ -106,7 +127,7 @@ class SaveContentsTests(unittest.TestCase):
         struct.pack_into("<I", normal, POKEDEX_OFFSET, 0xbeefcafe)
         normal[0xa0:0xa0 + 0xec] = make_box(0) + crypt_words(bytes(0x64), 0)
         empty_box = bytes(8) + crypt_words(bytes(128), 0)
-        data = make_block(normal, 0, 1) + make_block(bytes(4) + empty_box * 540, 1, 1)
+        data = make_block(normal, 0, 1) + make_block(bytes(4) + empty_box * 540 + bytes(739), 1, 1)
         fixture = make_fixture(data, box=2, slot=2)
         self.assertEqual(inspect_contents(data)["pc_boxes"], {})
         self.assertEqual(inspect_contents(fixture)["pc_boxes"]["2:2"]["species"], 387)
@@ -121,7 +142,7 @@ class SaveContentsTests(unittest.TestCase):
             start = PARTY_OFFSET + 8 + i * 0xec
             normal[start:start + 0xec] = make_box(personality) + crypt_words(bytes(0x64), personality)
         empty_box = bytes(8) + crypt_words(bytes(128), 0)
-        data = make_block(normal, 0, 1) + make_block(bytes(4) + empty_box * 540, 1, 1)
+        data = make_block(normal, 0, 1) + make_block(bytes(4) + empty_box * 540 + bytes(739), 1, 1)
         result, count = make_stress_fixture(data, [data])
         self.assertEqual(count, 2)
         self.assertEqual(inspect_contents(data)["pc_boxes"], {})
@@ -135,7 +156,7 @@ class SaveContentsTests(unittest.TestCase):
         struct.pack_into("<ii", normal, PARTY_OFFSET, 6, 0)
         struct.pack_into("<I", normal, POKEDEX_OFFSET, 0xbeefcafe)
         empty_box = bytes(8) + crypt_words(bytes(128), 0)
-        data = make_block(normal, 0, 1) + make_block(bytes(4) + empty_box * 540, 1, 1)
+        data = make_block(normal, 0, 1) + make_block(bytes(4) + empty_box * 540 + bytes(739), 1, 1)
         with_ticket = inspect_contents(make_gate_fixture(data, True))
         without_ticket = inspect_contents(make_gate_fixture(data, False))
         self.assertEqual(with_ticket["variables"][GATE_VAR - 0x4000], 0)

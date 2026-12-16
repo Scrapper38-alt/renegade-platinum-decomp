@@ -1,4 +1,5 @@
 {
+  "latest_pc_settings_cross_save": {"matching_categories_each_direction": 10, "total_categories": 10, "pc_settings_checked": ["current box", "18 names", "18 wallpapers", "unlocked wallpapers"], "scope": "Existing prepared cross-save round trips, not older real-world saves.", "tool": "tools/renegade/compare_save_contents.py"},
   "latest_level_growth_execution": {"matching_cases": 2400, "total_cases": 2400, "growth_tables": 8, "tool": "tools/renegade/verify_level_growth.py", "scope": "Compiled level lookup at growth thresholds and adjacent values. Species lookup and table loading modeled."},
   "latest_pokemon_initialization_names": {"renamed_routines": 2, "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb", "scope": "Native initialization names and parameter clarification. No ROM byte changes."},
   "latest_thumb_callee_relocations": {"callee_pairs": 58, "previous_callee_pairs": 56, "matched_named_symbols": 761, "total_named_symbols": 924, "scope": "Full named Thumb bodies with recursively checked changed calls, bounded to six levels. No additional overlay functions matched.", "tool": "tools/renegade/audit_named_overlay_functions.py"},

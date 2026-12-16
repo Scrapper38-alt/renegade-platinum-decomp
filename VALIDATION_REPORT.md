@@ -1,3 +1,12 @@
+## PC-Einstellungen beim Spielstandwechsel (2026-12-16)
+
+Der Vergleich liest zusätzlich die PC-Einstellungen aus `PCBoxes`.
+Fachnamen werden bis zum Zeichenende verglichen. Die Fachauswahl, 18
+Hintergründe und deren Freischaltungen werden ebenfalls verglichen.
+Die vorhandenen beidseitigen Wechselstände bestehen erneut mit **10/10
+Kategorien je Richtung** und gültigen Prüfsummen. Es handelt sich um
+vorbereitete Teststände. 13 Werkzeugtests bestanden.
+
 ## Erfahrung und Level (2026-12-16)
 
 `verify_level_growth.py BUILD REFERENZ LINKMAP` führt den kompilierten

@@ -1,6 +1,13 @@
 {
   "project": "Pokémon Renegade Platinum",
   "target_version": "1.3.0 Complete",
+  "latest_nitrofs_fingerprints": {
+    "matching_non_overlay_files": 339,
+    "total_non_overlay_files": 339,
+    "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
+    "fingerprints": "tools/renegade/reference_nitrofs_hashes.json",
+    "scope": "Raw NitroFS files excluding overlays; no executable code equivalence claim."
+  },
   "latest_make_check": {
     "meson_tests_passed": 1,
     "structure_checks_passed": 21,

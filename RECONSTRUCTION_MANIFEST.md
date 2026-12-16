@@ -2661,3 +2661,9 @@ Die Meson-Standardwerte stimmen in **3/3 geprüften Optionen (100 %)**. `make ch
 Die bisherigen Platinum-Prüfsummen meldeten beim Renegade-Build vier Fehler. Im Renegade-Modus prüft Meson nun den DS-Header, die Dateigrenzen und die NARC-Struktur ohne Referenz-ROM. Die ursprünglichen Prüfsummentests bleiben für den ursprünglichen Buildmodus erhalten.
 
 `make check BUILD=build-verify-final MESON=.toolchain/bin/meson` bestand mit **1/1 Meson-Tests** und **21/21 Strukturprüfungen (100 %)**. Geprüft wurden 214 Archive und 53.301 Mitglieder. Der SHA-1 des Builds blieb `5634ae9a503dd593e70f9e4a2f0727975f522ecb`. Die Strukturprüfung belegt keine vollständige Spielgleichheit.
+
+## Referenz-Prüfsummen der NitroFS-Ressourcen (2026-12-16)
+
+Die reguläre ROM-Prüfung vergleicht jetzt **339/339 Nicht-Overlay-Dateien (100 %)** mit SHA-256-Fingerabdrücken der v1.3.0-Complete-Referenz. Dateipfade, IDs und Größen werden ebenfalls verglichen. Dazu gehören die 214 NARC-Archive und die Audiodateien. Die versionierte Liste enthält ausschließlich Metadaten und Prüfsummen.
+
+`make check` bestand mit **23/23 Prüfungen**. Die Fingerabdrücke lassen sich mit `nitrofs_fingerprints.py REFERENZ_ROM NEUE_JSON` aus der lokal bereitgestellten, anhand ihres SHA-1 geprüften Referenz erzeugen. Das Werkzeug überschreibt keine vorhandene Datei. ARM9, ARM7 und Overlay-Inhalte bleiben gesondert zu prüfen. Die Spiel-ROM blieb unverändert. Eine globale Umsetzungsquote ist weiterhin nicht belegt.

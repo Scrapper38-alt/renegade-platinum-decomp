@@ -207,7 +207,7 @@ def compare_function(source, target, source_address, target_address, destination
     return True, calls
 
 
-def external_arm9_match(build_image, target_image, main_symbols):
+def external_arm9_match(build_image, target_image, main_symbols, mode=None):
     """Check a relocated call against the complete named build callee."""
     build_base, build_data = build_image
     target_base, target_data = target_image
@@ -217,6 +217,44 @@ def external_arm9_match(build_image, target_image, main_symbols):
             functions.setdefault(address, []).append((size, name))
     cache = {}
     evidence = {}
+
+    def thumb_relocated(root, target_start):
+        """Check complete Thumb bodies and recursively validate changed calls."""
+        visited = set()
+
+        def visit(address, start, depth):
+            key = address, start
+            if key in visited:
+                return True
+            candidates = functions.get(address, [])
+            if depth > 6 or len(visited) >= 128 or len(candidates) != 1:
+                return False
+            size, name = candidates[0]
+            a, b = address - build_base, start - target_base
+            if (size % 2 or not 0 <= a <= len(build_data) - size
+                    or not 0 <= b <= len(target_data) - size
+                    or not mode or mode(address) != "t"):
+                return False
+            visited.add(key)
+            left, right = build_data[a:a + size], target_data[b:b + size]
+            offset = 0
+            while offset < size:
+                if mode(address + offset) == "t":
+                    x = thumb_call(left, offset, address)
+                    y = thumb_call(right, offset, start)
+                    if x is not None and y is not None:
+                        if left[offset + 3] & 0xf8 != right[offset + 3] & 0xf8:
+                            return False
+                        if x != y and not visit(x, y, depth + 1):
+                            return False
+                        offset += 4
+                        continue
+                if left[offset:offset + 2] != right[offset:offset + 2]:
+                    return False
+                offset += 2
+            return True
+
+        return visit(root, target_start, 0)
 
     def matches(source, target):
         key = source, target
@@ -229,6 +267,8 @@ def external_arm9_match(build_image, target_image, main_symbols):
                 result = (0 <= a <= len(build_data) - size
                           and 0 <= b <= len(target_data) - size
                           and build_data[a:a + size] == target_data[b:b + size])
+                if not result and mode and 0 <= a <= len(build_data) - size and 0 <= b <= len(target_data) - size:
+                    result = thumb_relocated(source, target)
                 if result:
                     evidence[key] = {"name": name, "bytes": size,
                                      "build": hex(source), "target": hex(target)}
@@ -297,7 +337,9 @@ def main():
     parser.add_argument("map", type=Path)
     args = parser.parse_args()
     groups = symbols(args.map)
-    match, evidence = external_arm9_match(arm9_image(args.build), arm9_image(args.target), groups["main"])
+    from audit_symbol_relocations import arm_mapping
+    match, evidence = external_arm9_match(arm9_image(args.build), arm9_image(args.target),
+                                          groups["main"], arm_mapping(args.map))
     report = audit(read_overlays(args.build), read_overlays(args.target),
                    groups, mapping_modes(args.map), match)
     report["arm9_callee_evidence"] = list(evidence.values())

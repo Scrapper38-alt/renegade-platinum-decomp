@@ -1,3 +1,12 @@
+## Verschobene Thumb-Aufrufe in Overlays (2026-12-16)
+
+Der Overlay-Prüfer vergleicht bei verschobenen Thumb-Aufrufen nun auch die
+vollständigen benannten ARM9-Zielroutinen und ihre verschobenen Aufrufe.
+**2 zusätzliche Zielpaare** sind so belegt, insgesamt 58 statt 56.
+Die Zahl direkt zugeordneter Overlay-Funktionen bleibt bei 761/924.
+Drei Werkzeugtests bestanden. Die Spiel-ROM blieb unverändert. Eine globale
+Spielquote ist weiterhin nicht belegt.
+
 ## Kraftreserve in der KI-Schadensberechnung (2026-12-16)
 
 Der Kraftreserve-Zweig von `TrainerAI_CalcDamage` liefert in beiden ROMs

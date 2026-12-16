@@ -1,3 +1,12 @@
+## Verschobene Thumb-Aufrufe in Overlays (2026-12-16)
+
+Der Prüfer folgt abweichend kodierten Thumb-Aufrufen bis zu sechs Ebenen tief.
+Die vollständigen benannten Routinen müssen bis auf geprüfte Aufrufverschiebungen
+übereinstimmen. Andere Byteabweichungen werden abgelehnt. Der Vergleich liefert
+**58 ARM9-Zielpaare**, darunter zusätzlich `PCBoxes_BufferBoxName` und
+`Party_GetPokemonBySlotIndex`. Die Zahl zugeordneter Overlay-Funktionen
+bleibt bei 761/924. Drei Werkzeugtests bestanden.
+
 ## Kraftreserve in der KI-Schadensberechnung (2026-12-16)
 
 `verify_hidden_power_ai_damage.py BUILD REFERENZ LINKMAP` prüft den

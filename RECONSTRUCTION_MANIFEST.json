@@ -11439,7 +11439,8 @@
   "latest_wireless_distribution_test": {
     "cases": 66564,
     "matching_cases": 66564,
-    "scope": "Thumb leaf routine for wireless distribution state transitions; target BSS address inferred from adjacent anchors, no wireless transfer tested.",
-    "tool": "tools/renegade/verify_wireless_distribution.py"
+    "scope": "State transitions and cleanup call order in Thumb; reference state BSS address inferred from adjacent anchors, wireless transfer not tested.",
+    "tool": "tools/renegade/verify_wireless_distribution.py",
+    "cleanup_call_targets": 3
   }
 }

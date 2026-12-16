@@ -12,6 +12,7 @@ import struct
 from audit_engine_patches import read_overlays
 from audit_named_overlay_functions import bounded_bss_objects
 from audit_symbol_relocations import symbols
+from verify_engine_reconstruction import normalize_thumb_calls, thumb_call_targets
 
 
 def execute(code, base, state_address, argument, state):
@@ -114,12 +115,68 @@ def verify(build, target, map_path):
     return cases
 
 
+def verify_cleanup(build, target, map_path):
+    """Check cleanup instructions and the identities of its three call targets."""
+    groups = symbols(map_path)
+    functions = [row for row in groups["main_menu"] if row[3] == "ov97_022302D4"]
+    states = [row for row in groups["main_menu.bss"] if row[3] == "sWirelessDistribState"]
+    pointers = [row for row in groups["main_menu.bss"] if row[3] == "Unk_ov97_0223F1AC"]
+    if len(functions) != 1 or len(states) != 1 or len(pointers) != 1:
+        raise ValueError("Missing or ambiguous cleanup symbols")
+    entry, size = functions[0][:2]
+    state = states[0][0]
+    if pointers[0][0] != state + 4:
+        raise ValueError("Unexpected cleanup pointer layout")
+    inferred = [original for source, original, length in bounded_bss_objects(groups["main_menu.bss"], 97)
+                if source == state and length == 4]
+    if len(inferred) != 1:
+        raise ValueError("Cannot infer reference state address")
+    names = ("WirelessDriver_Shutdown", "Heap_Free", "NetworkIcon_Destroy")
+    callees = []
+    for name in names:
+        matches = [row[0] for row in groups["main"] if row[3] == name]
+        if len(matches) != 1:
+            raise ValueError(f"Missing or ambiguous callee {name}")
+        callees.append(matches[0])
+
+    normalized = []
+    for path, address, state_address in ((build, entry, state), (target, 0x22302d4, inferred[0])):
+        base, _, _, data = read_overlays(path)[97]
+        offset = address - base
+        if not 0 <= offset <= len(data) - size:
+            raise ValueError("Cleanup outside overlay")
+        code = data[offset:offset + size]
+        calls = thumb_call_targets(code, address)
+        if [destination for _, destination in calls] != callees:
+            raise ValueError("Unexpected cleanup call targets")
+        result = bytearray(normalize_thumb_calls(code))
+        literals = set()
+        for pos in range(0, size - 1, 2):
+            op = struct.unpack_from("<H", code, pos)[0]
+            if op & 0xf800 == 0x4800:
+                literal = ((address + pos + 4) & ~3) + (op & 255) * 4 - address
+                if not 0 <= literal <= size - 4:
+                    raise ValueError("Cleanup literal outside function")
+                if struct.unpack_from("<I", code, literal)[0] != state_address:
+                    raise ValueError("Unexpected cleanup state pointer")
+                literals.add(literal)
+        if len(literals) != 1:
+            raise ValueError("Unexpected cleanup literal count")
+        for literal in literals:
+            result[literal:literal + 4] = bytes(4)
+        normalized.append(result)
+    if normalized[0] != normalized[1]:
+        raise ValueError("Cleanup instructions differ")
+    return len(callees)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("build", "target", "map"):
         parser.add_argument(name, type=Path)
     args = parser.parse_args()
     print(f"{verify(args.build, args.target, args.map)} matching state transitions (BSS address inferred)")
+    print(f"{verify_cleanup(args.build, args.target, args.map)} matching cleanup calls and matching instructions")
 
 
 if __name__ == "__main__":

@@ -3198,3 +3198,8 @@ The Thumb interpreter compared 66,564 argument/state pairs in the compiled
 and reference routines, including the conditional transition from state 42.
 The reference BSS address is inferred from adjacent anchors. This does not
 exercise wireless communication or the complete distribution application.
+
+
+The wireless cleanup routine also matches after normalizing its inferred BSS
+pointer. Both versions call WirelessDriver_Shutdown, Heap_Free and
+NetworkIcon_Destroy in that order. The called routines were not executed.

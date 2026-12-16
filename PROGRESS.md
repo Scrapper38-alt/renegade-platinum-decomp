@@ -3996,3 +3996,9 @@ Geprüft wurden Werte 0–255 sowie zwei weitere 32-Bit-Werte. Die Adresse des
 Referenzzustands ist aus benachbarten BSS-Ankern erschlossen. Eine echte
 drahtlose Verteilung wurde damit nicht ausgeführt. Zwei Werkzeugtests bestanden.
 Die ROM blieb unverändert. Eine globale Spielquote ist weiterhin nicht belegt.
+
+
+Die anschließende Aufräumroutine wurde ebenfalls verglichen. **3/3
+Aufrufziele** stimmen überein, ebenso die übrigen Instruktionen nach Anpassung
+des erschlossenen BSS-Zeigers. Die eigentlichen Treiber wurden dabei nicht
+ausgeführt. Die ROM blieb unverändert.

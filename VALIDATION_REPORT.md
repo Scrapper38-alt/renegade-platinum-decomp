@@ -1,3 +1,9 @@
+## Gespeicherter Honigbaum-Zustand (2026-12-16)
+
+Die Routine zum Bestreichen stimmt nach Normalisierung der Aufrufadressen überein. **19/19 Aufrufstellen (100 %)** wurden ihren Zielen zugeordnet. Sieben externe Helfer stimmen bytegenau überein. Die lokalen Auswahlroutinen, Zufallszahlengenerator und Division wurden gesondert verglichen. Die tiefere Fehlerausgabe der Assertion bleibt ungeprüft.
+
+Damit sind die geprüften Pfade für erneutes Bestreichen, Auswahl und Speicherung auf Codeebene nachvollzogen. Ein vollständiger Laufzeittest aller Baum- und Spielstandkonstellationen steht aus. Die Spiel-ROM blieb unverändert.
+
 ## Honigbäume und Munchlax-Auswahl (2026-12-16)
 
 **7/7 geprüfte Auswahl- und Zeitroutinen (100 %)** stimmen nach Normalisierung der Aufrufadressen mit der Referenz überein. Das umfasst die Auswahl der Baumgruppe, des Slots, der Tabelle und der Munchlax-Bäume sowie das Schütteln und die Sechs-Stunden-Prüfung. Zufallszahlengenerator und Division wurden zusätzlich verglichen. Die Fehlerausgabe hinter einer fehlgeschlagenen Assertion wurde nicht vollständig geprüft.

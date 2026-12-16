@@ -64,6 +64,54 @@ def verify_species_lookup(left, right, species_address):
     expected = struct.pack("<3I", 2, 3, 4)
     if overlay_bytes(left, table_ptr, 12) != expected or overlay_bytes(right, target_ptr, 12) != expected:
         raise ValueError("Honey-tree encounter table indexes differ")
+    return calls[8], target_calls[8]
+
+
+def verify_slather(left, right, arm_left, arm_right, text, tree_pair):
+    """Check all calls in the routine that updates the saved tree state."""
+    def symbol(name):
+        rows = re.findall(rf"^  ([0-9A-Fa-f]{{8}}) ([0-9A-Fa-f]{{8}}) \.text\s+{name}\s+\(", text, re.M)
+        if len(rows) != 1:
+            raise ValueError(f"Missing or ambiguous symbol {name}")
+        return tuple(int(value, 16) for value in rows[0])
+
+    start, size = symbol("HoneyTree_SlatherTree")
+    code = overlay_bytes(left, start, size)
+    target_start, target_code = find_unique(code, right[3], right[0])
+    calls = dict(thumb_call_targets(code, start))
+    target_calls = dict(thumb_call_targets(target_code, target_start))
+    if calls.keys() != target_calls.keys():
+        raise ValueError("Slather call sites differ")
+    local = dict([tree_pair])
+    for name in ("GetTreeEncounterGroup", "GetTreeEncounterSlot",
+                 "GetEncounterTableFromGroup", "GetShakesFromGroup", "IsMunchlaxTree"):
+        address, size = symbol(name)
+        destination, _ = find_unique(overlay_bytes(left, address, size), right[3], right[0])
+        local[address] = destination
+    checked = set()
+    for offset, address in calls.items():
+        destination = target_calls[offset]
+        if address in local:
+            if destination != local[address]:
+                raise ValueError("Slather local call points to the wrong routine")
+            continue
+        # These three callees are checked separately by verify().
+        if address in {symbol(n)[0] for n in ("LCRNG_Next", "_s32_div_f", "ErrorHandling_AssertFail")}:
+            continue
+        if address != destination:
+            raise ValueError("Slather external call moved unexpectedly")
+        if address in checked:
+            continue
+        rows = re.findall(rf"^  {address:08X} ([0-9A-Fa-f]{{8}}) \.text\s+\w+\s+\(", text, re.M | re.I)
+        sizes = {int(value, 16) for value in rows if int(value, 16)}
+        if len(sizes) != 1:
+            raise ValueError(f"Missing external routine size at {address:#x}")
+        length = sizes.pop()
+        a, b = address - arm_left[0], destination - arm_right[0]
+        if a < 0 or b < 0 or len(arm_left[1][a:a + length]) != length or arm_left[1][a:a + length] != arm_right[1][b:b + length]:
+            raise ValueError(f"Slather external routine differs at {address:#x}")
+        checked.add(address)
+    return len(calls), len(checked)
 
 
 def verify(build, target, link_map):
@@ -122,7 +170,8 @@ def verify(build, target, link_map):
     b = arm_bytes(arm_right, destinations[assertion], 24)
     if normalize_thumb_calls(a) != normalize_thumb_calls(b):
         raise ValueError("Assertion dispatch differs")
-    verify_species_lookup(left, right, symbol("HoneyTree_GetSpecies"))
+    tree_pair = verify_species_lookup(left, right, symbol("HoneyTree_GetSpecies"))
+    slather_calls, helpers = verify_slather(left, right, arm_left, arm_right, text, tree_pair)
     a = narc_members(archive(build, "arc/encdata_ex.narc"))
     b = narc_members(archive(target, "arc/encdata_ex.narc"))
     if a != b:
@@ -137,7 +186,7 @@ def verify(build, target, link_map):
         ids = struct.unpack("<6I", a[index])
         if [species[i] for i in ids] != source[key]:
             raise ValueError(f"Source species differ for honey-tree group {key}")
-    return len(routines), sum(len(a[i]) // 4 for i in (2, 3, 4))
+    return len(routines), sum(len(a[i]) // 4 for i in (2, 3, 4)), slather_calls, helpers
 
 
 def main():
@@ -146,8 +195,9 @@ def main():
     parser.add_argument("target", type=Path)
     parser.add_argument("link_map", type=Path)
     args = parser.parse_args()
-    routines, slots = verify(args.build, args.target, args.link_map)
+    routines, slots, calls, helpers = verify(args.build, args.target, args.link_map)
     print(f"{routines}/7 selection and timing routines, species lookup and {slots}/18 honey-tree slots match; "
+          f"{calls} slather calls checked, {helpers} external helper bodies equal; "
           "assertion debug callees not checked")
 
 

@@ -4416,3 +4416,11 @@ in Eterna versetzt. Der natürliche Weg bis Eterna wurde hier nicht geprüft.
 Testkopie aus einem Eterna-Stadt-Spielstand. Mit `verify TESTSTAND BUILD REFERENZ`
 werden die gespeicherten Ergebnisse geprüft. Die Spiel-ROM blieb unverändert.
 Eine Gesamtquote für die Spielgleichheit ist weiterhin nicht belegt.
+## Prüfsumme des sicheren ROM-Bereichs (2026-12-16)
+
+Der Build berechnet die Prüfsumme aus dem erzeugten ARM9-Bereich. Die bisher
+übernommene Original-Prüfsumme passte nach den Änderungen im Bereich nicht mehr.
+Der bekannte Verschlüsselungsanfang wird vor der Berechnung geprüft.
+**31/31 Startprüfungen (100 %)** und **23/23 Strukturprüfungen (100 %)** bestanden.
+Die gesamte Spielgleichheit bleibt ungeprüft. Ein Test auf echter Hardware fehlt.
+Die neue ROM hat SHA-1 `7e5e334475a1bacd8811ae4b6e21c664147639a0`.

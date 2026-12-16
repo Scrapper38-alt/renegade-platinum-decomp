@@ -18,6 +18,13 @@ This checkout is the `pret/pokeplatinum` decompilation at commit `79f40c44924565
 
 ## Build environment
 
+For the Renegade US build, `tools/renegade/fix_secure_crc.py` updates the
+secure-area and header CRCs after packing. It verifies the unchanged first
+0x800 ARM9 bytes and uses the stock CPUE encrypted/decrypted CRC difference.
+The remaining bytes in the 0x4000-byte secure area are included in the CRC.
+If the encryption prefix changes, the build stops because a new encrypted CRC
+calculation is required. The `.packed.nds` file is an intermediate artifact.
+
 The repository build was verified against its published US Rev 1 checksum using a task-local Fedora toolchain unpacked under `.toolchain/` because system package installation is unavailable in this container. The clean Rev 0 input and patched reference must remain outside source control. For standard development environments, follow upstream `INSTALL.md`; build Rev 0 with `ROM_REVISION=0 make`.
 
 

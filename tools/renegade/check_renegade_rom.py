@@ -6,6 +6,7 @@ from pathlib import Path
 import struct
 
 from make_header_template import EXTENDED_HEADER
+from fix_secure_crc import expected_secure_crc
 from narc_diff import parse_narc
 from nds_diff import rom_inventory
 from nitrofs_fingerprints import REFERENCE_SHA1, differences, fingerprints
@@ -19,7 +20,7 @@ def check(path):
         "title": data[:12] == b"POKEMON PL\0\0",
         "game_code": data[12:16] == b"CPUE",
         "header_revision": data[0x1e] == 1,
-        "secure_crc_field": struct.unpack_from("<H", data, 0x6c)[0] == 0xf8b8,
+        "secure_crc_field": struct.unpack_from("<H", data, 0x6c)[0] == expected_secure_crc(data),
         "extended_header": data[0x180:0x200] == EXTENDED_HEADER,
     })
     inventory = rom_inventory(path)

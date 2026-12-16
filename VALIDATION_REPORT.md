@@ -3521,3 +3521,13 @@ in Eterna versetzt. Der natürliche Weg bis Eterna wurde hier nicht geprüft.
 Testkopie aus einem Eterna-Stadt-Spielstand. Mit `verify TESTSTAND BUILD REFERENZ`
 werden die gespeicherten Ergebnisse geprüft. Die Spiel-ROM blieb unverändert.
 Eine Gesamtquote für die Spielgleichheit ist weiterhin nicht belegt.
+## Sichere ROM-Prüfsumme (2026-12-16)
+
+Der QEMU-Build erzeugte die eigenständige ROM mit SHA-1
+`7e5e334475a1bacd8811ae4b6e21c664147639a0`. Die sichere Prüfsumme beträgt
+`60eb`, in der Referenz `f8b8`. Beide Werte entsprechen der Berechnung für
+den jeweiligen entschlüsselten Bereich mit unverändertem Verschlüsselungsanfang.
+Der Header wurde neu geprüft. **31/31 Startprüfungen (100 %)**,
+**23/23 Strukturprüfungen (100 %)** und **7/7 Werkzeugtests (100 %)** bestanden.
+Zwischen gepackter und fertiger ROM änderten sich nur vier Headerbytes.
+Die Prüfung belegt keine vollständige Spielgleichheit oder Hardwarekompatibilität.

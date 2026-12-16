@@ -253,8 +253,10 @@ ichneumon_sub = subproject('NitroSDK'
 ############################################################
 ###                        DS ROM                        ###
 ############################################################
-pokeplatinum_nds = custom_target('pokeplatinum.us.nds',
-    output: 'pokeplatinum.us.nds',
+renegade_rom = get_option('revision') == '0' and get_option('renegade_header')
+packed_rom_name = renegade_rom ? 'pokeplatinum.us.packed.nds' : 'pokeplatinum.us.nds'
+packed_rom = custom_target(packed_rom_name,
+    output: packed_rom_name,
     input: [
         main,
         rom_header_template,
@@ -275,6 +277,22 @@ pokeplatinum_nds = custom_target('pokeplatinum.us.nds',
     depends: map_data_stamp,
     build_by_default: true
 )
+
+if renegade_rom
+    pokeplatinum_nds = custom_target('pokeplatinum.us.nds',
+        output: 'pokeplatinum.us.nds',
+        input: packed_rom,
+        command: [
+            find_program('python3', native: true),
+            files('tools/renegade/fix_secure_crc.py'),
+            '@INPUT@', '@OUTPUT@',
+        ],
+        depend_files: files('tools/renegade/fix_secure_crc.py', 'tools/renegade/verify_boot_header.py'),
+        build_by_default: true
+    )
+else
+    pokeplatinum_nds = packed_rom
+endif
 
 ############################################################
 ###                   GDB HELPERS                        ###

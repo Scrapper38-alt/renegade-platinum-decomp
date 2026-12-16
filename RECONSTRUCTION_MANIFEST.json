@@ -322,6 +322,7 @@
     "tool": "tools/renegade/verify_jubilife_school_saves.py"
   },
   "current_validation": {
+    "secure_area_crc": {"build_sha1": "7e5e334475a1bacd8811ae4b6e21c664147639a0", "build_crc": "60eb", "reference_crc": "f8b8", "header_checks_passed": 31, "header_checks_total": 31, "structure_checks_passed": 23, "structure_checks_total": 23, "tool_tests_passed": 7, "tool_tests_total": 7, "scope": "Stock CPUE encryption prefix verified; physical hardware and full gameplay remain unverified."},
     "bidirectional_save_loading": {
       "build_sha1": "6d42e4f7c67bbefc4b364e22d0142fe16113211c",
       "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",

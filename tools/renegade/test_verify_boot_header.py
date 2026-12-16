@@ -1,5 +1,6 @@
 import struct
 import unittest
+from unittest.mock import patch
 
 from verify_boot_header import compare, crc16, inspect
 
@@ -18,7 +19,8 @@ class BootHeaderTests(unittest.TestCase):
     def test_crc_and_matching_header(self):
         self.assertEqual(crc16(b"123456789"), 0x4b37)
         data = sample_header()
-        self.assertTrue(all(compare(data, data).values()))
+        with patch("fix_secure_crc.expected_secure_crc", return_value=0):
+            self.assertTrue(all(compare(data, data).values()))
 
     def test_invalid_crc_and_entry(self):
         data = sample_header()
@@ -32,7 +34,12 @@ class BootHeaderTests(unittest.TestCase):
         build = bytearray(reference)
         struct.pack_into("<I", build, 0x20, 0x280)
         struct.pack_into("<H", build, 0x15e, crc16(build[:0x15e]))
-        self.assertTrue(all(compare(build, reference).values()))
+        with patch("fix_secure_crc.expected_secure_crc", return_value=0):
+            self.assertTrue(all(compare(build, reference).values()))
+
+    def test_unknown_secure_prefix_is_not_validated(self):
+        data = sample_header()
+        self.assertFalse(compare(data, data)["secure_crc_valid"])
 
 
 if __name__ == "__main__":

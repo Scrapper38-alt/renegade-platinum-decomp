@@ -43,9 +43,18 @@ def compare(build, reference):
     for name, start, end in (
             ("identity", 0, 0x20), ("arm9_load", 0x24, 0x2c),
             ("arm7_load", 0x34, 0x3c), ("card_control", 0x60, 0x68),
-            ("secure_and_autoload", 0x6c, 0x80), ("header_size", 0x84, 0x88),
+            ("autoload", 0x6e, 0x80), ("header_size", 0x84, 0x88),
             ("logo", 0xc0, 0x15c), ("extended_header", 0x180, 0x200)):
         checks[name + "_matches"] = build[start:end] == reference[start:end]
+    # The secure CRC can differ when the ARM9 code in the secure area changes.
+    # Only use the stock-prefix calculation for the verified US Platinum prefix.
+    from fix_secure_crc import expected_secure_crc
+    try:
+        checks["secure_crc_valid"] = all(
+            struct.unpack_from("<H", image, 0x6c)[0] == expected_secure_crc(image)
+            for image in (build, reference))
+    except ValueError:
+        checks["secure_crc_valid"] = False
     return checks
 
 

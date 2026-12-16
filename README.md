@@ -4,6 +4,11 @@ Dieses Projekt rekonstruiert Pokémon Renegade Platinum v1.3.0 Complete auf Basi
 
 ## Bauen
 
+Beim Renegade-Build werden die Prüfsummen des sicheren ROM-Bereichs und des
+Headers nach dem Packen berechnet. Ändert sich der Verschlüsselungsanfang,
+stoppt der Build zur Prüfung. Die fertige Datei heißt `pokeplatinum.us.nds`.
+`pokeplatinum.us.packed.nds` ist eine Zwischendatei.
+
 Die üblichen Voraussetzungen stehen in [INSTALL.md](INSTALL.md). Nach deren Einrichtung baut `make` standardmäßig die US-Revision 0 für die Rekonstruktion. Die ROM liegt anschließend unter `build/pokeplatinum.us.nds`.
 
 Falls der native 32-Bit-Metrowerks-Compiler in der Umgebung mit `SIGSYS` endet, steht ein optionaler QEMU-Build zur Verfügung. Dafür werden zusätzlich `qemu-i386` oder `qemu-i386-static` und ein i686-Userspace mit dem 32-Bit-Glibc-Lader benötigt. Die Pfade lassen sich beim Aufruf setzen.

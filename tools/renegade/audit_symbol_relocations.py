@@ -168,6 +168,29 @@ def symbol_bytes_equal(symbol, source_base, source, target_base, target, target_
             and source[a:a + size] == target[b:b + size])
 
 
+def other_overlay_candidates(row, names, groups, build, target):
+    """Find byte-equal symbols without assuming which overlay is resident."""
+    x, y = int(row["source"], 16), int(row["target"], 16)
+    if (x & 1) != (y & 1):
+        return []
+    candidates = []
+    for ident, group in enumerate(names):
+        if ident == row["overlay"] or ident not in build or group not in groups:
+            continue
+        base, _, _, source = build[ident]
+        tbase, _, _, target_data = target[ident]
+        address = x & ~1
+        if not base <= address < base + len(source):
+            continue
+        symbol = containing(groups[group], address)
+        if not symbol or symbol[2] not in (".text", ".rodata", ".data"):
+            continue
+        start = (y & ~1) - (address - symbol[0])
+        if symbol_bytes_equal(symbol, base, source, tbase, target_data, start):
+            candidates.append({"overlay": ident, "symbol": symbol[3]})
+    return candidates
+
+
 def unexplained(a, base, b, target_base):
     """Yield the halfwords left by audit_overlay_relocations.classify."""
     p = 0
@@ -280,11 +303,20 @@ def audit(clean_path, build_path, target_path, map_path, lsf_path):
                 sym, start, main, sb, sd, tb, td, mode, known_bss)
         if bss_sdk_cache[key]:
             row["kind"] = category + "_sdk_bss_inferred"
+    # Overlay address ranges overlap. Check complete symbols in other
+    # overlays and retain the candidate IDs without asserting residency.
+    for row in rows:
+        if row["kind"] != "open":
+            continue
+        candidates = other_overlay_candidates(row, names, groups, build, target)
+        if candidates:
+            row["kind"] = "other_overlay_symbol_candidate"
+            row["candidates"] = candidates
     for row in rows:
         if row["kind"] == "bss_reference":
             key = row["symbol"], int(row["source"], 16), int(row["target"], 16)
             row["distinct_overlays"] = len(bss_pairs[key])
-    return {"scope": "Only unexplained halfwords from the existing relocation audit; BSS references, including SDK BSS matches, are not proven target symbol identities.",
+    return {"scope": "Only unexplained halfwords from the existing relocation audit. BSS identities and cross-overlay residency remain inferred.",
             "counts": dict(Counter({k: sum(r["bytes"] for r in rows if r["kind"] == k)
                                     for k in sorted({r["kind"] for r in rows})})),
             "sites": rows}

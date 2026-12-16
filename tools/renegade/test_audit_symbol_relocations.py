@@ -1,7 +1,9 @@
 import struct
 import unittest
 
-from audit_symbol_relocations import bss_reference_match, relocated_sdk_symbol
+from audit_symbol_relocations import (
+    bss_reference_match, other_overlay_candidates, relocated_sdk_symbol,
+)
 
 
 class BssReferenceTests(unittest.TestCase):
@@ -37,6 +39,17 @@ class BssReferenceTests(unittest.TestCase):
                 lambda address: "a" if address == 0x1000 else "d")
         self.assertFalse(relocated_sdk_symbol(*args))
         self.assertTrue(relocated_sdk_symbol(*args, lambda x, y: (x, y) == (0x2000, 0x2100)))
+
+    def test_cross_overlay_candidates_require_full_symbol_match(self):
+        symbol = (0x1000, 8, ".text", "routine", "object")
+        names, groups = ["current", "other"], {"other": [symbol]}
+        build = {1: (0x1000, 8, 0, b"abcdefgh")}
+        target = {1: (0x1100, 8, 0, b"abcdefgh")}
+        row = {"overlay": 0, "source": "0x1003", "target": "0x1103"}
+        self.assertEqual(other_overlay_candidates(row, names, groups, build, target),
+                         [{"overlay": 1, "symbol": "routine"}])
+        target[1] = (0x1100, 8, 0, b"abcdefgX")
+        self.assertEqual(other_overlay_candidates(row, names, groups, build, target), [])
 
 
 if __name__ == "__main__":

@@ -26,8 +26,9 @@ Für Build `5634ae9a`:
 | SDK- und MSL-Relokationen mit erschlossenem BSS | 884 |
 | Haupt-BSS, erschlossen | 740 |
 | Overlay-BSS, erschlossen | 4.338 |
-| Offen | 874 |
+| Zielsymbol in anderem Overlay als Kandidat | 308 |
+| Ohne Zuordnung | 566 |
 
-Damit sind 10.018/10.892 Bytes (91,98 %) zugeordnet. Davon beruhen 5.962 Bytes auf BSS-Annahmen. Die Zuordnung ist keine globale Umsetzungsquote.
+Damit sind 10.018/10.892 Bytes (91,98 %) zugeordnet. Davon beruhen 5.962 Bytes auf BSS-Annahmen. Für weitere 308 Bytes gibt es bytegleiche Zielsymbol-Kandidaten in anderen Overlays. Welche davon zur Laufzeit geladen sind, bleibt offen. Die Zuordnung ist keine globale Umsetzungsquote.
 
 Die Prüfung misst keine ROM-Gleichheit. Sie schließt die fünf durch Renegade geänderten Overlays und Overlays mit abweichender Länge aus.

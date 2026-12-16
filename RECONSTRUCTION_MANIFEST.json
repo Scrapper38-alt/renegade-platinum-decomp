@@ -3763,10 +3763,12 @@
       "sdk_msl_bss_inferred_bytes": 884,
       "main_bss_inferred_bytes": 740,
       "overlay_bss_inferred_bytes": 4338,
-      "open_bytes": 874,
+      "open_bytes": 566,
       "semantic_equivalence_verified": false,
       "tool": "tools/renegade/audit_symbol_relocations.py",
-      "rom_changed": false
+      "rom_changed": false,
+      "other_overlay_symbol_candidate_bytes": 308,
+      "cross_overlay_residency_verified": false
     }
   },
   "latest_route202_wild_encounter_runtime_sample": {

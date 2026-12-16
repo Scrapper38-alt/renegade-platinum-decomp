@@ -3670,3 +3670,9 @@ Build `5634ae9a` und Referenz erreichten aus demselben vorbereiteten Starter-Spi
 Der Overlay-Prüfer vergleicht nun auch MSL-Routinen und größere initialisierte Datentabellen. BSS-Verweise dürfen über übereinstimmende direkte Anker oder zwischen zwei widerspruchsfreien Ankern mit gleicher Verschiebung erschlossen werden. Für Build `5634ae9a` sind von 10.892 zuvor ungeklärten Bytes 3.500 über gleiche Zielsymbolbytes und 556 über interne Relokationsvergleiche zugeordnet. Weitere 5.962 Bytes beruhen auf BSS-Annahmen. **874 Bytes bleiben offen**. Die Zuordnung von 10.018/10.892 Bytes (91,98 %) gilt ausschließlich für diesen Vergleich.
 
 Der ROM-Build blieb unverändert. Die BSS-Zuordnung belegt keine Identität der Zielobjekte. Die drei unterschiedlich langen Overlays und die allgemeine Laufzeitgleichheit bleiben außerhalb dieser Prüfung. Details und Aufruf stehen in `docs/renegade_overlay_relocations.md`.
+
+## Verweise zwischen Overlays (2026-12-16)
+
+Der Prüfer sucht für die noch offenen Verweise nun auch vollständige, bytegleiche Symbole in anderen Overlays. Für **308/874 Bytes** wurden Kandidaten gefunden. Bei überlappenden Speicherbereichen gibt es teilweise mehrere Kandidaten. Die tatsächlich geladenen Overlays sind damit ungeklärt. **566 Bytes** bleiben ohne Zuordnung.
+
+Fünf gezielte Werkzeugtests bestehen. Die ROM blieb unverändert. Eine Gesamtquote für die Umsetzung ist weiterhin nicht belegt.

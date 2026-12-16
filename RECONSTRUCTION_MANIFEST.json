@@ -10890,12 +10890,12 @@
   },
   "latest_full_rom_audit_current_build": {
     "date": "2026-12-16",
-    "build_sha1": "c7f630043a430bb0d24ea22e8b5f935e1f783d78",
+    "build_sha1": "5634ae9a503dd593e70f9e4a2f0727975f522ecb",
     "reference_sha1": "d4ee068b7e0a19a848436369f145e3154afe13ca",
     "common_archives": 214,
-    "raw_equal_archives": 213,
-    "raw_different_archives": 1,
-    "previous_raw_different_archives_repaired": 12,
+    "raw_equal_archives": 214,
+    "raw_different_archives": 0,
+    "previous_raw_different_archives_repaired": 13,
     "previous_raw_different_archives_total": 13,
     "valid_narc_members_matched": 53301,
     "valid_narc_members_total": 53301,
@@ -10910,14 +10910,14 @@
     "overlays_total": 122,
     "rom_byte_identical_to_target": false,
     "overall_completion_percent": null,
-    "audit": ".toolchain/tmp/current-fullrom-audit-tight-pack.json",
-    "scope": "NARC payloads and filesystem paths. 213/214 raw archives are exact; scr_seq has only inconsistent target size fields, and ARM9 plus 116/122 overlays still differ."
+    "audit": ".toolchain/tmp/current-fullrom-audit-narcs-all-exact.json",
+    "scope": "All 214 NARC files, all valid NARC payloads, and filesystem paths. ARM9 and 116/122 overlays still differ."
   },
   "latest_staged_archive_header_repair": {
     "date": "2026-12-16",
     "archives_checked": 4,
-    "archives_raw_equal": 12,
-    "previous_raw_different_archives_repaired": 12,
+    "archives_raw_equal": 13,
+    "previous_raw_different_archives_repaired": 13,
     "previous_raw_different_archives_total": 13,
     "archives": [
       "poketool/trainer/trdata.narc",
@@ -10931,7 +10931,8 @@
       "demo/title/titledemo.narc",
       "itemtool/itemdata/item_icon.narc",
       "poketool/trgra/trfgra.narc",
-      "resource/eng/zukan/zukan.narc"
+      "resource/eng/zukan/zukan.narc",
+      "fielddata/script/scr_seq.narc"
     ],
     "full_rom_rebuilt_after_change": true,
     "overall_completion_percent": null

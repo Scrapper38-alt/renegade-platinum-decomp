@@ -2425,3 +2425,7 @@ Der NitroFS-Eintrag `area_build.narc` wird aus `prop_model_sets.narc` bereitgest
 Der Packer unterstützt opt-in eine enge Member-Packung. `titledemo.narc`, `item_icon.narc`, `trfgra.narc` und `zukan.narc` stimmen bytegenau mit der Referenz überein. Auch `scr_seq.narc` hat 1.124/1.124 identische Member. Dessen einzige drei Rohabweichungsbytes sind zwei Größenfelder, die in der Referenz 154 Bytes mehr deklarieren, als die tatsächliche Datei enthält. Der Neubau schreibt konsistente Längen.
 
 Aktueller Audit: **213/214 Roharchive**, **53.301/53.301 NARC-Payloads**, ARM9 und 116/122 Overlays weiter unterschiedlich. Vollbuild-SHA-1 `c7f630043a430bb0d24ea22e8b5f935e1f783d78`. Keine Gesamtquote abgeleitet.
+
+## Vollständige NARC-Gleichheit
+
+Alle **214/214 NARC-Container** stimmen roh bytegenau mit der Referenz überein, einschließlich `scr_seq.narc` mit seinen 154 Byte überdeklarierten Längenfeldern. Alle **53.301/53.301 Member** stimmen ebenfalls überein. ARM7 und Nicht-NARC-Dateien stimmen; ARM9 und 116/122 Overlays weichen roh ab. Audit: `.toolchain/tmp/current-fullrom-audit-narcs-all-exact.json`. Dies ist keine Gesamtquote.

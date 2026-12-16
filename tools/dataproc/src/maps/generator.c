@@ -341,7 +341,8 @@ static void PackArchive(FILE *build, Buffer *outputs, const char *packdir, const
 {
     char *qOrder    = Driver_Keep(Build_QuoteValue(orderPath));
     char *memberPacking = strcmp(name, "scr_seq") == 0 ? "--tight-members " : "";
-    char *narcFlags = String_Format("%s--index --exclude '*.d' --files-from %s", memberPacking, qOrder);
+    char *declaredPadding = strcmp(name, "scr_seq") == 0 ? "--declared-tail-padding=154 " : "";
+    char *narcFlags = String_Format("%s%s--index --exclude '*.d' --files-from %s", memberPacking, declaredPadding, qOrder);
 
     Buffer_Push(outputs, char*, String_Dupe(orderPath));
     Buffer_Push(outputs, char*, String_Dupe(nitroarcPath));

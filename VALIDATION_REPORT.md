@@ -2930,3 +2930,9 @@ Das in NitroFS als `area_build.narc` geführte Archiv stammt aus dem Buildziel `
 `scr_seq.narc` hat ebenfalls alle **1.124/1.124 bytegleichen Member**. Die einzigen Rohunterschiede sind die NARC-Dateigröße und GMIF-Größe: Der Ziel-FAT-Eintrag enthält 363.165 Bytes, während der NARC-Header 363.319 Bytes und der GMIF-Header 354.283 Bytes deklarieren. Der tatsächlich vorhandene GMIF endet bei 354.129 Bytes. Der Neubau deklariert die tatsächlichen Größen, daher bleibt das Archiv als drei Headerbytes unterschiedlich.
 
 Vollbuild-SHA-1 `c7f630043a430bb0d24ea22e8b5f935e1f783d78`. Gesamt-Audit: **213/214 rohe NARC-Dateien bytegleich**, 53.301/53.301 Payloads bytegleich, keine Pfad- oder Nicht-NARC-Differenzen, ARM7 identisch. ARM9 und 116/122 Overlays unterscheiden sich weiter. Audit: `.toolchain/tmp/current-fullrom-audit-tight-pack.json`. Die Archivquote ist keine Gesamtquote.
+
+## Vollständige NARC-Gleichheit
+
+Der Nitroarc-Build von `scr_seq.narc` schreibt auf Wunsch die Zielwerte in die NARC- und GMIF-Größenfelder, ohne Dateibytes anzuhängen. Das reproduziert die 154-Byte-Überdeklaration des Zielarchivs. Damit stimmen **214/214 NARC-Container roh bytegenau** und **53.301/53.301 gültige NARC-Member** überein.
+
+Vollbuild-SHA-1 `5634ae9a503dd593e70f9e4a2f0727975f522ecb`. Der Gesamt-Audit meldet null Pfadabweichungen, null Nicht-NARC-Dateiabweichungen und identisches ARM7. ARM9 sowie 116/122 Overlays unterscheiden sich roh. Die NARC-Gleichheit belegt keine vollständige ROM-Gleichheit oder globale Umsetzungsquote. Audit: `.toolchain/tmp/current-fullrom-audit-narcs-all-exact.json`.

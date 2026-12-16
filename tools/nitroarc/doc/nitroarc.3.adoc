@@ -78,6 +78,7 @@ interface. This interface must be defined in the _nitroarc_packer_t_ structure
 before it is passed to _nitroarc_pinit()_. An example implementation of this
 interface using the standard *malloc(3)* routines is provided below.
 _nitroarc_pinit_aligned()_ accepts member alignment of one, two, or four bytes.
+The original _nitroarc_pinit()_ entry point retains four-byte member alignment.
 
 Return Value
 ------------

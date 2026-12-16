@@ -68,6 +68,7 @@ struct options {
     const char *files_from;   // -T, --files-from=FILE
     const char *exclude_from; // -X, --exclude-from=FILE
     const char *exclude_pat;  //     --exclude=PATTERN
+    const char *declared_tail_padding; // --declared-tail-padding=BYTES
 };
 
 ATTR_FORMAT(1, 2) void progerr(const char *fmt, ...);

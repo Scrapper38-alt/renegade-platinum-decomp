@@ -100,6 +100,7 @@ enum {
     trim_final_padding,
     tight_members,
     pad_final_to_4,
+    declared_tail_padding,
 
     help,
     version,
@@ -130,6 +131,7 @@ static const option_cfg_t s_options[] = {
     [trim_final_padding] = { "trim-final-padding", NULL, 0, 0, false },
     [tight_members] = { "tight-members", NULL, 0, 0, false },
     [pad_final_to_4] = { "pad-final-to-4", NULL, 0, 0, false },
+    [declared_tail_padding] = { "declared-tail-padding", NULL, 0, 0, true },
 
     [help]    = { "help",    NULL, '?', 'h', false },
     [version] = { "version", NULL, 'V',  0,  false },
@@ -190,6 +192,7 @@ int parse_opts(const char **argv, options_t *opts) {
         case trim_final_padding: opts->trim_final_padding = true; break;
         case tight_members: opts->tight_members = true; break;
         case pad_final_to_4: opts->pad_final_to_4 = true; break;
+        case declared_tail_padding: target_optarg(opts->declared_tail_padding);
 
         case OPT_ERROR:
             progerr("%s", parser.errmsg);
@@ -241,6 +244,7 @@ static void exit_help(const char *name, int exit_status) {
     puts("      --trim-final-padding remove unreferenced bytes after the last member");
     puts("      --tight-members      pack member data without inter-member alignment");
     puts("      --pad-final-to-4     pad the final archive size to a 4-byte boundary");
+    puts("      --declared-tail-padding=BYTES add BYTES to the NARC and GMIF size fields");
     puts("");
     puts("Tabulated data options:");
     puts("  -F, --format=FORMAT  output data in FORMAT (default: markdown)");

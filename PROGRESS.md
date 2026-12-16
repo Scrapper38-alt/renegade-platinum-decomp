@@ -3630,3 +3630,9 @@ Der Nitroarc-Packer unterstützt jetzt auswählbare Member-Ausrichtung. Vier Arc
 `scr_seq.narc` wird ebenfalls eng gepackt. Alle 1.124 Member stimmen bytegenau. Das Roharchiv weicht nur in zwei Größenfeldern ab: Die Referenzdatei ist tatsächlich 363.165 Byte lang, deklariert im NARC-Header aber 363.319 Byte. Der GMIF-Abschnitt deklariert entsprechend 154 nicht vorhandene Bytes. Der Neubau schreibt die tatsächliche, intern konsistente Dateigröße und bewahrt alle Member.
 
 Der Vollbuild hat SHA-1 `c7f630043a430bb0d24ea22e8b5f935e1f783d78`. Der Audit bestätigt **213/214 rohe NARC-Archive (99,53 %)** und **53.301/53.301 identische NARC-Payloads**. Es bleibt nur `scr_seq.narc` roh unterschiedlich, außerdem ARM9 und 116/122 Overlays. Eine Gesamtquote für die Renegade-Rekonstruktion ist nicht belegt. Audit: `.toolchain/tmp/current-fullrom-audit-tight-pack.json`.
+
+## Alle NARC-Archive bytegenau (2026-12-16)
+
+`scr_seq.narc` bildet jetzt auch die beiden übergroßen Ziel-Längenfelder nach. Der Nitroarc-Packer erhält dafür nur für dieses Archiv `--declared-tail-padding=154`; die reale Dateilänge und Member bleiben unverändert. Damit sind **214/214 NARC-Container (100 %) bytegenau** und **53.301/53.301 gültige Member** stimmen überein.
+
+Der volle ROM-Audit meldet keine Pfad- oder Nicht-NARC-Abweichungen. ARM7 ist bytegleich. ARM9 und **116/122 Overlays** unterscheiden sich roh. Die Archivabdeckung ist keine Gesamtquote für Renegade. Vollbuild-SHA-1 `5634ae9a503dd593e70f9e4a2f0727975f522ecb`. Audit: `.toolchain/tmp/current-fullrom-audit-narcs-all-exact.json`.

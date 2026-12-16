@@ -124,6 +124,17 @@ evaluated.
   be written as absolute values rather than values relative to the start of the
   FIMG section.
 
+*--tight-members*::
+  Pack member bytes consecutively without alignment between members.
+
+*--pad-final-to-4*::
+  Pad the NARC and final GMIF section to a four-byte boundary using `0xFF` bytes.
+
+*--declared-tail-padding*=_BYTES_::
+  Add _BYTES_ to the NARC and final GMIF size fields without adding data. This
+  can reproduce archives whose declared section sizes exceed their actual
+  NitroFS file length.
+
 === Formatting Tabulated Output ===
 
 *-F _FORMAT_, --format=_FORMAT_*::

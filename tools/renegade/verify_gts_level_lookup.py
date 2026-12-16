@@ -23,6 +23,14 @@ def execute(code, entry, tables, min_level, max_level, is_range):
                 return int.from_bytes(data[offset:offset + size], "little")
         raise ValueError(f"Unexpected read at {address:#x}")
 
+    def write_byte(address, value):
+        for start, data in tables:
+            offset = address - start
+            if isinstance(data, bytearray) and 0 <= offset < len(data):
+                data[offset] = value & 255
+                return
+        raise ValueError(f"Unexpected write at {address:#x}")
+
     def compare(a, b):
         result = (a - b) & 0xffffffff
         return bool(result & 0x80000000), result == 0, a >= b, bool((a ^ b) & (a ^ result) & 0x80000000)
@@ -34,16 +42,21 @@ def execute(code, entry, tables, min_level, max_level, is_range):
             if stack:
                 raise ValueError("Unbalanced stack")
             return r[0]
-        if op & 0xff00 == 0xb400:  # push low registers
-            stack.append([(i, r[i]) for i in range(8) if op & (1 << i)])
-        elif op & 0xff00 == 0xbc00:  # pop low registers
+        if op & 0xfe00 == 0xb400:  # push low registers, optionally lr
+            stack.append(([(i, r[i]) for i in range(8) if op & (1 << i)], bool(op & 0x100)))
+        elif op & 0xfe00 == 0xbc00:  # pop low registers, optionally pc
             if not stack:
                 raise ValueError("Empty stack")
-            saved = stack.pop()
-            if [i for i in range(8) if op & (1 << i)] != [i for i, _ in saved]:
+            saved, has_lr = stack.pop()
+            if ([i for i in range(8) if op & (1 << i)] != [i for i, _ in saved]
+                    or bool(op & 0x100) != has_lr):
                 raise ValueError("Mismatched register list")
             for i, value in saved:
                 r[i] = value
+            if op & 0x100:
+                if stack:
+                    raise ValueError("Unbalanced stack")
+                return r[0]
         elif op & 0xf800 == 0x2800:  # cmp immediate
             n, z, c, v = compare(r[(op >> 8) & 7], op & 255)
         elif op & 0xffc0 == 0x4280:  # cmp registers
@@ -55,6 +68,12 @@ def execute(code, entry, tables, min_level, max_level, is_range):
         elif op & 0xfe00 == 0x5e00:  # ldrsh register offset
             value = read(r[(op >> 3) & 7] + r[(op >> 6) & 7], 2)
             r[op & 7] = (value if value < 0x8000 else value - 0x10000) & 0xffffffff
+        elif op & 0xf800 == 0x0000:  # lsls immediate
+            r[op & 7] = (r[(op >> 3) & 7] << ((op >> 6) & 31)) & 0xffffffff
+        elif op & 0xfe00 == 0x1800:  # adds register
+            r[op & 7] = (r[(op >> 3) & 7] + r[(op >> 6) & 7]) & 0xffffffff
+        elif op & 0xf800 == 0x7000:  # strb immediate
+            write_byte(r[(op >> 3) & 7] + ((op >> 6) & 31), r[op & 7])
         elif op & 0xfe00 == 0x1c00:  # adds register and immediate
             r[op & 7] = (r[(op >> 3) & 7] + ((op >> 6) & 7)) & 0xffffffff
         elif op & 0xf800 == 0x3000:  # adds immediate
@@ -62,7 +81,7 @@ def execute(code, entry, tables, min_level, max_level, is_range):
             r[dest] = (r[dest] + (op & 255)) & 0xffffffff
         elif op & 0xf000 == 0xd000:
             condition = (op >> 8) & 15
-            conditions = {1: not z, 11: n != v, 13: z or n != v}
+            conditions = {1: not z, 3: not c, 11: n != v, 13: z or n != v}
             if condition not in conditions:
                 raise ValueError(f"Unsupported condition {condition}")
             if conditions[condition]:

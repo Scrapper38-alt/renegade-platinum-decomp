@@ -11487,5 +11487,12 @@
     "table_bytes": 200,
     "tool": "tools/renegade/verify_gts_level_lookup.py",
     "scope": "Thumb lookup and both tables in overlay 94, compared with first matching non-cancel entry; network and display not executed."
+  },
+  "latest_gts_level_selection": {
+    "matching_selections": 23,
+    "total_selections": 23,
+    "round_trip_cases": 23,
+    "tool": "tools/renegade/verify_gts_level_selection.py",
+    "scope": "Valid selectable entries in both GTS menus, output bytes and inverse lookup. Cancel and invalid-index assertion paths excluded."
   }
 }

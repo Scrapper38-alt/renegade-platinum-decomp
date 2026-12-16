@@ -4057,3 +4057,13 @@ Spiel nicht durchsucht.
 `verify_gts_level_lookup.py BUILD REFERENZ LINKMAP` wiederholt den Vergleich.
 Drei Werkzeugtests bestanden. Netzwerk und Anzeige wurden dabei nicht
 ausgeführt. Die ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.
+
+## GTS-Levelauswahl und Rückabfrage
+
+Für alle **23/23 auswählbaren Einträge (100 %)** schreiben beide ROMs dieselben
+Levelgrenzen in die Anforderung. Die anschließende Rückabfrage liefert jeweils
+den ursprünglichen Menüindex. Kontrollbytes neben den beiden Feldern bleiben
+unverändert. Abbruch und ungültige Indizes sind nicht ausgeführt.
+
+`verify_gts_level_selection.py BUILD REFERENZ LINKMAP` wiederholt den Test.
+Die ROM blieb unverändert. Eine globale Spielquote ist nicht belegt.

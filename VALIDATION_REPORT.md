@@ -3226,3 +3226,9 @@ The Thumb interpreter compared both overlay 94 lookup routines against the
 matching table entries for all 20,402 combinations of levels 0–100 and the
 two menu modes. All matched. The 200 table bytes also match. Network
 communication and rendering were not executed.
+
+## GTS level selection
+
+Both ROMs wrote the same two level bounds for all 23 selectable entries.
+The inverse lookup returned the original index in every case. Adjacent bytes
+were unchanged. Cancel and invalid-index assertion paths were not executed.

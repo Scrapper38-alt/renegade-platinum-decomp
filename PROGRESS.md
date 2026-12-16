@@ -3937,3 +3937,11 @@ enthält die 308 gespeicherten Kacheln in einem Raster von 32 × 10.
 Alle 3/3 erzeugten komprimierten Ressourcen entsprechen den bisherigen
 Zielmitgliedern bytegenau. Der vollständige Build und `make check` bestanden.
 Der ROM-Hash blieb unverändert. Dies gilt für die drei Typenressourcen.
+
+## Seewächter als bearbeitbare Feldgrafiken
+
+Selfe, Vesprit und Tobutz werden jetzt über den bestehenden PNG- und
+nitrobtx-Buildpfad erzeugt. Die drei NSBTX-Dateien stimmen mit den bisherigen
+Zielmitgliedern bytegenau überein. Zehn weitere Feldtexturen bleiben als
+native Dateien eingebunden. Der vollständige Build und `make check` bestanden.
+Der ROM-Hash blieb unverändert.

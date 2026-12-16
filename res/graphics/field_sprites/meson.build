@@ -398,6 +398,9 @@ field_sprites_textures_berry_trees = [
 ]
 
 field_sprites_textures_two_frame_pokemon = [
+    { 'file': 'pokemon/uxie.png', 'basename': 'sppoke1' },
+    { 'file': 'pokemon/mesprit.png', 'basename': 'sppoke2' },
+    { 'file': 'pokemon/azelf.png', 'basename': 'sppoke3' },
     { 'file': 'pokemon/dialga.png' ,'basename': 'sppoke4' },
     { 'file': 'pokemon/palkia.png' ,'basename': 'sppoke5' },
     { 'file': 'pokemon/arceus.png' ,'basename': 'sppoke6' },
@@ -648,9 +651,6 @@ field_sprites_nsbtxs += copy_gen.process(
         'target_native/unused_woman_1.nsbtx',
         'target_native/unused_woman_2.nsbtx',
         'target_native/unused_man.nsbtx',
-        'target_native/uxie.nsbtx',
-        'target_native/mesprit.nsbtx',
-        'target_native/azelf.nsbtx',
         'target_native/jasmine.nsbtx',
         'target_native/oven_unused.nsbtx',
         'target_native/fan_unused.nsbtx',

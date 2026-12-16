@@ -2884,3 +2884,7 @@ Alle sieben betroffenen Vergleichswerkzeuge liefen erfolgreich. Die Auswahl der 
 Zeigerhaltige Tabellen, Migrationsroutinen und die tatsächliche Übertragung von GBA-Pokémon bleiben durch diese Prüfung unbewertet. Die ROM wurde nicht verändert.
 
 Derselbe Prüfer vergleicht zusätzlich vier Routinen mit zusammen 226 Bytes anhand eindeutiger exakter Treffer. Aufrufziele und Laufzeitverhalten sind damit noch nicht separat nachgewiesen.
+
+## Aufrufkette der GBA-Pokémon-Konvertierung
+
+`python3 tools/renegade/verify_gba_migration_calls.py BUILD REFERENZ BUILD_XMAP` verfolgt die Aufrufe ab `GBABoxPokemon_GetLevel`. Der Vergleich bestätigt 7 Routinen mit 2.422 Bytes nach Aufrufzuordnung und Prüfung der zwei Tabellenzeiger. Die 16 Aufrufstellen führen konsistent zu den verglichenen Zielen. Die beiden externen Routinen stimmen auf 518 Bytes exakt überein. Drei Werkzeugtests bestehen. Eine tatsächliche GBA-Übertragung wurde nicht getestet.

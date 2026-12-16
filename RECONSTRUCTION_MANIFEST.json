@@ -10836,5 +10836,15 @@
     "routine_bytes": 226,
     "method": "Unique exact payload search in reference overlay, with build symbol ownership checked",
     "full_migration_runtime_tested": false
+  },
+  "gba_migration_call_graph": {
+    "build_sha1": "1401dfc2af59755074c2b91eea1ac0afd77cf857",
+    "overlay": 97,
+    "checked_routines": 7,
+    "routine_bytes": 2422,
+    "verified_call_sites": 16,
+    "external_exact_routines": 2,
+    "external_exact_bytes": 518,
+    "runtime_tested": false
   }
 }

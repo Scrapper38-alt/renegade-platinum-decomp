@@ -3591,3 +3591,7 @@ Ein zusätzlicher Build aus dem lokalen Stand `main` bestätigt die Größenabwe
 Für die GBA-Migration stimmen **8/8 ausgewählte zeigerfreie Tabellen (100 %)** mit jeweils einem eindeutigen Bereich der Referenz überein. Das sind 2.208 Bytes, darunter die Artzuordnung, ungültige Gegenstände und VM-Attacken. Der Prüfer liest die Tabellen anhand der Link-Map aus Overlay 97. Die Migration wurde dafür nicht im Emulator ausgeführt. Eine Gesamtquote für das Spiel ist weiterhin nicht belegt.
 
 Zusätzlich stimmen **4/4 ausgewählte GBA-Routinen (100 %)** mit insgesamt 226 Bytes exakt überein. Dazu gehören Entschlüsselung, Verschlüsselung, Prüfsummenberechnung und Trainer-ID. Die aufgerufenen Funktionen und die vollständige Migration wurden damit noch nicht geprüft.
+
+## Aufrufkette der GBA-Pokémon-Konvertierung
+
+**7/7 ausgewählte Routinen (100 %)** mit 2.422 Bytes wurden nach Zuordnung ihrer 16 Aufrufstellen geprüft. Zwei externe Routinen stimmen auf zusammen 518 Bytes exakt überein. Bei der Artkonvertierung wurden zusätzlich beide verschobenen Tabellenzeiger geprüft. Die vollständige GBA-Migration wurde weiterhin nicht ausgeführt.

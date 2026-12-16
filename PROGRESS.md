@@ -4370,3 +4370,13 @@ Rückbau vor dem Schreiben der Quelldateien.
 Der vollständige ROM-Build, `make check` und die Standalone-Prüfung bestanden.
 Der ROM-Hash blieb `5634ae9a503dd593e70f9e4a2f0727975f522ecb`.
 Eine globale Spielquote ist weiterhin nicht belegt.
+
+## Route 202 mit gespeicherter Startposition
+
+Der Wegplaner akzeptiert nun die tatsächliche Startposition über
+`--start X Z`. Beide ROMs erreichten aus den vorbereiteten Spielständen das
+Ende des 19 Positionen langen Pfads. **2/2 Läufe (100 %)** erreichten das
+Pfadende, und das einzelne verglichene Schlussbild stimmt bytegenau überein.
+In diesen Läufen trat kein wilder Kampf auf. Zwei Werkzeugtests bestanden.
+Die Spiel-ROM und ihre Daten blieben unverändert. Eine globale Spielquote
+ist weiterhin nicht belegt.

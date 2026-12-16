@@ -69,8 +69,13 @@ def main():
     parser.add_argument("build", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--start", type=int, nargs=2, metavar=("X", "Z"),
+                        default=(180, 826), help="Gespeicherte Spielerposition auf Route 202")
     args = parser.parse_args()
-    args.output.write_text(json.dumps(plan(args.root, args.build)) + "\n")
+    x, z = args.start
+    if not (160 <= x < 192 and 790 <= z < 832):
+        parser.error("Startposition liegt außerhalb des geprüften Kartenausschnitts")
+    args.output.write_text(json.dumps(plan(args.root, args.build, (x, z))) + "\n")
 
 
 if __name__ == "__main__":

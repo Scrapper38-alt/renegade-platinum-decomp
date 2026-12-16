@@ -3482,3 +3482,10 @@ cell JSON. All three match their previous target bytes. The cell encoder
 preserves the original out-of-block UCAT offset explicitly. The full ROM
 build and make check passed, with unchanged ROM SHA-1
 5634ae9a503dd593e70f9e4a2f0727975f522ecb.
+
+## Route 202 mit gespeicherter Startposition
+
+Beide ROMs erreichten aus vorbereiteten Spielständen das Ende desselben
+19 Positionen langen Pfads. Das eine verglichene Schlussbild war bytegleich.
+Es trat kein wilder Kampf auf. Der Wegplaner akzeptiert jetzt `--start X Z`.
+Zwei Werkzeugtests bestanden. Die Spiel-ROM blieb unverändert.

@@ -1,3 +1,9 @@
+## Bildunterschiede der Schleiede-Szene (2026-12-16)
+
+Die beiden abweichenden Bildstichproben wurden pixelweise verglichen. Bei Frame 23.000 unterscheiden sich 784/98.304 Pixel (0,80 %), bei Frame 28.000 sind es 860/98.304 (0,87 %). Die Unterschiede liegen jeweils im oberen rechten Bildbereich beim Antennenmodell und seiner Umgebung. 268 beziehungsweise 322 Pixel haben eine Kanalabweichung über 4.
+
+Die Ursache ist weiterhin ungeklärt. Der Dialog und die gespeicherten Handlungsflags stimmen in den geprüften Kategorien überein. `compare_runtime_frames.py BUILD_RUN REFERENZ_RUN --images` liefert bei unterschiedlichen Frames nun Pixelzahlen und Begrenzungen. Abweichende Hashes behalten den Fehlerstatus.
+
 ## Schleiede-Lagerschlüssel-Szene (2026-12-16)
 
 Die Szene wurde nach einem Kartenwechsel am Galaktik-Gebäude in beiden ROMs mit demselben vorbereiteten Spielstand ausgeführt. Beide setzten das Flag für den verlorenen Lagerschlüssel, blendeten den Grunzer aus und Looker ein. Die Spielstände haben gültige Prüfsummen.
